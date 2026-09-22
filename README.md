@@ -1,4 +1,4 @@
-﻿# LearnAI ðŸ§ 
+﻿# LearnAI 
 **An Interactive Visual AI Learning Platform for Secondary School Students**
 
 > Bilingual (Urdu/English) | Class 9-10 | No-code AI Education
