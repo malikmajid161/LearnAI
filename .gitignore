@@ -23,3 +23,12 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Project
+.venv/
+.env.*
+!.env.example
+*.db
+*.sqlite3
+/data/
+/uploads/

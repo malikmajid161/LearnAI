@@ -1,17 +1,17 @@
-﻿# LearnAI 
+# LearnAI
+
 **An Interactive Visual AI Learning Platform for Secondary School Students**
 
-> Bilingual (Urdu/English) | Class 9-10 | No-code AI Education
+Bilingual (Urdu and English), Grade 9-10, no-code AI education.
 
 ## Team
-- Muhammad Majid Ali (FA23-BAI-045) â€” Visual Learning Engine, Simulations, Dataset Builder, Training Workspace
-- Khuzaima Ishtiaq (FA23-BAI-029) â€” AI Tools Guide, Quiz System, Progress Tracker, Final Project
+- Muhammad Majid Ali (CIIT/FA23-BAI-045/WAH)
+- Khuzaima Ishtiaq (CIIT/FA23-BAI-029/WAH)
 
-## Supervisor
-Dr. Jamal Hussain Shah â€” COMSATS University Islamabad, Wah Campus
+Supervisor: Dr. Jamal Hussain Shah, COMSATS University Islamabad, Wah Campus.
 
-## Setup
-[Instructions here]
+## Status
+Early planning. Nothing is built yet.
 
-## Modules
-[List here]
+## Where to start
+Read `AGENTS.md`. It holds the course index, module ownership, the interface contracts and the working rules. Setup and run instructions will be added here once the first vertical slice exists.
