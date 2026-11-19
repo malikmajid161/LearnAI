@@ -231,7 +231,7 @@ Neither role pushes to `main`. Every merge to `main` is a pull request approved 
 
 ### 9.7 Same commands, same environment
 
-- One command per job, identical for humans and both AIs: `make test-<module>`, `make test-contracts`, `make slice`, `make lint`.
+- One command per job, identical for humans and both helper roles: `make test-<module>`, `make test-contracts`, `make slice`, `make lint`.
 - Pinned versions, lockfiles, a current `.env.example`, no machine-specific paths.
 - CI runs the same commands on every PR. A red PR cannot merge.
 
