@@ -21,7 +21,7 @@ Work that depends on an open decision does not start. Each row has a **proposed 
 | D15 | Where student progress lives | Progress, access, dashboards | Resolved by Majid on 2026-11-20: on each PC and also on a server (offline first, then sync). Rules in `architecture.md` section 3a | Majid |
 | D16 | How a student logs in | Access, student dashboard | Resolved by Majid on 2026-11-20: own student ID and password, set at first registration | Majid |
 | D17 | Stage technology (SVG vs canvas/game engine) and character art style and pipeline | Player, stage, Lesson 1.1 | SVG rig; style decided after a one-scene test | Majid |
-| D18 | How Khuzaima asks the Planner for specs, and who reviews them | All Khuzaima specs | Issue or pull request comment, spec approved by Khuzaima | Both |
+| D18 | How Khuzaima asks the Planner for specs, and who reviews them | All Khuzaima specs | Resolved by Majid on 2026-11-21: both members use the same Planner in their own sessions; Majid is team lead and does the initial planning; Khuzaima approves specs for his paths | Majid |
 | D19 | The lesson split between the two members (`ownership.md`) | Phase 2 | As in `ownership.md` | Both |
 | D20 | Confirm 27 lessons (including 3.3) and tell the supervisor | Committee resubmission | Confirm and note to Dr. Jamal | Both |
 | D21 | What the server does beyond storing and syncing data (lesson updates, training, chatbot), where it is hosted, who keeps it running | Sync, training, chatbot, privacy | Sync and the teacher's whole-class view first; the rest decided later by Majid and Khuzaima | Both |

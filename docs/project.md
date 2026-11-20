@@ -69,7 +69,7 @@ Criteria 6 and 7 depend on getting access to a class. That is a human task and a
 
 ## Working agreement
 
-- Two members, each with their own Builder, one Planner, one contract (`AGENTS.md`).
+- Two members (Majid is team lead), each with their own Builder, one shared Planner role, one contract (`AGENTS.md`).
 - One owner per path, one lock holder per task. Most conflicts disappear when both are true.
 - Lessons are built one at a time, in chapter order, and finished (tested and locked) before the next one starts.
 - When something is unclear, a person is asked. Nobody guesses.

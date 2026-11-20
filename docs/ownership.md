@@ -80,7 +80,7 @@ To change a path you do not own: open an issue titled `change-request: <path>: <
 
 ## The Planner
 
-There is one Planner session, working with Majid. It writes specs for both members. Each spec needs approval from the owner of the path it touches. How Khuzaima asks for specs and reviews is decision D18.
+Majid is the team lead and does the initial planning. The Planner is one shared role: both members use it, each in their own session, under the same rules in `AGENTS.md`. Each spec needs approval from the owner of the path it touches, so Khuzaima approves the specs for his paths. Implementation is done separately by each member with their own Builder. A Planner session remembers nothing from earlier sessions, so the repo is the shared memory.
 
 ## Boundary rulings (from the contract)
 

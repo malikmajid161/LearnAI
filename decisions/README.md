@@ -17,3 +17,4 @@ One file per decision, named `YYYY-MM-DD-slug.md`, so two entries never collide.
 | 2026-11-20 | `2026-11-20-rigged-characters-replace-photos.md` | unconfirmed (Majid stated it; art style open) |
 | 2026-11-20 | `2026-11-20-defer-accounts-dashboards-and-sync.md` | unconfirmed (Khuzaima pending) |
 | 2026-11-21 | `2026-11-21-define-engine-in-agents-md.md` | unconfirmed (both pending) |
+| 2026-11-21 | `2026-11-21-team-lead-and-shared-planner.md` | unconfirmed (Khuzaima pending) |

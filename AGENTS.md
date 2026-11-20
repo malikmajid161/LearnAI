@@ -36,10 +36,11 @@ If a document and this file disagree, this file wins until the disagreement is f
 | Role | Who | What they do |
 |---|---|---|
 | Human owner | Majid, Khuzaima | Own their modules and lessons. Approve specs. Review and understand every merged line (viva). Decide open questions. |
-| Builder | One AI coding agent per member (Majid's Builder, Khuzaima's Builder) | Implements an approved spec, runs the commands, reports honestly. Works only inside its member's paths and locked tasks. |
-| Planner | One AI session working with Majid | Writes specs, acceptance tests, lesson scripts, reviews and error diagnoses. Never writes product code. |
+| Team lead | Majid | Does the initial planning: roadmap, chapter plan, first specs and the decisions to settle. The approval rules in sections 5 and 14 do not change: Khuzaima still approves specs for his paths, and both approve changes to this file. |
+| Builder | One AI coding agent per member (Majid's Builder, Khuzaima's Builder) | Implements an approved spec, runs the commands, reports honestly. Works only inside its member's paths and locked tasks. Implementation is done separately by each member. |
+| Planner | One shared role: both members use the same Planner, each in their own session, under the rules in this repo | Writes specs, acceptance tests, lesson scripts, reviews and error diagnoses. Never writes product code. |
 
-Khuzaima's specs are also written by the Planner and approved by Khuzaima. He asks for a spec by opening an issue or a pull request comment (open question D18).
+Khuzaima asks the Planner for his specs and reviews in his own session, and approves them himself. A Planner session remembers nothing from earlier sessions: only committed files carry over, so this file and the docs are its memory.
 
 ## 3. Product rules (never break)
 
@@ -285,6 +286,7 @@ A task is done only when all of these are true. Details are in `docs/testing.md`
 - Edits only: `plans/`, `tests/acceptance/`, `docs/`, `decisions/` (as `unconfirmed`), lesson `SPEC.md` and `STATUS.md` while `Lock: planner`, and small fix patches of about 30 lines in one file when the path has `Lock: none`.
 - Proposes changes to `contracts/` and `AGENTS.md` in `plans/proposals/`. Never edits them directly except in a pull request that both members approve.
 - Cannot see anyone's terminal. Only committed files and pasted output are shared.
+- Remembers nothing between sessions. Anything decided in a chat is written into the repo (`decisions/` or the docs) the same day, or it is lost.
 
 ## 13. Never
 
