@@ -59,9 +59,20 @@ Phase 1 turns these into schemas. This is the agreed shape.
 - `POST /jobs/{id}/predict` returns predictions with confidence.
 - Allowed models and setting ranges are decision D2.
 
-**Access records (on the server):** teacher account, class with a class code hash, student account `{studentId, name, classId, passwordHash}`, and progress. See `access-and-dashboards.md`.
+**Access records (on each PC, synced to the server):** teacher account, class with a class code hash, student account `{studentId, name, classId, passwordHash}`, and progress. Every record has a globally unique internal id, so records made offline on different PCs never collide. See `access-and-dashboards.md`.
 
 Versioning: additive changes keep the version. A breaking change bumps `schema_version`, includes a short migration note and needs both members' approval. CI validates every scene file and quiz bank against its schema.
+
+## 3a. Offline first, then sync `[PROPOSED]`, decision D24
+
+The app works fully offline. Each PC keeps its own data in a local store. Whenever the internet is available the app syncs with the server.
+
+- **Append-only events.** Progress is a log of events (`lesson_started`, `quiz_submitted`, ...), each with a unique id, a student id, a PC id and a time. Events are never edited or deleted, so syncing is "send the events the server does not have, receive the ones this PC does not have". A repeated send changes nothing.
+- **The server merges.** For unlock state, the union of unlocks wins. For quiz results, every attempt is kept and the best counts. The unlock log is append-only.
+- **Accounts clash.** Two PCs can let two students pick the same student ID while offline. Accounts have a unique internal id; the visible ID is checked for uniqueness inside the class at sync, and the later student is asked to choose another. No progress is lost.
+- **Another PC.** A student's own PC works offline. To log in on a different PC, that account must first be synced from the server (internet once).
+- **Version check.** Each side checks the other's `schema_version` before syncing and refuses with a clear message if they are incompatible.
+- **Teacher's whole-class view** is complete only for PCs that have synced.
 
 ## 4. Stack `[PROPOSED]`, decision D10
 
@@ -71,8 +82,8 @@ Versioning: additive changes keep the version. A breaking change bumps `schema_v
 | Stage | SVG characters with named joints, driven by the timeline (decision D17) | Rigged characters need parts that move independently; SVG is light on an i3 with 4 GB |
 | Small in-browser AI | Hand-written perceptron and k-nearest-neighbours in TypeScript, in a Web Worker | Instant, no server round trip, easy to explain at the viva |
 | Real training | Python, FastAPI, PyTorch, scikit-learn | Fixed by the proposal |
-| Storage | A server database; SQLite for development (D21) | Accounts, progress and results live on the server |
-| Delivery | Web app served from the server, with an optional desktop shell around the same code (decision D23) | One codebase, one place to update |
+| Storage | SQLite on each PC, plus a server database (D21) | Works offline; the server keeps the whole class |
+| Delivery | Desktop app (Tauri or similar) with a local store and sync (decision D23) | Matches "installed in school labs" and works offline |
 | Quality | ESLint, strict TypeScript, Vitest, pytest, Playwright, CI | Same commands for humans and AI |
 
 The earlier prototype used a game engine for the stage. The plan here prefers SVG because the characters must be rigged and replaceable. This is a recommendation, not a fact; D17 settles it after a small test.
@@ -120,7 +131,7 @@ String ids look like `1.1.2.n` (lesson, beat, key). Audio files: `audio/<lang>/<
 
 ## 7. Constraints that shape everything
 
-- **Server and internet:** the app needs the server. Lessons use the internet only where their spec says so (D22) and show a clear message if the link is down.
+- **Offline first:** everything a lesson needs ships with the app; accounts and progress are stored locally and synced when the internet is available. Lessons use the internet only where their spec says so (D22).
 - **Hardware:** Intel i3, 4 GB RAM, no GPU, Windows 10. Training uses small models and few epochs. The animation must stay smooth on this machine.
-- **Many students, one teacher:** all data is on one server, so the teacher dashboard sees the whole class. What runs on the server, and where, is decision D21 (`risks.md`).
+- **Many students, one teacher:** each PC keeps its own students. After sync the server holds the whole class, so the teacher can see all of it. Until a PC has synced, its students are visible only on that PC. What the server does is decision D21 (`risks.md`).
 - **Minors:** see product rule 7 in `AGENTS.md`.

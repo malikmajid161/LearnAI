@@ -4,7 +4,7 @@ Ordered by how much damage each could do. Each has a mitigation and an owner who
 
 | # | Risk | Why it matters | Mitigation | Watch |
 |---|---|---|---|---|
-| 1 | **What lives on the server and where it is hosted (D21).** Everything is stored on a server and its contents are not decided | It decides the design of progress, access, training and the chatbot, and it holds minors' data. A late answer means a rewrite | Decide early. The apps talk to the server only through one API contract. Privacy check before choosing the host | Khuzaima |
+| 1 | **What the server does and where it is hosted (D21).** Data is kept on each PC and synced to a server, and the server's other jobs are not decided | It decides the design of progress, access, training and the chatbot, and it holds minors' data. A late answer means a rewrite | Decide early. The apps talk to the server only through one API contract. Privacy check before choosing the host | Khuzaima |
 | 2 | **Two competing rule files caused conflicts before.** Direct pushes to `main` made earlier work unmergeable | Lost time, unclear ownership | One `AGENTS.md`, protected `main`, pull requests only | Both |
 | 3 | **Dependency between the two members.** Majid's lessons need widgets from Khuzaima; Khuzaima's lessons need the player from Majid | One person waits for the other | Plan the widget catalogue in Phase 1; lesson-specific widgets live in the lesson folder; `change-request` process | Both |
 | 4 | **Rigged characters are harder than they look.** Photos did not work; drawn characters need real art and a rig | The "visual and interactive" promise depends on it | Test the rig with one lesson before committing; named parts so art can be swapped; build moves first with simple shapes | Majid |
@@ -16,7 +16,7 @@ Ordered by how much damage each could do. Each has a mitigation and an owner who
 | 10 | **A fake AI result slips in.** A scripted animation that looks real | Breaks the core promise and the committee's trust | Acceptance tests compare model output with a reference; independent AI test checks it | Both |
 | 11 | **Student data leaks.** Users are minors | Ethical and legal | Hashed codes, local-only storage, no third-party API with student data | Khuzaima |
 | 12 | **Deadline unknown (D4).** | Every plan is a guess | Get the real date and next committee checkpoint | Majid |
-| 13 | **The server is a single point of failure.** If it or the link is down, nobody can log in | A whole class loses its lesson | A reliability plan for the server (D21); a loaded lesson keeps playing and progress is queued and sent when the link returns (D23) | Both |
+| 13 | **Sync conflicts.** Two PCs can create the same student ID offline or change the same record, and the data must merge without losing progress | Lost or duplicated progress breaks both dashboards and the teacher's trust | Unique internal ids; append-only progress events; the server merges; ID clashes resolved at sync (D24); test sync with two simulated PCs | Khuzaima |
 
 ## What this plan does not do
 

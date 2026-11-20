@@ -21,11 +21,11 @@ Goal: prove the whole chain with one lesson, before building more.
 - Stage with the two rigged characters and their moves.
 - The widget host and the one widget Lesson 1.1 needs.
 - Quiz stub with the 70% gate.
-- Progress stub, accounts (teacher account, class code, student ID and password), a local test server, student dashboard and teacher dashboard (first versions).
+- Progress stub, accounts (teacher account, class code, student ID and password), local store and sync to a test server, student dashboard and teacher dashboard (first versions).
 - **Lesson 1.1** built, manually tested, AI tested, finalized and locked.
 - **Slice 1:** a student registers with the class code, logs in with their own ID and password, plays Lesson 1.1, passes the quiz at 70%, Chapter 2 unlocks; a teacher sees the result and unlocks a chapter.
 
-Exit: Slice 1 runs on a clean checkout against a test server. Lesson 1.1 is finalized. The style, the lesson template and the interaction rules are confirmed by both members from what was actually built.
+Exit: Slice 1 runs on a clean checkout with the network off, and syncs to a test server when it is back. Lesson 1.1 is finalized. The style, the lesson template and the interaction rules are confirmed by both members from what was actually built.
 
 ## Phase 2: Chapters 1 and 2, and the training chain
 

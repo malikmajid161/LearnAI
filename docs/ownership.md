@@ -21,7 +21,7 @@ Status `[PROPOSED]`. It needs both members' approval (decision D5, D19). The mod
 | AI Training and Testing Workspace | Student dashboard |
 | | Final Project Workspace |
 
-Khuzaima has more modules but several are small once the contracts exist (the dashboards and access service are mostly forms and tables). Majid's modules include the two hardest pieces: the timeline player with rigged characters, and real training. If this feels unbalanced after Phase 1, the lesson split below is the lever that rebalances it.
+Khuzaima also owns Sync (the local data store and sync to the server, `services/sync`), added because the app is offline-first with a server. Khuzaima has more modules but several are small once the contracts exist (the dashboards and access service are mostly forms and tables). Majid's modules include the two hardest pieces: the timeline player with rigged characters, and real training. If this feels unbalanced after Phase 1, the lesson split below is the lever that rebalances it.
 
 ## Lesson split `[PROPOSED]`
 

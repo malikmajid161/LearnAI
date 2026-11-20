@@ -6,8 +6,8 @@ Status `[PROPOSED]`, corrected on 2026-11-20 from Majid's explanation. It is out
 
 - Each student logs in with **their own ID and password**, which they set up the first time.
 - The teacher sets a **code** that students use when they first come to the system.
-- The lab computers have **internet**, and **some chapters will use it**. So the app is not offline-only.
-- **Everything is stored on a server.** What exactly runs on the server is decided later (D21).
+- The app must **work offline**. The lab computers also have **internet**, and **some chapters will use it**.
+- **Everything is also stored on a server**, and the server's other jobs are decided later (D21). Offline plus a server means each PC keeps its data and syncs it.
 
 ## 1. Principles
 
@@ -15,7 +15,7 @@ Status `[PROPOSED]`, corrected on 2026-11-20 from Majid's explanation. It is out
 - **Minors.** Collect only a name, a student ID, a password (stored hashed, never in plain text) and progress. A student sees only their own data. A teacher sees only their own classes.
 - **Progress belongs to the student account**, never to a code or a computer.
 - **Students go in order.** They cannot unlock chapters themselves. Only a teacher can.
-- **One server holds the data**, so a teacher sees every student of a class in one place.
+- **After sync the server holds the whole class**, so a teacher can see every student in one place.
 
 ## 2. Accounts and first-time setup `[PROPOSED]`
 
@@ -32,6 +32,9 @@ Rules:
 - Student ID is unique. Passwords are at least 6 characters, stored with a slow password hash, and wrong attempts are rate-limited.
 - No email means no "forgot password" email. A student who forgets their password asks the teacher, who resets it to a temporary one that the student must change at the next login.
 - The teacher's own password is the weak spot: if it is lost there is no email to recover it. Open point (D9): a recovery method kept by the school.
+
+- Students set their own ID offline, so two PCs may pick the same ID. The ID is checked for uniqueness inside the class when the PC syncs; the later student chooses another. Their progress is not lost (see `architecture.md` section 3a).
+- A student logs in offline on the PC where the account exists. On another PC the account is first synced from the server (internet once).
 
 Questions for Majid (D9, D16): does the teacher also log in with an ID and password (proposed), and does the class code stay as the way into registration (proposed)?
 
@@ -64,19 +67,18 @@ What a teacher never sees: another teacher's classes.
 
 Progress (`apps/progress`) is the only writer of unlock state and stores the **set** of unlocked chapters per student, not a single "current chapter". The Quiz module emits `chapter_passed`; Progress turns it into `chapter_unlocked {via: sequence}`. A teacher unlock arrives from the teacher dashboard as `chapter_unlocked {via: teacher, scope: student|class, teacherId}`.
 
-## 6. The server (D21, not decided)
+## 6. Offline and sync (D21, D24)
 
-Majid has decided that everything lives on a server and that what is on it will be decided later. Until then:
+The app works fully offline. Each PC keeps accounts and progress locally, and syncs them to the server whenever the internet is available. The rules (append-only events, unique internal ids, how the server merges, how an ID clash is resolved) are in `architecture.md` section 3a.
 
-- The apps talk to the server only through **one API contract** (`contracts/`), so where the server is hosted and what it does can change without rewriting the apps.
-- Clearly on the server: accounts, class codes, progress, quiz results, unlock log.
-- Not decided: whether lesson content and narration audio are served from it, whether the training service and the chatbot run on it, and where it is hosted (a school server or a hosted service). Users are minors, so the hosting choice needs a privacy check before it is made.
-- Phase 1 uses a local test server so nothing is blocked.
+Not decided (D21): what else the server does (for example lesson updates, training, the chatbot), where it is hosted (a school server or a hosted service), and who keeps it running. Users are minors, so the hosting choice needs a privacy check before it is made. Phase 1 uses a local test server so nothing is blocked.
+
+What a teacher sees: the students on this PC at once, and the whole class after the PCs have synced.
 
 ## 7. Internet use
 
-The computers have internet, and some chapters will use it (for example the chatbot or text and image generation, D8). Rule: **every lesson spec states what it needs from the internet** (`none`, `optional` or `required`, and what for). A lesson that needs it must show a clear message if the link is down instead of failing. Which chapters use the internet is decision D22.
+Some chapters will use the internet (for example the chatbot or text and image generation, D8). Rule: **every lesson spec states what it needs from the internet** (`none`, `optional` or `required`, and what for). A lesson that needs it shows a clear message when the PC is offline instead of failing. Which chapters use the internet is decision D22.
 
 ## 8. Slice 1 (what must work end to end first)
 
-A teacher account and a class with a class code exist. A student registers with the class code, chooses an ID and password, plays Lesson 1.1, passes quiz 1.Q at 70%, and Chapter 2 unlocks on their dashboard. The teacher logs in, sees that student's result, and unlocks a chapter.
+A teacher account and a class with a class code exist. With the network off, a student registers with the class code, chooses an ID and password, plays Lesson 1.1, passes quiz 1.Q at 70%, and Chapter 2 unlocks on their dashboard. The teacher logs in and sees that student's result and unlocks a chapter. When the network comes back, the progress syncs to a test server with nothing lost or duplicated.

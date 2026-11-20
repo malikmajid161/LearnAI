@@ -11,7 +11,7 @@ Open question id: D9, D14, D16
 - A teacher account (ID and password) creates classes and sets a **class code** for each. `[PROPOSED]`
 - A student registers once with the class code and chooses their own **student ID and password**. After that the student logs in with the ID and password.
 - There is a **teacher dashboard** and a **student dashboard**. Details in `docs/access-and-dashboards.md`.
-- All of this is stored on a server (see `2026-11-20-server-and-internet.md`).
+- All of this is kept on each PC and synced to a server (see `2026-11-20-offline-first-with-server-sync.md`).
 
 This replaces two earlier versions of the plan: first "class join code plus personal student code", then "one access code set on each computer".
 

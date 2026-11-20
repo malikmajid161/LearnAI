@@ -60,7 +60,7 @@ Each lesson plays by itself first. A teacher character and a student character a
 ## 6. Language and voice
 
 - Every visible string is a keyed id with `ur` and `en`. Urdu is shown in Urdu script, right-to-left, with a readable Nastaliq-style font bundled locally.
-- Narration audio is delivered with the lesson and must not stall on a slow link. How Urdu audio is made (text-to-speech or a recorded voice) is decision D3. Test several options on one paragraph and listen before choosing.
+- Narration audio ships with the app (offline). How Urdu audio is made (text-to-speech or a recorded voice) is decision D3. Test several options on one paragraph and listen before choosing.
 - The captions always match the audio language. A mismatch (for example Roman Urdu audio under Urdu-script captions) is a defect.
 - Language can be switched at any point without losing the place.
 - Technical terms keep a consistent Urdu and English pair across all lessons. A glossary is built from Lesson 1.1 onward (decision D11: who reviews Urdu accuracy).

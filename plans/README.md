@@ -17,15 +17,16 @@ Every spec header has `Status`, `Owner`, `Lock`, `Path`, `Contracts used`. No tw
 |---|---|---|---|
 | P0-01 | Approve `AGENTS.md`, protect `main`, add collaborator | Both | decisions D5, D12 |
 | P0-02 | Tooling skeleton: workspace, CI, `make` commands, `.env.example` | Both | D10 |
-| P0-03 | Decide the server and how the app is delivered (D21, D23) | Both | none |
+| P0-03 | Decide the sync rules and the server's other jobs (D21, D24) | Both | none |
 | P1-contracts-01 | JSON Schemas: scene, widget, quiz bank, progress events, strings, concept map, constants | Both | D7 |
 | P1-player-01 | Beat timeline player, captions, controls | Majid | contracts, D17 |
 | P1-stage-01 | Stage, the two rigged characters, the eight moves | Majid | D17 |
 | P1-shell-01 | App shell, language runtime, RTL | Majid | D10 |
 | P1-widgets-01 | Widget host and the widget catalogue for Chapters 1-2 | Khuzaima | contracts |
 | P1-quiz-01 | Quiz stub with the 70% gate | Majid | D7 |
-| P1-progress-01 | Progress stub, unlock state, events | Khuzaima | contracts, D21 |
-| P1-access-01 | Accounts: teacher account, class code, student registration and login | Khuzaima | D9, D21 |
+| P1-progress-01 | Progress stub, unlock state, events | Khuzaima | contracts, D24 |
+| P1-sync-01 | Local store and sync to a test server | Khuzaima | D24 |
+| P1-access-01 | Accounts: teacher account, class code, student registration and login | Khuzaima | D9, D24 |
 | P1-student-01 | Student dashboard, first version | Khuzaima | access, progress |
 | P1-teacher-01 | Teacher dashboard, first version | Khuzaima | access, progress |
 | L1.1 | Lesson 1.1 AI around us (the pilot) | Majid | content decided first, then all P1 tasks above |

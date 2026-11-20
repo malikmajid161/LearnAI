@@ -20,9 +20,10 @@ Languages tested: English [ ]  Urdu [ ]
 | 6 | Quiz scoring and 70% gate | | | |
 | 7 | RTL, readable Urdu, stage not mirrored | | | |
 | 8 | No hardcoded text, no console errors | | | |
-| 9 | Internet behaviour matches the spec | | | |
+| 9 | Works offline; internet-only parts show a clear message | | | |
 | 10 | Smooth on the lab machine profile | | | |
 | 11 | Progress shown on both dashboards | | | |
+| 12 | Offline progress syncs without loss or duplicates | | | |
 
 Bugs found and where they were fixed:
 

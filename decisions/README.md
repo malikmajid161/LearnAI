@@ -12,6 +12,6 @@ One file per decision, named `YYYY-MM-DD-slug.md`, so two entries never collide.
 | 2026-11-20 | `2026-11-20-one-contract-agents-md.md` | unconfirmed |
 | 2026-11-20 | `2026-11-20-module-and-lesson-split.md` | unconfirmed |
 | 2026-11-20 | `2026-11-20-accounts-class-codes-and-dashboards.md` | unconfirmed |
-| 2026-11-20 | `2026-11-20-server-and-internet.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-20 | `2026-11-20-offline-first-with-server-sync.md` | unconfirmed (Khuzaima pending) |
 | 2026-11-20 | `2026-11-20-lesson-lifecycle-and-lock.md` | unconfirmed |
 | 2026-11-20 | `2026-11-20-rigged-characters-replace-photos.md` | unconfirmed (Majid stated it; art style open) |

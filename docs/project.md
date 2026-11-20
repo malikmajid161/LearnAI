@@ -29,7 +29,7 @@ Change these only with the supervisor's knowledge.
 
 These are not in the submitted proposal. Each needs a note to Dr. Jamal and an entry in `decisions/`.
 
-1. Accounts: a teacher sets a class code, students register with it and log in with their own ID and password, and all data is on a server (see `access-and-dashboards.md`).
+1. Accounts: a teacher sets a class code, students register with it and log in with their own ID and password, and the app works offline and syncs all data to a server (see `access-and-dashboards.md`).
 2. A **teacher dashboard** (class results, codes, unlock).
 3. A **student dashboard** (own progress, chapters, scores).
 4. Teacher unlock of chapters for a student or a whole class.
@@ -51,10 +51,11 @@ The committee asked for: (a) the number of lessons and AI topics stated clearly,
 | 1 | All 27 lessons finalized | Every `STATUS.md` says `finalized` |
 | 2 | Every lesson works in Urdu and English | Manual test and string completeness check |
 | 3 | Real model behind every result | Acceptance tests compare model output with scikit-learn or PyTorch reference |
-| 4 | Runs on the target lab PC against the server | Run on an Intel i3 / 4 GB machine connected to the server |
+| 4 | Runs on the target lab PC with no internet | Run on an Intel i3 / 4 GB machine, offline |
 | 5 | Gating works | A student cannot open a locked chapter; only a teacher unlock opens it |
 | 6 | Students learn | Pilot with real students: pre-test and post-test score gain (needs a school and a date) |
 | 7 | Students can use it unaided | Pilot: share of students who finish a lesson without help |
+| 8 | Offline work syncs without loss | Two PCs work offline, then sync; compare totals on the server |
 
 Criteria 6 and 7 depend on getting access to a class. That is a human task and a risk (see `risks.md`).
 
