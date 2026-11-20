@@ -15,6 +15,7 @@ The repository was reset to a clean slate. The previous prototype is kept on the
 2. `docs/project.md`: what is being built and what is still undecided.
 3. `docs/roadmap.md`: the phases and what "done" means for each.
 4. `docs/open-questions.md`: decisions that block work.
+5. `docs/chapter-plan.md`, `docs/app-flow.md`, `docs/implementation-guide.md`: the chapters, how the app runs, and how to implement it.
 
 ## Layout
 

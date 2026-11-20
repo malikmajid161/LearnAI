@@ -31,8 +31,9 @@ Work that depends on an open decision does not start. Each row has a **proposed 
 
 ## Order to decide
 
-1. **Before anything is built:** D12, D5, D10, D24, D17, D7.
+1. **Before anything is built:** D12, D5, D10, D17, D7.
 2. **Before Lesson 1.1 is built:** D3, D17 (art), D9.
 3. **Before Phase 4:** D1, D2.
 4. **Before Phase 5:** D8.
 5. **Before the defence:** D4, D6, D13, D20.
+6. **Deferred until Phase S:** D9, D14, D21, D22, D24 (accounts, dashboards, sync, the server, internet use).

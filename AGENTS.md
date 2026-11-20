@@ -8,7 +8,7 @@ Readers: Majid, Khuzaima, their **Builders** (AI coding agents, one run by each 
 
 ## 1. The project in one paragraph
 
-LearnAI is an offline-first, bilingual (Urdu and English) interactive visual AI learning platform for Class 9-10 students with no coding background, built for school computer labs. It has 10 chapters and 27 lessons, then a Final Project Workspace (the students' final exam project). Every lesson is a live, narrated scene with characters that explains one idea and then hands control to the student for interactive and hands-on activities. Every AI result the student sees comes from real computation. A teacher sets a class code; students register with it once, choosing their own ID and password, and then log in. The app works fully offline on the lab PC and syncs everything to a server whenever the internet is available. Some later chapters use the internet. Students have a student dashboard; teachers have a teacher dashboard.
+LearnAI is an offline-first, bilingual (Urdu and English) interactive visual AI learning platform for Class 9-10 students with no coding background, built for school computer labs. It has 10 chapters and 27 lessons, then a Final Project Workspace (the students' final exam project). Every lesson is a live, narrated scene with characters that explains one idea and then hands control to the student for interactive and hands-on activities. Every AI result the student sees comes from real computation. A teacher sets a class code; students register with it once, choosing their own ID and password, and then log in. The app works fully offline on the lab PC and syncs everything to a server whenever the internet is available. Some later chapters use the internet. Students have a student dashboard; teachers have a teacher dashboard. Accounts, the dashboards, sync and the server are designed later (Phase S); until then a local progress stub is used.
 
 Authoritative documents (read the ones that touch your task):
 
@@ -17,6 +17,9 @@ Authoritative documents (read the ones that touch your task):
 | Scope, fixed vs proposed, success criteria | `docs/project.md` |
 | Architecture, stack, contracts overview | `docs/architecture.md` |
 | Chapters and lessons (no lesson content yet) | `docs/curriculum.md` |
+| Chapter-by-chapter plan | `docs/chapter-plan.md` |
+| Whole-app flow and screens | `docs/app-flow.md` |
+| How to implement (for Builders) | `docs/implementation-guide.md` |
 | Who owns what, lesson split | `docs/ownership.md` |
 | Lesson lifecycle, locks, git flow | `docs/workflow.md` |
 | Accounts, class codes, sync, both dashboards | `docs/access-and-dashboards.md` |
@@ -65,10 +68,10 @@ Khuzaima's specs are also written by the Planner and approved by Khuzaima. He as
 | Activity and Simulation Engine: widget host and reusable widgets | Khuzaima | `widgets/sim` |
 | Dataset Builder | Khuzaima | `widgets/dataset-builder` |
 | Progress and Guidance System (incl. bilingual chatbot) | Khuzaima | `apps/progress` |
-| Access: accounts, class codes, login | Khuzaima | `services/access` |
-| Sync: local data store and sync to the server `[PROPOSED]` | Khuzaima | `services/sync` |
-| Teacher dashboard | Khuzaima | `apps/teacher` |
-| Student dashboard | Khuzaima | `apps/student` |
+| Access: accounts, class codes, login (deferred, Phase S) | Khuzaima | `services/access` |
+| Sync: local data store and sync to the server `[PROPOSED]` (deferred, Phase S) | Khuzaima | `services/sync` |
+| Teacher dashboard (deferred, Phase S) | Khuzaima | `apps/teacher` |
+| Student dashboard (deferred, Phase S) | Khuzaima | `apps/student` |
 | Final Project Workspace | Khuzaima | `apps/final-project` |
 | Lesson folders | the lesson owner in its `STATUS.md` | `content/chapters/**` |
 | Specs, proposals, acceptance tests, docs | Planner writes, the module's owner approves | `plans/`, `tests/acceptance/`, `docs/` |
@@ -105,7 +108,7 @@ Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`,
 ## 6. Rules for Builders
 
 **Before you start**
-- Read this file and the task's `SPEC.md`. The spec must be `spec-approved`.
+- Read this file, `docs/implementation-guide.md` and the task's `SPEC.md`. The spec must be `spec-approved`.
 - Read `STATUS.md`. If `Lock` is not `builder:<your member>`, stop. You do not have the task.
 - Start from the latest `main`.
 

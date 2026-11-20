@@ -7,7 +7,7 @@ No calendar dates yet, because the real deadline is not confirmed (decision D4).
 Goal: one set of rules, one structure, and the blocking decisions made.
 
 - Approve `AGENTS.md` (both members) and protect `main` on GitHub (D12).
-- Decide the blockers for Phase 1: D5 (split), D7 (quiz and gating), D10 (stack), D15 (data), D16 (student return), D17 (stage tech and art style).
+- Decide the blockers for Phase 1: D5 (split), D7 (quiz and gating), D10 (stack), D17 (stage tech and art style).
 - Create the tooling skeleton: workspace, CI, `make` commands, `.env.example` (task P0-02).
 - Write the Phase 1 specs and the concept-map skeleton.
 
@@ -21,11 +21,11 @@ Goal: prove the whole chain with one lesson, before building more.
 - Stage with the two rigged characters and their moves.
 - The widget host and the one widget Lesson 1.1 needs.
 - Quiz stub with the 70% gate.
-- Progress stub, accounts (teacher account, class code, student ID and password), local store and sync to a test server, student dashboard and teacher dashboard (first versions).
+- A **local progress stub** behind one interface (stores unlocks on this PC only). Accounts, dashboards and sync are deferred to Phase S.
 - **Lesson 1.1** built, manually tested, AI tested, finalized and locked.
-- **Slice 1:** a student registers with the class code, logs in with their own ID and password, plays Lesson 1.1, passes the quiz at 70%, Chapter 2 unlocks; a teacher sees the result and unlocks a chapter.
+- **Slice 1:** on a fresh install with the network off, a student plays Lesson 1.1, passes the quiz at 70%, and Chapter 2 unlocks (stored locally).
 
-Exit: Slice 1 runs on a clean checkout with the network off, and syncs to a test server when it is back. Lesson 1.1 is finalized. The style, the lesson template and the interaction rules are confirmed by both members from what was actually built.
+Exit: Slice 1 runs on a clean checkout with the network off. Lesson 1.1 is finalized. The style, the lesson template and the interaction rules are confirmed by both members from what was actually built.
 
 ## Phase 2: Chapters 1 and 2, and the training chain
 
@@ -63,6 +63,18 @@ Exit: all 27 lessons finalized.
 - Documentation, committee questions, report, defence.
 
 Exit: success criteria in `project.md` measured and written up.
+
+## Phase S: Accounts, dashboards, sync and the server (deferred)
+
+Decided on 2026-11-20 to design and build later, after the learning path works. Scheduled after Phase 2 is proven, and specified only then.
+
+- Accounts: teacher account, class code, student registration with own ID and password, login.
+- Student dashboard and teacher dashboard.
+- Sync: local store, sync to a server, conflict rules.
+- The server's other jobs, and where it is hosted.
+- Decisions that wait for it: D9, D14, D21, D22, D24 (`open-questions.md`).
+
+Exit: the Slice 1 path works with real accounts, both dashboards show the right data, and offline progress syncs without loss. Details are in `access-and-dashboards.md`.
 
 ## Cut order, if time runs short `[PROPOSED]`
 

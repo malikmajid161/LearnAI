@@ -1,5 +1,7 @@
 # Accounts, class codes and dashboards
 
+**DEFERRED (Phase S).** Decided on 2026-11-20: this is designed and built after the learning path works. Nothing here is built now. Until then the app uses a local progress stub behind the same Progress interface. This file records the direction so it is not lost.
+
 Status `[PROPOSED]`, corrected on 2026-11-20 from Majid's explanation. It is outside the submitted proposal, so it needs both members' approval (decisions D9, D14, D16, D21) and a note to the supervisor. Owner of all of it: Khuzaima (`services/access`, `apps/teacher`, `apps/student`, `apps/progress`).
 
 ## What Majid described (the facts this file is built on)
