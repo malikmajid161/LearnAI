@@ -9,6 +9,7 @@ import type {
 } from "./types";
 export class Director {
   explanationPacing = false;
+  narrationDurations: Record<string, number> = {};
   readonly clock = new DirectorClock();
   private controller = new AbortController();
   private commands: Command[] = [];
@@ -88,7 +89,15 @@ export class Director {
           key: command.key,
           character: command.character,
         });
-        await this.clock.wait(command.durationMs, signal);
+        await this.clock.wait(
+          this.explanationPacing
+            ? Math.max(
+                command.durationMs,
+                this.narrationDurations[command.key] ?? 0,
+              )
+            : command.durationMs,
+          signal,
+        );
         return;
       case "spawn":
         await this.world.spawn(command.target, signal);
@@ -160,7 +169,10 @@ export class Director {
         const update = await this.model.trainStep(index);
         updates += Math.abs(update.error);
         this.hasErrors = update.mistakes > 0;
-        await this.clock.wait(this.explanationPacing ? 6500 : 600, signal);
+        await this.clock.wait(
+          this.explanationPacing ? (update.error ? 8200 : 6500) : 600,
+          signal,
+        );
       }
       const epoch = initialEpoch + round,
         state = await this.model.endEpoch(epoch, updates);

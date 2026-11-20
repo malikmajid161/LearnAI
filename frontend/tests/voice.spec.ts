@@ -1,17 +1,17 @@
 import { test, expect } from "@playwright/test";
-test("original recording loads locally and the live Roman Urdu explanation follows a real update", async ({
+test("lesson narration loads locally and the live Roman Urdu explanation follows a real update", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(page.getByTestId("play")).toBeEnabled();
   await expect(page.getByLabel("Explain each step")).toBeChecked();
   await page.getByRole("tab", { name: "Samjho", exact: true }).click();
-  const audio = page.getByLabel("Teacher voice reference");
+  const audio = page.getByLabel("Lesson explanation voice");
   await expect
     .poll(() =>
       audio.evaluate(
         (a: HTMLAudioElement) =>
-          Number.isFinite(a.duration) && a.duration > 40 && a.duration < 50,
+          Number.isFinite(a.duration) && a.duration > 5 && a.duration < 30,
       ),
     )
     .toBe(true);
@@ -35,10 +35,23 @@ test("original recording loads locally and the live Roman Urdu explanation follo
   await expect(page.getByTestId("live-explanation")).toContainText(
     "Rang ke weight mein",
   );
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const v = window.__learnaiDiagnostics!.read().voice;
+        return v.playing && v.currentTime > 0.05 && !v.muted && v.volume > 0;
+      }),
+    )
+    .toBe(true);
   const count = await page.getByTestId("updates").innerText();
   await page.waitForTimeout(500);
   expect(await page.getByTestId("updates").innerText()).toBe(count);
   await page.getByTestId("pause").click();
+  expect(
+    await page.evaluate(
+      () => window.__learnaiDiagnostics!.read().voice.playing,
+    ),
+  ).toBe(false);
   await page.screenshot({ path: "../docs/roman-urdu-classroom.png" });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".mobile-step-explanation")).toBeVisible();

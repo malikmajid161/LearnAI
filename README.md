@@ -2,6 +2,8 @@
 
 An offline bilingual AI learning platform under design and development. **The current implementation is a partial supervised-learning prototype for Lesson 3.1**, not a completed chapter or finished curriculum. The agreed lesson plan is in [Curriculum](docs/curriculum.md).
 
+Read [How it was built](docs/HOW_IT_WAS_BUILT.md) for the implementation, completed work, limitations and the planned Human Resource Machine-inspired character direction.
+
 **Preview:** [http://127.0.0.1:4320/](http://127.0.0.1:4320/) while the development server is running. Press **Play the lesson**. Mango examples move to their feature coordinates and a real worker perceptron updates the decision line. The teacher is one intact image with subtle movement. Natural human task animations and the Spam SMS main lesson are not implemented.
 
 ## Quick start
@@ -57,7 +59,7 @@ Linux CI uses `python` instead of the Windows venv path. The reference is pinned
 - Async Director with the specified command vocabulary, mitt events, cancellation, pause/resume, 0.5–2× speed, replay and What if.
 - Comlink worker perceptron with seed 42 and events after every actual training step.
 - Mango sprites, actual feature positions, learned line movement and real errors/epochs; a compact workspace with Weights, Examples, Test and Samjho tabs.
-- Roman Urdu topic notes and computed per-step explanations, including actual before/after weights. The original reference audio is playable. Newly generated Priti narration assets are prepared, but live speech playback integration remains unfinished under `experiments/audio/`.
+- Roman Urdu topic notes, natural Priti section narration and event-selected spoken correct/wrong explanations during guided simulation. Actual before/after values appear live on the board. Full arbitrary-number speech remains an unfinished experiment under `experiments/audio/`.
 - Student edits through the same model port as autopilot; predictions and retraining on the changed state.
 - Urdu text and RTL layout with unmirrored canvas, bundled Nunito and Noto Nastaliq Urdu.
 - FastAPI scaffold, exact model comparison tools, scene schema, content/style checks, tests, GitHub CI, Tauri source and Windows release workflow.

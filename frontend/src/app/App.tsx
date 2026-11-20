@@ -19,6 +19,7 @@ import { useLesson } from "./store";
 import { Classroom } from "./Classroom";
 import { VoiceLesson } from "./VoiceLesson";
 import { explainRomanStep, romanDialogue } from "./roman-urdu";
+import { lessonAudio, sayClips, sayDurations } from "./lesson-audio";
 import type { Weights, Label } from "../engine/types";
 declare global {
   interface Window {
@@ -29,6 +30,12 @@ declare global {
         performance: ReturnType<Runtime["world"]["performance"]>;
         updates: number;
         status: string;
+        voice: {
+          playing: boolean;
+          currentTime: number;
+          volume: number;
+          muted: boolean;
+        };
       };
     };
   }
@@ -38,6 +45,7 @@ export function App() {
     state = useLesson(),
     host = useRef<HTMLDivElement>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const liveAudio = useRef<HTMLAudioElement | null>(null);
   const [explainSteps, setExplainSteps] = useState(true);
   const [controlTab, setControlTab] = useState<
     "weights" | "examples" | "test" | "explain"
@@ -68,6 +76,12 @@ export function App() {
             performance: r.world.performance(),
             updates: useLesson.getState().updates,
             status: useLesson.getState().director.status,
+            voice: {
+              playing: !!liveAudio.current && !liveAudio.current.paused,
+              currentTime: liveAudio.current?.currentTime ?? 0,
+              volume: liveAudio.current?.volume ?? 0,
+              muted: liveAudio.current?.muted ?? true,
+            },
           }),
         };
       })
@@ -90,6 +104,61 @@ export function App() {
   useEffect(() => {
     if (!runtime) return;
     runtime.director.explanationPacing = explainSteps;
+    runtime.director.narrationDurations = sayDurations;
+  }, [runtime, explainSteps]);
+  useEffect(() => {
+    if (!runtime || !explainSteps) return;
+    const audio = new Audio();
+    liveAudio.current = audio;
+    audio.preservesPitch = true;
+    const play = (id: string) => {
+      const url = lessonAudio(id);
+      if (!url) return;
+      audio.src = url;
+      audio.playbackRate = runtime.director.clock.speed;
+      void audio
+        .play()
+        .catch(() =>
+          setMessage(
+            "Awaaz ke liye Play dobara dabayein aur tab ka sound on rakhein.",
+          ),
+        );
+    };
+    const onSay = ({ key }: { key: string }) => {
+      if (sayClips[key]) play(sayClips[key]);
+    };
+    const onStep = ({ error }: { error: number }) =>
+      play(error === 0 ? "live_correct" : "live_wrong");
+    const onControl = ({
+      status,
+      speed,
+    }: {
+      status: string;
+      speed: number;
+    }) => {
+      audio.playbackRate = speed;
+      if (status === "paused" || status === "idle" || status === "error")
+        audio.pause();
+      else if (
+        status === "running" &&
+        audio.src &&
+        audio.paused &&
+        !audio.ended &&
+        audio.currentTime > 0
+      )
+        void audio.play().catch(() => {});
+    };
+    runtime.bus.on("dialogue", onSay);
+    runtime.bus.on("weights_updated", onStep);
+    runtime.bus.on("director_state", onControl);
+    return () => {
+      audio.pause();
+      audio.removeAttribute("src");
+      liveAudio.current = null;
+      runtime.bus.off("dialogue", onSay);
+      runtime.bus.off("weights_updated", onStep);
+      runtime.bus.off("director_state", onControl);
+    };
   }, [runtime, explainSteps]);
   useEffect(() => {
     if (!runtime) return;
@@ -528,7 +597,13 @@ export function App() {
                 aria-labelledby="tab-explain"
                 hidden={controlTab !== "explain"}
               >
-                <VoiceLesson />
+                <VoiceLesson
+                  active={controlTab === "explain"}
+                  simulationRunning={playing}
+                  onListen={() => {
+                    if (playing) runtime?.director.pause();
+                  }}
+                />
               </div>
               <div
                 role="tabpanel"

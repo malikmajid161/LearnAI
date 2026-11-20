@@ -24,8 +24,8 @@ H-006 status: HeyGen connected. After the user delegated natural voice selection
 Priti - Composed & Direct was selected from the ACTIVE public catalog. One
 143.3-second synthesis and 30 aligned clips are prepared under the mango
 activity narration folder. The uploaded reference was not cloned or sent to
-HeyGen. Full live narration integration is unfinished and isolated under
-`experiments/audio/`; the production app plays only the labelled reference.
+HeyGen. Section narration and event-selected correct/wrong speech are now integrated.
+Exact arbitrary numeric speech is still unfinished under `experiments/audio/`.
 The original AAC is retained, with M4A and browser-compatible MP3 derivatives.
 Generated pronunciation has not been independently auditioned.
 
