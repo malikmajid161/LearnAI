@@ -52,24 +52,12 @@ export class Puppet extends Phaser.GameObjects.Container {
     if (character === "abbu" && scene.textures.exists("teacher-standing")) {
       this.standingTeacher = true;
       const texture = scene.textures.get("teacher-standing").getSourceImage();
-      const ratio = 470 / texture.height;
-      const body = scene.add
-        .image(0, -155, "teacher-standing")
-        .setScale(ratio)
-        .setCrop(330, 325, texture.width - 330, texture.height - 325);
-      const head = scene.add
-        .image(0, -155 - texture.height * 0.34 * ratio, "teacher-standing")
-        .setOrigin(0.5, 0.16)
-        .setScale(ratio)
-        .setCrop(0, 0, texture.width, 325);
-      this.layers.set("body", body);
-      this.layers.set("head", head);
-      const arm = scene.add
-        .image(-46, -289, "teacher-armL")
-        .setOrigin(0.5, 0.05);
-      this.layers.set("armL", arm);
-      this.add([body, arm, head]);
-      this.reachHand(x - 55, y - 90);
+      const portrait = scene.add
+        .image(0, 80, "teacher-standing")
+        .setOrigin(0.5, 1)
+        .setScale(470 / texture.height);
+      this.layers.set("body", portrait);
+      this.add(portrait);
       scene.add.existing(this);
       this.setDepth(4);
       return;
@@ -141,8 +129,9 @@ export class Puppet extends Phaser.GameObjects.Container {
     const wave = Math.sin(this.elapsed / (this.walking ? 110 : 650)),
       bob = this.walking ? Math.abs(wave) * 3 : wave * 1.4;
     if (this.standingTeacher) {
-      this.layers.get("body")!.y = -155 + bob * 0.3;
-      this.layers.get("head")!.angle = Math.sin(this.elapsed / 1400) * 0.7;
+      const portrait = this.layers.get("body")!;
+      portrait.setAngle(Math.sin(this.elapsed / 1800) * 0.25);
+      portrait.y = 80 + bob * 0.25;
       return;
     }
     if (this.photographic) {
@@ -170,8 +159,10 @@ export class Puppet extends Phaser.GameObjects.Container {
   pose() {
     return {
       expression: this.expression,
+      imageAngle: this.layers.get("body")!.angle,
+      renderedLayers: this.layers.size,
       elapsed: this.elapsed,
-      headAngle: this.layers.get("head")!.angle,
+      headAngle: this.layers.get("head")?.angle ?? 0,
       armAngle: this.layers.get("armL")?.angle ?? 0,
       walking: this.walking,
       hand: this.handPosition(),

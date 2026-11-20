@@ -365,66 +365,26 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
         startY = image.y,
         driver = { progress: 0 };
       const teacher = this.objects.get("abbu");
-      if (teacher instanceof Puppet) {
-        // Reach the real object's current position before attaching it to the hand.
-        await this.walk("abbu", startX + 65, 510, 450, signal);
-        const hand = teacher.handPosition();
-        await this.animate(
-          hand,
-          {
-            x: startX,
-            y: startY,
-            duration: 280,
-            ease: "Sine.easeInOut",
-            onUpdate: () => teacher.reachHand(hand.x, hand.y),
+      if (teacher instanceof Puppet)
+        await this.walk("abbu", 1020, 510, 180, signal);
+      await this.animate(
+        driver,
+        {
+          progress: 1,
+          duration: durationMs,
+          ease: "Sine.easeInOut",
+          onUpdate: () => {
+            const p = driver.progress;
+            image
+              .setPosition(
+                startX + (endX - startX) * p,
+                startY + (endY - startY) * p - Math.sin(p * Math.PI) * 95,
+              )
+              .setScale(1 - p * 0.6);
           },
-          signal,
-        );
-        teacher.hold(id);
-        const teacherX = teacher.x;
-        try {
-          await this.animate(
-            driver,
-            {
-              progress: 1,
-              duration: durationMs,
-              ease: "Sine.easeInOut",
-              onUpdate: () => {
-                const p = driver.progress;
-                teacher.x = teacherX + (endX + 65 - teacherX) * p;
-                teacher.reachHand(
-                  startX + (endX - startX) * p,
-                  startY + (endY - startY) * p - Math.sin(p * Math.PI) * 35,
-                );
-                const grip = teacher.handPosition();
-                image.setPosition(grip.x, grip.y).setScale(1 - p * 0.6);
-              },
-            },
-            signal,
-          );
-        } finally {
-          teacher.hold("");
-        }
-      } else {
-        await this.animate(
-          driver,
-          {
-            progress: 1,
-            duration: durationMs,
-            ease: "Sine.easeInOut",
-            onUpdate: () => {
-              const p = driver.progress;
-              image
-                .setPosition(
-                  startX + (endX - startX) * p,
-                  startY + (endY - startY) * p - Math.sin(p * Math.PI) * 95,
-                )
-                .setScale(1 - p * 0.6);
-            },
-          },
-          signal,
-        );
-      }
+        },
+        signal,
+      );
       image.destroy();
       const dot = this.add
         .circle(endX, endY, 9, mango.label ? 0x2b6b5b : 0xc97770)
@@ -434,17 +394,6 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
     }
     const teacher = this.objects.get("abbu");
     if (teacher instanceof Puppet) {
-      const hand = teacher.handPosition();
-      await this.animate(
-        hand,
-        {
-          x: teacher.x - 55,
-          y: teacher.y - 90,
-          duration: 300,
-          onUpdate: () => teacher.reachHand(hand.x, hand.y),
-        },
-        signal,
-      );
       await this.walk("abbu", 1060, 510, 500, signal);
     }
     this.predictionDot.setVisible(!!this.latestPrediction);

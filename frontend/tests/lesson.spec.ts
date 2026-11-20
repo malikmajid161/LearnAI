@@ -17,8 +17,8 @@ test("engine animates parts, learns, pauses, edits the real model and supports U
   const animated = await page.evaluate(() =>
     window.__learnaiDiagnostics!.read(),
   );
-  expect(animated.motion.abbu.headAngle).not.toEqual(
-    initial.motion.abbu.headAngle,
+  expect(animated.motion.abbu.imageAngle).not.toEqual(
+    initial.motion.abbu.imageAngle,
   );
   await page.getByLabel("Playback speed").selectOption("2");
   await page.getByTestId("play").click();

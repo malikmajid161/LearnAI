@@ -1,5 +1,9 @@
 # Live classroom update - 20 November 2026
 
+## Current renderer - latest user correction
+
+The user rejected visible cut-and-paste arm joints and requested the entire teacher image remain intact. The current teacher is ONE uncropped Phaser image with whole-image sway and small breathing movement. There are no separately rendered head, body or arm pieces in the current classroom teacher. The live model and board continue to work. Mangoes animate from the table to computed graph coordinates, but a natural hand pickup is NOT implemented in this whole-image version. The earlier pickup rig described below is superseded and retained only as development history; it must not be presented as current behavior. The browser regression checks that the teacher has exactly one rendered layer.
+
 The user's new references replace the flat cartoon style for this classroom view. The existing mandi dataset and real perceptron remain the teaching experiment. The user's original photos and MP4 files are retained under `content/reference/classroom/`; the MP4s are reference material, not the lesson or a substitute for computation.
 
 ## Implemented
