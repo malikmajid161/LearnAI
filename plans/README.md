@@ -29,6 +29,6 @@ Every spec header has `Status`, `Owner`, `Lock`, `Path`, `Contracts used`. No tw
 | S-access-01 | Accounts: teacher account, class code, student registration and login (deferred, Phase S) | Khuzaima | D9, D24 |
 | S-student-01 | Student dashboard (deferred, Phase S) | Khuzaima | S-access-01, progress |
 | S-teacher-01 | Teacher dashboard (deferred, Phase S) | Khuzaima | S-access-01, progress |
-| L1.1 | Lesson 1.1 AI around us (the pilot) | Majid | content decided first, then all P1 tasks above |
+| L1.1 | Lesson 1.1 AI around us (the pilot): two tasks, `L1.1-scene` and `L1.1-activity` | Majid (scene), Khuzaima (activity) | content decided first, then all P1 tasks above |
 
 The content of Lesson 1.1 is decided first, together with the owners, before its spec is written. Then the lesson spec drives which platform pieces must exist.

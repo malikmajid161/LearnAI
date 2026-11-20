@@ -1,6 +1,6 @@
 # Result template
 
-Copy to `RESULT.md` next to the spec. Written by the Builder. Never edit the spec or the acceptance tests.
+Copy to `RESULT.scene.md` (Majid's Builder) or `RESULT.activity.md` (Khuzaima's Builder) next to the spec. Written by the Builder. Never edit the spec or the acceptance tests.
 
 ```
 # Result: <task id>

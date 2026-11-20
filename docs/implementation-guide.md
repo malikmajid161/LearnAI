@@ -54,7 +54,7 @@ A lesson is mostly data plus a few widgets. For lesson `x.y`, in this order:
 7. **Validate.** Run the contract validation command. Fix every error.
 8. **Tests.** Make the acceptance tests pass. Add your own unit tests inside your path.
 9. **Run it.** Play the lesson start to finish in both languages. Fix what you see.
-10. **Report.** Fill `RESULT.md` (template in `docs/templates/lesson-result.md`) with real output, then push and open the pull request.
+10. **Report.** Fill your result file (`RESULT.scene.md` or `RESULT.activity.md`, template in `docs/templates/lesson-result.md`) with real output, then push and open the pull request.
 
 ### Shape of the data (illustrative, from the contracts)
 
@@ -94,7 +94,7 @@ Field names come from the contracts. The values are always the spec's, never you
 
 ## 8. Tests
 
-- Acceptance tests live in `tests/acceptance/` and belong to the Planner. Never edit them. If one looks wrong, write a `Test dispute` in `RESULT.md`.
+- Acceptance tests live in `tests/acceptance/` and belong to the Planner. Never edit them. If one looks wrong, write a `Test dispute` in your result file.
 - Unit tests live next to the code, inside your path.
 - A task is done only when the new acceptance tests pass, the module's full suite passes and contract validation passes.
 - Never write that something passed unless it ran. Paste the real output.
@@ -103,7 +103,7 @@ Field names come from the contracts. The values are always the spec's, never you
 
 - Branch `build/<task-id>` from the latest `main`.
 - Small commits starting with the task id: `L1.1: add scene file`.
-- Push when the task is `built`. Open a pull request with the spec link and `RESULT.md` summary. Do not merge.
+- Push when the task is `built`. Open a pull request with the spec link and your result file's summary. Do not merge.
 - The pull request has: what changed, commands run with real output, anything not done, and the 1-3 committee questions with answers.
 - Never push to `main`. Never edit another owner's path or a locked path.
 

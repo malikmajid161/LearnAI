@@ -3,19 +3,26 @@
 | Field | Value |
 |---|---|
 | Chapter | 9 Generative AI and prompt engineering |
-| Owner | Majid |
-| Status | planned |
-| Lock | none |
+| Lesson status | planned |
 | Spec | not written |
-| Build branch | none |
-| Last update | 2026-11-20 |
+| Last update | 2026-11-21 |
 
-Statuses in order: `planned`, `spec-draft`, `spec-approved`, `building`, `built`, `manual-tested`, `ai-tested`, `finalized`. A lesson can also be `blocked` (write the reason below).
+## Parts
 
-Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the lock holder edits this folder.
+Each member edits only his own row. The lesson is one unit for testing and finalizing.
 
-This folder has no lesson content yet. Content is decided with the owner first, then written into `SPEC.md` by the Planner. See `docs/workflow.md`.
+| Part | Owner | Paths | Status | Lock | Build branch |
+|---|---|---|---|---|---|
+| scene | Majid | `scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json` | planned | none | none |
+| activity | Khuzaima | `widgets/` (with its own `strings.json`) | planned | none | none |
+
+Part statuses in order: `planned`, `spec-draft`, `spec-approved`, `building`, `built`. The lesson then goes `manual-tested`, `ai-tested`, `finalized` as a whole, after both parts are `built`. A part or the lesson can also be `blocked` (write the reason below).
+
+Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder edits the paths of that part.
+
+This folder has no lesson content yet. Content is decided with both owners first, then written into `SPEC.md` by the Planner. See `docs/workflow.md`.
 
 ## Log
 
 - 2026-11-20: folder created. No content.
+- 2026-11-21: split into a scene part (Majid) and an activity part (Khuzaima).

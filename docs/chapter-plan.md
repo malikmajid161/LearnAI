@@ -2,7 +2,7 @@
 
 Status `[PROPOSED]`. It plans the ten chapters at chapter level: goal, concepts, what each lesson is about, how it is made interactive, and what real computation sits behind it. **It contains no lesson content.** Each lesson's actual content is decided with its owner, then written into that lesson's `SPEC.md` (see `workflow.md`). The first one decided is Lesson 1.1.
 
-Owners follow `ownership.md`. Concept ids are proposed names; the real list is `contracts/concepts.json`, written in Phase 1.
+In every chapter, Majid builds the scene part and Khuzaima the activity part of each lesson (`ownership.md`). Concept ids are proposed names; the real list is `contracts/concepts.json`, written in Phase 1.
 
 ## 1. The thread through the course
 
@@ -34,7 +34,7 @@ A check script (Phase 1) fails if a lesson builds on a concept that no earlier l
 
 Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at the end (rules: D7). Every chapter is "done" when all its lessons are finalized, its chapter quiz is built and passes its acceptance tests, and the concept-link check passes.
 
-### Chapter 1: What is AI? (Majid)
+### Chapter 1: What is AI?
 
 - **Goal:** the student can spot AI in daily life and tell it from ordinary software.
 - **1.1 AI around us:** where AI already is in a student's day, and where it is not.
@@ -44,7 +44,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Widgets:** sort board, rule-versus-learned panel.
 - **Internet:** none.
 
-### Chapter 2: Data, the fuel of AI (Khuzaima)
+### Chapter 2: Data, the fuel of AI
 
 - **Goal:** the student knows that AI learns from data, can name its kinds, and can see how bad data gives bad AI.
 - **2.1 Types of data:** numbers, text, images, sound and tables.
@@ -55,7 +55,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Widgets:** data table editor, labelling tool, bias lab.
 - **Internet:** none.
 
-### Chapter 3: How machines learn (Majid)
+### Chapter 3: How machines learn
 
 - **Goal:** the student understands learning from examples, why data is split for testing, and learning without answers.
 - **3.1 Learning from examples:** supervised learning, examples that come with the right answer.
@@ -67,7 +67,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Internet:** none.
 - **Note:** an example for 3.1 (a candidate is spam messages) is chosen when that lesson is specced.
 
-### Chapter 4: Training and evaluating models (Khuzaima)
+### Chapter 4: Training and evaluating models
 
 - **Goal:** the student can measure whether a model is good and read how it fails.
 - **4.1 Measuring accuracy:** what accuracy is and where it misleads.
@@ -78,7 +78,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Widgets:** metrics panel with confusion matrix, complexity slider with live curves.
 - **Internet:** none.
 
-### Chapter 5: Neural networks (Majid)
+### Chapter 5: Neural networks
 
 - **Goal:** the student can describe how a small neural network is built and how it learns.
 - **5.1 Neurons, layers and weights:** how inputs flow through weighted connections.
@@ -88,7 +88,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Widgets:** network playground, training monitor.
 - **Internet:** none.
 
-### Chapter 6: How computers see (Majid)
+### Chapter 6: How computers see
 
 - **Goal:** the student knows an image is numbers and has an idea of what a model looks at.
 - **6.1 Images as numbers:** pixels, brightness and colour as values.
@@ -101,17 +101,17 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 ### Chapter 7: Build an image classifier (joint)
 
 - **Goal:** the student builds, trains and tests a real image classifier of their own. This is the chain Dataset Builder, Training Workspace, predict.
-- **7.1 Prepare your dataset (Khuzaima):** collect, label, balance and split the student's own images.
-- **7.2 Train from scratch (Majid):** train a small model from nothing and watch it learn.
-- **7.3 Fine-tune a pre-trained model (Majid):** start from a model that already knows a lot and adapt it.
-- **7.4 Test and improve (Khuzaima):** try new images, read the errors, add data, retrain.
+- **7.1 Prepare your dataset:** collect, label, balance and split the student's own images.
+- **7.2 Train from scratch:** train a small model from nothing and watch it learn.
+- **7.3 Fine-tune a pre-trained model:** start from a model that already knows a lot and adapt it.
+- **7.4 Test and improve:** try new images, read the errors, add data, retrain.
 - **Interactive approach:** the student's own dataset drives everything; the same data is trained both ways and the two results are compared.
 - **Real computation:** real training (PyTorch, scikit-learn) with per-epoch loss and accuracy, and predictions with confidence.
 - **Widgets:** dataset builder, training monitor, prediction panel with confidence.
 - **Internet:** none. Pre-trained weights ship with the app.
 - **Joint rule:** changes to this chapter wait for the Chapter 7 integration test.
 
-### Chapter 8: Language AI and chatbots (Khuzaima)
+### Chapter 8: Language AI and chatbots
 
 - **Goal:** the student understands how text becomes numbers and how a chatbot picks its answer.
 - **8.1 How text models work:** words as pieces, text as numbers, predicting the next word.
@@ -121,7 +121,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Widgets:** tokenizer and next-word view, chatbot panel.
 - **Internet:** decided per lesson (D22). Default: none, with an optional online demo.
 
-### Chapter 9: Generative AI and prompt engineering (Majid)
+### Chapter 9: Generative AI and prompt engineering
 
 - **Goal:** the student understands how AI creates text and images, and writes better prompts.
 - **9.1 How generative AI works:** generating by learning patterns, and why results vary.
@@ -132,7 +132,7 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 - **Widgets:** prompt workshop.
 - **Internet:** likely for parts of 9.3 (D22), with an offline fallback so the lesson never fails.
 
-### Chapter 10: Responsible AI (Khuzaima)
+### Chapter 10: Responsible AI
 
 - **Goal:** the student can judge AI use: fairness, privacy and what is real.
 - **10.1 Bias and fairness:** how unfair results appear, shown with a model trained on skewed data.
@@ -176,10 +176,10 @@ A widget used by one lesson only lives in that lesson's folder. A widget used by
 ## 4. Build order
 
 1. **Pilot: Lesson 1.1.** It proves the player, stage, characters, one widget, the quiz and the local progress stub. Nothing else starts first.
-2. **Chapters 1 and 2 in parallel:** Majid builds 1.2, Khuzaima builds 2.1-2.3.
-3. **Chapters 3 and 4 in parallel.**
-4. **Chapters 5, 6 and 7:** Majid 5 and 6 and 7.2-7.3; Khuzaima 7.1 and 7.4.
-5. **Chapters 8, 9 and 10:** Khuzaima 8 and 10; Majid 9.
+2. **Chapters 1 and 2:** Lessons 1.2, 2.1, 2.2, 2.3. For every lesson Majid builds the scene part and Khuzaima the activity part, side by side.
+3. **Chapters 3 and 4**, the same way.
+4. **Chapters 5, 6 and 7**, the same way. Chapter 7 chains Khuzaima's Dataset Builder to Majid's Training Workspace, so its integration test must pass before either side merges.
+5. **Chapters 8, 9 and 10**, the same way.
 6. **Final Project Workspace** and the Tools Guide.
 
-One lesson at a time per member: it is finished, tested and locked before the next starts. Phases and exit rules are in `roadmap.md`.
+One lesson at a time: both parts are finished, tested together and locked before the next lesson starts. Phases and exit rules are in `roadmap.md`.

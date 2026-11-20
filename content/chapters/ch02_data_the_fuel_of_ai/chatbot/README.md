@@ -7,4 +7,4 @@ Rules:
 - Student work and mistakes stay on the local machine and are never sent to a third-party service (`AGENTS.md` section 3).
 - The engine lives in `apps/progress` (Khuzaima). This folder holds content only. Local versus API is open decision D8.
 
-Owner: the chapter owner named in `CHAPTER.md`. Empty until a spec names it.
+Owner: Khuzaima (Progress and Guidance System). Empty until a spec names it.

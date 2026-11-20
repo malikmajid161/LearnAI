@@ -29,7 +29,7 @@ Exit: Slice 1 runs on a clean checkout with the network off. Lesson 1.1 is final
 
 ## Phase 2: Chapters 1 and 2, and the training chain
 
-- Majid: Lesson 1.2. Khuzaima: Lessons 2.1, 2.2, 2.3. In parallel, in separate folders.
+- Lessons 1.2, 2.1, 2.2 and 2.3. For every lesson Majid builds the scene part and Khuzaima the activity part, side by side.
 - **Slice 2:** a dataset goes through the Dataset Builder, the Training API in `scratch` mode, and `predict`. Built by Khuzaima (dataset) and Majid (training) against the contract stubs.
 - Reusable widgets discovered in Chapters 1-2 are promoted to `widgets/sim`.
 
@@ -37,21 +37,21 @@ Exit: Chapters 1 and 2 finalized; Slice 2 works end to end.
 
 ## Phase 3: Chapters 3 and 4 (the core)
 
-- Majid: Chapter 3 (including 3.3, unsupervised). Khuzaima: Chapter 4.
+- Chapters 3 (including 3.3, unsupervised) and 4, both members on every lesson (scene part Majid, activity part Khuzaima).
 - Quiz levels and gating (D7) fully implemented and tested.
 
 Exit: Chapters 3 and 4 finalized; the full quiz and gating system works with the teacher unlock.
 
 ## Phase 4: Chapters 5, 6 and 7
 
-- Majid: Chapters 5, 6, and Lessons 7.2, 7.3. Khuzaima: Lessons 7.1, 7.4.
+- Chapters 5, 6 and 7, both members on every lesson. Chapter 7 uses Khuzaima's Dataset Builder and Majid's Training Workspace.
 - Fine-tune mode added to the training service. Chapter 7 integration test.
 
 Exit: Chapters 5, 6 and 7 finalized; the Chapter 7 chain (dataset to train to test, both modes) passes.
 
 ## Phase 5: Chapters 8, 9 and 10
 
-- Khuzaima: Chapters 8 and 10. Majid: Chapter 9.
+- Chapters 8, 9 and 10, both members on every lesson.
 - Chatbot and generation demos work offline or degrade gracefully (D8).
 
 Exit: all 27 lessons finalized.

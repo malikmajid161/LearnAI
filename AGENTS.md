@@ -19,7 +19,7 @@ Authoritative documents (read the ones that touch your task):
 | Chapters and lessons (no lesson content yet) | `docs/curriculum.md` |
 | Chapter-by-chapter plan | `docs/chapter-plan.md` |
 | How to implement (for Builders) | `docs/implementation-guide.md` |
-| Who owns what, lesson split | `docs/ownership.md` |
+| Who owns what, the two parts of every lesson | `docs/ownership.md` |
 | Lesson lifecycle, locks, git flow | `docs/workflow.md` |
 | Accounts, class codes, sync, both dashboards | `docs/access-and-dashboards.md` |
 | How a lesson looks and behaves | `docs/interaction-design.md` |
@@ -35,7 +35,7 @@ If a document and this file disagree, this file wins until the disagreement is f
 
 | Role | Who | What they do |
 |---|---|---|
-| Human owner | Majid, Khuzaima | Own their modules and lessons. Approve specs. Review and understand every merged line (viva). Decide open questions. |
+| Human owner | Majid, Khuzaima | Own their modules and their part of every lesson. Approve specs. Review and understand every merged line (viva). Decide open questions. |
 | Team lead | Majid | Does the initial planning: roadmap, chapter plan, first specs and the decisions to settle. The approval rules in sections 5 and 14 do not change: Khuzaima still approves specs for his paths, and both approve changes to this file. |
 | Builder | One AI coding agent per member (Majid's Builder, Khuzaima's Builder) | Implements an approved spec, runs the commands, reports honestly. Works only inside its member's paths and locked tasks. Implementation is done separately by each member. |
 | Planner | One shared role: both members use the same Planner, each in their own session, under the rules in this repo | Writes specs, acceptance tests, lesson scripts, reviews and error diagnoses. Never writes product code. |
@@ -161,7 +161,9 @@ The player emits the events listed in `docs/architecture.md` section 3 and publi
 | Teacher dashboard (deferred, Phase S) | Khuzaima | `apps/teacher` |
 | Student dashboard (deferred, Phase S) | Khuzaima | `apps/student` |
 | Final Project Workspace | Khuzaima | `apps/final-project` |
-| Lesson folders | the lesson owner in its `STATUS.md` | `content/chapters/**` |
+| Lesson scene part (`scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json`) and each chapter's `quiz/` | Majid | `content/chapters/**` |
+| Lesson activity part (`widgets/`) and each chapter's `activity/` and `chatbot/` | Khuzaima | `content/chapters/**` |
+| `CHAPTER.md`, `STATUS.md`, `SPEC.md`, `TEST.md` of a lesson | see sections 4B and 7 | `content/chapters/**` |
 | Specs, proposals, acceptance tests, docs | Planner writes, the module's owner approves | `plans/`, `tests/acceptance/`, `docs/` |
 | Contracts and shared constants | Both (pull request approved by both) | `contracts/` |
 | Root files (workspace config, lockfile, CI, `.env.example`) | Both | repo root |
@@ -170,11 +172,11 @@ Boundary rules:
 1. **Unlock state.** Quiz computes the score and emits `chapter_passed`. Progress stores unlock state, including teacher unlocks from the teacher dashboard. Quiz never writes it.
 2. **Scene-to-activity handoff** (passing settings to an activity and reporting completion) belongs to the player, so Majid.
 3. **Chapter 7 is joint.** It uses the Dataset Builder (Khuzaima) and the Training Workspace (Majid). Neither side merges a change that touches the Chapter 7 path until the Chapter 7 integration test passes.
-4. **Lesson-specific widgets** live in the lesson folder and belong to the lesson owner. A widget that two or more lessons need is promoted to `widgets/sim` by Khuzaima through a spec.
+4. **Lesson-specific widgets** live in the lesson's `widgets/` folder and belong to Khuzaima (the activity part). A widget that two or more lessons need is promoted to `widgets/sim` by him through a spec.
 5. **Database tables and migrations** live in the owning module's path. Shared tables are defined in `contracts/`.
 6. To change a path you do not own, open an issue titled `change-request: <path>: <what>` for its owner. Do not edit it.
 
-The lesson split between the two members is in `docs/ownership.md`.
+Every lesson has two parts: a scene part (Majid) and an activity part (Khuzaima). Section 4B says who does what; `docs/ownership.md` has the detail.
 
 ## 4A. Repository layout
 
@@ -190,14 +192,45 @@ ops/errors/                                             error reports and diagno
 content/chapters/chNN_name/                             10 chapters
     CHAPTER.md
     lessonNN_MM_name/                                   27 lessons
-        STATUS.md  SPEC.md  RESULT.md  TEST.md
-        scene.json  strings.json  quiz.json             created by the Builder at build time
-        audio/ur/  audio/en/  assets/  widgets/
+        STATUS.md  SPEC.md  TEST.md
+        RESULT.scene.md  RESULT.activity.md
+        scene.json  strings.json  quiz.json             scene part (Majid), created at build time
+        audio/ur/  audio/en/  assets/                   scene part (Majid)
+        widgets/                                        activity part (Khuzaima), with its own strings.json
     activity/  quiz/  chatbot/                          chapter-level material (see each README)
 content/final-project/                                  brief, rubric, templates (not a chapter)
 ```
 
 Module folders hold only a README until an approved spec names the path. The lesson standard is in `docs/architecture.md` section 6.
+
+## 4B. Who does what, and working side by side
+
+Chapters are not split between the members. Both work in every chapter and every lesson, each on his own modules, so nobody waits for a chapter to be handed over.
+
+| Work in every chapter and lesson | Who |
+|---|---|
+| Scene: beats, narration in Urdu and English, character actions, audio, assets | Majid |
+| Lesson quiz questions and the chapter quiz bank | Majid |
+| Activity: the widgets and their logic (the hands-on part, x.y.4) | Khuzaima |
+| Chatbot knowledge for the chapter and the chapter-level activity material | Khuzaima |
+| Dataset Builder (Chapter 7 and the final project) | Khuzaima |
+| Real training and prediction (Chapters 7 and later, the Training API) | Majid |
+| Player, stage, characters, shell, language runtime | Majid |
+| Widget host, reusable widgets, progress, chatbot engine | Khuzaima |
+| Final Project Workspace | Khuzaima |
+| AI Applications and Tools Guide | Majid |
+| Lesson spec, the interface between the two parts, acceptance tests | Planner writes, both owners approve |
+
+**The interface between the two parts** is written in the lesson spec before anyone builds: the widget name, its props, its result shape, and the list of outcome ids the scene reacts to (section 3A). Each part is built against a stub of the other (`contracts/stubs/`), so neither waits. A stub is for development only: a lesson built on a stub cannot be finalized.
+
+**Working side by side**
+1. Each member works only in his own paths, on his own branch (`build/L1.1-scene`, `build/L1.1-activity`). Two people never edit the same file.
+2. Push your branch at least once a day, and rebase it on `main` daily.
+3. Test as you go. Before every push, run the module's tests and contract validation (`make test-<module>`, `make test-contracts`). Never push a red build.
+4. When one part is `built`, the other member plays it, so problems show early.
+5. `contracts/` and root files change only by a pull request that both approve. Tell the other member before you open one.
+6. If you need something from the other's part, use the stub or open a `change-request` (rule 6 above). Never edit it.
+7. Every Friday both members run the slice (`make slice`). A broken slice is fixed before any new feature starts.
 
 ## 5. The task loop
 
@@ -208,7 +241,7 @@ Every unit of work (a lesson, a module feature, a fix) follows the same loop. Th
 3. **Acceptance tests** (Planner), written before the build. The Builder may not edit them.
 4. **Lock** (the owner hands the task to the Builder): `Lock: builder:<owner>`, `Status: building`.
 5. **Build** (Builder), on branch `build/<task-id>`. Exactly what the spec says, nothing more.
-6. **Run** the exact commands in the spec. Write `RESULT.md` with real output.
+6. **Run** the exact commands in the spec. Write your result file (`RESULT.md` for a platform task, `RESULT.scene.md` or `RESULT.activity.md` for a lesson part) with real output.
 7. **Push and pull request** (Builder). The Builder never merges.
 8. **Manual test** (the owner, in both languages), recorded in `TEST.md`.
 9. **Independent AI test** (a fresh AI session that did not build it), recorded in `TEST.md`.
@@ -216,11 +249,13 @@ Every unit of work (a lesson, a module feature, a fix) follows the same loop. Th
 
 Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`, `built`, `manual-tested`, `ai-tested`, `finalized`. A task can also be `blocked` (with the reason written in `STATUS.md`).
 
+**Two parts per lesson.** A lesson has a scene part (Majid) and an activity part (Khuzaima). Each part is its own task with its own status, lock, branch (`build/L1.1-scene`, `build/L1.1-activity`) and result file, and the two parts are built at the same time. Parts go up to `built` separately. The lesson goes `manual-tested`, `ai-tested` and `finalized` only as a whole, after both parts are `built`: both owners test it and both finalize it.
+
 ## 6. Rules for Builders
 
 **Before you start**
 - Read this file, `docs/implementation-guide.md` and the task's `SPEC.md`. The spec must be `spec-approved`.
-- Read `STATUS.md`. If `Lock` is not `builder:<your member>`, stop. You do not have the task.
+- Read `STATUS.md`. If the `Lock` of your part is not `builder:<your member>`, stop. You do not have the task.
 - Start from the latest `main`.
 
 **While you work**
@@ -231,12 +266,12 @@ Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`,
 - Commit small and often, with messages like `L1.1: add timeline player`.
 
 **If something is unclear, wrong, or missing**
-- Stop. Write a `Question:` in `RESULT.md` and ask your human owner in the chat. Do not guess, and do not work around it.
-- If an acceptance test looks wrong, do not change it. Write a `Test dispute:` in `RESULT.md`.
+- Stop. Write a `Question:` in your result file and ask your human owner in the chat. Do not guess, and do not work around it.
+- If an acceptance test looks wrong, do not change it. Write a `Test dispute:` in your result file.
 
 **When you finish**
-- Run the commands from the spec. Paste the real, unedited output into `RESULT.md`.
-- Add to `RESULT.md`: what you built in plain words, which files you touched, what you did not do, and 1-3 questions a strict committee might ask about it, with short answers.
+- Run the commands from the spec. Paste the real, unedited output into your result file.
+- Add to your result file: what you built in plain words, which files you touched, what you did not do, and 1-3 questions a strict committee might ask about it, with short answers.
 - Push `build/<task-id>` and open a pull request. Do not merge it.
 
 **When a command fails**
@@ -244,7 +279,7 @@ Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`,
 
 ## 7. Locks
 
-- `STATUS.md` has `Lock: none | planner | builder:<member> | finalized`. Only the holder edits that folder. A handoff is a commit that changes `Lock`.
+- `STATUS.md` has a `Lock` for each lesson part: `none | planner | builder:<member> | finalized`. Only the holder edits the paths of that part. A handoff is a commit that changes `Lock`.
 - No two open tasks may name the same path.
 - A lock with no commits for 48 hours is reassigned by the human owner.
 - A `finalized` folder is closed. To change it, the owner opens a change request, which temporarily moves the lock back to a Builder, and the lesson goes through the test steps again.
@@ -253,7 +288,7 @@ Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`,
 
 - `main` is protected. Nobody pushes to it. Every change is a pull request that the human owner of the path approves, and a red CI cannot merge.
 - Branches: `plan/<id>` (Planner), `build/<id>` (Builder). One branch per task. Small pull requests, squash-merged.
-- A lesson is pushed as one pull request when it reaches `built`, and merged only at `finalized`.
+- Each lesson part is pushed as its own pull request when it reaches `built`. The pull requests of a lesson are merged together at `finalized`, and each owner approves the pull request for his own part.
 - Rebase only your own branch, and do it daily.
 - Never commit secrets. Keep `.env.example` current. API keys stay server-side.
 - Do not name AI tools or assistants in code, commit messages or docs. Use the roles (Builder, Planner).

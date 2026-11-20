@@ -117,15 +117,16 @@ tests/acceptance/       written by the Planner
 
 ```
 content/chapters/chNN_name/lessonNN_MM_name/
-  STATUS.md      status, lock, owner, log
-  SPEC.md        written by the Planner, approved by the owner
-  RESULT.md      written by the Builder
+  STATUS.md      status and lock of each part, log
+  SPEC.md        written by the Planner, approved by both owners
+  RESULT.scene.md     written by the Builder of the scene part (Majid)
+  RESULT.activity.md  written by the Builder of the activity part (Khuzaima)
   TEST.md        manual test and independent AI test records
   scene.json     the beats
   strings.json   every visible string, with en and ur
   audio/ur/  audio/en/    narration files (ASCII names)
   assets/        art specific to this lesson
-  widgets/       widgets used only by this lesson
+  widgets/       widgets used only by this lesson (Khuzaima), with their own strings.json
   quiz.json      the lesson's quiz questions
 ```
 

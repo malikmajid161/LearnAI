@@ -7,7 +7,7 @@ Status `[PROPOSED]`. It needs both members' approval (decision D5, D19). The mod
 1. **One owner per path.** Two people never edit the same folder.
 2. **Each member has a Builder.** A Builder works only for its own member, only inside that member's paths and locked tasks.
 3. **The hard engine work is spread.** Majid has the player, stage, training and quiz. Khuzaima has the widget engine, dataset builder, progress, access and both dashboards.
-4. **Lessons are split so the two members can build in parallel** after the pilot, without touching each other's folders.
+4. **Every chapter involves both members.** Chapters are not split between them. Each lesson has a scene part (Majid) and an activity part (Khuzaima), built at the same time in separate paths.
 
 ## The eight modules of the submitted proposal
 
@@ -38,41 +38,39 @@ Everything below this table (stage, shell, access, sync, dashboards) is added su
 | AI Training and Testing Workspace | Student dashboard |
 | | Final Project Workspace |
 
-Khuzaima also owns Sync (the local data store and sync to the server, `services/sync`), added because the app is offline-first with a server. Khuzaima has more modules but several are small once the contracts exist (the dashboards and access service are mostly forms and tables). Majid's modules include the two hardest pieces: the timeline player with rigged characters, and real training. If this feels unbalanced after Phase 1, the lesson split below is the lever that rebalances it.
+Khuzaima also owns Sync (the local data store and sync to the server, `services/sync`), added because the app is offline-first with a server. Khuzaima has more modules but several are small once the contracts exist (the dashboards and access service are mostly forms and tables). Majid's modules include the two hardest pieces: the timeline player with rigged characters, and real training. If this feels unbalanced after Phase 1, the parts of each lesson are the lever that rebalances it.
 
-## Lesson split `[PROPOSED]`
+## Every chapter, both members `[PROPOSED]`
 
-Counts: Majid 14 lessons, Khuzaima 13.
+Set by Majid on 2026-11-21: chapters are the same for both members. In every chapter and lesson both work, each on the modules he owns. The one-page version is `AGENTS.md` section 4B.
 
-| Chapter | Lessons | Owner |
+| Part of a lesson | Owner | What it is | Paths |
+|---|---|---|---|
+| Scene | Majid | The live scene: beats, narration (example, simple, technical), characters and their actions, audio, the lesson's quiz questions | `scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json` |
+| Activity | Khuzaima | The hands-on activity (x.y.4) and its widgets | `widgets/` with its own `strings.json` |
+
+| Chapter-level folder | Owner | What it is |
 |---|---|---|
-| 1 What is AI? | 1.1, 1.2 | Majid (1.1 is the pilot) |
-| 2 Data | 2.1, 2.2, 2.3 | Khuzaima |
-| 3 How machines learn | 3.1, 3.2, 3.3 | Majid |
-| 4 Training and evaluating | 4.1, 4.2, 4.3 | Khuzaima |
-| 5 Neural networks | 5.1, 5.2 | Majid |
-| 6 How computers see | 6.1, 6.2 | Majid |
-| 7 Build an image classifier | 7.1, 7.4 | Khuzaima (Dataset Builder side) |
-| 7 Build an image classifier | 7.2, 7.3 | Majid (Training side) |
-| 8 Language AI | 8.1, 8.2 | Khuzaima |
-| 9 Generative AI | 9.1, 9.2, 9.3 | Majid |
-| 10 Responsible AI | 10.1, 10.2, 10.3 | Khuzaima |
+| `quiz/` | Majid | The chapter quiz bank (`x.Q`) |
+| `activity/` | Khuzaima | Chapter-level activity material |
+| `chatbot/` | Khuzaima | Knowledge the chatbot retrieves from |
 
-Why this split:
-- Chapters 2, 4 and 10 are about data, evaluation and ethics. They sit close to the Dataset Builder, simulations and progress, which Khuzaima owns.
-- Chapters 3, 5, 6 and 9 are about models and how they work. They sit close to the training service and the player, which Majid owns.
-- Chapter 7 is joint because it chains the Dataset Builder to the Training Workspace.
-- While both members build in parallel, chapters go in order: Majid's Chapter 1 and Khuzaima's Chapter 2 run at the same time, then Chapters 3 and 4, and so on.
+Chapter 7 chains Khuzaima's Dataset Builder to Majid's Training Workspace, so the Chapter 7 integration test must pass before either side merges (boundary ruling 3).
 
-The `Owner` field in each lesson's `STATUS.md` must match this table. If the table changes, update both in one pull request.
+## How the two parts fit together
+
+- **The interface** is written in the lesson spec before anything is built: widget name, props, result shape, and the outcome ids the scene reacts to. Both owners approve it.
+- **Both parts are built at the same time.** Each Builder works against a stub of the other part (`contracts/stubs/`). A stub is for development only; a lesson built on a stub cannot be finalized.
+- **Each part has its own** status and lock row in `STATUS.md`, its own branch (`build/L1.1-scene`, `build/L1.1-activity`), its own result file and its own pull request. The two pull requests are merged together when the lesson is `finalized`.
+- **Testing is joint.** When both parts are `built`, both owners play the whole lesson in Urdu and English, and then a fresh AI session tests it. Both finalize.
+- **Strings.** Scene strings are in `strings.json` (ids like `1.1.2.n`). Widget strings are in `widgets/strings.json` (ids like `1.1.4.w.<key>`). Both have `en` and `ur`.
 
 ## Who builds what, in practice
 
-- **A lesson's folder** (`scene.json`, strings, audio, assets, quiz, lesson-only widgets) is built by the lesson owner's Builder.
-- **A reusable widget** (needed by two or more lessons, for example a drag-to-sort board) is built by Khuzaima's Builder in `widgets/sim`, from a spec. If Majid's lesson needs a widget that does not exist, he opens a `change-request` for it. The widget catalogue is planned in Phase 1 so lessons are not blocked later.
-- **A player or stage change** needed by one of Khuzaima's lessons is a `change-request` to Majid.
-- **Quiz questions** for a lesson are written in the lesson folder (`quiz.json`) by the lesson owner. The Quiz module (Majid) renders and scores them.
-- **Progress, access, dashboards** are only touched by Khuzaima's Builder.
+- **A reusable widget** (needed by two or more lessons) is promoted to `widgets/sim` by Khuzaima through a spec. A widget used by one lesson stays in that lesson's `widgets/` folder.
+- **A player or stage change** that the activity part needs is a `change-request` to Majid. **A widget change** that the scene part needs is a `change-request` to Khuzaima.
+- **Quiz questions** for a lesson are written in `quiz.json` by Majid's Builder. The Quiz module (Majid) renders and scores them.
+- **Progress, access, dashboards and the chatbot engine** are only touched by Khuzaima's Builder. **Training** is only touched by Majid's Builder.
 
 ## Change requests
 
@@ -87,5 +85,5 @@ Majid is the team lead and does the initial planning. The Planner is one shared 
 1. Quiz computes the score and emits `chapter_passed`. Progress stores unlock state, including teacher unlocks. Quiz never writes it.
 2. Scene-to-activity handoff belongs to the player.
 3. Chapter 7 changes wait for the Chapter 7 integration test.
-4. Lesson-specific widgets belong to the lesson owner; promoted widgets belong to Khuzaima.
+4. Lesson-specific widgets and promoted widgets both belong to Khuzaima.
 5. Database tables and migrations live in the owning module's path. Shared tables are in `contracts/`.

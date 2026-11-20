@@ -9,7 +9,7 @@ Nothing is "done" because it was written. It is done when it was tested, the evi
 | Acceptance tests | Planner (before the build) | Builder, CI | Every task. The Builder may not edit them |
 | Unit tests | Builder (inside its own path) | Builder, CI | Every task |
 | Contract validation | CI | CI | Every pull request: every scene file and quiz bank against its schema, string completeness, concept map |
-| Manual test | The owner | The owner | After `built`, in Urdu and English |
+| Manual test | Both owners (each also plays the other's part) | Both owners | After both parts are `built`, in Urdu and English |
 | Independent AI test | A fresh AI session that did not build it | That session | After the manual test |
 | Peer play | The other member plays the lesson | The other member | Before finalizing `[PROPOSED]` |
 
@@ -18,7 +18,7 @@ A task is not done until the new acceptance tests pass, the module's full suite 
 ## 2. Acceptance tests
 
 - The Planner writes them from the spec, **before** any code exists, so tests cannot be bent to fit the code.
-- If a test looks wrong, the Builder files a `Test dispute` in `RESULT.md`. The Planner or the owner rules on it.
+- If a test looks wrong, the Builder files a `Test dispute` in his result file. The Planner or the owner rules on it.
 - Every lesson has acceptance tests for these things at least: the scene file validates; every string id has `ur` and `en`; every concept is in the concept map; the activity returns a result in the widget contract; the real model's output is used and matches a reference; the quiz scores and shows an explanation for each wrong answer.
 
 ## 3. Manual test checklist (for a lesson)

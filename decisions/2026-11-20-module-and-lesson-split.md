@@ -1,7 +1,7 @@
 # Module and lesson split between Majid and Khuzaima
 
 Date: 2026-11-20
-Status: unconfirmed
+Status: unconfirmed (the lesson split is superseded by `2026-11-21-split-by-module-every-chapter.md`)
 Proposed by: Planner
 Confirmed by: (both members pending)
 Open question id: D5, D19

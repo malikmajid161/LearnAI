@@ -6,10 +6,10 @@ Copy to `content/chapters/<chapter>/<lesson>/SPEC.md`. Written by the Planner. T
 # Lesson <x.y>: <title>
 
 Status: spec-draft | spec-approved
-Owner: <member>
+Owners: scene part Majid, activity part Khuzaima
 Lock: planner
-Task id: L<x.y>
-Branch: build/L<x.y>
+Task ids: L<x.y>-scene, L<x.y>-activity
+Branches: build/L<x.y>-scene, build/L<x.y>-activity
 Internet use: none | optional | required (and what for)
 
 ## 1. Goal
@@ -36,7 +36,9 @@ The real-world situation and the one question the lesson answers.
 - Hint points for the chatbot:
 - Reactions (what the narration says for each outcome):
 
-## 6. Widgets
+## 6. Widgets and the interface between the two parts
+The interface is approved by both owners before either part is built: widget name, props, result shape, and the outcome ids the scene reacts to. Each part is built against a stub of the other.
+
 | Widget | New / reuse | Lives in | Props | Result shape |
 |---|---|---|---|---|
 
