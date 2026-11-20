@@ -22,7 +22,7 @@ Two competing rule files existed: one written by the Builder on `main` and one w
 ## Consequences
 
 - Both members must approve the pull request that contains it (it takes effect then).
-- The product rules from the earlier file that are kept: outcomes are computed, no video lessons, same function for autopilot and student, offline first, target hardware, explain your work.
+- The product rules from the earlier file that are kept: outcomes are computed, no video lessons, same function for autopilot and student, target hardware, explain your work.
 - Rules not carried over: the Phaser stack, the six-chapter list, the handoff-request format for images and voices. They belong in specs if they return.
 
 ## Tell the supervisor? no

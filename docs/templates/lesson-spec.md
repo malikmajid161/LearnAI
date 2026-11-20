@@ -10,6 +10,7 @@ Owner: <member>
 Lock: planner
 Task id: L<x.y>
 Branch: build/L<x.y>
+Internet use: none | optional | required (and what for)
 
 ## 1. Goal
 One sentence: after this lesson the student can ... (observable).

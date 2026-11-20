@@ -7,7 +7,7 @@ Copy to `TEST.md` next to the spec. The owner fills the manual section; a fresh 
 
 ## Manual test (owner)
 Date: 
-Machine: (model, CPU, RAM, offline yes/no)
+Machine: (model, CPU, RAM, internet yes/no)
 Languages tested: English [ ]  Urdu [ ]
 
 | # | Check (from docs/testing.md section 3) | English | Urdu | Notes |
@@ -20,7 +20,7 @@ Languages tested: English [ ]  Urdu [ ]
 | 6 | Quiz scoring and 70% gate | | | |
 | 7 | RTL, readable Urdu, stage not mirrored | | | |
 | 8 | No hardcoded text, no console errors | | | |
-| 9 | Works offline | | | |
+| 9 | Internet behaviour matches the spec | | | |
 | 10 | Smooth on the lab machine profile | | | |
 | 11 | Progress shown on both dashboards | | | |
 

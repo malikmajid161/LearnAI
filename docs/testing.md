@@ -33,7 +33,7 @@ The owner runs it in **both** languages and ticks each line in `TEST.md`.
 6. The quiz scores correctly. Below 70% it does not unlock. At or above 70% it does. Every wrong answer shows its explanation.
 7. Urdu is right-to-left, readable, and correct. English reads well. The stage is not mirrored.
 8. No hardcoded text, no console errors or warnings.
-9. It works with the internet off.
+9. It behaves as its spec says about the internet: a lesson marked `none` does not need it; a lesson marked `required` shows a clear message when the link is down.
 10. It stays smooth on the lab machine profile (Intel i3, 4 GB RAM). Note the machine and the frame behaviour you saw.
 11. Progress is recorded: the student dashboard shows the lesson and the teacher dashboard shows the result.
 
@@ -60,7 +60,7 @@ Then `Status: finalized` and `Lock: finalized`, and the pull request is merged.
 
 ## 6. Performance and environment
 
-- Target machine: Intel i3, 4 GB RAM, no GPU, Windows 10, offline. This is a real constraint, not a preference.
+- Target machine: Intel i3, 4 GB RAM, no GPU, Windows 10, connected to the server. This is a real constraint, not a preference.
 - Until a lab-class PC is available, record what the test machine was. A result on a stronger machine is noted as such and not claimed for the lab.
 - Training is limited to small models and few epochs (decision D2).
 

@@ -24,7 +24,7 @@ A lesson is one continuous **Live Scene**. Narration, character movement and on-
         |                   |                |                                                   |
         |                   |                +--> training service (real training, predict)     |
         |                   +--> quiz --chapter_passed--> progress (stores unlocks)              |
-        +-----------------------------------------> access service (codes, classes, students)  |
+        +-----------------------------------------> access service (accounts, classes)  |
                 +-------------------------------------------------------------------------------+
 ```
 
@@ -59,7 +59,7 @@ Phase 1 turns these into schemas. This is the agreed shape.
 - `POST /jobs/{id}/predict` returns predictions with confidence.
 - Allowed models and setting ranges are decision D2.
 
-**Access records:** teacher, class (with join code), student `{studentId, name, classId, codeHash}`. See `access-and-dashboards.md`.
+**Access records (on the server):** teacher account, class with a class code hash, student account `{studentId, name, classId, passwordHash}`, and progress. See `access-and-dashboards.md`.
 
 Versioning: additive changes keep the version. A breaking change bumps `schema_version`, includes a short migration note and needs both members' approval. CI validates every scene file and quiz bank against its schema.
 
@@ -69,10 +69,10 @@ Versioning: additive changes keep the version. A breaking change bumps `schema_v
 |---|---|---|
 | Frontend | TypeScript, React, Vite | Both members' Builders handle it well; strict types catch contract errors |
 | Stage | SVG characters with named joints, driven by the timeline (decision D17) | Rigged characters need parts that move independently; SVG is light on an i3 with 4 GB |
-| Small in-browser AI | Hand-written perceptron and k-nearest-neighbours in TypeScript, in a Web Worker | Instant, offline, easy to explain at the viva |
+| Small in-browser AI | Hand-written perceptron and k-nearest-neighbours in TypeScript, in a Web Worker | Instant, no server round trip, easy to explain at the viva |
 | Real training | Python, FastAPI, PyTorch, scikit-learn | Fixed by the proposal |
-| Storage | SQLite | Zero setup for labs |
-| Packaging | Windows installer (Tauri or similar, decision D1) | Offline lab install |
+| Storage | A server database; SQLite for development (D21) | Accounts, progress and results live on the server |
+| Delivery | Web app served from the server, with an optional desktop shell around the same code (decision D23) | One codebase, one place to update |
 | Quality | ESLint, strict TypeScript, Vitest, pytest, Playwright, CI | Same commands for humans and AI |
 
 The earlier prototype used a game engine for the stage. The plan here prefers SVG because the characters must be rigged and replaceable. This is a recommendation, not a fact; D17 settles it after a small test.
@@ -95,7 +95,7 @@ apps/final-project      final project workspace                   (Khuzaima)
 widgets/sim             widget host and reusable widgets          (Khuzaima)
 widgets/dataset-builder dataset builder                           (Khuzaima)
 services/training       training and prediction API               (Majid)
-services/access         codes, classes, students                  (Khuzaima)
+services/access         accounts, class codes, login              (Khuzaima)
 content/chapters/       10 chapters, 27 lessons
 tests/acceptance/       written by the Planner
 ```
@@ -120,7 +120,7 @@ String ids look like `1.1.2.n` (lesson, beat, key). Audio files: `audio/<lang>/<
 
 ## 7. Constraints that shape everything
 
-- **Offline:** no run-time internet. Audio and pre-trained weights ship with the app.
+- **Server and internet:** the app needs the server. Lessons use the internet only where their spec says so (D22) and show a clear message if the link is down.
 - **Hardware:** Intel i3, 4 GB RAM, no GPU, Windows 10. Training uses small models and few epochs. The animation must stay smooth on this machine.
-- **Many students, one teacher:** a teacher dashboard needs data from many lab PCs. How that data travels offline is decision D15, and it is the biggest architectural open question (`risks.md`).
+- **Many students, one teacher:** all data is on one server, so the teacher dashboard sees the whole class. What runs on the server, and where, is decision D21 (`risks.md`).
 - **Minors:** see product rule 7 in `AGENTS.md`.

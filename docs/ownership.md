@@ -16,7 +16,7 @@ Status `[PROPOSED]`. It needs both members' approval (decision D5, D19). The mod
 | Visual Learning Engine (player, timeline, narration) | Activity and Simulation Engine (widget host, reusable widgets) |
 | Stage and characters (rigged characters, moves) | Dataset Builder |
 | App shell (routing, layout, language runtime, RTL) | Progress and Guidance System (progress, unlocks, bilingual chatbot) |
-| Quiz and Level System | Access (teacher code, class codes, student records) |
+| Quiz and Level System | Access (accounts, class codes, login) |
 | AI Applications and Tools Guide | Teacher dashboard |
 | AI Training and Testing Workspace | Student dashboard |
 | | Final Project Workspace |

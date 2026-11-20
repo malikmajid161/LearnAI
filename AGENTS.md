@@ -8,7 +8,7 @@ Readers: Majid, Khuzaima, their **Builders** (AI coding agents, one run by each 
 
 ## 1. The project in one paragraph
 
-LearnAI is an offline, bilingual (Urdu and English) interactive visual AI learning platform for Class 9-10 students with no coding background, built for school computer labs. It has 10 chapters and 27 lessons, then a Final Project Workspace (the students' final exam project). Every lesson is a live, narrated scene with characters that explains one idea and then hands control to the student for interactive and hands-on activities. Every AI result the student sees comes from real computation. Students join a class with a code set by their teacher. Students have a student dashboard; teachers have a teacher dashboard.
+LearnAI is a bilingual (Urdu and English) interactive visual AI learning platform for Class 9-10 students with no coding background, built for school computer labs. It has 10 chapters and 27 lessons, then a Final Project Workspace (the students' final exam project). Every lesson is a live, narrated scene with characters that explains one idea and then hands control to the student for interactive and hands-on activities. Every AI result the student sees comes from real computation. A teacher sets a class code; students register with it once, choosing their own ID and password, and then log in. Everything is stored on a server, and some later chapters use the internet. Students have a student dashboard; teachers have a teacher dashboard.
 
 Authoritative documents (read the ones that touch your task):
 
@@ -19,7 +19,7 @@ Authoritative documents (read the ones that touch your task):
 | Chapters and lessons (no lesson content yet) | `docs/curriculum.md` |
 | Who owns what, lesson split | `docs/ownership.md` |
 | Lesson lifecycle, locks, git flow | `docs/workflow.md` |
-| Codes, class join, both dashboards | `docs/access-and-dashboards.md` |
+| Accounts, class codes, the server, both dashboards | `docs/access-and-dashboards.md` |
 | How a lesson looks and behaves | `docs/interaction-design.md` |
 | Test levels and quality bar | `docs/testing.md` |
 | Phases and exit criteria | `docs/roadmap.md` |
@@ -44,11 +44,11 @@ Khuzaima's specs are also written by the Planner and approved by Khuzaima. He as
 1. **Actions are scripted, outcomes are computed.** A scene script never contains an AI answer. Predictions, training steps, accuracies and errors always come from the real model. Never fake an AI result in an animation.
 2. **A lesson is never a video file.** The scene is rendered live from state: `scene = f(state)`. Assets (images, audio, sounds) are allowed. Pre-rendered video lessons are not.
 3. **Autopilot and student use the same functions.** What a character does in the guided demonstration calls the same function the student's own action calls.
-4. **Offline first.** Fonts, audio, models and pre-trained weights ship with the app. Nothing needs the internet at run time. Anything that does must degrade gracefully.
+4. **Server and internet.** The app talks to one server for accounts, progress and results, through one API contract. A lesson uses the internet only where its spec says so, and then shows a clear message if the link is down instead of failing. What runs on the server is still open (D21).
 5. **Target hardware:** Intel i3, 4 GB RAM, no GPU, Windows 10. Everything must run there.
 6. **Bilingual.** Every user-visible string is a keyed id with both `ur` and `en`. No hardcoded text. Right-to-left layout must work. The stage and graphs are not mirrored.
-7. **Users are minors.** No email addresses, no passwords, no data beyond name, class and progress. Codes are stored hashed. A student sees only their own data; a teacher sees only their own classes. Student images and data never leave the local machine or school network and are never sent to a third-party API.
-8. **Progression.** Students go in order only. Only a teacher can unlock out of order (for one student or a whole class), and every teacher unlock is logged.
+7. **Users are minors.** No email addresses and no data beyond a name, a student ID, a password and progress. Passwords and codes are stored hashed, never in plain text. A student sees only their own data; a teacher sees only their own classes. Student data and images are never sent to a third-party service. Where the server is hosted needs a privacy check (D21).
+8. **Progression.** Students go in order only. Only a teacher can unlock out of order (for one student or for a whole class), and every teacher unlock is logged.
 9. **Concepts are connected.** Every lesson declares what it introduces and what it builds on, using ids from the concept map (`contracts/concepts.json`). Lessons never assume a concept that no earlier lesson introduced.
 10. **Never claim what was not done.** Do not say something was tested, run or verified unless it was, with the output to show for it.
 
@@ -65,7 +65,7 @@ Khuzaima's specs are also written by the Planner and approved by Khuzaima. He as
 | Activity and Simulation Engine: widget host and reusable widgets | Khuzaima | `widgets/sim` |
 | Dataset Builder | Khuzaima | `widgets/dataset-builder` |
 | Progress and Guidance System (incl. bilingual chatbot) | Khuzaima | `apps/progress` |
-| Access: teacher code, class codes, student records | Khuzaima | `services/access` |
+| Access: accounts, class codes, login | Khuzaima | `services/access` |
 | Teacher dashboard | Khuzaima | `apps/teacher` |
 | Student dashboard | Khuzaima | `apps/student` |
 | Final Project Workspace | Khuzaima | `apps/final-project` |
