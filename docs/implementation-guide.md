@@ -48,7 +48,7 @@ A lesson is mostly data plus a few widgets. For lesson `x.y`, in this order:
 1. **Strings first.** Create `strings.json`. Every id has `en` and `ur`.
 2. **Scene file.** Create `scene.json` from the beat table in the spec. One entry per beat, matching the contract in `architecture.md`.
 3. **Assets.** Add only what the spec lists: backgrounds, props, audio. Audio file names: `audio/<lang>/<beat>.mp3`.
-4. **Widgets.** Use an existing widget with the spec's `config`. A widget that only this lesson needs goes in the lesson's `widgets/` folder. Never copy a reusable widget into a lesson.
+4. **Widgets.** Use an existing widget with the spec's `config`. A widget that only this lesson needs is still written in `packages/widgets/sim/` like any other widget; its settings go in the lesson's `widget-config/` folder. Never copy a reusable widget into a lesson.
 5. **Real computation.** Wire each result to the model or function the spec names (section 7).
 6. **Quiz.** Create `quiz.json` from the spec's questions. Every wrong answer has an explanation.
 7. **Validate.** Run the contract validation command. Fix every error.

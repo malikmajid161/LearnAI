@@ -171,7 +171,7 @@ Not a chapter: no lessons, no quiz. The student chooses a small project and buil
 | Prompt workshop | 9.2 | 9.2, 9.3 |
 | Fairness lab, privacy chooser, fake-check board | 10.1 | 10.1-10.3 |
 
-A widget used by one lesson only lives in that lesson's folder. A widget used by two or more is promoted to `widgets/sim` by Khuzaima through a spec (`ownership.md`).
+A widget used by one lesson only lives in that lesson's folder. A widget used by two or more is promoted to `packages/widgets/sim` by Khuzaima through a spec (`ownership.md`).
 
 ## 4. Build order
 

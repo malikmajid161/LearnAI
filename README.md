@@ -20,14 +20,27 @@ The repository was reset to a clean slate. The previous prototype is kept on the
 ## Layout
 
 ```
-AGENTS.md              the contract
-docs/                  plan, rules, templates
-decisions/             one file per decision
-plans/                 specs and proposals
-contracts/             schemas, concept map, constants, stubs (both)
-apps/  widgets/  services/   one folder per module, each with a README naming its owner
-tests/acceptance/      written by the Planner
-ops/errors/            error reports and diagnoses
+.github/                CODEOWNERS (one owner per path), PR and issue templates, CI
+AGENTS.md  README.md  CONTRIBUTING.md  Makefile  .env.example  .gitignore  .editorconfig
+docs/  decisions/  plans/  plans/proposals/
+contracts/              schemas, concept map, constants, stubs         (both)
+apps/
+  desktop/              the app: routing, layout, language runtime     (Majid)
+packages/               one folder per module; code in src/, tests in tests/
+  player/  stage/       Visual Learning Engine                         (Majid)
+  quiz/                 Quiz and Level System                          (Majid)
+  tools-guide/          AI Applications and Tools Guide                (Majid)
+  progress/             Progress and Guidance System, chatbot          (Khuzaima)
+  final-project/        Final Project Workspace                        (Khuzaima)
+  widgets/sim/          Activity and Simulation Engine                 (Khuzaima)
+  widgets/dataset-builder/  Dataset Builder                            (Khuzaima)
+  teacher/  student/    dashboards, deferred (Phase S)                 (Khuzaima)
+services/
+  training/             AI Training and Testing Workspace (Python)     (Majid)
+  access/  sync/        accounts and sync, deferred (Phase S)          (Khuzaima)
+tools/                  repo scripts: layout check, contract checks    (both)
+tests/acceptance/       written by the Planner
+ops/errors/             error reports and diagnoses
 content/chapters/      10 chapters; each has its lessons, activity/, quiz/, chatbot/
 content/final-project/ the final exam project (brief, rubric, templates)
 ```

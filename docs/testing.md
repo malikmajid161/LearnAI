@@ -67,7 +67,7 @@ Then `Status: finalized` and `Lock: finalized`, and the pull request is merged.
 
 ## 7. Commands
 
-One command per job, the same for humans and AI: `make test-<module>`, `make test-contracts`, `make lint`, `make slice`. They do not exist yet. Task P0-02 creates them. Until then every spec lists the exact commands, and Builders use only those.
+One command per job, the same for humans and AI: `make test-<module>`, `make test-contracts`, `make lint`, `make slice`. Today only `make lint` (a layout check, `tools/check_layout.py`) is real and CI runs it; the test targets print "not set up yet" and fail until task P0-02 builds them. Until then every spec lists the exact commands, and Builders use only those.
 
 ## 8. Honesty rule
 

@@ -5,6 +5,6 @@
 Rules:
 - The chatbot is switched off during a quiz and never reveals quiz answers (`AGENTS.md` and the contract in `contracts/`).
 - Student work and mistakes stay on the local machine and are never sent to a third-party service (`AGENTS.md` section 3).
-- The engine lives in `apps/progress` (Khuzaima). This folder holds content only. Local versus API is open decision D8.
+- The engine lives in `packages/progress` (Khuzaima). This folder holds content only. Local versus API is open decision D8.
 
 Owner: Khuzaima (Progress and Guidance System). Empty until a spec names it.

@@ -2,7 +2,7 @@
 
 **DEFERRED (Phase S).** Decided on 2026-11-20: this is designed and built after the learning path works. Nothing here is built now. Until then the app uses a local progress stub behind the same Progress interface. This file records the direction so it is not lost.
 
-Status `[PROPOSED]`, corrected on 2026-11-20 from Majid's explanation. It is outside the submitted proposal, so it needs both members' approval (decisions D9, D14, D16, D21) and a note to the supervisor. Owner of all of it: Khuzaima (`services/access`, `apps/teacher`, `apps/student`, `apps/progress`).
+Status `[PROPOSED]`, corrected on 2026-11-20 from Majid's explanation. It is outside the submitted proposal, so it needs both members' approval (decisions D9, D14, D16, D21) and a note to the supervisor. Owner of all of it: Khuzaima (`services/access`, `packages/teacher`, `packages/student`, `packages/progress`).
 
 ## What Majid described (the facts this file is built on)
 
@@ -40,7 +40,7 @@ Rules:
 
 Questions for Majid (D9, D16): does the teacher also log in with an ID and password (proposed), and does the class code stay as the way into registration (proposed)?
 
-## 3. Student dashboard (`apps/student`)
+## 3. Student dashboard (`packages/student`)
 
 What a student sees:
 - A **chapter map**: each chapter is locked, open, or passed. Chapter 1 is always open. The next chapter opens when the student passes a chapter quiz (70%) or a teacher unlocks it.
@@ -53,7 +53,7 @@ What a student sees:
 
 What a student never sees: other students' data or any teacher control.
 
-## 4. Teacher dashboard (`apps/teacher`)
+## 4. Teacher dashboard (`packages/teacher`)
 
 What a teacher can do:
 - Log in with their own ID and password.
@@ -67,7 +67,7 @@ What a teacher never sees: another teacher's classes.
 
 ## 5. Where unlock state lives
 
-Progress (`apps/progress`) is the only writer of unlock state and stores the **set** of unlocked chapters per student, not a single "current chapter". The Quiz module emits `chapter_passed`; Progress turns it into `chapter_unlocked {via: sequence}`. A teacher unlock arrives from the teacher dashboard as `chapter_unlocked {via: teacher, scope: student|class, teacherId}`.
+Progress (`packages/progress`) is the only writer of unlock state and stores the **set** of unlocked chapters per student, not a single "current chapter". The Quiz module emits `chapter_passed`; Progress turns it into `chapter_unlocked {via: sequence}`. A teacher unlock arrives from the teacher dashboard as `chapter_unlocked {via: teacher, scope: student|class, teacherId}`.
 
 ## 6. Offline and sync (D21, D24)
 

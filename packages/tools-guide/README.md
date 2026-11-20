@@ -1,5 +1,6 @@
-# apps/tools-guide
+# packages/tools-guide
 
 - **Owner:** Majid
 - **What:** AI Applications and Tools Guide
+- **Inside (when built):** `README.md`, `src/` (code), `tests/`, `package.json`
 - **Status:** empty. No code until an approved spec names this path (`AGENTS.md` sections 4 and 5).

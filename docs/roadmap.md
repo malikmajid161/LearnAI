@@ -8,7 +8,7 @@ Goal: one set of rules, one structure, and the blocking decisions made.
 
 - Approve `AGENTS.md` (both members) and protect `main` on GitHub (D12).
 - Decide the blockers for Phase 1: D5 (split), D7 (quiz and gating), D10 (stack), D17 (stage tech and art style).
-- Create the tooling skeleton: workspace, CI, `make` commands, `.env.example` (task P0-02).
+- Finish the tooling (task P0-02): package workspace and lockfile, real `make test-*` targets, contract validation in CI. The skeleton (CODEOWNERS, layout check, templates) is already in.
 - Write the Phase 1 specs and the concept-map skeleton.
 
 Exit: both members approved the contract; blockers decided; CI runs on a pull request.
@@ -31,7 +31,7 @@ Exit: Slice 1 runs on a clean checkout with the network off. Lesson 1.1 is final
 
 - Lessons 1.2, 2.1, 2.2 and 2.3. For every lesson Majid builds the scene part and Khuzaima the activity part, side by side.
 - **Slice 2:** a dataset goes through the Dataset Builder, the Training API in `scratch` mode, and `predict`. Built by Khuzaima (dataset) and Majid (training) against the contract stubs.
-- Reusable widgets discovered in Chapters 1-2 are promoted to `widgets/sim`.
+- Reusable widgets discovered in Chapters 1-2 are promoted to `packages/widgets/sim`.
 
 Exit: Chapters 1 and 2 finalized; Slice 2 works end to end.
 

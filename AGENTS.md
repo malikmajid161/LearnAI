@@ -63,13 +63,13 @@ This is the contract between the player, stage, widgets, quiz, progress and the 
 
 | Part | Path | Does | Never does |
 |---|---|---|---|
-| Player | `apps/player` | Loads the scene file, runs the beat lifecycle and the clock, plays narration and captions, calls the stage, mounts widgets, handles the controls, hands over to the activity, emits progress events, publishes `lesson_context` | Draw characters, compute AI results, store progress, score quizzes |
-| Stage | `apps/stage` | Draws background, characters and objects from scene state, performs named moves | Know about lessons, language or AI |
-| Widget host and widgets | `widgets/sim`, lesson `widgets/` | Mount a widget, route its events, compute the response to student input from a real model | Read player state, navigate, write progress |
-| Language runtime | `apps/shell` | The only place that picks the language, text direction, font and string | Hold lesson content |
+| Player | `packages/player` | Loads the scene file, runs the beat lifecycle and the clock, plays narration and captions, calls the stage, mounts widgets, handles the controls, hands over to the activity, emits progress events, publishes `lesson_context` | Draw characters, compute AI results, store progress, score quizzes |
+| Stage | `packages/stage` | Draws background, characters and objects from scene state, performs named moves | Know about lessons, language or AI |
+| Widget host and widgets | `packages/widgets/sim`, lesson `widgets/` | Mount a widget, route its events, compute the response to student input from a real model | Read player state, navigate, write progress |
+| Language runtime | `apps/desktop` | The only place that picks the language, text direction, font and string | Hold lesson content |
 | Training service | `services/training` | Real training and prediction | Draw anything |
-| Quiz | `apps/quiz` | Shows questions, scores, shows the explanation for every wrong answer, emits `quiz_submitted` and `chapter_passed` | Write unlock state |
-| Progress | `apps/progress` | Stores events and unlock state (the only writer), runs the chatbot | Play lessons |
+| Quiz | `packages/quiz` | Shows questions, scores, shows the explanation for every wrong answer, emits `quiz_submitted` and `chapter_passed` | Write unlock state |
+| Progress | `packages/progress` | Stores events and unlock state (the only writer), runs the chatbot | Play lessons |
 
 ### The scene and the beat
 
@@ -147,22 +147,22 @@ The player emits the events listed in `docs/architecture.md` section 3 and publi
 
 | Module | Owner | Path |
 |---|---|---|
-| Visual Learning Engine: player, timeline, narration | Majid | `apps/player` |
-| Stage and characters: rigged characters, moves, backgrounds | Majid | `apps/stage` |
-| App shell: routing, layout, language runtime | Majid | `apps/shell` |
-| Quiz and Level System | Majid | `apps/quiz` |
-| AI Applications and Tools Guide | Majid | `apps/tools-guide` |
+| Visual Learning Engine: player, timeline, narration | Majid | `packages/player` |
+| Stage and characters: rigged characters, moves, backgrounds | Majid | `packages/stage` |
+| App shell: routing, layout, language runtime | Majid | `apps/desktop` |
+| Quiz and Level System | Majid | `packages/quiz` |
+| AI Applications and Tools Guide | Majid | `packages/tools-guide` |
 | AI Training and Testing Workspace | Majid | `services/training` |
-| Activity and Simulation Engine: widget host and reusable widgets | Khuzaima | `widgets/sim` |
-| Dataset Builder | Khuzaima | `widgets/dataset-builder` |
-| Progress and Guidance System (incl. bilingual chatbot) | Khuzaima | `apps/progress` |
+| Activity and Simulation Engine: widget host and reusable widgets | Khuzaima | `packages/widgets/sim` |
+| Dataset Builder | Khuzaima | `packages/widgets/dataset-builder` |
+| Progress and Guidance System (incl. bilingual chatbot) | Khuzaima | `packages/progress` |
 | Access: accounts, class codes, login (deferred, Phase S) | Khuzaima | `services/access` |
 | Sync: local data store and sync to the server `[PROPOSED]` (deferred, Phase S) | Khuzaima | `services/sync` |
-| Teacher dashboard (deferred, Phase S) | Khuzaima | `apps/teacher` |
-| Student dashboard (deferred, Phase S) | Khuzaima | `apps/student` |
-| Final Project Workspace | Khuzaima | `apps/final-project` |
+| Teacher dashboard (deferred, Phase S) | Khuzaima | `packages/teacher` |
+| Student dashboard (deferred, Phase S) | Khuzaima | `packages/student` |
+| Final Project Workspace | Khuzaima | `packages/final-project` |
 | Lesson scene part (`scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json`) and each chapter's `quiz/` | Majid | `content/chapters/**` |
-| Lesson activity part (`widgets/`) and each chapter's `activity/` and `chatbot/` | Khuzaima | `content/chapters/**` |
+| Lesson activity part (`widget-config/`) and each chapter's `activity/` and `chatbot/` | Khuzaima | `content/chapters/**` |
 | `CHAPTER.md`, `STATUS.md`, `SPEC.md`, `TEST.md` of a lesson | see sections 4B and 7 | `content/chapters/**` |
 | Specs, proposals, acceptance tests, docs | Planner writes, the module's owner approves | `plans/`, `tests/acceptance/`, `docs/` |
 | Contracts and shared constants | Both (pull request approved by both) | `contracts/` |
@@ -172,7 +172,7 @@ Boundary rules:
 1. **Unlock state.** Quiz computes the score and emits `chapter_passed`. Progress stores unlock state, including teacher unlocks from the teacher dashboard. Quiz never writes it.
 2. **Scene-to-activity handoff** (passing settings to an activity and reporting completion) belongs to the player, so Majid.
 3. **Chapter 7 is joint.** It uses the Dataset Builder (Khuzaima) and the Training Workspace (Majid). Neither side merges a change that touches the Chapter 7 path until the Chapter 7 integration test passes.
-4. **Lesson-specific widgets** live in the lesson's `widgets/` folder and belong to Khuzaima (the activity part). A widget that two or more lessons need is promoted to `widgets/sim` by him through a spec.
+4. **Lesson-specific widgets** live in the lesson's `widgets/` folder and belong to Khuzaima (the activity part). A widget that two or more lessons need is promoted to `packages/widgets/sim` by him through a spec.
 5. **Database tables and migrations** live in the owning module's path. Shared tables are defined in `contracts/`.
 6. To change a path you do not own, open an issue titled `change-request: <path>: <what>` for its owner. Do not edit it.
 
@@ -181,14 +181,27 @@ Every lesson has two parts: a scene part (Majid) and an activity part (Khuzaima)
 ## 4A. Repository layout
 
 ```
-AGENTS.md  README.md
+.github/                CODEOWNERS (one owner per path), PR and issue templates, CI
+AGENTS.md  README.md  CONTRIBUTING.md  Makefile  .env.example  .gitignore  .editorconfig
 docs/  decisions/  plans/  plans/proposals/
-contracts/  contracts/schemas/  contracts/stubs/        schemas, concept map, constants, stubs
-apps/       player  stage  shell  quiz  tools-guide  progress  final-project  teacher  student
-widgets/    sim  dataset-builder
-services/   training  access  sync
-tests/acceptance/                                       written by the Planner
-ops/errors/                                             error reports and diagnoses
+contracts/              schemas, concept map, constants, stubs         (both)
+apps/
+  desktop/              the app: routing, layout, language runtime     (Majid)
+packages/               one folder per module; code in src/, tests in tests/
+  player/  stage/       Visual Learning Engine                         (Majid)
+  quiz/                 Quiz and Level System                          (Majid)
+  tools-guide/          AI Applications and Tools Guide                (Majid)
+  progress/             Progress and Guidance System, chatbot          (Khuzaima)
+  final-project/        Final Project Workspace                        (Khuzaima)
+  widgets/sim/          Activity and Simulation Engine                 (Khuzaima)
+  widgets/dataset-builder/  Dataset Builder                            (Khuzaima)
+  teacher/  student/    dashboards, deferred (Phase S)                 (Khuzaima)
+services/
+  training/             AI Training and Testing Workspace (Python)     (Majid)
+  access/  sync/        accounts and sync, deferred (Phase S)          (Khuzaima)
+tools/                  repo scripts: layout check, contract checks    (both)
+tests/acceptance/       written by the Planner
+ops/errors/             error reports and diagnoses
 content/chapters/chNN_name/                             10 chapters
     CHAPTER.md
     lessonNN_MM_name/                                   27 lessons
@@ -196,12 +209,12 @@ content/chapters/chNN_name/                             10 chapters
         RESULT.scene.md  RESULT.activity.md
         scene.json  strings.json  quiz.json             scene part (Majid), created at build time
         audio/ur/  audio/en/  assets/                   scene part (Majid)
-        widgets/                                        activity part (Khuzaima), with its own strings.json
+        widget-config/                                  activity part (Khuzaima): settings and its own strings.json, no code
     activity/  quiz/  chatbot/                          chapter-level material (see each README)
 content/final-project/                                  brief, rubric, templates (not a chapter)
 ```
 
-Module folders hold only a README until an approved spec names the path. The lesson standard is in `docs/architecture.md` section 6.
+Module folders hold only a README until an approved spec names the path. Every code module follows the same inside: `README.md`, `src/` (Python: `app/`), `tests/`, and its own dependency file. Code lives only in `apps/`, `packages/` and `services/`; `content/` holds lessons, text, audio and settings, never code. The lesson standard is in `docs/architecture.md` section 6.
 
 ## 4B. Who does what, and working side by side
 

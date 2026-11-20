@@ -14,7 +14,7 @@ Each member edits only his own row. The lesson is one unit for testing and final
 | Part | Owner | Paths | Status | Lock | Build branch |
 |---|---|---|---|---|---|
 | scene | Majid | `scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json` | planned | none | none |
-| activity | Khuzaima | `widgets/` (with its own `strings.json`) | planned | none | none |
+| activity | Khuzaima | `widget-config/` (settings and `strings.json`; the code is in `packages/widgets/`) | planned | none | none |
 
 Part statuses in order: `planned`, `spec-draft`, `spec-approved`, `building`, `built`. The lesson then goes `manual-tested`, `ai-tested`, `finalized` as a whole, after both parts are `built`. A part or the lesson can also be `blocked` (write the reason below).
 

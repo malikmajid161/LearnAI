@@ -91,23 +91,26 @@ The earlier prototype used a game engine for the stage. The plan here prefers SV
 ## 5. Repository layout (folders exist now; code is added only by approved specs)
 
 ```
-AGENTS.md
-docs/  decisions/  plans/
-contracts/              schemas, concept map, constants, stubs   (both)
-apps/player             timeline player                           (Majid)
-apps/stage              characters, backgrounds, moves            (Majid)
-apps/shell              routing, layout, language runtime         (Majid)
-apps/quiz               quiz and levels                           (Majid)
-apps/tools-guide        AI tools guide                            (Majid)
-apps/progress           progress, unlocks, chatbot                (Khuzaima)
-apps/teacher            teacher dashboard                         (Khuzaima)
-apps/student            student dashboard                         (Khuzaima)
-apps/final-project      final project workspace                   (Khuzaima)
-widgets/sim             widget host and reusable widgets          (Khuzaima)
-widgets/dataset-builder dataset builder                           (Khuzaima)
-services/training       training and prediction API               (Majid)
-services/access         accounts, class codes, login              (Khuzaima)
-services/sync           local store and sync to the server        (Khuzaima)
+.github/                CODEOWNERS (one owner per path), PR and issue templates, CI
+AGENTS.md  README.md  CONTRIBUTING.md  Makefile  .env.example  .gitignore  .editorconfig
+docs/  decisions/  plans/  plans/proposals/
+contracts/              schemas, concept map, constants, stubs         (both)
+apps/
+  desktop/              the app: routing, layout, language runtime     (Majid)
+packages/               one folder per module; code in src/, tests in tests/
+  player/  stage/       Visual Learning Engine                         (Majid)
+  quiz/                 Quiz and Level System                          (Majid)
+  tools-guide/          AI Applications and Tools Guide                (Majid)
+  progress/             Progress and Guidance System, chatbot          (Khuzaima)
+  final-project/        Final Project Workspace                        (Khuzaima)
+  widgets/sim/          Activity and Simulation Engine                 (Khuzaima)
+  widgets/dataset-builder/  Dataset Builder                            (Khuzaima)
+  teacher/  student/    dashboards, deferred (Phase S)                 (Khuzaima)
+services/
+  training/             AI Training and Testing Workspace (Python)     (Majid)
+  access/  sync/        accounts and sync, deferred (Phase S)          (Khuzaima)
+tools/                  repo scripts: layout check, contract checks    (both)
+tests/acceptance/       written by the Planner
 ops/errors/             error reports and diagnoses
 content/chapters/       10 chapters, 27 lessons
 tests/acceptance/       written by the Planner
@@ -126,7 +129,7 @@ content/chapters/chNN_name/lessonNN_MM_name/
   strings.json   every visible string, with en and ur
   audio/ur/  audio/en/    narration files (ASCII names)
   assets/        art specific to this lesson
-  widgets/       widgets used only by this lesson (Khuzaima), with their own strings.json
+  widget-config/ settings and strings for this lesson's widgets (Khuzaima); no code, the code is in packages/widgets/
   quiz.json      the lesson's quiz questions
 ```
 

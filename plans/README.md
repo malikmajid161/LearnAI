@@ -16,7 +16,7 @@ Every spec header has `Status`, `Owner`, `Lock`, `Path`, `Contracts used`. No tw
 | Id | Task | Owner | Needs |
 |---|---|---|---|
 | P0-01 | Approve `AGENTS.md`, protect `main`, add collaborator | Both | decisions D5, D12 |
-| P0-02 | Tooling skeleton: workspace, CI, `make` commands, `.env.example` | Both | D10 |
+| P0-02 | Tooling: package workspace and lockfile, real `make test-*` targets, contract validation in CI (the repo skeleton, CODEOWNERS, layout check, templates are already in) | Both | D10 |
 | P0-03 | Decide the sync rules and the server's other jobs (D21, D24). Deferred to Phase S | Both | none |
 | P1-contracts-01 | JSON Schemas: scene, widget, quiz bank, progress events, strings, concept map, constants | Both | D7 |
 | P1-player-01 | Beat timeline player, captions, controls | Majid | contracts, D17 |

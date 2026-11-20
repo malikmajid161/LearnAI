@@ -47,7 +47,7 @@ Set by Majid on 2026-11-21: chapters are the same for both members. In every cha
 | Part of a lesson | Owner | What it is | Paths |
 |---|---|---|---|
 | Scene | Majid | The live scene: beats, narration (example, simple, technical), characters and their actions, audio, the lesson's quiz questions | `scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json` |
-| Activity | Khuzaima | The hands-on activity (x.y.4) and its widgets | `widgets/` with its own `strings.json` |
+| Activity | Khuzaima | The hands-on activity (x.y.4) and its widgets | `widget-config/` (settings, own `strings.json`); code in `packages/widgets/` |
 
 | Chapter-level folder | Owner | What it is |
 |---|---|---|
@@ -63,11 +63,11 @@ Chapter 7 chains Khuzaima's Dataset Builder to Majid's Training Workspace, so th
 - **Both parts are built at the same time.** Each Builder works against a stub of the other part (`contracts/stubs/`). A stub is for development only; a lesson built on a stub cannot be finalized.
 - **Each part has its own** status and lock row in `STATUS.md`, its own branch (`build/L1.1-scene`, `build/L1.1-activity`), its own result file and its own pull request. The two pull requests are merged together when the lesson is `finalized`.
 - **Testing is joint.** When both parts are `built`, both owners play the whole lesson in Urdu and English, and then a fresh AI session tests it. Both finalize.
-- **Strings.** Scene strings are in `strings.json` (ids like `1.1.2.n`). Widget strings are in `widgets/strings.json` (ids like `1.1.4.w.<key>`). Both have `en` and `ur`.
+- **Strings.** Scene strings are in `strings.json` (ids like `1.1.2.n`). Widget strings are in `widget-config/strings.json` (ids like `1.1.4.w.<key>`). Both have `en` and `ur`.
 
 ## Who builds what, in practice
 
-- **A reusable widget** (needed by two or more lessons) is promoted to `widgets/sim` by Khuzaima through a spec. A widget used by one lesson stays in that lesson's `widgets/` folder.
+- **A reusable widget** (needed by two or more lessons) is promoted to `packages/widgets/sim` by Khuzaima through a spec. A widget used by one lesson stays in that lesson's `widgets/` folder.
 - **A player or stage change** that the activity part needs is a `change-request` to Majid. **A widget change** that the scene part needs is a `change-request` to Khuzaima.
 - **Quiz questions** for a lesson are written in `quiz.json` by Majid's Builder. The Quiz module (Majid) renders and scores them.
 - **Progress, access, dashboards and the chatbot engine** are only touched by Khuzaima's Builder. **Training** is only touched by Majid's Builder.
