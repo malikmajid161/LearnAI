@@ -210,7 +210,7 @@ content/chapters/chNN_name/                             10 chapters
         scene.json  strings.json  quiz.json             scene part (Majid), created at build time
         audio/ur/  audio/en/  assets/                   scene part (Majid)
         widget-config/                                  activity part (Khuzaima): settings and its own strings.json, no code
-    activity/  quiz/  chatbot/                          chapter-level material (see each README)
+    activity/  quiz/  chatbot/                          chapter-level material, folders appear when the first material is added
 content/final-project/                                  brief, rubric, templates (not a chapter)
 ```
 

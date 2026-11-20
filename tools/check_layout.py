@@ -46,9 +46,6 @@ lessons = 0
 for ch in chapters:
     if not (ch / "CHAPTER.md").exists():
         errors.append(f"{ch.name}: CHAPTER.md missing")
-    for sub in ("activity", "quiz", "chatbot"):
-        if not (ch / sub / "README.md").exists():
-            errors.append(f"{ch.name}/{sub}: README.md missing")
     for ls in sorted(ch.glob("lesson*")):
         lessons += 1
         if not re.fullmatch(r"lesson\d\d_\d\d_[a-z0-9_]+", ls.name):
