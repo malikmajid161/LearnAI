@@ -11,7 +11,8 @@ Open question id: D3, D11, D20
 - **Voice:** the student chooses Urdu or English.
 - **Captions** follow the voice: Roman Urdu for Urdu voice, English for English voice.
 - **Labels, buttons and widget text:** English only, the same in both modes. Widget strings (Khuzaima) are English only.
-- **Quiz text, explanations and chatbot replies** follow the language switch (Roman Urdu or English). This part is the Planner's assumption; Majid has not yet confirmed it.
+- **Quiz** (questions, options, explanations) and **activity text:** English only.
+- **Chatbot:** replies in the language of the student's question (Roman Urdu question, Roman Urdu reply; English question, English reply). If the language is unclear it uses the current language switch. It answers about the current lesson only (Planner default: plus the earlier concepts the lesson builds on).
 - No Urdu script on screen, so no right-to-left layout.
 
 ## Why
@@ -24,6 +25,8 @@ Urdu script on screen (needs RTL, a bundled Nastaliq font and Urdu text review f
 
 ## Consequences
 
+- Wrong-answer explanations in the quiz are English only. For a beginner this is the hardest place to read English; the chatbot's Roman Urdu reply is the support.
+- Language detection for the chatbot (Roman Urdu versus English) has to work offline; a simple word-list check with the language switch as fallback is the Planner's default (Phase 5).
 - Needs a short Roman Urdu spelling list in `content/` (reviewed by the D11 reviewer), or spelling will differ between lessons.
 - If the voice is made by text-to-speech (D3), the engine may need an Urdu-script voice script as a separate file that is never shown. A recorded voice can read the Roman Urdu text.
 - `AGENTS.md` and some docs say Urdu script and RTL today. The edits are listed in `plans/proposals/2026-11-21-language-rule.md` and need both members' approval.

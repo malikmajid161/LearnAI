@@ -15,6 +15,7 @@ Decision: `decisions/2026-11-21-language-voice-captions-labels.md`
 - `docs/roadmap.md`: remove "RTL" from the player line.
 - `docs/open-questions.md`: D11 becomes "who reviews Roman Urdu text and the spelling list"; D20 note to the supervisor adds the language wording.
 
-## Open for Majid
+## Also in this proposal
 
-Quiz text, explanations and chatbot replies: follow the language switch (assumed), or English only?
+- Quiz banks and widget strings are `en` only (the `ur` requirement in section 5.3 and 5.8 applies to narration, captions and reactions only).
+- Chatbot replies follow the language of the question; the chatbot is scoped to the current lesson.
