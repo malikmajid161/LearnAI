@@ -1,5 +1,31 @@
 # Pending handoffs — first batch
 
+```text
+HANDOFF H-006 | Chapter 3 narration | Priority: high
+Tool: HeyGen voice generation or matching narration recording workflow
+What: Complete Roman Urdu topic narration using the supplied voice reference
+Attach: content/reference/voice/teacher-reference.aac
+Prompt (copy exactly):
+  Use the supplied recording as the requested voice reference. Read the seven
+  sections in docs/roman-urdu-narration.txt clearly, warmly and at classroom
+  pace. Preserve Roman Urdu meaning and mathematical terms. Generate one
+  recording per section. Do not read placeholder variables as fixed answers.
+  Live training narration must be generated from the real runtime event:
+  prediction, target label, error, old/new weights and current mistakes.
+  Never invent or hardcode these values in a prerecorded lesson.
+Output: Seven section MP3s plus a confirmed method for dynamic spoken updates
+File name: H-006_roman_urdu_voice_pack.zip
+Put in: content/_inbox/
+Check before sending: same requested voice, clear Urdu pronunciation,
+  exact section text, correct filenames in roman-urdu-manifest.json
+```
+
+H-006 status: original AAC received, decoded successfully and losslessly
+remuxed to M4A for local browser playback. Full topic script and computed live
+captions implemented. Matching newly generated voice is NOT integrated.
+HeyGen was found and suggested but has not been confirmed connected. No voice
+sample was uploaded to an external provider.
+
 Classroom update (20 November 2026): the user supplied realistic teacher/student references, overriding the cartoon style for the classroom view, then requested only one teacher standing on the floor behind the table. The latest scene uses one reference-derived full-body teacher, animated head/body and a foreground workbench mask. The student and earlier separate-arm layout are retained as source assets but are not displayed in this scene. Original H-001 through H-004 remain relevant to the earlier mandi art direction. Recorded narration, natural gestures and facial performance remain pending.
 
 Voice reference supplied by user: https://www.instagram.com/p/DbstrjTM8pj/

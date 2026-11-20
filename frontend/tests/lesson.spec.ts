@@ -8,6 +8,7 @@ test("engine animates parts, learns, pauses, edits the real model and supports U
     if (["error", "warning"].includes(m.type())) errors.push(m.text());
   });
   await page.goto("/");
+  await page.getByLabel("Explain each step").uncheck();
   await expect(page.getByTestId("play")).toBeEnabled();
   await expect(page.locator("canvas")).toHaveCount(1);
   const initial = await page.evaluate(() =>
@@ -39,8 +40,10 @@ test("engine animates parts, learns, pauses, edits the real model and supports U
   await expect(page.getByLabel("Bias", { exact: true })).toBeEnabled();
   await page.getByLabel("Bias", { exact: true }).fill("-2");
   await expect(page.getByTestId("weight-b")).toHaveText("-2.000");
+  await page.getByRole("tab", { name: "Test", exact: true }).click();
   await page.getByRole("button", { name: "Predict", exact: true }).click();
   await expect(page.getByTestId("prediction")).toContainText("Bad");
+  await page.getByRole("tab", { name: "Examples", exact: true }).click();
   await page
     .getByRole("button", { name: "Apply label & teach", exact: true })
     .click();
@@ -87,6 +90,7 @@ test("bundled production build makes no external requests and works on a small U
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.getByLabel("Explain each step").uncheck();
   await expect(page.getByTestId("play")).toBeEnabled();
   await page.getByRole("button", { name: "Switch to Urdu" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ur");

@@ -67,12 +67,23 @@ export class Perceptron {
   trainStep(index: number): WeightUpdate {
     const m = this.dataset[index];
     if (!m) throw new Error("Training example does not exist.");
+    const before = { ...this.weights },
+      scoreBefore = this.score(m.color, m.size);
     const prediction = this.label(m.color, m.size),
       error = m.label - prediction;
     this.weights.w1 += this.learningRate * error * m.color;
     this.weights.w2 += this.learningRate * error * m.size;
     this.weights.b += this.learningRate * error;
-    return { ...this.state(), error, sampleId: m.id, prediction };
+    return {
+      ...this.state(),
+      error,
+      sampleId: m.id,
+      prediction,
+      before,
+      scoreBefore,
+      target: m.label,
+      features: { color: m.color, size: m.size },
+    };
   }
   predict(sample: { id: string; color: number; size: number }): Prediction {
     if (
@@ -94,6 +105,7 @@ export class Perceptron {
         Math.max(1e-12, Math.hypot(this.weights.w1, this.weights.w2)),
       color: sample.color,
       size: sample.size,
+      weights: { ...this.weights },
     };
   }
   setWeights(weights: Weights) {

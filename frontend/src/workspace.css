@@ -1,0 +1,550 @@
+/* Keep the experiment and its effects together. Large text remains available in the guide. */
+.mobile-step-explanation {
+  display: none;
+}
+@media (max-width: 899px) {
+  .workspace-grid .scene-panel .dialogue-card:has(.mobile-step-explanation) {
+    display: block;
+    max-height: none;
+    margin: 0;
+    padding: 7px 10px;
+  }
+  .workspace-grid
+    .scene-panel
+    .dialogue-card:has(.mobile-step-explanation)
+    .speaker-icon,
+  .workspace-grid
+    .scene-panel
+    .dialogue-card:has(.mobile-step-explanation)
+    [data-testid="live-explanation"] {
+    display: none;
+  }
+  .workspace-grid .scene-panel .dialogue-card p.mobile-step-explanation {
+    display: block;
+    font:
+      12px/1.6 Nunito,
+      sans-serif;
+    margin: 3px 0;
+  }
+}
+.explain-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font:
+    11px Nunito,
+    sans-serif;
+}
+.explain-toggle input {
+  accent-color: #2b6b5b;
+}
+.voice-lesson {
+  font-family: Nunito, sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.voice-lesson h2 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+.voice-lesson audio {
+  width: 100%;
+  height: 34px;
+  display: block;
+}
+.voice-note {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #65746c;
+  margin: 8px 0;
+}
+.voice-lesson article {
+  background: #eff4e9;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.voice-lesson article h3 {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.voice-lesson article p {
+  margin: 0;
+}
+.lesson-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  gap: 8px;
+}
+.lesson-pages button {
+  background: #fff;
+  border: 1px solid #d1ded0;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+[lang="ur-Latn"] {
+  font-family: Nunito, sans-serif;
+}
+@media (min-width: 900px) {
+  html[dir="rtl"] .inspector .slider-group {
+    margin: 3px 0;
+  }
+  html[dir="rtl"] .inspector .simple-rule p {
+    margin: 2px 0;
+  }
+  html[dir="rtl"] .inspector .formula-block {
+    padding: 6px;
+    margin: 5px 0;
+  }
+  html[dir="rtl"] .inspector .control-tabs {
+    margin-bottom: 5px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+@media (min-width: 900px) {
+  .workspace-grid .scene-panel .dialogue-card {
+    overflow: hidden;
+  }
+}
+@media (max-width: 899px) {
+  .workspace-grid .inspector {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.phaser-host {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.phaser-host canvas {
+  flex-shrink: 0;
+}
+.control-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  background: #e8efe5;
+  border-radius: 9px;
+  padding: 4px;
+}
+.control-tabs button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  padding: 8px 5px;
+  font-size: 13px;
+}
+.control-tabs button[aria-selected="true"] {
+  background: #fff;
+  color: #235d4d;
+  font-weight: 800;
+  box-shadow: 0 1px 4px #0001;
+}
+.simple-rule {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 8px;
+  background: #eef4e8;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+.simple-rule p {
+  margin: 5px 0;
+}
+@media (min-width: 900px) {
+  .workspace-grid .inspector {
+    overflow: hidden;
+  }
+  .scene-panel .dialogue-card {
+    overflow: hidden;
+  }
+}
+@media (min-width: 900px) {
+  .app-header {
+    height: 54px;
+    padding: 0 20px;
+    gap: 20px;
+  }
+  .logo {
+    font-size: 23px;
+  }
+  .logo-mark {
+    transform: scale(0.8);
+  }
+  .app-layout {
+    display: block;
+  }
+  .lesson-sidebar {
+    display: none;
+  }
+  main {
+    height: calc(100dvh - 54px);
+    padding: 10px 16px;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  main > .breadcrumb,
+  main > footer {
+    display: none;
+  }
+  .page-heading {
+    margin: 0;
+    min-height: 34px;
+    align-items: center;
+  }
+  .page-heading h1 {
+    font-size: 24px;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .page-heading p,
+  .page-heading .eyebrow {
+    display: none;
+  }
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 12px;
+    min-height: 0;
+  }
+  .scene-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .scene-topline {
+    padding: 6px 12px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .canvas-frame {
+    flex: 1;
+    min-height: 180px;
+    height: auto;
+    aspect-ratio: auto;
+    background: #123e3a;
+  }
+  .graph-legend {
+    padding: 5px 12px;
+    font-size: 11px;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .board-calculation {
+    padding: 5px 12px;
+    font-size: 11px;
+    gap: 5px 15px;
+    flex-shrink: 0;
+  }
+  .player-controls {
+    padding: 6px 10px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .player-controls .button {
+    padding: 6px 9px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .speed-control {
+    font-size: 11px;
+    gap: 5px;
+    width: auto;
+    margin-inline-start: auto;
+  }
+  .speed-control select {
+    padding: 4px;
+  }
+  .scene-panel .stat-row {
+    margin: 0;
+    gap: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-shrink: 0;
+    border-block: 1px solid #e1e7df;
+  }
+  .stat-card {
+    border: 0;
+    border-radius: 0;
+    padding: 6px 10px;
+    gap: 6px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .stat-card span {
+    font-size: 11px;
+  }
+  .stat-card strong {
+    font-size: 19px;
+  }
+  .scene-panel .dialogue-card {
+    margin: 0;
+    padding: 7px 12px;
+    gap: 8px;
+    border: 0;
+    border-radius: 0;
+    max-height: 82px;
+    overflow: auto;
+    flex-shrink: 0;
+  }
+  .speaker-icon {
+    display: none;
+  }
+  .dialogue-card p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 2px 0;
+  }
+  .dialogue-card small {
+    font-size: 10px;
+  }
+  .feature-tag {
+    display: none;
+  }
+  .scene-panel .feedback,
+  .scene-panel .snapshot-note {
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+  .inspector {
+    display: block;
+    padding: 12px;
+    overflow-y: auto;
+    min-height: 0;
+    height: 100%;
+    scrollbar-gutter: stable;
+  }
+  .inspector .panel-heading {
+    margin: 0 0 5px;
+    gap: 7px;
+  }
+  .inspector h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .inspector-hint,
+  .robo-state {
+    display: none;
+  }
+  .formula-block {
+    padding: 8px;
+    margin: 7px 0;
+    font-size: 11px;
+  }
+  .formula-block code {
+    font-size: 12px;
+  }
+  .slider-group {
+    margin: 8px 0;
+    font-size: 12px;
+  }
+  .inspector-actions {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .inspector-actions .button {
+    flex: 1;
+    padding: 6px;
+    font-size: 11px;
+    min-height: 32px;
+  }
+  .inspector .experiment-grid {
+    display: block;
+    margin: 10px 0 0;
+  }
+  .inspector .experiment-card {
+    padding: 10px 0;
+    border: 0;
+    border-top: 1px solid #dfe7db;
+    border-radius: 0;
+  }
+  .experiment-card > p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 5px 0;
+  }
+  .field-label {
+    margin: 7px 0;
+    font-size: 12px;
+  }
+  .example-fields {
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .example-fields label {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .example-fields input,
+  .example-fields select,
+  .field-label select {
+    padding: 5px;
+    font-size: 12px;
+    height: 31px;
+  }
+  .experiment-card .button {
+    padding: 6px 9px;
+    min-height: 32px;
+    font-size: 12px;
+  }
+  .test-features {
+    gap: 6px;
+    margin: 7px 0;
+  }
+  .test-features label {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .prediction-result {
+    margin: 6px 0;
+    padding: 7px;
+    font-size: 13px;
+  }
+  .experiment-card > small {
+    font-size: 10px;
+    line-height: 1.4;
+    display: block;
+  }
+  html[dir="rtl"] .button {
+    padding: 5px 8px;
+    line-height: 1.8;
+  }
+  html[dir="rtl"] .dialogue-card p {
+    line-height: 2;
+    font-size: 13px;
+  }
+  html[dir="rtl"] .slider-group {
+    margin: 5px 0;
+  }
+}
+.guide-drawer {
+  position: relative;
+  z-index: 10;
+  margin: 0;
+}
+.guide-drawer > summary {
+  cursor: pointer;
+  padding: 7px 12px;
+  background: #e5eee5;
+  border: 1px solid #d2ded3;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.guide-drawer > .classroom-guide {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  max-height: 75dvh;
+  overflow: auto;
+  z-index: 20;
+  margin: 0;
+  box-shadow: 0 20px 60px #0005;
+}
+@media (max-width: 899px) {
+  .lesson-sidebar {
+    display: none;
+  }
+  .app-layout {
+    display: block;
+  }
+  main {
+    padding: 10px;
+  }
+  .page-heading {
+    margin-bottom: 8px;
+  }
+  .page-heading h1 {
+    font-size: 23px;
+  }
+  .page-heading p,
+  .breadcrumb {
+    display: none;
+  }
+  .workspace-grid {
+    display: block;
+    margin-top: 8px;
+  }
+  .scene-panel {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .canvas-frame {
+    height: clamp(160px, 32dvh, 320px);
+    aspect-ratio: auto;
+    background: #123e3a;
+  }
+  .scene-panel .dialogue-card {
+    display: none;
+  }
+  .scene-panel .stat-row {
+    margin: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+  .stat-card {
+    padding: 5px;
+    border-radius: 0;
+    border: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-card strong {
+    font-size: 16px;
+  }
+  .stat-card span {
+    font-size: 9px;
+  }
+  .player-controls {
+    padding: 6px;
+    gap: 4px;
+  }
+  .player-controls .button {
+    padding: 6px;
+    font-size: 11px;
+  }
+  .speed-control {
+    width: auto;
+    font-size: 10px;
+    margin-inline-start: auto;
+    gap: 3px;
+  }
+  .graph-legend {
+    padding: 4px 8px;
+    font-size: 10px;
+    gap: 8px;
+  }
+  .board-calculation {
+    display: none;
+  }
+  .inspector {
+    display: block;
+    padding: 12px;
+    margin-top: 8px;
+    max-height: 45dvh;
+    overflow: auto;
+  }
+  .experiment-grid {
+    display: block;
+    margin-top: 8px;
+  }
+  .experiment-card {
+    padding: 12px;
+  }
+}

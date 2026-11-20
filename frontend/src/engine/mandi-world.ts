@@ -18,10 +18,6 @@ const assets = import.meta.glob(
   "../../../content/chapters/ch03_mandi/images/*.svg",
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
-const photoParts = import.meta.glob(
-  "../../../content/reference/classroom/{teacher,student}-{head,body,armL,armR,reaching-arm}.png",
-  { eager: true, query: "?url", import: "default" },
-) as Record<string, string>;
 const roomAssets = import.meta.glob(
   "../../../content/reference/classroom/lab-room.png",
   { eager: true, query: "?url", import: "default" },
@@ -34,10 +30,11 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
     string,
     Phaser.GameObjects.Image | Phaser.GameObjects.Arc | Puppet
   >();
+  private labelRings = new Map<string, Phaser.GameObjects.Arc>();
   private background: Phaser.GameObjects.Image[] = [];
   private graphLayer!: Phaser.GameObjects.Container;
   private boundary!: Phaser.GameObjects.Graphics;
-  private predictionDot!: Phaser.GameObjects.Arc;
+  private predictionDot!: Phaser.GameObjects.Image;
   private axisLabels: Phaser.GameObjects.Text[] = [];
   private graphVisible = false;
   private reaction: WorldSnapshot["reaction"] = "normal";
@@ -65,11 +62,6 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
     ) as Record<string, string>;
     for (const url of Object.values(standing))
       this.load.image("teacher-standing", url);
-    for (const [path, url] of Object.entries(photoParts)) {
-      const key = path.split("/").at(-1)!.replace(".png", "");
-      if (/^(teacher|student)-(head|body|armL|armR|reaching-arm)$/.test(key))
-        this.load.image(key, url);
-    }
     for (const url of Object.values(roomAssets))
       this.load.image("lab-room", url);
     for (const [path, url] of Object.entries(assets)) {
@@ -182,8 +174,8 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
     this.graphLayer.add(this.axisLabels);
     this.boundary = this.add.graphics().setDepth(3);
     this.predictionDot = this.add
-      .circle(0, 0, 11, 0xf5cd72)
-      .setStrokeStyle(3, 0x243b38)
+      .image(0, 0, "mango")
+      .setDisplaySize(42, 42)
       .setDepth(6)
       .setVisible(false);
     const onWeights = (s: WeightUpdate) => {
@@ -191,6 +183,14 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
       this.drawBoundary(s);
       this.setReaction(s.error ? "confused" : "happy");
       const dot = this.objects.get(s.sampleId);
+      if (dot instanceof Phaser.GameObjects.Image) {
+        this.tweens.add({
+          targets: dot,
+          alpha: 0.35,
+          duration: 180,
+          yoyo: true,
+        });
+      }
       if (dot instanceof Phaser.GameObjects.Arc) {
         dot.setStrokeStyle(4, 0xf5cd72);
         this.tweens.add({
@@ -220,6 +220,11 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
         if (!object) return;
         if (this.graphVisible)
           object.setPosition(...this.toScreen(m.color, m.size));
+        const ring = this.labelRings.get(m.id);
+        if (ring)
+          ring
+            .setPosition(...this.toScreen(m.color, m.size))
+            .setStrokeStyle(3, m.label ? 0xb9f07e : 0xe99c93);
         if (object instanceof Phaser.GameObjects.Arc)
           object.setFillStyle(m.label ? 0x2b6b5b : 0xc97770);
       });
@@ -386,9 +391,14 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
         signal,
       );
       image.destroy();
+      const ring = this.add
+        .circle(endX, endY, 26, 0x123e3a, 0.7)
+        .setStrokeStyle(3, mango.label ? 0xb9f07e : 0xe99c93)
+        .setDepth(3);
+      this.labelRings.set(id, ring);
       const dot = this.add
-        .circle(endX, endY, 9, mango.label ? 0x2b6b5b : 0xc97770)
-        .setStrokeStyle(2, 0xffffff)
+        .image(endX, endY, "mango")
+        .setDisplaySize(44, 44)
         .setDepth(4);
       this.objects.set(id, dot);
     }
@@ -450,6 +460,8 @@ export class MandiWorld extends Phaser.Scene implements WorldPort {
     this.tweens.killAll();
     for (const obj of this.objects.values()) obj.destroy();
     this.objects.clear();
+    for (const ring of this.labelRings.values()) ring.destroy();
+    this.labelRings.clear();
     this.graphVisible = false;
     this.hasLine = false;
     this.graphLayer.setAlpha(0);
@@ -519,5 +531,24 @@ export function createMandiGame(
     scene: world,
     audio: { noAudio: true },
   });
+  let lastWidth = 0,
+    lastHeight = 0;
+  const resize = new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    if (
+      width > 0 &&
+      height > 0 &&
+      (Math.abs(width - lastWidth) > 1 || Math.abs(height - lastHeight) > 1)
+    ) {
+      lastWidth = width;
+      lastHeight = height;
+      if (game.isBooted) {
+        game.scale.getParentBounds();
+        game.scale.refresh();
+      }
+    }
+  });
+  resize.observe(parent);
+  game.events.once(Phaser.Core.Events.DESTROY, () => resize.disconnect());
   return { game, ready };
 }

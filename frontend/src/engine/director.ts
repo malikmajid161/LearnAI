@@ -8,6 +8,7 @@ import type {
   WorldSnapshot,
 } from "./types";
 export class Director {
+  explanationPacing = false;
   readonly clock = new DirectorClock();
   private controller = new AbortController();
   private commands: Command[] = [];
@@ -159,7 +160,7 @@ export class Director {
         const update = await this.model.trainStep(index);
         updates += Math.abs(update.error);
         this.hasErrors = update.mistakes > 0;
-        await this.clock.wait(600, signal);
+        await this.clock.wait(this.explanationPacing ? 6500 : 600, signal);
       }
       const epoch = initialEpoch + round,
         state = await this.model.endEpoch(epoch, updates);

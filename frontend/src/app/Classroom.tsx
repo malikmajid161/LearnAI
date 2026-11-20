@@ -6,7 +6,13 @@ import type { Runtime } from "./runtime";
 import teacher from "../../../content/reference/classroom/teacher-portrait.jpg";
 
 type Stage = "explain" | "watch" | "lab";
-export function Classroom({ runtime }: { runtime: Runtime | null }) {
+export function Classroom({
+  runtime,
+  onStageChange,
+}: {
+  runtime: Runtime | null;
+  onStageChange?: () => void;
+}) {
   const { i18n } = useTranslation();
   const ur = i18n.language === "ur";
   const state = useLesson();
@@ -22,7 +28,7 @@ export function Classroom({ runtime }: { runtime: Runtime | null }) {
   const [fullscreen, setFullscreen] = useState(false);
   const text = (en: string, local: string) => (ur ? local : en);
   const explanation = text(
-    "Class, look at the board. Each mango is one example. Its position shows color and size; its label is the answer supplied by a teacher. The model starts with weights, makes a prediction, and compares it with that label. A wrong prediction changes the weights. Watch the line move after real calculations. Then you will change an example and test whether the model still works.",
+    "Imagine we are sorting mangoes into two baskets: Good and Bad. First, put each mango on the board: more yellow goes further right; bigger goes higher. The colored ring shows the answer we taught it. The model uses two weights and a starting number called bias to give a new mango a score. A score of zero or more means Good; below zero means Bad. The line is the border where that score is exactly zero. At first the border is in the wrong place. For each mango, the model checks its guess against the taught answer. If it is wrong, it changes the weights, so the border moves. The line is calculated again from those new weights; nobody draws a correct answer into the script. Now watch, then change one example yourself.",
     "بچو، بورڈ کی طرف دیکھو۔ ہر آم ایک مثال ہے۔ اس کی جگہ رنگ اور سائز دکھاتی ہے، اور اس کا لیبل استاد کا دیا ہوا جواب ہے۔ ماڈل پہلے اندازہ لگاتا ہے، پھر لیبل سے موازنہ کرتا ہے۔ غلط اندازے پر وزن بدلتے ہیں۔ اب حساب کے ساتھ لکیر کو بدلتے دیکھو۔ پھر تم خود ایک مثال بدل کر ماڈل کو آزماؤ گے۔",
   );
   useEffect(() => {
@@ -90,6 +96,7 @@ export function Classroom({ runtime }: { runtime: Runtime | null }) {
     setStage("watch");
     setHistory([]);
     setBaseline(null);
+    onStageChange?.();
     void runtime.start();
   };
   const enterLab = () => {
@@ -97,6 +104,7 @@ export function Classroom({ runtime }: { runtime: Runtime | null }) {
     stopVoice();
     runtime.director.whatIf();
     setStage("lab");
+    onStageChange?.();
     setBaseline({
       mistakes: state.model?.mistakes ?? 0,
       updates: state.updates,

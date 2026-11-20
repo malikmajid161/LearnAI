@@ -1,0 +1,33 @@
+1. 1. Hum kya seekh rahe hain?
+File: roman_intro.mp3
+Bacho, aaj hum computer ko misaalon se seekhna sikhayenge. Hum aam ko Good aur Bad ke do groups mein baant rahe hain. Yeh sirf taleemi misaal hai; asli aam ki quality sirf rang aur size se maloom nahin hoti.
+
+2. 2. Aam board par kahan aata hai?
+File: roman_features.mp3
+Har aam ke do numbers hain: rang aur size. Rang ka number bara ho to aam daayein jata hai. Size ka number bara ho to aam oopar jata hai. Hara halqa batata hai ke teacher ne Good label diya; surkh halqa Bad label dikhata hai.
+
+3. 3. Computer andaza kaise lagata hai?
+File: roman_score.mp3
+Computer rang ko pehle weight se, size ko doosre weight se multiply karta hai, phir bias jama karta hai. Is jawab ko score kehte hain. Score zero ya zyada ho to andaza Good hota hai. Score zero se kam ho to andaza Bad hota hai. Yeh imkaan ya yaqeen ka percentage nahin hai.
+
+4. 4. Line kis tarah chuni jati hai?
+File: roman_line.mp3
+Line un tamam jaghon ka border hai jahan score bilkul zero hota hai. Hum line ka sahi jawab pehle se nahin dete. Shuru mein weights ghalat ho sakte hain, is liye line bhi ghalat jagah hoti hai. Weights badalte hain to formula se line ki nayi jagah nikalti hai.
+
+5. 5. Ghalti par kya badalta hai?
+File: roman_error.mp3
+Har misaal par pehle computer ka andaza aata hai, phir teacher ke sahi label se muqabla hota hai. Good ko 1 aur Bad ko 0 samjho. Error barabar hai sahi label minus andaza. Error zero ho to weights nahin badalte. Error 1 ya minus 1 ho to rang aur size ke mutabiq dono weights aur bias update hote hain. Is se line hil sakti hai.
+
+6. 6. Epoch aur mistakes kya hain?
+File: roman_epochs.mp3
+Jab computer saari misaalon ko aik martaba dekh le, usay aik epoch kehte hain. Mistakes meter poore training data par maujooda ghaltiyan ginta hai. Aik update se zaroori nahin ke har misaal behtar ho. Hum phir poora chakkar lagate hain. Agar seedhi line se data alag na ho sake to limit par ruk kar wajah samjhate hain.
+
+7. 7. Ab tumhara experiment
+File: roman_test.mp3
+Ab Test tab kholo. Naye aam ka rang ya size badlo. Asli model naya score aur andaza foran bhejega. Weights tab mein bias badal kar line dekho. Examples tab mein aik label badlo, phir dobara sikhao. Test ki sirf tasveer ghumane se is model ke rang aur size ke numbers nahin badalte. Tasveer se doosri cheez pehchanne ke liye alag image classifier chahiye.
+
+Live training template:
+{sampleId}: computer ne {predictionLabel} kaha; teacher ka jawab {targetLabel} tha. Error {target} minus {prediction} = {error}.
+Sahi ho: Andaza sahi tha, is liye weights aur bias nahin badle.
+Ghalat ho: Rang ke weight mein {deltaW1}, size ke weight mein {deltaW2}, aur bias mein {deltaB} ka farq aya. Ab line naye weights se nikli.
+Ab poore data par {mistakes} mistakes hain.

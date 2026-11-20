@@ -1,7 +1,7 @@
 {
   "scene05.title": "Mangoes become data",
   "scene05.ali": "Each mango has a color, a size, and a label. Let’s put them on a graph.",
-  "scene05.narrator": "Color decides the horizontal position. Size decides the height. The label gives each dot its color.",
+  "scene05.narrator": "More yellow goes further right. Bigger goes higher. Each mango keeps its shape; its ring shows the label we taught it.",
   "scene06.title": "Robo learns from mistakes",
   "scene06.intro": "Class, follow one example at a time. A wrong prediction changes the weights. Watch the line and the mistake count together.",
   "scene06.robo": "Class, the actual model now separates every training example. Next, we must test a new example.",

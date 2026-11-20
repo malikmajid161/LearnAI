@@ -1,7 +1,7 @@
 step_id,character,en,ur,audio_en,audio_ur
 scene05.title,Teacher,Mangoes become data,آم ڈیٹا بن گئے,,
 scene05.ali,Student,"Each mango has a color, a size, and a label. Let’s put them on a graph.",ہر آم کا ایک رنگ، سائز اور لیبل ہے۔ آؤ انہیں گراف پر رکھیں۔,,
-scene05.narrator,Teacher,Color decides the horizontal position. Size decides the height. The label gives each dot its color.,رنگ سے افقی جگہ اور سائز سے اونچائی طے ہوتی ہے۔ لیبل سے ہر نقطے کا رنگ ملتا ہے۔,,
+scene05.narrator,Teacher,More yellow goes further right. Bigger goes higher. Each mango keeps its shape; its ring shows the label we taught it.,زیادہ پیلا آم دائیں اور بڑا آم اوپر جاتا ہے۔ آم اپنی شکل میں رہتا ہے۔ اس کے گرد حلقہ ہمارا دیا ہوا لیبل دکھاتا ہے۔,,
 scene06.title,Teacher,Robo learns from mistakes,روبو غلطیوں سے سیکھتا ہے,,
 scene06.intro,Teacher,"Class, follow one example at a time. A wrong prediction changes the weights. Watch the line and the mistake count together.",بچو، ایک وقت میں ایک مثال دیکھو۔ غلط اندازے پر وزن بدلتے ہیں۔ لکیر اور غلطیوں کی تعداد ساتھ دیکھو۔,,
 scene06.robo,Teacher,"Class, the actual model now separates every training example. Next, we must test a new example.",بچو، اصل ماڈل اب تمام تربیتی مثالیں الگ کر رہا ہے۔ اب ایک نئی مثال آزمانا ضروری ہے۔,,

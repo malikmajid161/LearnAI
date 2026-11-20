@@ -7,6 +7,7 @@ import "@fontsource/nunito/700.css";
 import "@fontsource/nunito/800.css";
 import "@fontsource/noto-nastaliq-urdu/400.css";
 import "./styles.css";
+import "./workspace.css";
 import { App } from "./app/App";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <BrowserRouter>

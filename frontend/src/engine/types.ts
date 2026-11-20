@@ -18,11 +18,16 @@ export interface ModelState extends Weights {
   epoch: number;
 }
 export interface WeightUpdate extends ModelState {
+  before?: Weights;
+  target?: Label;
+  scoreBefore?: number;
+  features?: { color: number; size: number };
   error: number;
   sampleId: string;
   prediction: Label;
 }
 export interface Prediction {
+  weights?: Weights;
   sampleId: string;
   label: Label;
   score: number;

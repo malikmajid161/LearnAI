@@ -17,6 +17,8 @@ import { Button } from "../ui/button";
 import { createRuntime, type Runtime } from "./runtime";
 import { useLesson } from "./store";
 import { Classroom } from "./Classroom";
+import { VoiceLesson } from "./VoiceLesson";
+import { explainRomanStep, romanDialogue } from "./roman-urdu";
 import type { Weights, Label } from "../engine/types";
 declare global {
   interface Window {
@@ -35,6 +37,11 @@ export function App() {
   const { t, i18n } = useTranslation(),
     state = useLesson(),
     host = useRef<HTMLDivElement>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [explainSteps, setExplainSteps] = useState(true);
+  const [controlTab, setControlTab] = useState<
+    "weights" | "examples" | "test" | "explain"
+  >("weights");
   const [runtime, setRuntime] = useState<Runtime | null>(null),
     [startupError, setStartupError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -82,6 +89,10 @@ export function App() {
   }, [i18n.language, runtime]);
   useEffect(() => {
     if (!runtime) return;
+    runtime.director.explanationPacing = explainSteps;
+  }, [runtime, explainSteps]);
+  useEffect(() => {
+    if (!runtime) return;
     const timer = setInterval(
       () => setFps(runtime.world.performance().meanFps),
       1000,
@@ -105,16 +116,30 @@ export function App() {
       !!runtime && state.graphReady && (paused || state.inspecting) && !busy;
   const current = state.dataset[selected],
     model = state.model;
+  useEffect(() => {
+    if (!runtime || !state.graphReady) return;
+    void runtime.model
+      .predict({ id: "student-test", color: testColor, size: testSize })
+      .catch((e) => setMessage(e instanceof Error ? e.message : String(e)));
+  }, [
+    runtime,
+    state.graphReady,
+    testColor,
+    testSize,
+    model?.w1,
+    model?.w2,
+    model?.b,
+  ]);
   const setWeight = (key: keyof Weights, value: number) => {
     if (!runtime || !model || !canEdit) return;
-    void run(() =>
-      runtime.model.setWeights({
+    void runtime.model
+      .setWeights({
         w1: model.w1,
         w2: model.w2,
         b: model.b,
         [key]: value,
-      }),
-    );
+      })
+      .catch((e) => setMessage(e instanceof Error ? e.message : String(e)));
   };
   const editExample = (key: "color" | "size" | "label", value: number) => {
     if (!runtime || !canEdit) return;
@@ -236,7 +261,21 @@ export function App() {
               {t("seed")}
             </span>
           </div>
-          <Classroom runtime={runtime} />
+          <details
+            className="guide-drawer"
+            open={guideOpen}
+            onToggle={(e) => setGuideOpen(e.currentTarget.open)}
+          >
+            <summary>
+              {i18n.language === "ur"
+                ? "استاد کی وضاحت اور تجربے کی رہنمائی"
+                : "Teacher explanation & experiment guide"}
+            </summary>
+            <Classroom
+              runtime={runtime}
+              onStageChange={() => setGuideOpen(false)}
+            />
+          </details>
           <div className="workspace-grid">
             <section className="scene-panel">
               <div className="scene-topline">
@@ -294,8 +333,11 @@ export function App() {
                     {state.lastStep.error}
                   </span>
                   <code>
-                    w₁={state.lastStep.w1.toFixed(3)} · w₂=
-                    {state.lastStep.w2.toFixed(3)} · b=
+                    w₁: {state.lastStep.before?.w1.toFixed(3) ?? "?"} →{" "}
+                    {state.lastStep.w1.toFixed(3)} · w₂:{" "}
+                    {state.lastStep.before?.w2.toFixed(3) ?? "?"} →{" "}
+                    {state.lastStep.w2.toFixed(3)} · b:{" "}
+                    {state.lastStep.before?.b.toFixed(3) ?? "?"} →{" "}
                     {state.lastStep.b.toFixed(3)}
                   </code>
                 </div>
@@ -337,6 +379,15 @@ export function App() {
                   <SlidersHorizontal size={16} />
                   {t("whatif")}
                 </Button>
+                <label className="explain-toggle">
+                  <input
+                    type="checkbox"
+                    checked={explainSteps}
+                    onChange={(e) => setExplainSteps(e.target.checked)}
+                    aria-label="Explain each step"
+                  />{" "}
+                  Roman Urdu: har step samjhao
+                </label>
                 <label className="speed-control">
                   {t("speed")}
                   <select
@@ -355,41 +406,192 @@ export function App() {
                   </select>
                 </label>
               </div>
+              <section className="stat-row" aria-label="Model statistics">
+                {[
+                  ["mistakes", String(model?.mistakes ?? 0), "mistakes"],
+                  ["epochs", String(model?.epoch ?? 0), "epochs"],
+                  [
+                    "agreement",
+                    `${Math.round((model?.accuracy ?? 0) * 100)}%`,
+                    "accuracy",
+                  ],
+                  ["updateCount", String(state.updates), "updates"],
+                ].map(([label, value, id]) => (
+                  <div className="stat-card" key={id}>
+                    <span>{t(label)}</span>
+                    <strong data-testid={id} dir="ltr">
+                      {value}
+                    </strong>
+                  </div>
+                ))}
+              </section>
+              <motion.section
+                className="dialogue-card"
+                aria-live="polite"
+                key={state.dialogue.key}
+                initial={{ opacity: 0.4, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                <span className="speaker-icon">“</span>
+                <div>
+                  <small>
+                    {state.dialogue.character === "Narrator"
+                      ? i18n.language === "ur"
+                        ? "راوی"
+                        : "NARRATOR"
+                      : state.dialogue.character === "Robo"
+                        ? t("robo")
+                        : i18n.language === "ur"
+                          ? state.dialogue.character === "Teacher"
+                            ? "استاد"
+                            : "طالب علم"
+                          : state.dialogue.character}
+                  </small>
+                  <p
+                    dir={explainSteps ? "ltr" : undefined}
+                    lang={explainSteps ? "ur-Latn" : undefined}
+                    data-testid="live-explanation"
+                  >
+                    {explainSteps && state.lastStep
+                      ? explainRomanStep(state.lastStep).text
+                      : explainSteps
+                        ? (romanDialogue[state.dialogue.key] ??
+                          t(state.dialogue.key))
+                        : t(state.dialogue.key)}
+                  </p>
+                  {explainSteps && (
+                    <p
+                      className="mobile-step-explanation"
+                      lang="ur-Latn"
+                      dir="ltr"
+                    >
+                      {state.lastStep
+                        ? explainRomanStep(state.lastStep).short
+                        : (romanDialogue[state.dialogue.key] ??
+                          t(state.dialogue.key))}
+                    </p>
+                  )}
+                  {state.labelKey && (
+                    <span className="feature-tag">{t(state.labelKey)}</span>
+                  )}
+                </div>
+              </motion.section>
+              {state.trainingResult && (
+                <div className="feedback success" role="status">
+                  {t(
+                    state.trainingResult.converged
+                      ? "separable"
+                      : "notSeparable",
+                  )}
+                </div>
+              )}
+              {(message || startupError || state.director.error) && (
+                <div className="feedback" role="status">
+                  {message || startupError || state.director.error}
+                </div>
+              )}
+              {state.inspecting && (
+                <div className="snapshot-note">{t("snapshot")}</div>
+              )}
             </section>
             <aside className="inspector">
-              <div className="panel-heading">
-                <SlidersHorizontal size={18} />
-                <h2>{t("inside")}</h2>
+              <div
+                className="control-tabs"
+                role="tablist"
+                aria-label={
+                  i18n.language === "ur"
+                    ? "تجربے کے کنٹرول"
+                    : "Experiment controls"
+                }
+              >
+                {(["weights", "examples", "test", "explain"] as const).map(
+                  (tab, i) => (
+                    <button
+                      key={tab}
+                      role="tab"
+                      id={`tab-${tab}`}
+                      aria-selected={controlTab === tab}
+                      aria-controls={`panel-${tab}`}
+                      onClick={() => setControlTab(tab)}
+                    >
+                      {i18n.language === "ur"
+                        ? ["وزن", "مثالیں", "آزماؤ", "سمجھو"][i]
+                        : ["Weights", "Examples", "Test", "Samjho"][i]}
+                    </button>
+                  ),
+                )}
               </div>
-              <p className="inspector-hint">
-                {t(state.inspecting ? "activeInspect" : "inspectHint")}
-              </p>
-              <div className="formula-block">
-                <span>{t("formula")}</span>
-                <code dir="ltr">w₁ × color + w₂ × size + b = 0</code>
+              <div
+                role="tabpanel"
+                id="panel-explain"
+                aria-labelledby="tab-explain"
+                hidden={controlTab !== "explain"}
+              >
+                <VoiceLesson />
               </div>
-              {(["w1", "w2", "b"] as const).map((key, i) => (
-                <label className="slider-group" key={key}>
-                  <span>
-                    {t(["colorWeight", "sizeWeight", "bias"][i])}
-                    <b dir="ltr" data-testid={`weight-${key}`}>
-                      {model?.[key].toFixed(3) ?? "—"}
-                    </b>
-                  </span>
-                  <input
-                    type="range"
-                    min="-2"
-                    max="2"
-                    step=".01"
-                    value={model?.[key] ?? 0}
-                    disabled={!canEdit}
-                    onChange={(e) => setWeight(key, Number(e.target.value))}
-                    dir="ltr"
-                    aria-label={t(["colorWeight", "sizeWeight", "bias"][i])}
-                  />
-                </label>
-              ))}
-              <div className="inspector-actions">
+              <div
+                role="tabpanel"
+                id="panel-weights"
+                aria-labelledby="tab-weights"
+                hidden={controlTab !== "weights"}
+              >
+                <div className="panel-heading">
+                  <SlidersHorizontal size={18} />
+                  <h2>{t("inside")}</h2>
+                </div>
+                <p className="inspector-hint">
+                  {t(state.inspecting ? "activeInspect" : "inspectHint")}
+                </p>
+                <div className="formula-block">
+                  <span>{t("formula")}</span>
+                  <code dir="ltr">w₁ × color + w₂ × size + b = 0</code>
+                </div>
+                <div className="simple-rule">
+                  <p>
+                    {i18n.language === "ur"
+                      ? "۱۔ دائیں جانے سے آم زیادہ پیلا، اوپر جانے سے زیادہ بڑا ہوتا ہے۔"
+                      : "1. Further right = more yellow. Higher up = bigger mango."}
+                  </p>
+                  <p>
+                    {i18n.language === "ur"
+                      ? "۲۔ ماڈل رنگ، سائز اور بائس سے ایک اسکور بناتا ہے۔ صفر یا زیادہ: اچھا۔ صفر سے کم: خراب۔"
+                      : "2. Color, size and bias give a score: zero or above = Good; below zero = Bad."}
+                  </p>
+                  <p>
+                    {i18n.language === "ur"
+                      ? "۳۔ لکیر اسکور صفر والی جگہ ہے۔ غلط جواب پر ماڈل وزن بدلتا ہے، اس لیے لکیر بدلتی ہے۔"
+                      : "3. The line is where the score is zero. A wrong answer changes the weights, so the line moves."}
+                  </p>
+                </div>
+                {(["w1", "w2", "b"] as const).map((key, i) => (
+                  <label className="slider-group" key={key}>
+                    <span>
+                      {t(["colorWeight", "sizeWeight", "bias"][i])}
+                      <b dir="ltr" data-testid={`weight-${key}`}>
+                        {model?.[key].toFixed(3) ?? "—"}
+                      </b>
+                    </span>
+                    <input
+                      type="range"
+                      min="-2"
+                      max="2"
+                      step=".01"
+                      value={model?.[key] ?? 0}
+                      disabled={!canEdit}
+                      onInput={(e) =>
+                        setWeight(key, Number(e.currentTarget.value))
+                      }
+                      dir="ltr"
+                      aria-label={t(["colorWeight", "sizeWeight", "bias"][i])}
+                    />
+                  </label>
+                ))}
+              </div>
+              <div
+                className="inspector-actions"
+                hidden={controlTab === "explain"}
+              >
                 <Button
                   variant="secondary"
                   disabled={!runtime || !paused || busy}
@@ -420,208 +622,206 @@ export function App() {
                   )}
                 </span>
               </div>
-            </aside>
-          </div>
-          <section className="stat-row" aria-label="Model statistics">
-            {[
-              ["mistakes", String(model?.mistakes ?? 0), "mistakes"],
-              ["epochs", String(model?.epoch ?? 0), "epochs"],
-              [
-                "agreement",
-                `${Math.round((model?.accuracy ?? 0) * 100)}%`,
-                "accuracy",
-              ],
-              ["updateCount", String(state.updates), "updates"],
-            ].map(([label, value, id]) => (
-              <div className="stat-card" key={id}>
-                <span>{t(label)}</span>
-                <strong data-testid={id} dir="ltr">
-                  {value}
-                </strong>
-              </div>
-            ))}
-          </section>
-          <motion.section
-            className="dialogue-card"
-            aria-live="polite"
-            key={state.dialogue.key}
-            initial={{ opacity: 0.4, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <span className="speaker-icon">“</span>
-            <div>
-              <small>
-                {state.dialogue.character === "Narrator"
-                  ? i18n.language === "ur"
-                    ? "راوی"
-                    : "NARRATOR"
-                  : state.dialogue.character === "Robo"
-                    ? t("robo")
-                    : i18n.language === "ur"
-                      ? state.dialogue.character === "Teacher"
-                        ? "استاد"
-                        : "طالب علم"
-                      : state.dialogue.character}
-              </small>
-              <p>{t(state.dialogue.key)}</p>
-              {state.labelKey && (
-                <span className="feature-tag">{t(state.labelKey)}</span>
-              )}
-            </div>
-          </motion.section>
-          {state.trainingResult && (
-            <div className="feedback success" role="status">
-              {t(state.trainingResult.converged ? "separable" : "notSeparable")}
-            </div>
-          )}
-          {(message || startupError || state.director.error) && (
-            <div className="feedback" role="status">
-              {message || startupError || state.director.error}
-            </div>
-          )}
-          {state.inspecting && (
-            <div className="snapshot-note">{t("snapshot")}</div>
-          )}
-          <section className="experiment-grid">
-            <div className="experiment-card">
-              <div className="panel-heading">
-                <FlaskConical size={20} />
-                <h2>{t("datasetTitle")}</h2>
-              </div>
-              <p>{t("editHint")}</p>
-              <label className="field-label">
-                {t("sample")}
-                <select
-                  value={selected}
-                  onChange={(e) => setSelected(Number(e.target.value))}
+              <section className="experiment-grid">
+                <div
+                  className="experiment-card"
+                  role="tabpanel"
+                  id="panel-examples"
+                  aria-labelledby="tab-examples"
+                  hidden={controlTab !== "examples"}
                 >
-                  {state.dataset.map((m, index) => (
-                    <option key={m.id} value={index}>
-                      {index + 1} · {m.id}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {current && (
-                <>
-                  <div className="example-fields">
-                    {(["color", "size"] as const).map((key) => (
-                      <label key={key}>
-                        {t(key === "color" ? "feature" : "size")}
-                        <input
-                          type="number"
-                          min="0"
-                          max="1"
-                          step=".01"
-                          value={current[key]}
-                          disabled={!canEdit}
-                          onChange={(e) => {
-                            const value = Number(e.target.value);
-                            if (
-                              Number.isFinite(value) &&
-                              value >= 0 &&
-                              value <= 1
-                            )
-                              editExample(key, value);
-                          }}
-                          aria-label={t(key === "color" ? "feature" : "size")}
-                        />
-                      </label>
-                    ))}
-                    <label>
-                      {t("label")}
-                      <select
-                        value={current.label}
+                  <div className="panel-heading">
+                    <FlaskConical size={20} />
+                    <h2>{t("datasetTitle")}</h2>
+                  </div>
+                  <p>{t("editHint")}</p>
+                  <label className="field-label">
+                    {t("sample")}
+                    <select
+                      value={selected}
+                      onChange={(e) => setSelected(Number(e.target.value))}
+                    >
+                      {state.dataset.map((m, index) => (
+                        <option key={m.id} value={index}>
+                          {index + 1} · {m.id}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {current && (
+                    <>
+                      <div className="example-fields">
+                        {(["color", "size"] as const).map((key) => (
+                          <label key={key}>
+                            {t(key === "color" ? "feature" : "size")}
+                            <input
+                              type="number"
+                              min="0"
+                              max="1"
+                              step=".01"
+                              value={current[key]}
+                              disabled={!canEdit}
+                              onChange={(e) => {
+                                const value = Number(e.target.value);
+                                if (
+                                  Number.isFinite(value) &&
+                                  value >= 0 &&
+                                  value <= 1
+                                )
+                                  editExample(key, value);
+                              }}
+                              aria-label={t(
+                                key === "color" ? "feature" : "size",
+                              )}
+                            />
+                          </label>
+                        ))}
+                        <label>
+                          {t("label")}
+                          <select
+                            value={current.label}
+                            disabled={!canEdit}
+                            onChange={(e) =>
+                              editExample("label", Number(e.target.value))
+                            }
+                          >
+                            <option value="1">{t("good")}</option>
+                            <option value="0">{t("bad")}</option>
+                          </select>
+                        </label>
+                      </div>
+                      <Button
+                        variant="secondary"
                         disabled={!canEdit}
-                        onChange={(e) =>
-                          editExample("label", Number(e.target.value))
+                        onClick={() =>
+                          runtime &&
+                          void run(() => runtime.model.trainStep(selected))
                         }
                       >
-                        <option value="1">{t("good")}</option>
-                        <option value="0">{t("bad")}</option>
-                      </select>
+                        {t("teach")}
+                      </Button>
+                    </>
+                  )}
+                </div>
+                <div
+                  className="experiment-card"
+                  role="tabpanel"
+                  id="panel-test"
+                  aria-labelledby="tab-test"
+                  hidden={controlTab !== "test"}
+                >
+                  <h2>{t("prediction")}</h2>
+                  <div className="test-features">
+                    <label>
+                      {t("feature")}
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step=".01"
+                        value={testColor}
+                        onInput={(e) =>
+                          setTestColor(Number(e.currentTarget.value))
+                        }
+                        dir="ltr"
+                        aria-label={t("feature") + " · test"}
+                      />
+                      <b dir="ltr">{testColor.toFixed(2)}</b>
+                    </label>
+                    <label>
+                      {t("size")}
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step=".01"
+                        value={testSize}
+                        onInput={(e) =>
+                          setTestSize(Number(e.currentTarget.value))
+                        }
+                        dir="ltr"
+                        aria-label={t("size") + " · test"}
+                      />
+                      <b dir="ltr">{testSize.toFixed(2)}</b>
                     </label>
                   </div>
                   <Button
                     variant="secondary"
-                    disabled={!canEdit}
+                    disabled={!runtime || !state.graphReady || busy}
                     onClick={() =>
                       runtime &&
-                      void run(() => runtime.model.trainStep(selected))
+                      void run(() =>
+                        runtime.model.predict({
+                          id: "student-test",
+                          color: testColor,
+                          size: testSize,
+                        }),
+                      )
                     }
                   >
-                    {t("teach")}
+                    {t("predict")}
                   </Button>
-                </>
-              )}
-            </div>
-            <div className="experiment-card">
-              <h2>{t("prediction")}</h2>
-              <div className="test-features">
-                <label>
-                  {t("feature")}
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step=".01"
-                    value={testColor}
-                    onChange={(e) => setTestColor(Number(e.target.value))}
-                    dir="ltr"
-                    aria-label={t("feature") + " · test"}
-                  />
-                  <b dir="ltr">{testColor.toFixed(2)}</b>
-                </label>
-                <label>
-                  {t("size")}
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step=".01"
-                    value={testSize}
-                    onChange={(e) => setTestSize(Number(e.target.value))}
-                    dir="ltr"
-                    aria-label={t("size") + " · test"}
-                  />
-                  <b dir="ltr">{testSize.toFixed(2)}</b>
-                </label>
-              </div>
-              <Button
-                variant="secondary"
-                disabled={!runtime || !state.graphReady || busy}
-                onClick={() =>
-                  runtime &&
-                  void run(() =>
-                    runtime.model.predict({
-                      id: "student-test",
-                      color: testColor,
-                      size: testSize,
-                    }),
-                  )
-                }
-              >
-                {t("predict")}
-              </Button>
-              <div className="prediction-result" data-testid="prediction">
-                {state.prediction ? (
-                  <>
-                    <b>{t(state.prediction.label ? "good" : "bad")}</b>
-                    <span>
-                      {t("margin")}:{" "}
-                      <span dir="ltr">
-                        {state.prediction.margin.toFixed(3)}
-                      </span>
-                    </span>
-                  </>
-                ) : (
-                  t("noPrediction")
-                )}
-              </div>
-              <small>{t("marginHelp")}</small>
-            </div>
-          </section>
+                  <div className="prediction-result" data-testid="prediction">
+                    {state.prediction ? (
+                      <>
+                        <b>{t(state.prediction.label ? "good" : "bad")}</b>
+                        <span>
+                          {t("margin")}:{" "}
+                          <span dir="ltr">
+                            {state.prediction.margin.toFixed(3)}
+                          </span>
+                        </span>
+                      </>
+                    ) : (
+                      t("noPrediction")
+                    )}
+                  </div>
+                  <small>{t("marginHelp")}</small>
+                  {state.prediction && (
+                    <div className="simple-rule" aria-live="polite">
+                      <strong>
+                        {i18n.language === "ur"
+                          ? "یہ جواب کیوں آیا؟"
+                          : "Why this answer?"}
+                      </strong>
+                      {state.prediction.weights && (
+                        <p>
+                          <code dir="ltr">
+                            ({state.prediction.weights.w1.toFixed(2)} ×{" "}
+                            {state.prediction.color.toFixed(2)}) + (
+                            {state.prediction.weights.w2.toFixed(2)} ×{" "}
+                            {state.prediction.size.toFixed(2)}) +{" "}
+                            {state.prediction.weights.b.toFixed(2)} ≈{" "}
+                            {state.prediction.score.toFixed(3)}
+                          </code>
+                        </p>
+                      )}
+                      <p>
+                        {i18n.language === "ur"
+                          ? "اس آم کے لیے اصل ماڈل کا اسکور: "
+                          : "The real model's score for this mango: "}
+                        <b dir="ltr">{state.prediction.score.toFixed(3)}</b>.
+                      </p>
+                      <p>
+                        {state.prediction.label
+                          ? i18n.language === "ur"
+                            ? "اسکور صفر یا زیادہ ہے، اس لیے ماڈل اچھا کہتا ہے۔"
+                            : "It is zero or above, so the model says Good."
+                          : i18n.language === "ur"
+                            ? "اسکور صفر سے کم ہے، اس لیے ماڈل خراب کہتا ہے۔"
+                            : "It is below zero, so the model says Bad."}
+                      </p>
+                      <p>
+                        {i18n.language === "ur"
+                          ? "سلائیڈر بدلو: یہ آم بورڈ پر چلے گا اور جواب خود بدل جائے گا۔"
+                          : "Move a slider: the mango moves on the board and its answer updates automatically."}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </section>
+            </aside>
+          </div>
           <footer>
             <span>{t("footer")}</span>
             <span>{t("noInternet")}</span>
