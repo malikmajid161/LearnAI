@@ -1,0 +1,1 @@
+"""Local LearnAI backend application."""

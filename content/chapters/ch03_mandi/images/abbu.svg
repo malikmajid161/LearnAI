@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" stroke="#243B38" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g id="armL"><path d="M317 529Q355 498 392 551L301 806Q264 845 224 796Z" fill="#FFF7DF"/><circle cx="257" cy="816" r="39" fill="#E6AD90"/></g>
+        <g id="armR"><path d="M707 529Q669 498 632 551L723 806Q760 845 800 796Z" fill="#FFF7DF"/><circle cx="766" cy="816" r="39" fill="#E6AD90"/></g>
+        <g id="body"><path d="M354 510Q512 468 670 510L691 839H333Z" fill="#FFF7DF"/><rect x="372" y="833" width="115" height="132" rx="30" fill="#243B38"/><rect x="537" y="833" width="115" height="132" rx="30" fill="#243B38"/></g>
+        <g id="head"><ellipse cx="512" cy="330" rx="158" ry="181" fill="#E6AD90"/><path d="M356 291Q342 133 509 133Q673 125 670 291Q536 215 356 291Z" fill="#243B38"/><path d="M386 388Q512 510 638 388Q614 536 512 552Q410 536 386 388Z" fill="#243B38"/></g>
+        <g id="face"><circle cx="447" cy="330" r="15" fill="#243B38"/><circle cx="577" cy="330" r="15" fill="#243B38"/><path d="M465 408Q512 438 558 408"/></g></svg>

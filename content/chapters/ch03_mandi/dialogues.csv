@@ -1,0 +1,10 @@
+step_id,character,en,ur,audio_en,audio_ur
+scene05.title,Teacher,Mangoes become data,آم ڈیٹا بن گئے,,
+scene05.ali,Student,"Each mango has a color, a size, and a label. Let’s put them on a graph.",ہر آم کا ایک رنگ، سائز اور لیبل ہے۔ آؤ انہیں گراف پر رکھیں۔,,
+scene05.narrator,Teacher,Color decides the horizontal position. Size decides the height. The label gives each dot its color.,رنگ سے افقی جگہ اور سائز سے اونچائی طے ہوتی ہے۔ لیبل سے ہر نقطے کا رنگ ملتا ہے۔,,
+scene06.title,Teacher,Robo learns from mistakes,روبو غلطیوں سے سیکھتا ہے,,
+scene06.intro,Teacher,"Class, follow one example at a time. A wrong prediction changes the weights. Watch the line and the mistake count together.",بچو، ایک وقت میں ایک مثال دیکھو۔ غلط اندازے پر وزن بدلتے ہیں۔ لکیر اور غلطیوں کی تعداد ساتھ دیکھو۔,,
+scene06.robo,Teacher,"Class, the actual model now separates every training example. Next, we must test a new example.",بچو، اصل ماڈل اب تمام تربیتی مثالیں الگ کر رہا ہے۔ اب ایک نئی مثال آزمانا ضروری ہے۔,,
+scene06.limit,Teacher,Some examples are still on the wrong side. A straight line cannot always separate every dataset.,کچھ مثالیں ابھی غلط طرف ہیں۔ ایک سیدھی لکیر ہر ڈیٹا سیٹ کو الگ نہیں کر سکتی۔,,
+scene06.next,Teacher,"Now pause and try What if. Change the examples or the weights, then let Robo learn again.",اب رک کر تجربہ کرو۔ مثالیں یا وزن بدلو، پھر روبو کو دوبارہ سیکھنے دو۔,,
+terms.features,Teacher,Features: color and size,خصوصیات: رنگ اور سائز,,

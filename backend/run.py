@@ -1,0 +1,8 @@
+"""CPU-only sidecar entry point, never bound to a public network interface."""
+
+import uvicorn
+
+from backend.app.main import app
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8765, log_level="warning")

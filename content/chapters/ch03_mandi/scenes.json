@@ -1,0 +1,195 @@
+{
+  "chapter": "ch03_mandi",
+  "seed": 42,
+  "assets": {
+    "robo": "images/robo.svg",
+    "ali": "images/ali.svg",
+    "abbu": "images/abbu.svg",
+    "mango": "images/mango.svg",
+    "sky": "images/mandi_sky.svg",
+    "middle": "images/mandi_middle.svg",
+    "front": "images/mandi_front.svg"
+  },
+  "dataset": [
+    {
+      "id": "m01",
+      "color": 0.16,
+      "size": 0.18,
+      "label": 0
+    },
+    {
+      "id": "m02",
+      "color": 0.23,
+      "size": 0.35,
+      "label": 0
+    },
+    {
+      "id": "m03",
+      "color": 0.34,
+      "size": 0.21,
+      "label": 0
+    },
+    {
+      "id": "m04",
+      "color": 0.39,
+      "size": 0.43,
+      "label": 0
+    },
+    {
+      "id": "m05",
+      "color": 0.47,
+      "size": 0.27,
+      "label": 0
+    },
+    {
+      "id": "m06",
+      "color": 0.61,
+      "size": 0.68,
+      "label": 1
+    },
+    {
+      "id": "m07",
+      "color": 0.71,
+      "size": 0.54,
+      "label": 1
+    },
+    {
+      "id": "m08",
+      "color": 0.79,
+      "size": 0.81,
+      "label": 1
+    },
+    {
+      "id": "m09",
+      "color": 0.87,
+      "size": 0.64,
+      "label": 1
+    },
+    {
+      "id": "m10",
+      "color": 0.92,
+      "size": 0.91,
+      "label": 1
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene05",
+      "titleKey": "scene05.title",
+      "commands": [
+        {
+          "type": "spawn",
+          "target": "characters"
+        },
+        {
+          "type": "spawn",
+          "target": "mangoes"
+        },
+        {
+          "type": "walk",
+          "target": "abbu",
+          "x": 1020,
+          "y": 510,
+          "durationMs": 1200
+        },
+        {
+          "type": "say",
+          "character": "Student",
+          "key": "scene05.ali",
+          "durationMs": 4200
+        },
+        {
+          "type": "toGraph",
+          "ids": [
+            "m01",
+            "m02",
+            "m03",
+            "m04",
+            "m05",
+            "m06",
+            "m07",
+            "m08",
+            "m09",
+            "m10"
+          ],
+          "durationMs": 700
+        },
+        {
+          "type": "say",
+          "character": "Teacher",
+          "key": "scene05.narrator",
+          "durationMs": 4200
+        },
+        {
+          "type": "showLabel",
+          "target": "features",
+          "key": "terms.features"
+        }
+      ]
+    },
+    {
+      "id": "scene06",
+      "titleKey": "scene06.title",
+      "commands": [
+        {
+          "type": "say",
+          "character": "Teacher",
+          "key": "scene06.intro",
+          "durationMs": 4200
+        },
+        {
+          "type": "train",
+          "maxEpochs": 50
+        },
+        {
+          "type": "react",
+          "target": "robo",
+          "source": "lastTrainingStep"
+        },
+        {
+          "type": "branch",
+          "when": "hasErrors",
+          "then": [
+            {
+              "type": "say",
+              "character": "Teacher",
+              "key": "scene06.limit",
+              "durationMs": 4200
+            }
+          ],
+          "otherwise": [
+            {
+              "type": "say",
+              "character": "Teacher",
+              "key": "scene06.robo",
+              "durationMs": 4200
+            }
+          ]
+        },
+        {
+          "type": "predict",
+          "sample": {
+            "id": "unseen01",
+            "color": 0.82,
+            "size": 0.72
+          }
+        },
+        {
+          "type": "react",
+          "target": "robo",
+          "source": "lastPrediction"
+        },
+        {
+          "type": "enableControls",
+          "enabled": true
+        },
+        {
+          "type": "say",
+          "character": "Teacher",
+          "key": "scene06.next",
+          "durationMs": 4200
+        }
+      ]
+    }
+  ]
+}

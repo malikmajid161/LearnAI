@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "seed": 42,
+  "steps_compared": 90,
+  "max_weight_delta": 0.0,
+  "training_accuracy": 1.0,
+  "epochs": 9,
+  "unseen_points": 100,
+  "unseen_prediction_agreement": 1.0,
+  "reference": "sklearn SGDClassifier(loss=perceptron, penalty=None, eta0=0.18, shuffle=False)"
+}
