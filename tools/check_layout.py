@@ -53,9 +53,8 @@ for ch in chapters:
         lessons += 1
         if not re.fullmatch(r"lesson\d\d_\d\d_[a-z0-9_]+", ls.name):
             errors.append(f"{ls.name}: bad lesson folder name")
-        for f in ("STATUS.md", "SPEC.md", "TEST.md", "RESULT.scene.md", "RESULT.activity.md"):
-            if not (ls / f).exists():
-                errors.append(f"{ch.name}/{ls.name}: {f} missing")
+        if not (ls / "STATUS.md").exists():
+            errors.append(f"{ch.name}/{ls.name}: STATUS.md missing")
         for d in ("audio", "assets", "widget-config"):
             if not (ls / d).is_dir():
                 errors.append(f"{ch.name}/{ls.name}: folder {d}/ missing")

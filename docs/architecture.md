@@ -120,11 +120,11 @@ tests/acceptance/       written by the Planner
 
 ```
 content/chapters/chNN_name/lessonNN_MM_name/
-  STATUS.md      status and lock of each part, log
-  SPEC.md        written by the Planner, approved by both owners
+  STATUS.md      status and lock of each part, log (always there)
+  SPEC.md        written by the Planner, approved by both owners (created when the spec is written)
   RESULT.scene.md     written by the Builder of the scene part (Majid)
   RESULT.activity.md  written by the Builder of the activity part (Khuzaima)
-  TEST.md        manual test and independent AI test records
+  TEST.md        manual test and independent AI test records (created when testing starts)
   scene.json     the beats
   strings.json   every visible string, with en and ur
   audio/ur/  audio/en/    narration files (ASCII names)

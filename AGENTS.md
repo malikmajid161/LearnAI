@@ -205,8 +205,8 @@ ops/errors/             error reports and diagnoses
 content/chapters/chNN_name/                             10 chapters
     CHAPTER.md
     lessonNN_MM_name/                                   27 lessons
-        STATUS.md  SPEC.md  TEST.md
-        RESULT.scene.md  RESULT.activity.md
+        STATUS.md                                       always there
+        SPEC.md  TEST.md  RESULT.scene.md  RESULT.activity.md   created when written or built, not before
         scene.json  strings.json  quiz.json             scene part (Majid), created at build time
         audio/ur/  audio/en/  assets/                   scene part (Majid)
         widget-config/                                  activity part (Khuzaima): settings and its own strings.json, no code
