@@ -56,16 +56,16 @@ export class Puppet extends Phaser.GameObjects.Container {
       const body = scene.add
         .image(0, -155, "teacher-standing")
         .setScale(ratio)
-        .setCrop(330, 285, texture.width - 330, texture.height - 285);
+        .setCrop(330, 325, texture.width - 330, texture.height - 325);
       const head = scene.add
         .image(0, -155 - texture.height * 0.34 * ratio, "teacher-standing")
         .setOrigin(0.5, 0.16)
         .setScale(ratio)
-        .setCrop(0, 0, texture.width, 300);
+        .setCrop(0, 0, texture.width, 325);
       this.layers.set("body", body);
       this.layers.set("head", head);
       const arm = scene.add
-        .image(-46, -289, "teacher-reaching-arm")
+        .image(-46, -289, "teacher-armL")
         .setOrigin(0.5, 0.05);
       this.layers.set("armL", arm);
       this.add([body, arm, head]);
