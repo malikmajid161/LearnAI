@@ -5,17 +5,52 @@ An interactive visual AI learning platform for secondary school students (Class 
 - Team: Muhammad Majid Ali (FA23-BAI-045), Khuzaima Ishtiaq (FA23-BAI-029)
 - Supervisor: Dr. Jamal Hussain Shah
 
+## What it is
+
+Beginners with no coding background learn AI through animated lessons and hands-on activities. Each lesson plays by itself first (characters, narration, a real example), then hands control to the student, who predicts, experiments and finishes an activity. Every AI result on screen is computed for real, not pre-recorded.
+
+- 10 chapters, each ending with a quiz; 70% opens the next chapter.
+- Each lesson: real-world example, simple explanation, technical explanation, hands-on activity.
+- Students prepare a dataset, train a model from scratch, fine-tune a pre-trained model, and test it, without writing code.
+- A chatbot gives a hint first and a fuller explanation when asked.
+- Offline first: it must run in a school computer lab without internet.
+- After chapter 10, a Final Project Workspace is the students' final exam project.
+
 ## Status
 
-The repository was reset to a clean slate. The previous prototype is kept on the branch `archive/demo-v0` and nothing was lost. There is no lesson content and no product code yet: first the plan, the rules and the folder structure, then Lesson 1.1 as the pilot.
+Planning phase. The plan, the rules and the folder structure are in place. There is no product code yet: Lesson 1.1 ("What is AI?") is the pilot, and its spec is the next thing written. The previous prototype is kept on the branch `archive/demo-v0`.
+
+Where every lesson stands: `docs/lesson-status.md`. Open decisions: `docs/open-questions.md`.
+
+## How the work is split
+
+Work is split by module, not by chapter. Both members work on every chapter, each on his own modules, and push and test side by side.
+
+| Module (from the proposal) | Owner |
+|---|---|
+| Visual Learning Engine, Quiz and Level System, AI Training and Testing Workspace, AI Applications and Tools Guide | Majid |
+| Activity and Simulation Engine, Dataset Builder, Progress and Guidance System, Final Project Workspace | Khuzaima |
+
+Every lesson has a scene part (Majid) and an activity part (Khuzaima). They meet at an interface written in the lesson's spec. The full rules, one owner per path, are in `AGENTS.md`; the owner of each path is in `.github/CODEOWNERS`.
+
+## Stack (proposed, to be confirmed by both members)
+
+| Job | Technology |
+|---|---|
+| Lessons, scenes, quiz, progress | TypeScript, React, Vite |
+| Offline desktop app | Tauri |
+| Training and prediction API | Python, FastAPI, PyTorch, scikit-learn |
+| Local data | SQLite |
+| Scene, quiz and contract files | JSON Schema, validated in CI |
 
 ## Where to start
 
-1. `AGENTS.md`: the project contract. Everyone reads it first, including the AI agents.
+1. `AGENTS.md`: the project contract. Everyone reads it first.
 2. `docs/project.md`: what is being built and what is still undecided.
-3. `docs/roadmap.md`: the phases and what "done" means for each.
-4. `docs/open-questions.md`: decisions that block work.
-5. `docs/chapter-plan.md` and `docs/implementation-guide.md`: the chapters, and how to implement them.
+3. `docs/ownership.md`: who builds what.
+4. `docs/chapter-plan.md`: the ten chapters.
+5. `docs/roadmap.md` and `docs/implementation-guide.md`: the phases and how to implement a lesson.
+6. `docs/open-questions.md`: decisions that block work.
 
 ## Layout
 
@@ -45,4 +80,15 @@ content/chapters/      10 chapters; each has its lessons, activity/, quiz/, chat
 content/final-project/ the final exam project (brief, rubric, templates)
 ```
 
-The module folders exist so every path has an owner from day one. They hold only a README. No code goes in until an approved spec names the path.
+Code lives only in `apps/`, `packages/` and `services/`. `content/` holds lessons, text, audio and settings, never code. A module folder holds only a README until an approved spec names its path. A lesson folder is created when work on that lesson starts.
+
+## Commands
+
+```
+make lint     check the repository layout (the only real command today)
+make help     list the commands; the test commands arrive with task P0-02
+```
+
+## Contributing
+
+See `CONTRIBUTING.md`. In short: work only in your own paths, branch from the latest `main`, small pull requests, never push to `main`, no secrets in the repo.
