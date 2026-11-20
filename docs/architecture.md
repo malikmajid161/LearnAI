@@ -88,7 +88,7 @@ The app works fully offline. Each PC keeps its own data in a local store. Whenev
 
 The earlier prototype used a game engine for the stage. The plan here prefers SVG because the characters must be rigged and replaceable. This is a recommendation, not a fact; D17 settles it after a small test.
 
-## 5. Repository layout (created by approved specs, not all at once)
+## 5. Repository layout (folders exist now; code is added only by approved specs)
 
 ```
 AGENTS.md
@@ -107,6 +107,8 @@ widgets/sim             widget host and reusable widgets          (Khuzaima)
 widgets/dataset-builder dataset builder                           (Khuzaima)
 services/training       training and prediction API               (Majid)
 services/access         accounts, class codes, login              (Khuzaima)
+services/sync           local store and sync to the server        (Khuzaima)
+ops/errors/             error reports and diagnoses
 content/chapters/       10 chapters, 27 lessons
 tests/acceptance/       written by the Planner
 ```

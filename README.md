@@ -24,7 +24,11 @@ AGENTS.md              the contract
 docs/                  plan, rules, templates
 decisions/             one file per decision
 plans/                 specs and proposals
+contracts/             schemas, concept map, constants, stubs (both)
+apps/  widgets/  services/   one folder per module, each with a README naming its owner
+tests/acceptance/      written by the Planner
+ops/errors/            error reports and diagnoses
 content/chapters/      10 chapters, 27 lessons (status files only for now)
 ```
 
-Product code folders (`apps/`, `widgets/`, `services/`, `contracts/`, `tests/`) are created by the first approved specs, not before.
+The module folders exist so every path has an owner from day one. They hold only a README. No code goes in until an approved spec names the path.
