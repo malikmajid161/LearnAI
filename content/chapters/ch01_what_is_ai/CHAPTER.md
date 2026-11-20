@@ -2,7 +2,7 @@
 
 | Lesson | Title | Folder |
 |---|---|---|
-| 1.1 | AI around us | `lesson01_01_ai_around_us/` |
+| 1.1 | What is AI? | `lesson01_01_what_is_ai/` |
 | 1.2 | AI versus ordinary software | `lesson01_02_ai_versus_ordinary_software/` |
 
 Each lesson folder has its own `STATUS.md` (status and lock of each part, log). This table lists the lessons only, so the status lives in one place. In every lesson the scene part is Majid's and the activity part is Khuzaima's (`docs/ownership.md`).

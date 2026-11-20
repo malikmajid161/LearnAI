@@ -36,12 +36,12 @@ Every chapter has: a lesson quiz at the end of each lesson and a chapter quiz at
 
 ### Chapter 1: What is AI?
 
-- **Goal:** the student can spot AI in daily life and tell it from ordinary software.
-- **1.1 AI around us:** where AI already is in a student's day, and where it is not.
-- **1.2 AI versus ordinary software:** a program that follows rules a person wrote versus one that learned from examples.
-- **Interactive approach:** sorting everyday things into "uses AI" and "does not", with the reason revealed; the same small task done once with hand-written rules and once with a learned model, side by side.
-- **Real computation:** a tiny rule-based classifier and a tiny learned classifier on the same inputs.
-- **Widgets:** sort board, rule-versus-learned panel.
+- **Goal:** the student can say what AI is (a program that learns from examples), spot it in daily life, and tell it from ordinary software.
+- **1.1 What is AI?:** a short opener on AI around us, then how a learner (a person, then a robot) learns to recognise things from labelled examples, what wrong examples do, and why it only knows what it was shown.
+- **1.2 AI versus ordinary software:** a program that follows rules a person wrote versus one that learned from examples; a computer is fast at steps, and that is not what makes it AI.
+- **Interactive approach:** an "AI or not" sort in the opener; a recogniser lab where the student predicts, changes labels and examples, and teaches the robot a new object; in 1.2 the same small task done once with hand-written rules and once with a learned model, side by side.
+- **Real computation:** a tiny nearest-example classifier with a real "Unknown" (1.1); a hand-written rule program next to it, real arithmetic and a real timer for the speed demo (1.2).
+- **Widgets:** AI-or-not sort board, recogniser lab, rule-versus-learned panel, speed demo.
 - **Internet:** none.
 
 ### Chapter 2: Data, the fuel of AI

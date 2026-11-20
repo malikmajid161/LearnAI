@@ -1,4 +1,4 @@
-# Lesson 1.1: AI around us
+# Lesson 1.1: What is AI?
 
 | Field | Value |
 |---|---|
@@ -26,3 +26,4 @@ This folder has no lesson content yet. Content is decided with both owners first
 
 - 2026-11-20: folder created. No content.
 - 2026-11-21: split into a scene part (Majid) and an activity part (Khuzaima).
+- 2026-11-21: retitled from "AI around us" to "What is AI?"; AI around us is its opener. Nothing was locked.
