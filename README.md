@@ -28,7 +28,8 @@ contracts/             schemas, concept map, constants, stubs (both)
 apps/  widgets/  services/   one folder per module, each with a README naming its owner
 tests/acceptance/      written by the Planner
 ops/errors/            error reports and diagnoses
-content/chapters/      10 chapters, 27 lessons (status files only for now)
+content/chapters/      10 chapters; each has its lessons, activity/, quiz/, chatbot/
+content/final-project/ the final exam project (brief, rubric, templates)
 ```
 
 The module folders exist so every path has an owner from day one. They hold only a README. No code goes in until an approved spec names the path.

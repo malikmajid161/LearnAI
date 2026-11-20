@@ -129,6 +129,10 @@ content/chapters/chNN_name/lessonNN_MM_name/
   quiz.json      the lesson's quiz questions
 ```
 
+Each chapter folder also holds, next to its lesson folders: `activity/` (chapter-level activity material), `quiz/` (the chapter quiz bank, `x.Q`) and `chatbot/` (knowledge the chatbot retrieves from; `[PROPOSED]`, see its README). After Chapter 10 comes `content/final-project/` (brief, rubric, templates; it is not a chapter).
+
+The lesson's `scene.json`, `strings.json` and `quiz.json` are not created as empty files, because an empty file would fail the schema check in CI. The Builder creates them when it builds the lesson.
+
 String ids look like `1.1.2.n` (lesson, beat, key). Audio files: `audio/<lang>/<beat>.mp3`. File names are ASCII only.
 
 ## 7. Constraints that shape everything
