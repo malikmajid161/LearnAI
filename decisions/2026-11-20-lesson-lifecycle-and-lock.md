@@ -10,7 +10,7 @@ Open question id: none
 
 Every lesson goes through: planned, spec-draft, spec-approved, building, built, manual-tested, ai-tested, finalized. It is pushed when built, tested manually and by an independent AI session, then finalized and **locked**. A locked lesson is only reopened through a change request.
 
-Both members have their own Builder. A Builder works only on a lesson whose `STATUS.md` says `Lock: builder:<its member>`.
+Both members have their own Builder. A Builder works only on a lesson whose row in `docs/lesson-status.md` says `Lock: builder:<its member>`.
 
 ## Why
 

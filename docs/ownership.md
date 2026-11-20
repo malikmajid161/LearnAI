@@ -61,7 +61,7 @@ Chapter 7 chains Khuzaima's Dataset Builder to Majid's Training Workspace, so th
 
 - **The interface** is written in the lesson spec before anything is built: widget name, props, result shape, and the outcome ids the scene reacts to. Both owners approve it.
 - **Both parts are built at the same time.** Each Builder works against a stub of the other part (`contracts/stubs/`). A stub is for development only; a lesson built on a stub cannot be finalized.
-- **Each part has its own** status and lock row in `STATUS.md`, its own branch (`build/L1.1-scene`, `build/L1.1-activity`), its own result file and its own pull request. The two pull requests are merged together when the lesson is `finalized`.
+- **Each part has its own** status and lock row in `docs/lesson-status.md`, its own branch (`build/L1.1-scene`, `build/L1.1-activity`), its own result file and its own pull request. The two pull requests are merged together when the lesson is `finalized`.
 - **Testing is joint.** When both parts are `built`, both owners play the whole lesson in Urdu and English, and then a fresh AI session tests it. Both finalize.
 - **Strings.** Scene strings are in `strings.json` (ids like `1.1.2.n`). Widget strings are in `widget-config/strings.json` (ids like `1.1.4.w.<key>`). Both have `en` and `ur`.
 

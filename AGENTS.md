@@ -163,7 +163,7 @@ The player emits the events listed in `docs/architecture.md` section 3 and publi
 | Final Project Workspace | Khuzaima | `packages/final-project` |
 | Lesson scene part (`scene.json`, `strings.json`, `audio/`, `assets/`, `quiz.json`) and each chapter's `quiz/` | Majid | `content/chapters/**` |
 | Lesson activity part (`widget-config/`) and each chapter's `activity/` and `chatbot/` | Khuzaima | `content/chapters/**` |
-| `CHAPTER.md`, `STATUS.md`, `SPEC.md`, `TEST.md` of a lesson | see sections 4B and 7 | `content/chapters/**` |
+| `CHAPTER.md`, `docs/lesson-status.md`, and a lesson's `SPEC.md`, `TEST.md` | see sections 4B and 7 | `content/chapters/**` |
 | Specs, proposals, acceptance tests, docs | Planner writes, the module's owner approves | `plans/`, `tests/acceptance/`, `docs/` |
 | Contracts and shared constants | Both (pull request approved by both) | `contracts/` |
 | Root files (workspace config, lockfile, CI, `.env.example`) | Both | repo root |
@@ -204,9 +204,9 @@ tests/acceptance/       written by the Planner
 ops/errors/             error reports and diagnoses
 content/chapters/chNN_name/                             10 chapters
     CHAPTER.md
-    lessonNN_MM_name/                                   27 lessons
-        STATUS.md                                       always there
+    lessonNN_MM_name/                                   27 lessons; the folder is created when work on it starts
         SPEC.md  TEST.md  RESULT.scene.md  RESULT.activity.md   created when written or built, not before
+        (status of every lesson: docs/lesson-status.md)
         scene.json  strings.json  quiz.json             scene part (Majid), created at build time
         audio/ur/  audio/en/  assets/                   scene part (Majid)
         widget-config/                                  activity part (Khuzaima): settings and its own strings.json, no code
@@ -260,7 +260,7 @@ Every unit of work (a lesson, a module feature, a fix) follows the same loop. Th
 9. **Independent AI test** (a fresh AI session that did not build it), recorded in `TEST.md`.
 10. **Finalize and lock** (the owner): `Status: finalized`, `Lock: finalized`, then merge. After this nobody edits the folder except through a change request.
 
-Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`, `built`, `manual-tested`, `ai-tested`, `finalized`. A task can also be `blocked` (with the reason written in `STATUS.md`).
+Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`, `built`, `manual-tested`, `ai-tested`, `finalized`. A task can also be `blocked` (with the reason written in `docs/lesson-status.md`).
 
 **Two parts per lesson.** A lesson has a scene part (Majid) and an activity part (Khuzaima). Each part is its own task with its own status, lock, branch (`build/L1.1-scene`, `build/L1.1-activity`) and result file, and the two parts are built at the same time. Parts go up to `built` separately. The lesson goes `manual-tested`, `ai-tested` and `finalized` only as a whole, after both parts are `built`: both owners test it and both finalize it.
 
@@ -268,7 +268,7 @@ Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`,
 
 **Before you start**
 - Read this file, `docs/implementation-guide.md` and the task's `SPEC.md`. The spec must be `spec-approved`.
-- Read `STATUS.md`. If the `Lock` of your part is not `builder:<your member>`, stop. You do not have the task.
+- Read your part's row in `docs/lesson-status.md`. If the `Lock` of your part is not `builder:<your member>`, stop. You do not have the task.
 - Start from the latest `main`.
 
 **While you work**
@@ -292,7 +292,7 @@ Lesson statuses, in order: `planned`, `spec-draft`, `spec-approved`, `building`,
 
 ## 7. Locks
 
-- `STATUS.md` has a `Lock` for each lesson part: `none | planner | builder:<member> | finalized`. Only the holder edits the paths of that part. A handoff is a commit that changes `Lock`.
+- `docs/lesson-status.md` has a `Lock` for each lesson part (one table per member): `none | planner | builder:<member> | finalized`. Only the holder edits the paths of that part. A handoff is a commit that changes `Lock`.
 - No two open tasks may name the same path.
 - A lock with no commits for 48 hours is reassigned by the human owner.
 - A `finalized` folder is closed. To change it, the owner opens a change request, which temporarily moves the lock back to a Builder, and the lesson goes through the test steps again.
@@ -331,7 +331,7 @@ A task is done only when all of these are true. Details are in `docs/testing.md`
 
 ## 12. The Planner
 
-- Edits only: `plans/`, `tests/acceptance/`, `docs/`, `decisions/` (as `unconfirmed`), lesson `SPEC.md` and `STATUS.md` while `Lock: planner`, and small fix patches of about 30 lines in one file when the path has `Lock: none`.
+- Edits only: `plans/`, `tests/acceptance/`, `docs/`, `decisions/` (as `unconfirmed`), lesson `SPEC.md` while `Lock: planner`, and small fix patches of about 30 lines in one file when the path has `Lock: none`.
 - Proposes changes to `contracts/` and `AGENTS.md` in `plans/proposals/`. Never edits them directly except in a pull request that both members approve.
 - Cannot see anyone's terminal. Only committed files and pasted output are shared.
 - Remembers nothing between sessions. Anything decided in a chat is written into the repo (`decisions/` or the docs) the same day, or it is lost.

@@ -5,6 +5,6 @@
 | 1.1 | What is AI? | `lesson01_01_what_is_ai/` |
 | 1.2 | AI versus ordinary software | `lesson01_02_ai_versus_ordinary_software/` |
 
-Each lesson folder has its own `STATUS.md` (status and lock of each part, log). This table lists the lessons only, so the status lives in one place. In every lesson the scene part is Majid's and the activity part is Khuzaima's (`docs/ownership.md`).
+The status and lock of every lesson are in `docs/lesson-status.md`. A lesson folder is created when work on that lesson starts. In every lesson the scene part is Majid's and the activity part is Khuzaima's (`docs/ownership.md`).
 
 The chapter ends with a chapter quiz. The chapter quiz gates the next chapter at 70% (decision D7, `docs/open-questions.md`).

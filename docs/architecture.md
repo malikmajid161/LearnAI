@@ -120,7 +120,6 @@ tests/acceptance/       written by the Planner
 
 ```
 content/chapters/chNN_name/lessonNN_MM_name/
-  STATUS.md      status and lock of each part, log (always there)
   SPEC.md        written by the Planner, approved by both owners (created when the spec is written)
   RESULT.scene.md     written by the Builder of the scene part (Majid)
   RESULT.activity.md  written by the Builder of the activity part (Khuzaima)

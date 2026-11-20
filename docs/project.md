@@ -48,7 +48,7 @@ The committee asked for: (a) the number of lessons and AI topics stated clearly,
 
 | # | Criterion | How it is measured |
 |---|---|---|
-| 1 | All 27 lessons finalized | Every `STATUS.md` says `finalized` |
+| 1 | All 27 lessons finalized | Every lesson in `docs/lesson-status.md` says `finalized` |
 | 2 | Every lesson works in Urdu and English | Manual test and string completeness check |
 | 3 | Real model behind every result | Acceptance tests compare model output with scikit-learn or PyTorch reference |
 | 4 | Runs on the target lab PC with no internet | Run on an Intel i3 / 4 GB machine, offline |

@@ -11,7 +11,7 @@ How a task goes from idea to a locked, finished lesson. The rules are in `AGENTS
 | `SPEC.md` (task or lesson) | Planner |
 | `RESULT.md` (platform task), `RESULT.scene.md` and `RESULT.activity.md` (lesson parts) | The Builder of that task or part |
 | `TEST.md` | The tester (owner for manual, a fresh AI session for the AI test) |
-| `STATUS.md` | Each part's lock holder, only his own row |
+| `docs/lesson-status.md` | Each part's status and lock, one table per member |
 | `tests/acceptance/**` | Planner (Builder may not edit) |
 | `ops/errors/<id>.report.md` | Builder |
 | `ops/errors/<id>.diagnosis.md` | Planner |
@@ -30,7 +30,7 @@ planned
   -> finalized        Both owners finalize and lock. The pull requests of both parts are merged.
 ```
 
-At any point a lesson can be `blocked` (reason written in `STATUS.md`).
+At any point a lesson can be `blocked` (reason written in `docs/lesson-status.md`).
 
 ### What each step needs
 
@@ -46,7 +46,7 @@ At any point a lesson can be `blocked` (reason written in `STATUS.md`).
 
 ### After finalizing
 
-The lesson folder is closed. Nobody edits it. If a bug or an improvement is found later, the owner opens a change request: the lock goes back to a Builder, the change is made, the lesson passes the test steps again, then it is finalized again. Each reopening is written in the `STATUS.md` log.
+The lesson folder is closed. Nobody edits it. If a bug or an improvement is found later, the owner opens a change request: the lock goes back to a Builder, the change is made, the lesson passes the test steps again, then it is finalized again. Each reopening is written in the `docs/lesson-status.md` log.
 
 ## 3. Lifecycle of a platform task
 
@@ -54,7 +54,7 @@ Modules (player, stage, widgets, access, dashboards, training) use the same loop
 
 ## 4. Daily rhythm for each member
 
-1. Pull the latest `main`. Read `STATUS.md` of your current task and any new notes.
+1. Pull the latest `main`. Read your row in `docs/lesson-status.md` for your current task and any new notes.
 2. If your task is `spec-approved`, hand the lock to your Builder and start it.
 3. The Builder works to the spec. If it asks a question, you answer in the chat; if you cannot, bring it to the group.
 4. When the Builder reports `built`, read the diff and your result file yourself. You must be able to explain every line.
@@ -72,7 +72,7 @@ Modules (player, stage, widgets, access, dashboards, training) use the same loop
 
 ## 6. Locks
 
-`Lock: none | planner | builder:<member> | finalized` in `STATUS.md`.
+`Lock: none | planner | builder:<member> | finalized` in `docs/lesson-status.md`.
 - Only the holder edits that folder.
 - A handoff is a commit that changes `Lock`.
 - No two open tasks may name the same path.
