@@ -1,6 +1,6 @@
 # Curriculum
 
-Status: chapter names are confirmed. The split into 27 lessons is agreed in planning, and Lesson 3.3 was added to cover unsupervised learning. Both need the supervisor's knowledge (decision D20).
+Status: chapter names are confirmed. The split into 27 lessons is agreed in planning, and Lesson 3.3 was added to cover unsupervised learning. The accepted proposal gives no lesson count, so the split is ours to change; telling the supervisor is optional (decision D20).
 
 **This file lists lessons only. No lesson content is written yet.** Content for each lesson is decided one lesson at a time, starting with Lesson 1.1, and lives in that lesson's `SPEC.md`. The chapter-by-chapter plan is in `chapter-plan.md`.
 

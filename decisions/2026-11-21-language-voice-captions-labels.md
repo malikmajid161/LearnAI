@@ -29,4 +29,4 @@ Urdu script on screen (needs RTL, a bundled Nastaliq font and Urdu text review f
 - `AGENTS.md` and some docs say Urdu script and RTL today. The edits are listed in `plans/proposals/2026-11-21-language-rule.md` and need both members' approval.
 - Not a contradiction of the proposal text, but it narrows what "Urdu" means. Tell the supervisor.
 
-## Tell the supervisor? yes, with the 27-lesson list (D20)
+## Tell the supervisor? yes, one line (D20): the accepted proposal says "Urdu and English" without naming the script.

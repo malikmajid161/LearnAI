@@ -25,4 +25,4 @@ One lesson with all 13 scenes (too big for the pilot); scripted results (breaks 
 - Majid's original scene text (Roman Urdu) is source material for the captions. It is reviewed by a person (D11), never machine-translated into a final file.
 - The folder was renamed to `lesson01_01_what_is_ai`. Lesson titles are still a draft (D20).
 
-## Tell the supervisor? yes, with the 27-lesson list (D20)
+## Tell the supervisor? optional (D20). The accepted proposal gives no lesson count.
