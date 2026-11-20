@@ -1,7 +1,7 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import enDialogue from "../../../content/chapters/ch03_mandi/i18n/en.json";
-import urDialogue from "../../../content/chapters/ch03_mandi/i18n/ur.json";
+import enDialogue from "../../../content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/i18n/en.json";
+import urDialogue from "../../../content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/i18n/ur.json";
 const en = {
   ...enDialogue,
   brand: "LearnAI",

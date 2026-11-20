@@ -1,0 +1,2 @@
+# Optional offline asset preparation only; not needed to run or build the app.
+imageio-ffmpeg>=0.8,<0.9

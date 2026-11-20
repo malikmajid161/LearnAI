@@ -109,7 +109,13 @@ def check(chapter):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("chapter", nargs="?", type=Path, default=ROOT / "content/chapters/ch03_mandi")
+    parser.add_argument(
+        "chapter",
+        nargs="?",
+        type=Path,
+        default=ROOT
+        / "content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting",
+    )
     problems = check(parser.parse_args().chapter)
     if problems:
         print("\n".join(problems))

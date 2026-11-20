@@ -11,11 +11,11 @@ import type {
 import { clipBoundary } from "./boundary";
 import { Puppet, partSvg, puppetParts, svgDataUrl } from "./puppet";
 const characterSources = import.meta.glob(
-  "../../../content/chapters/ch03_mandi/images/{ali,abbu,robo}.svg",
+  "../../../content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/images/{ali,abbu,robo}.svg",
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
 const assets = import.meta.glob(
-  "../../../content/chapters/ch03_mandi/images/*.svg",
+  "../../../content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/images/*.svg",
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
 const roomAssets = import.meta.glob(

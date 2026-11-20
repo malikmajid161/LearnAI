@@ -1,6 +1,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { romanLesson } from "../frontend/src/app/roman-urdu";
-const output = "content/chapters/ch03_mandi/narration";
+const output =
+  "content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/narration";
 mkdirSync(output, { recursive: true });
 const segments = romanLesson.map((s) => ({
   id: s.id,

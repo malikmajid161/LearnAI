@@ -4,7 +4,7 @@ import { createMandiGame } from "../engine/mandi-world";
 import { createModelClient } from "../ai/client";
 import { useLesson } from "./store";
 import type { SceneScript, Language, Events } from "../engine/types";
-import scriptData from "../../../content/chapters/ch03_mandi/scenes.json";
+import scriptData from "../../../content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/scenes.json";
 export const script = scriptData as SceneScript;
 export async function createRuntime(parent: HTMLElement) {
   const bus = createBus(),

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { Perceptron } from "./perceptron";
 import { ModelService } from "./service";
-import script from "../../../content/chapters/ch03_mandi/scenes.json";
+import script from "../../../content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/scenes.json";
 import type { Mango, Events } from "../engine/types";
 const data = script.dataset as Mango[];
 describe("real seeded perceptron", () => {

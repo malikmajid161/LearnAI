@@ -1,5 +1,7 @@
 # AGENTS.md — LearnAI
 
+Current user-approved scope and hierarchy are in `docs/curriculum.md`: ten planned chapters and 27 lessons (including 3.3), plus a separate Final Project Workspace. Chapter content now lives under `content/chapters/chNN_name/lessonNN_MM_name/activities/activity_name/`. The implemented mango scene is only a partial activity prototype for Lesson 3.1 supervised learning; the main Spam SMS lesson is not implemented. Quizzes are planned at topic, lesson and chapter boundaries; the Final Project Workspace has no lessons or quiz. These newer user decisions supersede the earlier chapter list and direct chapter-folder examples below. Do not begin a full rebuild while the user is still agreeing the design.
+
 This file is for AI coding agents (Codex and others) working in this repository. Read it fully before any task. Follow it on every task.
 
 ## 0. Your role

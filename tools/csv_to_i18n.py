@@ -23,6 +23,12 @@ def convert(chapter: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("chapter", nargs="?", type=Path, default=ROOT / "content/chapters/ch03_mandi")
+    parser.add_argument(
+        "chapter",
+        nargs="?",
+        type=Path,
+        default=ROOT
+        / "content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting",
+    )
     convert(parser.parse_args().chapter)
     print("Bilingual dialogue dictionaries generated.")

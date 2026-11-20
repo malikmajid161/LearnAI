@@ -20,11 +20,14 @@ Check before sending: same requested voice, clear Urdu pronunciation,
   exact section text, correct filenames in roman-urdu-manifest.json
 ```
 
-H-006 status: original AAC received, decoded successfully and losslessly
-remuxed to M4A for local browser playback. Full topic script and computed live
-captions implemented. Matching newly generated voice is NOT integrated.
-HeyGen was found and suggested but has not been confirmed connected. No voice
-sample was uploaded to an external provider.
+H-006 status: HeyGen connected. After the user delegated natural voice selection,
+Priti - Composed & Direct was selected from the ACTIVE public catalog. One
+143.3-second synthesis and 30 aligned clips are prepared under the mango
+activity narration folder. The uploaded reference was not cloned or sent to
+HeyGen. Full live narration integration is unfinished and isolated under
+`experiments/audio/`; the production app plays only the labelled reference.
+The original AAC is retained, with M4A and browser-compatible MP3 derivatives.
+Generated pronunciation has not been independently auditioned.
 
 Classroom update (20 November 2026): the user supplied realistic teacher/student references, overriding the cartoon style for the classroom view, then requested only one teacher standing on the floor behind the table. The latest scene uses one reference-derived full-body teacher, animated head/body and a foreground workbench mask. The student and earlier separate-arm layout are retained as source assets but are not displayed in this scene. Original H-001 through H-004 remain relevant to the earlier mandi art direction. Recorded narration, natural gestures and facial performance remain pending.
 
@@ -117,7 +120,7 @@ Check before sending: same colors as master, thick dark outline, no text,
 HANDOFF H-004 | Chapter 3 | Priority: high
 Tool: ChatGPT (GPT Image), Gemini, or Leonardo — Majid's account
 What: Mandi background pack with 3 aligned parallax layers
-Attach: content/chapters/ch03_mandi/images/mandi_middle.svg
+Attach: content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/images/mandi_middle.svg
 Prompt (copy exactly):
   STYLE LOCK - LearnAI
   flat 2D vector cartoon, soft pastel colors, clean thick dark outlines,

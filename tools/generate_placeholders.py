@@ -3,7 +3,10 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGES = ROOT / "content/chapters/ch03_mandi/images"
+IMAGES = (
+    ROOT
+    / "content/chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/activities/mango_sorting/images"
+)
 REFERENCE = ROOT / "content/reference"
 
 

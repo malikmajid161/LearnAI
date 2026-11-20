@@ -1,0 +1,219 @@
+{
+  "voice": "Priti - Composed & Direct",
+  "voiceId": "da9659970e9d4250be76c3f628565bc7",
+  "language": "hi",
+  "duration": 143.3246031746032,
+  "review": "decoded and aligned; pronunciation not independently auditioned",
+  "clips": {
+    "intro": {
+      "file": "clips/intro.mp3",
+      "text": "Bacho, aaj hum computer ko misaalon se seekhna sikhayenge. Hum aam ko Good aur Bad ke do groups mein baant rahe hain. Yeh sirf taleemi misaal hai; asli aam ki quality sirf rang aur size se maloom nahin hoti.",
+      "start": 0.27399999999999997,
+      "end": 12.433,
+      "duration": 12.159
+    },
+    "features": {
+      "file": "clips/features.mp3",
+      "text": "Har aam ke do numbers hain: rang aur size. Rang ka number bara ho to aam daayein jata hai. Size ka number bara ho to aam oopar jata hai. Hara halqa batata hai ke teacher ne Good label diya; surkh halqa Bad label dikhata hai.",
+      "start": 12.780999999999999,
+      "end": 25.491,
+      "duration": 12.71
+    },
+    "score": {
+      "file": "clips/score.mp3",
+      "text": "Computer rang ko pehle weight se, size ko doosre weight se multiply karta hai, phir bias jama karta hai. Is jawab ko score kehte hain. Score zero ya zyada ho to andaza Good hota hai. Score zero se kam ho to andaza Bad hota hai. Yeh imkaan ya yaqeen ka percentage nahin hai.",
+      "start": 25.805,
+      "end": 41.771,
+      "duration": 15.966000000000001
+    },
+    "line": {
+      "file": "clips/line.mp3",
+      "text": "Line un tamam jaghon ka border hai jahan score bilkul zero hota hai. Hum line ka sahi jawab pehle se nahin dete. Shuru mein weights ghalat ho sakte hain, is liye line bhi ghalat jagah hoti hai. Weights badalte hain to formula se line ki nayi jagah nikalti hai.",
+      "start": 42.034,
+      "end": 56.467999999999996,
+      "duration": 14.433999999999997
+    },
+    "error": {
+      "file": "clips/error.mp3",
+      "text": "Har misaal par pehle computer ka andaza aata hai, phir teacher ke sahi label se muqabla hota hai. Good ko 1 aur Bad ko 0 samjho. Error barabar hai sahi label minus andaza. Error zero ho to weights nahin badalte. Error 1 ya minus 1 ho to rang aur size ke mutabiq dono weights aur bias update hote hain. Is se line hil sakti hai.",
+      "start": 56.731,
+      "end": 77.185,
+      "duration": 20.454
+    },
+    "epochs": {
+      "file": "clips/epochs.mp3",
+      "text": "Jab computer saari misaalon ko aik martaba dekh le, usay aik epoch kehte hain. Mistakes meter poore training data par maujooda ghaltiyan ginta hai. Aik update se zaroori nahin ke har misaal behtar ho. Hum phir poora chakkar lagate hain. Agar seedhi line se data alag na ho sake to limit par ruk kar wajah samjhate hain.",
+      "start": 77.46499999999999,
+      "end": 94.226,
+      "duration": 16.76100000000001
+    },
+    "test": {
+      "file": "clips/test.mp3",
+      "text": "Ab Test tab kholo. Naye aam ka rang ya size badlo. Asli model naya score aur andaza foran bhejega. Weights tab mein bias badal kar line dekho. Examples tab mein aik label badlo, phir dobara sikhao. Test ki sirf tasveer ghumane se is model ke rang aur size ke numbers nahin badalte. Tasveer se doosri cheez pehchanne ke liye alag image classifier chahiye.",
+      "start": 94.50699999999999,
+      "end": 115.65100000000001,
+      "duration": 21.14400000000002
+    },
+    "live_correct": {
+      "file": "clips/live_correct.mp3",
+      "text": "Andaza sahi tha. Error zero hai. Is liye weights aur bias nahin badle.",
+      "start": 115.88499999999999,
+      "end": 120.23,
+      "duration": 4.345000000000013
+    },
+    "live_wrong": {
+      "file": "clips/live_wrong.mp3",
+      "text": "Andaza ghalat tha. Ab teacher ke label se farq nikal kar weights aur bias update hue. Screen par pehle aur baad ke numbers dekho.",
+      "start": 120.408,
+      "end": 127.679,
+      "duration": 7.271000000000001
+    },
+    "live_values": {
+      "file": "clips/live_values.mp3",
+      "text": "Rang ka weight. Size ka weight. Bias. Pehle. Ab. Error. Mistakes.",
+      "start": 127.857,
+      "end": 133.39700000000002,
+      "duration": 5.5400000000000205
+    },
+    "digits": {
+      "file": "clips/digits.mp3",
+      "text": "Zero. Aik. Do. Teen. Chaar. Paanch. Chhay. Saat. Aath. Nau. Minus. Point.",
+      "start": 133.66,
+      "end": 143.1496031746032,
+      "duration": 9.48960317460319
+    },
+    "label_w1": {
+      "file": "clips/label_w1.mp3",
+      "text": "Rang ka weight.",
+      "start": 127.857,
+      "end": 128.71800000000002,
+      "duration": 0.8610000000000184
+    },
+    "label_w2": {
+      "file": "clips/label_w2.mp3",
+      "text": "Size ka weight.",
+      "start": 128.838,
+      "end": 129.848,
+      "duration": 1.0100000000000193
+    },
+    "label_bias": {
+      "file": "clips/label_bias.mp3",
+      "text": "Bias.",
+      "start": 129.98999999999998,
+      "end": 130.659,
+      "duration": 0.6690000000000111
+    },
+    "before": {
+      "file": "clips/before.mp3",
+      "text": "Pehle.",
+      "start": 130.844,
+      "end": 131.342,
+      "duration": 0.49800000000001887
+    },
+    "after": {
+      "file": "clips/after.mp3",
+      "text": "Ab.",
+      "start": 131.483,
+      "end": 131.96,
+      "duration": 0.47700000000000387
+    },
+    "error_value": {
+      "file": "clips/error_value.mp3",
+      "text": "Error.",
+      "start": 132.124,
+      "end": 132.66400000000002,
+      "duration": 0.5400000000000205
+    },
+    "mistakes": {
+      "file": "clips/mistakes.mp3",
+      "text": "Mistakes.",
+      "start": 132.763,
+      "end": 133.39700000000002,
+      "duration": 0.6340000000000146
+    },
+    "number_0": {
+      "file": "clips/number_0.mp3",
+      "text": "Zero.",
+      "start": 133.66,
+      "end": 134.35500000000002,
+      "duration": 0.6950000000000216
+    },
+    "number_1": {
+      "file": "clips/number_1.mp3",
+      "text": "Aik.",
+      "start": 134.524,
+      "end": 135.065,
+      "duration": 0.5409999999999968
+    },
+    "number_2": {
+      "file": "clips/number_2.mp3",
+      "text": "Do.",
+      "start": 135.292,
+      "end": 135.811,
+      "duration": 0.5190000000000055
+    },
+    "number_3": {
+      "file": "clips/number_3.mp3",
+      "text": "Teen.",
+      "start": 136.017,
+      "end": 136.494,
+      "duration": 0.47700000000000387
+    },
+    "number_4": {
+      "file": "clips/number_4.mp3",
+      "text": "Chaar.",
+      "start": 136.7,
+      "end": 137.347,
+      "duration": 0.6470000000000198
+    },
+    "number_5": {
+      "file": "clips/number_5.mp3",
+      "text": "Paanch.",
+      "start": 137.511,
+      "end": 138.115,
+      "duration": 0.6040000000000134
+    },
+    "number_6": {
+      "file": "clips/number_6.mp3",
+      "text": "Chhay.",
+      "start": 138.321,
+      "end": 138.862,
+      "duration": 0.5409999999999968
+    },
+    "number_7": {
+      "file": "clips/number_7.mp3",
+      "text": "Saat.",
+      "start": 139.047,
+      "end": 139.737,
+      "duration": 0.6899999999999977
+    },
+    "number_8": {
+      "file": "clips/number_8.mp3",
+      "text": "Aath.",
+      "start": 139.9,
+      "end": 140.483,
+      "duration": 0.5829999999999984
+    },
+    "number_9": {
+      "file": "clips/number_9.mp3",
+      "text": "Nau.",
+      "start": 140.668,
+      "end": 141.273,
+      "duration": 0.6049999999999898
+    },
+    "number_minus": {
+      "file": "clips/number_minus.mp3",
+      "text": "Minus.",
+      "start": 141.47899999999998,
+      "end": 142.19,
+      "duration": 0.7110000000000127
+    },
+    "number_point": {
+      "file": "clips/number_point.mp3",
+      "text": "Point.",
+      "start": 142.375,
+      "end": 143.1496031746032,
+      "duration": 0.7746031746031861
+    }
+  }
+}
