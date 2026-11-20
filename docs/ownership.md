@@ -9,6 +9,23 @@ Status `[PROPOSED]`. It needs both members' approval (decision D5, D19). The mod
 3. **The hard engine work is spread.** Majid has the player, stage, training and quiz. Khuzaima has the widget engine, dataset builder, progress, access and both dashboards.
 4. **Lessons are split so the two members can build in parallel** after the pilot, without touching each other's folders.
 
+## The eight modules of the submitted proposal
+
+The split follows the proposal's eight modules, four each. Rows marked `[PROPOSED]` are not stated in what the Planner has seen and must be checked against the proposal text by both members before approval.
+
+| # | Proposal module | Owner |
+|---|---|---|
+| i | Visual Learning Engine | Majid `[PROPOSED]` |
+| ii | Activity and Simulation Engine | Khuzaima |
+| iii | Dataset Builder | Khuzaima |
+| iv | AI Training and Testing Workspace | Majid `[PROPOSED]` |
+| v | AI Applications and Tools Guide | Majid |
+| vi | Quiz and Level System | Majid |
+| vii | Progress and Guidance System (with the bilingual chatbot) | Khuzaima `[PROPOSED]` |
+| viii | Final Project Workspace | Khuzaima `[PROPOSED]` |
+
+Everything below this table (stage, shell, access, sync, dashboards) is added support work, not a proposal module.
+
 ## Module split
 
 | Majid | Khuzaima |

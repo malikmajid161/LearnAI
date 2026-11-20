@@ -18,7 +18,6 @@ Authoritative documents (read the ones that touch your task):
 | Architecture, stack, contracts overview | `docs/architecture.md` |
 | Chapters and lessons (no lesson content yet) | `docs/curriculum.md` |
 | Chapter-by-chapter plan | `docs/chapter-plan.md` |
-| Whole-app flow and screens | `docs/app-flow.md` |
 | How to implement (for Builders) | `docs/implementation-guide.md` |
 | Who owns what, lesson split | `docs/ownership.md` |
 | Lesson lifecycle, locks, git flow | `docs/workflow.md` |

@@ -7,9 +7,8 @@ The playbook for turning an approved spec into working code. It does not replace
 1. `AGENTS.md` (rules, ownership, locks).
 2. The task's `SPEC.md` and `STATUS.md` (status must be `spec-approved`, lock must be yours).
 3. The acceptance tests the Planner committed for this task.
-4. `docs/app-flow.md` (how the screen or step fits the whole app).
-5. `docs/chapter-plan.md` (only for the chapter you are building).
-6. This guide.
+4. `docs/chapter-plan.md` (only for the chapter you are building).
+5. This guide.
 
 If anything is unclear, stop and ask your human owner. Do not guess.
 
