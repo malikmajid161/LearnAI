@@ -1,0 +1,16 @@
+# Decisions
+
+One file per decision, named `YYYY-MM-DD-slug.md`, so two entries never collide. Use `docs/templates/decision.md`.
+
+- A helper (Builder or Planner) writes only `Status: unconfirmed`. An unconfirmed decision is not a decision.
+- A human owner confirms by editing the status line and filling in `Confirmed by`.
+- Open questions that are not yet decided stay in `docs/open-questions.md`. When one is decided, it gets a file here and its row there is updated.
+
+| Date | Decision | Status |
+|---|---|---|
+| 2026-11-20 | `2026-11-20-reset-repository-to-clean-slate.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-20 | `2026-11-20-one-contract-agents-md.md` | unconfirmed |
+| 2026-11-20 | `2026-11-20-module-and-lesson-split.md` | unconfirmed |
+| 2026-11-20 | `2026-11-20-class-codes-and-dashboards.md` | unconfirmed |
+| 2026-11-20 | `2026-11-20-lesson-lifecycle-and-lock.md` | unconfirmed |
+| 2026-11-20 | `2026-11-20-rigged-characters-replace-photos.md` | unconfirmed (Majid stated it; art style open) |

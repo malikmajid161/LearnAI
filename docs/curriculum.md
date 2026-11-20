@@ -1,8 +1,10 @@
-# Curriculum plan
+# Curriculum
 
-Status: agreed planning direction; not a list of completed lessons. Ten chapters contain **27 planned lessons**, including the subsequently added Lesson 3.3.
+Status: chapter names are confirmed. The split into 27 lessons is agreed in planning, and Lesson 3.3 was added to cover unsupervised learning. Both need the supervisor's knowledge (decision D20).
 
-| Chapter | Title | Lessons |
+**This file lists lessons only. No lesson content is written yet.** Content for each lesson is decided one lesson at a time, starting with Lesson 1.1, and lives in that lesson's `SPEC.md`.
+
+| Ch | Chapter | Lessons |
 |---|---|---|
 | 1 | What is AI? | 1.1 AI around us; 1.2 AI versus ordinary software |
 | 2 | Data: the fuel of AI | 2.1 Types of data; 2.2 Labels and datasets; 2.3 Data quality and bias |
@@ -15,29 +17,42 @@ Status: agreed planning direction; not a list of completed lessons. Ten chapters
 | 9 | Generative AI and prompt engineering | 9.1 How generative AI works; 9.2 Prompt engineering; 9.3 Text and image generation |
 | 10 | Responsible AI | 10.1 Bias and fairness; 10.2 Privacy and safety; 10.3 Misinformation and fake media |
 
-## Current progress
-
-- **3.1: partial prototype only.** Supervised learning means examples come with answers. Spam SMS is the intended main lesson. The implemented mango/perceptron activity is an exploratory prototype for the same principle; it is not a finished Spam SMS lesson.
-- **3.2: planned.** A prediction button is not sufficient evidence that the full training-versus-testing-data lesson is implemented.
-- **3.3: planned.** Unsupervised learning must find groups without labels. No unsupervised model is implemented yet.
-- Other lessons: planned. The next development phase will build and validate lessons one by one after agreeing the teaching and visual approach.
-
-## Teaching flow
-
-Problem and question -> student prediction -> guided character demonstration -> actual model result -> explain what happened and why -> improve together -> student experiment -> independent activity -> quiz.
-
-Characters should execute visible tasks smoothly. The current intact-image teacher is a prototype, not the final human-like task animation system. Explanations, predictions, errors and improvements must remain connected to real computation.
-
-## Assessment
-
-There will be a quiz at the end of **every topic, every lesson and every chapter**. These are three separate assessment levels. The existing activity quiz is draft content, not a completed implementation of this full assessment system. Quiz gating and scoring rules will be agreed before implementation; the current project rule specifies a 70% lesson gate.
+Total: 10 chapters, 27 lessons. Chapter 7 has the most lessons because it is where the dataset-to-model chain runs end to end.
 
 ## Final Project Workspace
 
-This is the students' final exam project after Chapter 10. It is **not a chapter**, has **no lessons and no quiz**, and is assessed as a project.
+The students' **final exam project**, done after Chapter 10. It is **not** a chapter: no lessons and no chapter quiz. Students build a small AI project using dataset preparation, training or fine-tuning, testing and improvement. It is assessed as a project. Rubric and who grades it: decision D13.
 
-## Repository convention
+## Why this order
 
-`content/chapters/chNN_chapter_name/lessonNN_MM_lesson_name/activities/activity_name/`
+Learning is sequential and every lesson builds on earlier ones. The order is: what AI is (1), the data it learns from (2), how it learns (3), how we know it works (4), how it learns internally (5), how it sees (6), build one yourself (7), then language, generative AI and responsibility (8-10).
 
-Each activity keeps its script, scene JSON, translations, art, audio and draft assessment together. Reusable engines, models and UI stay in `frontend/src`; Python services remain in `backend`. Planned lessons contain an explicit planning README, never a fake working implementation.
+Each lesson lists in its spec which concepts it **introduces** and which it **builds on**, using ids from the concept map. A script checks that no lesson builds on a concept that is introduced later. The concept map is written in Phase 1, together with Lesson 1.1.
+
+## How the proposal's four lesson parts map to the teaching flow `[PROPOSED]`
+
+The proposal fixes four parts per lesson. The richer teaching flow below keeps all four and adds the live, interactive steps. The mapping lets the committee see the proposal is respected.
+
+| Proposal part | Id | Teaching-flow steps that deliver it |
+|---|---|---|
+| Real-world example | `x.y.1` | 1 Problem |
+| Simple explanation | `x.y.2` | 2 Guided demonstration, 3 Live result |
+| Technical explanation | `x.y.3` | 4 Mistake and improvement, 5 Try together (with the real numbers visible) |
+| Hands-on activity | `x.y.4` | 6 Independent activity |
+| Quiz | `x.Q` | 7 Quiz |
+
+The seven steps, in order:
+
+1. **Problem:** a relatable situation and a question.
+2. **Guided demonstration:** characters do the task on the stage, narrated, and the student watches and predicts.
+3. **Live result:** the real model's answer appears. It may be wrong.
+4. **Mistake and improvement:** the lesson explains why, and improves it with the student.
+5. **Try together:** the student does the same thing with guidance.
+6. **Independent activity:** the student does it alone, with a changed input ("what if?").
+7. **Quiz.**
+
+The full design of the experience is in `interaction-design.md`.
+
+## Assessment
+
+There are three assessment levels: **topic** (a few questions inside a lesson), **lesson** (at the end of each lesson) and **chapter** (at the end of each chapter). The proposal fixes the chapter quiz and the 70% pass mark. How the three levels combine, what gates progress, the retry limit and the Medium/High/Final difficulty tags are decision D7. Until D7 is decided, no quiz code is written.

@@ -1,50 +1,126 @@
-# LearnAI Month 1 architecture
+# Architecture
 
-```mermaid
-flowchart LR
-    JSON[Validated scene JSON] --> Director[Async Director]
-    Director --> Phaser[Phaser world and animated puppets]
-    Director --> Port[Shared ModelPort]
-    Student[Student edits and labels] --> Port
-    Port --> Comlink[Comlink RPC]
-    Comlink --> Worker[Web Worker: real perceptron]
-    Worker --> Events[Typed mitt events]
-    Events --> Phaser
-    Events --> React[React UI and Zustand state]
+Items marked `[PROPOSED]` are suggestions that need both members' approval. Unmarked text follows from the project contract (`AGENTS.md`).
+
+## 1. Core idea: the Live Scene
+
+A lesson is one continuous **Live Scene**. Narration, character movement and on-screen objects run on a **timeline of beats**, and the student can change inputs at run time. The scene is rendered from state, never from a recorded video: `scene = f(state, time)`.
+
+- **Scene:** an authored timeline of beats. Owned by the player.
+- **Beat:** one step of the timeline: a line of narration, a character action, a visual change, optionally a widget.
+- **Stage:** the area where characters and objects are drawn.
+- **Widget:** a self-contained interactive component that computes a response to student input (a sorting game, a slider, a dataset builder). A scene mounts widgets.
+- **Rule:** a student's action may change what a widget computes. It never changes the timeline structure.
+
+## 2. Modules and how they connect
+
+```
+                +-------------------- app shell (routing, layout, language) --------------------+
+                |                                                                               |
+  student dashboard      lesson player  <----scene file---- content/chapters/.../scene.json     |
+  teacher dashboard         |   |                                                               |
+        |                   |   +--- stage + characters (draws beats, moves, captions, audio)   |
+        |                   +------- widgets (sim engine, dataset builder, lesson widgets)      |
+        |                   |                |                                                   |
+        |                   |                +--> training service (real training, predict)     |
+        |                   +--> quiz --chapter_passed--> progress (stores unlocks)              |
+        +-----------------------------------------> access service (codes, classes, students)  |
+                +-------------------------------------------------------------------------------+
 ```
 
-The script decides **when** to spawn, walk, speak, transform, train, predict, and enable student control. The worker decides **what the model predicts**, which examples are wrong, and how weights change. Scene JSON is prohibited from storing a prediction's answer by the schema.
+Data flow in one line: the player reads a scene file, drives the stage, mounts widgets, publishes `lesson_context` to the chatbot, and sends progress events to Progress. Progress is the only writer of unlock state.
 
-## Computation and timing
+## 3. Contracts (to be written in `contracts/`, JSON Schema, each with `schema_version`)
 
-`Perceptron` is a small deterministic TypeScript model, seeded with `seedrandom("42")`. The exact same class is imported by the worker, unit tests, and `tools/model_trace.ts`. A training update is `label - prediction`, multiplied by learning rate `0.18` and the appropriate feature. Every step emits `weights_updated`, including steps where no change is needed.
+Phase 1 turns these into schemas. This is the agreed shape.
 
-The Director calls one model step, then waits 600 milliseconds of scene time. At 2× speed this is about 300 ms wall time; at 0.5× it is about 1200 ms. Pause freezes the pacing clock and Phaser tweens. A worker RPC already in flight can finish once; no new steps are dispatched while paused. The smoke test settles that in-flight boundary before verifying the pause.
+**Scene file** (one per lesson):
+`id`, `chapter`, `lesson`, `introduces[]`, `builds_on[]`, and `beats[]`. Each beat has `id`, `type` (example / simple / technical / activity), `narration` (string ids for `ur` and `en`, audio file names), `animation` (a scene-state spec), optional `widget {name, props}`, `reactions` (what the narration says depending on the student's outcome), and `advance` (`studentAction` or `timer`).
 
-## Live visuals
+**Widget contract:**
+- Props in: `{ lang, initialState, config }`.
+- Events out: `onChange(state)`, `onComplete(result)`.
+- `result = { score 0..1, attempts, details }`.
+- A widget never reads player state and never navigates.
 
-Characters are Phaser containers composed of five separately rasterized SVG layers: body, head, face, left arm, right arm. The engine updates idle motion continuously and increases arm swing during scripted walking. Model events change Robo's expression and motion. The SVG layers are source artwork, not a prerecorded lesson or a sequence of clickable screenshots.
+**Quiz bank** (one per chapter): questions tagged with `lesson`, `level` (topic / lesson / chapter) and `concepts[]`. Every wrong answer shows the explanation. The levels and pass rules are decision D7.
 
-Mango sprites fly along curved tween paths to positions computed directly from `color` and `size`. On arrival they become label-colored Phaser circles. Boundary drawing clips `w1*x + w2*y + b = 0` to the feature square, handles vertical and degenerate lines, and tweens endpoints for 300 ms. This geometric rendering is not prediction logic. No renderer calls a model classifier.
+**Progress events:** `lesson_started`, `beat_completed`, `activity_completed`, `quiz_submitted`, `chapter_passed`, `chapter_unlocked {chapter, via: sequence|teacher, scope: student|class, teacherId}`, `concept_mastered`, `final_project_started`, `final_project_submitted`. Shared constant: `PASS_THRESHOLD = 0.70`.
 
-Three separate background layers provide subtle parallax. Character and parallax clocks stop on pause, avoiding a phase jump on resume. FPS is measured from Phaser's **raw**, unsmoothed frame delta; dropped frames are retained in the sample window.
+**Concept map** (`contracts/concepts.json`): the single list of concept ids used by `introduces`, `builds_on` and quiz `concepts`. This is how "every lesson builds on earlier concepts" becomes data and can be checked by a script.
 
-## Student control
+**Lesson context for the chatbot:** `lesson_context {chapter, lesson, beat, widgetState}`, published by the player, read-only for Progress. The chatbot gives a hint first and a fuller explanation on request, and never reveals answers to a quiz in progress.
 
-What if pauses the scene and captures its world positions and reaction state. Weight sliders call `ModelPort.setWeights`. Feature and label fields call `ModelPort.setDataset`. The student's Teach button calls **the exact same `ModelPort.trainStep` used by the Director**. Resume preserves these new weights and data. Learn from my changes starts additional real epochs without resetting the seed state. Restart intentionally restores the original dataset and seed.
+**Dataset format** (Dataset Builder writes, Training reads): one folder per class and a `manifest.json` with `schema_version, name, classes[], image_size, counts, created_at`.
 
-Replay previous step cancels the current command, executes the most recent completed command, then remains paused. On resume the interrupted command starts again against the current model; replaying a training command performs actual additional training rather than playing cached outcomes.
+**Training API:**
+- `POST /train` with `{dataset_id, mode: scratch|finetune, model, settings}` returns a `job_id`.
+- `GET /jobs/{id}` returns status and per-epoch loss and accuracy.
+- `POST /jobs/{id}/predict` returns predictions with confidence.
+- Allowed models and setting ranges are decision D2.
 
-## Language and offline operation
+**Access records:** teacher, class (with join code), student `{studentId, name, classId, codeHash}`. See `access-and-dashboards.md`.
 
-`i18next` holds English and Urdu strings. Urdu sets `html[dir=rtl]`. The Phaser frame has `dir=ltr` and unchanged feature coordinates. Nunito, Noto Nastaliq Urdu, SVG art, worker code, and the mathematical model are included in the production bundle. No network requests to third-party hosts are needed at runtime. Development and installation need internet once. Full offline reload is provided by the desktop/local server, not a claimed browser service worker.
+Versioning: additive changes keep the version. A breaking change bumps `schema_version`, includes a short migration note and needs both members' approval. CI validates every scene file and quiz bank against its schema.
 
-Month 1 dialogue is text. Recorded voice production, advanced facial rigs, complete Chapter 3 activities, and the image-training pipeline remain on their stated roadmap months.
+## 4. Stack `[PROPOSED]`, decision D10
 
-## Module interfaces
+| Layer | Proposal | Why |
+|---|---|---|
+| Frontend | TypeScript, React, Vite | Both members' Builders handle it well; strict types catch contract errors |
+| Stage | SVG characters with named joints, driven by the timeline (decision D17) | Rigged characters need parts that move independently; SVG is light on an i3 with 4 GB |
+| Small in-browser AI | Hand-written perceptron and k-nearest-neighbours in TypeScript, in a Web Worker | Instant, offline, easy to explain at the viva |
+| Real training | Python, FastAPI, PyTorch, scikit-learn | Fixed by the proposal |
+| Storage | SQLite | Zero setup for labs |
+| Packaging | Windows installer (Tauri or similar, decision D1) | Offline lab install |
+| Quality | ESLint, strict TypeScript, Vitest, pytest, Playwright, CI | Same commands for humans and AI |
 
-- M1 owns `SceneScript`, `Command`, `WorldPort`, `Director`, and rendering.
-- M2 shares `ModelPort` for edits, labels and future activities.
-- M3 and M4 have reserved folders and documented contracts; no fake webcam or image trainer is exposed.
-- M5–M8 receive `progress`, `prediction` and `training_done` events, plus a bilingual five-question `quiz.json` with a 70% passing score. No Chapter 4 unlock is claimed in this slice.
-- FastAPI exposes a local health check, real numeric prediction endpoint, and explicit capability metadata. Tauri's sidecar binds only to `127.0.0.1:8765`.
+The earlier prototype used a game engine for the stage. The plan here prefers SVG because the characters must be rigged and replaceable. This is a recommendation, not a fact; D17 settles it after a small test.
+
+## 5. Repository layout (created by approved specs, not all at once)
+
+```
+AGENTS.md
+docs/  decisions/  plans/
+contracts/              schemas, concept map, constants, stubs   (both)
+apps/player             timeline player                           (Majid)
+apps/stage              characters, backgrounds, moves            (Majid)
+apps/shell              routing, layout, language runtime         (Majid)
+apps/quiz               quiz and levels                           (Majid)
+apps/tools-guide        AI tools guide                            (Majid)
+apps/progress           progress, unlocks, chatbot                (Khuzaima)
+apps/teacher            teacher dashboard                         (Khuzaima)
+apps/student            student dashboard                         (Khuzaima)
+apps/final-project      final project workspace                   (Khuzaima)
+widgets/sim             widget host and reusable widgets          (Khuzaima)
+widgets/dataset-builder dataset builder                           (Khuzaima)
+services/training       training and prediction API               (Majid)
+services/access         codes, classes, students                  (Khuzaima)
+content/chapters/       10 chapters, 27 lessons
+tests/acceptance/       written by the Planner
+```
+
+## 6. Standard lesson folder
+
+```
+content/chapters/chNN_name/lessonNN_MM_name/
+  STATUS.md      status, lock, owner, log
+  SPEC.md        written by the Planner, approved by the owner
+  RESULT.md      written by the Builder
+  TEST.md        manual test and independent AI test records
+  scene.json     the beats
+  strings.json   every visible string, with en and ur
+  audio/ur/  audio/en/    narration files (ASCII names)
+  assets/        art specific to this lesson
+  widgets/       widgets used only by this lesson
+  quiz.json      the lesson's quiz questions
+```
+
+String ids look like `1.1.2.n` (lesson, beat, key). Audio files: `audio/<lang>/<beat>.mp3`. File names are ASCII only.
+
+## 7. Constraints that shape everything
+
+- **Offline:** no run-time internet. Audio and pre-trained weights ship with the app.
+- **Hardware:** Intel i3, 4 GB RAM, no GPU, Windows 10. Training uses small models and few epochs. The animation must stay smooth on this machine.
+- **Many students, one teacher:** a teacher dashboard needs data from many lab PCs. How that data travels offline is decision D15, and it is the biggest architectural open question (`risks.md`).
+- **Minors:** see product rule 7 in `AGENTS.md`.

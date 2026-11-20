@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" stroke="#243B38" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g id="armL"><rect x="204" y="530" width="120" height="245" rx="60" fill="#7FCBC2"/></g>
-    <g id="armR"><rect x="700" y="530" width="120" height="245" rx="60" fill="#7FCBC2"/></g>
-    <g id="body"><rect x="316" y="503" width="390" height="330" rx="95" fill="#7FCBC2"/><rect x="365" y="822" width="115" height="110" rx="28" fill="#2B6B5B"/><rect x="546" y="822" width="115" height="110" rx="28" fill="#2B6B5B"/><circle cx="512" cy="650" r="54" fill="#F5CD72"/></g>
-    <g id="head"><path d="M512 207V123"/><circle cx="512" cy="109" r="32" fill="#F5CD72"/><rect x="248" y="216" width="528" height="323" rx="103" fill="#7FCBC2"/><rect x="290" y="258" width="444" height="232" rx="80" fill="#FFF7DF"/></g>
-    <g id="face"><ellipse cx="405" cy="351" rx="25" ry="39" fill="#243B38"/><ellipse cx="619" cy="351" rx="25" ry="39" fill="#243B38"/><path d="M450 424Q512 466 574 424"/></g></svg>
