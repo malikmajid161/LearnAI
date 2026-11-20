@@ -13,3 +13,17 @@ desktop/binaries/
 .sites-runtime/
 *.log
 *.tsbuildinfo
+
+# Existing GitHub repository exclusions
+venv/
+.next/
+dist/
+build/
+*.pt
+*.pkl
+*.h5
+*.model
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
