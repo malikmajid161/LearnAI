@@ -54,6 +54,94 @@ Khuzaima's specs are also written by the Planner and approved by Khuzaima. He as
 9. **Concepts are connected.** Every lesson declares what it introduces and what it builds on, using ids from the concept map (`contracts/concepts.json`). Lessons never assume a concept that no earlier lesson introduced.
 10. **Never claim what was not done.** Do not say something was tested, run or verified unless it was, with the output to show for it.
 
+## 3A. The engine: how a lesson runs
+
+This is the contract between the player, stage, widgets, quiz, progress and the training service. Exact file formats are fixed by the schemas in `contracts/` (task P1-contracts-01); until then the behaviour below is what counts. Technology (React, SVG and so on) is open (D10, D17) and is not named here.
+
+### Parts and their limits
+
+| Part | Path | Does | Never does |
+|---|---|---|---|
+| Player | `apps/player` | Loads the scene file, runs the beat lifecycle and the clock, plays narration and captions, calls the stage, mounts widgets, handles the controls, hands over to the activity, emits progress events, publishes `lesson_context` | Draw characters, compute AI results, store progress, score quizzes |
+| Stage | `apps/stage` | Draws background, characters and objects from scene state, performs named moves | Know about lessons, language or AI |
+| Widget host and widgets | `widgets/sim`, lesson `widgets/` | Mount a widget, route its events, compute the response to student input from a real model | Read player state, navigate, write progress |
+| Language runtime | `apps/shell` | The only place that picks the language, text direction, font and string | Hold lesson content |
+| Training service | `services/training` | Real training and prediction | Draw anything |
+| Quiz | `apps/quiz` | Shows questions, scores, shows the explanation for every wrong answer, emits `quiz_submitted` and `chapter_passed` | Write unlock state |
+| Progress | `apps/progress` | Stores events and unlock state (the only writer), runs the chatbot | Play lessons |
+
+### The scene and the beat
+
+- A lesson is one scene file with ordered beats. Beat types map to the lesson parts: `example` is x.y.1, `simple` x.y.2, `technical` x.y.3, `activity` x.y.4.
+- A beat has narration (string ids and audio per language), an animation (a scene-state spec), an optional widget, reactions, and an advance rule (`studentAction` or `timer`).
+- The timeline (which beats exist and their order) is fixed by the file. Student input changes what a widget computes and which reaction line is spoken. It never changes the beats.
+
+### Beat lifecycle
+
+`pending` then `entering` then `playing` then (`waiting`) then `done`.
+- `entering`: the stage is set to the beat's start state and its widget is mounted.
+- `playing`: narration, captions and animation run on one clock.
+- `waiting`: only for `studentAction` beats. The clock stops and the student acts. It ends when the widget calls `onComplete` or the required action happens.
+- `done`: `beat_completed` is emitted and the next beat enters. A `timer` beat is done when narration and animation have finished plus `ms`.
+- Controls (see `docs/interaction-design.md`): pause stops the clock, audio and animation; speed changes the clock only; back one beat and repeat return to `entering` with the stage and widget at that beat's start state (no progress event is undone); next works on a beat already `done`, otherwise only when the beat reaches `done`; hint opens the chatbot and does not change the beat.
+
+### State
+
+Scene state is: current beat, phase, clock, stage state, each widget's state, language, student inputs and random seeds. The same state gives the same picture. Any randomness uses a seed saved in the state, so a repeat or a test gives the same result. Switching language keeps the state, re-resolves the strings, switches the audio and restarts the current beat's narration in the new language.
+
+### Actions: autopilot and student
+
+Everything that happens in a beat is an action: `performAction(target, name, args)`. The guided demonstration scripts actions. The student's own interface issues the same actions through the same function. A script never contains a result.
+
+### Reactions and numbers
+
+A widget returns its result and an `outcomeId` computed from that result (for example `low_accuracy`). The player speaks `reactions[outcomeId]`. A number in narration (an accuracy, a count) is a placeholder filled from the real result at run time, never typed text. `[PROPOSED]` The placeholder syntax is set in P1-contracts-01.
+
+### Widgets and the hand-off to the activity
+
+- A widget receives `{ lang, initialState, config }` and emits `onChange(state)` and `onComplete(result)`, with `result = { score: 0..1, attempts, details }`.
+- The player passes the settings from earlier beats into the activity widget, shows it, and on `onComplete` emits `activity_completed {score, attempts}`. A lesson is complete when all its beats are `done`. Whether an activity must reach a score is stated in that lesson's spec.
+- A widget that fails is isolated: the lesson shows a message with a retry, the error is logged, and the rest of the lesson keeps working.
+- A widget reaches the training service only through the Training API contract.
+
+### Stage and characters
+
+The stage draws from scene state only. Characters are rigged (named parts and joints) with these moves: `idle`, `listen`, `walk`, `reach`, `pick up`, `carry`, `place`, `react`. Moves are called by name. An unknown move name is caught by contract validation, not at run time. The stage is never mirrored in right-to-left mode; captions, panels and controls are.
+
+### Narration, captions, language
+
+Every visible string is a keyed id with `ur` and `en`, resolved by the language runtime only. Captions are always on, two lines at most, and always match the audio language. If an audio file is missing, captions run on a timer, the lesson continues and the defect is logged. Audio files are `audio/<lang>/<beat>.mp3`, ASCII names.
+
+### Quiz and gating
+
+The quiz reads the chapter bank, scores the answers, shows the explanation for every wrong answer, emits `quiz_submitted`, and emits `chapter_passed` when the score is at least `PASS_THRESHOLD` (0.70). Only Progress writes unlock state. Levels and retry rules are D7.
+
+### Progress events and lesson context
+
+The player emits the events listed in `docs/architecture.md` section 3 and publishes `lesson_context {chapter, lesson, beat, widgetState}`, read-only for Progress.
+
+### Chatbot
+
+- Bilingual, in the student's language. It gives a hint first and a fuller explanation only on request.
+- It answers by retrieval over: the chapter's `chatbot/` knowledge, the lesson's concepts, and the student's own work, progress and mistakes read from Progress. It helps with learning and with activities.
+- It is switched off while a quiz is in progress and never reveals quiz answers.
+- If nothing relevant is found, it says so and does not invent an answer.
+- Student work and mistakes stay on the local machine and are never sent to a third-party service. Local model or API is D8.
+
+### Offline, internet and speed
+
+- Everything runs offline. A lesson whose spec says `Internet: optional` falls back to its offline path; one that says `required` shows a clear message when offline.
+- The engine must run on the target hardware (section 3, rule 5). The next beat's assets are loaded while the current beat plays. Training uses small models. How it is measured is in `docs/testing.md`.
+
+### The engine never
+
+- puts an AI answer, accuracy or other result into a script or string as fixed text;
+- changes the beats or their order because of student input;
+- lets a widget read player state or navigate;
+- lets the stage know about lessons or language;
+- lets Quiz write unlock state;
+- shows a result that was not computed.
+
 ## 4. Ownership: one owner per path
 
 | Module | Owner | Path |
@@ -86,6 +174,29 @@ Boundary rules:
 6. To change a path you do not own, open an issue titled `change-request: <path>: <what>` for its owner. Do not edit it.
 
 The lesson split between the two members is in `docs/ownership.md`.
+
+## 4A. Repository layout
+
+```
+AGENTS.md  README.md
+docs/  decisions/  plans/  plans/proposals/
+contracts/  contracts/schemas/  contracts/stubs/        schemas, concept map, constants, stubs
+apps/       player  stage  shell  quiz  tools-guide  progress  final-project  teacher  student
+widgets/    sim  dataset-builder
+services/   training  access  sync
+tests/acceptance/                                       written by the Planner
+ops/errors/                                             error reports and diagnoses
+content/chapters/chNN_name/                             10 chapters
+    CHAPTER.md
+    lessonNN_MM_name/                                   27 lessons
+        STATUS.md  SPEC.md  RESULT.md  TEST.md
+        scene.json  strings.json  quiz.json             created by the Builder at build time
+        audio/ur/  audio/en/  assets/  widgets/
+    activity/  quiz/  chatbot/                          chapter-level material (see each README)
+content/final-project/                                  brief, rubric, templates (not a chapter)
+```
+
+Module folders hold only a README until an approved spec names the path. The lesson standard is in `docs/architecture.md` section 6.
 
 ## 5. The task loop
 
