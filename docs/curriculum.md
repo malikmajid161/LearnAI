@@ -55,4 +55,4 @@ The full design of the experience is in `interaction-design.md`.
 
 ## Assessment
 
-There are three assessment levels: **topic** (a few questions inside a lesson), **lesson** (at the end of each lesson) and **chapter** (at the end of each chapter). The proposal fixes the chapter quiz and the 70% pass mark. How the three levels combine, what gates progress, the retry limit and the Medium/High/Final difficulty tags are decision D7. Until D7 is decided, no quiz code is written.
+There are three assessment levels: **topic** (a few questions inside a lesson), **lesson** (at the end of each lesson) and **chapter** (at the end of each chapter). The proposal fixes the chapter quiz and the 70% pass mark. How the three levels combine, what gates progress, the retry limit and the Medium/High/Final difficulty tags are decision D7. Decided by Majid on 2026-11-21: lesson quizzes are practice and tracked, only the chapter quiz gates the next chapter at 70%, retries are unlimited and the questions are reshuffled. The Medium/High/Final tags stay open.

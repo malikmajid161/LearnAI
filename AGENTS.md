@@ -57,7 +57,7 @@ Khuzaima asks the Planner for his specs and reviews in his own session, and appr
 
 ## 3A. The engine: how a lesson runs
 
-This is the contract between the player, stage, widgets, quiz, progress and the training service. Exact file formats are fixed by the schemas in `contracts/` (task P1-contracts-01); until then the behaviour below is what counts. Technology (React, SVG and so on) is open (D10, D17) and is not named here.
+This is the contract between the player, stage, widgets, quiz, progress and the training service. Exact file formats are fixed by the schemas in `contracts/` (task P1-contracts-01); until then the behaviour below is what counts. The technology is in `docs/architecture.md` section 4 (D10) and is not repeated here.
 
 ### Parts and their limits
 
@@ -115,7 +115,7 @@ Every visible string is a keyed id with `ur` and `en`, resolved by the language 
 
 ### Quiz and gating
 
-The quiz reads the chapter bank, scores the answers, shows the explanation for every wrong answer, emits `quiz_submitted`, and emits `chapter_passed` when the score is at least `PASS_THRESHOLD` (0.70). Only Progress writes unlock state. Levels and retry rules are D7.
+The quiz reads the chapter bank, scores the answers, shows the explanation for every wrong answer, emits `quiz_submitted`, and emits `chapter_passed` when the score is at least `PASS_THRESHOLD` (0.70). Only Progress writes unlock state. Lesson quizzes are practice (tracked, no gate); only the chapter quiz gates the next chapter; retries are unlimited and the questions are reshuffled (D7).
 
 ### Progress events and lesson context
 

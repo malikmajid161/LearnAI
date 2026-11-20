@@ -18,3 +18,6 @@ One file per decision, named `YYYY-MM-DD-slug.md`, so two entries never collide.
 | 2026-11-20 | `2026-11-20-defer-accounts-dashboards-and-sync.md` | unconfirmed (Khuzaima pending) |
 | 2026-11-21 | `2026-11-21-define-engine-in-agents-md.md` | unconfirmed (both pending) |
 | 2026-11-21 | `2026-11-21-team-lead-and-shared-planner.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-21 | `2026-11-21-character-style-d17.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-21 | `2026-11-21-stack-d10.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-21 | `2026-11-21-quiz-gating-d7.md` | unconfirmed (Khuzaima pending) |

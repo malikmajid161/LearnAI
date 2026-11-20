@@ -43,7 +43,7 @@ Phase 1 turns these into schemas. This is the agreed shape.
 - `result = { score 0..1, attempts, details }`.
 - A widget never reads player state and never navigates.
 
-**Quiz bank** (one per chapter): questions tagged with `lesson`, `level` (topic / lesson / chapter) and `concepts[]`. Every wrong answer shows the explanation. The levels and pass rules are decision D7.
+**Quiz bank** (one per chapter): questions tagged with `lesson`, `level` (topic / lesson / chapter) and `concepts[]`. Every wrong answer shows the explanation. Lesson quizzes are practice (tracked, no gate). Only the chapter quiz gates the next chapter, at `PASS_THRESHOLD`, with unlimited retries and reshuffled questions (decision D7, chosen by Majid on 2026-11-21).
 
 **Progress events:** `lesson_started`, `beat_completed`, `activity_completed`, `quiz_submitted`, `chapter_passed`, `chapter_unlocked {chapter, via: sequence|teacher, scope: student|class, teacherId}`, `concept_mastered`, `final_project_started`, `final_project_submitted`. Shared constant: `PASS_THRESHOLD = 0.70`.
 
@@ -74,7 +74,7 @@ The app works fully offline. Each PC keeps its own data in a local store. Whenev
 - **Version check.** Each side checks the other's `schema_version` before syncing and refuses with a clear message if they are incompatible.
 - **Teacher's whole-class view** is complete only for PCs that have synced.
 
-## 4. Stack `[PROPOSED]`, decision D10
+## 4. Stack (decision D10: chosen by Majid on 2026-11-21, Khuzaima to confirm)
 
 | Layer | Proposal | Why |
 |---|---|---|
@@ -86,7 +86,7 @@ The app works fully offline. Each PC keeps its own data in a local store. Whenev
 | Delivery | Desktop app (Tauri or similar) with a local store and sync (decision D23) | Matches "installed in school labs" and works offline |
 | Quality | ESLint, strict TypeScript, Vitest, pytest, Playwright, CI | Same commands for humans and AI |
 
-The earlier prototype used a game engine for the stage. The plan here prefers SVG because the characters must be rigged and replaceable. This is a recommendation, not a fact; D17 settles it after a small test.
+The earlier prototype used a game engine for the stage. The plan here prefers SVG because the characters must be rigged and replaceable. The character style is chosen (see `interaction-design.md` section 4); the technology stays SVG until a one-scene test on a lab PC shows it is smooth enough (D17).
 
 ## 5. Repository layout (folders exist now; code is added only by approved specs)
 

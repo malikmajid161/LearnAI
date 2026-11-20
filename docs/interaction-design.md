@@ -41,6 +41,7 @@ Each lesson plays by itself first. A teacher character and a student character a
 
 - **Cast:** a teacher and a student, in a lab setting. The earlier photo characters are replaced by **illustrated, rigged characters** that can really move, because photos cannot be animated to pick things up.
 - **Rig:** each character is built from named parts (head, torso, two-segment arms, legs) with joints, driven by the timeline, so art can be swapped later without rewriting the moves.
+- **Style (set by Majid, 2026-11-21):** simple, flat 2D characters that carry out their actions on their own, smoothly, one step after another, like small workers following a queue of steps in a puzzle game. The characters are original. No character or art from any existing game, film or book is copied.
 - **Eight reusable moves:** idle, listen, walk, reach, pick up, carry, place, react.
 - **Task animation:** the guided demonstration shows the characters physically doing the task (for example picking an item, carrying it to a bin, placing it), then the model's real answer appears.
 - **Reactions:** the characters and narration react to what the student does and to what the model gets right or wrong (the `reactions` map in the scene file).
