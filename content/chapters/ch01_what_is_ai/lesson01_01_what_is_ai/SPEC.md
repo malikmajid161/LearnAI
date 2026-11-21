@@ -92,3 +92,9 @@ Check full flow, model references/mutations, real practice scores, actor spacing
 clear eyes, speech timing and demo input changes. Owner/native-language review,
 independent review and target i3/4GB Windows 10 run remain pending. Self-authored
 checks do not substitute for those reviews.
+
+Voice-status layout refinement: the player accepts an optional narration-status
+slot below captions. The shell uses it instead of absolute positioning, so
+speaker/language text cannot overlap completion buttons. The end replay action
+is labelled Watch again; transport Repeat line retains its single-beat meaning.
+Urdu audio is still pending while an actual offline Urdu voice is evaluated.

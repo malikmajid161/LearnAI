@@ -2134,3 +2134,22 @@ footer {
   display: block;
   margin-bottom: 13px;
 }
+[data-role="narration-status"] {
+  order: 3;
+}
+.speaker-line {
+  position: static;
+  min-height: 18px;
+  margin: 0 0 13px;
+  padding: 0 8px;
+  flex-wrap: wrap;
+  line-height: 1.6;
+}
+[data-role="controls"] {
+  margin-top: 16px;
+}
+.end-actions {
+  border-top: 1px solid #e3e8dc;
+  margin-top: 14px;
+  padding-top: 20px;
+}

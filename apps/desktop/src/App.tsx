@@ -203,6 +203,24 @@ export function App() {
                           <EverydayControls runtime={runtime} lab={lab} />
                         ) : undefined
                       }
+                      status={
+                        <div className="speaker-line">
+                          <span
+                            className="speaker-dot"
+                            data-active={runtime.audio.isSpeaking()}
+                          />
+                          {t(
+                            "speaker." +
+                              (runtime.audio.speaker() ?? "narrator"),
+                          )}
+                          <span>
+                            {runtime.audio.getStatus() === "ur-pending" ||
+                            lang === "ur"
+                              ? t("audio.ur.pending")
+                              : t("audio.en")}
+                          </span>
+                        </div>
+                      }
                       onHint={() => setHint(!hint)}
                       stage={
                         <Classroom
@@ -238,19 +256,6 @@ export function App() {
                         />
                       }
                     />
-                    <div className="speaker-line">
-                      <span
-                        className="speaker-dot"
-                        data-active={runtime.audio.isSpeaking()}
-                      />
-                      {t("speaker." + (runtime.audio.speaker() ?? "narrator"))}
-                      <span>
-                        {runtime.audio.getStatus() === "ur-pending" ||
-                        lang === "ur"
-                          ? t("audio.ur.pending")
-                          : t("audio.en")}
-                      </span>
-                    </div>
                     {hint && (
                       <aside className="hint-card" role="status">
                         {t("app.hint")}
@@ -281,7 +286,7 @@ export function App() {
                             type="button"
                             onClick={() => runtime.replay()}
                           >
-                            {t("control.repeat")}
+                            {t("control.watchagain")}
                           </button>
                           <button
                             type="button"

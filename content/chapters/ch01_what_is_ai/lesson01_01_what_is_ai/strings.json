@@ -1524,6 +1524,10 @@
     "panel.books.body": {
       "en": "Books a reader liked help the program find similar choices. Change the liked books and watch the suggestion change.",
       "ur": "Books a reader liked help the program find similar choices. Change the liked books and watch the suggestion change."
+    },
+    "control.watchagain": {
+      "en": "Watch again",
+      "ur": "Watch again"
     }
   }
 }
