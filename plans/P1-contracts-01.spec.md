@@ -6,7 +6,7 @@
 | Owner | Both (`contracts/` changes only by a pull request approved by both); Majid approves first, Khuzaima before merge |
 | Lock | builder:majid |
 | Branch | `build/P1-contracts-01` |
-| Path | `contracts/`, `tools/contracts.py`, `tools/dev.py` (only the `contracts()` function), `.github/workflows/ci.yml` (one added line) |
+| Path | `contracts/`, `tools/contracts.py`, `tools/dev.py` (only the `contracts()` function, plus removing the top-level `import json` if `contracts()` was its only user), `.github/workflows/ci.yml` (one added line) |
 | Contracts used | none (this task creates them) |
 | Needs | P0-02 merged (it provides `tools/dev.py`, CI and the `jsonschema` dev dependency) |
 | Blocks | P1-player-01, P1-stage-01, P1-widgets-01, P1-quiz-01, P1-progress-01 and both lesson specs for Lesson 1.1 |
@@ -50,7 +50,7 @@ The Planner made these choices so the work is not blocked. Each is logged as `un
 | `contracts/constants.json` | `PASS_THRESHOLD` and `CHAPTER_COUNT` |
 | `contracts/README.md` | rewritten (section 6, step 7) |
 | `tools/contracts.py` | the checker (section 7) |
-| `tools/dev.py` | `contracts()` calls `tools/contracts.py`; nothing else changes |
+| `tools/dev.py` | `contracts()` calls `tools/contracts.py`; the `json` import goes if nothing else uses it (ruff F401); nothing else changes |
 | `.github/workflows/ci.yml` | one added step that runs this task's acceptance script |
 | `plans/P1-contracts-01.result.md` | the Builder's report, at most 80 lines |
 
