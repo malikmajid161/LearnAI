@@ -139,7 +139,7 @@ def at13():
     files = run("git", "ls-files").stdout.splitlines()
     bad = []
     for f in files:
-        if f.startswith(("docs/", "decisions/", "plans/", "tests/acceptance/")) or f.endswith((".lock", ".png", ".mp3")) or "package-lock" in f:
+        if f.startswith(("docs/", "decisions/", "tests/acceptance/")) or f.endswith((".lock", ".png", ".mp3")) or "package-lock" in f:
             continue
         try:
             t = (ROOT / f).read_text(encoding="utf-8")
