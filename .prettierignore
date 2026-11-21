@@ -1,0 +1,14 @@
+node_modules/
+frontend/
+.venv/
+.git/
+plans/
+docs/
+decisions/
+tests/acceptance/
+AGENTS.md
+content/
+contracts/
+*.egg-info/
+__pycache__/
+ops/

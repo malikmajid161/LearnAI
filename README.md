@@ -18,7 +18,7 @@ Beginners with no coding background learn AI through animated lessons and hands-
 
 ## Status
 
-Planning phase. The plan, the rules and the folder structure are in place. There is no product code yet: Lesson 1.1 ("What is AI?") is the pilot, and its spec is the next thing written. The previous prototype is kept on the branch `archive/demo-v0`.
+Foundation tooling is implemented in P0-02. The plan, rules and folder structure are in place; there is no working lesson app yet: Lesson 1.1 ("What is AI?") is the pilot, and its spec is the next thing written. The previous prototype is kept on the branch `archive/demo-v0`.
 
 Where every lesson stands: `docs/lesson-status.md`. Open decisions: `docs/open-questions.md`.
 
@@ -26,22 +26,22 @@ Where every lesson stands: `docs/lesson-status.md`. Open decisions: `docs/open-q
 
 Work is split by module, not by chapter. Both members work on every chapter, each on his own modules, and push and test side by side.
 
-| Module (from the proposal) | Owner |
-|---|---|
-| Visual Learning Engine, Quiz and Level System, AI Training and Testing Workspace, AI Applications and Tools Guide | Majid |
-| Activity and Simulation Engine, Dataset Builder, Progress and Guidance System, Final Project Workspace | Khuzaima |
+| Module (from the proposal)                                                                                        | Owner    |
+| ----------------------------------------------------------------------------------------------------------------- | -------- |
+| Visual Learning Engine, Quiz and Level System, AI Training and Testing Workspace, AI Applications and Tools Guide | Majid    |
+| Activity and Simulation Engine, Dataset Builder, Progress and Guidance System, Final Project Workspace            | Khuzaima |
 
 Every lesson has a scene part (Majid) and an activity part (Khuzaima). They meet at an interface written in the lesson's spec. The full rules, one owner per path, are in `AGENTS.md`; the owner of each path is in `.github/CODEOWNERS`.
 
 ## Stack (proposed, to be confirmed by both members)
 
-| Job | Technology |
-|---|---|
-| Lessons, scenes, quiz, progress | TypeScript, React, Vite |
-| Offline desktop app | Tauri |
-| Training and prediction API | Python, FastAPI, PyTorch, scikit-learn |
-| Local data | SQLite |
-| Scene, quiz and contract files | JSON Schema, validated in CI |
+| Job                             | Technology                             |
+| ------------------------------- | -------------------------------------- |
+| Lessons, scenes, quiz, progress | TypeScript, React, Vite                |
+| Offline desktop app             | Tauri                                  |
+| Training and prediction API     | Python, FastAPI, PyTorch, scikit-learn |
+| Local data                      | SQLite                                 |
+| Scene, quiz and contract files  | JSON Schema, validated in CI           |
 
 ## Where to start
 
@@ -84,10 +84,22 @@ Code lives only in `apps/`, `packages/` and `services/`. `content/` holds lesson
 
 ## Commands
 
+Requires Node 22.12+ LTS (or a supported newer LTS) and Python 3.11 or newer. From the repository root:
+
+```sh
+npm ci
+python -m pip install -e "services/training[dev]"
+python tools/dev.py help
+python tools/dev.py lint
+python tools/dev.py typecheck
+python tools/dev.py test
+python tests/acceptance/P0-02/check_p0_02.py
 ```
-make lint     check the repository layout (the only real command today)
-make help     list the commands; the test commands arrive with task P0-02
-```
+
+`make <job>` is an optional wrapper. `python tools/dev.py test-player` runs one
+module; see `tools/README.md` for all jobs. `test-contracts` prints the number of
+schemas validated (currently zero). `slice` intentionally fails until Phase 1.
+These are development tools and module skeletons, not a working lesson app.
 
 ## Contributing
 
