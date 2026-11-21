@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "1.1.1.n": {
+      "en": "Demo lesson. The teacher walks to the table and reaches for the apple.",
+      "ur": "Demo lesson. Teacher mez ki taraf jata hai aur seb uthane ke liye haath barhata hai."
+    },
+    "1.1.2.n": {
+      "en": "The student listens and watches.",
+      "ur": "Student sunta hai aur dekhta hai."
+    },
+    "1.1.3.n": {
+      "en": "The apple lights up and the teacher reacts.",
+      "ur": "Seb roshan hota hai aur teacher react karta hai."
+    },
+    "1.1.4.n": {
+      "en": "Now you choose. Pick the apple.",
+      "ur": "Ab aap chunein. Seb chunein."
+    },
+    "1.1.4.r_correct": {
+      "en": "Correct. Your score is {{score:percent}} after {{attempts:int}} try.",
+      "ur": "Durust. Aap ka score {{score:percent}} hai, {{attempts:int}} koshish ke baad."
+    },
+    "1.1.4.r_wrong": {
+      "en": "Not this time. Your score is {{score:percent}}.",
+      "ur": "Is baar nahi. Aap ka score {{score:percent}} hai."
+    },
+    "1.1.5.n": {
+      "en": "That is the end of the demo lesson.",
+      "ur": "Demo lesson khatam hua."
+    }
+  }
+}

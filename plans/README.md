@@ -21,7 +21,7 @@ Every spec header has `Status`, `Owner`, `Lock`, `Path`, `Contracts used`. No tw
 | P1-contracts-01 | JSON Schemas: scene, widget, quiz bank, progress events, strings, concept map, constants. **Spec drafted: `plans/P1-contracts-01.spec.md`, acceptance checks in `tests/acceptance/P1-contracts-01/`** | Both | D7, P0-02 |
 | P1-contracts-02 | Cross-file content checks: every string id exists, concepts introduced earlier, placeholders match widget outputs, correct option exists, beats in part order (not written yet) | Both | P1-contracts-01 |
 | P1-contracts-03 | TypeScript types and a validator package generated from the schemas (not written yet) | Both | P1-contracts-01 |
-| P1-player-01 | Beat timeline player, captions, controls | Majid | contracts, D17 |
+| P1-player-01 | Beat timeline player, captions, controls, and a visible preview (`python tools/dev.py preview`). **Spec drafted: `plans/P1-player-01.spec.md`, acceptance checks in `tests/acceptance/P1-player-01/`** | Majid | contracts, D17 |
 | P1-stage-01 | Stage, the two rigged characters, the eight moves | Majid | D17 |
 | P1-shell-01 | App shell, language runtime (Urdu or English voice, Roman Urdu or English captions) | Majid | D10 |
 | P1-widgets-01 | Widget host and the widget catalogue for Chapters 1-2 | Khuzaima | contracts |
