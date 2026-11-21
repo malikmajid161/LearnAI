@@ -104,6 +104,9 @@ The human owner should not have to carry messages between the Builder and the Pl
 6. **If the Builder cannot comment on a PR,** it writes the same lines at the top of `plans/<task-id>.result.md` under `## Status log`, newest first, and pushes after each entry.
 7. **The final report** is still `plans/<task-id>.result.md`.
 8. **A limit to know about.** The Planner answers only while a session is open, and has no clock. The owner wakes it by writing "check the PR". The owner can also see every comment on the PR without asking anyone.
+9. **Keep running; nobody carries messages.** The Builder never ends its turn just to wait for an answer or for the owner. It reads the PR comments itself (`gh api repos/<owner>/<repo>/issues/<pr>/comments`) before every step, and while it waits it works on the parts that do not depend on the answer, then checks again every five minutes.
+10. **Default after 20 minutes.** If a `question` has had no `[Planner]` reply for 20 minutes and the Builder gave a recommended default, it takes that default, posts `[Builder] status: took the default for <question>`, and carries on. The Planner can overrule later and the change stays small. This does not apply to scope, the deadline, anything in `contracts/` that the spec does not already allow, or anything hard to undo: for those the Builder posts `blocked` and works on something else.
+11. **When the Builder stops.** Only when the task is done (it marks the PR ready for review and posts `done`), or when it is blocked on a human choice and has no independent work left. It then posts one `[Builder] blocked` comment saying exactly what it needs, and ends.
 
 ## 9. The weekly slice check
 
