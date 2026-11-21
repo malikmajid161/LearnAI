@@ -28,3 +28,4 @@ jobs:
       - run: python tools/dev.py typecheck
       - run: python tools/dev.py test
       - run: python tests/acceptance/P0-02/check_p0_02.py
+      - run: python tests/acceptance/P1-contracts-01/check_p1_contracts_01.py

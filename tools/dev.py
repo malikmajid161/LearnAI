@@ -1,7 +1,6 @@
 """Portable project jobs. Run from any directory with Python 3.11+."""
 
 import argparse
-import json
 import shutil
 import subprocess
 import sys
@@ -28,19 +27,7 @@ def run(*args: str) -> int:
 
 
 def contracts() -> int:
-    from jsonschema.validators import validator_for
-
-    count = 0
-    try:
-        for path in sorted((ROOT / "contracts/schemas").rglob("*.json")):
-            schema = json.loads(path.read_text(encoding="utf-8"))
-            validator_for(schema).check_schema(schema)
-            count += 1
-    except Exception as error:
-        print(f"{count} schemas checked; validation failed: {error}", file=sys.stderr)
-        return 1
-    print(f"{count} schemas checked")
-    return 0
+    return run(sys.executable, "tools/contracts.py")
 
 
 def job(name: str) -> int:
