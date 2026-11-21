@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | spec-draft (Majid approves; until then the Builder does not start) |
+| Status | spec-approved (Majid authorized approval and merge in chat on 2026-11-21) |
 | Owner | Majid |
-| Lock | none (becomes `builder:majid` when the Builder takes it) |
+| Lock | builder:majid |
 | Branch | `build/P1-player-01` |
 | Path | `packages/player/` (`src/engine`, `src/view`, `src/index.ts`, `preview`, `fixtures`, `tests`, `README.md`, `package.json`, `tsconfig.json`, `vite.config.ts`), `tools/dev.py` (add the jobs `preview` and `preview-build` only), `.github/workflows/ci.yml` (one added line), `package-lock.json` (a consequence of the new dependencies) |
 | Contracts used | `scene`, `strings`, `widget-props`, `widget-result`, `progress-event`, `lesson-context`, `constants` (read only; `contracts/` is not touched) |
