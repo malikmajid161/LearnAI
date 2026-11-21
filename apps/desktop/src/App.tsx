@@ -54,6 +54,14 @@ export function App() {
   const group =
     scene <= 3 ? "human" : scene <= 8 ? "ai" : scene <= 11 ? "calc" : "connect";
   const audioStatus = runtime?.audio.getStatus();
+  const panel =
+    scene === 6
+      ? "panel.digits"
+      : scene === 7
+        ? "panel.words"
+        : scene === 8
+          ? "panel.books"
+          : "panel." + group;
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
@@ -290,8 +298,8 @@ export function App() {
                   </div>
                   <aside className="learning-sidebar">
                     <span className="eyebrow">{t("panel." + group)}</span>
-                    <h2>{t("panel." + group + ".title")}</h2>
-                    <p>{t("panel." + group + ".body")}</p>
+                    <h2>{t(panel + ".title")}</h2>
+                    <p>{t(panel + ".body")}</p>
                     {scene <= 3 && (
                       <div className="memory-panel">
                         <h3>{t("panel.memory")}</h3>

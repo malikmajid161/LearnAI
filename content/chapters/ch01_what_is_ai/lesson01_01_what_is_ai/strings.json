@@ -1500,6 +1500,30 @@
     "challenge.finalcomplete": {
       "en": "All four challenges completed. You improved Robo with new examples.",
       "ur": "All four challenges completed. You improved Robo with new examples."
+    },
+    "panel.digits.title": {
+      "en": "Can it read handwriting?",
+      "ur": "Can it read handwriting?"
+    },
+    "panel.digits.body": {
+      "en": "This small model learned from number pictures. Different handwriting can change its answer, and it can make mistakes.",
+      "ur": "This small model learned from number pictures. Different handwriting can change its answer, and it can make mistakes."
+    },
+    "panel.words.title": {
+      "en": "What might come next?",
+      "ur": "What might come next?"
+    },
+    "panel.words.body": {
+      "en": "A word suggestion comes from patterns in example sentences. This small demo uses classroom text, not private messages.",
+      "ur": "A word suggestion comes from patterns in example sentences. This small demo uses classroom text, not private messages."
+    },
+    "panel.books.title": {
+      "en": "Your choices give it clues.",
+      "ur": "Your choices give it clues."
+    },
+    "panel.books.body": {
+      "en": "Books a reader liked help the program find similar choices. Change the liked books and watch the suggestion change.",
+      "ur": "Books a reader liked help the program find similar choices. Change the liked books and watch the suggestion change."
     }
   }
 }
