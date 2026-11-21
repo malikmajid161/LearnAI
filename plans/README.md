@@ -16,12 +16,12 @@ Every spec header has `Status`, `Owner`, `Lock`, `Path`, `Contracts used`. No tw
 | Id | Task | Owner | Needs |
 |---|---|---|---|
 | P0-01 | Approve `AGENTS.md`, protect `main`, add collaborator | Both | decisions D5, D12 |
-| P0-02 | Tooling: package workspace and lockfile, real `make test-*` targets, contract validation in CI (the repo skeleton, CODEOWNERS, layout check, templates are already in) | Both | D10 |
+| P0-02 | Tooling: package workspace and lockfile, real `make test-*` targets, contract validation in CI (the repo skeleton, CODEOWNERS, layout check, templates are already in). **Spec drafted: `plans/P0-02.spec.md`, acceptance checks in `tests/acceptance/P0-02/`** | Both | D10 |
 | P0-03 | Decide the sync rules and the server's other jobs (D21, D24). Deferred to Phase S | Both | none |
 | P1-contracts-01 | JSON Schemas: scene, widget, quiz bank, progress events, strings, concept map, constants | Both | D7 |
 | P1-player-01 | Beat timeline player, captions, controls | Majid | contracts, D17 |
 | P1-stage-01 | Stage, the two rigged characters, the eight moves | Majid | D17 |
-| P1-shell-01 | App shell, language runtime, RTL | Majid | D10 |
+| P1-shell-01 | App shell, language runtime (Urdu or English voice, Roman Urdu or English captions) | Majid | D10 |
 | P1-widgets-01 | Widget host and the widget catalogue for Chapters 1-2 | Khuzaima | contracts |
 | P1-quiz-01 | Quiz stub with the 70% gate | Majid | D7 |
 | P1-progress-01 | Local progress stub, unlock state, events (behind one interface) | Khuzaima | contracts, D7 |
