@@ -25,3 +25,4 @@ One file per decision, named `YYYY-MM-DD-slug.md`, so two entries never collide.
 | 2026-11-21 | `2026-11-21-quiz-gating-d7.md` | unconfirmed (Khuzaima pending) |
 | 2026-11-21 | `2026-11-21-contract-design-p1.md` | unconfirmed (both pending) |
 | 2026-11-21 | `2026-11-21-majid-does-both-sides-for-now.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-21 | `2026-11-21-player-design-p1.md` | unconfirmed (Majid pending) |
