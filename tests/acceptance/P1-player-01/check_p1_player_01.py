@@ -9,6 +9,7 @@ and that the preview builds offline."""
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -39,7 +40,11 @@ def check(name, fn):
 
 
 def run(*args, timeout=600):
-    return subprocess.run(list(args), cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    # npm and npx are npm.cmd and npx.cmd on Windows: resolve the real executable, never use a shell
+    executable = shutil.which(args[0])
+    if executable is None:
+        return subprocess.CompletedProcess(list(args), 127, "", f"executable not found: {args[0]}")
+    return subprocess.run([executable, *args[1:]], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
 
 
 def strip_comments(text):
@@ -214,7 +219,6 @@ def at08():
             return f"`python tools/dev.py help` must list the job '{job}'"
     dist = PLAYER / "dist" / "preview"
     if dist.exists():
-        import shutil
         shutil.rmtree(dist)
     r = run(sys.executable, "tools/dev.py", "preview-build")
     if r.returncode != 0:
