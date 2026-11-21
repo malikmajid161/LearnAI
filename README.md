@@ -1,81 +1,94 @@
 # LearnAI
 
-An offline bilingual AI learning platform under design and development. **The current implementation is a partial supervised-learning prototype for Lesson 3.1**, not a completed chapter or finished curriculum. The agreed lesson plan is in [Curriculum](docs/curriculum.md).
+An interactive visual AI learning platform for secondary school students (Class 9-10), in Urdu and English. BS Artificial Intelligence final year project, COMSATS University Islamabad, Wah Campus.
 
-Read [How it was built](docs/HOW_IT_WAS_BUILT.md) for the implementation, completed work, limitations and the planned Human Resource Machine-inspired character direction.
+- Team: Muhammad Majid Ali (FA23-BAI-045), Khuzaima Ishtiaq (FA23-BAI-029)
+- Supervisor: Dr. Jamal Hussain Shah
 
-**Preview:** [http://127.0.0.1:4320/](http://127.0.0.1:4320/) while the development server is running. Press **Play the lesson**. Mango examples move to their feature coordinates and a real worker perceptron updates the decision line. The teacher is one intact image with subtle movement. Natural human task animations and the Spam SMS main lesson are not implemented.
+## What it is
 
-## Quick start
+Beginners with no coding background learn AI through animated lessons and hands-on activities. Each lesson plays by itself first (characters, narration, a real example), then hands control to the student, who predicts, experiments and finishes an activity. Every AI result on screen is computed for real, not pre-recorded.
 
-From this repository root (Node 22+, Python 3.11+):
+- 10 chapters, each ending with a quiz; 70% opens the next chapter.
+- Each lesson: real-world example, simple explanation, technical explanation, hands-on activity.
+- Students prepare a dataset, train a model from scratch, fine-tune a pre-trained model, and test it, without writing code.
+- A chatbot gives a hint first and a fuller explanation when asked.
+- Offline first: it must run in a school computer lab without internet.
+- After chapter 10, a Final Project Workspace is the students' final exam project.
 
-```powershell
-npm ci
-npm run dev
+## Status
+
+Planning phase. The plan, the rules and the folder structure are in place. There is no product code yet: Lesson 1.1 ("What is AI?") is the pilot, and its spec is the next thing written. The previous prototype is kept on the branch `archive/demo-v0`.
+
+Where every lesson stands: `docs/lesson-status.md`. Open decisions: `docs/open-questions.md`.
+
+## How the work is split
+
+Work is split by module, not by chapter. Both members work on every chapter, each on his own modules, and push and test side by side.
+
+| Module (from the proposal) | Owner |
+|---|---|
+| Visual Learning Engine, Quiz and Level System, AI Training and Testing Workspace, AI Applications and Tools Guide | Majid |
+| Activity and Simulation Engine, Dataset Builder, Progress and Guidance System, Final Project Workspace | Khuzaima |
+
+Every lesson has a scene part (Majid) and an activity part (Khuzaima). They meet at an interface written in the lesson's spec. The full rules, one owner per path, are in `AGENTS.md`; the owner of each path is in `.github/CODEOWNERS`.
+
+## Stack (proposed, to be confirmed by both members)
+
+| Job | Technology |
+|---|---|
+| Lessons, scenes, quiz, progress | TypeScript, React, Vite |
+| Offline desktop app | Tauri |
+| Training and prediction API | Python, FastAPI, PyTorch, scikit-learn |
+| Local data | SQLite |
+| Scene, quiz and contract files | JSON Schema, validated in CI |
+
+## Where to start
+
+1. `AGENTS.md`: the project contract. Everyone reads it first.
+2. `docs/project.md`: what is being built and what is still undecided.
+3. `docs/ownership.md`: who builds what.
+4. `docs/chapter-plan.md`: the ten chapters.
+5. `docs/roadmap.md` and `docs/implementation-guide.md`: the phases and how to implement a lesson.
+6. `docs/open-questions.md`: decisions that block work.
+
+## Layout
+
+```
+.github/                CODEOWNERS (one owner per path), PR and issue templates, CI
+AGENTS.md  README.md  CONTRIBUTING.md  Makefile  .env.example  .gitignore  .editorconfig
+docs/  decisions/  plans/  plans/proposals/
+contracts/              schemas, concept map, constants, stubs         (both)
+apps/
+  desktop/              the app: routing, layout, language runtime     (Majid)
+packages/               one folder per module; code in src/, tests in tests/
+  player/  stage/       Visual Learning Engine                         (Majid)
+  quiz/                 Quiz and Level System                          (Majid)
+  tools-guide/          AI Applications and Tools Guide                (Majid)
+  progress/             Progress and Guidance System, chatbot          (Khuzaima)
+  final-project/        Final Project Workspace                        (Khuzaima)
+  widgets/sim/          Activity and Simulation Engine                 (Khuzaima)
+  widgets/dataset-builder/  Dataset Builder                            (Khuzaima)
+  teacher/  student/    dashboards, deferred (Phase S)                 (Khuzaima)
+services/
+  training/             AI Training and Testing Workspace (Python)     (Majid)
+  access/  sync/        accounts and sync, deferred (Phase S)          (Khuzaima)
+tools/                  repo scripts: layout check, contract checks    (both)
+tests/acceptance/       written by the Planner
+ops/errors/             error reports and diagnoses
+content/chapters/      10 chapters; each has its lessons, activity/, quiz/, chatbot/
+content/final-project/ the final exam project (brief, rubric, templates)
 ```
 
-For the offline production demo after a one-time build:
+Code lives only in `apps/`, `packages/` and `services/`. `content/` holds lessons, text, audio and settings, never code. A module folder holds only a README until an approved spec names its path. A lesson folder is created when work on that lesson starts.
 
-```powershell
-npm run build
-npm run demo
+## Commands
+
+```
+make lint     check the repository layout (the only real command today)
+make help     list the commands; the test commands arrive with task P0-02
 ```
 
-The production demo opens at `http://127.0.0.1:4322/`. Fonts, vector art, the worker and model are bundled. Initial dependency installation needs internet; running the built lesson does not.
+## Contributing
 
-## Backend
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8765
-```
-
-The live scene runs entirely in the browser worker and does not need the backend server. FastAPI supplies real numerical prediction and health/capability contracts for the future sidecar.
-
-## Checks
-
-```powershell
-npm run lint
-npm run typecheck
-npm test
-.\.venv\Scripts\python.exe -m ruff check backend tools
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe tools/check_chapter.py
-.\.venv\Scripts\python.exe tools/validate_models.py --report docs/model-validation.json
-npm run build
-cd frontend
-npx playwright install chromium
-cd ..
-npm run test:smoke
-```
-
-Linux CI uses `python` instead of the Windows venv path. The reference is pinned to scikit-learn 1.5.2; tested locally on Python 3.12 and configured for Python 3.11 in CI.
-
-## Implemented
-
-- React, strict TypeScript, Vite, Tailwind, Radix/shadcn Button, Zustand, React Router, Framer Motion for UI and bilingual i18next.
-- Async Director with the specified command vocabulary, mitt events, cancellation, pause/resume, 0.5–2× speed, replay and What if.
-- Comlink worker perceptron with seed 42 and events after every actual training step.
-- Mango sprites, actual feature positions, learned line movement and real errors/epochs; a compact workspace with Weights, Examples, Test and Samjho tabs.
-- Roman Urdu topic notes, natural Priti section narration and event-selected spoken correct/wrong explanations during guided simulation. Actual before/after values appear live on the board. Full arbitrary-number speech remains an unfinished experiment under `experiments/audio/`.
-- Student edits through the same model port as autopilot; predictions and retraining on the changed state.
-- Urdu text and RTL layout with unmirrored canvas, bundled Nunito and Noto Nastaliq Urdu.
-- FastAPI scaffold, exact model comparison tools, scene schema, content/style checks, tests, GitHub CI, Tauri source and Windows release workflow.
-
-## Scope and remaining verification
-
-Lesson 3.1's main Spam SMS lesson, Lesson 3.2 training/testing splits, Lesson 3.3 unsupervised learning, other chapters, quizzes at topic/lesson/chapter levels, final art, webcam datasets and image training remain planned. `archive/legacy-prototype/` preserves an earlier experiment and is not the active app.
-
-Read [architecture](docs/architecture.md), [commands](docs/director-commands.md), [decisions](docs/decisions.md), [handoffs](docs/handoffs.md), and [workspace checks](docs/compact-workspace.md). Native Urdu/voice review, installer build and target lab-PC checks remain pending.
-
-## Asset intake
-
-Exact prompts, filenames and checks are in `docs/handoffs.md`. Drop results in `content/_inbox/`. Run `python tools/intake.py` for identification and technical inspection. No artwork is silently approved or marked integrated.
-
-## Team
-
-- Muhammad Majid Ali (FA23-BAI-045): visual learning engine, simulations, dataset builder and training workspace.
-- Khuzaima Ishtiaq (FA23-BAI-029): AI tools guide, quiz system, progress guidance and final project workspace.
-- Supervisor: Dr. Jamal Hussain Shah, COMSATS University Islamabad, Wah Campus.
+See `CONTRIBUTING.md`. In short: work only in your own paths, branch from the latest `main`, small pull requests, never push to `main`, no secrets in the repo.

@@ -1,0 +1,36 @@
+# One owner per path (AGENTS.md section 4). GitHub asks the owner to review changes to that path.
+# TODO (decision D12): replace KHUZAIMA with his GitHub handle and remove the leading "#" on his lines.
+# Until then his paths have no automatic reviewer.
+
+# Both members
+/AGENTS.md                              @malikmajid161
+/contracts/                             @malikmajid161
+/.github/                               @malikmajid161
+/Makefile                               @malikmajid161
+/tools/                                 @malikmajid161
+# /AGENTS.md /contracts/ /.github/ /Makefile /tools/ also need @KHUZAIMA
+
+# Majid
+/apps/desktop/                          @malikmajid161
+/packages/player/                       @malikmajid161
+/packages/stage/                        @malikmajid161
+/packages/quiz/                         @malikmajid161
+/packages/tools-guide/                  @malikmajid161
+/services/training/                     @malikmajid161
+
+# Lesson content: the scene part is Majid's; widget-config, activity/ and chatbot/ are Khuzaima's
+/content/                               @malikmajid161
+# /content/chapters/**/widget-config/   @KHUZAIMA
+# /content/chapters/**/activity/        @KHUZAIMA
+# /content/chapters/**/chatbot/         @KHUZAIMA
+# /content/final-project/               @KHUZAIMA
+
+# Khuzaima (uncomment when his handle is known)
+# /packages/progress/                   @KHUZAIMA
+# /packages/final-project/              @KHUZAIMA
+# /packages/widgets/sim/                @KHUZAIMA
+# /packages/widgets/dataset-builder/    @KHUZAIMA
+# /packages/teacher/                    @KHUZAIMA
+# /packages/student/                    @KHUZAIMA
+# /services/access/                     @KHUZAIMA
+# /services/sync/                       @KHUZAIMA
