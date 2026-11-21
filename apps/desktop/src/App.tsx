@@ -9,6 +9,8 @@ import { makeRuntime, text as t, type Runtime } from "./runtime";
 import type { LabState } from "./lab";
 import { Board } from "./Board";
 import { Explore } from "./Explore";
+import { ThoughtBubble } from "./ThoughtBubble";
+import { EverydayControls } from "./EverydayBoard";
 export function App() {
   const [, redraw] = useState(0),
     [started, setStarted] = useState(false),
@@ -50,7 +52,7 @@ export function App() {
     setExploring(false);
   };
   const group =
-    scene <= 3 ? "human" : scene <= 5 ? "ai" : scene <= 8 ? "calc" : "connect";
+    scene <= 3 ? "human" : scene <= 8 ? "ai" : scene <= 11 ? "calc" : "connect";
   const audioStatus = runtime?.audio.getStatus();
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
@@ -175,7 +177,7 @@ export function App() {
                     scene +
                     " " +
                     t("app.of") +
-                    " 9 · " +
+                    " 12 · " +
                     t("scene." + scene)}
                 </span>
               </div>
@@ -188,6 +190,11 @@ export function App() {
                       player={runtime.player}
                       labels={labels}
                       reduceMotion={reduceMotion}
+                      activity={
+                        scene >= 6 && scene <= 8 ? (
+                          <EverydayControls runtime={runtime} lab={lab} />
+                        ) : undefined
+                      }
                       onHint={() => setHint(!hint)}
                       stage={
                         <Classroom
@@ -205,39 +212,19 @@ export function App() {
                               : runtime.audio.speaker()
                           }
                           speaking={runtime.audio.isSpeaking()}
+                          mouth={runtime.audio.mouthPose()}
                           reduceMotion={reduceMotion}
                           board={<Board lab={lab} world={world} />}
                           foreground={
                             scene >= 2 &&
                             scene <= 3 &&
                             lab.memory.length > 0 ? (
-                              <g
-                                transform={`translate(${Math.max(260, Math.min(550, (world.actors.find((a) => a.id === "student")?.at.x ?? 40) * 10 - 70))} 277)`}
-                              >
-                                <rect
-                                  width={lab.memory.length * 43 + 16}
-                                  height="51"
-                                  rx="22"
-                                  fill="#fff9e8"
-                                  stroke="#b9cdb7"
-                                  strokeWidth="2"
-                                />
-                                <circle cx="55" cy="61" r="6" fill="#fff9e8" />
-                                <circle cx="63" cy="74" r="3" fill="#fff9e8" />
-                                {lab.memory.map((id, i) => (
-                                  <g
-                                    key={id}
-                                    transform={`translate(${30 + i * 43} 25)`}
-                                  >
-                                    <ObjectArt
-                                      kind={
-                                        id === "mouse" ? "mouse" : "usb-" + id
-                                      }
-                                      size={0.44}
-                                    />
-                                  </g>
-                                ))}
-                              </g>
+                              <ThoughtBubble
+                                student={world.actors.find(
+                                  (a) => a.id === "student",
+                                )}
+                                memory={lab.memory}
+                              />
                             ) : undefined
                           }
                         />
@@ -356,7 +343,7 @@ export function App() {
                         <p className="small-note">{t("model.note")}</p>
                       </div>
                     )}
-                    {scene >= 6 && lab.history.length > 0 && (
+                    {scene >= 9 && lab.history.length > 0 && (
                       <div className="timing-panel">
                         <h3>{t("timing.demo")}</h3>
                         {lab.history.map((row) => (
@@ -379,7 +366,7 @@ export function App() {
                         {t(
                           scene <= 3
                             ? "panel.human.note"
-                            : scene <= 5
+                            : scene <= 8
                               ? "analogy.note"
                               : "panel.calc.note",
                         )}

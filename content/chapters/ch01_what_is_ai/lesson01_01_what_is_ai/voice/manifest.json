@@ -14,7 +14,8 @@
       "source_cue": "1.1.1.1",
       "path": "audio/en/1.1.1.mp3",
       "duration_ms": 3324,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "ff3825a0de65d16159fd0180d0511e05fbc1d94284ad9e64baee21bc7887e120"
     },
     {
       "id": "1.1.2",
@@ -24,7 +25,8 @@
       "source_cue": "1.1.1.1",
       "path": "audio/en/1.1.2.mp3",
       "duration_ms": 2629,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "f22aec4bdc639d11a9b053db97bfa2e9907b306cb072377ff365944e451833ce"
     },
     {
       "id": "1.1.3",
@@ -34,7 +36,8 @@
       "source_cue": "1.1.1.2",
       "path": "audio/en/1.1.3.mp3",
       "duration_ms": 2069,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "e0b9f81832b13ab34e32590e2405a4dff3ca67f1133f5bdce50e6f8249becd6b"
     },
     {
       "id": "1.1.4",
@@ -44,7 +47,8 @@
       "source_cue": "1.1.1.3",
       "path": "audio/en/1.1.4.mp3",
       "duration_ms": 2424,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "7e4f3951776bc3586539caf1b5b58a1a010e6e47aaf5812035f1958bff9f17b5"
     },
     {
       "id": "1.1.5",
@@ -54,7 +58,8 @@
       "source_cue": "1.1.1.3",
       "path": "audio/en/1.1.5.mp3",
       "duration_ms": 2884,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "4054ef640a55aef8f720f7528e552b13a80c9c80628ed7a8b81e478d66aede31"
     },
     {
       "id": "1.1.6",
@@ -64,7 +69,8 @@
       "source_cue": "1.1.2.1",
       "path": "audio/en/1.1.6.mp3",
       "duration_ms": 4544,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "0815bd3791089d9879841144350f3def27f9c414aaf358ab9bd5aba541d787b0"
     },
     {
       "id": "1.1.7",
@@ -74,7 +80,8 @@
       "source_cue": "1.1.2.1",
       "path": "audio/en/1.1.7.mp3",
       "duration_ms": 3639,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "ef49545d70519955a4167e37a4b38bca86c9d4fcfaa650b5e0e216ad285bf45c"
     },
     {
       "id": "1.1.8",
@@ -84,7 +91,8 @@
       "source_cue": "1.1.2.2",
       "path": "audio/en/1.1.8.mp3",
       "duration_ms": 2449,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "934f61afb32d36b56a498c03de1a59f00292af9c0b0a8044a47612bafb80360e"
     },
     {
       "id": "1.1.9",
@@ -94,7 +102,8 @@
       "source_cue": "1.1.2.2",
       "path": "audio/en/1.1.9.mp3",
       "duration_ms": 2999,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "9ab275a4f23af75caa20d546e4f4115e76674c858510cd4607f9e9c0bef07489"
     },
     {
       "id": "1.1.10",
@@ -104,7 +113,8 @@
       "source_cue": "1.1.3.1",
       "path": "audio/en/1.1.10.mp3",
       "duration_ms": 2624,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "a71a850c6717a225636b6e91c093182be8b0c4d542c0d8d074d69c520c7c9eff"
     },
     {
       "id": "1.1.11",
@@ -114,7 +124,8 @@
       "source_cue": "1.1.3.1",
       "path": "audio/en/1.1.11.mp3",
       "duration_ms": 2519,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "f32a4cde47b6d06bd0ab7b2aa87cb8d5d4531a348acac41b2a256f1a2e45e7c2"
     },
     {
       "id": "1.1.12",
@@ -124,7 +135,8 @@
       "source_cue": "1.1.3.2",
       "path": "audio/en/1.1.12.mp3",
       "duration_ms": 2669,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "4b852459fac7cf371b509520f8982d161b30d7d779397d4493111bc63dd22685"
     },
     {
       "id": "1.1.13",
@@ -134,7 +146,8 @@
       "source_cue": "1.1.3.2",
       "path": "audio/en/1.1.13.mp3",
       "duration_ms": 1639,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "f9a5cfc9ce6c1e6250a36ebad3056642ecda936f4a14fe981ac442c6af2f4395"
     },
     {
       "id": "1.1.14",
@@ -144,7 +157,8 @@
       "source_cue": "1.1.3.2",
       "path": "audio/en/1.1.14.mp3",
       "duration_ms": 3064,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "27eff87e176b7a60fa7359d9f4f67bb651e7806a6dec8b50ae266fa85631d865"
     },
     {
       "id": "1.1.15",
@@ -154,7 +168,8 @@
       "source_cue": "1.1.3.3",
       "path": "audio/en/1.1.15.mp3",
       "duration_ms": 5429,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "c7496af5cda4196d7a8ac52eb0867fed43689562123366ae9569bd50e123adf5"
     },
     {
       "id": "1.1.16",
@@ -164,7 +179,8 @@
       "source_cue": "1.1.4.1",
       "path": "audio/en/1.1.16.mp3",
       "duration_ms": 4309,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "a150f2869519e4dae11d4b6aef099f0cf28d6b883d27742a97861a8e34607783"
     },
     {
       "id": "1.1.17",
@@ -174,7 +190,8 @@
       "source_cue": "1.1.4.2",
       "path": "audio/en/1.1.17.mp3",
       "duration_ms": 4139,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "228d69b65360abae13b79ffff894b61c878dd6ef4d53beea59b76c87e28d28fe"
     },
     {
       "id": "1.1.18",
@@ -184,7 +201,8 @@
       "source_cue": "1.1.4.2",
       "path": "audio/en/1.1.18.mp3",
       "duration_ms": 3774,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "d3731d121f4c12e7bde449e28ef2e40db8216762fe2a31d1e7646cbd4487f0f9"
     },
     {
       "id": "1.1.19",
@@ -194,7 +212,8 @@
       "source_cue": "1.1.4.2",
       "path": "audio/en/1.1.19.mp3",
       "duration_ms": 4694,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "b748e9801952b6bdee0a2090e6f7dc05af741f42d2dcfefb2603839c20f48689"
     },
     {
       "id": "1.1.20",
@@ -204,7 +223,8 @@
       "source_cue": "1.1.4.2",
       "path": "audio/en/1.1.20.mp3",
       "duration_ms": 4319,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "bc3d8818a44dcebc092ee9c1c5744dbdb24bc512f9204d85c1a6e5e255e6207d"
     },
     {
       "id": "1.1.21",
@@ -214,7 +234,8 @@
       "source_cue": "1.1.5.1",
       "path": "audio/en/1.1.21.mp3",
       "duration_ms": 3569,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "59bc1305d5c2377b62104615ab8d6adca9a3fa21d3230f95656948721d62c738"
     },
     {
       "id": "1.1.22",
@@ -224,7 +245,8 @@
       "source_cue": "1.1.5.1",
       "path": "audio/en/1.1.22.mp3",
       "duration_ms": 3974,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "3cd94ec5432687466bc56aeab4487e47b2d5c8d0370504e6a6778654f468a2e6"
     },
     {
       "id": "1.1.23",
@@ -234,7 +256,8 @@
       "source_cue": "1.1.5.1",
       "path": "audio/en/1.1.23.mp3",
       "duration_ms": 5349,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "babff6b199e0c4ab91eda79cc687d5a92ca372ced6eefc07ba8072d8da13a800"
     },
     {
       "id": "1.1.24",
@@ -244,197 +267,217 @@
       "source_cue": "1.1.5.1",
       "path": "audio/en/1.1.24.mp3",
       "duration_ms": 2424,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "18b923fbae2d0c6e0e36b6e480d4b11d2f6aecccff2755ad8e47e6428cf8c5cd"
     },
     {
       "id": "1.1.25",
       "speaker": "teacher",
       "text": "Now let us try some sums.",
-      "scene": 6,
+      "scene": 9,
       "source_cue": "1.1.6.1",
       "path": "audio/en/1.1.25.mp3",
       "duration_ms": 2624,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "bccd4cf61408c77507291f11b8751e4750b25ccbe86c691e1af207a6a847bd66"
     },
     {
       "id": "1.1.26",
       "speaker": "narrator",
       "text": "Two plus three.",
-      "scene": 6,
+      "scene": 9,
       "source_cue": "1.1.6.2",
       "path": "audio/en/1.1.26.mp3",
       "duration_ms": 1859,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "baab98da465825f5e21a909c23ae77569fa47f23aa259b1349665169d924a2c7"
     },
     {
       "id": "1.1.27",
       "speaker": "narrator",
       "text": "Both can find the answer quickly.",
-      "scene": 6,
+      "scene": 9,
       "source_cue": "1.1.6.2",
       "path": "audio/en/1.1.27.mp3",
       "duration_ms": 2754,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "d8d24b83988aeb2f46d43689eff0258929b539aa759ad35784533b820bbeb5c4"
     },
     {
       "id": "1.1.28",
       "speaker": "narrator",
       "text": "We chose these times to show the story. They are not real thinking times.",
-      "scene": 6,
+      "scene": 9,
       "source_cue": "1.1.6.2",
       "path": "audio/en/1.1.28.mp3",
       "duration_ms": 5574,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "d376d082cd6966454ec35fff73844a4ec2f6444781e3663bfa23d3bd81366dd6"
     },
     {
       "id": "1.1.29",
       "speaker": "narrator",
       "text": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five.",
-      "scene": 7,
+      "scene": 10,
       "source_cue": "1.1.7.1",
       "path": "audio/en/1.1.29.mp3",
       "duration_ms": 6123,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "184c8fe4c51aafbe40bbb7006b3a8782f1799b2cec614445c5cd9daec6d7d0c0"
     },
     {
       "id": "1.1.30",
       "speaker": "narrator",
       "text": "Watch Ali add each column and carry a number to the next one.",
-      "scene": 7,
+      "scene": 10,
       "source_cue": "1.1.7.1",
       "path": "audio/en/1.1.30.mp3",
       "duration_ms": 4049,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "cfb14a9545c4d61f3b69f2ffd2be36eeb546be7349b2697eb98abdb214558af5"
     },
     {
       "id": "1.1.31",
       "speaker": "narrator",
       "text": "More steps can take us longer.",
-      "scene": 7,
+      "scene": 10,
       "source_cue": "1.1.7.1",
       "path": "audio/en/1.1.31.mp3",
       "duration_ms": 2674,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "1ca1949a1b560ac6eb11868adf64bd323dcc64f0d6345672d86e735f2f917c13"
     },
     {
       "id": "1.1.32",
       "speaker": "narrator",
       "text": "A computer can work through these steps very quickly.",
-      "scene": 7,
+      "scene": 10,
       "source_cue": "1.1.7.1",
       "path": "audio/en/1.1.32.mp3",
       "duration_ms": 3619,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "0415f2a40cf4283622cf75f42c48ce4c1df3cec9838cbada1a5f079a91c4941b"
     },
     {
       "id": "1.1.33",
       "speaker": "teacher",
       "text": "Now add all one hundred numbers on this sheet.",
-      "scene": 8,
+      "scene": 11,
       "source_cue": "1.1.8.1",
       "path": "audio/en/1.1.33.mp3",
       "duration_ms": 3434,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "6176db8eb22c61b8b10bc45abb1eba283cd5fa5df44bde38190aa09db08f5028"
     },
     {
       "id": "1.1.34",
       "speaker": "narrator",
       "text": "Ali and Robo get the same sheet.",
-      "scene": 8,
+      "scene": 11,
       "source_cue": "1.1.8.2",
       "path": "audio/en/1.1.34.mp3",
       "duration_ms": 2769,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "af53e91c0faf0d74bebe9608e92efa614ddb168f4c5d3944e843e736c68b8056"
     },
     {
       "id": "1.1.35",
       "speaker": "narrator",
       "text": "Ali adds one line at a time. The computer works through the list quickly.",
-      "scene": 8,
+      "scene": 11,
       "source_cue": "1.1.8.2",
       "path": "audio/en/1.1.35.mp3",
       "duration_ms": 5494,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "2b6a1d4b5fd53269d399ae194cd4cba0f45d461b8cb8a861e4a233af33c1451e"
     },
     {
       "id": "1.1.36",
       "speaker": "narrator",
       "text": "Remember, these times are just for this demonstration.",
-      "scene": 8,
+      "scene": 11,
       "source_cue": "1.1.8.2",
       "path": "audio/en/1.1.36.mp3",
       "duration_ms": 4104,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "2a90cd2f37cc46230576b722910ff5c847f5d95ba21d3e4db211e4de3031631b"
     },
     {
       "id": "1.1.37",
       "speaker": "narrator",
       "text": "Doing sums quickly does not, by itself, make a computer AI.",
-      "scene": 8,
+      "scene": 11,
       "source_cue": "1.1.8.2",
       "path": "audio/en/1.1.37.mp3",
       "duration_ms": 5324,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "a1a3dbd422a3a856dfeab47c16679da7953fc35889045a337d9a086d6316ad67"
     },
     {
       "id": "1.1.38",
       "speaker": "teacher",
       "text": "Today we recognised objects, and we worked with numbers.",
-      "scene": 9,
+      "scene": 12,
       "source_cue": "1.1.9.1",
       "path": "audio/en/1.1.38.mp3",
       "duration_ms": 4514,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "41d667a001004a163094b12861ab3227df741a51cb9b6fe68d88ff3525602891"
     },
     {
       "id": "1.1.39",
       "speaker": "student",
       "text": "After seeing examples, I recognised new USB drives!",
-      "scene": 9,
+      "scene": 12,
       "source_cue": "1.1.9.2",
       "path": "audio/en/1.1.39.mp3",
       "duration_ms": 4444,
-      "voice": "Microsoft Mark"
+      "voice": "Microsoft Mark",
+      "audio_sha256": "698211c32c03e90da39027aec627d5cdf0b2fea569c14624ad0bccaeafafe8c6"
     },
     {
       "id": "1.1.40",
       "speaker": "narrator",
       "text": "Robo used the examples we gave it to make a guess about a new object.",
-      "scene": 9,
+      "scene": 12,
       "source_cue": "1.1.9.3",
       "path": "audio/en/1.1.40.mp3",
       "duration_ms": 4579,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "b176b3769fd123fa6547da1ca4b6b5e8cbf19b8a84917556d4464b05428feecb"
     },
     {
       "id": "1.1.41",
       "speaker": "narrator",
       "text": "Its computer also works with numbers quickly.",
-      "scene": 9,
+      "scene": 12,
       "source_cue": "1.1.9.3",
       "path": "audio/en/1.1.41.mp3",
       "duration_ms": 3374,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "a705cb783f9add4d8a660c3ec97e50cedfeb89a5717fbc83587fe634d77af785"
     },
     {
       "id": "1.1.42",
       "speaker": "narrator",
       "text": "People understand more than this simple example shows.",
-      "scene": 9,
+      "scene": 12,
       "source_cue": "1.1.9.3",
       "path": "audio/en/1.1.42.mp3",
       "duration_ms": 3784,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "865aa9f956e381f96f8293e1274e2b724ef34a76cdddb66b17b6f5e35bb4e2a3"
     },
     {
       "id": "1.1.43",
       "speaker": "narrator",
       "text": "Now you can show Robo a new example yourself.",
-      "scene": 9,
+      "scene": 12,
       "source_cue": "1.1.9.3",
       "path": "audio/en/1.1.43.mp3",
       "duration_ms": 3584,
-      "voice": "Microsoft Zira Desktop"
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "42d6121e6b64e3f839015b490237827b66cd3b1e91381047a6c97fb0bbc955aa"
     },
     {
       "id": "reaction.usb",
@@ -444,7 +487,8 @@
       "reaction": true,
       "path": "audio/en/1.1.47.mp3",
       "duration_ms": 1989,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "ead8442db37ea8464abc72f6f6623485aeacaa8b67d46fe1ea8c41cae1a280c3"
     },
     {
       "id": "reaction.mouse",
@@ -454,7 +498,8 @@
       "reaction": true,
       "path": "audio/en/1.1.48.mp3",
       "duration_ms": 1479,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "d0c2cf474fa5bd2c6ed58eec405f2e31c418f13024f67dea7de1578029cf549c"
     },
     {
       "id": "reaction.unknown",
@@ -464,7 +509,8 @@
       "reaction": true,
       "path": "audio/en/1.1.49.mp3",
       "duration_ms": 1989,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "63b7573185163ee899ea233137774447401acbf3ec0f85d15d50369d3e373dac"
     },
     {
       "id": "1.1.44",
@@ -474,7 +520,8 @@
       "test_index": 0,
       "path": "audio/en/1.1.44.mp3",
       "duration_ms": 2464,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "980402ad4b83c26d401b845251bf71306cb1c9565ce0021caf7e1a8639090b72"
     },
     {
       "id": "1.1.45",
@@ -484,7 +531,8 @@
       "test_index": 1,
       "path": "audio/en/1.1.45.mp3",
       "duration_ms": 2464,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "980402ad4b83c26d401b845251bf71306cb1c9565ce0021caf7e1a8639090b72"
     },
     {
       "id": "1.1.46",
@@ -494,7 +542,259 @@
       "test_index": 2,
       "path": "audio/en/1.1.46.mp3",
       "duration_ms": 2464,
-      "voice": "Microsoft David Desktop"
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "980402ad4b83c26d401b845251bf71306cb1c9565ce0021caf7e1a8639090b72"
+    },
+    {
+      "id": "1.1.50",
+      "speaker": "teacher",
+      "text": "USB drives are not the only things AI can recognise. Look at this number written by hand.",
+      "scene": 6,
+      "path": "audio/en/1.1.50.mp3",
+      "duration_ms": 6933,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "3d359d9452b979247d341a1af44e4b42dc1920a5c22fc91dbb86fae81c22e64d"
+    },
+    {
+      "id": "1.1.51",
+      "speaker": "student",
+      "text": "My friend writes a three differently from me. Can a computer still read it?",
+      "scene": 6,
+      "path": "audio/en/1.1.51.mp3",
+      "duration_ms": 5019,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "6010cde5f50510f13e80f2bbb9cae5a6a985772c565fc4f8dbf6f05fdcf0f1f4"
+    },
+    {
+      "id": "1.1.52",
+      "speaker": "narrator",
+      "text": "We taught this small model with many handwritten number examples. These test pictures were kept separate.",
+      "scene": 6,
+      "path": "audio/en/1.1.52.mp3",
+      "duration_ms": 7123,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "fc2144218155bee813b81016d069357fc2d1b9e9916d85ebd842f8d9a3622e7b"
+    },
+    {
+      "id": "1.1.53",
+      "speaker": "narrator",
+      "text": "The model compares the light and dark squares in the picture with patterns it learned.",
+      "scene": 6,
+      "path": "audio/en/1.1.53.mp3",
+      "duration_ms": 4944,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "88fef76b5424aba60ed98f59d67645c392fef007a8cd16bb0f1b604a099f69ab"
+    },
+    {
+      "id": "1.1.54",
+      "speaker": "teacher",
+      "text": "Now watch its answer change as we show a different handwriting sample.",
+      "scene": 6,
+      "path": "audio/en/1.1.54.mp3",
+      "duration_ms": 4624,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "a3b0227353744b9189c1719f6c8b99559e009d51f39cdcabe127453b12b3fd7e"
+    },
+    {
+      "id": "1.1.55",
+      "speaker": "narrator",
+      "text": "The number on Robo’s screen is calculated from this picture. It is not a recorded answer.",
+      "scene": 6,
+      "path": "audio/en/1.1.55.mp3",
+      "duration_ms": 6373,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "1ceb2f7b63cfbdd9101daee81eca477ee774f5ff0436b765f53d3ec419a8c0bf"
+    },
+    {
+      "id": "1.1.56",
+      "speaker": "student",
+      "text": "This handwriting is not clear. Could Robo read it the wrong way?",
+      "scene": 6,
+      "path": "audio/en/1.1.56.mp3",
+      "duration_ms": 4519,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "3d5b9984170a3016096544225740af36d45743757a771c39e4931aafa9c0b3ef"
+    },
+    {
+      "id": "1.1.57",
+      "speaker": "teacher",
+      "text": "Yes. A model can make mistakes, so a person should check important results.",
+      "scene": 6,
+      "path": "audio/en/1.1.57.mp3",
+      "duration_ms": 6563,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "fa4cc371cb4cf68fb3475b222df9c5b631531986398304b6e5beff04be474e35"
+    },
+    {
+      "id": "1.1.58",
+      "speaker": "teacher",
+      "text": "Think about typing a message on a phone. Sometimes words appear above the keyboard.",
+      "scene": 7,
+      "path": "audio/en/1.1.58.mp3",
+      "duration_ms": 6139,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "a2d616382df84eb75eba629962403763ea8f28d7d29ed1e29a6ddeb81efa05bf"
+    },
+    {
+      "id": "1.1.59",
+      "speaker": "student",
+      "text": "It guesses what I might type next. How does it choose?",
+      "scene": 7,
+      "path": "audio/en/1.1.59.mp3",
+      "duration_ms": 4259,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "dcd39f5e99d7e2da0f944b5826778e164434e1ea0d5b90397985cafa1ed898a2"
+    },
+    {
+      "id": "1.1.60",
+      "speaker": "narrator",
+      "text": "Many phone keyboards learn word patterns from examples. Our tiny example counts which word follows another.",
+      "scene": 7,
+      "path": "audio/en/1.1.60.mp3",
+      "duration_ms": 7548,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "05ff7a11201b645c690379aae27a6e5e05707e640b2c70d70e5df77902c7d2b6"
+    },
+    {
+      "id": "1.1.61",
+      "speaker": "teacher",
+      "text": "Here are everyday sentences from a classroom. We are not using anyone’s private messages.",
+      "scene": 7,
+      "path": "audio/en/1.1.61.mp3",
+      "duration_ms": 6678,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "974ab94810544d8b8670f383b990df4862ced1ccfeb1b0ce9ec44c13bd716680"
+    },
+    {
+      "id": "1.1.62",
+      "speaker": "narrator",
+      "text": "After the word the, our examples often continue with one word. Watch the suggestion.",
+      "scene": 7,
+      "path": "audio/en/1.1.62.mp3",
+      "duration_ms": 6523,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "f07b792a1d23604df93d17976efc566f9ae61e91940165c88da464a1a710ef9a"
+    },
+    {
+      "id": "1.1.63",
+      "speaker": "student",
+      "text": "What happens if I type a different phrase?",
+      "scene": 7,
+      "path": "audio/en/1.1.63.mp3",
+      "duration_ms": 2919,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "b063be25d391863244e92dcd6af8a2c99df80964128d666fd4c7998b448dd85a"
+    },
+    {
+      "id": "1.1.64",
+      "speaker": "narrator",
+      "text": "We change the last word. The program checks the same examples and calculates a new suggestion.",
+      "scene": 7,
+      "path": "audio/en/1.1.64.mp3",
+      "duration_ms": 6888,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "c1c99df94da608ad20fa1466fc9c145ff1c0544dd86fa5256c6fe25ab29c37b6"
+    },
+    {
+      "id": "1.1.65",
+      "speaker": "teacher",
+      "text": "This is a small demonstration. Real phone keyboards use much larger models.",
+      "scene": 7,
+      "path": "audio/en/1.1.65.mp3",
+      "duration_ms": 6099,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "a4aeea3b277e53275eeb7b6f3b64838f3ac900143791c8fccdc1afd08d40f172"
+    },
+    {
+      "id": "1.1.66",
+      "speaker": "student",
+      "text": "A suggestion is helpful, but I still choose what to write.",
+      "scene": 7,
+      "path": "audio/en/1.1.66.mp3",
+      "duration_ms": 3779,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "26b14bbe3c7894bdebc630f7ca4723acb62d663cf5c76a7ee1d987738bcd89d9"
+    },
+    {
+      "id": "1.1.67",
+      "speaker": "teacher",
+      "text": "Imagine choosing a book from the school library. There are more books than you can read today.",
+      "scene": 8,
+      "path": "audio/en/1.1.67.mp3",
+      "duration_ms": 6283,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "ae0f76b968e2d2011d31cd5ca223e25858151874825eda3bb529d76f40973aed"
+    },
+    {
+      "id": "1.1.68",
+      "speaker": "student",
+      "text": "I like stories about space. Can an app help me find another one?",
+      "scene": 8,
+      "path": "audio/en/1.1.68.mp3",
+      "duration_ms": 4859,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "3b3a0ea2aad80cbf56b95985ee6487c4511ba9e33a83a6af23ecd250af1602ff"
+    },
+    {
+      "id": "1.1.69",
+      "speaker": "narrator",
+      "text": "We show it two books the reader liked. It learns a small picture of their interests.",
+      "scene": 8,
+      "path": "audio/en/1.1.69.mp3",
+      "duration_ms": 6069,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "f3c0397ea4fcb356d9f72d4fccb9f0a87cfbabfc1ad3567d7c99a55d2d054781"
+    },
+    {
+      "id": "1.1.70",
+      "speaker": "teacher",
+      "text": "The program compares those interests with other books and puts similar choices first.",
+      "scene": 8,
+      "path": "audio/en/1.1.70.mp3",
+      "duration_ms": 5408,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "035c40cc256c6ab99ef0200cf9f04f92515d0b5ba2d920e6ce8350d12411821d"
+    },
+    {
+      "id": "1.1.71",
+      "speaker": "student",
+      "text": "But what if my friend prefers cricket and football?",
+      "scene": 8,
+      "path": "audio/en/1.1.71.mp3",
+      "duration_ms": 3334,
+      "voice": "Microsoft Mark",
+      "audio_sha256": "5fe2b9fa6fd22006fed29b346e511e6181364500c54488575c0473a2cc16649d"
+    },
+    {
+      "id": "1.1.72",
+      "speaker": "narrator",
+      "text": "We replace the liked books. The recommendations are calculated again from that different history.",
+      "scene": 8,
+      "path": "audio/en/1.1.72.mp3",
+      "duration_ms": 6648,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "1939465d298dc0aa2a0f7861b16d7d7778caf928c12d5c1b77b1f0a7a3ecc817"
+    },
+    {
+      "id": "1.1.73",
+      "speaker": "teacher",
+      "text": "The app has not read your mind. It is using the examples it was given.",
+      "scene": 8,
+      "path": "audio/en/1.1.73.mp3",
+      "duration_ms": 5459,
+      "voice": "Microsoft David Desktop",
+      "audio_sha256": "3dd9f6a454399f7c3adb6c5a52c8eff3b9a0958a105ecabc9c291925c2fc3e89"
+    },
+    {
+      "id": "1.1.74",
+      "speaker": "narrator",
+      "text": "AI can recognise patterns, suggest words and recommend things. Its answers still need checking.",
+      "scene": 8,
+      "path": "audio/en/1.1.74.mp3",
+      "duration_ms": 7488,
+      "voice": "Microsoft Zira Desktop",
+      "audio_sha256": "59c520d10f6f957072cb073f6d50850238238d14058fe88e71f0b849c3e1b7c2"
     }
-  ]
+  ],
+  "mouth_timing": "VisemeReached events captured during the exact WAV generation encoded into each MP3."
 }

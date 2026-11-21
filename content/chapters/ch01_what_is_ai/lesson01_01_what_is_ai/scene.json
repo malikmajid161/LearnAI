@@ -322,6 +322,19 @@
             "args": {
               "object": "metal"
             }
+          },
+          {
+            "at": 1400,
+            "target": "teacher",
+            "do": "move",
+            "name": "walk",
+            "args": {
+              "to": {
+                "x": 21,
+                "y": 82
+              },
+              "duration": 1000
+            }
           }
         ],
         "start": {
@@ -1219,7 +1232,7 @@
               "id": "teacher",
               "rig": "teacher",
               "at": {
-                "x": 25,
+                "x": 15,
                 "y": 82
               }
             },
@@ -1227,7 +1240,7 @@
               "id": "student",
               "rig": "student",
               "at": {
-                "x": 35,
+                "x": 26,
                 "y": 82
               }
             },
@@ -1502,6 +1515,1026 @@
       }
     },
     {
+      "id": "1.1.50",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.50",
+        "audio": {
+          "en": "1.1.50.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "act",
+            "target": "lab",
+            "name": "scene",
+            "args": {
+              "number": 6
+            }
+          },
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "digit",
+            "args": {
+              "index": 0
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          },
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "pick_up",
+            "args": {
+              "object": "demo-prop"
+            }
+          }
+        ],
+        "start": {
+          "background": "classroom",
+          "characters": [
+            {
+              "id": "teacher",
+              "rig": "teacher",
+              "at": {
+                "x": 21,
+                "y": 82
+              }
+            },
+            {
+              "id": "student",
+              "rig": "student",
+              "at": {
+                "x": 48,
+                "y": 82
+              }
+            },
+            {
+              "id": "robot",
+              "rig": "robot",
+              "at": {
+                "x": 76,
+                "y": 82
+              }
+            }
+          ],
+          "objects": [
+            {
+              "id": "demo-prop",
+              "asset": "paper",
+              "at": {
+                "x": 25.5,
+                "y": 67
+              }
+            }
+          ]
+        }
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.51",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.51",
+        "audio": {
+          "en": "1.1.51.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.52",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.52",
+        "audio": {
+          "en": "1.1.52.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.53",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.53",
+        "audio": {
+          "en": "1.1.53.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "digit",
+            "args": {
+              "index": 1
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.54",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.54",
+        "audio": {
+          "en": "1.1.54.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "digit",
+            "args": {
+              "index": 2
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.55",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.55",
+        "audio": {
+          "en": "1.1.55.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.56",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.56",
+        "audio": {
+          "en": "1.1.56.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "digit",
+            "args": {
+              "index": 3
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.57",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.57",
+        "audio": {
+          "en": "1.1.57.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 6
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.58",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.58",
+        "audio": {
+          "en": "1.1.58.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "act",
+            "target": "lab",
+            "name": "scene",
+            "args": {
+              "number": 7
+            }
+          },
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "suggest",
+            "args": {
+              "context": "Please bring the"
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          },
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "pick_up",
+            "args": {
+              "object": "demo-prop"
+            }
+          }
+        ],
+        "start": {
+          "background": "classroom",
+          "characters": [
+            {
+              "id": "teacher",
+              "rig": "teacher",
+              "at": {
+                "x": 21,
+                "y": 82
+              }
+            },
+            {
+              "id": "student",
+              "rig": "student",
+              "at": {
+                "x": 48,
+                "y": 82
+              }
+            },
+            {
+              "id": "robot",
+              "rig": "robot",
+              "at": {
+                "x": 76,
+                "y": 82
+              }
+            }
+          ],
+          "objects": [
+            {
+              "id": "demo-prop",
+              "asset": "phone",
+              "at": {
+                "x": 25.5,
+                "y": 67
+              }
+            }
+          ]
+        }
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.59",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.59",
+        "audio": {
+          "en": "1.1.59.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.60",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.60",
+        "audio": {
+          "en": "1.1.60.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.61",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.61",
+        "audio": {
+          "en": "1.1.61.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.62",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.62",
+        "audio": {
+          "en": "1.1.62.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "suggest",
+            "args": {
+              "context": "Please bring the"
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.63",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.63",
+        "audio": {
+          "en": "1.1.63.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.64",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.64",
+        "audio": {
+          "en": "1.1.64.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "suggest",
+            "args": {
+              "context": "Pack your"
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.65",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.65",
+        "audio": {
+          "en": "1.1.65.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.66",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.66",
+        "audio": {
+          "en": "1.1.66.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 7
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.67",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.67",
+        "audio": {
+          "en": "1.1.67.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "act",
+            "target": "lab",
+            "name": "scene",
+            "args": {
+              "number": 8
+            }
+          },
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "recommend",
+            "args": {
+              "liked": [
+                "stars",
+                "moon"
+              ]
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          },
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "pick_up",
+            "args": {
+              "object": "demo-prop"
+            }
+          }
+        ],
+        "start": {
+          "background": "classroom",
+          "characters": [
+            {
+              "id": "teacher",
+              "rig": "teacher",
+              "at": {
+                "x": 21,
+                "y": 82
+              }
+            },
+            {
+              "id": "student",
+              "rig": "student",
+              "at": {
+                "x": 48,
+                "y": 82
+              }
+            },
+            {
+              "id": "robot",
+              "rig": "robot",
+              "at": {
+                "x": 76,
+                "y": 82
+              }
+            }
+          ],
+          "objects": [
+            {
+              "id": "demo-prop",
+              "asset": "book",
+              "at": {
+                "x": 25.5,
+                "y": 67
+              }
+            }
+          ]
+        }
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.68",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.68",
+        "audio": {
+          "en": "1.1.68.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.69",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.69",
+        "audio": {
+          "en": "1.1.69.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "recommend",
+            "args": {
+              "liked": [
+                "stars",
+                "moon"
+              ]
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.70",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.70",
+        "audio": {
+          "en": "1.1.70.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.71",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.71",
+        "audio": {
+          "en": "1.1.71.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "student",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.72",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.72",
+        "audio": {
+          "en": "1.1.72.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 600,
+            "do": "act",
+            "target": "lab",
+            "name": "recommend",
+            "args": {
+              "liked": [
+                "football",
+                "cricket"
+              ]
+            }
+          },
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.73",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.73",
+        "audio": {
+          "en": "1.1.73.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "teacher",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
+      "id": "1.1.74",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.74",
+        "audio": {
+          "en": "1.1.74.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 1200,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "widget": {
+        "name": "lesson-lab",
+        "config": {
+          "scene": 8
+        }
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 900
+      }
+    },
+    {
       "id": "1.1.25",
       "type": "simple",
       "narration": {
@@ -1524,7 +2557,7 @@
             "do": "act",
             "name": "scene",
             "args": {
-              "number": 6
+              "number": 9
             }
           },
           {
@@ -1597,7 +2630,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 6
+          "scene": 9
         }
       },
       "advance": {
@@ -1620,7 +2653,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 6
+          "scene": 9
         }
       },
       "advance": {
@@ -1643,7 +2676,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 6
+          "scene": 9
         }
       },
       "advance": {
@@ -1666,7 +2699,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 6
+          "scene": 9
         }
       },
       "advance": {
@@ -1697,7 +2730,7 @@
             "do": "act",
             "name": "scene",
             "args": {
-              "number": 7
+              "number": 10
             }
           },
           {
@@ -1794,7 +2827,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 7
+          "scene": 10
         }
       },
       "advance": {
@@ -1817,7 +2850,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 7
+          "scene": 10
         }
       },
       "advance": {
@@ -1840,7 +2873,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 7
+          "scene": 10
         }
       },
       "advance": {
@@ -1863,7 +2896,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 7
+          "scene": 10
         }
       },
       "advance": {
@@ -1894,7 +2927,7 @@
             "do": "act",
             "name": "scene",
             "args": {
-              "number": 8
+              "number": 11
             }
           },
           {
@@ -1991,7 +3024,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 8
+          "scene": 11
         }
       },
       "advance": {
@@ -2014,7 +3047,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 8
+          "scene": 11
         }
       },
       "advance": {
@@ -2037,7 +3070,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 8
+          "scene": 11
         }
       },
       "advance": {
@@ -2060,7 +3093,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 8
+          "scene": 11
         }
       },
       "advance": {
@@ -2083,7 +3116,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 8
+          "scene": 11
         }
       },
       "advance": {
@@ -2114,7 +3147,7 @@
             "do": "act",
             "name": "scene",
             "args": {
-              "number": 9
+              "number": 12
             }
           },
           {
@@ -2148,6 +3181,19 @@
             "target": "teacher",
             "do": "move",
             "name": "react"
+          },
+          {
+            "at": 0,
+            "target": "teacher",
+            "do": "move",
+            "name": "walk",
+            "args": {
+              "to": {
+                "x": 26,
+                "y": 82
+              },
+              "duration": 1400
+            }
           }
         ],
         "start": {
@@ -2157,7 +3203,7 @@
               "id": "teacher",
               "rig": "teacher",
               "at": {
-                "x": 25,
+                "x": 15,
                 "y": 82
               }
             },
@@ -2184,7 +3230,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 9
+          "scene": 12
         }
       },
       "advance": {
@@ -2207,7 +3253,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 9
+          "scene": 12
         }
       },
       "advance": {
@@ -2230,7 +3276,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 9
+          "scene": 12
         }
       },
       "advance": {
@@ -2253,7 +3299,7 @@
       "widget": {
         "name": "lesson-lab",
         "config": {
-          "scene": 9
+          "scene": 12
         }
       },
       "advance": {

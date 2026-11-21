@@ -1,57 +1,60 @@
 # Lesson 1.1 build result
 
 Status: built for review; owner and independent approval pending
-Branch: build/L1.1
-Dependency: PR #11; no automatic merge
+Branch: build/L1.1; dependency PR #11; no automatic merge/finalization
 
 ## Delivered
 
-Nine live classroom scenes, split into 44 short beats. Ali observes an unfamiliar
-USB, asks, learns its name/use, handles metal/plastic/swivel examples, recognises
-new USBs and asks about a mouse. Only then does the teacher introduce Robo.
-The original classroom, rigged cast, hand attachments, memory bubble, example
-cards, calculated column carries, pencil motion and 100-number sheet are live.
-Scheduled guide is about 192.45 seconds at 1x; pauses/practice add time.
+Human-first lesson: 12 live scenes / 69 beats; scheduled 357.43 seconds at 1x,
+excluding pauses/practice. Ali observes, asks, learns names/use and examples before
+Robo. Added actual handwritten-number reading, next-word suggestions and book
+recommendations. Column carries, list totals and demo timers remain computed.
+The classroom now has natural light, curtains, furniture depth, chairs and props.
+Thought-bubble tails no longer cover eyes; separate actor paths avoid overlap.
 
-The simplified practice is picture -> guess -> Ask Robo -> show one named example
--> ask again. No graph, feature sliders, distance or label-edit form is shown.
-Metal and plastic USBs have different shapes, finishes and material captions.
+Four activity challenges: build a teaching set, repair a wrong name, remove /
+restore evidence, then test five unseen objects and improve coverage. Show both
+model correctness and learner prediction agreement. The actual 4/5 result can
+improve to 5/5 with a varied example. Final completion requires the real 5/5 run.
+No chapter unlock; practice state is local to this activity session.
 
-Predictions use an actual nearest-example reducer with a rejection radius.
-Guided and student actions share that reducer. Source inputs are supplied drawing
-measurements, not camera pixels or object-name answer keys. Arithmetic is real;
-comparative character timings are illustrative and explicitly labelled.
+## Models and voice
 
-## Voice
+The USB model compares supplied drawing measurements, not camera pixels. Digit
+prototypes were trained on 1257 UCI examples (attribution/license in widget-config).
+Held-out references include a genuine error. Text learns word-pair counts from
+original classroom sentences. Books use a profile learned from liked examples.
+Guided/student controls call the same underlying functions; no fixed predictions.
 
-49 bundled MP3 cues/reactions generated offline through Windows System.Speech:
-Microsoft David Desktop (teacher/robot), Microsoft Mark (Ali), Microsoft Zira
-Desktop (narrator), default speech rate. All clips decoded and were non-silent;
-minimum full-clip PCM RMS 1722.2. Playing status was observed in the browser.
-This is not a listening/voice-quality review. Urdu audio remains pending at the
-owner's direction; Roman Urdu captions work. No runtime speech service request.
+74 offline English clips plus 3185 actual mouth events were generated together
+using Windows System.Speech: David Desktop (teacher/robot), Mark (Ali), Zira
+Desktop (narrator), rate 0. Six original mouth poses follow audio current time;
+pause/mute rest, speed/replay retain speech timing. This is not a human listening
+review. Urdu speech remains pending; Roman Urdu captions work. No runtime TTS.
 
 ## Verification
 
-- P0-02: 13 passed, 0 failed.
-- P1-contracts-01: 9 passed, 0 failed.
-- P1-player-01: 10 passed, 0 failed (60 acceptance behaviours).
-- Local scene/strings/audio references: 9 scenes, 44 beats, 49 clips checked.
-- Typecheck, lint and production lesson build passed.
-- Model cases match scikit-learn 1.9.1 nearest-neighbour labels/distances.
-- Complete player/model/stage flow and altered evidence tested; module suites
-  include audio failure isolation, pause/rate/snapshot and arithmetic cases.
-- Browser: guided flow completed at 2x; English/Roman Urdu, pause/repeat checked.
-  Both material variants return USB. Mouse changes Unknown -> Mouse after teaching.
-- Existing acceptance files, contracts and demo fixtures unchanged.
-- Remote CI status is available in PR #13 checks and Builder comments.
+- P0 acceptance: 13 passed, 0 failed.
+- Contracts acceptance: 9 passed, 0 failed.
+- Player acceptance: 10 passed, 0 failed (60 regression behaviours).
+- Local schema/assets check: 12 scenes, 69 beats, 74 clips.
+- Workspace typecheck/tests pass; desktop has 19 tests, including all four
+  challenges, real 4/5 -> 5/5 scores, three AI demos and speech timing.
+- Full-flow test checks actor separation throughout the simulation.
+- Browser: clear eyes/no bubble overlap, speaker-specific mouth shapes/rest,
+  word context changes suggestion, handwriting samples change actual digit output,
+  space/sport history changes the recommended book; full guide reaches scene 12.
+- Browser: teaching, wrong-name repair, removal/restoration and 4/5 -> 5/5 tested.
+  No console warnings/errors observed in those runs.
+- Existing acceptance tests/contracts/demo fixtures unchanged. CI results on PR #13.
 
-## Limits and review questions
+## Limits and questions
 
-Owner/native-language review, independent review and i3/4GB Windows 10 run remain
-pending. Progress is in-memory; accounts, sync/unlocks and later lessons are not
-implemented. No claim of finalization, human cognition measurement or camera AI.
+Owner/native-language review, independent review and i3/4GB Windows 10 run pending.
+Progress is in memory; accounts, sync, persistent unlocks and later lessons remain
+separate. Demonstrations are small models, not production phone systems or a
+human brain model. Digit sample selection is not a general accuracy estimate.
 
-Q: What changes the answer? A: The actual input measurements and labelled evidence.
-Q: Is fast addition AI? A: No; ordinary arithmetic is shown separately.
-Q: Is the comparison a human brain model? A: No; it is an explicitly limited analogy.
+Q: Why can a name change the answer? A: The model uses the names on its examples.
+Q: Does matching Robo mean Robo was right? A: No; agreement and correctness differ.
+Q: What drives the lips? A: Actual speech-event timings and audio playback position.

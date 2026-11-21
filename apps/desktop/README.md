@@ -15,8 +15,8 @@ browser audio. `python tools/dev.py lesson-build` produces `apps/desktop/dist`;
 serve that directory with a local static server. Its relative asset URLs and
 bundled MP3s require no external font, model or speech service at runtime.
 
-The nine-scene story explains Ali's learning first, then relates it to Robo.
-After the story, Try with Robo uses picture choices and named examples. Numerical
+The twelve-scene story explains Ali's learning first, then relates it to Robo.
+After the story, Try with Robo has four linked teaching, repair, removal and unseen-object challenges. Numerical
 model settings are intentionally absent from the first lesson. The same pure
 model reducer powers guided and student actions. It compares provided shape/plug
 measurements, not camera pixels. Arithmetic and column carries are computed.
@@ -38,3 +38,11 @@ python tools/dev.py lesson-build
 ```
 
 Owner review, independent review and the target school hardware run are pending.
+
+The guided lesson runs about six minutes and includes actual digit recognition,
+next-word suggestions and preference-based book ranking. Speech-mouth events
+are generated alongside each audio file; audio hashes detect mismatched assets.
+Activity correctness and prediction agreement are separate; the final challenge
+requires real 5/5 coverage after improving evidence. Authoring scripts for local
+voice packaging and digit-model regeneration are in scripts/. Those jobs are
+optional; Python/scikit-learn/speech generation is not used at app runtime.

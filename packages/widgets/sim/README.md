@@ -15,3 +15,7 @@ outputs generated using scikit-learn 1.9.1 NearestNeighbors and altered evidence
 The student-facing first lesson hides the numerical controls.
 
 Run `python tools/dev.py test-widgets-sim` from the repository root.
+
+The everyday-ai entry also supplies pure digit-prototype comparison, word-pair
+counting and learned-profile book ranking. Model data/provenance stay with the
+lesson; these functions receive data and compute answers without a service.

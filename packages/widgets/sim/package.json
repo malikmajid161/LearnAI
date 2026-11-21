@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "exports": {
-    "./recognizer": "./src/recognizer.ts"
+    "./recognizer": "./src/recognizer.ts",
+    "./everyday-ai": "./src/everyday-ai.ts"
   }
 }

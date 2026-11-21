@@ -406,8 +406,8 @@
       "ur": "GUIDED CLASSROOM"
     },
     "app.estimate": {
-      "en": "About 3 minutes · pause anytime",
-      "ur": "About 3 minutes · pause anytime"
+      "en": "5–7 minutes · pause anytime",
+      "ur": "5–7 minutes · pause anytime"
     },
     "app.start": {
       "en": "Start the lesson",
@@ -482,8 +482,8 @@
       "ur": "Lesson notes"
     },
     "app.notes.body": {
-      "en": "A small illustrated model compares two provided features. It does not recognise camera images. Human understanding is richer than this model. All arithmetic is computed; demonstration speeds are illustrative.",
-      "ur": "A small illustrated model compares two provided features. It does not recognise camera images. Human understanding is richer than this model. All arithmetic is computed; demonstration speeds are illustrative."
+      "en": "The USB demo uses supplied details about drawings. The handwriting demo reads picture pixels. Word and book examples use small, inspectable patterns. People understand much more. All sums are computed; demonstration speeds are illustrative.",
+      "ur": "The USB demo uses supplied details about drawings. The handwriting demo reads picture pixels. Word and book examples use small, inspectable patterns. People understand much more. All sums are computed; demonstration speeds are illustrative."
     },
     "app.hint": {
       "en": "Look at what the child has seen before. Is this a new example of something already learned, or a different object?",
@@ -894,20 +894,20 @@
       "ur": "The robot tries"
     },
     "scene.6": {
-      "en": "A small calculation",
-      "ur": "A small calculation"
+      "en": "Reading handwriting",
+      "ur": "Reading handwriting"
     },
     "scene.7": {
-      "en": "More steps",
-      "ur": "More steps"
+      "en": "Next-word suggestions",
+      "ur": "Next-word suggestions"
     },
     "scene.8": {
-      "en": "One hundred numbers",
-      "ur": "One hundred numbers"
+      "en": "Book recommendations",
+      "ur": "Book recommendations"
     },
     "scene.9": {
-      "en": "Connecting the ideas",
-      "ur": "Connecting the ideas"
+      "en": "A small calculation",
+      "ur": "A small calculation"
     },
     "lab.step.one": {
       "en": "1 · Things Robo has seen",
@@ -996,6 +996,510 @@
     "lab.learned": {
       "en": "New example added",
       "ur": "New example added"
+    },
+    "challenge.eyebrow": {
+      "en": "HANDS-ON ACTIVITY",
+      "ur": "HANDS-ON ACTIVITY"
+    },
+    "challenge.title": {
+      "en": "Robo’s learning workshop",
+      "ur": "Robo’s learning workshop"
+    },
+    "challenge.subtitle": {
+      "en": "Teach it. Test it. Find a mistake. Make it better.",
+      "ur": "Teach it. Test it. Find a mistake. Make it better."
+    },
+    "challenge.finished": {
+      "en": "challenges completed",
+      "ur": "challenges completed"
+    },
+    "challenge.navigation": {
+      "en": "Activity challenges",
+      "ur": "Activity challenges"
+    },
+    "challenge.mission.0.title": {
+      "en": "Teach Robo",
+      "ur": "Teach Robo"
+    },
+    "challenge.mission.1.title": {
+      "en": "Fix a mistake",
+      "ur": "Fix a mistake"
+    },
+    "challenge.mission.2.title": {
+      "en": "Take one away",
+      "ur": "Take one away"
+    },
+    "challenge.mission.3.title": {
+      "en": "New-object test",
+      "ur": "New-object test"
+    },
+    "challenge.mission.0.heading": {
+      "en": "Build Robo’s first set of examples",
+      "ur": "Build Robo’s first set of examples"
+    },
+    "challenge.mission.0.body": {
+      "en": "Show Robo at least two different USB drives and a mouse. Give each one a name. Then ask it about a new USB and a new mouse.",
+      "ur": "Show Robo at least two different USB drives and a mouse. Give each one a name. Then ask it about a new USB and a new mouse."
+    },
+    "challenge.mission.1.heading": {
+      "en": "Can a wrong name confuse Robo?",
+      "ur": "Can a wrong name confuse Robo?"
+    },
+    "challenge.mission.1.body": {
+      "en": "One USB example was given the name Mouse. First ask Robo about the new object. Then check the names under its examples, correct the wrong one, and ask again.",
+      "ur": "One USB example was given the name Mouse. First ask Robo about the new object. Then check the names under its examples, correct the wrong one, and ask again."
+    },
+    "challenge.mission.2.heading": {
+      "en": "What if Robo loses an example?",
+      "ur": "What if Robo loses an example?"
+    },
+    "challenge.mission.2.body": {
+      "en": "Ask about the mouse first. Take the mouse example away and ask again. Finally put it back, and see whether Robo’s answer changes.",
+      "ur": "Ask about the mouse first. Take the mouse example away and ask again. Finally put it back, and see whether Robo’s answer changes."
+    },
+    "challenge.mission.3.heading": {
+      "en": "Five objects Robo has not been taught",
+      "ur": "Five objects Robo has not been taught"
+    },
+    "challenge.mission.3.body": {
+      "en": "Predict Robo’s answer for each new object, then run the test. If it misses one, show it a different-looking example and test the five objects again.",
+      "ur": "Predict Robo’s answer for each new object, then run the test. If it misses one, show it a different-looking example and test the five objects again."
+    },
+    "challenge.compact": {
+      "en": "Short USB",
+      "ur": "Short USB"
+    },
+    "challenge.object.a": {
+      "en": "New object A",
+      "ur": "New object A"
+    },
+    "challenge.object.b": {
+      "en": "New object B",
+      "ur": "New object B"
+    },
+    "challenge.object.c": {
+      "en": "New object C",
+      "ur": "New object C"
+    },
+    "challenge.object.d": {
+      "en": "New object D",
+      "ur": "New object D"
+    },
+    "challenge.object.e": {
+      "en": "New object E",
+      "ur": "New object E"
+    },
+    "challenge.goal.usbs": {
+      "en": "Show two different USB drives",
+      "ur": "Show two different USB drives"
+    },
+    "challenge.goal.mouse": {
+      "en": "Show one mouse",
+      "ur": "Show one mouse"
+    },
+    "challenge.goal.testboth": {
+      "en": "Test a new USB and mouse successfully",
+      "ur": "Test a new USB and mouse successfully"
+    },
+    "challenge.goal.observe": {
+      "en": "See Robo make the mistake",
+      "ur": "See Robo make the mistake"
+    },
+    "challenge.goal.repair": {
+      "en": "Correct the wrong name",
+      "ur": "Correct the wrong name"
+    },
+    "challenge.goal.retest": {
+      "en": "Test again and see the right answer",
+      "ur": "Test again and see the right answer"
+    },
+    "challenge.goal.before": {
+      "en": "Test while the mouse example is present",
+      "ur": "Test while the mouse example is present"
+    },
+    "challenge.goal.without": {
+      "en": "Test after taking the example away",
+      "ur": "Test after taking the example away"
+    },
+    "challenge.goal.restore": {
+      "en": "Put it back and test again",
+      "ur": "Put it back and test again"
+    },
+    "challenge.goal.five": {
+      "en": "Test all five new objects",
+      "ur": "Test all five new objects"
+    },
+    "challenge.goal.improve": {
+      "en": "Help Robo name all five correctly",
+      "ur": "Help Robo name all five correctly"
+    },
+    "challenge.examples": {
+      "en": "Examples Robo can use",
+      "ur": "Examples Robo can use"
+    },
+    "challenge.closebank": {
+      "en": "Close picture tray",
+      "ur": "Close picture tray"
+    },
+    "challenge.openbank": {
+      "en": "Show a new example",
+      "ur": "Show a new example"
+    },
+    "challenge.empty": {
+      "en": "Robo has no examples yet. Choose pictures below and tell it their names.",
+      "ur": "Robo has no examples yet. Choose pictures below and tell it their names."
+    },
+    "challenge.name": {
+      "en": "Name given to Robo",
+      "ur": "Name given to Robo"
+    },
+    "challenge.remove": {
+      "en": "Take away",
+      "ur": "Take away"
+    },
+    "challenge.runfirst": {
+      "en": "Ask Robo first. After you see its answer, you can correct the names here.",
+      "ur": "Ask Robo first. After you see its answer, you can correct the names here."
+    },
+    "challenge.removemouse": {
+      "en": "Take the mouse example away",
+      "ur": "Take the mouse example away"
+    },
+    "challenge.restoremouse": {
+      "en": "Put the mouse example back",
+      "ur": "Put the mouse example back"
+    },
+    "challenge.pickexample": {
+      "en": "Pick a picture to teach",
+      "ur": "Pick a picture to teach"
+    },
+    "challenge.showexample": {
+      "en": "Show Robo this example",
+      "ur": "Show Robo this example"
+    },
+    "challenge.testobjects": {
+      "en": "Objects to test",
+      "ur": "Objects to test"
+    },
+    "challenge.guess": {
+      "en": "What do you think Robo will say?",
+      "ur": "What do you think Robo will say?"
+    },
+    "challenge.goals": {
+      "en": "YOUR CHALLENGE",
+      "ur": "YOUR CHALLENGE"
+    },
+    "challenge.waiting": {
+      "en": "Make a prediction, then ask Robo.",
+      "ur": "Make a prediction, then ask Robo."
+    },
+    "challenge.namedright": {
+      "en": "Robo named this object correctly.",
+      "ur": "Robo named this object correctly."
+    },
+    "challenge.needshelp": {
+      "en": "Robo did not name this object correctly. Check the examples it has seen.",
+      "ur": "Robo did not name this object correctly. Check the examples it has seen."
+    },
+    "challenge.lookedlike": {
+      "en": "Closest to this example:",
+      "ur": "Closest to this example:"
+    },
+    "challenge.compare": {
+      "en": "What changed?",
+      "ur": "What changed?"
+    },
+    "challenge.before": {
+      "en": "Before the fix",
+      "ur": "Before the fix"
+    },
+    "challenge.after": {
+      "en": "After the fix",
+      "ur": "After the fix"
+    },
+    "challenge.testscore": {
+      "en": "ROBO’S TEST RESULT",
+      "ur": "ROBO’S TEST RESULT"
+    },
+    "challenge.modelscore": {
+      "en": "Objects Robo named correctly in this test.",
+      "ur": "Objects Robo named correctly in this test."
+    },
+    "challenge.agreement": {
+      "en": "Your predictions matched Robo:",
+      "ur": "Your predictions matched Robo:"
+    },
+    "challenge.tested": {
+      "en": "objects tested",
+      "ur": "objects tested"
+    },
+    "challenge.firstscore": {
+      "en": "First complete test:",
+      "ur": "First complete test:"
+    },
+    "challenge.improvebutton": {
+      "en": "Show another example and improve",
+      "ur": "Show another example and improve"
+    },
+    "challenge.allcorrect": {
+      "en": "Robo named all five correctly in this test. Try changing the examples again.",
+      "ur": "Robo named all five correctly in this test. Try changing the examples again."
+    },
+    "challenge.complete": {
+      "en": "Challenge completed. Ready for the next one?",
+      "ur": "Challenge completed. Ready for the next one?"
+    },
+    "challenge.keeptrying": {
+      "en": "Try different examples and watch what changes.",
+      "ur": "Try different examples and watch what changes."
+    },
+    "challenge.local": {
+      "en": "Practice only. This does not unlock a chapter; results reset when you leave.",
+      "ur": "Practice only. This does not unlock a chapter; results reset when you leave."
+    },
+    "challenge.restart": {
+      "en": "Restart this challenge",
+      "ur": "Restart this challenge"
+    },
+    "challenge.next": {
+      "en": "Next challenge",
+      "ur": "Next challenge"
+    },
+    "1.1.50": {
+      "en": "USB drives are not the only things AI can recognise. Look at this number written by hand.",
+      "ur": "AI sirf USB drives nahi pehchanta. Haath se likha hua yeh number dekho."
+    },
+    "1.1.51": {
+      "en": "My friend writes a three differently from me. Can a computer still read it?",
+      "ur": "Mera dost teen ka number mujh se alag likhta hai. Kya computer phir bhi usay parh sakta hai?"
+    },
+    "1.1.52": {
+      "en": "We taught this small model with many handwritten number examples. These test pictures were kept separate.",
+      "ur": "Hum ne is chhote model ko haath se likhe bohat se numbers dikhaye. Test ki yeh tasveerein alag rakhi thin."
+    },
+    "1.1.53": {
+      "en": "The model compares the light and dark squares in the picture with patterns it learned.",
+      "ur": "Model tasveer ke halke aur gehre rang ke chhote khanon ko seekhe hue patterns se milata hai."
+    },
+    "1.1.54": {
+      "en": "Now watch its answer change as we show a different handwriting sample.",
+      "ur": "Ab doosri likhai dikhate hain. Dekho uska jawab kaise badalta hai."
+    },
+    "1.1.55": {
+      "en": "The number on Robo’s screen is calculated from this picture. It is not a recorded answer.",
+      "ur": "Robo ki screen ka number is tasveer se nikala gaya hai. Yeh pehle se record kiya hua jawab nahi."
+    },
+    "1.1.56": {
+      "en": "This handwriting is not clear. Could Robo read it the wrong way?",
+      "ur": "Yeh likhai saaf nahi. Kya Robo isay ghalat bhi parh sakta hai?"
+    },
+    "1.1.57": {
+      "en": "Yes. A model can make mistakes, so a person should check important results.",
+      "ur": "Haan. Model se ghalti ho sakti hai. Is liye zaroori jawabon ko insaan ko check karna chahiye."
+    },
+    "1.1.58": {
+      "en": "Think about typing a message on a phone. Sometimes words appear above the keyboard.",
+      "ur": "Phone par message likhne ka socho. Kabhi keyboard ke upar kuch lafz nazar aate hain."
+    },
+    "1.1.59": {
+      "en": "It guesses what I might type next. How does it choose?",
+      "ur": "Woh andaza lagata hai ke main aage kya likhoon ga. Woh kaise chunta hai?"
+    },
+    "1.1.60": {
+      "en": "Many phone keyboards learn word patterns from examples. Our tiny example counts which word follows another.",
+      "ur": "Bohat se phone keyboards examples se lafzon ka silsila seekhte hain. Hamari chhoti misaal ginti hai ke ek lafz ke baad kya aata hai."
+    },
+    "1.1.61": {
+      "en": "Here are everyday sentences from a classroom. We are not using anyone’s private messages.",
+      "ur": "Yeh classroom ke aam jumle hain. Hum kisi ke niji messages istemal nahi kar rahe."
+    },
+    "1.1.62": {
+      "en": "After the word the, our examples often continue with one word. Watch the suggestion.",
+      "ur": "Hamare examples mein the ke baad aksar ek khaas lafz aata hai. Suggestion ko dekho."
+    },
+    "1.1.63": {
+      "en": "What happens if I type a different phrase?",
+      "ur": "Agar main doosra jumla likhoon to kya ho ga?"
+    },
+    "1.1.64": {
+      "en": "We change the last word. The program checks the same examples and calculates a new suggestion.",
+      "ur": "Hum aakhri lafz badalte hain. Program unhi examples ko dekh kar nayi suggestion nikalta hai."
+    },
+    "1.1.65": {
+      "en": "This is a small demonstration. Real phone keyboards use much larger models.",
+      "ur": "Yeh chhota sa demo hai. Asli phone keyboards is se bohat bare models istemal karte hain."
+    },
+    "1.1.66": {
+      "en": "A suggestion is helpful, but I still choose what to write.",
+      "ur": "Suggestion madad karti hai, lekin likhna kya hai yeh main hi chunta hoon."
+    },
+    "1.1.67": {
+      "en": "Imagine choosing a book from the school library. There are more books than you can read today.",
+      "ur": "School ki library se kitab chunne ka socho. Aaj jitni kitabein aap parh sakte ho un se bohat zyada yahan hain."
+    },
+    "1.1.68": {
+      "en": "I like stories about space. Can an app help me find another one?",
+      "ur": "Mujhe space ki kahaniyan pasand hain. Kya app aisi doosri kitab dhoondne mein madad kar sakti hai?"
+    },
+    "1.1.69": {
+      "en": "We show it two books the reader liked. It learns a small picture of their interests.",
+      "ur": "Hum usay do pasand ki hui kitabein dikhate hain. Woh un se parhne wale ki pasand ka andaza banata hai."
+    },
+    "1.1.70": {
+      "en": "The program compares those interests with other books and puts similar choices first.",
+      "ur": "Program us pasand ko doosri kitabon se milata hai aur milti julti kitabein pehle rakhta hai."
+    },
+    "1.1.71": {
+      "en": "But what if my friend prefers cricket and football?",
+      "ur": "Lekin agar mere dost ko cricket aur football pasand hon to?"
+    },
+    "1.1.72": {
+      "en": "We replace the liked books. The recommendations are calculated again from that different history.",
+      "ur": "Hum pasand ki hui kitabein badalte hain. Doosri pasand se nayi kitabein recommend hoti hain."
+    },
+    "1.1.73": {
+      "en": "The app has not read your mind. It is using the examples it was given.",
+      "ur": "App ne aap ka zehan nahi parha. Woh diye hue examples ko istemal kar rahi hai."
+    },
+    "1.1.74": {
+      "en": "AI can recognise patterns, suggest words and recommend things. Its answers still need checking.",
+      "ur": "AI patterns pehchan sakta hai, lafz suggest kar sakta hai aur cheezen recommend kar sakta hai. Uske jawab phir bhi check karne chahiye."
+    },
+    "demo.scene.6": {
+      "en": "Reading a handwritten number",
+      "ur": "Reading a handwritten number"
+    },
+    "demo.scene.7": {
+      "en": "A phone suggests the next word",
+      "ur": "A phone suggests the next word"
+    },
+    "demo.scene.8": {
+      "en": "Finding a book you may like",
+      "ur": "Finding a book you may like"
+    },
+    "scene.10": {
+      "en": "More steps",
+      "ur": "More steps"
+    },
+    "scene.11": {
+      "en": "One hundred numbers",
+      "ur": "One hundred numbers"
+    },
+    "scene.12": {
+      "en": "Connecting the ideas",
+      "ur": "Connecting the ideas"
+    },
+    "demo.handwritten": {
+      "en": "Handwritten picture",
+      "ur": "Handwritten picture"
+    },
+    "demo.roboreads": {
+      "en": "Robo reads",
+      "ur": "Robo reads"
+    },
+    "demo.writtenlabel": {
+      "en": "Written label:",
+      "ur": "Written label:"
+    },
+    "demo.trainingnumbers": {
+      "en": "number examples used for teaching",
+      "ur": "number examples used for teaching"
+    },
+    "demo.suggestion": {
+      "en": "Suggested next word",
+      "ur": "Suggested next word"
+    },
+    "demo.fromexamples": {
+      "en": "From our example sentences",
+      "ur": "From our example sentences"
+    },
+    "demo.nopattern": {
+      "en": "No matching word pattern yet",
+      "ur": "No matching word pattern yet"
+    },
+    "demo.notprivate": {
+      "en": "Classroom sentences only",
+      "ur": "Classroom sentences only"
+    },
+    "demo.liked": {
+      "en": "Books this reader liked",
+      "ur": "Books this reader liked"
+    },
+    "demo.recommendation": {
+      "en": "Try this book",
+      "ur": "Try this book"
+    },
+    "demo.fromlikes": {
+      "en": "Based on the liked books",
+      "ur": "Based on the liked books"
+    },
+    "demo.tryit": {
+      "en": "Try changing an example",
+      "ur": "Try changing an example"
+    },
+    "demo.trydigits": {
+      "en": "Pause, then show Robo a different handwriting sample. Does it always get it right?",
+      "ur": "Pause, then show Robo a different handwriting sample. Does it always get it right?"
+    },
+    "demo.handwriting": {
+      "en": "Sample",
+      "ur": "Sample"
+    },
+    "demo.trywords": {
+      "en": "Pause, then change the message. The suggestion is calculated again.",
+      "ur": "Pause, then change the message. The suggestion is calculated again."
+    },
+    "demo.message": {
+      "en": "Your message",
+      "ur": "Your message"
+    },
+    "demo.trybooks": {
+      "en": "Pause, then change the books the reader liked. Watch the suggested book change.",
+      "ur": "Pause, then change the books the reader liked. Watch the suggested book change."
+    },
+    "demo.spacebooks": {
+      "en": "Space stories",
+      "ur": "Space stories"
+    },
+    "demo.sportbooks": {
+      "en": "Sports stories",
+      "ur": "Sports stories"
+    },
+    "demo.book.stars": {
+      "en": "Star Maps",
+      "ur": "Star Maps"
+    },
+    "demo.book.moon": {
+      "en": "Moon Trip",
+      "ur": "Moon Trip"
+    },
+    "demo.book.football": {
+      "en": "Football Days",
+      "ur": "Football Days"
+    },
+    "demo.book.cricket": {
+      "en": "Cricket Club",
+      "ur": "Cricket Club"
+    },
+    "demo.book.rocket": {
+      "en": "Rocket Journey",
+      "ur": "Rocket Journey"
+    },
+    "demo.book.team": {
+      "en": "Team Practice",
+      "ur": "Team Practice"
+    },
+    "challenge.named": {
+      "en": "Named",
+      "ur": "Named"
+    },
+    "challenge.needs_example": {
+      "en": "Needs help",
+      "ur": "Needs help"
+    },
+    "challenge.finalcomplete": {
+      "en": "All four challenges completed. You improved Robo with new examples.",
+      "ur": "All four challenges completed. You improved Robo with new examples."
     }
   }
 }

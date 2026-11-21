@@ -1,4 +1,5 @@
 import type { AudioPort, Language } from "@learnai/player";
+import { mouthAt, type MouthCue } from "./lip-sync";
 export interface Clip {
   id: string;
   path: string;
@@ -19,6 +20,7 @@ export class OfflineAudio implements AudioPort {
     private urls: Record<string, string>,
     private clock: () => number,
     private changed: () => void,
+    private mouthCues: Record<string, MouthCue[]> = {},
   ) {
     this.element.preload = "auto";
     this.element.addEventListener("error", () => {
@@ -114,6 +116,16 @@ export class OfflineAudio implements AudioPort {
   }
   speaker() {
     return this.active?.speaker;
+  }
+  mouthPose() {
+    if (!this.active || !this.isSpeaking()) return "rest" as const;
+    return mouthAt(
+      this.mouthCues[this.active.id] ?? [],
+      this.element.currentTime * 1000,
+    );
+  }
+  setMouthCues(cues: Record<string, MouthCue[]>) {
+    this.mouthCues = cues;
   }
   getStatus() {
     return this.status;

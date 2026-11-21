@@ -9,6 +9,7 @@ import {
   sumRows,
 } from "./calculations";
 import { text as t } from "./runtime";
+import { EverydayBoard } from "./EverydayBoard";
 const label = (value: string) =>
   t(
     value === "unknown"
@@ -21,6 +22,7 @@ export { label };
 export function Board({ lab, world }: { lab: LabState; world: WorldState }) {
   const scene = lab.scene,
     calc = lab.calculation;
+  if (scene >= 6 && scene <= 8) return <EverydayBoard lab={lab} />;
   const title = t(
     [
       "",
@@ -29,6 +31,9 @@ export function Board({ lab, world }: { lab: LabState; world: WorldState }) {
       "stage.try",
       "stage.train",
       "stage.test",
+      "demo.scene.6",
+      "demo.scene.7",
+      "demo.scene.8",
       "stage.small",
       "stage.columns",
       "stage.list",
@@ -208,7 +213,7 @@ export function Board({ lab, world }: { lab: LabState; world: WorldState }) {
           </text>
         </g>
       )}
-      {scene >= 6 && scene <= 8 && calc && (
+      {scene >= 9 && scene <= 11 && calc && (
         <g>
           {(["child", "robot"] as const).map((who, i) => {
             const elapsed = Math.max(0, world.clock - calc.start),
@@ -332,7 +337,7 @@ export function Board({ lab, world }: { lab: LabState; world: WorldState }) {
           })}
         </g>
       )}
-      {scene === 9 && (
+      {scene === 12 && (
         <g>
           <g transform="translate(379 171)">
             <ObjectArt kind="usb-swivel" size={1.2} />
@@ -372,7 +377,7 @@ export function Board({ lab, world }: { lab: LabState; world: WorldState }) {
           </text>
         </g>
       )}
-      {scene >= 6 && (
+      {scene >= 9 && (
         <text x="751" y="296" textAnchor="end" fontSize="10" fill="#c8d8bc">
           {t("timing.demo")}
         </text>

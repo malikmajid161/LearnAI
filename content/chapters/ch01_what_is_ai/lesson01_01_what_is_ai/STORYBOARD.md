@@ -1,32 +1,35 @@
 # Lesson 1.1 storyboard
 
-Source: BRIEF.md. Owner refinements are recorded in SPEC.md and the decision log.
-Human learning comes first: Ali observes, asks, learns a name/use, sees different
-USBs, tries new USBs, and asks about an unfamiliar mouse before Robo is taught.
+Human learning first, then everyday AI. Original brief: BRIEF.md; later owner
+extensions and computation boundaries: SPEC.md.
 
-| Scene | Visible action | Scheduled seconds at 1x |
+Scheduled guide: 357.43 seconds at 1x, plus user pauses and practice.
+
+| Scene | Visible purpose | Scheduled seconds |
 |---|---|---|
-| 1 | Teacher picks up a metal USB; Ali asks; name and homework use explained | 15.53 |
-| 2 | Metal, plastic and swivel examples; handling, hand-over and memory cards | 26.32 |
-| 3 | Ali handles new USBs and asks about a mouse; new memory card | 21.14 |
-| 4 | Robo enters; three named USB examples added to the real model | 24.63 |
-| 5 | Robo walks to each object; computed labels select spoken reactions | 29.71 |
-| 6 | Both solve the small sum; demo timers stop on answer actions | 14.81 |
-| 7 | Ali writes column steps with a pencil; carries and answer computed | 18.47 |
-| 8 | Same 100-number list; actual row values, counters and running sums | 23.53 |
-| 9 | Connect examples and recognition, distinguish speed, offer practice | 18.32 |
+| 1 | An unfamiliar object | 15.53 |
+| 2 | Different examples | 26.32 |
+| 3 | The child tries | 21.14 |
+| 4 | Teaching the robot | 24.63 |
+| 5 | The robot tries | 29.71 |
+| 6 | Reading handwriting | 53.30 |
+| 7 | Next-word suggestions | 58.93 |
+| 8 | Book recommendations | 52.75 |
+| 9 | A small calculation | 14.81 |
+| 10 | More steps | 18.46 |
+| 11 | One hundred numbers | 23.53 |
+| 12 | Connecting the ideas | 18.32 |
 
-Scheduled guide: approximately 192.45 seconds, excluding user pauses and practice.
-Audio durations come from the generated source clips, with an 80ms scheduling
-allowance. Rendering/frame boundaries may add a small difference. Dialogue is
-not truncated to match the original estimated timestamps.
+The 69 beats use 74 bundled English clips/reactions and 3185 matching speech
+events. Dialogue is not truncated to fit the target. Handwriting uses a small
+trained image model and keeps a genuine mistake visible; word suggestions and
+book recommendations are computed from example text and preference history.
 
-Scenes are split into 44 short caption/audio beats. The robot's spoken answer is
-selected from a real computed outcome. No desired answer is stored in its action.
-Human responses and comparative speed are explicitly illustrative, not measured
-human cognition. A thought bubble illustrates remembering; it is not a brain model.
+Four workshop challenges teach named examples, repair a wrong name, remove and
+restore evidence, and test/improve five unseen objects. Model correctness and
+learner agreement are separate. Completing the final challenge requires the
+actual improved 5/5 run; practice does not unlock any chapter.
 
-The end practice is picture choice -> guess -> Ask Robo -> show one named example
--> ask again. No graph, sliders or model-distance settings appear. The two USB
-choices have visibly different silver metal and rounded plastic bodies. English
-audio is bundled; Urdu audio remains pending with Roman Urdu captions available.
+The original room includes chairs, furniture depth, window curtains, books and
+natural light. Memory bubbles stay away from eyes; character paths do not overlap.
+Urdu voice and owner/native-language/independent/hardware review remain pending.

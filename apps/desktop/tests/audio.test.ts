@@ -38,6 +38,28 @@ function port() {
   );
   return { audio, element: audio.element as unknown as FakeAudio };
 }
+test("lip shapes follow audio position through pause, rate and mute", () => {
+  const { audio, element } = port();
+  audio.setMouthCues({
+    one: [
+      { at_ms: 0, duration_ms: 400, viseme: 2 },
+      { at_ms: 400, duration_ms: 400, viseme: 21 },
+    ],
+  });
+  audio.play("one", "en");
+  element.currentTime = 0.2;
+  expect(audio.mouthPose()).toBe("open");
+  audio.setRate(2);
+  expect(audio.mouthPose()).toBe("open");
+  element.currentTime = 0.5;
+  expect(audio.mouthPose()).toBe("closed");
+  audio.pause();
+  expect(audio.mouthPose()).toBe("rest");
+  audio.resume();
+  expect(audio.mouthPose()).toBe("closed");
+  audio.setEnabled(false);
+  expect(audio.mouthPose()).toBe("rest");
+});
 test("offline audio follows pause, speed and mute; Urdu never plays English", () => {
   const { audio, element } = port();
   audio.setRate(1.5);

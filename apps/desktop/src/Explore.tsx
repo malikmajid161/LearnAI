@@ -1,222 +1,536 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
-import type { Runtime } from "./runtime";
-import { text as t } from "./runtime";
-import { queries, trainingExamples } from "./lab";
-const objectKinds = ["usb-new-a", "usb-new-b", "mouse"];
-export function Explore({ runtime }: { runtime: Runtime }) {
-  const [chosen, setChosen] = useState(2),
-    [guess, setGuess] = useState(""),
-    [taught, setTaught] = useState(false);
-  useEffect(() => {
-    runtime.lab.modelAction({ type: "query", features: queries[2] });
-  }, [runtime]);
-  const state = runtime.lab.snapshot().model;
-  const dispatch = runtime.lab.modelAction.bind(runtime.lab);
-  const result = state.prediction;
-  const name = (value: string) =>
-    t(
-      value === "unknown"
-        ? "lab.unknown"
-        : value === "mouse"
-          ? "lab.known.mouse"
-          : "lab.known.usb",
-    );
+import { Mouth } from "@learnai/stage/mouth";
+import type { Label } from "@learnai/widgets-sim/recognizer";
+import { text as t, type Runtime } from "./runtime";
+import {
+  canEdit,
+  createPractice,
+  currentTrials,
+  practiceAction,
+  roundScore,
+  teachingPictures,
+  testPictures,
+  type Answer,
+  type PracticeAction,
+} from "./practice";
+const answerName = (answer: Answer) =>
+  t(
+    answer === "unknown"
+      ? "lab.unknown"
+      : answer === "mouse"
+        ? "lab.known.mouse"
+        : "lab.known.usb",
+  );
+function PictureArt({ art }: { art: string }) {
   return (
-    <section
-      className="explore simple-practice"
-      aria-labelledby="explore-title"
-    >
-      <div className="explore-heading">
-        <span className="eyebrow">{t("panel.ai")}</span>
-        <h2 id="explore-title">{t("lab.title")}</h2>
-        <p>{t("lab.description")}</p>
-      </div>
-      <div className="known-examples">
-        <h3>{t("lab.step.one")}</h3>
-        <div className="known-pictures">
-          {state.examples.length === 0 ? (
-            <p>{t("lab.noexamples")}</p>
-          ) : (
-            state.examples.map((e) => (
-              <div key={e.id}>
-                <svg viewBox="-42 -34 84 68" aria-hidden="true">
-                  <ObjectArt
-                    kind={e.label === "mouse" ? "mouse" : "usb-" + e.id}
-                  />
-                </svg>
-                <span>{name(e.label)}</span>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-      <div className="simple-practice-grid">
+    <svg viewBox="-45 -38 90 76" aria-hidden="true">
+      <ObjectArt kind={art} />
+    </svg>
+  );
+}
+
+export function Explore({ runtime }: { runtime: Runtime }) {
+  const [session, setSession] = useState(() => createPractice()),
+    [teachingId, setTeachingId] = useState("metal"),
+    [teachingLabel, setTeachingLabel] = useState<Label>("usb"),
+    [bankOpen, setBankOpen] = useState(true);
+  const send = (action: PracticeAction) => {
+    runtime.audio.stop();
+    const next = practiceAction(session, action);
+    setSession(next);
+    if (action.type === "run" && next.model.prediction)
+      runtime.audio.playReaction(
+        "reaction." + next.model.prediction.label,
+        runtime.player.getState().lang,
+      );
+    if (action.type === "mission" || action.type === "restart")
+      setBankOpen(
+        action.type === "mission" ? action.number === 0 : session.mission === 0,
+      );
+  };
+  const result = session.model.prediction,
+    score = roundScore(session),
+    latest = currentTrials(session);
+  const named = session.model.examples.filter(
+    (e) => teachingPictures.find((p) => p.id === e.id)?.label === e.label,
+  );
+  const fixed =
+    session.model.examples.find((e) => e.id === session.corruptId)?.label ===
+    "usb";
+  const criteria =
+    session.mission === 0
+      ? [
+          {
+            key: "challenge.goal.usbs",
+            done: named.filter((e) => e.label === "usb").length >= 2,
+          },
+          {
+            key: "challenge.goal.mouse",
+            done: named.some((e) => e.label === "mouse"),
+          },
+          {
+            key: "challenge.goal.testboth",
+            done: [testPictures[0].id, testPictures[2].id].every((id) =>
+              latest.some((t) => t.object === id && t.predicted === t.truth),
+            ),
+          },
+        ]
+      : session.mission === 1
+        ? [
+            { key: "challenge.goal.observe", done: !!session.mistake },
+            { key: "challenge.goal.repair", done: !!session.mistake && fixed },
+            {
+              key: "challenge.goal.retest",
+              done:
+                !!session.mistake &&
+                fixed &&
+                latest.some((t) => t.predicted === t.truth),
+            },
+          ]
+        : session.mission === 2
+          ? [
+              { key: "challenge.goal.before", done: session.coverage >= 1 },
+              { key: "challenge.goal.without", done: session.coverage >= 3 },
+              { key: "challenge.goal.restore", done: session.coverage >= 5 },
+            ]
+          : [
+              { key: "challenge.goal.five", done: score.total === 5 },
+              {
+                key: "challenge.goal.improve",
+                done: score.total === 5 && score.correct === 5,
+              },
+            ];
+  const objects =
+    session.mission === 0
+      ? [testPictures[0], testPictures[2]]
+      : session.mission === 1
+        ? [testPictures[0]]
+        : session.mission === 2
+          ? [testPictures[2]]
+          : testPictures;
+  const done =
+    session.mission === 3
+      ? score.total === 5 && score.correct === 5
+      : criteria.every((c) => c.done);
+  const nearest = result?.nearestId
+    ? teachingPictures.find((p) => p.id === result.nearestId)
+    : null;
+  const lastTrial = [...session.trials]
+    .reverse()
+    .find((r) => r.version === session.version && r.object === session.chosen);
+  return (
+    <section className="challenge-workspace" aria-labelledby="explore-title">
+      <header className="challenge-heading">
         <div>
-          <fieldset className="picture-choice">
-            <legend>{t("lab.step.two")}</legend>
-            <div>
-              {objectKinds.map((kind, i) => (
-                <button
-                  key={kind}
-                  type="button"
-                  data-query={i}
-                  aria-pressed={chosen === i}
-                  onClick={() => {
-                    runtime.audio.stop();
-                    setChosen(i);
-                    setGuess("");
-                    setTaught(false);
-                    dispatch({ type: "query", features: queries[i] });
-                  }}
-                >
-                  <svg viewBox="-45 -38 90 76" aria-hidden="true">
-                    <ObjectArt kind={kind} />
-                  </svg>
-                  <span>
-                    {t(["stage.newa", "stage.newb", "lab.known.mouse"][i])}
-                  </span>
-                  <small>
-                    {t(
-                      [
-                        "lab.material.metal",
-                        "lab.material.plastic",
-                        "lab.material.mouse",
-                      ][i],
-                    )}
-                  </small>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="guess-choice">
-            <legend>{t("lab.step.three")}</legend>
-            <div>
-              {["usb", "mouse", "unknown"].map((value) => (
-                <button
-                  type="button"
-                  key={value}
-                  data-guess={value}
-                  aria-pressed={guess === value}
-                  onClick={() => setGuess(value)}
-                >
-                  {name(value)}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          <span className="eyebrow">{t("challenge.eyebrow")}</span>
+          <h2 id="explore-title">{t("challenge.title")}</h2>
+          <p>{t("challenge.subtitle")}</p>
+        </div>
+        <span className="challenge-progress">
+          {session.completed.length + " / 4"}
+          <small>{t("challenge.finished")}</small>
+        </span>
+      </header>
+      <nav className="mission-rail" aria-label={t("challenge.navigation")}>
+        {[0, 1, 2, 3].map((i) => (
           <button
             type="button"
-            className="primary"
-            data-control="predict"
-            disabled={!guess}
-            onClick={() => {
-              setTaught(false);
-              dispatch({ type: "test" });
-              const result = runtime.lab.snapshot().model.prediction;
-              if (result)
-                runtime.audio.playReaction(
-                  "reaction." + result.label,
-                  runtime.player.getState().lang,
-                );
-            }}
+            key={i}
+            data-mission={i}
+            disabled={i > 0 && !session.completed.includes(i - 1)}
+            aria-current={session.mission === i ? "step" : undefined}
+            onClick={() => send({ type: "mission", number: i })}
           >
-            {t("lab.test")}
-            <span aria-hidden="true">→</span>
+            <span>
+              {session.completed.includes(i)
+                ? "✓"
+                : String(i + 1).padStart(2, "0")}
+            </span>
+            <strong>{t("challenge.mission." + i + ".title")}</strong>
           </button>
+        ))}
+      </nav>
+      <div className="mission-intro">
+        <span className="mission-number">
+          {String(session.mission + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <h3>{t("challenge.mission." + session.mission + ".heading")}</h3>
+          <p>{t("challenge.mission." + session.mission + ".body")}</p>
         </div>
-        <div
-          className="robo-answer"
-          role="status"
-          data-result={result?.label ?? "none"}
-        >
-          <svg viewBox="0 0 150 100" aria-hidden="true">
-            <path d="M75 21V8" stroke="#427780" strokeWidth="4" />
-            <circle cx="75" cy="7" r="5" fill="#d3b063" />
-            <rect
-              x="26"
-              y="22"
-              width="98"
-              height="66"
-              rx="23"
-              fill="#b7d6cb"
-              stroke="#477780"
-              strokeWidth="3"
-            />
-            <rect x="39" y="34" width="72" height="34" rx="12" fill="#274c56" />
-            <circle cx="59" cy="50" r="5" fill="#b4e3cd" />
-            <circle cx="91" cy="50" r="5" fill="#b4e3cd" />
-            <path
-              d={
-                runtime.audio.isSpeaking()
-                  ? "M68 74Q75 72 82 74Q82 83 75 83Q68 83 68 74Z"
-                  : "M66 76Q75 82 84 76"
-              }
-              stroke="#4d7f7d"
-              strokeWidth="3"
-              fill="none"
-            />
-          </svg>
-          <span className="eyebrow">{t("lab.result")}</span>
-          <strong>
-            {result
-              ? name(result.label)
-              : t(taught ? "lab.afterteach" : "lab.none")}
-          </strong>
-          {result && (
-            <>
-              <p>{t("lab.why." + result.label)}</p>
-              <small>
-                {t(guess === result.label ? "lab.match" : "lab.mismatch")}
-              </small>
-            </>
+      </div>
+      <div className="challenge-layout">
+        <div className="challenge-main">
+          <section className="evidence-tray">
+            <div className="tray-heading">
+              <h3>
+                {t("challenge.examples")}
+                <span>{session.model.examples.length}</span>
+              </h3>
+              {(session.mission === 0 || session.mission === 3) && (
+                <button
+                  type="button"
+                  onClick={() => setBankOpen(!bankOpen)}
+                  aria-expanded={bankOpen}
+                >
+                  {t(bankOpen ? "challenge.closebank" : "challenge.openbank")}
+                </button>
+              )}
+            </div>
+            {session.model.examples.length === 0 ? (
+              <p className="evidence-empty">{t("challenge.empty")}</p>
+            ) : (
+              <div className="editable-examples">
+                {session.model.examples.map((e) => {
+                  const picture = teachingPictures.find((p) => p.id === e.id);
+                  return (
+                    <article key={e.id} data-example={e.id}>
+                      <PictureArt art={picture?.art ?? "usb-metal"} />
+                      <span>{t(picture?.title ?? "stage.usb")}</span>
+                      {session.mission === 1 ? (
+                        <label>
+                          <span className="sr-only">{t("challenge.name")}</span>
+                          <select
+                            aria-label={
+                              t("challenge.name") +
+                              " " +
+                              t(picture?.title ?? "stage.usb")
+                            }
+                            disabled={!canEdit(session)}
+                            value={e.label}
+                            onChange={(event) =>
+                              send({
+                                type: "relabel",
+                                id: e.id,
+                                label: event.target.value as Label,
+                              })
+                            }
+                          >
+                            <option value="usb">{answerName("usb")}</option>
+                            <option value="mouse">{answerName("mouse")}</option>
+                          </select>
+                        </label>
+                      ) : (
+                        <strong>{answerName(e.label)}</strong>
+                      )}
+                      {(session.mission === 0 || session.mission === 3) && (
+                        <button
+                          type="button"
+                          className="remove-example"
+                          aria-label={
+                            t("challenge.remove") +
+                            " " +
+                            t(picture?.title ?? "stage.usb")
+                          }
+                          onClick={() => send({ type: "remove", id: e.id })}
+                        >
+                          ×
+                        </button>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+            {session.mission === 1 && !session.mistake && (
+              <p className="context-note">{t("challenge.runfirst")}</p>
+            )}
+            {session.mission === 2 && (
+              <div className="coverage-controls">
+                <button
+                  type="button"
+                  data-control="remove-mouse"
+                  disabled={session.coverage !== 1}
+                  onClick={() => send({ type: "coverage-remove" })}
+                >
+                  {t("challenge.removemouse")}
+                </button>
+                <button
+                  type="button"
+                  data-control="restore-mouse"
+                  disabled={session.coverage !== 3}
+                  onClick={() => send({ type: "coverage-restore" })}
+                >
+                  {t("challenge.restoremouse")}
+                </button>
+              </div>
+            )}
+          </section>
+          {bankOpen && (session.mission === 0 || session.mission === 3) && (
+            <section className="teaching-bank">
+              <h3>{t("challenge.pickexample")}</h3>
+              <div className="teaching-pictures">
+                {teachingPictures.map((p) => (
+                  <button
+                    type="button"
+                    key={p.id}
+                    data-teaching={p.id}
+                    aria-pressed={teachingId === p.id}
+                    onClick={() => {
+                      setTeachingId(p.id);
+                      setTeachingLabel(p.label);
+                    }}
+                  >
+                    <PictureArt art={p.art} />
+                    <span>{t(p.title)}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="name-and-teach">
+                <label>
+                  {t("challenge.name")}
+                  <select
+                    value={teachingLabel}
+                    onChange={(e) => setTeachingLabel(e.target.value as Label)}
+                  >
+                    <option value="usb">{answerName("usb")}</option>
+                    <option value="mouse">{answerName("mouse")}</option>
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  data-control="add-example"
+                  onClick={() =>
+                    send({
+                      type: "teach",
+                      id: teachingId,
+                      label: teachingLabel,
+                    })
+                  }
+                >
+                  {t("challenge.showexample")}
+                  <span aria-hidden="true">＋</span>
+                </button>
+              </div>
+            </section>
           )}
-          {result?.label === "unknown" && (
+          <section className="test-bench">
+            <h3>{t("challenge.testobjects")}</h3>
+            <div className="challenge-objects">
+              {objects.map((p, i) => {
+                const trial = latest.find((r) => r.object === p.id);
+                return (
+                  <button
+                    type="button"
+                    key={p.id}
+                    data-test-object={p.id}
+                    aria-pressed={session.chosen === p.id}
+                    onClick={() => send({ type: "choose", id: p.id })}
+                  >
+                    <PictureArt art={p.art} />
+                    <span>{t(p.title)}</span>
+                    {session.mission === 3 && (
+                      <small>
+                        {trial
+                          ? trial.predicted === trial.truth
+                            ? "✓ " + t("challenge.named")
+                            : "! " + t("challenge.needs_example")
+                          : String(i + 1) + " / 5"}
+                      </small>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            <fieldset className="guess-choice">
+              <legend>{t("challenge.guess")}</legend>
+              <div>
+                {(["usb", "mouse", "unknown"] as Answer[]).map((a) => (
+                  <button
+                    type="button"
+                    key={a}
+                    data-guess={a}
+                    aria-pressed={session.guess === a}
+                    onClick={() => send({ type: "guess", answer: a })}
+                  >
+                    {answerName(a)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
             <button
               type="button"
-              data-control="teach-example"
-              onClick={() => {
-                runtime.audio.stop();
-                dispatch({
-                  type: "teach",
-                  example: {
-                    id: "shown-" + chosen,
-                    label: chosen === 2 ? "mouse" : "usb",
-                    features: queries[chosen],
-                  },
-                });
-                setTaught(true);
-              }}
+              className="primary challenge-run"
+              data-control="predict"
+              disabled={!session.guess}
+              onClick={() => send({ type: "run" })}
             >
-              {t(chosen === 2 ? "lab.teach.mouse" : "lab.teach.usb")}
+              {t("lab.test")}
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>
+        </div>
+        <aside className="challenge-sidebar">
+          <section className="mission-goals">
+            <span className="eyebrow">{t("challenge.goals")}</span>
+            {criteria.map((c) => (
+              <div key={c.key} data-complete={String(c.done)}>
+                <span aria-hidden="true">{c.done ? "✓" : "○"}</span>
+                {t(c.key)}
+              </div>
+            ))}
+          </section>
+          <section
+            className="challenge-answer"
+            role="status"
+            data-result={result?.label ?? "none"}
+          >
+            <svg
+              className="robo-avatar"
+              viewBox="0 0 150 100"
+              aria-hidden="true"
+            >
+              <path d="M75 20V8" stroke="#427780" strokeWidth="4" />
+              <circle cx="75" cy="7" r="5" fill="#d3b063" />
+              <rect
+                x="25"
+                y="21"
+                width="100"
+                height="67"
+                rx="23"
+                fill="#b7d6cb"
+                stroke="#477780"
+                strokeWidth="3"
+              />
+              <rect
+                x="38"
+                y="33"
+                width="74"
+                height="31"
+                rx="12"
+                fill="#274c56"
+              />
+              <circle cx="59" cy="48" r="5" fill="#b4e3cd" />
+              <circle cx="91" cy="48" r="5" fill="#b4e3cd" />
+              <g transform="translate(75 55)">
+                <Mouth
+                  robot
+                  pose={
+                    runtime.audio.speaker() === "robot"
+                      ? runtime.audio.mouthPose()
+                      : "rest"
+                  }
+                />
+              </g>
+            </svg>
+            <span className="eyebrow">{t("lab.result")}</span>
+            <strong>
+              {result ? answerName(result.label) : t("challenge.waiting")}
+            </strong>
+            {result && (
+              <>
+                <p>
+                  {t(
+                    lastTrial?.predicted === lastTrial?.truth
+                      ? "challenge.namedright"
+                      : "challenge.needshelp",
+                  )}
+                </p>
+                <small>
+                  {t(
+                    lastTrial?.guess === result.label
+                      ? "lab.match"
+                      : "lab.mismatch",
+                  )}
+                </small>
+                {nearest && (
+                  <div className="nearest-example">
+                    <PictureArt art={nearest.art} />
+                    <span>
+                      {t("challenge.lookedlike")}
+                      <b>{t(nearest.title)}</b>
+                    </span>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+          {session.mission === 1 && session.mistake && (
+            <div className="before-after">
+              <h4>{t("challenge.compare")}</h4>
+              <div>
+                <span>{t("challenge.before")}</span>
+                <strong>{answerName(session.mistake.predicted)}</strong>
+              </div>
+              <div>
+                <span>{t("challenge.after")}</span>
+                <strong>
+                  {fixed && result ? answerName(result.label) : "—"}
+                </strong>
+              </div>
+            </div>
+          )}
+          {session.mission === 3 && (
+            <section className="score-card">
+              <span className="eyebrow">{t("challenge.testscore")}</span>
+              <strong>{score.correct + " / " + score.total}</strong>
+              <p>{t("challenge.modelscore")}</p>
+              <small>
+                {t("challenge.agreement") +
+                  " " +
+                  score.agreement +
+                  " / " +
+                  score.total}
+              </small>
+              <div className="test-progress">
+                <i style={{ width: (score.total / 5) * 100 + "%" }} />
+              </div>
+              <span>{score.total + " / 5 " + t("challenge.tested")}</span>
+              {session.rounds.length > 0 && (
+                <p className="previous-round">
+                  {t("challenge.firstscore") +
+                    " " +
+                    session.rounds[0].correct +
+                    " / " +
+                    session.rounds[0].total}
+                </p>
+              )}
+              {score.total === 5 && score.correct < 5 && (
+                <button type="button" onClick={() => setBankOpen(true)}>
+                  {t("challenge.improvebutton")}
+                </button>
+              )}
+              {score.total === 5 && score.correct === 5 && (
+                <p className="challenge-success">{t("challenge.allcorrect")}</p>
+              )}
+            </section>
+          )}
+        </aside>
+      </div>
+      <footer className="challenge-footer">
+        <div>
+          <strong>
+            {done
+              ? t(
+                  session.mission === 3
+                    ? "challenge.finalcomplete"
+                    : "challenge.complete",
+                )
+              : t("challenge.keeptrying")}
+          </strong>
+          <small>{t("challenge.local")}</small>
+        </div>
+        <div>
+          <button type="button" onClick={() => send({ type: "restart" })}>
+            {t("challenge.restart")}
+          </button>
+          {session.mission < 3 && (
+            <button
+              type="button"
+              className="primary"
+              data-control="next-mission"
+              disabled={!done}
+              onClick={() =>
+                send({ type: "mission", number: session.mission + 1 })
+              }
+            >
+              {t("challenge.next")}
+              <span aria-hidden="true">→</span>
             </button>
           )}
-          {result?.label === "mouse" && (
-            <span className="learned-badge">
-              <span aria-hidden="true">✓</span>
-              {t("lab.learned")}
-            </span>
-          )}
         </div>
-      </div>
-      <div className="practice-footer">
-        <p>{t("lab.step.note")}</p>
-        <button
-          type="button"
-          onClick={() => {
-            dispatch({ type: "reset" });
-            for (const example of trainingExamples)
-              dispatch({ type: "teach", example });
-            dispatch({ type: "query", features: queries[2] });
-            setChosen(2);
-            setGuess("");
-            setTaught(false);
-          }}
-        >
-          {t("lab.again")}
-        </button>
-      </div>
-      <small className="practice-note">{t("lab.teacher.note")}</small>
+      </footer>
     </section>
   );
 }

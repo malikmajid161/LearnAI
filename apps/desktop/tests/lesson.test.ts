@@ -82,17 +82,25 @@ test("the complete human-first lesson computes predictions and arithmetic then f
   player.start();
   for (
     let elapsed = 0;
-    elapsed < 280000 && !player.getState().finished;
+    elapsed < 480000 && !player.getState().finished;
     elapsed += 16
   ) {
     if (player.getState().phase !== "waiting") {
       world.tick(16);
       lab.tick(world.snapshot().clock);
     }
+    const visible = world.snapshot().actors.filter((a) => !a.hidden);
+    for (let i = 0; i < visible.length; i++)
+      for (let j = i + 1; j < visible.length; j++) {
+        expect(
+          Math.abs(visible[i].at.x - visible[j].at.x),
+          `characters overlap: ${player.getState().beatId}`,
+        ).toBeGreaterThan(7);
+      }
     player.tick(16);
   }
   expect(player.getState().finished).toBe(true);
-  expect(phases).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  expect(phases).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   expect(lab.snapshot().memory).toEqual([
     "metal",
     "plastic",
@@ -119,4 +127,4 @@ test("the complete human-first lesson computes predictions and arithmetic then f
   player.repeat();
   expect(lab.snapshot().model.examples).toEqual(end.model.examples);
   player.destroy();
-});
+}, 15000);

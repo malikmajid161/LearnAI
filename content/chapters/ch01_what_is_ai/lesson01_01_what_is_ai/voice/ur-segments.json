@@ -292,5 +292,155 @@
     "speaker": "teacher",
     "text": "Robo, yeh kya hai?",
     "audio_status": "pending"
+  },
+  {
+    "id": "1.1.50",
+    "speaker": "teacher",
+    "text": "AI sirf USB drives nahi pehchanta. Haath se likha hua yeh number dekho.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.51",
+    "speaker": "student",
+    "text": "Mera dost teen ka number mujh se alag likhta hai. Kya computer phir bhi usay parh sakta hai?",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.52",
+    "speaker": "narrator",
+    "text": "Hum ne is chhote model ko haath se likhe bohat se numbers dikhaye. Test ki yeh tasveerein alag rakhi thin.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.53",
+    "speaker": "narrator",
+    "text": "Model tasveer ke halke aur gehre rang ke chhote khanon ko seekhe hue patterns se milata hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.54",
+    "speaker": "teacher",
+    "text": "Ab doosri likhai dikhate hain. Dekho uska jawab kaise badalta hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.55",
+    "speaker": "narrator",
+    "text": "Robo ki screen ka number is tasveer se nikala gaya hai. Yeh pehle se record kiya hua jawab nahi.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.56",
+    "speaker": "student",
+    "text": "Yeh likhai saaf nahi. Kya Robo isay ghalat bhi parh sakta hai?",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.57",
+    "speaker": "teacher",
+    "text": "Haan. Model se ghalti ho sakti hai. Is liye zaroori jawabon ko insaan ko check karna chahiye.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.58",
+    "speaker": "teacher",
+    "text": "Phone par message likhne ka socho. Kabhi keyboard ke upar kuch lafz nazar aate hain.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.59",
+    "speaker": "student",
+    "text": "Woh andaza lagata hai ke main aage kya likhoon ga. Woh kaise chunta hai?",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.60",
+    "speaker": "narrator",
+    "text": "Bohat se phone keyboards examples se lafzon ka silsila seekhte hain. Hamari chhoti misaal ginti hai ke ek lafz ke baad kya aata hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.61",
+    "speaker": "teacher",
+    "text": "Yeh classroom ke aam jumle hain. Hum kisi ke niji messages istemal nahi kar rahe.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.62",
+    "speaker": "narrator",
+    "text": "Hamare examples mein the ke baad aksar ek khaas lafz aata hai. Suggestion ko dekho.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.63",
+    "speaker": "student",
+    "text": "Agar main doosra jumla likhoon to kya ho ga?",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.64",
+    "speaker": "narrator",
+    "text": "Hum aakhri lafz badalte hain. Program unhi examples ko dekh kar nayi suggestion nikalta hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.65",
+    "speaker": "teacher",
+    "text": "Yeh chhota sa demo hai. Asli phone keyboards is se bohat bare models istemal karte hain.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.66",
+    "speaker": "student",
+    "text": "Suggestion madad karti hai, lekin likhna kya hai yeh main hi chunta hoon.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.67",
+    "speaker": "teacher",
+    "text": "School ki library se kitab chunne ka socho. Aaj jitni kitabein aap parh sakte ho un se bohat zyada yahan hain.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.68",
+    "speaker": "student",
+    "text": "Mujhe space ki kahaniyan pasand hain. Kya app aisi doosri kitab dhoondne mein madad kar sakti hai?",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.69",
+    "speaker": "narrator",
+    "text": "Hum usay do pasand ki hui kitabein dikhate hain. Woh un se parhne wale ki pasand ka andaza banata hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.70",
+    "speaker": "teacher",
+    "text": "Program us pasand ko doosri kitabon se milata hai aur milti julti kitabein pehle rakhta hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.71",
+    "speaker": "student",
+    "text": "Lekin agar mere dost ko cricket aur football pasand hon to?",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.72",
+    "speaker": "narrator",
+    "text": "Hum pasand ki hui kitabein badalte hain. Doosri pasand se nayi kitabein recommend hoti hain.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.73",
+    "speaker": "teacher",
+    "text": "App ne aap ka zehan nahi parha. Woh diye hue examples ko istemal kar rahi hai.",
+    "audio_status": "pending"
+  },
+  {
+    "id": "1.1.74",
+    "speaker": "narrator",
+    "text": "AI patterns pehchan sakta hai, lafz suggest kar sakta hai aur cheezen recommend kar sakta hai. Uske jawab phir bhi check karne chahiye.",
+    "audio_status": "pending"
   }
 ]

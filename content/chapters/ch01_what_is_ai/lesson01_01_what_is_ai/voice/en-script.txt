@@ -95,3 +95,53 @@ What is this, Robo?
 What is this, Robo?
 
 What is this, Robo?
+
+USB drives are not the only things AI can recognise. Look at this number written by hand.
+
+My friend writes a three differently from me. Can a computer still read it?
+
+We taught this small model with many handwritten number examples. These test pictures were kept separate.
+
+The model compares the light and dark squares in the picture with patterns it learned.
+
+Now watch its answer change as we show a different handwriting sample.
+
+The number on Robo’s screen is calculated from this picture. It is not a recorded answer.
+
+This handwriting is not clear. Could Robo read it the wrong way?
+
+Yes. A model can make mistakes, so a person should check important results.
+
+Think about typing a message on a phone. Sometimes words appear above the keyboard.
+
+It guesses what I might type next. How does it choose?
+
+Many phone keyboards learn word patterns from examples. Our tiny example counts which word follows another.
+
+Here are everyday sentences from a classroom. We are not using anyone’s private messages.
+
+After the word the, our examples often continue with one word. Watch the suggestion.
+
+What happens if I type a different phrase?
+
+We change the last word. The program checks the same examples and calculates a new suggestion.
+
+This is a small demonstration. Real phone keyboards use much larger models.
+
+A suggestion is helpful, but I still choose what to write.
+
+Imagine choosing a book from the school library. There are more books than you can read today.
+
+I like stories about space. Can an app help me find another one?
+
+We show it two books the reader liked. It learns a small picture of their interests.
+
+The program compares those interests with other books and puts similar choices first.
+
+But what if my friend prefers cricket and football?
+
+We replace the liked books. The recommendations are calculated again from that different history.
+
+The app has not read your mind. It is using the examples it was given.
+
+AI can recognise patterns, suggest words and recommend things. Its answers still need checking.

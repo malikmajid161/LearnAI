@@ -1,9 +1,72 @@
 import { useId, type ReactNode } from "react";
 import { actorHand, type Actor, type WorldState } from "./world";
+import { Mouth, type MouthPose } from "./Mouth";
 
 export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
   const metalId = useId().replace(/:/g, "") + "metal";
   const plasticId = metalId + "plastic";
+  if (["phone", "paper", "book"].includes(kind))
+    return (
+      <g transform={`scale(${size})`}>
+        {kind === "phone" ? (
+          <>
+            <rect
+              x="-16"
+              y="-29"
+              width="33"
+              height="60"
+              rx="6"
+              fill="#34575f"
+              stroke="#243d47"
+              strokeWidth="2"
+            />
+            <rect
+              x="-12"
+              y="-21"
+              width="25"
+              height="40"
+              rx="2"
+              fill="#d2e3d3"
+            />
+            <path d="M-8-11H7M-8-4H4M-8 3H8" stroke="#7bada2" strokeWidth="3" />
+            <circle cy="25" r="2" fill="#a9c9b8" />
+          </>
+        ) : kind === "book" ? (
+          <>
+            <path
+              d="M-24-26H20V29H-24Q-29 25-29 21V-20Q-29-26-24-26Z"
+              fill="#b8905d"
+              stroke="#715f48"
+              strokeWidth="2"
+            />
+            <path d="M-23-25V26M-21 23H19" stroke="#e9d9af" strokeWidth="3" />
+            <rect
+              x="-13"
+              y="-16"
+              width="25"
+              height="23"
+              rx="2"
+              fill="#e0c996"
+            />
+            <path d="M-10 16H10" stroke="#d4bd87" strokeWidth="2" />
+          </>
+        ) : (
+          <>
+            <path
+              d="M-21-27H14L24-17V29H-21Z"
+              fill="#fbf5de"
+              stroke="#aaa88a"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M14-27V-17H24M-13-8H15M-13 1H15M-13 10H10"
+              stroke="#bbcab6"
+              strokeWidth="2"
+            />
+          </>
+        )}
+      </g>
+    );
   if (kind === "pencil")
     return (
       <g transform={`scale(${size}) rotate(-42)`}>
@@ -20,7 +83,10 @@ export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
     );
   const mouse = kind.includes("mouse"),
     swivel = kind.includes("swivel");
-  const plastic = kind.includes("plastic") || kind.includes("new-b");
+  const plastic =
+    kind.includes("plastic") ||
+    kind.includes("new-b") ||
+    kind.includes("compact");
   return (
     <g
       transform={`scale(${size})`}
@@ -51,7 +117,7 @@ export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
           />
           <path
             d="M-21 12C-26-8-18-29 0-29S26-8 21 12Q17 27 0 27T-21 12Z"
-            fill="#e8b55f"
+            fill={kind.includes("alt") ? "#92b4ba" : "#e8b55f"}
           />
           <path d="M-18 5Q0 15 18 5M0-27V-4" stroke="#bd8841" fill="none" />
           <path
@@ -73,7 +139,15 @@ export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
           <path d="M-1-15V-9" stroke="#afc2ba" strokeWidth="1" />
         </g>
       ) : (
-        <g transform={swivel ? "rotate(-18)" : undefined}>
+        <g
+          transform={
+            swivel
+              ? "rotate(-18)"
+              : kind.includes("compact")
+                ? "scale(.68 1.1)"
+                : undefined
+          }
+        >
           <ellipse cx="0" cy="15" rx="33" ry="3" fill="#30474d" opacity=".1" />
           <rect
             x="11"
@@ -196,10 +270,12 @@ function Character({
   actor,
   clock,
   speaking,
+  mouth,
 }: {
   actor: Actor;
   clock: number;
   speaking: boolean;
+  mouth?: MouthPose;
 }) {
   const robot = actor.rig === "robot",
     teacher = actor.rig === "teacher";
@@ -217,7 +293,6 @@ function Character({
     ];
   const sleeve = robot ? "#83b9bc" : teacher ? "#e9dfca" : "#e9e5d8";
   const gaze = actor.hand ? Math.sign(actor.hand.x - actor.at.x) * 1.8 : 1;
-  const mouthOpen = speaking && Math.floor(clock / 170) % 2 === 1;
   return (
     <g
       data-character={actor.id}
@@ -412,13 +487,7 @@ function Character({
               </g>
             ))}
           </g>
-          <path
-            data-part="mouth"
-            d={mouthOpen ? "M-5 16Q0 23 5 16Q0 13-5 16Z" : "M-5 17Q0 20 5 17"}
-            fill={mouthOpen ? "#68473f" : "none"}
-            stroke={robot ? "#5b8c89" : "#9e634e"}
-            strokeWidth="1.4"
-          />
+          <Mouth pose={speaking ? (mouth ?? "rest") : "rest"} robot={robot} />
           {teacher && (
             <g stroke="#4a5657" strokeWidth="1.7" fill="none">
               <rect x="-18" y="-7" width="15" height="13" rx="5" />
@@ -440,6 +509,7 @@ export interface ClassroomProps {
   foreground?: ReactNode;
   speaker?: string;
   speaking?: boolean;
+  mouth?: MouthPose;
   covers?: number;
   reduceMotion?: boolean;
 }
@@ -451,6 +521,7 @@ export function Classroom({
   foreground,
   speaker,
   speaking,
+  mouth,
   covers = 3,
   reduceMotion = false,
 }: ClassroomProps) {
@@ -477,6 +548,20 @@ export function Classroom({
         </linearGradient>
       </defs>
       <rect width="1000" height="600" fill="url(#wall)" />
+      <path d="M0 31H1000M0 35H1000" stroke="#ded2ba" strokeWidth="2" />
+      <g data-background="ceiling-light">
+        <path d="M426 0V17M574 0V17" stroke="#9d9c89" strokeWidth="2" />
+        <rect
+          x="402"
+          y="16"
+          width="195"
+          height="12"
+          rx="5"
+          fill="#dddcc9"
+          stroke="#aaa994"
+        />
+        <rect x="412" y="23" width="174" height="7" rx="3" fill="#fff8cf" />
+      </g>
       <rect y="419" width="1000" height="181" fill="url(#floor)" />
       <path
         d="M0 420H1000M0 480H1000M0 555H1000M250 420L160 600M500 420V600M750 420L840 600"
@@ -486,6 +571,18 @@ export function Classroom({
       />
       <path d="M0 410H1000" stroke="#9c896d" strokeWidth="12" />
       <g data-background="window">
+        <path
+          d="M24 56H219"
+          stroke="#8f8a72"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path d="M24 60H48L43 307H24Z M195 60H219V307H204Z" fill="#b4bfab" />
+        <path
+          d="M30 65V297M36 65V297M210 65V297"
+          stroke="#a2b29e"
+          strokeWidth="2"
+        />
         <rect
           x="34"
           y="66"
@@ -506,6 +603,13 @@ export function Classroom({
       <rect x="237" y="58" width="555" height="263" rx="10" fill="#ac8860" />
       <rect x="246" y="67" width="537" height="242" rx="5" fill="#234f51" />
       <path d="M252 315H786" stroke="#e3c99d" strokeWidth="8" />
+      <rect x="695" y="306" width="33" height="9" rx="3" fill="#a0b19a" />
+      <path
+        d="M734 310H750"
+        stroke="#eee8ce"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
       <circle
         cx="866"
         cy="89"
@@ -556,11 +660,73 @@ export function Classroom({
         stroke="#886d50"
         strokeWidth="3"
       >
-        <path d="M198 483V568M374 483V568M627 483V568M803 483V568" />
+        <ellipse
+          cx="286"
+          cy="569"
+          rx="113"
+          ry="11"
+          fill="#8a795e"
+          opacity=".12"
+          stroke="none"
+        />
+        <ellipse
+          cx="716"
+          cy="569"
+          rx="113"
+          ry="11"
+          fill="#8a795e"
+          opacity=".12"
+          stroke="none"
+        />
+        <path
+          d="M205 465L198 568M365 465L374 568M635 465L627 568M794 465L803 568"
+          stroke="#73847b"
+          strokeWidth="7"
+        />
+        <path d="M200 536H370M629 536H800" stroke="#8f9b86" strokeWidth="4" />
+        <path
+          d="M179 473L203 450H368L392 473Z M609 473L633 450H798L822 473Z"
+          fill="#d6b481"
+          stroke="#ac8b61"
+          strokeWidth="2"
+        />
         <rect x="179" y="472" width="213" height="16" rx="6" />
         <rect x="609" y="472" width="213" height="16" rx="6" />
+        <path d="M193 479H375M623 479H806" stroke="#deb983" strokeWidth="1" />
+        <g stroke="#7d8b7a" strokeWidth="5" fill="#91aa97">
+          <path d="M204 547L199 597M251 547L259 597M779 547L772 597M826 547L834 597" />
+          <rect x="200" y="504" width="54" height="47" rx="7" strokeWidth="2" />
+          <rect x="775" y="504" width="54" height="47" rx="7" strokeWidth="2" />
+          <path d="M199 550H258M773 550H833" stroke="#758c79" strokeWidth="8" />
+        </g>
+        <path
+          d="M331 457H366L376 469H338Z"
+          fill="#f3ead2"
+          stroke="#cbc3a9"
+          strokeWidth="1"
+        />
+        <path
+          d="M744 455H775L788 468H752Z"
+          fill="#ece5ca"
+          stroke="#cbc3a9"
+          strokeWidth="1"
+        />
       </g>
       <g data-background="table">
+        <ellipse
+          cx="512"
+          cy="518"
+          rx="157"
+          ry="13"
+          fill="#7b7058"
+          opacity=".12"
+        />
+        <path
+          d="M351 413L370 399H657L676 413Z"
+          fill="#dec18e"
+          stroke="#b18e60"
+          strokeWidth="2"
+        />
         <path d="M372 426V516M655 426V516" stroke="#8c7154" strokeWidth="12" />
         <rect
           x="350"
@@ -601,6 +767,7 @@ export function Classroom({
               actor={a}
               clock={reduceMotion ? 0 : state.clock}
               speaking={Boolean(speaking && speaker === a.id)}
+              mouth={mouth}
             />
             <g transform={`translate(${a.at.x * 10} ${a.at.y * 6 + 24})`}>
               <rect

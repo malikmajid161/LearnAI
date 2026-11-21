@@ -9,6 +9,9 @@ import { World } from "@learnai/stage/world";
 import sceneData from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/scene.json";
 import stringData from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/strings.json";
 import manifest from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/manifest.json";
+const mouthData = import(
+  "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/mouth-cues.json"
+);
 import { OfflineAudio } from "./audio";
 import { LessonLab, type LabState } from "./lab";
 const assets = import.meta.glob(
@@ -104,6 +107,7 @@ export function makeRuntime(changed: () => void) {
   });
   let frame = 0,
     last = 0,
+    lastPaint = 0,
     dead = false;
   const tick = (now: number) => {
     if (dead) return;
@@ -121,7 +125,10 @@ export function makeRuntime(changed: () => void) {
       player.tick(delta);
       audio.sync(player.getState().clockMs);
     }
-    changed();
+    if (now - lastPaint >= 1000 / 30) {
+      changed();
+      lastPaint = now;
+    }
     frame = requestAnimationFrame(tick);
   };
   const onVisibility = () => {
@@ -136,7 +143,9 @@ export function makeRuntime(changed: () => void) {
     events,
     defects,
     context: () => context,
-    start() {
+    async start() {
+      audio.setMouthCues((await mouthData).default.clips);
+      if (dead) return;
       player.start();
       last = 0;
       frame = requestAnimationFrame(tick);

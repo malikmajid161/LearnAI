@@ -13,3 +13,7 @@ Metal and plastic USB bodies have different shapes, finishes and material cues.
 
 Run `python tools/dev.py test-stage` from the repository root. School i3/4GB
 hardware performance remains unverified.
+
+Six generic mouth poses can be driven by supplied speech timing. The stage does
+not read or select audio; the shell passes the current pose. Memory bubble
+placement is in the shell, with dots outside the head, not over either eye.

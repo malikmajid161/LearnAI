@@ -3,12 +3,13 @@
 Status: built for review under Majid's temporary both-sides direction
 Lock: builder:majid
 
-Delivered a real nearest-example model and shared immutable action reducer.
-Guided predictions and the simplified picture/guess/Ask Robo practice use the
-same functions. Showing a mouse example changes its output from Unknown to Mouse.
-The first lesson exposes no numeric model controls. Reference cases were generated
-with scikit-learn 1.9.1; labels and distances match within 12 decimal places.
+Four challenges: teach examples, fix a wrong name, remove/restore evidence, then
+predict/test five unseen objects and improve actual coverage from 4/5 to 5/5.
+Model correctness and learner prediction agreement are separately calculated.
+The last challenge requires the actual improved run; there is no chapter unlock.
+Shared model functions power guided actions and student controls. Additional
+image, word-count and book-profile demos also use real computation and reference
+checks. See RESULT.md, TEST.md and widget-config/DATA-SOURCES.md.
 
-Full verification and limits: RESULT.md. This is a small supplied-feature model,
-not camera recognition. It stores no student images and makes no network calls.
-Independent review and Khuzaima approval debt remain pending, not waived.
+Owner/independent review, Khuzaima approval debt and school hardware checks remain
+pending. Practice state is local and resets on leaving the activity.

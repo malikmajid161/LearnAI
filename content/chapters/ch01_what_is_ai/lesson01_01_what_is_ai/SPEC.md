@@ -1,112 +1,82 @@
-# Lesson 1.1: human learning, then AI
+# Lesson 1.1: human learning, then everyday AI
 
-Status: built under explicit owner direction; independent review pending
+Status: built for owner/independent review; not finalized
 Lock: builder:majid
 Branch: build/L1.1
-Dependency: PR #11; no automatic merge
+Dependency: PR #11; do not merge automatically
 Internet at runtime: none
 
-## Owner direction
+## Owner direction and teaching order
 
-On 21 November 2026 Majid delegated storyboard/scope writing and implementation
-to this session, supplied the nine-scene USB/classroom brief, and clarified the
-teaching order: explain how a person understands an unfamiliar object first,
-then relate that example to a robot and AI. BRIEF.md preserves his full request.
-This replaces the earlier proposed 10-15 minute apple activity. Guided target:
-190 seconds at 1x, excluding pauses and optional exploration. Actual narration
-and movement determine final pacing; never truncate dialogue to hit a time.
+Majid delegated storyboard/scope and implementation to this session. The original
+USB brief is preserved in BRIEF.md. His later directions extend the guide to
+5-7 minutes, with deeper AI examples, natural classroom/characters, speech-linked
+mouths, clear eyes, non-overlapping choreography and a richer activity. These
+supersede the earlier single-loop practice and 190-second target.
 
-## Teaching order
+The 12 scenes run in about 357.43 seconds at 1x, excluding pauses and activities:
+1-3: Ali observes an unfamiliar USB, asks its name/use, handles varied examples,
+recognises new USBs and asks about a mouse. Complete this human example first.
+4-5: Teacher gives Robo named examples; actual recognition and rejection results
+select the spoken answer. Unknown is this model's explicit rule, not universal AI.
+6: Read handwritten numbers using a small trained image model. Keep a genuine
+error visible; the held-out examples are not an estimate of general accuracy.
+7: Suggest a next word from learned counts of original classroom sentences.
+8: Recommend a book from a preference profile learned from liked examples.
+9-11: Compute a small sum, column addition/carries and the same 100-number list.
+Timings describe illustrative character pacing, not measured thinking speed.
+12: Relate the examples and distinguish fast arithmetic from learning.
 
-1. 0-15s: child observes an unfamiliar metal USB. Teacher names it and explains
-   its use. The child does not already know the answer.
-2. 15-40s: child handles metal, plastic and swivel USBs; memory cards accumulate.
-3. 40-60s: child identifies two unfamiliar USB designs, then asks about a mouse.
-   Teacher names it; its new memory card appears. Complete this human example
-   before introducing robot training. Human responses are scripted illustrations.
-4. 60-90s: robot enters; teacher supplies labelled USB examples. Scan/pattern
-   visuals illustrate training, without claiming camera inference.
-5. 90-110s: robot tests the same objects; labels and spoken reactions come from
-   actual model output. Unknown requires an explicit rejection mechanism.
-6. 110-130s: both solve 2 + 3. Timers stop on simulated answer actions.
-7. 130-155s: compute 4728 + 6895; show column-addition steps and carries. Robot
-   finishes sooner according to configured demonstration pacing.
-8. 155-175s: both receive the same deterministic 100-number list. Counters follow
-   processed rows; totals are computed from the list. Summary uses recorded
-   simulation-clock intervals, always labelled Demo timing.
-9. 175-190s: connect examples with predictions and distinguish arithmetic speed.
-   Repeat replays; Teach AI opens a working optional local exploration panel.
+People understand more than these small models. Real phone/recommendation
+systems are larger; these demonstrations expose a few underlying ideas. Student
+controls use the same model functions as guided actions. No private messages,
+student images or personal preferences are sent anywhere.
 
-## Conceptual accuracy
+## Four activity challenges
 
-Human understanding is richer than a small feature comparison. Memory bubbles
-are a teaching illustration, not a brain simulation. AI may predict incorrectly.
-Not every AI learns from labelled examples or automatically recognises unknowns.
-Fast arithmetic is ordinary computation, not itself evidence of AI or learning.
-No demo timing is presented as measured human cognition or hardware performance.
+1. Start without examples. Name/show two different USBs and a mouse, then test a
+   distinct new USB and mouse. Results and completion come from actual runs.
+2. Observe a wrong prediction caused by one wrong training name. Correct that
+   name and test again; show computed before/after answers.
+3. Test a mouse, take its example away, test again, then restore and retest it.
+4. Predict/test five unseen objects. Distinguish model correctness from the
+   learner's prediction agreement. First coverage can be 4/5; another varied
+   example improves it to 5/5. Completion requires the actual 5/5 run, not a fake
+   score. Earlier results remain visible; edited evidence requires fresh tests.
 
-## Presentation and voice
+Use everyday words, visual cards, contextual name editing and clear goals. No
+unexplained numeric feature form. Practice does not unlock a chapter; its results
+are local to the current activity session.
 
-Live state-driven classroom, never video. Warm detailed background: windows,
-board, shelves, two desks, three covered trays and demonstration table. Jointed
-teacher/child/robot walk, look, reach, pick up, hand over and place actual props.
-Objects follow hands while held. Memory cards, training cards and arithmetic
-highlights change with actions. Speaker-specific short caption/dialogue cues.
+## Stage, assets and speech
 
-Majid approved installed offline English speech after hosted synthesis failed
-with insufficient credit. Record actual engine, voice and clip durations. Urdu
-voice remains pending and visibly disclosed; Roman Urdu captions remain usable.
-Bundle audio; no runtime service requests. Pause/speed/back/repeat must keep
-narration, timers, props and character motion consistent. Do not claim voice
-quality was auditioned if it was only generated.
+Live state-driven SVG, never a video. Original classroom with natural light,
+curtains, wooden furniture, chairs, books, papers and rigged cast. Props follow
+hands. Memory bubble/dots stay beside the head; separate standing/walking spots
+prevent face/body overlap. Metal and plastic USB bodies visibly differ.
 
-## Real computation and shared actions
+74 English MP3 cues/reactions ship locally, using installed Windows voices.
+Capture viseme events during the exact WAV generation encoded into each MP3.
+Six original mouth poses use actual audio playback position, including pause,
+speed, mute and replay. A human listening review is still pending. Urdu speech
+is pending at Majid's direction; Roman Urdu captions remain available.
 
-A small nearest-example recognizer compares provided normalized illustration
-features with labelled examples and rejects distant queries. Disclose provided
-features rather than camera recognition. Inputs contain features and training
-labels, never test object names or answer keys. Guided and student teach/test
-operations call the same functions. Owner feedback simplified the end practice: picture choice, a prediction, Ask
-Robo, Show Robo one named example, then Ask again. No feature sliders, graph,
-distance readout or label-edit form appears in the first lesson. Practice opens
-after the guided story. Changed examples can change the actual prediction.
-Arithmetic uses integer addition and an actual column-addition algorithm. Demo
-pacing is configurable independently of answers. No fixed predictions or totals
-are stored as animation results.
+## Computation, ownership and scope
 
-## Scope
+The recognizer receives supplied drawing measurements and training names, not
+test filenames or answer keys. Digit prototypes are trained on 1257 attributed
+UCI examples; reference outputs use a held-out split. Text uses word-pair counts;
+books use a learned tag profile. Actual arrays determine all sums and counters.
 
-- This lesson folder: brief, storyboard, keyed strings, scene, audio, settings,
-  implementation/test records. Supersede the uncommitted apple lesson draft.
-- packages/stage: generic classroom, rigs, props, clock-driven moves and tests.
-- packages/widgets/sim: actual recognizer, guided/student action path and tests.
-- apps/desktop: language runtime, real lesson shell, offline audio/integration.
-- packages/player: optional ports only if necessary; old fixtures unchanged.
-- Related module dependencies, package-lock.json, necessary development jobs,
-  docs/lesson-status.md and owner-direction decision record.
-- Existing acceptance tests, contracts and AGENTS.md remain unchanged.
+Scoped paths: this lesson's content/assets/reports; apps/desktop shell, activity,
+audio and authoring scripts; packages/stage; packages/widgets/sim; optional player
+ports; related package files, dev jobs/CI, lesson-status and decision/error logs.
+Majid's existing both-sides direction applies; Khuzaima approval debt remains.
+Existing acceptance tests, contracts, demo fixtures and AGENTS.md are unchanged.
+Runtime dependencies retain existing exact React/Vite pins. Optional digit
+regeneration uses installed scikit-learn; no model/speech runtime service is added.
 
-## Verification
-
-Verify human-before-robot ordering, scene/string/audio consistency, model results
-with changed input, empty/distant rejection, arithmetic/carries/list totals,
-prop attachment, pause/speed/snapshot determinism and shared action functions.
-Retain P0, contracts and player acceptance suites. Build and play the actual
-lesson including English audio, repeat, caption language and changed examples.
-Self-authored tests do not substitute for independent review. Native Urdu review,
-owner manual review, independent review and i3/4GB Windows 10 testing remain
-pending. Implementation is not complete merely because this storyboard exists.
-
-
-## Owner refinements during implementation
-
-Majid requested more natural character appearance, everyday wording throughout,
-and a much easier first-lesson practice. Teacher/child proportions, faces, hands,
-clothes and gait were revised. Dialogue and captions use concrete USB, homework,
-mouse and school examples. Numeric model internals stay outside the student flow.
-These are owner directions, not independent approval or a finalized lesson.
-
-## Commands
+## Verification commands
 
 - python apps/desktop/scripts/check_lesson.py
 - python tools/dev.py lint
@@ -116,8 +86,9 @@ These are owner directions, not independent approval or a finalized lesson.
 - python tests/acceptance/P0-02/check_p0_02.py
 - python tests/acceptance/P1-contracts-01/check_p1_contracts_01.py
 - python tests/acceptance/P1-player-01/check_p1_player_01.py
-- python tools/dev.py lesson (local development on port 4330)
+- python tools/dev.py lesson (development, port 4330)
 
-Dependencies reuse the existing exact React 19.3.1, React type definitions
-19.3.0, Vite 8.3.8, React plugin 6.3.0 and jsdom 31.0.1 pins. Local workspace
-packages use version 0.1.0. No runtime model/speech service dependency is added.
+Check full flow, model references/mutations, real practice scores, actor spacing,
+clear eyes, speech timing and demo input changes. Owner/native-language review,
+independent review and target i3/4GB Windows 10 run remain pending. Self-authored
+checks do not substitute for those reviews.

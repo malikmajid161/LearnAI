@@ -5,6 +5,13 @@ import {
   type RecognizerState,
 } from "@learnai/widgets-sim/recognizer";
 import { DEMO_PACING } from "./calculations";
+import {
+  readDigit,
+  suggestWords,
+  recommend,
+} from "@learnai/widgets-sim/everyday-ai";
+import digitModel from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
+import { sentences, books } from "./everyday-data";
 export const trainingExamples: Example[] = [
   { id: "metal", features: [0.88, 0.94], label: "usb" },
   { id: "plastic", features: [0.72, 0.86], label: "usb" },
@@ -22,6 +29,12 @@ export interface DemoCalculation {
   robotStopped: number | null;
 }
 export interface LabState {
+  digitIndex: number;
+  digitAnswer: number | null;
+  textContext: string;
+  suggestions: { word: string; count: number }[];
+  likedBooks: string[];
+  recommendations: { id: string; score: number }[];
   scene: number;
   memory: string[];
   covers: number;
@@ -35,6 +48,12 @@ export interface LabState {
 }
 export class LessonLab {
   private state: LabState = {
+    digitIndex: 0,
+    digitAnswer: null,
+    textContext: "Please bring the",
+    suggestions: [],
+    likedBooks: [],
+    recommendations: [],
     scene: 1,
     memory: [],
     covers: 3,
@@ -69,6 +88,25 @@ export class LessonLab {
   }
   action(name: string, args: Record<string, unknown>, clock: number) {
     switch (name) {
+      case "digit": {
+        const index = Number(args.index),
+          sample = digitModel.samples[index];
+        if (!sample) throw new Error("Unknown digit sample");
+        this.state.digitIndex = index;
+        this.state.digitAnswer = readDigit(digitModel.centroids, sample.pixels);
+        break;
+      }
+      case "suggest":
+        this.state.textContext = String(args.context);
+        this.state.suggestions = suggestWords(
+          sentences,
+          this.state.textContext,
+        );
+        break;
+      case "recommend":
+        this.state.likedBooks = (args.liked as string[]) ?? [];
+        this.state.recommendations = recommend(books, this.state.likedBooks);
+        break;
       case "scene":
         this.state.scene = Number(args.number);
         break;

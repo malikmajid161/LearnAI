@@ -1,14 +1,13 @@
 # Lesson 1.1 scene result
 
-Status: built for review; not finalized
+Status: built for owner/independent review; not finalized
 Lock: builder:majid
 
-Delivered the human-first nine-scene classroom, 44 beat timeline, keyed English /
-Roman Urdu captions, rigged teacher/child/robot, metal/plastic USB illustrations,
-prop attachments, thought bubble, example cards, calculation animation and 49
-local English narration/reaction assets. Scene language, audio failures, pause,
-speed and replay use the existing player with an optional spoken-reaction port.
+12 live scenes / 69 beats, about 357.43 seconds at 1x. Human learning comes first,
+then Robo recognition, actual handwriting/word/book examples, computed arithmetic
+and recap. Original classroom includes curtains, chairs, furniture depth and props.
+Memory-bubble dots are outside the eyes; scripted actor routes are separated.
 
-Full output summary, voice provenance, verification and limitations: RESULT.md.
-Owner manual review, independent review, native Urdu review/audio and target lab
-hardware run remain pending. No merge/finalized status is claimed.
+74 English clips and 3185 speech-mouth events are generated together; six poses
+follow actual audio playback time. Urdu speech and human listening review remain
+pending. Full provenance, checks and review limits: RESULT.md and TEST.md.

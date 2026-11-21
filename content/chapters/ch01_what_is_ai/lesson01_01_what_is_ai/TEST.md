@@ -3,21 +3,24 @@
 Owner manual review: pending
 Independent review: pending
 Target i3 / 4GB / Windows 10 run: pending
-Native Urdu review and spoken Urdu: pending
+Native Urdu review / Urdu speech / human listening review: pending
 
-## Builder checks
+## Builder verification
 
-- Existing player regression fixture and acceptance tests left unchanged.
-- Complete scene simulated through the real player/stage/model: human scenes
-  precede robot scenes; all three USB memory cards and mouse are learned;
-  predictions are USB, USB, Unknown; all three calculation demonstrations stop.
-- Browser: played guided flow through scene 9 at 2x; pause, repeat and English /
-  Roman Urdu captions exercised. Urdu speech is disclosed as pending.
-- Browser: mouse initially Unknown; after Show Robo one mouse example, testing
-  that same input returns Mouse. No sliders, distance or graph in student flow.
-- Browser: no console warnings/errors observed during those checks.
-- Speech playback was checked through the player's playing status. This does
-  not establish natural voice quality or constitute an owner listening review.
+- Complete 12-scene flow simulated through real player/stage/models; actor-centre
+  separation checked at every tick. Human learning precedes Robo and AI examples.
+- Browser: pupil/eye region and thought bubble have non-overlapping bounds.
+  Revised teacher/student choreography shows distinct standing locations.
+- Browser: paused mouths rest; resumed teacher speech produces a round mouth
+  while Ali rests. Shapes follow actual speech events, not a looping animation.
+- Browser: next-word context Pack your produces bag; digit sample 1 reads 3,
+  while a genuine labelled-1 sample reads 2. Space books recommend Rocket Journey;
+  sport books recommend Team Practice, using actual computed values.
+- Browser: all four workshop flows exercised, including wrong name Mouse -> USB,
+  removal/restoration Mouse -> Unknown -> Mouse, and test coverage 4/5 -> 5/5.
+- Learner prediction agreement and model correctness are separately recorded.
+- No console errors/warnings observed during these checks.
+- Existing player demo fixture and acceptance tests unchanged.
 
-The visual material redesign and final automated checks are recorded in RESULT.md.
-These checks are not signed-off owner manual testing or independent acceptance.
+These checks do not claim owner sign-off, natural-speech audition or independent
+acceptance. Results and CI links are in RESULT.md and PR #13.

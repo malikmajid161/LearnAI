@@ -28,3 +28,11 @@ Majid also requested clearly different metal and plastic USBs and a cleaner
 practice design. Their illustrations, material captions and card layout were
 updated together. These requests extend the confirmed implementation direction;
 manual/independent review and approval debt remain pending.
+
+## Subsequent owner directions
+
+Majid requested a richer four-challenge activity, visible eyes with no thought
+bubble occlusion, non-overlapping actor positions, speech-linked lips, additional
+advanced everyday AI examples in a 5-7 minute guide, and a more natural classroom.
+The updated SPEC.md records this superseding scope. No human listening review,
+Urdu speech, independent review or lab-hardware run is claimed completed.

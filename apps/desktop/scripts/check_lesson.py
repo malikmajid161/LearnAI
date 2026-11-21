@@ -1,4 +1,5 @@
 """Check the authored lesson and its local assets without remote retrieval."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -24,6 +25,7 @@ def main():
     scene = read(LESSON / "scene.json")
     strings = read(LESSON / "strings.json")["strings"]
     clips = read(LESSON / "voice/manifest.json")["clips"]
+    mouth = read(LESSON / "voice/mouth-cues.json")
     voice = {clip["id"]: clip for clip in clips}
     sequence = []
     for beat in scene["beats"]:
@@ -36,14 +38,17 @@ def main():
         assert voice[beat["id"]]["path"].endswith(beat["narration"]["audio"]["en"])
         for key in beat.get("reactions", {}).values():
             assert key in strings and key in voice
-    assert sequence == list(range(1, 10)), "Human scenes must precede robot scenes"
+    assert sequence == list(range(1, 13)), "Human scenes must precede robot scenes"
     for clip in clips:
         assert (LESSON / clip["path"]).is_file(), clip["path"]
         assert clip["duration_ms"] > 0
+        assert mouth["clips"][clip["id"]]
+        digest = hashlib.sha256((LESSON / clip["path"]).read_bytes()).hexdigest()
+        assert digest == clip["audio_sha256"] == mouth["audio_sha256"][clip["id"]]
     for entry in strings.values():
         assert entry.get("en") and entry.get("ur")
     assert len({b["id"] for b in scene["beats"]}) == len(scene["beats"])
-    print(f"PASS: local schemas, 9 ordered scenes, {len(scene['beats'])} beats, {len(clips)} audio clips")
+    print(f"PASS: local schemas, 12 ordered scenes, {len(scene['beats'])} beats, {len(clips)} audio clips")
 
 
 if __name__ == "__main__":
