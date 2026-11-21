@@ -1,0 +1,37 @@
+Kabhi aap ne koi cheez pehli baar dekhi hai? Us waqt kaise pata chalta hai ke woh kya hai?
+
+Mujhe iska naam nahi pata.
+
+Yeh USB drive hai. Is mein files rakh sakte hain.
+
+Yeh bhi USB drive hai, aur yeh bhi. Inka rang, size aur cover alag ho sakta hai.
+
+Achha! USB drives alag alag dikh sakti hain.
+
+Ab in nayi cheezon ko dekho. Tum kya pehchan sakte ho?
+
+Yeh USB drive lagti hai. Yeh bhi! Lekin is cheez ke bare mein aap ne abhi nahi bataya.
+
+Yeh wireless mouse hai.
+
+Ab robot ke AI ko bhi USB drives ke labelled examples dete hain.
+
+AI ko bohat se labelled examples diye ja sakte hain. Training ke dauran woh in mein patterns dhoondta hai. Yeh chhota model tasveeron ke diye hue features compare karta hai. Insaan ki samajh is model se kahin zyada wasee hai.
+
+Robot isi tray ki cheezon ko training examples se compare karta hai. Yeh model qareeb example na milne par Unknown keh sakta hai. Prediction ghalat bhi ho sakti hai.
+
+Ab dekhte hain calculations mein kya hota hai.
+
+Do jama teen. Chhota sawal dono jaldi kar lete hain. Yeh timers sirf demo ki raftaar dikhate hain, sochne ki naapi hui raftaar nahi.
+
+Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway. Bachche ke columns aur carry ko dekhein. Zyada steps mein humein zyada waqt lag sakta hai. Computer hisaab ke yeh steps bohat tezi se kar sakta hai.
+
+Ab in tamam sau numbers ka total nikalo.
+
+Dono ko ek hi list milti hai. Computer rows tezi se process karta hai aur bachcha ek ek line par kaam karta hai. Yeh demo ke simulated times hain. Sirf tez hisaab karna AI nahi.
+
+Aaj humne examples se cheezen pehchanna aur numbers ka hisaab karna dekha.
+
+Examples dekh kar main nayi USB drives bhi pehchan saka!
+
+Robot ne labelled examples ke patterns se prediction ki. Uska computer hisaab bhi tezi se karta hai. Insaan ki samajh is demo se zyada wasee hai. Ab aap khud model ko examples de kar dekh sakte hain.

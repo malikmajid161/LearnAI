@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "target_guided_seconds": 190,
+  "timing_is_target": true,
+  "source": "BRIEF.md",
+  "teaching_order": "human observation, naming, examples and recognition before robot training",
+  "scenes": [
+    {
+      "id": "1.1.1",
+      "title": "An unfamiliar object",
+      "target_start_s": 0,
+      "target_end_s": 15,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.1.1",
+          "audio": {
+            "en": "1.1.1.1.mp3"
+          }
+        },
+        {
+          "speaker": "student",
+          "string": "1.1.1.2",
+          "audio": {
+            "en": "1.1.1.2.mp3"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "string": "1.1.1.3",
+          "audio": {
+            "en": "1.1.1.3.mp3"
+          }
+        }
+      ],
+      "source_scene": 1,
+      "human_learning_first": true
+    },
+    {
+      "id": "1.1.2",
+      "title": "Different examples",
+      "target_start_s": 15,
+      "target_end_s": 40,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.2.1",
+          "audio": {
+            "en": "1.1.2.1.mp3"
+          }
+        },
+        {
+          "speaker": "student",
+          "string": "1.1.2.2",
+          "audio": {
+            "en": "1.1.2.2.mp3"
+          }
+        }
+      ],
+      "source_scene": 2,
+      "human_learning_first": true
+    },
+    {
+      "id": "1.1.3",
+      "title": "The child tries",
+      "target_start_s": 40,
+      "target_end_s": 60,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.3.1",
+          "audio": {
+            "en": "1.1.3.1.mp3"
+          }
+        },
+        {
+          "speaker": "student",
+          "string": "1.1.3.2",
+          "audio": {
+            "en": "1.1.3.2.mp3"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "string": "1.1.3.3",
+          "audio": {
+            "en": "1.1.3.3.mp3"
+          }
+        }
+      ],
+      "source_scene": 3,
+      "human_learning_first": true
+    },
+    {
+      "id": "1.1.4",
+      "title": "Teaching the robot",
+      "target_start_s": 60,
+      "target_end_s": 90,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.4.1",
+          "audio": {
+            "en": "1.1.4.1.mp3"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "string": "1.1.4.2",
+          "audio": {
+            "en": "1.1.4.2.mp3"
+          }
+        }
+      ],
+      "source_scene": 4,
+      "human_learning_first": false
+    },
+    {
+      "id": "1.1.5",
+      "title": "The robot tries",
+      "target_start_s": 90,
+      "target_end_s": 110,
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "string": "1.1.5.1",
+          "audio": {
+            "en": "1.1.5.1.mp3"
+          }
+        }
+      ],
+      "source_scene": 5,
+      "human_learning_first": false
+    },
+    {
+      "id": "1.1.6",
+      "title": "A small calculation",
+      "target_start_s": 110,
+      "target_end_s": 130,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.6.1",
+          "audio": {
+            "en": "1.1.6.1.mp3"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "string": "1.1.6.2",
+          "audio": {
+            "en": "1.1.6.2.mp3"
+          }
+        }
+      ],
+      "source_scene": 6,
+      "human_learning_first": false
+    },
+    {
+      "id": "1.1.7",
+      "title": "More calculation steps",
+      "target_start_s": 130,
+      "target_end_s": 155,
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "string": "1.1.7.1",
+          "audio": {
+            "en": "1.1.7.1.mp3"
+          }
+        }
+      ],
+      "source_scene": 7,
+      "human_learning_first": false
+    },
+    {
+      "id": "1.1.8",
+      "title": "One hundred numbers",
+      "target_start_s": 155,
+      "target_end_s": 175,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.8.1",
+          "audio": {
+            "en": "1.1.8.1.mp3"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "string": "1.1.8.2",
+          "audio": {
+            "en": "1.1.8.2.mp3"
+          }
+        }
+      ],
+      "source_scene": 8,
+      "human_learning_first": false
+    },
+    {
+      "id": "1.1.9",
+      "title": "Connecting the ideas",
+      "target_start_s": 175,
+      "target_end_s": 190,
+      "dialogue": [
+        {
+          "speaker": "teacher",
+          "string": "1.1.9.1",
+          "audio": {
+            "en": "1.1.9.1.mp3"
+          }
+        },
+        {
+          "speaker": "student",
+          "string": "1.1.9.2",
+          "audio": {
+            "en": "1.1.9.2.mp3"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "string": "1.1.9.3",
+          "audio": {
+            "en": "1.1.9.3.mp3"
+          }
+        }
+      ],
+      "source_scene": 9,
+      "human_learning_first": false
+    }
+  ]
+}

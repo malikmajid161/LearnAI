@@ -1,0 +1,97 @@
+[
+  {
+    "id": "1.1.1.1",
+    "speaker": "teacher",
+    "text": "Have you ever seen something for the first time? How do you find out what it is?"
+  },
+  {
+    "id": "1.1.1.2",
+    "speaker": "student",
+    "text": "I do not know its name."
+  },
+  {
+    "id": "1.1.1.3",
+    "speaker": "teacher",
+    "text": "This is a USB drive. You can store files on it."
+  },
+  {
+    "id": "1.1.2.1",
+    "speaker": "teacher",
+    "text": "This is also a USB drive, and so is this one. Their colour, size and cover can be different."
+  },
+  {
+    "id": "1.1.2.2",
+    "speaker": "student",
+    "text": "Now I see! USB drives can look different."
+  },
+  {
+    "id": "1.1.3.1",
+    "speaker": "teacher",
+    "text": "Look at these new objects. What can you recognise?"
+  },
+  {
+    "id": "1.1.3.2",
+    "speaker": "student",
+    "text": "This looks like a USB drive. This one too! But you have not told me about this object yet."
+  },
+  {
+    "id": "1.1.3.3",
+    "speaker": "teacher",
+    "text": "This is a wireless mouse."
+  },
+  {
+    "id": "1.1.4.1",
+    "speaker": "teacher",
+    "text": "Now let us give the robot's AI some labelled examples of USB drives."
+  },
+  {
+    "id": "1.1.4.2",
+    "speaker": "narrator",
+    "text": "AI can be given many labelled examples. During training, it finds patterns in those examples. This small demonstration compares provided features of the pictures. People understand much more than this simple model does."
+  },
+  {
+    "id": "1.1.5.1",
+    "speaker": "narrator",
+    "text": "Watch the robot test the same objects. Its labels come from comparing their features with its training examples. This model can say Unknown when no example is close enough. Predictions can also be wrong."
+  },
+  {
+    "id": "1.1.6.1",
+    "speaker": "teacher",
+    "text": "Now let us look at calculations."
+  },
+  {
+    "id": "1.1.6.2",
+    "speaker": "narrator",
+    "text": "Two plus three. Both can solve a small problem quickly. These timers show demonstration pacing, not measured thinking speed."
+  },
+  {
+    "id": "1.1.7.1",
+    "speaker": "narrator",
+    "text": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five. Follow the child's columns and carries. More steps can take us longer. A computer can perform these arithmetic steps very quickly."
+  },
+  {
+    "id": "1.1.8.1",
+    "speaker": "teacher",
+    "text": "Now find the total of all one hundred numbers."
+  },
+  {
+    "id": "1.1.8.2",
+    "speaker": "narrator",
+    "text": "Both receive the same list. The computer processes the rows quickly while the child works one line at a time. These are simulated demonstration times. Fast arithmetic alone is not AI."
+  },
+  {
+    "id": "1.1.9.1",
+    "speaker": "teacher",
+    "text": "Today we saw recognising objects from examples, and calculating with numbers."
+  },
+  {
+    "id": "1.1.9.2",
+    "speaker": "student",
+    "text": "After seeing examples, I recognised new USB drives!"
+  },
+  {
+    "id": "1.1.9.3",
+    "speaker": "narrator",
+    "text": "The robot used patterns from labelled examples to make predictions. Its computer also calculates quickly. Human understanding is richer than this demonstration. Next, you can try teaching the model yourself."
+  }
+]

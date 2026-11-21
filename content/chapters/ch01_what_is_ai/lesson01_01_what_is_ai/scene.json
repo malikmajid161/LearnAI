@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "1.1",
+  "chapter": 1,
+  "lesson": 1,
+  "introduces": [
+    "ai",
+    "learned_program",
+    "narrow_ai"
+  ],
+  "builds_on": [],
+  "beats": [
+    {
+      "id": "1.1.1",
+      "type": "example",
+      "narration": {
+        "string": "1.1.1.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 15000
+      }
+    },
+    {
+      "id": "1.1.2",
+      "type": "example",
+      "narration": {
+        "string": "1.1.2.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 25000
+      }
+    },
+    {
+      "id": "1.1.3",
+      "type": "example",
+      "narration": {
+        "string": "1.1.3.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 20000
+      }
+    },
+    {
+      "id": "1.1.4",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.4.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 30000
+      }
+    },
+    {
+      "id": "1.1.5",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.5.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 20000
+      }
+    },
+    {
+      "id": "1.1.6",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.6.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 20000
+      }
+    },
+    {
+      "id": "1.1.7",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.7.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 25000
+      }
+    },
+    {
+      "id": "1.1.8",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.8.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 20000
+      }
+    },
+    {
+      "id": "1.1.9",
+      "type": "simple",
+      "narration": {
+        "string": "1.1.9.n"
+      },
+      "animation": {
+        "actions": []
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 15000
+      }
+    }
+  ]
+}

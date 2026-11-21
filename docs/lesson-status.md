@@ -12,7 +12,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | planned | none | |
+| 1.1 | What is AI? | building | builder:majid | Owner-directed human-first USB storyboard; PR #13; review pending |
 | 1.2 | AI versus ordinary software | planned | none | |
 | 2.1 | Types of data | planned | none | |
 | 2.2 | Labels and datasets | planned | none | |
@@ -44,7 +44,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | planned | none | |
+| 1.1 | What is AI? | building | builder:majid | Owner-directed human-first USB storyboard; PR #13; review pending |
 | 1.2 | AI versus ordinary software | planned | none | |
 | 2.1 | Types of data | planned | none | |
 | 2.2 | Labels and datasets | planned | none | |

@@ -1,0 +1,37 @@
+Have you ever seen something for the first time? How do you find out what it is?
+
+I do not know its name.
+
+This is a USB drive. You can store files on it.
+
+This is also a USB drive, and so is this one. Their colour, size and cover can be different.
+
+Now I see! USB drives can look different.
+
+Look at these new objects. What can you recognise?
+
+This looks like a USB drive. This one too! But you have not told me about this object yet.
+
+This is a wireless mouse.
+
+Now let us give the robot's AI some labelled examples of USB drives.
+
+AI can be given many labelled examples. During training, it finds patterns in those examples. This small demonstration compares provided features of the pictures. People understand much more than this simple model does.
+
+Watch the robot test the same objects. Its labels come from comparing their features with its training examples. This model can say Unknown when no example is close enough. Predictions can also be wrong.
+
+Now let us look at calculations.
+
+Two plus three. Both can solve a small problem quickly. These timers show demonstration pacing, not measured thinking speed.
+
+Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five. Follow the child's columns and carries. More steps can take us longer. A computer can perform these arithmetic steps very quickly.
+
+Now find the total of all one hundred numbers.
+
+Both receive the same list. The computer processes the rows quickly while the child works one line at a time. These are simulated demonstration times. Fast arithmetic alone is not AI.
+
+Today we saw recognising objects from examples, and calculating with numbers.
+
+After seeing examples, I recognised new USB drives!
+
+The robot used patterns from labelled examples to make predictions. Its computer also calculates quickly. Human understanding is richer than this demonstration. Next, you can try teaching the model yourself.
