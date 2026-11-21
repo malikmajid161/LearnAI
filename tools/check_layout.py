@@ -21,8 +21,8 @@ codeowners = ROOT / ".github" / "CODEOWNERS"
 owners_text = codeowners.read_text(encoding="utf-8") if codeowners.exists() else ""
 if not codeowners.exists():
     errors.append(".github/CODEOWNERS is missing")
-active = [l for l in owners_text.splitlines() if l.strip() and not l.lstrip().startswith("#")]
-pending = [l.lstrip("# ").strip() for l in owners_text.splitlines() if re.match(r"#\s*/\S+/\s+@", l)]
+active = [line for line in owners_text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+pending = [line.lstrip("# ").strip() for line in owners_text.splitlines() if re.match(r"#\s*/\S+/\s+@", line)]
 
 for m in modules:
     rel = m.relative_to(ROOT).as_posix()
@@ -31,9 +31,9 @@ for m in modules:
         errors.append(f"{rel}: README.md missing")
     elif "**Owner:**" not in readme.read_text(encoding="utf-8"):
         errors.append(f"{rel}: README.md has no '**Owner:**' line")
-    if any(l.split()[0] == f"/{rel}/" for l in active):
+    if any(line.split()[0] == f"/{rel}/" for line in active):
         pass
-    elif any(l.split()[0] == f"/{rel}/" for l in pending):
+    elif any(line.split()[0] == f"/{rel}/" for line in pending):
         warnings.append(f"{rel}: CODEOWNERS line is still commented out (owner handle unknown, D12)")
     else:
         errors.append(f"{rel}: no line for it in .github/CODEOWNERS")
