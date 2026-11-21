@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | spec-draft |
+| Status | spec-approved (by Majid in chat on 2026-11-21; Khuzaima has not read it, see `decisions/2026-11-21-majid-does-both-sides-for-now.md`) |
 | Owner | Both (`contracts/` changes only by a pull request approved by both); Majid approves first, Khuzaima before merge |
-| Lock | planner |
+| Lock | builder:majid |
 | Branch | `build/P1-contracts-01` |
 | Path | `contracts/`, `tools/contracts.py`, `tools/dev.py` (only the `contracts()` function), `.github/workflows/ci.yml` (one added line) |
 | Contracts used | none (this task creates them) |
@@ -207,7 +207,7 @@ TypeScript types and a TypeScript validator (P1-contracts-03); cross-file checks
 
 ## 11. Questions for the owners
 
-Each has a default, so a quick yes keeps things moving.
+**Answered by Majid on 2026-11-21: Q2 to Q6 take the default. Q1 is decided together with the Lesson 1.1 scenes; until then the eight moves stand, and the Builder adds nothing.** The questions stay here as the record.
 
 - **Q1 (Majid): the character moves.** `AGENTS.md` lists eight: `idle`, `listen`, `walk`, `reach`, `pick_up`, `carry`, `place`, `react`. Your lesson-visual notes list others (`look`, `hold`, `present`, `point`, `examine`, `think`). Default: the eight above now; P1-stage-01 proposes any additions, and adding names is an additive change. A lesson that needs `present` or `point` cannot be written until they are added.
 - **Q2 (both): one string id per narration line** instead of one per language (section 2, point 2). Default: one.
