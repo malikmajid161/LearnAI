@@ -23,3 +23,4 @@ One file per decision, named `YYYY-MM-DD-slug.md`, so two entries never collide.
 | 2026-11-21 | `2026-11-21-character-style-d17.md` | unconfirmed (Khuzaima pending) |
 | 2026-11-21 | `2026-11-21-stack-d10.md` | unconfirmed (Khuzaima pending) |
 | 2026-11-21 | `2026-11-21-quiz-gating-d7.md` | unconfirmed (Khuzaima pending) |
+| 2026-11-21 | `2026-11-21-contract-design-p1.md` | unconfirmed (both pending) |
