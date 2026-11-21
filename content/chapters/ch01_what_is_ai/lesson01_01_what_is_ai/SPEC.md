@@ -98,3 +98,11 @@ slot below captions. The shell uses it instead of absolute positioning, so
 speaker/language text cannot overlap completion buttons. The end replay action
 is labelled Watch again; transport Repeat line retains its single-beat meaning.
 Urdu audio is still pending while an actual offline Urdu voice is evaluated.
+## App entry flow - owner feedback
+
+Majid requested the app start before Chapter 1, rather than opening the lesson.
+The desktop entry now opens Home, with the curriculum chapter cards. Chapter 1
+opens an overview, then Lesson 1.1 opens its introduction. Later content is
+explicitly coming soon. Hash routes support reload and browser back. Leaving a
+lesson pauses narration. No account, saved progress or unlock system is claimed.
+This extends the existing apps/desktop scope under the owner's planning delegation.

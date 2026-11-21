@@ -1,0 +1,138 @@
+{
+  "home": {
+    "en": "Home",
+    "ur": "Home"
+  },
+  "course": {
+    "en": "Your AI learning journey",
+    "ur": "AI seekhne ka safar"
+  },
+  "welcome": {
+    "en": "Big ideas. Small steps. Real discoveries.",
+    "ur": "Bari baatein, chhotay qadam, asli tajurbe."
+  },
+  "intro": {
+    "en": "Discover how people learn, explore how AI works, and try things for yourself. Start with Chapter 1.",
+    "ur": "Insaan kaise seekhtay hain aur AI kaise kaam karti hai? Chapter 1 se shuru karein."
+  },
+  "open": {
+    "en": "Explore Chapter 1",
+    "ur": "Chapter 1 dekhein"
+  },
+  "chapters": {
+    "en": "Explore the course",
+    "ur": "Course dekhein"
+  },
+  "available": {
+    "en": "Ready to explore",
+    "ur": "Abhi dekhein"
+  },
+  "soon": {
+    "en": "Coming soon",
+    "ur": "Jald aa raha hai"
+  },
+  "chapter": {
+    "en": "Chapter",
+    "ur": "Chapter"
+  },
+  "back": {
+    "en": "Back to Home",
+    "ur": "Home par wapas"
+  },
+  "chapter_intro": {
+    "en": "Start with a familiar classroom story. See how Ali learns about a new object, then explore how Robo learns from examples.",
+    "ur": "Classroom ki kahani se shuru karein. Pehle Ali ko seekhtay dekhein, phir Robo ko misaalon se seekhte dekhein."
+  },
+  "lesson": {
+    "en": "Lesson",
+    "ur": "Lesson"
+  },
+  "enter": {
+    "en": "Open lesson",
+    "ur": "Lesson kholein"
+  },
+  "lesson_one": {
+    "en": "What is AI?",
+    "ur": "AI kya hai?"
+  },
+  "lesson_two": {
+    "en": "AI versus ordinary software",
+    "ur": "AI aur aam software"
+  },
+  "detail": {
+    "en": "6-minute story + hands-on challenges",
+    "ur": "6 minute ki kahani aur amli challenges"
+  },
+  "watch": {
+    "en": "Watch a story",
+    "ur": "Kahani dekhein"
+  },
+  "try": {
+    "en": "Try real examples",
+    "ur": "Asli misaalein azmayein"
+  },
+  "learn": {
+    "en": "Learn at your pace",
+    "ur": "Apni raftaar se seekhein"
+  },
+  "local": {
+    "en": "Works offline",
+    "ur": "Internet ke baghair"
+  },
+  "c1": {
+    "en": "What is AI?",
+    "ur": "AI kya hai?"
+  },
+  "c2": {
+    "en": "Data: the fuel of AI",
+    "ur": "Data: AI ki bunyaad"
+  },
+  "c3": {
+    "en": "How machines learn",
+    "ur": "Machine kaise seekhti hai"
+  },
+  "c4": {
+    "en": "Training and evaluating models",
+    "ur": "Model ki training aur jaanch"
+  },
+  "c5": {
+    "en": "Neural networks",
+    "ur": "Neural networks"
+  },
+  "c6": {
+    "en": "How computers see",
+    "ur": "Computer kaise dekhta hai"
+  },
+  "c7": {
+    "en": "Build an image classifier",
+    "ur": "Tasveer pehchanne wala model banayein"
+  },
+  "c8": {
+    "en": "Language AI and chatbots",
+    "ur": "Zabaan ki AI aur chatbots"
+  },
+  "c9": {
+    "en": "Generative AI and prompt engineering",
+    "ur": "Generative AI aur prompts"
+  },
+  "c10": {
+    "en": "Responsible AI",
+    "ur": "Zimmedar AI"
+  },
+  "brand": {
+    "en": "LearnAI",
+    "ur": "LearnAI"
+  },
+  "language": {
+    "en": "Language",
+    "ur": "Zabaan"
+  },
+  "english": {
+    "en": "English",
+    "ur": "English"
+  },
+  "roman": {
+    "en": "Roman Urdu",
+    "ur": "Roman Urdu"
+  }
+}

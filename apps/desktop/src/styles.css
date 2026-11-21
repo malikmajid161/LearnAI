@@ -2153,3 +2153,227 @@ footer {
   margin-top: 14px;
   padding-top: 20px;
 }
+.course-main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 48px 32px 70px;
+}
+.course-home-link {
+  color: var(--teal);
+  text-decoration: none;
+  margin-right: auto;
+}
+.course-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 28px;
+  background: #e6ecdf;
+  border: 1px solid #d7e0ce;
+}
+.course-hero h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.12;
+  max-width: 620px;
+  margin: 18px 0;
+  letter-spacing: -1.5px;
+}
+.course-hero p,
+.chapter-intro p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 610px;
+  color: #5b706b;
+}
+.course-hero .primary {
+  margin-top: 26px;
+}
+.course-illustration {
+  position: relative;
+  height: 270px;
+  border-radius: 50% 50% 35% 35%;
+  background: #f8f1db;
+  border: 12px solid #f0e5c5;
+  display: grid;
+  place-items: center;
+}
+.course-illustration svg {
+  width: 85%;
+  height: 85%;
+  transform: rotate(-15deg);
+}
+.discovery-star {
+  position: absolute;
+  font-size: 50px;
+  color: #be8d3a;
+  right: 10px;
+  top: -25px;
+}
+.discovery-question {
+  position: absolute;
+  top: 22px;
+  left: 30px;
+  font-size: 62px;
+  color: var(--teal);
+  font-weight: 700;
+}
+.discovery-caption {
+  position: absolute;
+  right: 25px;
+  bottom: 12px;
+  background: var(--teal);
+  color: #fff9df;
+  font-size: 30px;
+  border-radius: 15px;
+  padding: 10px 20px;
+  transform: rotate(8deg);
+}
+.course-benefits {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 30px 0 42px;
+  flex-wrap: wrap;
+}
+.course-benefits span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.course-benefits b {
+  color: var(--teal);
+  font-size: 25px;
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.chapter-card {
+  position: relative;
+  padding: 26px;
+  background: #f9f8f1;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.chapter-card h3 {
+  margin: 12px 0 24px;
+  max-width: 220px;
+  font-size: 20px;
+}
+.chapter-card small {
+  color: #6b7b72;
+}
+.chapter-card button,
+.chapter-card .coming-soon {
+  margin-top: auto;
+}
+.chapter-number {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: #c6cdbc;
+  font-size: 25px;
+  font-weight: 700;
+}
+.available-chapter {
+  background: var(--paper);
+  border-color: #7fa499;
+  box-shadow: 0 5px 18px #25434a08;
+}
+.coming-soon {
+  display: inline-block;
+  color: #778276;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #eaece2;
+}
+.chapter-intro {
+  padding: 32px 0;
+}
+.chapter-intro h1 {
+  font-size: 44px;
+  margin: 14px 0;
+}
+.chapter-lessons {
+  display: grid;
+  gap: 20px;
+}
+.lesson-card {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  padding: 28px;
+}
+.lesson-card h2 {
+  margin: 8px 0;
+}
+.lesson-card p {
+  margin: 0;
+  color: #6b7b72;
+}
+.lesson-card .primary,
+.lesson-card > .coming-soon {
+  margin-left: auto;
+}
+.lesson-number {
+  border-radius: 16px;
+  background: #e4ebdf;
+  color: var(--teal);
+  padding: 24px;
+  font-size: 25px;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .course-main {
+    padding: 25px 18px;
+  }
+  .course-hero {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+  .course-illustration {
+    height: 200px;
+  }
+  .chapter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lesson-card {
+    flex-wrap: wrap;
+  }
+  .course-shell .topbar {
+    gap: 16px;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 78px;
+    padding: 16px;
+  }
+  .course-shell .offline-badge {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .lesson-number {
+    padding: 16px;
+  }
+  .lesson-card {
+    padding: 20px;
+  }
+  .lesson-card .primary {
+    width: 100%;
+  }
+}

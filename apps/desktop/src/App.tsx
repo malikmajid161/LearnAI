@@ -10,8 +10,11 @@ import type { LabState } from "./lab";
 import { Board } from "./Board";
 import { Explore } from "./Explore";
 import { ThoughtBubble } from "./ThoughtBubble";
+import { CourseHome } from "./CourseHome";
+import { readPage, type Page } from "./navigation";
 import { EverydayControls } from "./EverydayBoard";
 export function App() {
+  const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [, redraw] = useState(0),
     [started, setStarted] = useState(false),
     [exploring, setExploring] = useState(false),
@@ -28,6 +31,24 @@ export function App() {
       runtimeRef.current = null;
     };
   }, []);
+  useEffect(() => {
+    const change = () => {
+      runtimeRef.current?.player.pause();
+      setPage(readPage(window.location.hash));
+    };
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  const navigate = (next: Page) => {
+    runtimeRef.current?.player.pause();
+    window.location.hash =
+      next === "home"
+        ? "/home"
+        : next === "chapter"
+          ? "/chapter/1"
+          : "/lesson/1.1";
+    setPage(next);
+  };
   const runtime = runtimeRef.current;
   const state = runtime?.player.getState(),
     lab = runtime?.lab.snapshot(),
@@ -65,16 +86,23 @@ export function App() {
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
+  if (page !== "lesson") return <CourseHome page={page} navigate={navigate} />;
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="./">
+        <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <span className="brand-icon" aria-hidden="true">
             ✦
           </span>
           {t("app.brand")}
         </a>
-        <span className="topbar-chapter">{t("app.chapter")}</span>
+        <a
+          className="topbar-chapter"
+          href="#/chapter/1"
+          onClick={() => navigate("chapter")}
+        >
+          {t("app.chapter")}
+        </a>
         <span className="offline-badge">
           <i />
           {t("app.available")}

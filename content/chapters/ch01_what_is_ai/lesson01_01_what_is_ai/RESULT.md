@@ -38,7 +38,7 @@ review. Urdu speech remains pending; Roman Urdu captions work. No runtime TTS.
 - Contracts acceptance: 9 passed, 0 failed.
 - Player acceptance: 10 passed, 0 failed (60 regression behaviours).
 - Local schema/assets check: 12 scenes, 69 beats, 74 clips.
-- Workspace typecheck/tests pass; desktop has 19 tests, including all four
+- Workspace typecheck/tests pass; desktop has 20 tests, including all four
   challenges, real 4/5 -> 5/5 scores, three AI demos and speech timing.
 - Full-flow test checks actor separation throughout the simulation.
 - Browser: clear eyes/no bubble overlap, speaker-specific mouth shapes/rest,
@@ -58,3 +58,8 @@ human brain model. Digit sample selection is not a general accuracy estimate.
 Q: Why can a name change the answer? A: The model uses the names on its examples.
 Q: Does matching Robo mean Robo was right? A: No; agreement and correctness differ.
 Q: What drives the lips? A: Actual speech-event timings and audio playback position.
+
+App entry refinement: Home -> Chapter 1 overview -> Lesson 1.1 introduction.
+Only built content opens; later chapters/lesson 1.2 are coming soon. Leaving
+a lesson pauses it. Browser navigation and fresh-root Home were checked.
+Desktop 20/20, typecheck, lesson build, lint and lesson schema check pass.
