@@ -118,8 +118,8 @@
       "ur": "How do we learn?"
     },
     "lesson.subtitle": {
-      "en": "From human understanding to AI predictions",
-      "ur": "From human understanding to AI predictions"
+      "en": "See how Ali learns, then help Robo learn.",
+      "ur": "See how Ali learns, then help Robo learn."
     },
     "speaker.teacher": {
       "en": "Teacher",
@@ -154,20 +154,20 @@
       "ur": "Not learned yet"
     },
     "panel.memory": {
-      "en": "What I have learned",
-      "ur": "What I have learned"
+      "en": "Things Ali has seen",
+      "ur": "Things Ali has seen"
     },
     "panel.training": {
-      "en": "Training examples",
-      "ur": "Training examples"
+      "en": "Things we showed Robo",
+      "ur": "Things we showed Robo"
     },
     "timing.demo": {
       "en": "Demo timing",
       "ur": "Demo timing"
     },
     "timing.note": {
-      "en": "Illustrative pacing, not measured human or computer performance",
-      "ur": "Illustrative pacing, not measured human or computer performance"
+      "en": "These times are chosen for the story. They are not measured thinking speeds.",
+      "ur": "These times are chosen for the story. They are not measured thinking speeds."
     },
     "audio.en": {
       "en": "Offline English voice",
@@ -178,24 +178,824 @@
       "ur": "Urdu voice pending — captions only"
     },
     "control.repeat": {
-      "en": "Watch again",
-      "ur": "Watch again"
+      "en": "Repeat line",
+      "ur": "Repeat line"
     },
     "control.teach": {
-      "en": "Teach AI",
-      "ur": "Teach AI"
+      "en": "Try with Robo",
+      "ur": "Try with Robo"
     },
     "model.note": {
-      "en": "Provided illustration features; not camera recognition",
-      "ur": "Provided illustration features; not camera recognition"
+      "en": "This small model uses supplied details about the drawings. It does not see through a camera.",
+      "ur": "This small model uses supplied details about the drawings. It does not see through a camera."
     },
     "ai.note": {
       "en": "Fast calculation alone is not AI",
       "ur": "Fast calculation alone is not AI"
     },
     "analogy.note": {
-      "en": "Human understanding is richer than this simple comparison",
-      "ur": "Human understanding is richer than this simple comparison"
+      "en": "Robo compares the examples. A person understands much more.",
+      "ur": "Robo compares the examples. A person understands much more."
+    },
+    "1.1.1": {
+      "en": "Have you ever seen something for the first time?",
+      "ur": "Kya aap ne kabhi koi cheez pehli baar dekhi hai?"
+    },
+    "1.1.2": {
+      "en": "How do you find out what it is?",
+      "ur": "Phir aap ko kaise pata chalta hai ke woh kya hai?"
+    },
+    "1.1.3": {
+      "en": "I do not know its name.",
+      "ur": "Mujhe iska naam nahi pata."
+    },
+    "1.1.4": {
+      "en": "This is a USB drive.",
+      "ur": "Yeh USB drive hai."
+    },
+    "1.1.5": {
+      "en": "You can keep your homework files on it.",
+      "ur": "Is mein aap apne homework ki files rakh sakte hain."
+    },
+    "1.1.6": {
+      "en": "This is a USB drive too. And so is this one.",
+      "ur": "Yeh bhi USB drive hai. Aur yeh bhi."
+    },
+    "1.1.7": {
+      "en": "Their colour, size and cover can be different.",
+      "ur": "Inka rang, size aur cover alag ho sakta hai."
+    },
+    "1.1.8": {
+      "en": "Oh, now I understand!",
+      "ur": "Achha, ab samajh aaya!"
+    },
+    "1.1.9": {
+      "en": "USB drives do not all look the same.",
+      "ur": "Har USB drive ek jaisi nahi dikhti."
+    },
+    "1.1.10": {
+      "en": "Now look at these new objects.",
+      "ur": "Ab in nayi cheezon ko dekho."
+    },
+    "1.1.11": {
+      "en": "Which ones have you learned about?",
+      "ur": "In mein se kis cheez ke bare mein tum ne seekha hai?"
+    },
+    "1.1.12": {
+      "en": "This looks like a USB drive.",
+      "ur": "Yeh USB drive lagti hai."
+    },
+    "1.1.13": {
+      "en": "This one too!",
+      "ur": "Yeh bhi!"
+    },
+    "1.1.14": {
+      "en": "But you have not told me about this one yet.",
+      "ur": "Lekin is cheez ke bare mein aap ne abhi nahi bataya."
+    },
+    "1.1.15": {
+      "en": "That is a wireless mouse. It moves the pointer on a computer screen.",
+      "ur": "Yeh wireless mouse hai. Is se computer ki screen par teer ko hilate hain."
+    },
+    "1.1.16": {
+      "en": "Now let us show Robo the USB drives and tell it their name.",
+      "ur": "Ab Robo ko USB drives dikhate hain aur unka naam batate hain."
+    },
+    "1.1.17": {
+      "en": "We show it several examples, with a name for each one.",
+      "ur": "Hum usay kai examples dikhate hain aur har ek ka naam batate hain."
+    },
+    "1.1.18": {
+      "en": "Its AI looks for things those examples have in common.",
+      "ur": "Uska AI dekhta hai ke in examples mein kya kya milta julta hai."
+    },
+    "1.1.19": {
+      "en": "For these drawings, we give it details about the shape and the plug.",
+      "ur": "In tasveeron ke liye hum usay shakal aur plug ki jankari dete hain."
+    },
+    "1.1.20": {
+      "en": "A person understands much more than this small computer model.",
+      "ur": "Insaan is chhote computer model se bohat zyada samajhta hai."
+    },
+    "1.1.21": {
+      "en": "Now let us ask Robo about the same objects.",
+      "ur": "Ab Robo se unhi cheezon ke bare mein poochte hain."
+    },
+    "1.1.22": {
+      "en": "It compares each new object with the examples we showed it.",
+      "ur": "Woh har nayi cheez ko un examples se milata hai jo hum ne dikhaye thay."
+    },
+    "1.1.23": {
+      "en": "If nothing looks similar enough, Robo can say, I do not know yet.",
+      "ur": "Agar koi example kaafi milta julta na ho to Robo keh sakta hai, abhi nahi pata."
+    },
+    "1.1.24": {
+      "en": "It can also make a mistake.",
+      "ur": "Us se ghalti bhi ho sakti hai."
+    },
+    "1.1.25": {
+      "en": "Now let us try some sums.",
+      "ur": "Ab kuch hisaab karte hain."
+    },
+    "1.1.26": {
+      "en": "Two plus three.",
+      "ur": "Do jama teen."
+    },
+    "1.1.27": {
+      "en": "Both can find the answer quickly.",
+      "ur": "Dono iska jawab jaldi de sakte hain."
+    },
+    "1.1.28": {
+      "en": "We chose these times to show the story. They are not real thinking times.",
+      "ur": "Yeh waqt hum ne kahani dikhane ke liye rakhe hain. Yeh sochne ka naapa hua waqt nahi."
+    },
+    "1.1.29": {
+      "en": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five.",
+      "ur": "Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway."
+    },
+    "1.1.30": {
+      "en": "Watch Ali add each column and carry a number to the next one.",
+      "ur": "Dekho, Ali har column ke numbers jorta hai aur carry agle column mein le jata hai."
+    },
+    "1.1.31": {
+      "en": "More steps can take us longer.",
+      "ur": "Zyada steps mein humein zyada waqt lag sakta hai."
+    },
+    "1.1.32": {
+      "en": "A computer can work through these steps very quickly.",
+      "ur": "Computer yeh steps bohat tezi se kar sakta hai."
+    },
+    "1.1.33": {
+      "en": "Now add all one hundred numbers on this sheet.",
+      "ur": "Ab is sheet ke tamam sau numbers ko jama karo."
+    },
+    "1.1.34": {
+      "en": "Ali and Robo get the same sheet.",
+      "ur": "Ali aur Robo ko ek hi sheet milti hai."
+    },
+    "1.1.35": {
+      "en": "Ali adds one line at a time. The computer works through the list quickly.",
+      "ur": "Ali ek ek line ko jama karta hai. Computer list par tezi se kaam karta hai."
+    },
+    "1.1.36": {
+      "en": "Remember, these times are just for this demonstration.",
+      "ur": "Yaad rahe, yeh waqt sirf is demo ko dikhane ke liye hain."
+    },
+    "1.1.37": {
+      "en": "Doing sums quickly does not, by itself, make a computer AI.",
+      "ur": "Sirf tez hisaab karne se computer AI nahi ban jata."
+    },
+    "1.1.38": {
+      "en": "Today we recognised objects, and we worked with numbers.",
+      "ur": "Aaj hum ne cheezen pehchani aur numbers ka hisaab kiya."
+    },
+    "1.1.39": {
+      "en": "After seeing examples, I recognised new USB drives!",
+      "ur": "Examples dekhne ke baad main nayi USB drives bhi pehchan saka!"
+    },
+    "1.1.40": {
+      "en": "Robo used the examples we gave it to make a guess about a new object.",
+      "ur": "Robo ne hamare dikhaye hue examples se nayi cheez ke bare mein andaza lagaya."
+    },
+    "1.1.41": {
+      "en": "Its computer also works with numbers quickly.",
+      "ur": "Uska computer numbers ka hisaab bhi jaldi karta hai."
+    },
+    "1.1.42": {
+      "en": "People understand more than this simple example shows.",
+      "ur": "Insaan is chhoti si misaal se kahin zyada samajhta hai."
+    },
+    "1.1.43": {
+      "en": "Now you can show Robo a new example yourself.",
+      "ur": "Ab aap khud Robo ko ek naya example dikha sakte hain."
+    },
+    "reaction.usb": {
+      "en": "USB drive.",
+      "ur": "USB drive."
+    },
+    "reaction.mouse": {
+      "en": "A mouse.",
+      "ur": "Mouse."
+    },
+    "reaction.unknown": {
+      "en": "I do not know yet.",
+      "ur": "Mujhe abhi nahi pata."
+    },
+    "1.1.44": {
+      "en": "What is this, Robo?",
+      "ur": "Robo, yeh kya hai?"
+    },
+    "1.1.45": {
+      "en": "What is this, Robo?",
+      "ur": "Robo, yeh kya hai?"
+    },
+    "1.1.46": {
+      "en": "What is this, Robo?",
+      "ur": "Robo, yeh kya hai?"
+    },
+    "app.brand": {
+      "en": "LearnAI",
+      "ur": "LearnAI"
+    },
+    "app.chapter": {
+      "en": "CHAPTER 01 / LESSON 01",
+      "ur": "CHAPTER 01 / LESSON 01"
+    },
+    "app.guide": {
+      "en": "GUIDED CLASSROOM",
+      "ur": "GUIDED CLASSROOM"
+    },
+    "app.estimate": {
+      "en": "About 3 minutes · pause anytime",
+      "ur": "About 3 minutes · pause anytime"
+    },
+    "app.start": {
+      "en": "Start the lesson",
+      "ur": "Start the lesson"
+    },
+    "app.intro": {
+      "en": "Ali has never seen a USB drive. Watch him ask about it, look at different USBs, and try to recognise a new one. Then help Robo try the same task.",
+      "ur": "Ali has never seen a USB drive. Watch him ask about it, look at different USBs, and try to recognise a new one. Then help Robo try the same task."
+    },
+    "app.objective": {
+      "en": "Look. Ask. Learn. Recognise.",
+      "ur": "Look. Ask. Learn. Recognise."
+    },
+    "app.available": {
+      "en": "Works offline · English narration",
+      "ur": "Works offline · English narration"
+    },
+    "app.continue": {
+      "en": "Continue lesson",
+      "ur": "Continue lesson"
+    },
+    "app.lesson": {
+      "en": "Lesson",
+      "ur": "Lesson"
+    },
+    "app.explore": {
+      "en": "Try with Robo",
+      "ur": "Try with Robo"
+    },
+    "app.restart": {
+      "en": "Watch from the beginning",
+      "ur": "Watch from the beginning"
+    },
+    "app.scene": {
+      "en": "SCENE",
+      "ur": "SCENE"
+    },
+    "app.of": {
+      "en": "of",
+      "ur": "of"
+    },
+    "app.voice": {
+      "en": "Voice",
+      "ur": "Voice"
+    },
+    "app.voice.on": {
+      "en": "Sound on",
+      "ur": "Sound on"
+    },
+    "app.voice.off": {
+      "en": "Sound off",
+      "ur": "Sound off"
+    },
+    "app.voice.blocked": {
+      "en": "Audio needs a click — resume voice",
+      "ur": "Audio needs a click — resume voice"
+    },
+    "app.voice.error": {
+      "en": "Voice could not load — replay this line",
+      "ur": "Voice could not load — replay this line"
+    },
+    "app.voice.synthetic": {
+      "en": "Installed computer voices · Urdu speech pending",
+      "ur": "Installed computer voices · Urdu speech pending"
+    },
+    "app.motion": {
+      "en": "Reduce motion",
+      "ur": "Reduce motion"
+    },
+    "app.notes": {
+      "en": "Lesson notes",
+      "ur": "Lesson notes"
+    },
+    "app.notes.body": {
+      "en": "A small illustrated model compares two provided features. It does not recognise camera images. Human understanding is richer than this model. All arithmetic is computed; demonstration speeds are illustrative.",
+      "ur": "A small illustrated model compares two provided features. It does not recognise camera images. Human understanding is richer than this model. All arithmetic is computed; demonstration speeds are illustrative."
+    },
+    "app.hint": {
+      "en": "Look at what the child has seen before. Is this a new example of something already learned, or a different object?",
+      "ur": "Look at what the child has seen before. Is this a new example of something already learned, or a different object?"
+    },
+    "app.debug": {
+      "en": "Build diagnostics",
+      "ur": "Build diagnostics"
+    },
+    "app.pending": {
+      "en": "This lesson is still awaiting owner and independent review.",
+      "ur": "This lesson is still awaiting owner and independent review."
+    },
+    "app.done": {
+      "en": "Now show Robo something new.",
+      "ur": "Now show Robo something new."
+    },
+    "app.nextlesson": {
+      "en": "This is a short practice with Robo. The next lesson is not available yet.",
+      "ur": "This is a short practice with Robo. The next lesson is not available yet."
+    },
+    "control.back": {
+      "en": "Back",
+      "ur": "Back"
+    },
+    "control.play": {
+      "en": "Play",
+      "ur": "Play"
+    },
+    "control.pause": {
+      "en": "Pause",
+      "ur": "Pause"
+    },
+    "control.next": {
+      "en": "Next",
+      "ur": "Next"
+    },
+    "control.hint": {
+      "en": "Hint",
+      "ur": "Hint"
+    },
+    "control.retry": {
+      "en": "Try again",
+      "ur": "Try again"
+    },
+    "speed.0.5": {
+      "en": "0.5×",
+      "ur": "0.5×"
+    },
+    "speed.1": {
+      "en": "1×",
+      "ur": "1×"
+    },
+    "speed.1.5": {
+      "en": "1.5×",
+      "ur": "1.5×"
+    },
+    "speed.2": {
+      "en": "2×",
+      "ur": "2×"
+    },
+    "lang.en": {
+      "en": "English",
+      "ur": "English"
+    },
+    "lang.ur": {
+      "en": "Roman Urdu",
+      "ur": "Roman Urdu"
+    },
+    "widget.error": {
+      "en": "The activity needs a retry.",
+      "ur": "The activity needs a retry."
+    },
+    "lesson.done": {
+      "en": "Lesson complete. Try showing Robo something new.",
+      "ur": "Lesson complete. Try showing Robo something new."
+    },
+    "stage.title": {
+      "en": "A classroom with a teacher, a child and a robot",
+      "ur": "A classroom with a teacher, a child and a robot"
+    },
+    "stage.question": {
+      "en": "Have you seen this before?",
+      "ur": "Have you seen this before?"
+    },
+    "stage.use": {
+      "en": "A USB drive holds files, such as your homework.",
+      "ur": "A USB drive holds files, such as your homework."
+    },
+    "stage.variety": {
+      "en": "These look different. All are USB drives.",
+      "ur": "These look different. All are USB drives."
+    },
+    "stage.try": {
+      "en": "Which things does Ali recognise?",
+      "ur": "Which things does Ali recognise?"
+    },
+    "stage.train": {
+      "en": "Show Robo some USB drives",
+      "ur": "Show Robo some USB drives"
+    },
+    "stage.test": {
+      "en": "Now the robot tries",
+      "ur": "Now the robot tries"
+    },
+    "stage.small": {
+      "en": "A small calculation",
+      "ur": "A small calculation"
+    },
+    "stage.columns": {
+      "en": "Follow the columns and carries",
+      "ur": "Follow the columns and carries"
+    },
+    "stage.list": {
+      "en": "The same 100 numbers",
+      "ur": "The same 100 numbers"
+    },
+    "stage.recap": {
+      "en": "Two different abilities",
+      "ur": "Two different abilities"
+    },
+    "stage.pattern": {
+      "en": "Look for similarities",
+      "ur": "Look for similarities"
+    },
+    "stage.examples": {
+      "en": "Learn from examples",
+      "ur": "Learn from examples"
+    },
+    "stage.predictions": {
+      "en": "Try a new object",
+      "ur": "Try a new object"
+    },
+    "stage.arithmetic": {
+      "en": "Fast arithmetic",
+      "ur": "Fast arithmetic"
+    },
+    "stage.notbrain": {
+      "en": "An analogy, not a model of the human brain.",
+      "ur": "An analogy, not a model of the human brain."
+    },
+    "stage.teacher": {
+      "en": "Teacher",
+      "ur": "Teacher"
+    },
+    "stage.student": {
+      "en": "Ali",
+      "ur": "Ali"
+    },
+    "stage.robot": {
+      "en": "Robo",
+      "ur": "Robo"
+    },
+    "stage.provided": {
+      "en": "A small model for these drawings, not a camera",
+      "ur": "A small model for these drawings, not a camera"
+    },
+    "stage.carry": {
+      "en": "Carry",
+      "ur": "Carry"
+    },
+    "stage.current": {
+      "en": "Current column",
+      "ur": "Current column"
+    },
+    "stage.total": {
+      "en": "Total",
+      "ur": "Total"
+    },
+    "stage.waiting": {
+      "en": "Working…",
+      "ur": "Working…"
+    },
+    "stage.finished": {
+      "en": "Finished",
+      "ur": "Finished"
+    },
+    "stage.rows": {
+      "en": "Rows processed",
+      "ur": "Rows processed"
+    },
+    "stage.usb": {
+      "en": "USB drive",
+      "ur": "USB drive"
+    },
+    "stage.metal": {
+      "en": "Metal USB",
+      "ur": "Metal USB"
+    },
+    "stage.plastic": {
+      "en": "Plastic USB",
+      "ur": "Plastic USB"
+    },
+    "stage.swivel": {
+      "en": "Swivel USB",
+      "ur": "Swivel USB"
+    },
+    "stage.mouse": {
+      "en": "Wireless mouse",
+      "ur": "Wireless mouse"
+    },
+    "stage.newa": {
+      "en": "Metal USB",
+      "ur": "Metal USB"
+    },
+    "stage.newb": {
+      "en": "Plastic USB",
+      "ur": "Plastic USB"
+    },
+    "panel.human": {
+      "en": "FIRST, WATCH ALI",
+      "ur": "FIRST, WATCH ALI"
+    },
+    "panel.ai": {
+      "en": "NOW, HELP ROBO",
+      "ur": "NOW, HELP ROBO"
+    },
+    "panel.calc": {
+      "en": "WORKING WITH NUMBERS",
+      "ur": "WORKING WITH NUMBERS"
+    },
+    "panel.connect": {
+      "en": "WHAT DID WE SEE?",
+      "ur": "WHAT DID WE SEE?"
+    },
+    "panel.human.title": {
+      "en": "Look. Ask. Find out.",
+      "ur": "Look. Ask. Find out."
+    },
+    "panel.human.body": {
+      "en": "Ali looks at the object. The teacher tells him its name and what it is used for. Then Ali looks at more examples.",
+      "ur": "Ali looks at the object. The teacher tells him its name and what it is used for. Then Ali looks at more examples."
+    },
+    "panel.memory.empty": {
+      "en": "Ali is still finding out what this is.",
+      "ur": "Ali is still finding out what this is."
+    },
+    "panel.human.note": {
+      "en": "The thought bubble shows what Ali remembers. It is a simple illustration.",
+      "ur": "The thought bubble shows what Ali remembers. It is a simple illustration."
+    },
+    "panel.ai.title": {
+      "en": "Show it. Name it. Try again.",
+      "ur": "Show it. Name it. Try again."
+    },
+    "panel.ai.body": {
+      "en": "We show Robo different USB drives and tell it their name. Then we ask it about a new object.",
+      "ur": "We show Robo different USB drives and tell it their name. Then we ask it about a new object."
+    },
+    "panel.ai.empty": {
+      "en": "Robo has not seen any examples yet.",
+      "ur": "Robo has not seen any examples yet."
+    },
+    "panel.calc.title": {
+      "en": "One step at a time.",
+      "ur": "One step at a time."
+    },
+    "panel.calc.body": {
+      "en": "Ali writes each step. The computer works through the same sums much faster in this demonstration.",
+      "ur": "Ali writes each step. The computer works through the same sums much faster in this demonstration."
+    },
+    "panel.calc.note": {
+      "en": "Doing sums quickly does not, by itself, make a computer AI.",
+      "ur": "Doing sums quickly does not, by itself, make a computer AI."
+    },
+    "panel.connect.title": {
+      "en": "Examples help us recognise things.",
+      "ur": "Examples help us recognise things."
+    },
+    "panel.connect.body": {
+      "en": "Ali learned about USB drives. Robo used the examples we gave it. Both did sums too, but doing sums quickly is a different ability.",
+      "ur": "Ali learned about USB drives. Robo used the examples we gave it. Both did sums too, but doing sums quickly is a different ability."
+    },
+    "panel.handoff": {
+      "en": "WHAT IF YOU CHANGE THE EXAMPLES?",
+      "ur": "WHAT IF YOU CHANGE THE EXAMPLES?"
+    },
+    "lab.title": {
+      "en": "Can you help Robo recognise a mouse?",
+      "ur": "Can you help Robo recognise a mouse?"
+    },
+    "lab.description": {
+      "en": "Robo has seen USB drives. Choose an object and ask Robo what it is.",
+      "ur": "Robo has seen USB drives. Choose an object and ask Robo what it is."
+    },
+    "lab.query": {
+      "en": "Choose a test object",
+      "ur": "Choose a test object"
+    },
+    "lab.test": {
+      "en": "Ask Robo",
+      "ur": "Ask Robo"
+    },
+    "lab.teach": {
+      "en": "Teach this example",
+      "ur": "Teach this example"
+    },
+    "lab.label": {
+      "en": "Training label",
+      "ur": "Training label"
+    },
+    "lab.guess": {
+      "en": "Your prediction first",
+      "ur": "Your prediction first"
+    },
+    "lab.guess.prompt": {
+      "en": "Choose your prediction",
+      "ur": "Choose your prediction"
+    },
+    "lab.result": {
+      "en": "ROBO’S ANSWER",
+      "ur": "ROBO’S ANSWER"
+    },
+    "lab.distance": {
+      "en": "Nearest distance",
+      "ur": "Nearest distance"
+    },
+    "lab.radius": {
+      "en": "Rejection radius",
+      "ur": "Rejection radius"
+    },
+    "lab.none": {
+      "en": "Choose your answer, then ask Robo.",
+      "ur": "Choose your answer, then ask Robo."
+    },
+    "lab.clear": {
+      "en": "Remove all examples",
+      "ur": "Remove all examples"
+    },
+    "lab.remove": {
+      "en": "Remove",
+      "ur": "Remove"
+    },
+    "lab.training": {
+      "en": "Training examples",
+      "ur": "Training examples"
+    },
+    "lab.add.defaults": {
+      "en": "Add the three USB examples",
+      "ur": "Add the three USB examples"
+    },
+    "lab.custom": {
+      "en": "Change the provided features",
+      "ur": "Change the provided features"
+    },
+    "lab.shape": {
+      "en": "Elongation",
+      "ur": "Elongation"
+    },
+    "lab.connector": {
+      "en": "Connector feature",
+      "ur": "Connector feature"
+    },
+    "lab.explain": {
+      "en": "The closest example supplies its label. If distance exceeds 0.26, this model returns Unknown. Distance is not a probability.",
+      "ur": "The closest example supplies its label. If distance exceeds 0.26, this model returns Unknown. Distance is not a probability."
+    },
+    "lab.match": {
+      "en": "That is what Robo said too.",
+      "ur": "That is what Robo said too."
+    },
+    "lab.mismatch": {
+      "en": "Robo gave a different answer. Look at the things it has seen.",
+      "ur": "Robo gave a different answer. Look at the things it has seen."
+    },
+    "lab.task": {
+      "en": "Try two experiments: teach the mouse, then deliberately give a USB the wrong label. Test after each change.",
+      "ur": "Try two experiments: teach the mouse, then deliberately give a USB the wrong label. Test after each change."
+    },
+    "lab.empty": {
+      "en": "No examples. This model must return Unknown.",
+      "ur": "No examples. This model must return Unknown."
+    },
+    "lab.relabel": {
+      "en": "Change label",
+      "ur": "Change label"
+    },
+    "lab.nearest": {
+      "en": "Nearest example",
+      "ur": "Nearest example"
+    },
+    "lab.changed": {
+      "en": "Evidence changed — run again.",
+      "ur": "Evidence changed — run again."
+    },
+    "lab.unknown": {
+      "en": "I do not know yet",
+      "ur": "I do not know yet"
+    },
+    "scene.1": {
+      "en": "An unfamiliar object",
+      "ur": "An unfamiliar object"
+    },
+    "scene.2": {
+      "en": "Different examples",
+      "ur": "Different examples"
+    },
+    "scene.3": {
+      "en": "The child tries",
+      "ur": "The child tries"
+    },
+    "scene.4": {
+      "en": "Teaching the robot",
+      "ur": "Teaching the robot"
+    },
+    "scene.5": {
+      "en": "The robot tries",
+      "ur": "The robot tries"
+    },
+    "scene.6": {
+      "en": "A small calculation",
+      "ur": "A small calculation"
+    },
+    "scene.7": {
+      "en": "More steps",
+      "ur": "More steps"
+    },
+    "scene.8": {
+      "en": "One hundred numbers",
+      "ur": "One hundred numbers"
+    },
+    "scene.9": {
+      "en": "Connecting the ideas",
+      "ur": "Connecting the ideas"
+    },
+    "lab.step.one": {
+      "en": "1 · Things Robo has seen",
+      "ur": "1 · Things Robo has seen"
+    },
+    "lab.step.two": {
+      "en": "2 · Choose an object",
+      "ur": "2 · Choose an object"
+    },
+    "lab.step.three": {
+      "en": "3 · What do you think Robo will say?",
+      "ur": "3 · What do you think Robo will say?"
+    },
+    "lab.teach.mouse": {
+      "en": "Show Robo: this is a mouse",
+      "ur": "Show Robo: this is a mouse"
+    },
+    "lab.teach.usb": {
+      "en": "Show Robo: this is a USB drive",
+      "ur": "Show Robo: this is a USB drive"
+    },
+    "lab.afterteach": {
+      "en": "Robo has seen your example. Ask it again.",
+      "ur": "Robo has seen your example. Ask it again."
+    },
+    "lab.why.unknown": {
+      "en": "Robo has not seen a similar example yet. You can show it one.",
+      "ur": "Robo has not seen a similar example yet. You can show it one."
+    },
+    "lab.why.usb": {
+      "en": "This object is similar to the USB examples Robo has seen.",
+      "ur": "This object is similar to the USB examples Robo has seen."
+    },
+    "lab.why.mouse": {
+      "en": "You showed Robo a mouse. Now it can compare this object with that example.",
+      "ur": "You showed Robo a mouse. Now it can compare this object with that example."
+    },
+    "lab.again": {
+      "en": "Start this practice again",
+      "ur": "Start this practice again"
+    },
+    "lab.finish": {
+      "en": "You helped Robo learn a new example.",
+      "ur": "You helped Robo learn a new example."
+    },
+    "lab.noexamples": {
+      "en": "Robo has not seen anything yet. Show it an example first.",
+      "ur": "Robo has not seen anything yet. Show it an example first."
+    },
+    "lab.teacher.note": {
+      "en": "Robo uses details we give it about these drawings. People understand much more than this small computer model.",
+      "ur": "Robo uses details we give it about these drawings. People understand much more than this small computer model."
+    },
+    "lab.step.note": {
+      "en": "You can try a different object as many times as you like.",
+      "ur": "You can try a different object as many times as you like."
+    },
+    "lab.known.usb": {
+      "en": "USB drive",
+      "ur": "USB drive"
+    },
+    "lab.known.mouse": {
+      "en": "Mouse",
+      "ur": "Mouse"
+    },
+    "app.explore.locked": {
+      "en": "Watch the story first, then try with Robo.",
+      "ur": "Watch the story first, then try with Robo."
+    },
+    "lab.material.metal": {
+      "en": "Silver metal body",
+      "ur": "Silver metal body"
+    },
+    "lab.material.plastic": {
+      "en": "Rounded plastic body",
+      "ur": "Rounded plastic body"
+    },
+    "lab.material.mouse": {
+      "en": "Scroll wheel and buttons",
+      "ur": "Scroll wheel and buttons"
+    },
+    "lab.ready": {
+      "en": "Robo is ready",
+      "ur": "Robo is ready"
+    },
+    "lab.learned": {
+      "en": "New example added",
+      "ur": "New example added"
     }
   }
 }

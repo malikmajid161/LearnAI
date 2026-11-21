@@ -1,37 +1,97 @@
-Kabhi aap ne koi cheez pehli baar dekhi hai? Us waqt kaise pata chalta hai ke woh kya hai?
+Kya aap ne kabhi koi cheez pehli baar dekhi hai?
+
+Phir aap ko kaise pata chalta hai ke woh kya hai?
 
 Mujhe iska naam nahi pata.
 
-Yeh USB drive hai. Is mein files rakh sakte hain.
+Yeh USB drive hai.
 
-Yeh bhi USB drive hai, aur yeh bhi. Inka rang, size aur cover alag ho sakta hai.
+Is mein aap apne homework ki files rakh sakte hain.
 
-Achha! USB drives alag alag dikh sakti hain.
+Yeh bhi USB drive hai. Aur yeh bhi.
 
-Ab in nayi cheezon ko dekho. Tum kya pehchan sakte ho?
+Inka rang, size aur cover alag ho sakta hai.
 
-Yeh USB drive lagti hai. Yeh bhi! Lekin is cheez ke bare mein aap ne abhi nahi bataya.
+Achha, ab samajh aaya!
 
-Yeh wireless mouse hai.
+Har USB drive ek jaisi nahi dikhti.
 
-Ab robot ke AI ko bhi USB drives ke labelled examples dete hain.
+Ab in nayi cheezon ko dekho.
 
-AI ko bohat se labelled examples diye ja sakte hain. Training ke dauran woh in mein patterns dhoondta hai. Yeh chhota model tasveeron ke diye hue features compare karta hai. Insaan ki samajh is model se kahin zyada wasee hai.
+In mein se kis cheez ke bare mein tum ne seekha hai?
 
-Robot isi tray ki cheezon ko training examples se compare karta hai. Yeh model qareeb example na milne par Unknown keh sakta hai. Prediction ghalat bhi ho sakti hai.
+Yeh USB drive lagti hai.
 
-Ab dekhte hain calculations mein kya hota hai.
+Yeh bhi!
 
-Do jama teen. Chhota sawal dono jaldi kar lete hain. Yeh timers sirf demo ki raftaar dikhate hain, sochne ki naapi hui raftaar nahi.
+Lekin is cheez ke bare mein aap ne abhi nahi bataya.
 
-Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway. Bachche ke columns aur carry ko dekhein. Zyada steps mein humein zyada waqt lag sakta hai. Computer hisaab ke yeh steps bohat tezi se kar sakta hai.
+Yeh wireless mouse hai. Is se computer ki screen par teer ko hilate hain.
 
-Ab in tamam sau numbers ka total nikalo.
+Ab Robo ko USB drives dikhate hain aur unka naam batate hain.
 
-Dono ko ek hi list milti hai. Computer rows tezi se process karta hai aur bachcha ek ek line par kaam karta hai. Yeh demo ke simulated times hain. Sirf tez hisaab karna AI nahi.
+Hum usay kai examples dikhate hain aur har ek ka naam batate hain.
 
-Aaj humne examples se cheezen pehchanna aur numbers ka hisaab karna dekha.
+Uska AI dekhta hai ke in examples mein kya kya milta julta hai.
 
-Examples dekh kar main nayi USB drives bhi pehchan saka!
+In tasveeron ke liye hum usay shakal aur plug ki jankari dete hain.
 
-Robot ne labelled examples ke patterns se prediction ki. Uska computer hisaab bhi tezi se karta hai. Insaan ki samajh is demo se zyada wasee hai. Ab aap khud model ko examples de kar dekh sakte hain.
+Insaan is chhote computer model se bohat zyada samajhta hai.
+
+Ab Robo se unhi cheezon ke bare mein poochte hain.
+
+Woh har nayi cheez ko un examples se milata hai jo hum ne dikhaye thay.
+
+Agar koi example kaafi milta julta na ho to Robo keh sakta hai, abhi nahi pata.
+
+Us se ghalti bhi ho sakti hai.
+
+Ab kuch hisaab karte hain.
+
+Do jama teen.
+
+Dono iska jawab jaldi de sakte hain.
+
+Yeh waqt hum ne kahani dikhane ke liye rakhe hain. Yeh sochne ka naapa hua waqt nahi.
+
+Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway.
+
+Dekho, Ali har column ke numbers jorta hai aur carry agle column mein le jata hai.
+
+Zyada steps mein humein zyada waqt lag sakta hai.
+
+Computer yeh steps bohat tezi se kar sakta hai.
+
+Ab is sheet ke tamam sau numbers ko jama karo.
+
+Ali aur Robo ko ek hi sheet milti hai.
+
+Ali ek ek line ko jama karta hai. Computer list par tezi se kaam karta hai.
+
+Yaad rahe, yeh waqt sirf is demo ko dikhane ke liye hain.
+
+Sirf tez hisaab karne se computer AI nahi ban jata.
+
+Aaj hum ne cheezen pehchani aur numbers ka hisaab kiya.
+
+Examples dekhne ke baad main nayi USB drives bhi pehchan saka!
+
+Robo ne hamare dikhaye hue examples se nayi cheez ke bare mein andaza lagaya.
+
+Uska computer numbers ka hisaab bhi jaldi karta hai.
+
+Insaan is chhoti si misaal se kahin zyada samajhta hai.
+
+Ab aap khud Robo ko ek naya example dikha sakte hain.
+
+USB drive.
+
+Mouse.
+
+Mujhe abhi nahi pata.
+
+Robo, yeh kya hai?
+
+Robo, yeh kya hai?
+
+Robo, yeh kya hai?

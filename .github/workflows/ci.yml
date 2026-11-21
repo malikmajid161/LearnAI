@@ -27,6 +27,8 @@ jobs:
       - run: python tools/dev.py lint
       - run: python tools/dev.py typecheck
       - run: python tools/dev.py test
+      - run: python apps/desktop/scripts/check_lesson.py
+      - run: python tools/dev.py lesson-build
       - run: python tests/acceptance/P0-02/check_p0_02.py
       - run: python tests/acceptance/P1-contracts-01/check_p1_contracts_01.py
       - run: python tests/acceptance/P1-player-01/check_p1_player_01.py

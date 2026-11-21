@@ -1,28 +1,32 @@
 # Lesson 1.1 storyboard
 
-Owner brief: [BRIEF.md](BRIEF.md). Human learning comes first.
+Source: BRIEF.md. Owner refinements are recorded in SPEC.md and the decision log.
+Human learning comes first: Ali observes, asks, learns a name/use, sees different
+USBs, tries new USBs, and asks about an unfamiliar mouse before Robo is taught.
 
-Target guided runtime: 190 seconds; actual voice/movement pacing pending.
-
-| Scene | Target | Visible teaching purpose |
+| Scene | Visible action | Scheduled seconds at 1x |
 |---|---|---|
-| 1 | 0-15s | An unfamiliar object |
-| 2 | 15-40s | Different examples |
-| 3 | 40-60s | The child tries |
-| 4 | 60-90s | Teaching the robot |
-| 5 | 90-110s | The robot tries |
-| 6 | 110-130s | A small calculation |
-| 7 | 130-155s | More calculation steps |
-| 8 | 155-175s | One hundred numbers |
-| 9 | 175-190s | Connecting the ideas |
+| 1 | Teacher picks up a metal USB; Ali asks; name and homework use explained | 15.53 |
+| 2 | Metal, plastic and swivel examples; handling, hand-over and memory cards | 26.32 |
+| 3 | Ali handles new USBs and asks about a mouse; new memory card | 21.14 |
+| 4 | Robo enters; three named USB examples added to the real model | 24.63 |
+| 5 | Robo walks to each object; computed labels select spoken reactions | 29.71 |
+| 6 | Both solve the small sum; demo timers stop on answer actions | 14.81 |
+| 7 | Ali writes column steps with a pencil; carries and answer computed | 18.47 |
+| 8 | Same 100-number list; actual row values, counters and running sums | 23.53 |
+| 9 | Connect examples and recognition, distinguish speed, offer practice | 18.32 |
 
-Scenes 1-3 must complete before robot training. Preserve the child asking about
-the mouse. Do not portray the child as a classifier or the AI as a human brain.
+Scheduled guide: approximately 192.45 seconds, excluding user pauses and practice.
+Audio durations come from the generated source clips, with an 80ms scheduling
+allowance. Rendering/frame boundaries may add a small difference. Dialogue is
+not truncated to match the original estimated timestamps.
 
-Dialogue cues and speakers are keyed in storyboard.json. Robot predictions must
-be added as computed reactions, not prerecorded answers. Calculation results
-are computed; demo timers are illustrative and stop when answer actions occur.
+Scenes are split into 44 short caption/audio beats. The robot's spoken answer is
+selected from a real computed outcome. No desired answer is stored in its action.
+Human responses and comparative speed are explicitly illustrative, not measured
+human cognition. A thought bubble illustrates remembering; it is not a brain model.
 
-Implementation status: storyboard only; empty action lists in scene.json are
-scaffolding and do not represent completed animation. English cue recordings
-will use an installed voice. Urdu speech remains pending.
+The end practice is picture choice -> guess -> Ask Robo -> show one named example
+-> ask again. No graph, sliders or model-distance settings appear. The two USB
+choices have visibly different silver metal and rounded plastic bodies. English
+audio is bundled; Urdu audio remains pending with Roman Urdu captions available.

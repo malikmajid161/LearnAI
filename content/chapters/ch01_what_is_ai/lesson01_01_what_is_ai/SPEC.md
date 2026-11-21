@@ -1,6 +1,6 @@
 # Lesson 1.1: human learning, then AI
 
-Status: building under explicit owner direction; independent review pending
+Status: built under explicit owner direction; independent review pending
 Lock: builder:majid
 Branch: build/L1.1
 Dependency: PR #11; no automatic merge
@@ -66,8 +66,10 @@ A small nearest-example recognizer compares provided normalized illustration
 features with labelled examples and rejects distant queries. Disclose provided
 features rather than camera recognition. Inputs contain features and training
 labels, never test object names or answer keys. Guided and student teach/test
-operations call the same functions. The optional Teach AI panel supports changing
-examples/labels and testing again; changed evidence can change the prediction.
+operations call the same functions. Owner feedback simplified the end practice: picture choice, a prediction, Ask
+Robo, Show Robo one named example, then Ask again. No feature sliders, graph,
+distance readout or label-edit form appears in the first lesson. Practice opens
+after the guided story. Changed examples can change the actual prediction.
 Arithmetic uses integer addition and an actual column-addition algorithm. Demo
 pacing is configurable independently of answers. No fixed predictions or totals
 are stored as animation results.
@@ -94,3 +96,28 @@ lesson including English audio, repeat, caption language and changed examples.
 Self-authored tests do not substitute for independent review. Native Urdu review,
 owner manual review, independent review and i3/4GB Windows 10 testing remain
 pending. Implementation is not complete merely because this storyboard exists.
+
+
+## Owner refinements during implementation
+
+Majid requested more natural character appearance, everyday wording throughout,
+and a much easier first-lesson practice. Teacher/child proportions, faces, hands,
+clothes and gait were revised. Dialogue and captions use concrete USB, homework,
+mouse and school examples. Numeric model internals stay outside the student flow.
+These are owner directions, not independent approval or a finalized lesson.
+
+## Commands
+
+- python apps/desktop/scripts/check_lesson.py
+- python tools/dev.py lint
+- python tools/dev.py typecheck
+- python tools/dev.py test
+- python tools/dev.py lesson-build
+- python tests/acceptance/P0-02/check_p0_02.py
+- python tests/acceptance/P1-contracts-01/check_p1_contracts_01.py
+- python tests/acceptance/P1-player-01/check_p1_player_01.py
+- python tools/dev.py lesson (local development on port 4330)
+
+Dependencies reuse the existing exact React 19.3.1, React type definitions
+19.3.0, Vite 8.3.8, React plugin 6.3.0 and jsdom 31.0.1 pins. Local workspace
+packages use version 0.1.0. No runtime model/speech service dependency is added.

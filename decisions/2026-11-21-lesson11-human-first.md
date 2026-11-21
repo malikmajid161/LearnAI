@@ -18,3 +18,13 @@ This does not approve a subscription or any paid purchase.
 Majid previously authorised doing both members' work for now; outstanding
 independent review and Khuzaima approval debt remain recorded, not waived.
 No automatic merge or finalized status is authorised by this direction.
+## Further owner refinements
+
+Majid asked for more natural character appearance and everyday words, and said
+that the first Teach AI screen was too hard. Its graph, sliders, distance readout
+and label-editing form were removed. End practice now uses picture choice,
+learner guess, Ask Robo, and one named example. It opens after the guided story.
+Majid also requested clearly different metal and plastic USBs and a cleaner
+practice design. Their illustrations, material captions and card layout were
+updated together. These requests extend the confirmed implementation direction;
+manual/independent review and approval debt remain pending.

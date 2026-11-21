@@ -51,6 +51,8 @@ export interface WidgetHost {
   mount(request: WidgetRequest): WidgetHandle;
 }
 export interface AudioPort {
+  /** Optional local reaction clips, selected only after a computed widget result. */
+  playReaction?(stringId: string, lang: Language): number | null;
   play(beatId: string, lang: Language): void;
   pause(): void;
   resume(): void;

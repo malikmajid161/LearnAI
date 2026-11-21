@@ -1,97 +1,345 @@
 [
   {
-    "id": "1.1.1.1",
+    "id": "1.1.1",
     "speaker": "teacher",
-    "text": "Have you ever seen something for the first time? How do you find out what it is?"
+    "text": "Have you ever seen something for the first time?",
+    "scene": 1,
+    "source_cue": "1.1.1.1"
   },
   {
-    "id": "1.1.1.2",
+    "id": "1.1.2",
+    "speaker": "teacher",
+    "text": "How do you find out what it is?",
+    "scene": 1,
+    "source_cue": "1.1.1.1"
+  },
+  {
+    "id": "1.1.3",
     "speaker": "student",
-    "text": "I do not know its name."
+    "text": "I do not know its name.",
+    "scene": 1,
+    "source_cue": "1.1.1.2"
   },
   {
-    "id": "1.1.1.3",
+    "id": "1.1.4",
     "speaker": "teacher",
-    "text": "This is a USB drive. You can store files on it."
+    "text": "This is a USB drive.",
+    "scene": 1,
+    "source_cue": "1.1.1.3"
   },
   {
-    "id": "1.1.2.1",
+    "id": "1.1.5",
     "speaker": "teacher",
-    "text": "This is also a USB drive, and so is this one. Their colour, size and cover can be different."
+    "text": "You can keep your homework files on it.",
+    "scene": 1,
+    "source_cue": "1.1.1.3"
   },
   {
-    "id": "1.1.2.2",
+    "id": "1.1.6",
+    "speaker": "teacher",
+    "text": "This is a USB drive too. And so is this one.",
+    "scene": 2,
+    "source_cue": "1.1.2.1"
+  },
+  {
+    "id": "1.1.7",
+    "speaker": "teacher",
+    "text": "Their colour, size and cover can be different.",
+    "scene": 2,
+    "source_cue": "1.1.2.1"
+  },
+  {
+    "id": "1.1.8",
     "speaker": "student",
-    "text": "Now I see! USB drives can look different."
+    "text": "Oh, now I understand!",
+    "scene": 2,
+    "source_cue": "1.1.2.2"
   },
   {
-    "id": "1.1.3.1",
-    "speaker": "teacher",
-    "text": "Look at these new objects. What can you recognise?"
-  },
-  {
-    "id": "1.1.3.2",
+    "id": "1.1.9",
     "speaker": "student",
-    "text": "This looks like a USB drive. This one too! But you have not told me about this object yet."
+    "text": "USB drives do not all look the same.",
+    "scene": 2,
+    "source_cue": "1.1.2.2"
   },
   {
-    "id": "1.1.3.3",
+    "id": "1.1.10",
     "speaker": "teacher",
-    "text": "This is a wireless mouse."
+    "text": "Now look at these new objects.",
+    "scene": 3,
+    "source_cue": "1.1.3.1"
   },
   {
-    "id": "1.1.4.1",
+    "id": "1.1.11",
     "speaker": "teacher",
-    "text": "Now let us give the robot's AI some labelled examples of USB drives."
+    "text": "Which ones have you learned about?",
+    "scene": 3,
+    "source_cue": "1.1.3.1"
   },
   {
-    "id": "1.1.4.2",
-    "speaker": "narrator",
-    "text": "AI can be given many labelled examples. During training, it finds patterns in those examples. This small demonstration compares provided features of the pictures. People understand much more than this simple model does."
-  },
-  {
-    "id": "1.1.5.1",
-    "speaker": "narrator",
-    "text": "Watch the robot test the same objects. Its labels come from comparing their features with its training examples. This model can say Unknown when no example is close enough. Predictions can also be wrong."
-  },
-  {
-    "id": "1.1.6.1",
-    "speaker": "teacher",
-    "text": "Now let us look at calculations."
-  },
-  {
-    "id": "1.1.6.2",
-    "speaker": "narrator",
-    "text": "Two plus three. Both can solve a small problem quickly. These timers show demonstration pacing, not measured thinking speed."
-  },
-  {
-    "id": "1.1.7.1",
-    "speaker": "narrator",
-    "text": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five. Follow the child's columns and carries. More steps can take us longer. A computer can perform these arithmetic steps very quickly."
-  },
-  {
-    "id": "1.1.8.1",
-    "speaker": "teacher",
-    "text": "Now find the total of all one hundred numbers."
-  },
-  {
-    "id": "1.1.8.2",
-    "speaker": "narrator",
-    "text": "Both receive the same list. The computer processes the rows quickly while the child works one line at a time. These are simulated demonstration times. Fast arithmetic alone is not AI."
-  },
-  {
-    "id": "1.1.9.1",
-    "speaker": "teacher",
-    "text": "Today we saw recognising objects from examples, and calculating with numbers."
-  },
-  {
-    "id": "1.1.9.2",
+    "id": "1.1.12",
     "speaker": "student",
-    "text": "After seeing examples, I recognised new USB drives!"
+    "text": "This looks like a USB drive.",
+    "scene": 3,
+    "source_cue": "1.1.3.2"
   },
   {
-    "id": "1.1.9.3",
+    "id": "1.1.13",
+    "speaker": "student",
+    "text": "This one too!",
+    "scene": 3,
+    "source_cue": "1.1.3.2"
+  },
+  {
+    "id": "1.1.14",
+    "speaker": "student",
+    "text": "But you have not told me about this one yet.",
+    "scene": 3,
+    "source_cue": "1.1.3.2"
+  },
+  {
+    "id": "1.1.15",
+    "speaker": "teacher",
+    "text": "That is a wireless mouse. It moves the pointer on a computer screen.",
+    "scene": 3,
+    "source_cue": "1.1.3.3"
+  },
+  {
+    "id": "1.1.16",
+    "speaker": "teacher",
+    "text": "Now let us show Robo the USB drives and tell it their name.",
+    "scene": 4,
+    "source_cue": "1.1.4.1"
+  },
+  {
+    "id": "1.1.17",
     "speaker": "narrator",
-    "text": "The robot used patterns from labelled examples to make predictions. Its computer also calculates quickly. Human understanding is richer than this demonstration. Next, you can try teaching the model yourself."
+    "text": "We show it several examples, with a name for each one.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.18",
+    "speaker": "narrator",
+    "text": "Its AI looks for things those examples have in common.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.19",
+    "speaker": "narrator",
+    "text": "For these drawings, we give it details about the shape and the plug.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.20",
+    "speaker": "narrator",
+    "text": "A person understands much more than this small computer model.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.21",
+    "speaker": "narrator",
+    "text": "Now let us ask Robo about the same objects.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.22",
+    "speaker": "narrator",
+    "text": "It compares each new object with the examples we showed it.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.23",
+    "speaker": "narrator",
+    "text": "If nothing looks similar enough, Robo can say, I do not know yet.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.24",
+    "speaker": "narrator",
+    "text": "It can also make a mistake.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.25",
+    "speaker": "teacher",
+    "text": "Now let us try some sums.",
+    "scene": 6,
+    "source_cue": "1.1.6.1"
+  },
+  {
+    "id": "1.1.26",
+    "speaker": "narrator",
+    "text": "Two plus three.",
+    "scene": 6,
+    "source_cue": "1.1.6.2"
+  },
+  {
+    "id": "1.1.27",
+    "speaker": "narrator",
+    "text": "Both can find the answer quickly.",
+    "scene": 6,
+    "source_cue": "1.1.6.2"
+  },
+  {
+    "id": "1.1.28",
+    "speaker": "narrator",
+    "text": "We chose these times to show the story. They are not real thinking times.",
+    "scene": 6,
+    "source_cue": "1.1.6.2"
+  },
+  {
+    "id": "1.1.29",
+    "speaker": "narrator",
+    "text": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five.",
+    "scene": 7,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.30",
+    "speaker": "narrator",
+    "text": "Watch Ali add each column and carry a number to the next one.",
+    "scene": 7,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.31",
+    "speaker": "narrator",
+    "text": "More steps can take us longer.",
+    "scene": 7,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.32",
+    "speaker": "narrator",
+    "text": "A computer can work through these steps very quickly.",
+    "scene": 7,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.33",
+    "speaker": "teacher",
+    "text": "Now add all one hundred numbers on this sheet.",
+    "scene": 8,
+    "source_cue": "1.1.8.1"
+  },
+  {
+    "id": "1.1.34",
+    "speaker": "narrator",
+    "text": "Ali and Robo get the same sheet.",
+    "scene": 8,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.35",
+    "speaker": "narrator",
+    "text": "Ali adds one line at a time. The computer works through the list quickly.",
+    "scene": 8,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.36",
+    "speaker": "narrator",
+    "text": "Remember, these times are just for this demonstration.",
+    "scene": 8,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.37",
+    "speaker": "narrator",
+    "text": "Doing sums quickly does not, by itself, make a computer AI.",
+    "scene": 8,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.38",
+    "speaker": "teacher",
+    "text": "Today we recognised objects, and we worked with numbers.",
+    "scene": 9,
+    "source_cue": "1.1.9.1"
+  },
+  {
+    "id": "1.1.39",
+    "speaker": "student",
+    "text": "After seeing examples, I recognised new USB drives!",
+    "scene": 9,
+    "source_cue": "1.1.9.2"
+  },
+  {
+    "id": "1.1.40",
+    "speaker": "narrator",
+    "text": "Robo used the examples we gave it to make a guess about a new object.",
+    "scene": 9,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "1.1.41",
+    "speaker": "narrator",
+    "text": "Its computer also works with numbers quickly.",
+    "scene": 9,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "1.1.42",
+    "speaker": "narrator",
+    "text": "People understand more than this simple example shows.",
+    "scene": 9,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "1.1.43",
+    "speaker": "narrator",
+    "text": "Now you can show Robo a new example yourself.",
+    "scene": 9,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "reaction.usb",
+    "speaker": "robot",
+    "text": "USB drive.",
+    "scene": 5,
+    "reaction": true
+  },
+  {
+    "id": "reaction.mouse",
+    "speaker": "robot",
+    "text": "A mouse.",
+    "scene": 5,
+    "reaction": true
+  },
+  {
+    "id": "reaction.unknown",
+    "speaker": "robot",
+    "text": "I do not know yet.",
+    "scene": 5,
+    "reaction": true
+  },
+  {
+    "id": "1.1.44",
+    "speaker": "teacher",
+    "text": "What is this, Robo?",
+    "scene": 5,
+    "test_index": 0
+  },
+  {
+    "id": "1.1.45",
+    "speaker": "teacher",
+    "text": "What is this, Robo?",
+    "scene": 5,
+    "test_index": 1
+  },
+  {
+    "id": "1.1.46",
+    "speaker": "teacher",
+    "text": "What is this, Robo?",
+    "scene": 5,
+    "test_index": 2
   }
 ]

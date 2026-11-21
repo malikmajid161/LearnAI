@@ -11,7 +11,7 @@ MODULES = (
     "desktop", "player", "stage", "quiz", "tools-guide", "progress",
     "final-project", "widgets-sim", "widgets-dataset-builder",
 )
-JOBS = ("help", "lint", "typecheck", "test", "test-contracts", "slice", "test-training", "preview", "preview-build") + tuple(
+JOBS = ("help", "lint", "typecheck", "test", "test-contracts", "slice", "test-training", "preview", "preview-build", "lesson", "lesson-build") + tuple(
     f"test-{name}" for name in MODULES
 )
 
@@ -42,6 +42,9 @@ def job(name: str) -> int:
     if name in ("preview", "preview-build"):
         script = "preview" if name == "preview" else "preview:build"
         return run("npm", "run", script, "--workspace", "@learnai/player")
+    if name in ("lesson", "lesson-build"):
+        script = "dev" if name == "lesson" else "build"
+        return run("npm", "run", script, "--workspace", "@learnai/desktop")
     if name == "test-training":
         return run(sys.executable, "-m", "pytest", "services/training/tests", "-q")
     if name.startswith("test-"):

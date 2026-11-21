@@ -180,7 +180,9 @@ export function createPlayer(options: PlayerOptions): Player {
     }
     state.caption = resolveText(reactionKey, values());
     state.phase = "playing";
-    reactionEnd = state.clockMs + captionDuration(state.caption);
+    const spokenDuration = audio.playReaction?.(reactionKey, state.lang) ?? 0;
+    reactionEnd =
+      state.clockMs + Math.max(captionDuration(state.caption), spokenDuration);
     notify();
   }
   function mountWidget() {
@@ -348,11 +350,17 @@ export function createPlayer(options: PlayerOptions): Player {
           reactionKey ?? beat().narration.string,
           reactionKey ? values() : {},
         );
-        narrate();
+        if (reactionKey && audio.playReaction) {
+          const duration = audio.playReaction(reactionKey, lang) ?? 0;
+          reactionEnd =
+            state.clockMs + Math.max(captionDuration(state.caption), duration);
+          if (state.paused) audio.pause();
+        } else narrate();
         handle?.setLang?.(lang);
-        if (reactionEnd !== null)
-          reactionEnd = state.clockMs + captionDuration(state.caption);
-        else state.phase = "playing";
+        if (reactionEnd !== null) {
+          if (!reactionKey || !audio.playReaction)
+            reactionEnd = state.clockMs + captionDuration(state.caption);
+        } else state.phase = "playing";
       }
       notify();
     },

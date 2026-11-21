@@ -6,5 +6,17 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
+  },
+  "exports": {
+    "./world": "./src/world.ts",
+    "./classroom": "./src/Classroom.tsx"
   }
 }

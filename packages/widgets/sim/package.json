@@ -6,5 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./recognizer": "./src/recognizer.ts"
   }
 }
