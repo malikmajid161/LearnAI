@@ -92,6 +92,19 @@ Modules (player, stage, widgets, access, dashboards, training) use the same loop
 - A question the owner cannot answer goes to the other member, then to the supervisor if it changes the proposal.
 - Decisions are written in `decisions/` (one file each). Helper decisions start as `unconfirmed`; an owner confirms them by editing the status line.
 
+### 8a. Builder and Planner talk through the repo
+
+The human owner should not have to carry messages between the Builder and the Planner. Decided by Majid on 2026-11-21. This extends the rule above and section 6 of `AGENTS.md` (see `plans/proposals/2026-11-21-builder-planner-channel.md`).
+
+1. **One draft pull request per task is the channel.** The Builder opens a draft PR from `build/<task-id>` when it starts and keeps it open until the task is done.
+2. **The Builder posts a short comment** (one or two lines, starting `[Builder]`) when it starts, when it finishes each step of the spec, when it is blocked, and when it is done. Every comment says which of these it is: `status`, `question`, `blocked` or `done`.
+3. **A question** says what is unclear, the options the Builder sees, and the default it would take. The Builder stops on that point only, does not guess, and carries on with the parts that do not depend on the answer.
+4. **The Planner answers** in a comment starting `[Planner]`. If the answer changes the spec, the Planner commits the change to the spec first and names the commit, and the Builder re-reads the spec. A disputed test is ruled on in the same thread.
+5. **The Builder goes to the human owner only** when the question is about scope, the deadline or a choice only a human can make, or when the Planner has not answered. Anything the Planner can answer from the repo goes to the Planner first.
+6. **If the Builder cannot comment on a PR,** it writes the same lines at the top of `plans/<task-id>.result.md` under `## Status log`, newest first, and pushes after each entry.
+7. **The final report** is still `plans/<task-id>.result.md`.
+8. **A limit to know about.** The Planner answers only while a session is open, and has no clock. The owner wakes it by writing "check the PR". The owner can also see every comment on the PR without asking anyone.
+
 ## 9. The weekly slice check
 
 Once the Phase 1 slice exists, it is run every Friday on a clean checkout. A broken slice is fixed before any new feature starts.
