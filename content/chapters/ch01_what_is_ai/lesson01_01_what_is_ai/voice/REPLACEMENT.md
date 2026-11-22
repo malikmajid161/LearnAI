@@ -22,3 +22,9 @@ Next: obtain model access through the owner's account, review one male Urdu
 sample, then prepare role-specific full audio only after the voice is accepted.
 Keep existing captions, source text, per-clip durations/hashes and pause/seek
 behaviour. Do not substitute pitch-shifted voices for distinct identities.
+
+Owner subsequently accepted Indic-Speak access and logged in locally. Auth check
+verified model revision 76e0814f189321efe550011850cd288dae366aad. Model weight
+size is 6,601,886,504 bytes. Automatic download was stopped at the owner request;
+the owner is downloading manually. Do not restart it until instructed. No Zaid
+sample or full replacement has been generated yet.

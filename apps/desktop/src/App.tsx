@@ -1,3 +1,5 @@
+import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-natural.png";
+import { BrandLogo } from "./BrandLogo";
 import { LessonNotes } from "./features/chapter-01/visual-learning/LessonNotes";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -92,18 +94,19 @@ export function App() {
     <div className="app-shell lesson-shell">
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
-          <span className="brand-icon" aria-hidden="true">
-            L
-          </span>
-          {t("app.brand")}
+          <BrandLogo />
         </a>
-        <a
-          className="topbar-chapter"
-          href="#/chapter/1"
-          onClick={() => navigate("chapter")}
-        >
-          {t("app.chapter")}
-        </a>
+        <nav className="lesson-breadcrumbs" aria-label={t("app.navigation")}>
+          <a href="#/home" onClick={() => navigate("home")}>
+            {t("app.home")}
+          </a>
+          <span aria-hidden="true">/</span>
+          <a href="#/chapter/1" onClick={() => navigate("chapter")}>
+            {t("app.chapter_link")}
+          </a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{t("app.lesson_number")}</span>
+        </nav>
       </header>
       <main>
         <div className="lesson-heading">
@@ -118,6 +121,7 @@ export function App() {
           <section className="intro-card">
             <div className="intro-art">
               <Classroom
+                backgroundUrl={classroomBackground}
                 state={{
                   clock: 0,
                   actors: [
@@ -300,6 +304,7 @@ export function App() {
                       onHint={() => setHint(!hint)}
                       stage={
                         <Classroom
+                          backgroundUrl={classroomBackground}
                           state={world}
                           title={t("stage.title")}
                           labels={{

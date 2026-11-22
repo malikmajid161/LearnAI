@@ -40,7 +40,7 @@ Google Cloud access. No final voice quality or native listening approval claimed
 
 ## Verification
 
-- Desktop: 24 tests pass, including full guided flow and all four challenges.
+- Desktop: 26 tests pass, including full guided flow and all four challenges.
 - New tests cover seek/reconstruction without skipped awards, audio-language
   isolation/durations and demo pause/compare/restore.
 - Player acceptance: 10/10 pass (existing acceptance files unchanged).
@@ -60,3 +60,11 @@ not finished implementations. The app has not been finalized or merged.
 Q: Does skipping earn completion? No; seek rebuilds state without skipped events.
 Q: Why can Robo be wrong? Its answer depends on limited examples and measurements.
 Q: Is Urdu approved? No; playback works, but the owner rejected its voice quality.
+
+Branding refinement: original owner logos, automatic 2.6-second full-screen
+intro without Skip, reduced-motion fast path and favicon. Shared purple/teal
+contrast theme, exact Home heading and compact lesson breadcrumbs/layout.
+Natural illustrated classroom background is local; cast, props and board remain
+live. Chapter 1 uses an attributed Canva free robot; other icons remain SVG.
+Startup tests, stage 3 tests, typecheck/lint/build and schema checks pass.
+Browser verified intro -> Home, navigation, new room and lesson pause.

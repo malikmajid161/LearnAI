@@ -151,3 +151,32 @@ suggestions, books by interest and arithmetic versus learning. Reviewer status
 is recorded in developer reports, not shown as student revision material.
 Owner rejected the single offline Urdu voice as halting/unnatural; replacement
 needs distinct smooth teacher/student/Robo voices. Current clips are provisional.
+
+## Owner branding and launch animation
+
+Use the owner's original transparent wordmark and symbol PNGs as local assets.
+Both Home and lesson headers use the wordmark; the symbol is also the favicon.
+On document launch, show a viewport-filling branded intro with symbol/name reveal
+and a subtle expanding halo, then enter the existing route after 2.6 seconds.
+No browser fullscreen permission, audio autoplay or fake download progress.
+Skip intro and Escape bypass it. Reduced-motion preference uses a brief static
+intro. It runs once per page launch, not on chapter/lesson navigation. Preserve
+original source PNGs; do not regenerate the owner's logo or add star decorations.
+Scope: desktop branding/assets, app entry and tests; Urdu download stays stopped.
+
+Latest owner directions supersede the earlier skip option: no Skip intro button
+or Escape shortcut. Automatically enter after the short intro; reduced-motion
+preference still avoids the animated delay. Preserve exact Home heading wording
+Your first step into AI., with two deliberate typographic lines. Lesson subtitle:
+Explore how people learn—and how AI uses examples. Shared theme tokens set
+purple primary actions, dark neutral text, teal status highlights and one pale
+lavender surface family; no alternating blue/lavender/mint chapter cards.
+
+Owner requested a more natural classroom. A local original illustrated room
+background adds daylight, courtyard, believable textures, furniture perspective
+and shadows. Stage accepts optional backgroundUrl; defaults remain compatible.
+Actors, demonstration table, props and model-driven board content remain live.
+Existing flat room/desks are omitted when this background is supplied, not layered
+under duplicate furniture. Chapter 1 card uses a sourced Canva free robot graphic
+with attribution; remaining chapter pictograms remain original SVGs. Initial browser check reported Free; the owner later connected a paid account.
+Premium entitlements are not independently verified; do not make purchases.

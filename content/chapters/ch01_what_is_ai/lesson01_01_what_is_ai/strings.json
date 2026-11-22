@@ -118,8 +118,8 @@
       "ur": "How do we learn?"
     },
     "lesson.subtitle": {
-      "en": "See how Ali learns, then help Robo learn.",
-      "ur": "See how Ali learns, then help Robo learn."
+      "en": "Explore how people learn—and how AI uses examples.",
+      "ur": "Insaan kaise seekhta hai aur AI misaalein kaise istemal karti hai, samjhein."
     },
     "speaker.teacher": {
       "en": "Teacher",
@@ -1212,6 +1212,22 @@
     "demo.why_books": {
       "en": "Space books lead to a space suggestion. Cricket and football books lead to a sports suggestion. The app compares book topics with the liked examples.",
       "ur": "Space ki kitabein space ki suggestion deti hain. Cricket aur football ki kitabein sports ki suggestion deti hain. App kitab ke topics ko pasand ki misaalon se milati hai."
+    },
+    "app.home": {
+      "en": "Home",
+      "ur": "Home"
+    },
+    "app.chapter_link": {
+      "en": "Chapter 1",
+      "ur": "Chapter 1"
+    },
+    "app.lesson_number": {
+      "en": "Lesson 1.1",
+      "ur": "Lesson 1.1"
+    },
+    "app.navigation": {
+      "en": "Lesson navigation",
+      "ur": "Lesson navigation"
     }
   }
 }

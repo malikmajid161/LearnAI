@@ -506,6 +506,7 @@ export interface ClassroomProps {
   title: string;
   labels: Record<string, string>;
   board?: ReactNode;
+  backgroundUrl?: string;
   foreground?: ReactNode;
   speaker?: string;
   speaking?: boolean;
@@ -518,6 +519,7 @@ export function Classroom({
   title,
   labels,
   board,
+  backgroundUrl,
   foreground,
   speaker,
   speaking,
@@ -533,185 +535,262 @@ export function Classroom({
       aria-label={title}
       data-reduce-motion={String(reduceMotion)}
     >
-      <defs>
-        <linearGradient id="wall" x2="0" y2="1">
-          <stop stopColor="#f5edda" />
-          <stop offset="1" stopColor="#eee3cd" />
-        </linearGradient>
-        <linearGradient id="floor" x2="0" y2="1">
-          <stop stopColor="#d9c7a9" />
-          <stop offset="1" stopColor="#c7ad89" />
-        </linearGradient>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="#b1d9df" />
-          <stop offset="1" stopColor="#e3eee0" />
-        </linearGradient>
-      </defs>
-      <rect width="1000" height="600" fill="url(#wall)" />
-      <path d="M0 31H1000M0 35H1000" stroke="#ded2ba" strokeWidth="2" />
-      <g data-background="ceiling-light">
-        <path d="M426 0V17M574 0V17" stroke="#9d9c89" strokeWidth="2" />
-        <rect
-          x="402"
-          y="16"
-          width="195"
-          height="12"
-          rx="5"
-          fill="#dddcc9"
-          stroke="#aaa994"
+      {backgroundUrl ? (
+        <image
+          href={backgroundUrl}
+          width="1000"
+          height="600"
+          preserveAspectRatio="none"
+          data-background="natural-classroom"
         />
-        <rect x="412" y="23" width="174" height="7" rx="3" fill="#fff8cf" />
-      </g>
-      <rect y="419" width="1000" height="181" fill="url(#floor)" />
-      <path
-        d="M0 420H1000M0 480H1000M0 555H1000M250 420L160 600M500 420V600M750 420L840 600"
-        stroke="#b99e7a"
-        opacity=".5"
-        fill="none"
-      />
-      <path d="M0 410H1000" stroke="#9c896d" strokeWidth="12" />
-      <g data-background="window">
-        <path
-          d="M24 56H219"
-          stroke="#8f8a72"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path d="M24 60H48L43 307H24Z M195 60H219V307H204Z" fill="#b4bfab" />
-        <path
-          d="M30 65V297M36 65V297M210 65V297"
-          stroke="#a2b29e"
-          strokeWidth="2"
-        />
-        <rect
-          x="34"
-          y="66"
-          width="174"
-          height="247"
-          rx="9"
-          fill="#fbf6e9"
-          stroke="#b6a58d"
-          strokeWidth="4"
-        />
-        <rect x="46" y="78" width="150" height="222" rx="4" fill="url(#sky)" />
-        <circle cx="161" cy="116" r="24" fill="#f8e1a0" />
-        <path d="M46 266Q105 211 196 257V300H46" fill="#8cad8b" />
-        <path d="M65 300V228M156 300V238" stroke="#718e75" strokeWidth="6" />
-        <path d="M121 78V300M46 188H196" stroke="#fbf6e9" strokeWidth="8" />
-        <path d="M201 104L467 419H204Z" fill="#fff1b5" opacity=".15" />
-      </g>
-      <rect x="237" y="58" width="555" height="263" rx="10" fill="#ac8860" />
-      <rect x="246" y="67" width="537" height="242" rx="5" fill="#234f51" />
-      <path d="M252 315H786" stroke="#e3c99d" strokeWidth="8" />
-      <rect x="695" y="306" width="33" height="9" rx="3" fill="#a0b19a" />
-      <path
-        d="M734 310H750"
-        stroke="#eee8ce"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <circle
-        cx="866"
-        cy="89"
-        r="29"
-        fill="#fff7e4"
-        stroke="#9d896c"
-        strokeWidth="4"
-      />
-      <path
-        d="M866 69V89L882 96"
-        stroke="#416365"
-        strokeWidth="3"
-        fill="none"
-      />
-      <g data-background="shelf">
-        <rect x="830" y="156" width="139" height="251" rx="7" fill="#b18d64" />
-        <path d="M840 235H959M840 316H959" stroke="#e0c39b" strokeWidth="9" />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect
-            key={i}
-            x={846 + i * 17}
-            y={176 + (i % 2) * 7}
-            width="12"
-            height={54 - (i % 2) * 7}
-            rx="2"
-            fill={["#6e9892", "#e7bf71", "#ce8d72"][i % 3]}
+      ) : (
+        <>
+          <defs>
+            <linearGradient id="wall" x2="0" y2="1">
+              <stop stopColor="#f5edda" />
+              <stop offset="1" stopColor="#eee3cd" />
+            </linearGradient>
+            <linearGradient id="floor" x2="0" y2="1">
+              <stop stopColor="#d9c7a9" />
+              <stop offset="1" stopColor="#c7ad89" />
+            </linearGradient>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stopColor="#b1d9df" />
+              <stop offset="1" stopColor="#e3eee0" />
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="600" fill="url(#wall)" />
+          <path d="M0 31H1000M0 35H1000" stroke="#ded2ba" strokeWidth="2" />
+          <g data-background="ceiling-light">
+            <path d="M426 0V17M574 0V17" stroke="#9d9c89" strokeWidth="2" />
+            <rect
+              x="402"
+              y="16"
+              width="195"
+              height="12"
+              rx="5"
+              fill="#dddcc9"
+              stroke="#aaa994"
+            />
+            <rect x="412" y="23" width="174" height="7" rx="3" fill="#fff8cf" />
+          </g>
+          <rect y="419" width="1000" height="181" fill="url(#floor)" />
+          <path
+            d="M0 420H1000M0 480H1000M0 555H1000M250 420L160 600M500 420V600M750 420L840 600"
+            stroke="#b99e7a"
+            opacity=".5"
+            fill="none"
           />
-        ))}
-        <path
-          d="M850 290h90M850 280h80M850 270h85"
-          stroke="#ede0bc"
-          strokeWidth="7"
-        />
-        <rect x="853" y="345" width="90" height="44" rx="7" fill="#829c91" />
-      </g>
-      <g data-background="plant">
-        <path
-          d="M65 416V355M65 380Q24 365 31 340Q63 343 65 380M66 367Q106 351 102 327Q66 332 66 367"
-          fill="#6e967e"
-          stroke="#5a7d67"
-          strokeWidth="3"
-        />
-        <path d="M42 400H89L81 439H50Z" fill="#c28262" />
-      </g>
-      <g
-        data-background="desks"
-        fill="#c29764"
-        stroke="#886d50"
-        strokeWidth="3"
-      >
-        <ellipse
-          cx="286"
-          cy="569"
-          rx="113"
-          ry="11"
-          fill="#8a795e"
-          opacity=".12"
-          stroke="none"
-        />
-        <ellipse
-          cx="716"
-          cy="569"
-          rx="113"
-          ry="11"
-          fill="#8a795e"
-          opacity=".12"
-          stroke="none"
-        />
-        <path
-          d="M205 465L198 568M365 465L374 568M635 465L627 568M794 465L803 568"
-          stroke="#73847b"
-          strokeWidth="7"
-        />
-        <path d="M200 536H370M629 536H800" stroke="#8f9b86" strokeWidth="4" />
-        <path
-          d="M179 473L203 450H368L392 473Z M609 473L633 450H798L822 473Z"
-          fill="#d6b481"
-          stroke="#ac8b61"
-          strokeWidth="2"
-        />
-        <rect x="179" y="472" width="213" height="16" rx="6" />
-        <rect x="609" y="472" width="213" height="16" rx="6" />
-        <path d="M193 479H375M623 479H806" stroke="#deb983" strokeWidth="1" />
-        <g stroke="#7d8b7a" strokeWidth="5" fill="#91aa97">
-          <path d="M204 547L199 597M251 547L259 597M779 547L772 597M826 547L834 597" />
-          <rect x="200" y="504" width="54" height="47" rx="7" strokeWidth="2" />
-          <rect x="775" y="504" width="54" height="47" rx="7" strokeWidth="2" />
-          <path d="M199 550H258M773 550H833" stroke="#758c79" strokeWidth="8" />
-        </g>
-        <path
-          d="M331 457H366L376 469H338Z"
-          fill="#f3ead2"
-          stroke="#cbc3a9"
-          strokeWidth="1"
-        />
-        <path
-          d="M744 455H775L788 468H752Z"
-          fill="#ece5ca"
-          stroke="#cbc3a9"
-          strokeWidth="1"
-        />
-      </g>
+          <path d="M0 410H1000" stroke="#9c896d" strokeWidth="12" />
+          <g data-background="window">
+            <path
+              d="M24 56H219"
+              stroke="#8f8a72"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M24 60H48L43 307H24Z M195 60H219V307H204Z"
+              fill="#b4bfab"
+            />
+            <path
+              d="M30 65V297M36 65V297M210 65V297"
+              stroke="#a2b29e"
+              strokeWidth="2"
+            />
+            <rect
+              x="34"
+              y="66"
+              width="174"
+              height="247"
+              rx="9"
+              fill="#fbf6e9"
+              stroke="#b6a58d"
+              strokeWidth="4"
+            />
+            <rect
+              x="46"
+              y="78"
+              width="150"
+              height="222"
+              rx="4"
+              fill="url(#sky)"
+            />
+            <circle cx="161" cy="116" r="24" fill="#f8e1a0" />
+            <path d="M46 266Q105 211 196 257V300H46" fill="#8cad8b" />
+            <path
+              d="M65 300V228M156 300V238"
+              stroke="#718e75"
+              strokeWidth="6"
+            />
+            <path d="M121 78V300M46 188H196" stroke="#fbf6e9" strokeWidth="8" />
+            <path d="M201 104L467 419H204Z" fill="#fff1b5" opacity=".15" />
+          </g>
+          <rect
+            x="237"
+            y="58"
+            width="555"
+            height="263"
+            rx="10"
+            fill="#ac8860"
+          />
+          <rect x="246" y="67" width="537" height="242" rx="5" fill="#234f51" />
+          <path d="M252 315H786" stroke="#e3c99d" strokeWidth="8" />
+          <rect x="695" y="306" width="33" height="9" rx="3" fill="#a0b19a" />
+          <path
+            d="M734 310H750"
+            stroke="#eee8ce"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <circle
+            cx="866"
+            cy="89"
+            r="29"
+            fill="#fff7e4"
+            stroke="#9d896c"
+            strokeWidth="4"
+          />
+          <path
+            d="M866 69V89L882 96"
+            stroke="#416365"
+            strokeWidth="3"
+            fill="none"
+          />
+          <g data-background="shelf">
+            <rect
+              x="830"
+              y="156"
+              width="139"
+              height="251"
+              rx="7"
+              fill="#b18d64"
+            />
+            <path
+              d="M840 235H959M840 316H959"
+              stroke="#e0c39b"
+              strokeWidth="9"
+            />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect
+                key={i}
+                x={846 + i * 17}
+                y={176 + (i % 2) * 7}
+                width="12"
+                height={54 - (i % 2) * 7}
+                rx="2"
+                fill={["#6e9892", "#e7bf71", "#ce8d72"][i % 3]}
+              />
+            ))}
+            <path
+              d="M850 290h90M850 280h80M850 270h85"
+              stroke="#ede0bc"
+              strokeWidth="7"
+            />
+            <rect
+              x="853"
+              y="345"
+              width="90"
+              height="44"
+              rx="7"
+              fill="#829c91"
+            />
+          </g>
+          <g data-background="plant">
+            <path
+              d="M65 416V355M65 380Q24 365 31 340Q63 343 65 380M66 367Q106 351 102 327Q66 332 66 367"
+              fill="#6e967e"
+              stroke="#5a7d67"
+              strokeWidth="3"
+            />
+            <path d="M42 400H89L81 439H50Z" fill="#c28262" />
+          </g>
+          <g
+            data-background="desks"
+            fill="#c29764"
+            stroke="#886d50"
+            strokeWidth="3"
+          >
+            <ellipse
+              cx="286"
+              cy="569"
+              rx="113"
+              ry="11"
+              fill="#8a795e"
+              opacity=".12"
+              stroke="none"
+            />
+            <ellipse
+              cx="716"
+              cy="569"
+              rx="113"
+              ry="11"
+              fill="#8a795e"
+              opacity=".12"
+              stroke="none"
+            />
+            <path
+              d="M205 465L198 568M365 465L374 568M635 465L627 568M794 465L803 568"
+              stroke="#73847b"
+              strokeWidth="7"
+            />
+            <path
+              d="M200 536H370M629 536H800"
+              stroke="#8f9b86"
+              strokeWidth="4"
+            />
+            <path
+              d="M179 473L203 450H368L392 473Z M609 473L633 450H798L822 473Z"
+              fill="#d6b481"
+              stroke="#ac8b61"
+              strokeWidth="2"
+            />
+            <rect x="179" y="472" width="213" height="16" rx="6" />
+            <rect x="609" y="472" width="213" height="16" rx="6" />
+            <path
+              d="M193 479H375M623 479H806"
+              stroke="#deb983"
+              strokeWidth="1"
+            />
+            <g stroke="#7d8b7a" strokeWidth="5" fill="#91aa97">
+              <path d="M204 547L199 597M251 547L259 597M779 547L772 597M826 547L834 597" />
+              <rect
+                x="200"
+                y="504"
+                width="54"
+                height="47"
+                rx="7"
+                strokeWidth="2"
+              />
+              <rect
+                x="775"
+                y="504"
+                width="54"
+                height="47"
+                rx="7"
+                strokeWidth="2"
+              />
+              <path
+                d="M199 550H258M773 550H833"
+                stroke="#758c79"
+                strokeWidth="8"
+              />
+            </g>
+            <path
+              d="M331 457H366L376 469H338Z"
+              fill="#f3ead2"
+              stroke="#cbc3a9"
+              strokeWidth="1"
+            />
+            <path
+              d="M744 455H775L788 468H752Z"
+              fill="#ece5ca"
+              stroke="#cbc3a9"
+              strokeWidth="1"
+            />
+          </g>
+        </>
+      )}
       <g data-background="table">
         <ellipse
           cx="512"
@@ -758,7 +837,9 @@ export function Classroom({
           </g>
         ))}
       </g>
-      {board}
+      <g transform={backgroundUrl ? "translate(0 -4) scale(1 .96)" : undefined}>
+        {board}
+      </g>
       {state.actors
         .filter((a) => !a.hidden && a.at.x >= -3 && a.at.x <= 103)
         .map((a) => (

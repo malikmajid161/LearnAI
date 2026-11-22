@@ -12,8 +12,8 @@
     "ur": "AI ki duniya mein pehla qadam."
   },
   "intro": {
-    "en": "Watch a classroom story, try real examples, and discover how AI learns. One idea at a time.",
-    "ur": "Classroom ki kahani dekhein, misaalein azmayein aur samjhein ke AI kaise seekhti hai. Aik waqt mein aik naya khayal."
+    "en": "Learn through classroom stories, real examples and hands-on challenges. Start with how people learn.",
+    "ur": "Classroom ki kahaniyon, asli misaalon aur amli challenges se seekhein. Insaan kaise seekhta hai, yahan se shuru karein."
   },
   "open": {
     "en": "Explore Chapter 1",
@@ -130,5 +130,17 @@
   "roman": {
     "en": "Roman Urdu",
     "ur": "Roman Urdu"
+  },
+  "splash_tagline": {
+    "en": "Learn. Explore. Discover.",
+    "ur": "Seekho. Azmao. Samjho."
+  },
+  "welcome_line1": {
+    "en": "Your first step",
+    "ur": "AI ki duniya mein"
+  },
+  "welcome_line2": {
+    "en": "into AI.",
+    "ur": "pehla qadam."
   }
 }
