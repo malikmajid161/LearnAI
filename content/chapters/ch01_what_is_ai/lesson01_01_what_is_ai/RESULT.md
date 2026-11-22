@@ -76,3 +76,7 @@ classroom preview, chapter icons/cards and three clear intro steps. Removed the
 offline badge. Consolidated repeated Home CSS and unused text. Browser checked
 Home, chapter navigation, English/Roman Urdu switch and lesson introduction.
 21 tests, typecheck, lint, production build and lesson schema check pass.
+
+Owner colour correction: light does not mean pure white. Home and lesson now
+use soft blue-grey backgrounds with blue, lavender and mint card surfaces.
+Build passes; updated lesson surfaces visually checked in the running app.

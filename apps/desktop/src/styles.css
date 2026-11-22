@@ -2157,10 +2157,10 @@ footer {
 .course-shell {
   --teal: #3563d9;
   --ink: #21324c;
-  --paper: #ffffff;
+  --paper: #edf1f8;
   --line: #e2e8f1;
   color: #21324c;
-  background: #f6f8fc;
+  background: #e5ebf4;
   min-height: 100vh;
 }
 .course-shell .topbar {
@@ -2300,7 +2300,7 @@ footer {
   padding: 24px;
   border: 1px solid #dce3d7;
   border-radius: 15px;
-  background: #fffefa;
+  background: #edf1f8;
   min-height: 205px;
   display: flex;
   flex-direction: column;
@@ -2404,7 +2404,7 @@ footer {
   padding: 8px 14px;
 }
 .course-shell .course-hero {
-  background: linear-gradient(120deg, #edf3ff, #f5f8ff 65%, #e8f0ff);
+  background: linear-gradient(120deg, #dce6f8, #e6eaf6 65%, #d8e6f5);
   border-color: #dfe7f6;
   border-radius: 24px;
   padding: 36px;
@@ -2428,7 +2428,7 @@ footer {
 .course-shell .course-preview {
   border-color: #dce5f3;
   box-shadow: 0 12px 30px #416a9f13;
-  background: #fff;
+  background: #edf1f8;
   transform: rotate(1deg);
 }
 .course-shell .preview-live {
@@ -2450,7 +2450,7 @@ footer {
 .course-shell .chapter-card {
   min-height: 250px;
   padding: 26px;
-  background: #fff;
+  background: #edf1f8;
   border: 1px solid #e2e8f1;
   border-radius: 18px;
   box-shadow: 0 3px 12px #203d6505;
@@ -2483,7 +2483,7 @@ footer {
 }
 .course-shell .available-chapter {
   border-color: #b5c9fa;
-  background: linear-gradient(145deg, #fff, #f5f8ff);
+  background: linear-gradient(145deg, #dce8ff, #e7edfa);
 }
 .course-shell .available-chapter:hover {
   border-color: #6088e7;
@@ -2628,9 +2628,9 @@ footer {
 .lesson-shell {
   --teal: #3563d9;
   --ink: #21324c;
-  --paper: #fff;
+  --paper: #edf1f8;
   --line: #e2e8f1;
-  background: #f6f8fc;
+  background: #e5ebf4;
   color: #21324c;
   min-height: 100vh;
 }
@@ -2680,7 +2680,7 @@ footer {
 }
 .lesson-shell .intro-card {
   grid-template-columns: 1.15fr 1fr;
-  background: white;
+  background: #edf1f8;
   border: 1px solid #e0e7f1;
   border-radius: 22px;
   box-shadow: 0 10px 30px #27446808;
@@ -2778,4 +2778,28 @@ footer {
   .lesson-shell .topbar-chapter {
     font-size: 10px;
   }
+}
+
+.course-shell .chapter-card:nth-child(3n + 2) {
+  background: #eae7f4;
+  border-color: #d9d5e9;
+}
+.course-shell .chapter-card:nth-child(3n) {
+  background: #e2efeb;
+  border-color: #cfe1dc;
+}
+.course-shell .chapter-card:nth-child(3n + 1) {
+  background: #e3ebf8;
+  border-color: #cfdbed;
+}
+.course-shell .available-chapter {
+  background: linear-gradient(135deg, #d8e5fc, #e5eafa);
+  border-color: #a9bfe9;
+}
+.lesson-shell .intro-copy {
+  background: #eaf0f8;
+}
+.lesson-shell .lesson-card,
+.course-shell .lesson-card {
+  background: #e8eef8;
 }
