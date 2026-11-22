@@ -1,7 +1,7 @@
-import digitModel from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
+import digitModel from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
 import { books } from "./everyday-data";
 import type { LabState } from "./lab";
-import { text as t, type Runtime } from "./runtime";
+import { text as t, type Runtime } from "../../../runtime";
 export function EverydayBoard({ lab }: { lab: LabState }) {
   return (
     <g

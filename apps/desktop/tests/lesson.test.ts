@@ -1,7 +1,10 @@
 import { expect, test } from "vitest";
 import { createPlayer, type Scene, type Strings } from "@learnai/player";
 import { World } from "@learnai/stage/world";
-import { LessonLab, type LabState } from "../src/lab";
+import {
+  LessonLab,
+  type LabState,
+} from "../src/features/chapter-01/visual-learning/lab";
 import scene from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/scene.json";
 import strings from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/strings.json";
 import manifest from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/manifest.json";

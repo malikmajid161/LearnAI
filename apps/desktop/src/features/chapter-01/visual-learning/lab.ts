@@ -1,6 +1,5 @@
 import {
   act,
-  type Example,
   type ModelAction,
   type RecognizerState,
 } from "@learnai/widgets-sim/recognizer";
@@ -10,13 +9,9 @@ import {
   suggestWords,
   recommend,
 } from "@learnai/widgets-sim/everyday-ai";
-import digitModel from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
+import digitModel from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
 import { sentences, books } from "./everyday-data";
-export const trainingExamples: Example[] = [
-  { id: "metal", features: [0.88, 0.94], label: "usb" },
-  { id: "plastic", features: [0.72, 0.86], label: "usb" },
-  { id: "swivel", features: [0.79, 0.96], label: "usb" },
-];
+import { trainingExamples } from "../shared/lesson-examples";
 export const queries = [
   [0.82, 0.94],
   [0.7, 0.89],

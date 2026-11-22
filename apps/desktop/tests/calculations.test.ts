@@ -4,7 +4,7 @@ import {
   numberList,
   processedRows,
   sumRows,
-} from "../src/calculations";
+} from "../src/features/chapter-01/visual-learning/calculations";
 test("column algorithm computes carries and results for changed operands", () => {
   const sum = addColumns(4728, 6895);
   expect(sum.total).toBe(11623);

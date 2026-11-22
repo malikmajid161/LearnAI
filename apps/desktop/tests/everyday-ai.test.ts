@@ -5,7 +5,10 @@ import {
   recommend,
 } from "@learnai/widgets-sim/everyday-ai";
 import model from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
-import { sentences, books } from "../src/everyday-data";
+import {
+  sentences,
+  books,
+} from "../src/features/chapter-01/visual-learning/everyday-data";
 test("digit image predictions match independently computed scikit-learn references, including a real mistake", () => {
   for (const sample of model.samples)
     expect(readDigit(model.centroids, sample.pixels)).toBe(sample.reference);

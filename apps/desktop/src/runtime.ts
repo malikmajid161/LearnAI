@@ -1,3 +1,4 @@
+import activityStrings from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/strings.json";
 import {
   createPlayer,
   type Player,
@@ -13,12 +14,18 @@ const mouthData = import(
   "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/mouth-cues.json"
 );
 import { OfflineAudio } from "./audio";
-import { LessonLab, type LabState } from "./lab";
+import {
+  LessonLab,
+  type LabState,
+} from "./features/chapter-01/visual-learning/lab";
 const assets = import.meta.glob(
   "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/audio/en/*.mp3",
   { eager: true, query: "?url", import: "default" },
 ) as Record<string, string>;
-export const lessonStrings = stringData as Strings;
+export const lessonStrings = {
+  ...stringData,
+  strings: { ...stringData.strings, ...activityStrings.strings },
+} as Strings;
 export function text(key: string, lang: "en" | "ur" = "en") {
   const value = lessonStrings.strings[key];
   return value?.[lang] ?? value?.en ?? key;

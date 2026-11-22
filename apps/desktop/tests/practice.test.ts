@@ -7,7 +7,7 @@ import {
   testPictures,
   type Practice,
   type Answer,
-} from "../src/practice";
+} from "../src/features/chapter-01/activity/practice";
 function run(state: Practice, id: string, guess: Answer) {
   state = act(state, { type: "choose", id });
   state = act(state, { type: "guess", answer: guess });

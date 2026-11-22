@@ -8,7 +8,7 @@ import {
   processedRows,
   sumRows,
 } from "./calculations";
-import { text as t } from "./runtime";
+import { text as t } from "../../../runtime";
 import { EverydayBoard } from "./EverydayBoard";
 const label = (value: string) =>
   t(

@@ -5,7 +5,7 @@ import {
   type Label,
   type RecognizerState,
 } from "@learnai/widgets-sim/recognizer";
-import { trainingExamples } from "./lab";
+import { trainingExamples } from "../shared/lesson-examples";
 export type Answer = Label | "unknown";
 export interface Picture {
   id: string;

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { LessonLab } from "../src/lab";
+import { LessonLab } from "../src/features/chapter-01/visual-learning/lab";
 test("scripted and student actions use the same recognizer; replay restores evidence", () => {
   const lab = new LessonLab();
   for (const example of ["metal", "plastic", "swivel"])

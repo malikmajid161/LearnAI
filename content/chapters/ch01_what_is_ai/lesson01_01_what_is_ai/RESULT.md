@@ -63,3 +63,10 @@ App entry refinement: Home -> Chapter 1 overview -> Lesson 1.1 introduction.
 Only built content opens; later chapters/lesson 1.2 are coming soon. Leaving
 a lesson pauses it. Browser navigation and fresh-root Home were checked.
 Desktop 20/20, typecheck, lesson build, lint and lesson schema check pass.
+
+Module separation: Chapter 1 visual and activity code moved under
+apps/desktop/src/features/chapter-01 with a developer README; chapter content
+has separate visual-learning/activity/quiz/chatbot indexes. Activity strings now
+have their own file and shared examples no longer import scene implementation.
+Typecheck, 21 desktop tests, lint, schema check and production build pass.
+Quiz/chatbot remain reserved, not implemented. Developer structure is not UI.

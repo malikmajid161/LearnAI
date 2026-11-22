@@ -6,13 +6,13 @@ import {
 } from "@learnai/player";
 import { Classroom, ObjectArt } from "@learnai/stage/classroom";
 import { makeRuntime, text as t, type Runtime } from "./runtime";
-import type { LabState } from "./lab";
-import { Board } from "./Board";
-import { Explore } from "./Explore";
-import { ThoughtBubble } from "./ThoughtBubble";
+import type { LabState } from "./features/chapter-01/visual-learning/lab";
+import { Board } from "./features/chapter-01/visual-learning/Board";
+import { Explore } from "./features/chapter-01/activity/Explore";
+import { ThoughtBubble } from "./features/chapter-01/visual-learning/ThoughtBubble";
 import { CourseHome } from "./CourseHome";
 import { readPage, type Page } from "./navigation";
-import { EverydayControls } from "./EverydayBoard";
+import { EverydayControls } from "./features/chapter-01/visual-learning/EverydayBoard";
 export function App() {
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [, redraw] = useState(0),

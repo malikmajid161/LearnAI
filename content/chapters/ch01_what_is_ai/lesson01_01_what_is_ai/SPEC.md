@@ -106,3 +106,14 @@ opens an overview, then Lesson 1.1 opens its introduction. Later content is
 explicitly coming soon. Hash routes support reload and browser back. Leaving a
 lesson pauses narration. No account, saved progress or unlock system is claimed.
 This extends the existing apps/desktop scope under the owner's planning delegation.
+
+## Separate module paths
+
+Owner requested separate visual-learning, activity, quiz and chatbot boundaries.
+Chapter folders expose separate indexes/reserved data folders; canonical lesson
+scene/audio and widget-config paths remain compatible with current contracts.
+Desktop visual-learning and activity adapters move into distinct feature folders.
+Activity strings move to widget-config/strings.json; language runtime composes
+both dictionaries. Shared example data has a neutral file. No new quiz/chatbot
+implementation, schema change, or ownership transfer is implied. The boundary
+map is docs/module-boundaries.md. Existing feature and full-flow tests must pass.

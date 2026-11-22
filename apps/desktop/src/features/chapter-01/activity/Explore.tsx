@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
 import { Mouth } from "@learnai/stage/mouth";
 import type { Label } from "@learnai/widgets-sim/recognizer";
-import { text as t, type Runtime } from "./runtime";
+import { text as t, type Runtime } from "../../../runtime";
 import {
   canEdit,
   createPractice,
