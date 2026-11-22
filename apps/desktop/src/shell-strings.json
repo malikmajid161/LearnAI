@@ -8,12 +8,12 @@
     "ur": "AI seekhne ka safar"
   },
   "welcome": {
-    "en": "Big ideas. Small steps. Real discoveries.",
-    "ur": "Bari baatein, chhotay qadam, asli tajurbe."
+    "en": "Your first step into AI.",
+    "ur": "AI ki duniya mein pehla qadam."
   },
   "intro": {
-    "en": "Discover how people learn, explore how AI works, and try things for yourself. Start with Chapter 1.",
-    "ur": "Insaan kaise seekhtay hain aur AI kaise kaam karti hai? Chapter 1 se shuru karein."
+    "en": "Watch a classroom story, try real examples, and discover how AI learns. One idea at a time.",
+    "ur": "Classroom ki kahani dekhein, misaalein azmayein aur samjhein ke AI kaise seekhti hai. Aik waqt mein aik naya khayal."
   },
   "open": {
     "en": "Explore Chapter 1",
@@ -74,10 +74,6 @@
   "learn": {
     "en": "Learn at your pace",
     "ur": "Apni raftaar se seekhein"
-  },
-  "local": {
-    "en": "Works offline",
-    "ur": "Internet ke baghair"
   },
   "c1": {
     "en": "What is AI?",

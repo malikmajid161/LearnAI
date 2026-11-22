@@ -70,3 +70,9 @@ has separate visual-learning/activity/quiz/chatbot indexes. Activity strings now
 have their own file and shared examples no longer import scene implementation.
 Typecheck, 21 desktop tests, lint, schema check and production build pass.
 Quiz/chatbot remain reserved, not implemented. Developer structure is not UI.
+
+Home/lesson polish: blue/white light theme, aligned header, language buttons,
+classroom preview, chapter icons/cards and three clear intro steps. Removed the
+offline badge. Consolidated repeated Home CSS and unused text. Browser checked
+Home, chapter navigation, English/Roman Urdu switch and lesson introduction.
+21 tests, typecheck, lint, production build and lesson schema check pass.

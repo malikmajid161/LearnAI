@@ -117,3 +117,10 @@ Activity strings move to widget-config/strings.json; language runtime composes
 both dictionaries. Shared example data has a neutral file. No new quiz/chatbot
 implementation, schema change, or ownership transfer is implied. The boundary
 map is docs/module-boundaries.md. Existing feature and full-flow tests must pass.
+
+Owner visual refinement: clean white/blue light shell, aligned navigation,
+segmented language buttons, classroom preview in place of the decorative oval,
+chapter cards with distinct original line icons, and a compact lesson intro with
+three learning steps. Remove the Works offline badge from Home and lesson UI.
+Keep developer folder/ownership details out of student screens. Consolidate
+repeated Home CSS rules and remove unused Home text while keeping shared assets.

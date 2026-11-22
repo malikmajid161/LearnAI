@@ -1052,6 +1052,18 @@
     "control.watchagain": {
       "en": "Watch again",
       "ur": "Watch again"
+    },
+    "intro.step.watch": {
+      "en": "Watch how Ali learns",
+      "ur": "Ali ko seekhtay dekhein"
+    },
+    "intro.step.discover": {
+      "en": "Discover how Robo uses examples",
+      "ur": "Robo ko misaalein istemal kartay dekhein"
+    },
+    "intro.step.try": {
+      "en": "Try it yourself",
+      "ur": "Phir khud azmayein"
     }
   }
 }

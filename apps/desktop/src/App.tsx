@@ -88,7 +88,7 @@ export function App() {
   ) as PlayerLabels;
   if (page !== "lesson") return <CourseHome page={page} navigate={navigate} />;
   return (
-    <div className="app-shell">
+    <div className="app-shell lesson-shell">
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <span className="brand-icon" aria-hidden="true">
@@ -103,10 +103,6 @@ export function App() {
         >
           {t("app.chapter")}
         </a>
-        <span className="offline-badge">
-          <i />
-          {t("app.available")}
-        </span>
       </header>
       <main>
         <div className="lesson-heading">
@@ -165,6 +161,14 @@ export function App() {
               <span className="eyebrow">{t("panel.human")}</span>
               <h2>{t("app.objective")}</h2>
               <p>{t("app.intro")}</p>
+              <ol className="intro-steps">
+                {["watch", "discover", "try"].map((step, i) => (
+                  <li key={step}>
+                    <span>{i + 1}</span>
+                    {t("intro.step." + step)}
+                  </li>
+                ))}
+              </ol>
               <button
                 type="button"
                 className="primary"
