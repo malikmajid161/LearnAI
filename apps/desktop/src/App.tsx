@@ -1,3 +1,4 @@
+import { LessonNotes } from "./features/chapter-01/visual-learning/LessonNotes";
 import { useEffect, useRef, useState } from "react";
 import {
   PlayerView,
@@ -92,7 +93,7 @@ export function App() {
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <span className="brand-icon" aria-hidden="true">
-            ✦
+            L
           </span>
           {t("app.brand")}
         </a>
@@ -226,13 +227,57 @@ export function App() {
               ) : (
                 <div className="classroom-layout">
                   <div className="lesson-surface">
+                    <div className="lesson-timeline">
+                      <div>
+                        <strong>{t("timeline.title")}</strong>
+                        <span>
+                          {state.beatIndex + 1} / {state.beatCount}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={state.beatCount - 1}
+                        step={1}
+                        value={state.beatIndex}
+                        aria-label={t("timeline.title")}
+                        onChange={(e) =>
+                          runtime.player.seek?.(Number(e.target.value))
+                        }
+                      />
+                      <div>
+                        <button
+                          type="button"
+                          disabled={state.beatIndex === 0}
+                          onClick={() =>
+                            runtime.player.seek?.(state.beatIndex - 1)
+                          }
+                        >
+                          ← {t("timeline.previous")}
+                        </button>
+                        <small>{t("timeline.help")}</small>
+                        <button
+                          type="button"
+                          disabled={state.beatIndex === state.beatCount - 1}
+                          onClick={() =>
+                            runtime.player.seek?.(state.beatIndex + 1)
+                          }
+                        >
+                          {t("timeline.next")} →
+                        </button>
+                      </div>
+                    </div>
                     <PlayerView
                       player={runtime.player}
                       labels={labels}
                       reduceMotion={reduceMotion}
                       activity={
                         scene >= 6 && scene <= 8 ? (
-                          <EverydayControls runtime={runtime} lab={lab} />
+                          <EverydayControls
+                            key={scene}
+                            runtime={runtime}
+                            lab={lab}
+                          />
                         ) : undefined
                       }
                       status={
@@ -246,10 +291,9 @@ export function App() {
                               (runtime.audio.speaker() ?? "narrator"),
                           )}
                           <span>
-                            {runtime.audio.getStatus() === "ur-pending" ||
-                            lang === "ur"
+                            {runtime.audio.getStatus() === "ur-pending"
                               ? t("audio.ur.pending")
-                              : t("audio.en")}
+                              : t(lang === "ur" ? "audio.ur" : "audio.en")}
                           </span>
                         </div>
                       }
@@ -406,7 +450,6 @@ export function App() {
                       </div>
                     )}
                     <div className="sidebar-foot">
-                      <span aria-hidden="true">✧</span>
                       <p>
                         {t(
                           scene <= 3
@@ -457,8 +500,7 @@ export function App() {
         )}
         <details className="lesson-notes">
           <summary>{t("app.notes")}</summary>
-          <p>{t("app.notes.body")}</p>
-          <small>{t("app.pending")}</small>
+          <LessonNotes lang={lang} />
         </details>
       </main>
       <footer>

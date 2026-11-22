@@ -47,8 +47,22 @@ def main():
         assert digest == clip["audio_sha256"] == mouth["audio_sha256"][clip["id"]]
     for entry in strings.values():
         assert entry.get("en") and entry.get("ur")
+    urdu = read(LESSON / "voice/ur-manifest.json")
+    speech = {c["id"]: c["text"] for c in read(LESSON / "voice/ur-speech.json")["clips"]}
+    energy = read(LESSON / "voice/ur-mouth-energy.json")
+    assert energy["timing_mode"] == "audio_energy"
+    assert len(urdu["clips"]) == len(clips) == 74
+    assert {c["id"] for c in urdu["clips"]} == set(voice)
+    for clip in urdu["clips"]:
+        assert clip["language"] == "ur" and clip["text"] == speech[clip["id"]]
+        assert clip["duration_ms"] > 0
+        assert hashlib.sha256((LESSON / clip["path"]).read_bytes()).hexdigest() == clip["audio_sha256"]
+        cues = energy["clips"][clip["id"]]
+        assert cues and any(c["viseme"] != 0 for c in cues)
+        assert all(c["at_ms"] >= 0 and c["duration_ms"] > 0 for c in cues)
+    assert all(b["narration"]["audio"].get("ur") for b in scene["beats"])
     assert len({b["id"] for b in scene["beats"]}) == len(scene["beats"])
-    print(f"PASS: local schemas, 12 ordered scenes, {len(scene['beats'])} beats, {len(clips)} audio clips")
+    print(f"PASS: local schemas, 12 ordered scenes, {len(scene['beats'])} beats, {len(clips)} English + {len(urdu['clips'])} Urdu audio clips")
 
 
 if __name__ == "__main__":

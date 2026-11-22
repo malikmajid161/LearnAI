@@ -470,8 +470,8 @@
       "ur": "Voice could not load — replay this line"
     },
     "app.voice.synthetic": {
-      "en": "Installed computer voices · Urdu speech pending",
-      "ur": "Installed computer voices · Urdu speech pending"
+      "en": "English narration · Urdu voice preview",
+      "ur": "English narration aur Urdu awaaz ka preview"
     },
     "app.motion": {
       "en": "Reduce motion",
@@ -994,12 +994,12 @@
       "ur": "Pause, then change the books the reader liked. Watch the suggested book change."
     },
     "demo.spacebooks": {
-      "en": "Space stories",
-      "ur": "Space stories"
+      "en": "Ali likes space",
+      "ur": "Ali ko space pasand hai"
     },
     "demo.sportbooks": {
-      "en": "Sports stories",
-      "ur": "Sports stories"
+      "en": "Ali likes sports",
+      "ur": "Ali ko sports pasand hain"
     },
     "demo.book.stars": {
       "en": "Star Maps",
@@ -1064,6 +1064,154 @@
     "intro.step.try": {
       "en": "Try it yourself",
       "ur": "Phir khud azmayein"
+    },
+    "timeline.title": {
+      "en": "Lesson timeline",
+      "ur": "Lesson ki timeline"
+    },
+    "timeline.previous": {
+      "en": "Previous part",
+      "ur": "Pichla hissa"
+    },
+    "timeline.next": {
+      "en": "Next part",
+      "ur": "Agla hissa"
+    },
+    "timeline.help": {
+      "en": "Drag to jump to a part. Skipping does not complete it.",
+      "ur": "Kisi hissay par jane ke liye slider chalayein. Skip karne se hissa complete nahi hota."
+    },
+    "audio.ur": {
+      "en": "Urdu preview voice",
+      "ur": "Urdu preview awaaz"
+    },
+    "notes.intro": {
+      "en": "Use these notes after the story. In each example, notice what is shown to the computer, what it does, and what its answer means.",
+      "ur": "Kahani ke baad yeh notes parhein. Har misaal mein dekhein computer ko kya diya, us ne kya kiya aur jawab ka kya matlab hai."
+    },
+    "notes.human.title": {
+      "en": "1. How Ali learns a new object",
+      "ur": "1. Ali nayi cheez kaise seekhta hai"
+    },
+    "notes.human.body": {
+      "en": "Ali sees a USB drive but does not know its name. The teacher names it, explains that it stores files, and shows metal and plastic versions. Ali notices that the cover can change while the object still does the same job. When he sees a mouse, he asks again instead of calling every small object a USB.",
+      "ur": "Ali USB dekhta hai lekin us ka naam nahi janta. Teacher naam aur files rakhne ka kaam batata hai, phir metal aur plastic USB dikhata hai. Ali samajhta hai ke cover badal sakta hai magar kaam wahi rehta hai. Mouse dekh kar woh dobara poochta hai."
+    },
+    "notes.human.example": {
+      "en": "Example: a silver USB and a green plastic USB can both carry your homework files. Different appearance does not always mean a different kind of object.",
+      "ur": "Misaal: silver USB aur hari plastic USB dono homework files rakh sakti hain. Alag dikhne ka matlab hamesha alag cheez nahi."
+    },
+    "notes.robo.title": {
+      "en": "2. How Robo uses named examples",
+      "ur": "2. Robo naam wali misaalein kaise istemal karta hai"
+    },
+    "notes.robo.body": {
+      "en": "We show Robo several different USB examples with the correct name. Its small model compares a new drawing with those examples using supplied shape and plug details. This is not a camera looking at a real object, and it does not understand everything a person understands.",
+      "ur": "Hum Robo ko mukhtalif USB misaalein sahi naam ke saath dikhate hain. Us ka chhota model di gayi shape aur plug ki tafseel se nayi drawing ka muqabla karta hai. Yeh camera nahi aur na hi insaan jitni samajh rakhta hai."
+    },
+    "notes.robo.example": {
+      "en": "Try this: name a USB example Mouse. Test a similar new USB and observe the computed answer. Correct the name and test again. Wrong teaching examples can lead to wrong answers; more useful, varied examples can help.",
+      "ur": "Azmayein: USB ki misaal ko Mouse ka naam dein aur nayi USB test karein. Phir naam sahi kar ke dobara test karein. Ghalat misaalein ghalat jawab ka sabab ban sakti hain."
+    },
+    "notes.digits.title": {
+      "en": "3. Reading handwriting",
+      "ur": "3. Haath ki likhai parhna"
+    },
+    "notes.digits.body": {
+      "en": "A handwritten number becomes a small grid of light and dark squares. This model learned patterns from 1,257 handwriting examples. It compares a new picture with those patterns and chooses a number. The test pictures were kept separate from training.",
+      "ur": "Haath ka likha number roshan aur gehray khanon ki chhoti tasveer banta hai. Model ne 1,257 likhai ki misaalon se patterns seekhe. Woh nayi tasveer ka un se muqabla kar ke number chunta hai. Test tasveerein training se alag thin."
+    },
+    "notes.digits.example": {
+      "en": "Example: people write 3 in different ways. Change the handwriting sample and compare the number Robo reads with the written label. Sample 4 is labelled 1, but this model reads it as 2. A confident-looking answer can still be wrong.",
+      "ur": "Misaal: log 3 mukhtalif tarah likhte hain. Sample badal kar Robo ka jawab asal label se milayein. Sample 4 ka label 1 hai lekin model usay 2 parhta hai. Saaf dikhne wala jawab bhi ghalat ho sakta hai."
+    },
+    "notes.words.title": {
+      "en": "4. Suggesting the next word",
+      "ur": "4. Agla lafz suggest karna"
+    },
+    "notes.words.body": {
+      "en": "A phone keyboard can suggest what you might type next. Our small example learns from classroom sentences by counting which word follows another. It uses the last word you entered; it is not reading your thoughts or private messages.",
+      "ur": "Phone ka keyboard agla lafz suggest kar sakta hai. Hamari chhoti misaal class ke jumlon mein ginti hai ke aik lafz ke baad kaunsa lafz aata hai. Yeh aap ka aakhri lafz dekhti hai, dimagh ya private messages nahi."
+    },
+    "notes.words.example": {
+      "en": "Example: Please bring the → book. Change the phrase to Pack your → bag, or Tell a → story. The suggestion changes because a different last word matches different examples. If the examples contain no matching pattern, there may be no suggestion. You still decide what to write.",
+      "ur": "Misaal: Please bring the → book. Pack your → bag, aur Tell a → story. Aakhri lafz badalne se misaalon ka match badalta hai. Match na ho to suggestion nahi milti. Kya likhna hai, aap khud chunte hain."
+    },
+    "notes.books.title": {
+      "en": "5. Choosing a book from your interests",
+      "ur": "5. Pasand se kitab chunna"
+    },
+    "notes.books.body": {
+      "en": "Imagine Ali enjoyed books about stars and the moon. The app compares the topics of those liked books with other available books. It suggests a new book with similar topics rather than choosing at random. It has not read Ali's mind.",
+      "ur": "Socho Ali ko sitaron aur chaand ki kitabein pasand aayin. App un ke topics ka doosri kitabon se muqabla karti hai aur miltay jultay topics ki nayi kitab suggest karti hai. Woh Ali ka dimagh nahi parhti."
+    },
+    "notes.books.example": {
+      "en": "Example: likes about space → Rocket Journey. Change the liked examples to cricket and football → Team Practice. The input is the liked books; the output is a suggested new book. A suggestion is an option, not a command or a guarantee that you will like it.",
+      "ur": "Misaal: space pasand → Rocket Journey. Pasand ki misaalein cricket aur football kar dein → Team Practice. Input pasand ki kitabein hain aur output nayi kitab ki suggestion. Yeh sirf aik option hai, pasand aane ki guarantee nahi."
+    },
+    "notes.sums.title": {
+      "en": "6. Fast calculation is not the same as learning",
+      "ur": "6. Tez hisaab aur seekhna aik baat nahi"
+    },
+    "notes.sums.body": {
+      "en": "A computer can add 2 + 3, carry digits in 4728 + 6895, or total a list of 100 numbers by following exact instructions. Fast calculation alone does not make that program AI. In the learning examples, the model uses patterns from examples to answer a new input.",
+      "ur": "Computer 2 + 3, 4728 + 6895 mein hasil aur 100 numbers ki jama tay shuda hidayaat se nikal sakta hai. Sirf tezi se hisaab karna AI nahi. Seekhne wali misaalon mein model purani misaalon ke patterns se naya input dekhta hai."
+    },
+    "notes.sums.example": {
+      "en": "Check it: 2 + 3 = 5 and 4728 + 6895 = 11623. The character timers illustrate the story; they are not measurements of how quickly real people think.",
+      "ur": "Jaanchein: 2 + 3 = 5 aur 4728 + 6895 = 11623. Characters ke timers kahani samjhate hain; yeh insaan ke sochne ke asal waqt ki paimaish nahi."
+    },
+    "notes.remember": {
+      "en": "Remember: examples matter, AI can make mistakes, and people should check important answers.",
+      "ur": "Yaad rakhein: misaalein aham hain, AI ghalti kar sakti hai aur zaroori jawab insaan ko jaanchne chahiyein."
+    },
+    "demo.ali_likes": {
+      "en": "Ali likes",
+      "ur": "Ali ko pasand hai"
+    },
+    "demo.topic_space": {
+      "en": "Space",
+      "ur": "Space"
+    },
+    "demo.topic_sports": {
+      "en": "Sports",
+      "ur": "Sports"
+    },
+    "demo.choose_interest": {
+      "en": "Choose an interest",
+      "ur": "Pasand chunein"
+    },
+    "demo.no_suggestion": {
+      "en": "No matching example",
+      "ur": "Milti misaal nahi"
+    },
+    "demo.pause_help": {
+      "en": "Changing an example pauses the story. Compare the results, then return to the story.",
+      "ur": "Misaal badalne par kahani rukti hai. Jawab milayein, phir kahani par wapas jayein."
+    },
+    "demo.before": {
+      "en": "Before",
+      "ur": "Pehle"
+    },
+    "demo.now": {
+      "en": "Now",
+      "ur": "Ab"
+    },
+    "demo.back_story": {
+      "en": "Back to the story",
+      "ur": "Kahani par wapas"
+    },
+    "demo.why_digits": {
+      "en": "A different picture changes the squares the model compares. Check Robo's number against the written label; it can be wrong.",
+      "ur": "Tasveer badalne se model ke dekhnay wale khanay badalte hain. Robo ka number asal label se milayein; ghalti ho sakti hai."
+    },
+    "demo.why_words": {
+      "en": "The last word selects matching classroom examples. A new last word can change the suggestion; no match means no suggestion.",
+      "ur": "Aakhri lafz se class ki misaalein milti hain. Naya lafz suggestion badal sakta hai; match na ho to suggestion nahi."
+    },
+    "demo.why_books": {
+      "en": "Space books lead to a space suggestion. Cricket and football books lead to a sports suggestion. The app compares book topics with the liked examples.",
+      "ur": "Space ki kitabein space ki suggestion deti hain. Cricket aur football ki kitabein sports ki suggestion deti hain. App kitab ke topics ko pasand ki misaalon se milati hai."
     }
   }
 }

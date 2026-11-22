@@ -23,6 +23,8 @@ export interface StagePort {
   restore(snapshot: unknown): void;
   perform(action: StageAction): void;
   setTimeScale(scale: number): void;
+  /** Optional deterministic stage clock advancement during timeline reconstruction. */
+  advance?(milliseconds: number): void;
 }
 export interface WidgetProps {
   lang: Language;
@@ -168,6 +170,8 @@ export interface Player {
   resume(): void;
   setSpeed(speed: Speed): void;
   setLang(lang: Language): void;
+  /** Jump to a beat without awarding completion for skipped beats. */
+  seek?(beatIndex: number): void;
   next(): void;
   back(): void;
   repeat(): void;

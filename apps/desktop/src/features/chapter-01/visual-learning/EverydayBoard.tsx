@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import digitModel from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
 import { books } from "./everyday-data";
 import type { LabState } from "./lab";
@@ -146,34 +147,38 @@ export function EverydayBoard({ lab }: { lab: LabState }) {
           >
             {t("demo.liked")}
           </text>
-          {lab.likedBooks.slice(0, 2).map((id, i) => (
-            <g key={id} transform={`translate(${294 + i * 94} 155)`}>
-              <rect
-                width="79"
-                height="98"
-                rx="5"
-                fill={id === "stars" || id === "moon" ? "#cfb77b" : "#89ada2"}
-              />
-              <path d="M9 0V98" stroke="#5e7e70" opacity=".5" />
-              <text
-                x="43"
-                y="47"
-                textAnchor="middle"
-                fontSize="10"
-                fill="#345857"
-              >
-                {t(books.find((b) => b.id === id)?.title ?? "demo.book.rocket")}
-              </text>
-              <circle
-                cx="42"
-                cy="70"
-                r="10"
-                fill="none"
-                stroke="#fff7d6"
-                strokeWidth="2"
-              />
-            </g>
-          ))}
+          <rect
+            x="294"
+            y="158"
+            width="174"
+            height="105"
+            rx="12"
+            fill="#cfdfc9"
+          />
+          <text
+            x="381"
+            y="196"
+            textAnchor="middle"
+            fontSize="16"
+            fill="#315650"
+          >
+            {t("demo.ali_likes")}
+          </text>
+          <text
+            x="381"
+            y="231"
+            textAnchor="middle"
+            fontSize="22"
+            fill="#315650"
+          >
+            {t(
+              lab.likedBooks.includes("stars")
+                ? "demo.topic_space"
+                : lab.likedBooks.includes("football")
+                  ? "demo.topic_sports"
+                  : "demo.choose_interest",
+            )}
+          </text>
           <path
             d="M493 203H535M526 195L535 203L526 211"
             fill="none"
@@ -217,9 +222,80 @@ export function EverydayControls({
   runtime: Runtime;
   lab: LabState;
 }) {
+  const baseline = useRef<{ lab: LabState; paused: boolean } | null>(null);
+  const [trying, setTrying] = useState(false);
+  const change = (name: string, args: Record<string, unknown>) => {
+    if (!baseline.current)
+      baseline.current = {
+        lab: runtime.lab.snapshot(),
+        paused: runtime.player.getState().paused,
+      };
+    runtime.player.pause();
+    runtime.player.performAction("lab", name, args);
+    setTrying(true);
+  };
+  const result = (state: LabState) =>
+    state.scene === 6
+      ? String(state.digitAnswer ?? "?")
+      : state.scene === 7
+        ? (state.suggestions[0]?.word ?? t("demo.no_suggestion"))
+        : state.recommendations[0]
+          ? t(books.find((b) => b.id === state.recommendations[0].id)!.title)
+          : "?";
+  const input = (state: LabState) =>
+    state.scene === 6
+      ? t("demo.handwriting") + " " + (state.digitIndex + 1)
+      : state.scene === 7
+        ? state.textContext
+        : t(
+            state.likedBooks.includes("stars")
+              ? "demo.topic_space"
+              : state.likedBooks.includes("football")
+                ? "demo.topic_sports"
+                : "demo.choose_interest",
+          );
   return (
     <section className="everyday-controls">
       <h3>{t("demo.tryit")}</h3>
+      <p>{t("demo.pause_help")}</p>
+      {trying && baseline.current && (
+        <div className="demo-comparison" role="status">
+          <div>
+            <small>{t("demo.before")}</small>
+            <p>{input(baseline.current.lab)}</p>
+            <strong>{result(baseline.current.lab)}</strong>
+          </div>
+          <div>
+            <small>{t("demo.now")}</small>
+            <p>{input(lab)}</p>
+            <strong>{result(lab)}</strong>
+          </div>
+          <p>
+            {t(
+              lab.scene === 6
+                ? "demo.why_digits"
+                : lab.scene === 7
+                  ? "demo.why_words"
+                  : "demo.why_books",
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              const saved = baseline.current;
+              if (saved) {
+                runtime.lab.restore(saved.lab);
+                if (!saved.paused) runtime.player.resume();
+              }
+              baseline.current = null;
+              setTrying(false);
+            }}
+          >
+            {t("demo.back_story")}
+          </button>
+        </div>
+      )}
+
       <p role="status" className="demo-result">
         {lab.scene === 6
           ? t("demo.roboreads") + ": " + (lab.digitAnswer ?? "?")
@@ -244,9 +320,7 @@ export function EverydayControls({
                 key={i}
                 data-digit-sample={i}
                 aria-pressed={lab.digitIndex === i}
-                onClick={() =>
-                  runtime.player.performAction("lab", "digit", { index: i })
-                }
+                onClick={() => change("digit", { index: i })}
               >
                 {t("demo.handwriting") + " " + (i + 1)}
               </button>
@@ -263,7 +337,7 @@ export function EverydayControls({
               value={lab.textContext}
               maxLength={80}
               onChange={(e) =>
-                runtime.player.performAction("lab", "suggest", {
+                change("suggest", {
                   context: e.target.value,
                 })
               }
@@ -274,9 +348,7 @@ export function EverydayControls({
               <button
                 type="button"
                 key={context}
-                onClick={() =>
-                  runtime.player.performAction("lab", "suggest", { context })
-                }
+                onClick={() => change("suggest", { context })}
               >
                 {context}
               </button>
@@ -290,7 +362,7 @@ export function EverydayControls({
             <button
               type="button"
               onClick={() =>
-                runtime.player.performAction("lab", "recommend", {
+                change("recommend", {
                   liked: ["stars", "moon"],
                 })
               }
@@ -300,7 +372,7 @@ export function EverydayControls({
             <button
               type="button"
               onClick={() =>
-                runtime.player.performAction("lab", "recommend", {
+                change("recommend", {
                   liked: ["football", "cricket"],
                 })
               }

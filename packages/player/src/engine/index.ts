@@ -364,6 +364,51 @@ export function createPlayer(options: PlayerOptions): Player {
       }
       notify();
     },
+    seek(index) {
+      if (
+        !active() ||
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= scene.beats.length
+      )
+        return;
+      const initial = snapshots.get(0);
+      if (initial === undefined) return;
+      unmount();
+      audio.stop();
+      state.finished = false;
+      stage.restore(copy(initial));
+      snapshots.clear();
+      stage.setTimeScale(1);
+      for (let i = 0; i <= index; i++) {
+        snapshots.set(i, copy(stage.snapshot()));
+        if (i === index) break;
+        const previous = scene.beats[i];
+        stage.setup(copy(previous.animation.start ?? {}));
+        let clock = 0;
+        for (const action of [...previous.animation.actions].sort(
+          (a, b) => a.at - b.at,
+        )) {
+          stage.advance?.(action.at - clock);
+          clock = action.at;
+          stage.perform({
+            target: action.target,
+            kind: action.do,
+            name: action.name,
+            args: copy(action.args ?? {}),
+          });
+        }
+        const spoken =
+          audio.durationMs(previous.id, state.lang) ??
+          captionDuration(resolveText(previous.narration.string));
+        const end =
+          Math.max(clock, spoken) +
+          (previous.advance.on === "timer" ? previous.advance.ms : 0);
+        stage.advance?.(end - clock);
+      }
+      stage.setTimeScale(state.paused ? 0 : state.speed);
+      enter(index);
+    },
     next() {
       if (!getState().canNext) return;
       if (state.beatIndex + 1 < scene.beats.length) enter(state.beatIndex + 1);

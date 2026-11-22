@@ -1,3 +1,7 @@
+import urManifest from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/ur-manifest.json";
+const urMouthData = import(
+  "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/ur-mouth-energy.json"
+);
 import activityStrings from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/strings.json";
 import {
   createPlayer,
@@ -19,7 +23,7 @@ import {
   type LabState,
 } from "./features/chapter-01/visual-learning/lab";
 const assets = import.meta.glob(
-  "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/audio/en/*.mp3",
+  "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/audio/*/*.mp3",
   { eager: true, query: "?url", import: "default" },
 ) as Record<string, string>;
 export const lessonStrings = {
@@ -35,12 +39,15 @@ export function makeRuntime(changed: () => void) {
     lab = new LessonLab();
   const urls = Object.fromEntries(
     Object.entries(assets).map(([path, url]) => [
-      "audio/en/" + path.split("/").at(-1),
+      "audio/" + path.split("/audio/")[1],
       url,
     ]),
   );
   const audio = new OfflineAudio(
-    manifest.clips,
+    [
+      ...manifest.clips,
+      ...urManifest.clips.map((c) => ({ ...c, language: "ur" as const })),
+    ],
     urls,
     () => player?.getState().clockMs ?? 0,
     changed,
@@ -54,6 +61,10 @@ export function makeRuntime(changed: () => void) {
     lang: "en",
     stage: {
       setup: (start) => world.setup(start),
+      advance: (ms) => {
+        world.tick(ms);
+        lab.tick(world.snapshot().clock);
+      },
       snapshot: () => ({ world: world.snapshot(), lab: lab.snapshot() }),
       restore: (value) => {
         const snapshot = value as { world: unknown; lab: LabState };
@@ -151,7 +162,16 @@ export function makeRuntime(changed: () => void) {
     defects,
     context: () => context,
     async start() {
-      audio.setMouthCues((await mouthData).default.clips);
+      const [english, urdu] = await Promise.all([mouthData, urMouthData]);
+      audio.setMouthCues({
+        ...english.default.clips,
+        ...Object.fromEntries(
+          Object.entries(urdu.default.clips).map(([id, cues]) => [
+            "ur/" + id,
+            cues,
+          ]),
+        ),
+      });
       if (dead) return;
       player.start();
       last = 0;

@@ -124,3 +124,30 @@ chapter cards with distinct original line icons, and a compact lesson intro with
 three learning steps. Remove the Works offline badge from Home and lesson UI.
 Keep developer folder/ownership details out of student screens. Consolidate
 repeated Home CSS rules and remove unused Home text while keeping shared assets.
+
+## Owner feedback: speech and transport
+
+Provide bundled Urdu narration for the Roman Urdu captions using the previously
+authorized local offline route. Preserve the caption script; record Urdu-script
+speech text, pinned model/license/provenance and measured durations separately.
+A single pretrained Urdu voice is acceptable for this implementation; native
+listening review remains pending. Urdu mouth motion is an actual audio-energy
+envelope, not claimed phonetic alignment. No runtime model download/service.
+English keeps its existing SAPI events. Do not use English audio for Urdu.
+
+Remove decorative star glyphs requested by the owner. Play/Pause selected/hover
+states must retain readable text. Add lesson timeline navigation in both
+directions, snapped to narration parts. Player seek rebuilds stage/model state
+from the initial snapshot through the same scripted actions without emitting
+completion events for skipped material. It preserves pause/speed. This is
+within-lesson navigation, not a chapter unlock or quiz pass. Existing Next and
+completion semantics remain unchanged. Optional StagePort.advance supports
+clock reconstruction; existing ports remain compatible. Test reconstruction,
+no skipped awards, pause preservation, language audio isolation and durations.
+
+Lesson notes owner refinement: six bilingual revision sections with real examples,
+inputs/results/reasons and limits: Ali/USB, Robo names, handwriting errors, word
+suggestions, books by interest and arithmetic versus learning. Reviewer status
+is recorded in developer reports, not shown as student revision material.
+Owner rejected the single offline Urdu voice as halting/unnatural; replacement
+needs distinct smooth teacher/student/Robo voices. Current clips are provisional.

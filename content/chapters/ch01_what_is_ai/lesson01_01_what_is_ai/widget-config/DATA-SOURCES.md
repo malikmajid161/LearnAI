@@ -22,3 +22,16 @@ Mouth positions use actual `VisemeReached` audio-position/duration events, reduc
 to six original SVG shapes. [Microsoft event documentation](https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer.visemereached).
 Playback chooses each pose from the audio element's actual current time, not a
 looping timer. Urdu speech and a human listening review remain pending.
+
+## Offline Urdu narration
+
+Urdu-script speech uses the official facebook/mms-tts-urd-script_arabic model,
+pinned revision 4c4f53d52e4f0b40cb8e7f36dcef66a2a73619c5, published by Meta.
+Model/source: https://huggingface.co/facebook/mms-tts-urd-script_arabic
+License: CC-BY-NC-4.0. Retain attribution and noncommercial conditions for these
+model-generated educational assets. Model weights are authoring-only, not in git
+and not required at application runtime. Roman Urdu captions keep their script;
+voice/ur-speech.json records the corresponding Urdu-script synthesis text.
+A single Urdu voice serves all speakers. Urdu mouths use measured audio-energy
+opening/closing, not phonetic visemes. Human pronunciation/listening review is
+pending; no native-speaker quality approval is claimed.

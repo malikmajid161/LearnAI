@@ -102,3 +102,41 @@ test("current playback failure is visible and animation drift can be corrected",
   audio.sync(2500);
   expect(element.currentTime).toBe(1.5);
 });
+
+test("Urdu selection uses its own bundled clip duration and energy mouth timing", () => {
+  vi.stubGlobal("Audio", FakeAudio);
+  const audio = new OfflineAudio(
+    [
+      { id: "one", path: "en.mp3", duration_ms: 5000, speaker: "teacher" },
+      {
+        id: "one",
+        language: "ur",
+        path: "ur.mp3",
+        duration_ms: 3200,
+        speaker: "teacher",
+      },
+    ],
+    { "en.mp3": "/en.mp3", "ur.mp3": "/ur.mp3" },
+    () => 0,
+    () => {},
+  );
+  audio.setMouthCues({
+    "ur/one": [
+      { at_ms: 0, duration_ms: 200, viseme: 2 },
+      { at_ms: 200, duration_ms: 200, viseme: 0 },
+    ],
+  });
+  audio.play("one", "ur");
+  expect(audio.element.src).toBe("/ur.mp3");
+  expect(audio.durationMs("one", "ur")).toBe(3200);
+  audio.element.currentTime = 0.1;
+  expect(audio.mouthPose()).toBe("open");
+  audio.pause();
+  expect(audio.mouthPose()).toBe("rest");
+  audio.resume();
+  audio.element.currentTime = 0.3;
+  expect(audio.mouthPose()).toBe("rest");
+  audio.play("one", "en");
+  expect(audio.element.src).toBe("/en.mp3");
+  expect(audio.durationMs("one", "en")).toBe(5000);
+});

@@ -2803,3 +2803,132 @@ footer {
 .course-shell .lesson-card {
   background: #e8eef8;
 }
+
+.lesson-shell [data-role="controls"] button {
+  background: #e6edf8;
+  color: #2d466d;
+  border-color: #c1cee2;
+  opacity: 1;
+}
+.lesson-shell [data-role="controls"] button[aria-pressed="true"] {
+  background: #3563d9;
+  color: #fff;
+  border-color: #3563d9;
+}
+.lesson-shell [data-role="controls"] [data-control="play-pause"],
+.lesson-shell [data-role="controls"] [data-control="play-pause"]:hover {
+  background: #3563d9;
+  color: #fff;
+  border-color: #3563d9;
+  opacity: 1;
+}
+.lesson-shell [data-role="controls"] button:disabled {
+  background: #dce3ed;
+  color: #63738c;
+  border-color: #cdd7e6;
+  opacity: 1;
+}
+.lesson-timeline {
+  padding: 16px 20px;
+  background: #e4ebf7;
+  border-bottom: 1px solid #d3deed;
+}
+.lesson-timeline > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #526b91;
+}
+.lesson-timeline input {
+  width: 100%;
+  accent-color: #3563d9;
+  margin: 14px 0;
+  cursor: pointer;
+}
+.lesson-timeline small {
+  font-size: 10px;
+  text-align: center;
+}
+.lesson-timeline button {
+  font-size: 11px;
+  background: #edf2fa;
+  border-color: #c8d5ea;
+  color: #365584;
+}
+
+.lesson-shell .lesson-settings {
+  color: #405a7c;
+}
+.lesson-shell .lesson-settings label {
+  color: #405a7c;
+}
+.revision-notes {
+  padding-top: 16px;
+  color: #405575;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.notes-grid > section {
+  background: #e4ebf6;
+  border: 1px solid #ced9e9;
+  border-radius: 14px;
+  padding: 22px;
+}
+.notes-grid h3 {
+  color: #2e4972;
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+.notes-example {
+  border-left: 3px solid #6488d8;
+  padding: 10px 14px;
+  background: #dce6f6;
+  border-radius: 0 9px 9px 0;
+  margin-top: 14px;
+}
+.notes-reminder {
+  background: #dceae6;
+  border-radius: 12px;
+  padding: 16px;
+  color: #365b53;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+  .notes-grid > section {
+    padding: 18px;
+  }
+}
+.demo-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.demo-comparison > div {
+  background: #dce6f6;
+  border: 1px solid #c5d4ec;
+  border-radius: 10px;
+  padding: 14px;
+  display: block;
+}
+.demo-comparison > div p {
+  margin: 8px 0;
+  font-size: 12px;
+}
+.demo-comparison > p,
+.demo-comparison > button {
+  grid-column: 1/-1;
+}
+.demo-comparison > button {
+  justify-self: start;
+}

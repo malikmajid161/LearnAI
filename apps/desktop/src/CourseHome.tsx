@@ -17,7 +17,7 @@ export function CourseHome({
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <span className="brand-icon" aria-hidden="true">
-            ✦
+            L
           </span>
           {text("brand")}
         </a>
@@ -106,7 +106,7 @@ export function CourseHome({
             <div className="course-benefits">
               {["watch", "try", "learn"].map((id, i) => (
                 <span key={id}>
-                  <b aria-hidden="true">{["◉", "✧", "↗"][i]}</b>
+                  <b aria-hidden="true">{["1", "2", "3"][i]}</b>
                   {text(id as "watch")}
                 </span>
               ))}
