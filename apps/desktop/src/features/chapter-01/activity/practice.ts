@@ -160,6 +160,7 @@ export function canEdit(state: Practice) {
   );
 }
 export type PracticeAction =
+  | { type: "next-object" }
   | { type: "choose"; id: string }
   | { type: "guess"; answer: Answer }
   | { type: "run" }
@@ -184,6 +185,19 @@ export function practiceAction(
     )
       return previous;
     return createPractice(action.number, previous.completed);
+  }
+  if (action.type === "next-object") {
+    if (previous.mission !== 0 && previous.mission !== 3) return previous;
+    const trials = currentTrials(previous);
+    if (!trials.some((t) => t.object === previous.chosen)) return previous;
+    const objects =
+      previous.mission === 0
+        ? [testPictures[0], testPictures[2]]
+        : testPictures;
+    const next = objects.find((p) => !trials.some((t) => t.object === p.id));
+    return next
+      ? practiceAction(previous, { type: "choose", id: next.id })
+      : previous;
   }
   const state = structuredClone(previous);
   const edit = (model: RecognizerState) => {

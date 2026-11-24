@@ -7,7 +7,7 @@ This map is for developers only. It is not rendered in the student interface.
 | Visual learning | Majid       | visual-learning/: Board.tsx, EverydayBoard.tsx, ThoughtBubble.tsx, lab.ts, calculations.ts, everyday-data.ts      |
 | Activity        | Khuzaima    | activity/: Explore.tsx is the hands-on UI; practice.ts is its state/logic                                         |
 | Shared examples | Coordinated | shared/lesson-examples.ts; changing these affects both guided and hands-on examples                               |
-| Quiz            | Majid       | packages/quiz for engine; content/chapters/ch01_what_is_ai/quiz for chapter data; not yet implemented             |
+| Quiz            | Majid       | quiz/ChapterQuiz.tsx and quiz.css for UI; packages/quiz for engine; content/chapters/ch01_what_is_ai/quiz for questions and strings |
 | Chatbot         | Khuzaima    | packages/progress for engine; content/chapters/ch01_what_is_ai/chatbot for chapter knowledge; not yet implemented |
 
 Narration, beat timeline, scene text, audio and voice timing:

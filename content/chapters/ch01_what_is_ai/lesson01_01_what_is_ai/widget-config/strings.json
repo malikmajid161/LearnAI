@@ -476,6 +476,30 @@
     "challenge.finalcomplete": {
       "en": "All four challenges completed. You improved Robo with new examples.",
       "ur": "All four challenges completed. You improved Robo with new examples."
+    },
+    "challenge.nextstep": {
+      "ur": "Agla qadam:",
+      "en": "Next step:"
+    },
+    "challenge.nextobject": {
+      "ur": "Agli cheez test karo",
+      "en": "Test the next object"
+    },
+    "challenge.selectguess": {
+      "ur": "Pehle apna andaza chuno: USB drive, Mouse, ya Mujhe abhi nahin pata. Phir Ask Robo dabao.",
+      "en": "First choose your prediction: USB drive, Mouse, or I do not know yet. Then press Ask Robo."
+    },
+    "challenge.pressask": {
+      "ur": "Andaza chun liya hai. Ab Ask Robo dabao aur us ka asal jawab dekho.",
+      "en": "Your prediction is selected. Press Ask Robo to see its actual answer."
+    },
+    "challenge.continuetest": {
+      "ur": "Ab Agli cheez test karo dabao, naya andaza chuno aur Robo se dobara poochho.",
+      "en": "Now press Test the next object, make another prediction and ask Robo again."
+    },
+    "challenge.checkgoals": {
+      "ur": "Neeche baqi qadam dekho. Robo ghalat tha to us ki misaalein theek karke dobara test karo.",
+      "en": "Check the remaining step below. If Robo was wrong, correct its examples and test again."
     }
   }
 }

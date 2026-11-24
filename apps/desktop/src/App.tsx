@@ -9,22 +9,34 @@ import {
 } from "@learnai/player";
 import { Classroom, ObjectArt } from "@learnai/stage/classroom";
 import { makeRuntime, text as t, type Runtime } from "./runtime";
-import type { LabState } from "./features/chapter-01/visual-learning/lab";
+import type { Practice } from "./features/chapter-01/activity/practice";
 import { Board } from "./features/chapter-01/visual-learning/Board";
 import { Explore } from "./features/chapter-01/activity/Explore";
 import { ThoughtBubble } from "./features/chapter-01/visual-learning/ThoughtBubble";
 import { CourseHome } from "./CourseHome";
-import { readPage, type Page } from "./navigation";
+import {
+  ChapterQuiz,
+  quizText,
+  type QuizSession,
+} from "./features/chapter-01/quiz/ChapterQuiz";
+import { ChapterNavigation } from "./features/chapter-01/ChapterNavigation";
+import {
+  readPreviewResults,
+  recordPreviewResult,
+  savePreviewResults,
+} from "./features/chapter-01/quiz/preview-results";
+import { readPage, pageHash, type Page } from "./navigation";
 import { EverydayControls } from "./features/chapter-01/visual-learning/EverydayBoard";
 export function App() {
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
+  const [quizSummary, setQuizSummary] = useState(readPreviewResults);
+  const [quizSession, setQuizSession] = useState<QuizSession | null>(null);
+  const [practice, setPractice] = useState<Practice | null>(null);
   const [, redraw] = useState(0),
     [started, setStarted] = useState(false),
-    [exploring, setExploring] = useState(false),
     [hint, setHint] = useState(false),
     [reduceMotion, setReduceMotion] = useState(false);
-  const runtimeRef = useRef<Runtime | null>(null),
-    saved = useRef<{ lab: LabState; paused: boolean } | null>(null);
+  const runtimeRef = useRef<Runtime | null>(null);
   useEffect(() => {
     const runtime = makeRuntime(() => redraw((n) => n + 1));
     runtimeRef.current = runtime;
@@ -44,13 +56,10 @@ export function App() {
   }, []);
   const navigate = (next: Page) => {
     runtimeRef.current?.player.pause();
-    window.location.hash =
-      next === "home"
-        ? "/home"
-        : next === "chapter"
-          ? "/chapter/1"
-          : "/lesson/1.1";
+    if (window.location.hash !== pageHash(next))
+      window.location.hash = pageHash(next);
     setPage(next);
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
   const runtime = runtimeRef.current;
   const state = runtime?.player.getState(),
@@ -58,23 +67,7 @@ export function App() {
     world = runtime?.world.snapshot();
   const scene = lab?.scene ?? 1,
     lang = state?.lang ?? "en";
-  const openExplore = () => {
-    if (!runtime) return;
-    saved.current = {
-      lab: runtime.lab.snapshot(),
-      paused: runtime.player.getState().paused,
-    };
-    runtime.player.pause();
-    setExploring(true);
-  };
-  const closeExplore = () => {
-    if (!runtime) return;
-    if (saved.current) {
-      runtime.lab.restore(saved.current.lab);
-      if (!saved.current.paused) runtime.player.resume();
-    }
-    setExploring(false);
-  };
+  const openExplore = () => navigate("activity");
   const group =
     scene <= 3 ? "human" : scene <= 8 ? "ai" : scene <= 11 ? "calc" : "connect";
   const audioStatus = runtime?.audio.getStatus();
@@ -89,7 +82,83 @@ export function App() {
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
-  if (page !== "lesson") return <CourseHome page={page} navigate={navigate} />;
+  if (page === "activity")
+    return (
+      <div className="app-shell lesson-shell">
+        <header className="topbar">
+          <a
+            className="brand"
+            href="#/home"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("home");
+            }}
+          >
+            <BrandLogo />
+          </a>
+          <button onClick={() => navigate("chapter")}>
+            ← {quizText("quiz.back", lang)}
+          </button>
+          <div className="language-switch">
+            {(["en", "ur"] as const).map((value) => (
+              <button
+                key={value}
+                aria-pressed={lang === value}
+                onClick={() => runtime?.player.setLang(value)}
+              >
+                {quizText(value === "en" ? "quiz.english" : "quiz.roman", lang)}
+              </button>
+            ))}
+          </div>
+        </header>
+        <ChapterNavigation active="activity" navigate={navigate} lang={lang} />
+        <main>
+          {runtime ? (
+            <Explore
+              runtime={runtime}
+              initialPractice={practice}
+              onPracticeChange={setPractice}
+            />
+          ) : (
+            <p role="status">{quizText("quiz.loading", lang)}</p>
+          )}
+          <div className="quiz-actions">
+            <button onClick={() => navigate("lesson")}>
+              ← {quizText("quiz.nav.lesson", lang)}
+            </button>
+            <button className="primary" onClick={() => navigate("quiz")}>
+              {quizText("quiz.start", lang)} →
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  if (page === "quiz")
+    return (
+      <ChapterQuiz
+        initialSession={quizSession}
+        onSessionChange={setQuizSession}
+        onNavigate={navigate}
+        initialAttempt={(quizSummary?.attempts ?? 0) + 1}
+        onResult={(score) => {
+          const next = recordPreviewResult(quizSummary, score);
+          setQuizSummary(next);
+          savePreviewResults(next);
+        }}
+        onBack={() => navigate("chapter")}
+        onLesson={() => navigate("lesson")}
+        initialLang={lang}
+        onOutcomes={(events) =>
+          window.dispatchEvent(
+            new CustomEvent("learnai:quiz-outcomes", { detail: events }),
+          )
+        }
+      />
+    );
+  if (page !== "lesson")
+    return (
+      <CourseHome page={page} navigate={navigate} quizSummary={quizSummary} />
+    );
   return (
     <div className="app-shell lesson-shell">
       <header className="topbar">
@@ -108,6 +177,7 @@ export function App() {
           <span aria-current="page">{t("app.lesson_number")}</span>
         </nav>
       </header>
+      <ChapterNavigation active="lesson" navigate={navigate} lang={lang} />
       <main>
         <div className="lesson-heading">
           <div>
@@ -196,26 +266,6 @@ export function App() {
           world && (
             <>
               <div className="lesson-mode">
-                <div>
-                  <button
-                    type="button"
-                    className={!exploring ? "selected" : ""}
-                    onClick={closeExplore}
-                  >
-                    {t("app.lesson")}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!state.finished}
-                    title={
-                      !state.finished ? t("app.explore.locked") : undefined
-                    }
-                    className={exploring ? "selected" : ""}
-                    onClick={openExplore}
-                  >
-                    {t("app.explore")}
-                  </button>
-                </div>
                 <span>
                   {t("app.scene") +
                     " " +
@@ -226,249 +276,239 @@ export function App() {
                     t("scene." + scene)}
                 </span>
               </div>
-              {exploring ? (
-                <Explore runtime={runtime} />
-              ) : (
-                <div className="classroom-layout">
-                  <div className="lesson-surface">
-                    <div className="lesson-timeline">
-                      <div>
-                        <strong>{t("timeline.title")}</strong>
-                        <span>
-                          {state.beatIndex + 1} / {state.beatCount}
-                        </span>
-                      </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={state.beatCount - 1}
-                        step={1}
-                        value={state.beatIndex}
-                        aria-label={t("timeline.title")}
-                        onChange={(e) =>
-                          runtime.player.seek?.(Number(e.target.value))
-                        }
-                      />
-                      <div>
-                        <button
-                          type="button"
-                          disabled={state.beatIndex === 0}
-                          onClick={() =>
-                            runtime.player.seek?.(state.beatIndex - 1)
-                          }
-                        >
-                          ← {t("timeline.previous")}
-                        </button>
-                        <small>{t("timeline.help")}</small>
-                        <button
-                          type="button"
-                          disabled={state.beatIndex === state.beatCount - 1}
-                          onClick={() =>
-                            runtime.player.seek?.(state.beatIndex + 1)
-                          }
-                        >
-                          {t("timeline.next")} →
-                        </button>
-                      </div>
+
+              <div className="classroom-layout">
+                <div className="lesson-surface">
+                  <div className="lesson-timeline">
+                    <div>
+                      <strong>{t("timeline.title")}</strong>
+                      <span>
+                        {state.beatIndex + 1} / {state.beatCount}
+                      </span>
                     </div>
-                    <PlayerView
-                      player={runtime.player}
-                      labels={labels}
-                      reduceMotion={reduceMotion}
-                      activity={
-                        scene >= 6 && scene <= 8 ? (
-                          <EverydayControls
-                            key={scene}
-                            runtime={runtime}
-                            lab={lab}
-                          />
-                        ) : undefined
-                      }
-                      status={
-                        <div className="speaker-line">
-                          <span
-                            className="speaker-dot"
-                            data-active={runtime.audio.isSpeaking()}
-                          />
-                          {t(
-                            "speaker." +
-                              (runtime.audio.speaker() ?? "narrator"),
-                          )}
-                          <span>
-                            {runtime.audio.getStatus() === "ur-pending"
-                              ? t("audio.ur.pending")
-                              : t(lang === "ur" ? "audio.ur" : "audio.en")}
-                          </span>
-                        </div>
-                      }
-                      onHint={() => setHint(!hint)}
-                      stage={
-                        <Classroom
-                          backgroundUrl={classroomBackground}
-                          state={world}
-                          title={t("stage.title")}
-                          labels={{
-                            teacher: t("stage.teacher"),
-                            student: t("stage.student"),
-                            robot: t("stage.robot"),
-                          }}
-                          covers={lab.covers}
-                          speaker={
-                            runtime.audio.speaker() === "narrator"
-                              ? undefined
-                              : runtime.audio.speaker()
-                          }
-                          speaking={runtime.audio.isSpeaking()}
-                          mouth={runtime.audio.mouthPose()}
-                          reduceMotion={reduceMotion}
-                          board={<Board lab={lab} world={world} />}
-                          foreground={
-                            scene >= 2 &&
-                            scene <= 3 &&
-                            lab.memory.length > 0 ? (
-                              <ThoughtBubble
-                                student={world.actors.find(
-                                  (a) => a.id === "student",
-                                )}
-                                memory={lab.memory}
-                              />
-                            ) : undefined
-                          }
-                        />
+                    <input
+                      type="range"
+                      min={0}
+                      max={state.beatCount - 1}
+                      step={1}
+                      value={state.beatIndex}
+                      aria-label={t("timeline.title")}
+                      onChange={(e) =>
+                        runtime.player.seek?.(Number(e.target.value))
                       }
                     />
-                    {hint && (
-                      <aside className="hint-card" role="status">
-                        {t("app.hint")}
-                      </aside>
-                    )}
-                    {(audioStatus === "error" || audioStatus === "blocked") && (
+                    <div>
                       <button
                         type="button"
-                        className="audio-warning"
+                        disabled={state.beatIndex === 0}
                         onClick={() =>
-                          audioStatus === "blocked"
-                            ? runtime.audio.resume()
-                            : runtime.player.repeat()
+                          runtime.player.seek?.(state.beatIndex - 1)
                         }
                       >
-                        {t(
-                          audioStatus === "blocked"
-                            ? "app.voice.blocked"
-                            : "app.voice.error",
-                        )}
+                        ← {t("timeline.previous")}
                       </button>
-                    )}
-                    {state.finished && (
-                      <div className="end-actions">
-                        <strong>{t("app.done")}</strong>
-                        <div>
-                          <button
-                            type="button"
-                            onClick={() => runtime.replay()}
-                          >
-                            {t("control.watchagain")}
-                          </button>
-                          <button
-                            type="button"
-                            className="primary"
-                            onClick={openExplore}
-                          >
-                            {t("control.teach")}
-                            <span aria-hidden="true">→</span>
-                          </button>
-                        </div>
-                        <small>{t("app.nextlesson")}</small>
-                      </div>
-                    )}
-                  </div>
-                  <aside className="learning-sidebar">
-                    <span className="eyebrow">{t("panel." + group)}</span>
-                    <h2>{t(panel + ".title")}</h2>
-                    <p>{t(panel + ".body")}</p>
-                    {scene <= 3 && (
-                      <div className="memory-panel">
-                        <h3>{t("panel.memory")}</h3>
-                        {lab.memory.length === 0 ? (
-                          <p className="empty-note">
-                            {t("panel.memory.empty")}
-                          </p>
-                        ) : (
-                          lab.memory.map((id) => (
-                            <div className="memory-card" key={id}>
-                              <svg viewBox="-40 -35 80 70" aria-hidden="true">
-                                <ObjectArt
-                                  kind={id === "mouse" ? "mouse" : "usb-" + id}
-                                />
-                              </svg>
-                              <div>
-                                <strong>
-                                  {t(
-                                    id === "mouse"
-                                      ? "stage.mouse"
-                                      : "stage.usb",
-                                  )}
-                                </strong>
-                                <small>{t("stage." + id)}</small>
-                              </div>
-                              <span aria-hidden="true">✓</span>
-                            </div>
-                          ))
-                        )}
-                      </div>
-                    )}
-                    {scene >= 4 && scene <= 5 && (
-                      <div className="evidence-panel">
-                        <h3>
-                          {t("panel.training")}
-                          <span>{lab.model.examples.length}</span>
-                        </h3>
-                        {lab.model.examples.length === 0 ? (
-                          <p className="empty-note">{t("panel.ai.empty")}</p>
-                        ) : (
-                          lab.model.examples.map((e) => (
-                            <div className="evidence-row" key={e.id}>
-                              <span className="example-dot" />
-                              {t("stage." + e.id)}
-                              <strong>{t("stage.usb")}</strong>
-                            </div>
-                          ))
-                        )}
-                        <p className="small-note">{t("model.note")}</p>
-                      </div>
-                    )}
-                    {scene >= 9 && lab.history.length > 0 && (
-                      <div className="timing-panel">
-                        <h3>{t("timing.demo")}</h3>
-                        {lab.history.map((row) => (
-                          <div key={row.kind}>
-                            <span>{t("stage." + row.kind)}</span>
-                            <strong>
-                              {(row.childStopped! / 1000).toFixed(1) + "s"}
-                            </strong>
-                            <strong>
-                              {(row.robotStopped! / 1000).toFixed(1) + "s"}
-                            </strong>
-                          </div>
-                        ))}
-                        <p>{t("timing.note")}</p>
-                      </div>
-                    )}
-                    <div className="sidebar-foot">
-                      <p>
-                        {t(
-                          scene <= 3
-                            ? "panel.human.note"
-                            : scene <= 8
-                              ? "analogy.note"
-                              : "panel.calc.note",
-                        )}
-                      </p>
+                      <small>{t("timeline.help")}</small>
+                      <button
+                        type="button"
+                        disabled={state.beatIndex === state.beatCount - 1}
+                        onClick={() =>
+                          runtime.player.seek?.(state.beatIndex + 1)
+                        }
+                      >
+                        {t("timeline.next")} →
+                      </button>
                     </div>
-                  </aside>
+                  </div>
+                  <PlayerView
+                    player={runtime.player}
+                    labels={labels}
+                    reduceMotion={reduceMotion}
+                    activity={
+                      scene >= 6 && scene <= 8 ? (
+                        <EverydayControls
+                          key={scene}
+                          runtime={runtime}
+                          lab={lab}
+                        />
+                      ) : undefined
+                    }
+                    status={
+                      <div className="speaker-line">
+                        <span
+                          className="speaker-dot"
+                          data-active={runtime.audio.isSpeaking()}
+                        />
+                        {t(
+                          "speaker." + (runtime.audio.speaker() ?? "narrator"),
+                        )}
+                        <span>
+                          {runtime.audio.getStatus() === "ur-pending"
+                            ? t("audio.ur.pending")
+                            : t(lang === "ur" ? "audio.ur" : "audio.en")}
+                        </span>
+                      </div>
+                    }
+                    onHint={() => setHint(!hint)}
+                    stage={
+                      <Classroom
+                        backgroundUrl={classroomBackground}
+                        state={world}
+                        title={t("stage.title")}
+                        labels={{
+                          teacher: t("stage.teacher"),
+                          student: t("stage.student"),
+                          robot: t("stage.robot"),
+                        }}
+                        covers={lab.covers}
+                        speaker={
+                          runtime.audio.speaker() === "narrator"
+                            ? undefined
+                            : runtime.audio.speaker()
+                        }
+                        speaking={runtime.audio.isSpeaking()}
+                        mouth={runtime.audio.mouthPose()}
+                        reduceMotion={reduceMotion}
+                        board={<Board lab={lab} world={world} />}
+                        foreground={
+                          scene >= 2 && scene <= 3 && lab.memory.length > 0 ? (
+                            <ThoughtBubble
+                              student={world.actors.find(
+                                (a) => a.id === "student",
+                              )}
+                              memory={lab.memory}
+                            />
+                          ) : undefined
+                        }
+                      />
+                    }
+                  />
+                  {hint && (
+                    <aside className="hint-card" role="status">
+                      {t("app.hint")}
+                    </aside>
+                  )}
+                  {(audioStatus === "error" || audioStatus === "blocked") && (
+                    <button
+                      type="button"
+                      className="audio-warning"
+                      onClick={() =>
+                        audioStatus === "blocked"
+                          ? runtime.audio.resume()
+                          : runtime.player.repeat()
+                      }
+                    >
+                      {t(
+                        audioStatus === "blocked"
+                          ? "app.voice.blocked"
+                          : "app.voice.error",
+                      )}
+                    </button>
+                  )}
+                  {state.finished && (
+                    <div className="end-actions">
+                      <strong>{t("app.done")}</strong>
+                      <div>
+                        <button type="button" onClick={() => runtime.replay()}>
+                          {t("control.watchagain")}
+                        </button>
+                        <button
+                          type="button"
+                          className="primary"
+                          onClick={openExplore}
+                        >
+                          {t("control.teach")}
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      </div>
+                      <small>{t("app.nextlesson")}</small>
+                    </div>
+                  )}
                 </div>
-              )}
+                <aside className="learning-sidebar">
+                  <span className="eyebrow">{t("panel." + group)}</span>
+                  <h2>{t(panel + ".title")}</h2>
+                  <p>{t(panel + ".body")}</p>
+                  {scene <= 3 && (
+                    <div className="memory-panel">
+                      <h3>{t("panel.memory")}</h3>
+                      {lab.memory.length === 0 ? (
+                        <p className="empty-note">{t("panel.memory.empty")}</p>
+                      ) : (
+                        lab.memory.map((id) => (
+                          <div className="memory-card" key={id}>
+                            <svg viewBox="-40 -35 80 70" aria-hidden="true">
+                              <ObjectArt
+                                kind={id === "mouse" ? "mouse" : "usb-" + id}
+                              />
+                            </svg>
+                            <div>
+                              <strong>
+                                {t(
+                                  id === "mouse" ? "stage.mouse" : "stage.usb",
+                                )}
+                              </strong>
+                              <small>{t("stage." + id)}</small>
+                            </div>
+                            <span aria-hidden="true">✓</span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
+                  {scene >= 4 && scene <= 5 && (
+                    <div className="evidence-panel">
+                      <h3>
+                        {t("panel.training")}
+                        <span>{lab.model.examples.length}</span>
+                      </h3>
+                      {lab.model.examples.length === 0 ? (
+                        <p className="empty-note">{t("panel.ai.empty")}</p>
+                      ) : (
+                        lab.model.examples.map((e) => (
+                          <div className="evidence-row" key={e.id}>
+                            <span className="example-dot" />
+                            {t("stage." + e.id)}
+                            <strong>{t("stage.usb")}</strong>
+                          </div>
+                        ))
+                      )}
+                      <p className="small-note">{t("model.note")}</p>
+                    </div>
+                  )}
+                  {scene >= 9 && lab.history.length > 0 && (
+                    <div className="timing-panel">
+                      <h3>{t("timing.demo")}</h3>
+                      {lab.history.map((row) => (
+                        <div key={row.kind}>
+                          <span>{t("stage." + row.kind)}</span>
+                          <strong>
+                            {(row.childStopped! / 1000).toFixed(1) + "s"}
+                          </strong>
+                          <strong>
+                            {(row.robotStopped! / 1000).toFixed(1) + "s"}
+                          </strong>
+                        </div>
+                      ))}
+                      <p>{t("timing.note")}</p>
+                    </div>
+                  )}
+                  <div className="sidebar-foot">
+                    <p>
+                      {t(
+                        scene <= 3
+                          ? "panel.human.note"
+                          : scene <= 8
+                            ? "analogy.note"
+                            : "panel.calc.note",
+                      )}
+                    </p>
+                  </div>
+                </aside>
+              </div>
               <div className="lesson-settings">
+                <button type="button" onClick={() => navigate("quiz")}>
+                  {quizText("quiz.start", lang)} →
+                </button>
                 <button
                   type="button"
                   aria-pressed={runtime.audio.isEnabled()}
@@ -493,7 +533,6 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => {
-                    setExploring(false);
                     runtime.replay();
                   }}
                 >

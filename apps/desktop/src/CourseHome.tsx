@@ -1,6 +1,9 @@
 import chapterOneIcon from "./assets/chapter-icons/chapter-01-robot.png";
 import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-natural.png";
 import { BrandLogo } from "./BrandLogo";
+import { quizText } from "./features/chapter-01/quiz/ChapterQuiz";
+import type { PreviewSummary } from "./features/chapter-01/quiz/preview-results";
+import { ChapterNavigation } from "./features/chapter-01/ChapterNavigation";
 import { useState } from "react";
 import { Classroom } from "@learnai/stage/classroom";
 import strings from "./shell-strings.json";
@@ -9,9 +12,11 @@ import type { Page } from "./navigation";
 export function CourseHome({
   page,
   navigate,
+  quizSummary,
 }: {
   page: Page;
   navigate: (page: Page) => void;
+  quizSummary?: PreviewSummary | null;
 }) {
   const [lang, setLang] = useState<"en" | "ur">("en");
   const text = (id: keyof typeof strings) => strings[id][lang];
@@ -188,6 +193,11 @@ export function CourseHome({
               <p>{text("chapter_intro")}</p>
             </section>
             <div className="chapter-lessons">
+              <ChapterNavigation
+                active="chapter"
+                navigate={navigate}
+                lang={lang}
+              />
               {[1, 2].map((n) => (
                 <article className="lesson-card" key={n}>
                   <span className="lesson-number">1.{n}</span>
@@ -211,6 +221,79 @@ export function CourseHome({
                 </article>
               ))}
             </div>
+            <section className="chapter-quiz-card chapter-activity-card">
+              <div>
+                <span className="eyebrow">
+                  {quizText("quiz.nav.activity", lang)}
+                </span>
+                <h2>{quizText("quiz.activity_card_title", lang)}</h2>
+                <p>{quizText("quiz.activity_card_body", lang)}</p>
+              </div>
+              <button className="primary" onClick={() => navigate("activity")}>
+                {quizText("quiz.open_activity", lang)} →
+              </button>
+            </section>
+            <section className="chapter-quiz-card">
+              <div>
+                <span className="eyebrow">{quizText("quiz.title", lang)}</span>
+                <h2>{quizText("quiz.card_title", lang)}</h2>
+                <p>{quizText("quiz.card_body", lang)}</p>
+                {quizSummary ? (
+                  <div className="quiz-previous-result" aria-live="polite">
+                    <span>
+                      <small>{quizText("quiz.last_result", lang)}</small>
+                      <strong>
+                        {quizSummary.last.correct} / {quizSummary.last.total}{" "}
+                        {quizText("quiz.marks", lang)}
+                      </strong>
+                    </span>
+                    <span>
+                      <small>{quizText("quiz.percentage", lang)}</small>
+                      <strong>
+                        {Math.round(
+                          (quizSummary.last.correct / quizSummary.last.total) *
+                            100,
+                        )}
+                        %
+                      </strong>
+                    </span>
+                    <span>
+                      <small>{quizText("quiz.status", lang)}</small>
+                      <strong>
+                        {quizText(
+                          quizSummary.last.correct * 100 >=
+                            quizSummary.last.total * 70
+                            ? "quiz.pass_status"
+                            : "quiz.retry_status",
+                          lang,
+                        )}
+                      </strong>
+                    </span>
+                    <span>
+                      <small>{quizText("quiz.best_result", lang)}</small>
+                      <strong>
+                        {quizSummary.best.correct} / {quizSummary.best.total} ·{" "}
+                        {Math.round(
+                          (quizSummary.best.correct / quizSummary.best.total) *
+                            100,
+                        )}
+                        %
+                      </strong>
+                    </span>
+                    <small className="quiz-preview-note">
+                      {quizText("quiz.browser_result", lang)}
+                    </small>
+                  </div>
+                ) : (
+                  <p className="quiz-no-attempt">
+                    {quizText("quiz.no_attempt", lang)}
+                  </p>
+                )}
+              </div>
+              <button className="primary" onClick={() => navigate("quiz")}>
+                {quizText("quiz.start", lang)} →
+              </button>
+            </section>
           </>
         )}
       </main>

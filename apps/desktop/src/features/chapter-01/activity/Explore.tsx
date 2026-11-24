@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
 import { Mouth } from "@learnai/stage/mouth";
 import type { Label } from "@learnai/widgets-sim/recognizer";
-import { text as t, type Runtime } from "../../../runtime";
+import { text, type Runtime } from "../../../runtime";
+import "./activity.css";
 import {
   canEdit,
   createPractice,
@@ -13,15 +14,8 @@ import {
   testPictures,
   type Answer,
   type PracticeAction,
+  type Practice,
 } from "./practice";
-const answerName = (answer: Answer) =>
-  t(
-    answer === "unknown"
-      ? "lab.unknown"
-      : answer === "mouse"
-        ? "lab.known.mouse"
-        : "lab.known.usb",
-  );
 function PictureArt({ art }: { art: string }) {
   return (
     <svg viewBox="-45 -38 90 76" aria-hidden="true">
@@ -30,11 +24,38 @@ function PictureArt({ art }: { art: string }) {
   );
 }
 
-export function Explore({ runtime }: { runtime: Runtime }) {
-  const [session, setSession] = useState(() => createPractice()),
+export function Explore({
+  runtime,
+  initialPractice,
+  onPracticeChange,
+}: {
+  runtime: Runtime;
+  initialPractice?: Practice | null;
+  onPracticeChange?: (practice: Practice) => void;
+}) {
+  const t = (key: string) => text(key, runtime.player.getState().lang);
+  const answerName = (answer: Answer) =>
+    t(
+      answer === "unknown"
+        ? "lab.unknown"
+        : answer === "mouse"
+          ? "lab.known.mouse"
+          : "lab.known.usb",
+    );
+  const title = useRef<HTMLHeadingElement>(null);
+  const [session, setSession] = useState(
+      () => initialPractice ?? createPractice(),
+    ),
     [teachingId, setTeachingId] = useState("metal"),
     [teachingLabel, setTeachingLabel] = useState<Label>("usb"),
     [bankOpen, setBankOpen] = useState(true);
+  useEffect(() => {
+    onPracticeChange?.(session);
+  }, [session, onPracticeChange]);
+  useEffect(() => {
+    title.current?.focus();
+    title.current?.scrollIntoView?.({ block: "start", behavior: "smooth" });
+  }, [session.mission]);
   const send = (action: PracticeAction) => {
     runtime.audio.stop();
     const next = practiceAction(session, action);
@@ -109,10 +130,10 @@ export function Explore({ runtime }: { runtime: Runtime }) {
         : session.mission === 2
           ? [testPictures[2]]
           : testPictures;
-  const done =
-    session.mission === 3
-      ? score.total === 5 && score.correct === 5
-      : criteria.every((c) => c.done);
+  const done = session.completed.includes(session.mission);
+  const nextObject =
+    (session.mission === 0 || session.mission === 3) &&
+    objects.some((p) => !latest.some((trial) => trial.object === p.id));
   const nearest = result?.nearestId
     ? teachingPictures.find((p) => p.id === result.nearestId)
     : null;
@@ -124,7 +145,9 @@ export function Explore({ runtime }: { runtime: Runtime }) {
       <header className="challenge-heading">
         <div>
           <span className="eyebrow">{t("challenge.eyebrow")}</span>
-          <h2 id="explore-title">{t("challenge.title")}</h2>
+          <h2 id="explore-title" ref={title} tabIndex={-1}>
+            {t("challenge.title")}
+          </h2>
           <p>{t("challenge.subtitle")}</p>
         </div>
         <span className="challenge-progress">
@@ -160,6 +183,13 @@ export function Explore({ runtime }: { runtime: Runtime }) {
           <p>{t("challenge.mission." + session.mission + ".body")}</p>
         </div>
       </div>
+      <p className="challenge-next-step" role="status">
+        {done
+          ? t("challenge.complete")
+          : t("challenge.nextstep") +
+            " " +
+            t(criteria.find((c) => !c.done)?.key ?? "challenge.keeptrying")}
+      </p>
       <div className="challenge-layout">
         <div className="challenge-main">
           <section className="evidence-tray">
@@ -349,6 +379,19 @@ export function Explore({ runtime }: { runtime: Runtime }) {
                 ))}
               </div>
             </fieldset>
+            <p className="test-instruction" role="status">
+              {t(
+                !session.guess
+                  ? "challenge.selectguess"
+                  : !lastTrial
+                    ? "challenge.pressask"
+                    : nextObject
+                      ? "challenge.continuetest"
+                      : done
+                        ? "challenge.complete"
+                        : "challenge.checkgoals",
+              )}
+            </p>
             <button
               type="button"
               className="primary challenge-run"
@@ -359,6 +402,16 @@ export function Explore({ runtime }: { runtime: Runtime }) {
               {t("lab.test")}
               <span aria-hidden="true">→</span>
             </button>
+            {nextObject && (
+              <button
+                type="button"
+                data-control="next-object"
+                disabled={!lastTrial}
+                onClick={() => send({ type: "next-object" })}
+              >
+                {t("challenge.nextobject")} →
+              </button>
+            )}
           </section>
         </div>
         <aside className="challenge-sidebar">
@@ -507,7 +560,9 @@ export function Explore({ runtime }: { runtime: Runtime }) {
                     ? "challenge.finalcomplete"
                     : "challenge.complete",
                 )
-              : t("challenge.keeptrying")}
+              : t("challenge.nextstep") +
+                " " +
+                t(criteria.find((c) => !c.done)?.key ?? "challenge.keeptrying")}
           </strong>
           <small>{t("challenge.local")}</small>
         </div>

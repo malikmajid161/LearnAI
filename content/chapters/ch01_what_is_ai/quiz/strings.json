@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "1.Q.1.stem": {
+      "en": "Ali sees a USB drive for the first time. What helps him understand it?",
+      "ur": "Ali pehli baar USB drive dekhta hai. Usay samajhne mein kya madad milti hai?"
+    },
+    "1.Q.1.why": {
+      "en": "Ali asks questions and compares examples. A name alone does not explain everything an object does.",
+      "ur": "Ali sawal poochta aur misaalein dekhta hai. Sirf naam se cheez ka poora kaam samajh nahin aata."
+    },
+    "1.Q.1.a": {
+      "en": "Ask its name and use, then look at examples.",
+      "ur": "Us ka naam aur kaam pooch kar misaalein dekhna."
+    },
+    "1.Q.1.b": {
+      "en": "Only count the chairs.",
+      "ur": "Sirf kursiyan ginna."
+    },
+    "1.Q.1.c": {
+      "en": "Ignore the object.",
+      "ur": "Cheez ko nazar andaaz karna."
+    },
+    "1.Q.1.d": {
+      "en": "Memorise its colour only.",
+      "ur": "Sirf us ka rang yaad karna."
+    },
+    "1.Q.2.stem": {
+      "en": "One USB is plastic and another is metal. What can still be the same?",
+      "ur": "Ek USB plastic aur doosri metal ki hai. Dono mein kya aik jaisa ho sakta hai?"
+    },
+    "1.Q.2.why": {
+      "en": "Objects can share a use even when their material, colour or outer shape differs.",
+      "ur": "Cheezon ka kaam aik ho sakta hai chahe un ka rang, material ya shakal mukhtalif ho."
+    },
+    "1.Q.2.a": {
+      "en": "Their outer shape must match exactly.",
+      "ur": "Dono ki bahar ki shakal bilkul aik honi chahiye."
+    },
+    "1.Q.2.b": {
+      "en": "Both can be USB drives used to carry files.",
+      "ur": "Dono files rakhne wali USB drives ho sakti hain."
+    },
+    "1.Q.2.c": {
+      "en": "Both must be a mouse.",
+      "ur": "Dono zaroor mouse hongi."
+    },
+    "1.Q.2.d": {
+      "en": "Their colour must match.",
+      "ur": "Dono ka rang aik hona zaroori hai."
+    },
+    "1.Q.3.stem": {
+      "en": "Before Robo has any named examples, what is a sensible response to an unfamiliar object?",
+      "ur": "Naam wali misaalein milne se pehle Robo anjaan cheez ko kya kahe?"
+    },
+    "1.Q.3.why": {
+      "en": "The lesson model can reject an unfamiliar input instead of pretending it has enough evidence. Not every AI system has this same rule.",
+      "ur": "Is lesson ka model kam misaalon par anjaan jawab de sakta hai. Har AI ka yahi rule hona zaroori nahin."
+    },
+    "1.Q.3.a": {
+      "en": "I understand every object.",
+      "ur": "Main har cheez samajhta hoon."
+    },
+    "1.Q.3.b": {
+      "en": "Every object is a mouse.",
+      "ur": "Har cheez mouse hai."
+    },
+    "1.Q.3.c": {
+      "en": "I do not know yet.",
+      "ur": "Mujhe abhi nahin pata."
+    },
+    "1.Q.3.d": {
+      "en": "It must be a USB.",
+      "ur": "Yeh zaroor USB hai."
+    },
+    "1.Q.4.stem": {
+      "en": "Which set gives Robo more useful practice recognising different USB drives?",
+      "ur": "Mukhtalif USB pehchanne ke liye Robo ko kaunsi misaalein zyada madad dein gi?"
+    },
+    "1.Q.4.why": {
+      "en": "Varied, correctly named examples cover more of the differences Robo may meet later.",
+      "ur": "Mukhtalif aur sahi naam wali misaalein Robo ko nayi shaklon ko pehchanne mein madad deti hain."
+    },
+    "1.Q.4.a": {
+      "en": "The same USB repeated with the same view.",
+      "ur": "Aik hi USB aik hi taraf se baar baar."
+    },
+    "1.Q.4.b": {
+      "en": "Only pictures of classroom chairs.",
+      "ur": "Sirf classroom ki kursiyon ki tasveerein."
+    },
+    "1.Q.4.c": {
+      "en": "USB pictures all named mouse.",
+      "ur": "USB ki har tasveer ko mouse kehna."
+    },
+    "1.Q.4.d": {
+      "en": "Correctly named USBs with different shapes.",
+      "ur": "Mukhtalif shaklon ki sahi naam wali USBs."
+    },
+    "1.Q.5.stem": {
+      "en": "A USB example was wrongly named mouse. Robo now calls a new USB a mouse. What should you check first?",
+      "ur": "USB ki misaal ko ghalti se mouse kaha gaya. Robo nayi USB ko mouse kehta hai. Pehle kya check karo?"
+    },
+    "1.Q.5.why": {
+      "en": "An incorrect training name can lead to an incorrect prediction. Inspect and correct the example, then test again.",
+      "ur": "Misaal ka ghalat naam prediction ko ghalat kar sakta hai. Naam theek karo aur dobara test karo."
+    },
+    "1.Q.5.a": {
+      "en": "The names attached to its examples.",
+      "ur": "Misaalon par lagaye gaye naam."
+    },
+    "1.Q.5.b": {
+      "en": "The classroom wall colour.",
+      "ur": "Classroom ki deewar ka rang."
+    },
+    "1.Q.5.c": {
+      "en": "The speaker volume.",
+      "ur": "Speaker ki awaaz."
+    },
+    "1.Q.5.d": {
+      "en": "The number of buttons on the page.",
+      "ur": "Page par buttons ki tadaad."
+    },
+    "1.Q.6.stem": {
+      "en": "After correcting a wrong example name, what should you do next?",
+      "ur": "Misaal ka ghalat naam theek karne ke baad kya karna chahiye?"
+    },
+    "1.Q.6.why": {
+      "en": "A new test shows whether the correction actually changed the computed result.",
+      "ur": "Naya test batata hai ke naam theek karne se model ka asal jawab badla ya nahin."
+    },
+    "1.Q.6.a": {
+      "en": "Hide all wrong answers.",
+      "ur": "Saare ghalat jawab chhupa do."
+    },
+    "1.Q.6.b": {
+      "en": "Test again and compare the new answer.",
+      "ur": "Dobara test karke naya jawab dekho."
+    },
+    "1.Q.6.c": {
+      "en": "Assume the result is fixed without checking.",
+      "ur": "Bina check kiye samjho sab theek ho gaya."
+    },
+    "1.Q.6.d": {
+      "en": "Change the displayed score by hand.",
+      "ur": "Score apni marzi se badal do."
+    },
+    "1.Q.7.stem": {
+      "en": "Why test Robo with an object it was not shown during teaching?",
+      "ur": "Robo ko aisi cheez se test kyun karein jo pehle misaal mein nahin dikhai?"
+    },
+    "1.Q.7.why": {
+      "en": "An unseen example checks more than remembering one teaching picture. It still cannot prove the model is always right.",
+      "ur": "Nayi misaal se sirf purani tasveer yaad hona check nahin hota. Phir bhi aik test har jawab sahi hone ka saboot nahin."
+    },
+    "1.Q.7.a": {
+      "en": "To guarantee every future answer is right.",
+      "ur": "Har aanay wala jawab sahi karne ki guarantee ke liye."
+    },
+    "1.Q.7.b": {
+      "en": "To avoid checking its answer.",
+      "ur": "Us ka jawab check na karne ke liye."
+    },
+    "1.Q.7.c": {
+      "en": "To see whether it can recognise a new example.",
+      "ur": "Dekhne ke liye ke woh nayi misaal pehchan sakta hai ya nahin."
+    },
+    "1.Q.7.d": {
+      "en": "To make the screen brighter.",
+      "ur": "Screen ko roshan karne ke liye."
+    },
+    "1.Q.8.stem": {
+      "en": "Robo recognised a mouse. You remove its only mouse example. What should you expect?",
+      "ur": "Robo ne mouse pehchana. Tum us ki mouse wali akeli misaal hata do. Kya ho sakta hai?"
+    },
+    "1.Q.8.why": {
+      "en": "A model uses the examples available to it. Changing those examples can change its result; it does not change the real object.",
+      "ur": "Model maujood misaalon ko use karta hai. Unhein badalne se jawab badal sakta hai, asal cheez nahin."
+    },
+    "1.Q.8.a": {
+      "en": "It must learn more about every mouse.",
+      "ur": "Woh har mouse ko aur achhi tarah samajh jayega."
+    },
+    "1.Q.8.b": {
+      "en": "Nothing can ever affect a model answer.",
+      "ur": "Model ka jawab kabhi badal nahin sakta."
+    },
+    "1.Q.8.c": {
+      "en": "The object becomes a USB in real life.",
+      "ur": "Asal zindagi mein mouse USB ban jata hai."
+    },
+    "1.Q.8.d": {
+      "en": "Its answer can change because its evidence changed.",
+      "ur": "Misaal hatne ki wajah se us ka jawab badal sakta hai."
+    },
+    "1.Q.9.stem": {
+      "en": "Robo gets four out of five test objects right. What does this tell us?",
+      "ur": "Robo paanch mein se chaar cheezein sahi pehchanta hai. Is se kya pata chalta hai?"
+    },
+    "1.Q.9.why": {
+      "en": "Four correct answers out of five describe this test only. Look at the mistake before deciding how to improve the examples.",
+      "ur": "Paanch mein se chaar sahi sirf is test ka natija hai. Behtari se pehle ghalti ko dekho."
+    },
+    "1.Q.9.a": {
+      "en": "It made one mistake on these five tests.",
+      "ur": "In paanch tests mein us ne aik ghalti ki."
+    },
+    "1.Q.9.b": {
+      "en": "It will always be right now.",
+      "ur": "Ab woh hamesha sahi hoga."
+    },
+    "1.Q.9.c": {
+      "en": "It understands every object like a person.",
+      "ur": "Woh insan ki tarah har cheez samajhta hai."
+    },
+    "1.Q.9.d": {
+      "en": "All five answers were correct.",
+      "ur": "Paanchon jawab sahi thay."
+    },
+    "1.Q.10.stem": {
+      "en": "A new compact USB is missed, but larger USBs are recognised. What is a useful improvement?",
+      "ur": "Chhoti USB pehchani nahin gayi lekin bari USBs pehchani gayin. Kya behtari karo?"
+    },
+    "1.Q.10.why": {
+      "en": "A relevant varied example may fill a gap in the model experience. Retesting is needed to check the effect.",
+      "ur": "Mutaliqa nayi misaal model ki kami poori kar sakti hai. Asar jaanne ke liye dobara test zaroori hai."
+    },
+    "1.Q.10.a": {
+      "en": "Write a perfect score on screen.",
+      "ur": "Screen par poora score likh do."
+    },
+    "1.Q.10.b": {
+      "en": "Add a correctly named compact example and retest.",
+      "ur": "Chhoti USB ki sahi naam wali misaal do aur dobara test karo."
+    },
+    "1.Q.10.c": {
+      "en": "Add more unrelated chair pictures.",
+      "ur": "Aur kursiyon ki tasveerein do."
+    },
+    "1.Q.10.d": {
+      "en": "Rename all USBs as mouse.",
+      "ur": "Saari USBs ka naam mouse rakh do."
+    },
+    "1.Q.11.stem": {
+      "en": "In the handwriting example, what does the computer examine?",
+      "ur": "Haath se likhe number ki misaal mein computer kya dekhta hai?"
+    },
+    "1.Q.11.why": {
+      "en": "The small digit model works with image pixels. It cannot read someone thoughts.",
+      "ur": "Number wala chhota model tasveer ke pixels use karta hai. Woh kisi ka zehan nahin parhta."
+    },
+    "1.Q.11.a": {
+      "en": "Only the classroom clock.",
+      "ur": "Sirf classroom ki ghari."
+    },
+    "1.Q.11.b": {
+      "en": "Only how loud the teacher speaks.",
+      "ur": "Sirf teacher ki awaaz ki oonchai."
+    },
+    "1.Q.11.c": {
+      "en": "The picture pixels and patterns learned from examples.",
+      "ur": "Tasveer ke pixels aur misaalon se seekhe patterns."
+    },
+    "1.Q.11.d": {
+      "en": "The writer thoughts directly.",
+      "ur": "Likhne wale ke zehan ko seedha."
+    },
+    "1.Q.12.stem": {
+      "en": "A handwritten number is hard to read and the model gets it wrong. Which conclusion is fair?",
+      "ur": "Likha hua number mushkil hai aur model ghalat jawab deta hai. Sahi baat kya hai?"
+    },
+    "1.Q.12.why": {
+      "en": "Learning from examples does not remove every error. Difficult or different inputs can still confuse the model.",
+      "ur": "Misaalon se seekhne ke baad bhi har ghalti khatam nahin hoti. Mushkil ya mukhtalif input model ko uljha sakta hai."
+    },
+    "1.Q.12.a": {
+      "en": "Training guarantees every answer is correct.",
+      "ur": "Training har jawab sahi hone ki guarantee hai."
+    },
+    "1.Q.12.b": {
+      "en": "All computers understand handwriting perfectly.",
+      "ur": "Har computer likhai bilkul sahi samajhta hai."
+    },
+    "1.Q.12.c": {
+      "en": "The wrong answer should be hidden.",
+      "ur": "Ghalat jawab chhupa dena chahiye."
+    },
+    "1.Q.12.d": {
+      "en": "A trained model can still make mistakes.",
+      "ur": "Seekha hua model bhi ghalti kar sakta hai."
+    },
+    "1.Q.13.stem": {
+      "en": "Why can the next-word suggestion change when you change the words before it?",
+      "ur": "Pehle wale alfaaz badalne se agla lafz suggest karne ka jawab kyun badalta hai?"
+    },
+    "1.Q.13.why": {
+      "en": "The lesson uses counts of words seen together in its example sentences. Changing context changes the matching pattern.",
+      "ur": "Lesson mein jumlon ke saath aanay wale alfaaz gine jate hain. Pehle ke alfaaz badlein to milta hua pattern badalta hai."
+    },
+    "1.Q.13.a": {
+      "en": "Different word pairs have different learned counts.",
+      "ur": "Mukhtalif lafzon ke joron ki seekhi hui ginti mukhtalif hoti hai."
+    },
+    "1.Q.13.b": {
+      "en": "It always chooses the longest word.",
+      "ur": "Woh hamesha sab se lamba lafz chunta hai."
+    },
+    "1.Q.13.c": {
+      "en": "It reads your mind.",
+      "ur": "Woh tumhara zehan parhta hai."
+    },
+    "1.Q.13.d": {
+      "en": "It ignores every earlier word.",
+      "ur": "Woh pehle ke saare alfaaz nazar andaaz karta hai."
+    },
+    "1.Q.14.stem": {
+      "en": "The small word model suggests a word. Does that prove it understands the whole sentence like a person?",
+      "ur": "Chhota word model aik lafz suggest karta hai. Kya is se sabit hota hai ke woh insan ki tarah poora jumla samajhta hai?"
+    },
+    "1.Q.14.why": {
+      "en": "A useful pattern-based suggestion is not evidence of human-like understanding.",
+      "ur": "Pattern ki madad se acha lafz dena insan jaisi samajh ka saboot nahin."
+    },
+    "1.Q.14.a": {
+      "en": "Yes. It cannot make any mistakes.",
+      "ur": "Haan. Woh kabhi ghalti nahin kar sakta."
+    },
+    "1.Q.14.b": {
+      "en": "No. It uses a small pattern of words seen together.",
+      "ur": "Nahin. Woh saath dekhe gaye alfaaz ka chhota pattern use karta hai."
+    },
+    "1.Q.14.c": {
+      "en": "Yes. One suggestion proves complete understanding.",
+      "ur": "Haan. Aik suggestion poori samajh ka saboot hai."
+    },
+    "1.Q.14.d": {
+      "en": "Yes. It must understand every language.",
+      "ur": "Haan. Woh zaroor har zaban samajhta hai."
+    },
+    "1.Q.15.stem": {
+      "en": "You change the liked-book examples from space stories to sports stories. Why might the recommendation change?",
+      "ur": "Pasand ki kitabain space se sports par badal do. Nayi kitab ka mashwara kyun badal sakta hai?"
+    },
+    "1.Q.15.why": {
+      "en": "The lesson compares book topics with interests learned from the liked examples. It is not a guarantee that you will like the suggestion.",
+      "ur": "Lesson mein pasand ki misaalon se topics milaye jate hain. Mashwara aayi kitab pasand aanay ki guarantee nahin."
+    },
+    "1.Q.15.a": {
+      "en": "The screen colour chooses the book.",
+      "ur": "Screen ka rang kitab chunta hai."
+    },
+    "1.Q.15.b": {
+      "en": "Recommendations never use examples.",
+      "ur": "Kitab ka mashwara kabhi misaalein use nahin karta."
+    },
+    "1.Q.15.c": {
+      "en": "The interest pattern from the examples changed.",
+      "ur": "Misaalon se banne wala pasand ka pattern badal gaya."
+    },
+    "1.Q.15.d": {
+      "en": "Every student must like the same book.",
+      "ur": "Har student ko aik hi kitab pasand honi chahiye."
+    },
+    "1.Q.16.stem": {
+      "en": "A normal calculator adds 24 and 18 by following addition rules. Is being fast enough to prove it learns from examples?",
+      "ur": "Aam calculator jama ke rules se 24 aur 18 jama karta hai. Kya sirf tez hona misaalon se seekhne ka saboot hai?"
+    },
+    "1.Q.16.why": {
+      "en": "The calculator follows a fixed procedure. In this comparison, learning means changing a model using examples, not just calculating quickly.",
+      "ur": "Calculator tay-shuda tareeqa use karta hai. Yahan seekhne ka matlab misaalon se model banana ya badalna hai, sirf tez hisaab nahin."
+    },
+    "1.Q.16.a": {
+      "en": "Yes. Every fast program learns.",
+      "ur": "Haan. Har tez program seekhta hai."
+    },
+    "1.Q.16.b": {
+      "en": "Yes. All addition is AI training.",
+      "ur": "Haan. Har jama AI training hai."
+    },
+    "1.Q.16.c": {
+      "en": "Yes. Fast answers are always learned answers.",
+      "ur": "Haan. Har tez jawab seekha hua hota hai."
+    },
+    "1.Q.16.d": {
+      "en": "No. Speed alone does not show learning.",
+      "ur": "Nahin. Sirf raftaar seekhne ka saboot nahin."
+    },
+    "1.Q.17.stem": {
+      "en": "Which example shows learning from examples rather than only following a fixed addition procedure?",
+      "ur": "Kaunsi misaal sirf jama ka tay-shuda tareeqa nahin, balkay misaalon se seekhna dikhati hai?"
+    },
+    "1.Q.17.why": {
+      "en": "The digit model learns patterns from training pictures. The other listed tasks can follow fixed arithmetic or counting instructions.",
+      "ur": "Number ka model tasveeron se patterns seekhta hai. Baqi diye gaye kaam tay-shuda hisaab ya ginti se ho sakte hain."
+    },
+    "1.Q.17.a": {
+      "en": "A model trained on handwritten digit pictures.",
+      "ur": "Haath se likhe numbers ki tasveeron par seekhne wala model."
+    },
+    "1.Q.17.b": {
+      "en": "A calculator carrying one in a sum.",
+      "ur": "Jama mein carry karne wala calculator."
+    },
+    "1.Q.17.c": {
+      "en": "A program adding the same list of numbers.",
+      "ur": "Numbers ki aik list jama karne wala program."
+    },
+    "1.Q.17.d": {
+      "en": "A timer counting down from ten.",
+      "ur": "Das se ulti ginti karne wala timer."
+    },
+    "1.Q.18.stem": {
+      "en": "Robo correctly names a USB. Which statement should we avoid?",
+      "ur": "Robo USB ka naam sahi batata hai. Kaunsi baat kehna theek nahin?"
+    },
+    "1.Q.18.why": {
+      "en": "One correct name shows one successful prediction, not complete human understanding of use, meaning and situations.",
+      "ur": "Aik sahi naam aik sahi prediction hai, kaam aur har surat-e-haal ki poori insani samajh nahin."
+    },
+    "1.Q.18.a": {
+      "en": "The model could still make a mistake later.",
+      "ur": "Model baad mein bhi ghalti kar sakta hai."
+    },
+    "1.Q.18.b": {
+      "en": "Robo now understands everything about USBs like a person.",
+      "ur": "Ab Robo insan ki tarah USB ke bare mein sab kuch samajhta hai."
+    },
+    "1.Q.18.c": {
+      "en": "Robo matched this input using its examples.",
+      "ur": "Robo ne misaalon ki madad se yeh input pehchana."
+    },
+    "1.Q.18.d": {
+      "en": "We can test another new USB.",
+      "ur": "Hum aik aur nayi USB test kar sakte hain."
+    },
+    "1.Q.19.stem": {
+      "en": "You guessed Robo would say USB, but it said mouse. The real object is a mouse. What happened?",
+      "ur": "Tum ne socha Robo USB kahega, lekin us ne mouse kaha. Asal cheez mouse hai. Kya hua?"
+    },
+    "1.Q.19.why": {
+      "en": "Your guess about a model and the correctness of its answer are different checks. Compare the model answer with the real object.",
+      "ur": "Model ke jawab ka andaza aur us jawab ka sahi hona alag baatein hain. Model ka jawab asal cheez se milao."
+    },
+    "1.Q.19.a": {
+      "en": "Both answers must be correct.",
+      "ur": "Dono jawab zaroor sahi hain."
+    },
+    "1.Q.19.b": {
+      "en": "The true object depends on your guess.",
+      "ur": "Asal cheez tumhare andazay par depend karti hai."
+    },
+    "1.Q.19.c": {
+      "en": "Robo was correct, but your prediction of Robo was wrong.",
+      "ur": "Robo sahi tha, lekin Robo ke jawab ka tumhara andaza ghalat tha."
+    },
+    "1.Q.19.d": {
+      "en": "Robo was wrong because you disagreed.",
+      "ur": "Robo ghalat tha kyunke tum ne doosra socha."
+    },
+    "1.Q.20.stem": {
+      "en": "What is the best way to judge an improvement after adding more examples?",
+      "ur": "Aur misaalein dene ke baad behtari kaise check karni chahiye?"
+    },
+    "1.Q.20.why": {
+      "en": "A comparison needs actual results on the test set. More examples may help, but the new run must show what changed.",
+      "ur": "Muqable ke liye test set ke asal natayij chahiye. Aur misaalein madad kar sakti hain, lekin naya run bataye ga ke kya badla."
+    },
+    "1.Q.20.a": {
+      "en": "Count only the answers you like.",
+      "ur": "Sirf pasand ke jawab gino."
+    },
+    "1.Q.20.b": {
+      "en": "Assume more examples always make every answer right.",
+      "ur": "Samjho aur misaalein dene se har jawab hamesha sahi hota hai."
+    },
+    "1.Q.20.c": {
+      "en": "Replace the results with a perfect score.",
+      "ur": "Natayij ki jagah poora score likh do."
+    },
+    "1.Q.20.d": {
+      "en": "Retest the same set and compare real results, including mistakes.",
+      "ur": "Wohi test set dobara chala kar asal natayij aur ghaltiyan milao."
+    },
+    "quiz.title": {
+      "en": "Chapter 1 quiz",
+      "ur": "Chapter 1 ka quiz"
+    },
+    "quiz.subtitle": {
+      "en": "Put the ideas into practice. Think through each example.",
+      "ur": "Har misaal par socho aur apni samajh check karo."
+    },
+    "quiz.intro": {
+      "en": "20 questions about people learning, Robo, everyday AI and fixed rules. You can revisit answers before submitting.",
+      "ur": "Insani seekhne, Robo, rozmarra AI aur tay-shuda rules par 20 sawal. Submit se pehle jawab badal sakte ho."
+    },
+    "quiz.rule": {
+      "en": "Pass with 14 out of 20 correct answers (70%). There is no timer, and you can try again.",
+      "ur": "Pass ke liye 20 mein se 14 jawab sahi chahiye (70%). Waqt ki pabandi nahin, dobara koshish bhi kar sakte ho."
+    },
+    "quiz.start": {
+      "en": "Start quiz",
+      "ur": "Quiz shuru karo"
+    },
+    "quiz.back": {
+      "en": "Back to Chapter 1",
+      "ur": "Chapter 1 par wapas"
+    },
+    "quiz.english": {
+      "en": "English",
+      "ur": "English"
+    },
+    "quiz.roman": {
+      "en": "Roman Urdu",
+      "ur": "Roman Urdu"
+    },
+    "quiz.question": {
+      "en": "Question",
+      "ur": "Sawal"
+    },
+    "quiz.of": {
+      "en": "of",
+      "ur": "mein se"
+    },
+    "quiz.answered": {
+      "en": "answered",
+      "ur": "jawab diye"
+    },
+    "quiz.previous": {
+      "en": "Previous",
+      "ur": "Pichhla"
+    },
+    "quiz.next": {
+      "en": "Next question",
+      "ur": "Agla sawal"
+    },
+    "quiz.review": {
+      "en": "Review answers",
+      "ur": "Jawab dekho"
+    },
+    "quiz.review_title": {
+      "en": "Ready to submit?",
+      "ur": "Submit karne ke liye tayyar?"
+    },
+    "quiz.review_body": {
+      "en": "Check your answers below. Select a question number to change it.",
+      "ur": "Neeche jawab dekho. Badalne ke liye sawal ka number chuno."
+    },
+    "quiz.submit": {
+      "en": "Submit quiz",
+      "ur": "Quiz submit karo"
+    },
+    "quiz.missing": {
+      "en": "Answer every question before submitting.",
+      "ur": "Submit se pehle har sawal ka jawab do."
+    },
+    "quiz.unanswered": {
+      "en": "Not answered yet",
+      "ur": "Abhi jawab nahin diya"
+    },
+    "quiz.passed": {
+      "en": "Well done — you passed!",
+      "ur": "Shabash — tum pass ho gaye!"
+    },
+    "quiz.retry_title": {
+      "en": "Good effort. Let’s build on it.",
+      "ur": "Achhi koshish. Ab samajh ko aur behtar karo."
+    },
+    "quiz.result_intro": {
+      "en": "Review the explanations, revisit the lesson and try again when you are ready.",
+      "ur": "Wazahat parho, lesson dobara dekho aur tayyar ho kar phir koshish karo."
+    },
+    "quiz.correct": {
+      "en": "Correct",
+      "ur": "Sahi"
+    },
+    "quiz.incorrect": {
+      "en": "Needs another look",
+      "ur": "Dobara samjho"
+    },
+    "quiz.your_answer": {
+      "en": "Your answer",
+      "ur": "Tumhara jawab"
+    },
+    "quiz.right_answer": {
+      "en": "Correct answer",
+      "ur": "Sahi jawab"
+    },
+    "quiz.retry": {
+      "en": "Try a new attempt",
+      "ur": "Nayi koshish karo"
+    },
+    "quiz.lesson": {
+      "en": "Revisit the lesson",
+      "ur": "Lesson dobara dekho"
+    },
+    "quiz.attempt": {
+      "en": "Attempt",
+      "ur": "Koshish"
+    },
+    "quiz.local": {
+      "en": "Your latest and best scores are kept on this browser for the preview. Student accounts and school progress are not connected yet.",
+      "ur": "Preview ke liye aakhri aur behtareen score is browser par rehte hain. Student accounts aur school progress abhi connect nahin hain."
+    },
+    "quiz.history": {
+      "en": "This session’s attempts",
+      "ur": "Is session ki koshishein"
+    },
+    "quiz.map": {
+      "en": "Question navigator",
+      "ur": "Sawalon ki fehrist"
+    },
+    "quiz.selected": {
+      "en": "Selected answer",
+      "ur": "Chuna hua jawab"
+    },
+    "quiz.card_title": {
+      "en": "Check your understanding",
+      "ur": "Apni samajh check karo"
+    },
+    "quiz.card_body": {
+      "en": "20 real-world questions, clear explanations and unlimited retries.",
+      "ur": "Rozmarra misaalon par 20 sawal, saaf wazahat aur dobara koshish."
+    },
+    "quiz.leave": {
+      "en": "Leave this attempt? Your current answers will be cleared.",
+      "ur": "Kya yeh koshish chhorni hai? Abhi ke jawab mit jayein ge."
+    },
+    "quiz.no_attempt": {
+      "ur": "Abhi quiz nahin diya",
+      "en": "Not attempted yet"
+    },
+    "quiz.percentage": {
+      "ur": "Feesad",
+      "en": "Percentage"
+    },
+    "quiz.status": {
+      "ur": "Natija",
+      "en": "Result"
+    },
+    "quiz.best_result": {
+      "ur": "Behtareen score",
+      "en": "Best score"
+    },
+    "quiz.browser_result": {
+      "ur": "Is browser ka preview natija",
+      "en": "Preview result on this browser"
+    },
+    "quiz.marks": {
+      "ur": "marks",
+      "en": "marks"
+    },
+    "quiz.questions": {
+      "ur": "sawal",
+      "en": "questions"
+    },
+    "quiz.last_result": {
+      "ur": "Pichhli koshish",
+      "en": "Last attempt"
+    },
+    "quiz.retry_status": {
+      "ur": "Mazeed mashq karo",
+      "en": "Keep practising"
+    },
+    "quiz.pass_status": {
+      "ur": "Pass",
+      "en": "Passed"
+    },
+    "quiz.activity_card_body": {
+      "ur": "Chaar challenges karo. Misaalein badlo aur Robo ke asal jawabon ka muqabla karo.",
+      "en": "Work through four challenges. Change the examples and compare what Robo actually predicts."
+    },
+    "quiz.nav.home": {
+      "ur": "Home",
+      "en": "Home"
+    },
+    "quiz.open_activity": {
+      "ur": "Mashq kholo",
+      "en": "Open activity"
+    },
+    "quiz.nav.quiz": {
+      "ur": "Quiz",
+      "en": "Quiz"
+    },
+    "quiz.nav.lesson": {
+      "ur": "Seekhna",
+      "en": "Learning"
+    },
+    "quiz.loading": {
+      "ur": "Mashq khul rahi hai…",
+      "en": "Opening the activity…"
+    },
+    "quiz.nav.chapter": {
+      "ur": "Chapter 1",
+      "en": "Chapter 1"
+    },
+    "quiz.activity_card_title": {
+      "ur": "Sikhao, test karo aur behtar banao",
+      "en": "Teach, test and improve"
+    },
+    "quiz.nav.activity": {
+      "ur": "Mashq",
+      "en": "Activity"
+    },
+    "quiz.nav.location": {
+      "ur": "Tumhara page",
+      "en": "Your location"
+    },
+    "quiz.nav.modules": {
+      "ur": "Chapter 1 ke hissay",
+      "en": "Chapter 1 sections"
+    }
+  }
+}
