@@ -483,7 +483,7 @@
     },
     "quiz.title": {
       "en": "Chapter 1 quiz",
-      "ur": "Chapter 1 ka quiz"
+      "ur": "باب ۱ کا کوئز"
     },
     "quiz.subtitle": {
       "en": "Put the ideas into practice. Think through each example.",
@@ -499,7 +499,7 @@
     },
     "quiz.start": {
       "en": "Start quiz",
-      "ur": "Quiz shuru karo"
+      "ur": "کوئز شروع کریں"
     },
     "quiz.back": {
       "en": "Back to Chapter 1",
@@ -559,11 +559,11 @@
     },
     "quiz.passed": {
       "en": "Well done — you passed!",
-      "ur": "Shabash — tum pass ho gaye!"
+      "ur": "کامیاب"
     },
     "quiz.retry_title": {
       "en": "Good effort. Let’s build on it.",
-      "ur": "Achhi koshish. Ab samajh ko aur behtar karo."
+      "ur": "دوبارہ کوشش کریں"
     },
     "quiz.result_intro": {
       "en": "Review the explanations, revisit the lesson and try again when you are ready.",
@@ -615,38 +615,38 @@
     },
     "quiz.card_title": {
       "en": "Check your understanding",
-      "ur": "Apni samajh check karo"
+      "ur": "اپنی سمجھ کو جانچیں"
     },
     "quiz.card_body": {
       "en": "20 real-world questions, clear explanations and unlimited retries.",
-      "ur": "Rozmarra misaalon par 20 sawal, saaf wazahat aur dobara koshish."
+      "ur": "حقیقی زندگی سے ۲۰ سوالات، واضح وضاحتیں اور دوبارہ کوشش کی سہولت۔"
     },
     "quiz.leave": {
       "en": "Leave this attempt? Your current answers will be cleared.",
       "ur": "Kya yeh koshish chhorni hai? Abhi ke jawab mit jayein ge."
     },
     "quiz.no_attempt": {
-      "ur": "Abhi quiz nahin diya",
+      "ur": "ابھی کوشش نہیں کی گئی",
       "en": "Not attempted yet"
     },
     "quiz.percentage": {
-      "ur": "Feesad",
+      "ur": "فیصد",
       "en": "Percentage"
     },
     "quiz.status": {
-      "ur": "Natija",
+      "ur": "حالت",
       "en": "Result"
     },
     "quiz.best_result": {
-      "ur": "Behtareen score",
+      "ur": "بہترین نتیجہ",
       "en": "Best score"
     },
     "quiz.browser_result": {
-      "ur": "Is browser ka preview natija",
+      "ur": "یہ نتیجہ صرف اسی براؤزر میں محفوظ ہے۔",
       "en": "Preview result on this browser"
     },
     "quiz.marks": {
-      "ur": "marks",
+      "ur": "نمبر",
       "en": "marks"
     },
     "quiz.questions": {
@@ -654,7 +654,7 @@
       "en": "questions"
     },
     "quiz.last_result": {
-      "ur": "Pichhli koshish",
+      "ur": "آخری نتیجہ",
       "en": "Last attempt"
     },
     "quiz.retry_status": {
@@ -666,23 +666,23 @@
       "en": "Passed"
     },
     "quiz.activity_card_body": {
-      "ur": "Chaar challenges karo. Misaalein badlo aur Robo ke asal jawabon ka muqabla karo.",
+      "ur": "چار سرگرمیاں مکمل کریں۔ مثالیں بدلیں اور روبو کے حقیقی جوابات کا موازنہ کریں۔",
       "en": "Work through four challenges. Change the examples and compare what Robo actually predicts."
     },
     "quiz.nav.home": {
-      "ur": "Home",
+      "ur": "ہوم",
       "en": "Home"
     },
     "quiz.open_activity": {
-      "ur": "Mashq kholo",
+      "ur": "سرگرمی کھولیں",
       "en": "Open activity"
     },
     "quiz.nav.quiz": {
-      "ur": "Quiz",
+      "ur": "کوئز",
       "en": "Quiz"
     },
     "quiz.nav.lesson": {
-      "ur": "Seekhna",
+      "ur": "سبق",
       "en": "Learning"
     },
     "quiz.loading": {
@@ -690,23 +690,23 @@
       "en": "Opening the activity…"
     },
     "quiz.nav.chapter": {
-      "ur": "Chapter 1",
+      "ur": "باب ۱",
       "en": "Chapter 1"
     },
     "quiz.activity_card_title": {
-      "ur": "Sikhao, test karo aur behtar banao",
+      "ur": "سکھائیں، جانچیں اور بہتر بنائیں",
       "en": "Teach, test and improve"
     },
     "quiz.nav.activity": {
-      "ur": "Mashq",
+      "ur": "سرگرمی",
       "en": "Activity"
     },
     "quiz.nav.location": {
-      "ur": "Tumhara page",
+      "ur": "موجودہ مقام",
       "en": "Your location"
     },
     "quiz.nav.modules": {
-      "ur": "Chapter 1 ke hissay",
+      "ur": "باب ۱ کے حصے",
       "en": "Chapter 1 sections"
     }
   }

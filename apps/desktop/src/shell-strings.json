@@ -1,119 +1,119 @@
 {
   "home": {
     "en": "Home",
-    "ur": "Home"
+    "ur": "ہوم"
   },
   "course": {
     "en": "Your AI learning journey",
-    "ur": "AI seekhne ka safar"
+    "ur": "مصنوعی ذہانت سیکھنے کا سفر"
   },
   "welcome": {
     "en": "Your first step into AI.",
-    "ur": "AI ki duniya mein pehla qadam."
+    "ur": "مصنوعی ذہانت کی دنیا میں پہلا قدم۔"
   },
   "intro": {
     "en": "Learn through classroom stories, real examples and hands-on challenges. Start with how people learn.",
-    "ur": "Classroom ki kahaniyon, asli misaalon aur amli challenges se seekhein. Insaan kaise seekhta hai, yahan se shuru karein."
+    "ur": "کلاس روم کی کہانیوں، حقیقی مثالوں اور عملی سرگرمیوں سے سیکھیں۔ آغاز اس بات سے کریں کہ انسان کیسے سیکھتا ہے۔"
   },
   "open": {
     "en": "Explore Chapter 1",
-    "ur": "Chapter 1 dekhein"
+    "ur": "باب ۱ دیکھیں"
   },
   "chapters": {
     "en": "Explore the course",
-    "ur": "Course dekhein"
+    "ur": "کورس دریافت کریں"
   },
   "available": {
     "en": "Ready to explore",
-    "ur": "Abhi dekhein"
+    "ur": "سیکھنا شروع کریں"
   },
   "soon": {
     "en": "Coming soon",
-    "ur": "Jald aa raha hai"
+    "ur": "جلد دستیاب ہوگا"
   },
   "chapter": {
     "en": "Chapter",
-    "ur": "Chapter"
+    "ur": "باب"
   },
   "back": {
     "en": "Back to Home",
-    "ur": "Home par wapas"
+    "ur": "ہوم پر واپس جائیں"
   },
   "chapter_intro": {
     "en": "Start with a familiar classroom story. See how Ali learns about a new object, then explore how Robo learns from examples.",
-    "ur": "Classroom ki kahani se shuru karein. Pehle Ali ko seekhtay dekhein, phir Robo ko misaalon se seekhte dekhein."
+    "ur": "کلاس روم کی ایک مانوس کہانی سے آغاز کریں۔ دیکھیں کہ علی نئی چیز کے بارے میں کیسے سیکھتا ہے، پھر جانیں کہ روبو مثالوں سے کیسے سیکھتا ہے۔"
   },
   "lesson": {
     "en": "Lesson",
-    "ur": "Lesson"
+    "ur": "سبق"
   },
   "enter": {
     "en": "Open lesson",
-    "ur": "Lesson kholein"
+    "ur": "سبق کھولیں"
   },
   "lesson_one": {
     "en": "What is AI?",
-    "ur": "AI kya hai?"
+    "ur": "مصنوعی ذہانت کیا ہے؟"
   },
   "lesson_two": {
-    "en": "AI versus ordinary software",
-    "ur": "AI aur aam software"
+    "en": "AI vs ordinary software",
+    "ur": "مصنوعی ذہانت بمقابلہ عام سافٹ ویئر"
   },
   "detail": {
     "en": "6-minute story + hands-on challenges",
-    "ur": "6 minute ki kahani aur amli challenges"
+    "ur": "۶ منٹ کی کہانی اور عملی سرگرمیاں"
   },
   "watch": {
     "en": "Watch a story",
-    "ur": "Kahani dekhein"
+    "ur": "کہانی دیکھیں"
   },
   "try": {
     "en": "Try real examples",
-    "ur": "Asli misaalein azmayein"
+    "ur": "حقیقی مثالیں آزمائیں"
   },
   "learn": {
     "en": "Learn at your pace",
-    "ur": "Apni raftaar se seekhein"
+    "ur": "اپنی رفتار سے سیکھیں"
   },
   "c1": {
     "en": "What is AI?",
-    "ur": "AI kya hai?"
+    "ur": "مصنوعی ذہانت کیا ہے؟"
   },
   "c2": {
     "en": "Data: the fuel of AI",
-    "ur": "Data: AI ki bunyaad"
+    "ur": "ڈیٹا: مصنوعی ذہانت کی بنیاد"
   },
   "c3": {
     "en": "How machines learn",
-    "ur": "Machine kaise seekhti hai"
+    "ur": "مشینیں کیسے سیکھتی ہیں؟"
   },
   "c4": {
     "en": "Training and evaluating models",
-    "ur": "Model ki training aur jaanch"
+    "ur": "ماڈلز کی تربیت اور جانچ"
   },
   "c5": {
     "en": "Neural networks",
-    "ur": "Neural networks"
+    "ur": "نیورل نیٹ ورکس"
   },
   "c6": {
     "en": "How computers see",
-    "ur": "Computer kaise dekhta hai"
+    "ur": "کمپیوٹر کیسے دیکھتے ہیں؟"
   },
   "c7": {
     "en": "Build an image classifier",
-    "ur": "Tasveer pehchanne wala model banayein"
+    "ur": "تصاویر پہچاننے والا ماڈل بنائیں"
   },
   "c8": {
     "en": "Language AI and chatbots",
-    "ur": "Zabaan ki AI aur chatbots"
+    "ur": "زبان کی مصنوعی ذہانت اور چیٹ بوٹس"
   },
   "c9": {
     "en": "Generative AI and prompt engineering",
-    "ur": "Generative AI aur prompts"
+    "ur": "تخلیقی مصنوعی ذہانت اور پرامپٹ انجینئرنگ"
   },
   "c10": {
     "en": "Responsible AI",
-    "ur": "Zimmedar AI"
+    "ur": "مصنوعی ذہانت کا ذمہ دارانہ استعمال"
   },
   "brand": {
     "en": "LearnAI",
@@ -121,26 +121,26 @@
   },
   "language": {
     "en": "Language",
-    "ur": "Zabaan"
+    "ur": "زبان"
   },
   "english": {
     "en": "English",
     "ur": "English"
   },
   "roman": {
-    "en": "Roman Urdu",
-    "ur": "Roman Urdu"
+    "en": "اردو",
+    "ur": "اردو"
   },
   "splash_tagline": {
     "en": "Learn. Explore. Discover.",
-    "ur": "Seekho. Azmao. Samjho."
+    "ur": "سیکھیں۔ آزمائیں۔ دریافت کریں۔"
   },
   "welcome_line1": {
     "en": "Your first step",
-    "ur": "AI ki duniya mein"
+    "ur": "مصنوعی ذہانت کی دنیا میں"
   },
   "welcome_line2": {
     "en": "into AI.",
-    "ur": "pehla qadam."
+    "ur": "پہلا قدم۔"
   }
 }

@@ -21,7 +21,11 @@ export function CourseHome({
   const [lang, setLang] = useState<"en" | "ur">("en");
   const text = (id: keyof typeof strings) => strings[id][lang];
   return (
-    <div className="app-shell course-shell">
+    <div
+      className="app-shell course-shell"
+      lang={lang}
+      dir={lang === "ur" ? "rtl" : "ltr"}
+    >
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <BrandLogo />

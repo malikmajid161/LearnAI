@@ -8,3 +8,10 @@
 .chapter-module-tabs a:hover:not([aria-current]) { background:#f5f1f9; }
 .chapter-module-tabs a:focus-visible,.chapter-crumbs a:focus-visible { outline:3px solid #9876b8; outline-offset:3px; }
 @media(max-width:600px){.chapter-navigation { padding:0 16px; }.chapter-module-tabs { width:100%; }.chapter-module-tabs a { flex:1;text-align:center;padding:10px; }}
+
+.chapter-navigation .chapter-module-tabs a:hover,
+.chapter-navigation .chapter-module-tabs a:focus-visible { background:#dcd0ed; color:#35204e; opacity:1; }
+.chapter-navigation .chapter-module-tabs a[aria-current=page],
+.chapter-navigation .chapter-module-tabs a[aria-current=page]:hover,
+.chapter-navigation .chapter-module-tabs a[aria-current=page]:active { background:#58328d; color:#fff; opacity:1; }
+.chapter-navigation .chapter-module-tabs a:active { background:#cdb9e3; color:#29163e; }

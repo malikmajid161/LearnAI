@@ -14,3 +14,22 @@
 .guidance-panel .language-switch { margin:18px 0; }
 .guidance-panel button:focus-visible,.guidance-panel input:focus-visible { outline:3px solid #966ebd; outline-offset:3px; }
 @media(max-width:600px) { .guidance-widget { bottom:12px; right:12px; } .guidance-panel { padding:18px; } }
+.guidance-panel { display:flex; flex-direction:column; padding:20px; overflow:hidden; width:min(460px,calc(100vw - 32px)); }
+.guidance-panel header,.guidance-intro,.guidance-composer { flex-shrink:0; }
+.guidance-panel button { min-height:42px; border:1px solid #c9b8dc; border-radius:10px; background:#f5effb; color:#39204f; padding:10px 14px; font:inherit; cursor:pointer; }
+.guidance-panel button:hover { background:#e3d5f1; color:#29163e; }
+.guidance-panel header button { font-size:24px; line-height:1; }
+.guidance-transcript { overflow-y:auto; min-height:150px; max-height:42dvh; padding:4px; overscroll-behavior:contain; }
+.guidance-question { background:#58328d; color:white; border-radius:14px 14px 3px 14px; padding:12px 16px; margin:12px 0 10px 32px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.guidance-response { margin:0 24px 18px 0; overflow-wrap:anywhere; }
+.guidance-response p { margin:0 0 12px; }
+.guidance-panel details { flex-shrink:0; padding:12px 0; }
+.guidance-panel details[open] { overflow-y:auto; max-height:140px; }
+.guidance-panel summary { cursor:pointer; color:#58328d; font-weight:600; }
+.guidance-composer { border-top:1px solid #d8cbe6; padding-top:14px; background:#faf7ff; }
+.guidance-composer > div { display:flex; align-items:flex-end; gap:10px; }
+.guidance-composer textarea { flex:1; min-width:0; resize:vertical; max-height:100px; padding:12px; border:1px solid #ad96c3; border-radius:12px; background:#fff; color:#29163e; font:inherit; }
+.guidance-composer button.primary { background:#58328d; color:#fff; border-color:#58328d; }
+.guidance-composer button.primary:hover { background:#422268; color:#fff; }
+.guidance-composer button:disabled { background:#e1d8eb; color:#655473; border-color:#d0c2dc; cursor:default; opacity:1; }
+.guidance-panel textarea:focus-visible { outline:3px solid #966ebd; outline-offset:2px; }

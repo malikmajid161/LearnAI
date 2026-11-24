@@ -198,5 +198,27 @@
       "en": "These are small inspectable demonstrations. Word counts cannot reliably infer feelings or intent. Matching a book to selected interests is a limited recommendation rule, not knowledge of a person. Change the input and inspect how the computed result changes.",
       "ur": "Yeh chhoti jaanchi ja sakne wali misaalain hain. Lafzon ki ginti jazbaat ya niyyat ka bharosaymand faisla nahi. Dilchaspi se kitab milana aik mehdood rule hai, insan ki samajh nahi. Input badlo aur hisaab se banta natija dekho."
     }
+  },
+  {
+    "id": "1.ai",
+    "chapter": 1,
+    "terms": [
+      "artificial intelligence",
+      "ai",
+      "masnooi zehanat",
+      "مصنوعی ذہانت"
+    ],
+    "question": {
+      "en": "What is AI?",
+      "ur": "AI kya hai?"
+    },
+    "hint": {
+      "en": "AI is software designed for tasks such as recognising patterns, interpreting language or making predictions.",
+      "ur": "AI aisa software hai jo patterns pehchanne, zaban par kaam karne ya andaza lagane jaise kaam karta hai."
+    },
+    "explanation": {
+      "en": "For example, a picture recogniser can use patterns learned from labelled examples to identify a new picture. A calculator follows arithmetic rules instead. Both are software. Not every AI method learns from examples, and a useful prediction is not proof of human understanding. AI can be wrong, so test its answers on new examples.",
+      "ur": "Misaal ke taur par tasveer pehchanne wala model naam wali misaalon se patterns seekh kar nayi tasveer ka naam bata sakta hai. Calculator hisaab ke likhay huay rules chalata hai. Dono software hain. AI ka har tareeqa misaalon se nahi seekhta, aur sahi andaza insani samajh ka saboot nahi. AI ghalti kar sakti hai, is liye nayi misaalon par jawab check karo."
+    }
   }
 ]

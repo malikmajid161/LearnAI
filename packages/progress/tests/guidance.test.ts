@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
-import { retrieveGuidance, type GuidanceEntry } from "../src/guidance";
+import {
+  questionLanguage,
+  retrieveGuidance,
+  type GuidanceEntry,
+} from "../src/guidance";
 const entry: GuidanceEntry = {
   id: "1.labels",
   chapter: 1,
@@ -39,6 +43,34 @@ test("local bilingual retrieval is scoped, honest for unknown input and disabled
     });
   expect(retrieveGuidance([entry], { ...request, chapter: 2 })).toEqual({
     status: "unknown",
+  });
+  expect(retrieveGuidance([entry], { ...request, assessment: true })).toEqual({
+    status: "blocked",
+  });
+});
+
+test("detects reply language independently for English and Roman Urdu questions", () => {
+  for (const value of [
+    "AI kya hai?",
+    "Robo kaise seekhta hai?",
+    "labels samjhao",
+    "ghalat naam kyun?",
+  ])
+    expect(questionLanguage(value)).toBe("ur");
+  for (const value of ["What is AI?", "Explain labels", "How does Robo learn?"])
+    expect(questionLanguage(value)).toBe("en");
+});
+test("all-lesson search finds verified content outside the active chapter and keeps assessment lock", () => {
+  const request = {
+    query: "label",
+    lang: "en" as const,
+    chapter: 2,
+    assessment: false,
+    allChapters: true,
+  };
+  expect(retrieveGuidance([entry], request)).toMatchObject({
+    status: "found",
+    source: entry.id,
   });
   expect(retrieveGuidance([entry], { ...request, assessment: true })).toEqual({
     status: "blocked",

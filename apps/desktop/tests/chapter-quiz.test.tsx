@@ -26,7 +26,7 @@ test("20-question bank has bilingual explanations, taught concepts and four bala
     }
   }
 });
-test("complete failing attempt, read explanations, retry and pass; switching language preserves an answer", async () => {
+test("complete failing attempt, read explanations, retry and pass; English-only quiz preserves selected answers", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const host = document.createElement("div");
   document.body.append(host);
@@ -71,12 +71,11 @@ test("complete failing attempt, read explanations, retry and pass; switching lan
           host.querySelector<HTMLInputElement>(`input[value="${option}"]`)!,
         );
         if (i === 0 && attempt === 0) {
-          await click(button("Roman Urdu"));
+          expect(host.querySelector(".language-switch")).toBeNull();
           expect(
             host.querySelector<HTMLInputElement>(`input[value="${option}"]`)!
               .checked,
           ).toBe(true);
-          await click(button("English"));
         }
         await click(button(i < 19 ? "Next question" : "Review answers"));
       }

@@ -12,6 +12,7 @@ export interface GuidanceRequest {
   lang: "en" | "ur";
   chapter: number;
   assessment: boolean;
+  allChapters?: boolean;
 }
 function tokens(value: string) {
   return value
@@ -20,6 +21,17 @@ function tokens(value: string) {
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .split(/\s+/)
     .filter(Boolean);
+}
+/** A small offline heuristic; no question text leaves the device. */
+export function questionLanguage(query: string): "en" | "ur" {
+  const words = tokens(query);
+  if (/[\u0600-\u06ff]/u.test(query)) return "ur";
+  const roman = new Set(
+    "kya kia kaise kesay kese kyun kyu hai hain hein hia hota hoti hotay nahi nai nahin mujhe mera meri samjhao samjha batao btao sikhta seekhta seekhte karta karti karte farq aur aap apka kaisay matlab misaal misal ghalat sahi".split(
+      " ",
+    ),
+  );
+  return words.some((word) => roman.has(word)) ? "ur" : "en";
 }
 export function retrieveGuidance(
   entries: readonly GuidanceEntry[],
@@ -32,7 +44,7 @@ export function retrieveGuidance(
   if (!words.size) return { status: "unknown" };
   const normalized = tokens(request.query.slice(0, 400)).join(" ");
   const ranked = entries
-    .filter((entry) => entry.chapter === request.chapter)
+    .filter((entry) => request.allChapters || entry.chapter === request.chapter)
     .map((entry) => ({
       entry,
       score:

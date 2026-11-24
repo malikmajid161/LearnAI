@@ -36,7 +36,11 @@ test("guidance gives a hint then explanation, clears on assessment navigation an
   try {
     await act(async () => root.render(<GuidancePanel />));
     await click(button("Learning help"));
+    expect(host.querySelector(".language-switch")).toBeNull();
     await click(button("Why can a wrong label"));
+    expect(host.querySelector("form")?.previousElementSibling?.tagName).toBe(
+      "DETAILS",
+    );
     expect(host.textContent).toContain("Inspect the name attached");
     expect(host.textContent).not.toContain("a nearby USB can be called");
     await click(button("Explain with an example"));
@@ -49,15 +53,64 @@ test("guidance gives a hint then explanation, clears on assessment navigation an
     expect(host.querySelector("section")).toBeNull();
     await click(button("Learning help"));
     expect(host.textContent).toContain("unavailable during a scored quiz");
-    expect(host.querySelector("input")).toBeNull();
+    expect(host.querySelector("textarea")).toBeNull();
     expect(host.textContent).not.toContain("a nearby USB can be called");
     await act(async () => {
       window.history.replaceState(null, "", "#/lesson/1.1");
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
     await click(button("Learning help"));
-    expect(host.querySelector<HTMLInputElement>("input")?.value).toBe("");
+    expect(host.querySelector<HTMLTextAreaElement>("textarea")?.value).toBe("");
     expect(host.textContent).not.toContain("1.labels");
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+    vi.unstubAllGlobals();
+  }
+});
+
+test("chat keeps both reply languages and a bottom composer without a language picker", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  window.history.replaceState(null, "", "#/home");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  try {
+    await act(async () => root.render(<GuidancePanel />));
+    await act(async () =>
+      host.querySelector<HTMLButtonElement>("button")!.click(),
+    );
+    const send = async (value: string) => {
+      const area = host.querySelector<HTMLTextAreaElement>("textarea")!;
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(
+          HTMLTextAreaElement.prototype,
+          "value",
+        )!.set!.call(area, value);
+        area.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      await act(async () =>
+        host
+          .querySelector("form")!
+          .dispatchEvent(
+            new Event("submit", { bubbles: true, cancelable: true }),
+          ),
+      );
+    };
+    await send("AI kya hai?");
+    await send("What is AI?");
+    expect(host.querySelectorAll(".guidance-turn")).toHaveLength(2);
+    expect(host.querySelector('[lang="ur-Latn"]')?.textContent).toContain(
+      "AI aisa software",
+    );
+    expect(host.querySelector('[lang="en"]')?.textContent).toContain(
+      "AI is software",
+    );
+    expect(host.querySelector<HTMLTextAreaElement>("textarea")?.value).toBe("");
+    expect(host.querySelector("section")?.lastElementChild?.tagName).toBe(
+      "FORM",
+    );
+    expect(host.querySelector(".language-switch")).toBeNull();
   } finally {
     await act(async () => root.unmount());
     host.remove();

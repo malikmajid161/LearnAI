@@ -28,7 +28,6 @@ export const quizText = (id: string, lang: Lang) =>
 export function ChapterQuiz({
   onBack,
   onLesson,
-  initialLang = "en",
   onOutcomes,
   onResult,
   initialAttempt = 1,
@@ -46,7 +45,7 @@ export function ChapterQuiz({
   onSessionChange?: (session: QuizSession) => void;
   onNavigate?: (page: Page) => void;
 }) {
-  const [lang, setLang] = useState<Lang>(initialSession?.lang ?? initialLang);
+  const lang: Lang = "en";
   const [mode, setMode] = useState<
     "welcome" | "question" | "review" | "result"
   >(initialSession?.mode ?? "welcome");
@@ -116,22 +115,6 @@ export function ChapterQuiz({
         <button className="quiz-back" onClick={() => leave(onBack)}>
           ← {t("back")}
         </button>
-        <div
-          className="language-switch"
-          role="group"
-          aria-label={t("english") + " / " + t("roman")}
-        >
-          {(["en", "ur"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={lang === value}
-              onClick={() => setLang(value)}
-            >
-              {t(value === "en" ? "english" : "roman")}
-            </button>
-          ))}
-        </div>
       </header>
       <ChapterNavigation
         active="quiz"
@@ -144,7 +127,7 @@ export function ChapterQuiz({
               : onBack()
         }
       />
-      <main className="quiz-main" lang={lang === "ur" ? "ur-Latn" : "en"}>
+      <main className="quiz-main" lang="en">
         <div className="quiz-heading">
           <div>
             <span className="eyebrow">

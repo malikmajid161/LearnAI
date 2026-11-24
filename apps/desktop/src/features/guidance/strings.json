@@ -4,7 +4,7 @@
     "ur": "Seekhnay mein madad"
   },
   "title": {
-    "en": "Ask about this lesson",
+    "en": "Ask your learning guide",
     "ur": "Is lesson ke baray mein poocho"
   },
   "close": {
@@ -12,7 +12,7 @@
     "ur": "Madad band karo"
   },
   "intro": {
-    "en": "Local lesson guide: answers come from curated lesson notes, not a general AI model.",
+    "en": "Ask in English or Roman Urdu. Answers use the available lesson notes.",
     "ur": "Local lesson guide: jawab lesson ke likhay huay notes se aate hain, aam AI model se nahi."
   },
   "input": {
@@ -20,7 +20,7 @@
     "ur": "Aap ka sawal"
   },
   "send": {
-    "en": "Get a hint",
+    "en": "Send",
     "ur": "Ishara lo"
   },
   "more": {
@@ -39,24 +39,24 @@
     "en": "Learning help is unavailable during a scored quiz. Return to the lesson for help.",
     "ur": "Marks walay quiz ke dauran madad band hai. Madad ke liye lesson mein wapas jao."
   },
-  "english": {
-    "en": "English",
-    "ur": "English"
-  },
-  "roman": {
-    "en": "Roman Urdu",
-    "ur": "Roman Urdu"
-  },
   "suggestions": {
     "en": "Suggested questions",
     "ur": "Kuch sawal"
   },
   "empty": {
-    "en": "Type a question or choose one below.",
+    "en": "What would you like to understand? Ask a question or choose a topic.",
     "ur": "Sawal likho ya neechay se chuno."
   },
   "chapter": {
     "en": "Chapter",
     "ur": "Chapter"
+  },
+  "conversation": {
+    "en": "Conversation",
+    "ur": "Guftagu"
+  },
+  "placeholder": {
+    "en": "Ask about a lesson...",
+    "ur": "Lesson ka sawal likho..."
   }
 }

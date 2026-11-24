@@ -22,6 +22,6 @@ test("a fresh launch opens Home; only existing chapter and lesson routes resolve
     createElement(CourseHome, { page: "chapter", navigate: () => {} }),
   );
   expect(chapter).toContain("Open lesson");
-  expect(chapter).toContain("AI versus ordinary software");
+  expect(chapter).toContain("AI vs ordinary software");
   expect(chapter).not.toContain("Start the lesson");
 });
