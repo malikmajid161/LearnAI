@@ -30,3 +30,12 @@ Review questions:
 - Does it answer any possible question? No; it retrieves authored lesson notes.
 - Are messages uploaded or saved? No; they stay in memory and clear on navigation.
 - Can quiz answers leak? Quiz routes block both the panel and retrieval engine.
+
+## Retrieval correction after owner screenshot
+- Reproduced "waht is ai" selecting 1.rules because AI/ai aliases counted twice.
+- Deduplicate normalized aliases, normalize common spelling mistakes, match
+  definition subjects and abstain on ambiguous equal scores. Require contiguous
+  phrase matches. Keep calculator questions routed to 1.rules.
+- Added real-content typo/definition/calculator and transcript regression tests.
+- Desktop 37 passed; progress 5 passed; typechecks, lint, contracts and build pass.
+- Existing production chunk-size warning remains; no browser verification claim.

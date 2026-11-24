@@ -76,3 +76,22 @@ test("all-lesson search finds verified content outside the active chapter and ke
     status: "blocked",
   });
 });
+
+test("duplicate aliases cannot win a tie and reordered words do not fake a phrase", () => {
+  const rival = { ...entry, id: "1.rival", terms: ["LABEL", "label"] };
+  const request = {
+    query: "label help",
+    lang: "en" as const,
+    chapter: 1,
+    assessment: false,
+  };
+  expect(retrieveGuidance([entry, rival], request)).toEqual({
+    status: "unknown",
+  });
+  expect(
+    retrieveGuidance([{ ...entry, terms: ["wrong label"] }], {
+      ...request,
+      query: "label is wrong",
+    }),
+  ).toEqual({ status: "unknown" });
+});

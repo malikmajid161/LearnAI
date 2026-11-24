@@ -98,7 +98,7 @@ test("chat keeps both reply languages and a bottom composer without a language p
       );
     };
     await send("AI kya hai?");
-    await send("What is AI?");
+    await send("waht is ai");
     expect(host.querySelectorAll(".guidance-turn")).toHaveLength(2);
     expect(host.querySelector('[lang="ur-Latn"]')?.textContent).toContain(
       "AI aisa software",
@@ -116,4 +116,27 @@ test("chat keeps both reply languages and a bottom composer without a language p
     host.remove();
     vi.unstubAllGlobals();
   }
+});
+
+test("AI definition beats duplicate generic AI keywords and ambiguous topics abstain", () => {
+  const ask = (query: string) =>
+    retrieveGuidance(knowledge, {
+      query,
+      lang: "en",
+      chapter: 1,
+      assessment: false,
+    });
+  for (const query of [
+    "waht is ai",
+    "what is ai",
+    "explain AI",
+    "artifical inteligence",
+    "AI kya hai",
+  ])
+    expect(ask(query)).toMatchObject({ status: "found", source: "1.ai" });
+  expect(ask("Is a calculator AI because it is fast?")).toMatchObject({
+    status: "found",
+    source: "1.rules",
+  });
+  expect(ask("football match tomorrow")).toEqual({ status: "unknown" });
 });
