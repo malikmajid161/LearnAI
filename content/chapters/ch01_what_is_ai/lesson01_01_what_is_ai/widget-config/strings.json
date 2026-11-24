@@ -500,6 +500,54 @@
     "challenge.checkgoals": {
       "ur": "Neeche baqi qadam dekho. Robo ghalat tha to us ki misaalein theek karke dobara test karo.",
       "en": "Check the remaining step below. If Robo was wrong, correct its examples and test again."
+    },
+    "live.title": {
+      "en": "Live simulation · inspect what changes",
+      "ur": "Live simulation · badlav dekho"
+    },
+    "live.intro": {
+      "en": "Add, remove or rename an example, or select another test object. The plot and preview update immediately. This preview does not count as a test.",
+      "ur": "Misaal do, hatao, naam badlo ya doosri test cheez chuno. Naqsha aur preview foran badalte hain. Yeh preview test mein shamil nahi."
+    },
+    "live.chart": {
+      "en": "Teaching examples and the selected object in a two-feature map",
+      "ur": "Do paimaishon ke naqshay par sikhai gayi misaalain aur chuni hui cheez"
+    },
+    "live.shape": {
+      "en": "Shape measurement",
+      "ur": "Shakal ki paimaish"
+    },
+    "live.connector": {
+      "en": "Connector measurement",
+      "ur": "Connector ki paimaish"
+    },
+    "live.query": {
+      "en": "Orange cross: selected object",
+      "ur": "Narangi cross: chuni hui cheez"
+    },
+    "live.prediction": {
+      "en": "Live preview",
+      "ur": "Live preview"
+    },
+    "live.examples": {
+      "en": "Examples available",
+      "ur": "Maujood misaalain"
+    },
+    "live.distance": {
+      "en": "Nearest distance",
+      "ur": "Qareeb tareen faasla"
+    },
+    "live.unknown": {
+      "en": "No example is within the fixed matching distance of 0.26, so this model rejects the match. The dashed circle shows that limit.",
+      "ur": "Koi misaal 0.26 ke tay shuda faaslay mein nahi, is liye model match qabool nahi karta. Tootay daire se yeh had nazar aati hai."
+    },
+    "live.nearest": {
+      "en": "The line connects this object to the nearest example. The model copies that example's name because it lies within distance 0.26. Change its name and watch the answer change.",
+      "ur": "Lakeer is cheez ko sab se qareeb misaal se milati hai. Faasla 0.26 se kam hai, is liye model usi ka naam leta hai. Us ka naam badlo aur jawab badalta dekho."
+    },
+    "live.limit": {
+      "en": "Drawing measurements are supplied data, not extracted from real photos. Preview changes never rewrite saved trial results or award challenge completion.",
+      "ur": "Drawing ki paimaishain di hui hain, asli photos se nahi nikali gayin. Preview ka badlav purane tests nahi badalta aur challenge complete nahi karta."
     }
   }
 }

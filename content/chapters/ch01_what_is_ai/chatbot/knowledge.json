@@ -1,0 +1,202 @@
+[
+  {
+    "id": "1.human",
+    "chapter": 1,
+    "terms": [
+      "human",
+      "people",
+      "insan",
+      "seekhta",
+      "learning",
+      "سیکھتا",
+      "انسان"
+    ],
+    "question": {
+      "en": "How do people and machines learn?",
+      "ur": "Insan aur machine kaise seekhte hain?"
+    },
+    "hint": {
+      "en": "Think about how Ali asks what a new object is used for.",
+      "ur": "Socho Ali nayi cheez ka kaam kaise poochta hai."
+    },
+    "explanation": {
+      "en": "Ali can ask questions, use experience and understand an object's purpose. Our small model only compares two supplied drawing measurements with named examples. Adding examples can change its answer, but it does not gain human understanding.",
+      "ur": "Ali sawal pooch sakta hai, tajurba istemal karta hai aur cheez ka maqsad samajhta hai. Hamara chhota model tasveer ki do di hui paimaishon ko naam wali misaalon se milata hai. Misaalain barhne se jawab badal sakta hai, insani samajh nahi aa jati."
+    }
+  },
+  {
+    "id": "1.labels",
+    "chapter": 1,
+    "terms": [
+      "label",
+      "labels",
+      "naam",
+      "نام",
+      "wrong label",
+      "ghalat"
+    ],
+    "question": {
+      "en": "Why can a wrong label change Robo's answer?",
+      "ur": "Ghalat naam se Robo ka jawab kyun badalta hai?"
+    },
+    "hint": {
+      "en": "Inspect the name attached to the closest teaching example.",
+      "ur": "Sab se milti hui sikhai gayi misaal ka naam dekho."
+    },
+    "explanation": {
+      "en": "This model uses the name on the nearest example if it is close enough. If a USB example is named Mouse, a nearby USB can be called Mouse too. Correct the label, then test again on unseen USB and mouse drawings.",
+      "ur": "Yeh model qareeb tareen misaal ka naam leta hai agar woh kaafi milti ho. USB ko Mouse naam doge to us jaisi USB bhi Mouse kehlaye gi. Naam theek kar ke nayi USB aur mouse par dobara test karo."
+    }
+  },
+  {
+    "id": "1.unknown",
+    "chapter": 1,
+    "terms": [
+      "unknown",
+      "pata",
+      "nahi janta",
+      "anjaan",
+      "نامعلوم"
+    ],
+    "question": {
+      "en": "Why does Robo say it does not know?",
+      "ur": "Robo kyun kehta hai ke pata nahi?"
+    },
+    "hint": {
+      "en": "Check whether any supplied example is close enough.",
+      "ur": "Dekho koi di hui misaal kaafi milti hai ya nahi."
+    },
+    "explanation": {
+      "en": "With no examples, or none within the model's fixed distance limit, the result is Unknown. It is a rejection rule, not a feeling of uncertainty. Add a relevant example and inspect the live preview before running a fresh test.",
+      "ur": "Misaalain na hon ya koi tay shuda faaslay mein na ho to jawab Unknown hota hai. Yeh rule hai, insan jaisa shak nahi. Munasib misaal do, live preview dekho aur naya test chalao."
+    }
+  },
+  {
+    "id": "1.usb",
+    "chapter": 1,
+    "terms": [
+      "usb",
+      "plastic",
+      "metal",
+      "shape",
+      "shakal",
+      "پلاسٹک"
+    ],
+    "question": {
+      "en": "How can plastic and metal USB drives have the same name?",
+      "ur": "Plastic aur metal USB ka naam aik kyun hai?"
+    },
+    "hint": {
+      "en": "An object's colour and material can change while its use stays the same.",
+      "ur": "Rang aur material badal sakta hai lekin kaam wohi ho sakta hai."
+    },
+    "explanation": {
+      "en": "Both can store and transfer files. Our recogniser does not inspect real photographs: it compares supplied measurements for the drawings. Teach varied examples and test new designs; similar appearance alone does not prove an object is a USB.",
+      "ur": "Dono files mehfooz aur transfer kar sakti hain. Hamara recogniser asli photo nahi dekhta; drawings ki di hui paimaishain milata hai. Mukhtalif misaalain do aur nayi shaklain test karo. Sirf milti shakal USB hone ka saboot nahi."
+    }
+  },
+  {
+    "id": "1.test",
+    "chapter": 1,
+    "terms": [
+      "test",
+      "testing",
+      "accuracy",
+      "percent",
+      "percentage",
+      "marks",
+      "durust",
+      "result",
+      "نتیجہ"
+    ],
+    "question": {
+      "en": "How do I check whether Robo improved?",
+      "ur": "Kaise pata chale ke Robo behtar hua?"
+    },
+    "hint": {
+      "en": "Compare correct answers on the same unseen test objects before and after the change.",
+      "ur": "Badlav se pehle aur baad wohi nayi test cheezain check karo."
+    },
+    "explanation": {
+      "en": "Count correct predictions and divide by the number tested. Do not count your own prediction agreeing with Robo as ground truth. Changing examples invalidates old results: run the test again. A small test set cannot prove real-world reliability.",
+      "ur": "Sahi jawabon ki tadaad ko kul tests se divide karo. Aap ka andaza Robo se milna sahi jawab ka saboot nahi. Misaalain badalne par purana result naya saboot nahi; test phir chalao. Chhota test asal duniya ki guarantee nahi deta."
+    }
+  },
+  {
+    "id": "1.rules",
+    "chapter": 1,
+    "terms": [
+      "calculator",
+      "rule",
+      "rules",
+      "software",
+      "hisaab",
+      "timer",
+      "AI",
+      "ai"
+    ],
+    "question": {
+      "en": "Is a calculator AI because it is fast?",
+      "ur": "Calculator tez hai to kya woh AI hai?"
+    },
+    "hint": {
+      "en": "Ask whether the decision came from supplied examples or explicit arithmetic rules.",
+      "ur": "Dekho faisla misaalon se aaya ya likhay huay hisaab ke rules se."
+    },
+    "explanation": {
+      "en": "The calculator in this lesson follows arithmetic rules. The recogniser chooses from examples. Both are software; speed, a robot shape or a confident answer does not make a system learned AI. This comparison describes these implementations, not every possible AI technique.",
+      "ur": "Is lesson ka calculator hisaab ke rules chalata hai. Recogniser misaalon se naam chunta hai. Dono software hain; tezi, robot ki shakal ya pur-aitemad jawab AI hone ka saboot nahi. Yeh farq in systems ka hai, AI ke har tareeqay ka nahi."
+    }
+  },
+  {
+    "id": "1.digits",
+    "chapter": 1,
+    "terms": [
+      "digit",
+      "handwriting",
+      "pixels",
+      "likhai",
+      "number",
+      "لکھائی"
+    ],
+    "question": {
+      "en": "How does the handwriting example work?",
+      "ur": "Likhai wali misaal kaise chalti hai?"
+    },
+    "hint": {
+      "en": "Look at the picture pixels rather than the written meaning.",
+      "ur": "Lafz ka matlab nahi, tasveer ke pixels dekho."
+    },
+    "explanation": {
+      "en": "The handwriting demonstration compares numeric picture patterns with examples. A changed stroke can change the match. It does not read a person's intention, and an unfamiliar style can be wrong or unrecognised. Test different drawings rather than trusting one success.",
+      "ur": "Likhai ki misaal tasveer ke adadi patterns ko misaalon se milati hai. Lakeer badle to match badal sakta hai. Yeh likhne walay ki niyyat nahi parhti; nayi likhai ghalat ya anjaan ho sakti hai. Aik sahi jawab par bharosa karne ke bajaye alag drawings test karo."
+    }
+  },
+  {
+    "id": "1.words",
+    "chapter": 1,
+    "terms": [
+      "word",
+      "words",
+      "book",
+      "books",
+      "text",
+      "recommend",
+      "kitab",
+      "lafz",
+      "کتاب"
+    ],
+    "question": {
+      "en": "Does the word or book example understand me?",
+      "ur": "Lafzon ya kitab ki misaal mujhe samajhti hai?"
+    },
+    "hint": {
+      "en": "Inspect the counted words or matching interests behind its result.",
+      "ur": "Natijay ke peechay ginay huay lafz ya milti dilchaspiyan dekho."
+    },
+    "explanation": {
+      "en": "These are small inspectable demonstrations. Word counts cannot reliably infer feelings or intent. Matching a book to selected interests is a limited recommendation rule, not knowledge of a person. Change the input and inspect how the computed result changes.",
+      "ur": "Yeh chhoti jaanchi ja sakne wali misaalain hain. Lafzon ki ginti jazbaat ya niyyat ka bharosaymand faisla nahi. Dilchaspi se kitab milana aik mehdood rule hai, insan ki samajh nahi. Input badlo aur hisaab se banta natija dekho."
+    }
+  }
+]

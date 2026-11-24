@@ -4,6 +4,7 @@ import { Mouth } from "@learnai/stage/mouth";
 import type { Label } from "@learnai/widgets-sim/recognizer";
 import { text, type Runtime } from "../../../runtime";
 import "./activity.css";
+import { LiveEvidence } from "./LiveEvidence";
 import {
   canEdit,
   createPractice,
@@ -415,6 +416,7 @@ export function Explore({
           </section>
         </div>
         <aside className="challenge-sidebar">
+          <LiveEvidence model={session.model} lang={runtime.player.getState().lang} />
           <section className="mission-goals">
             <span className="eyebrow">{t("challenge.goals")}</span>
             {criteria.map((c) => (

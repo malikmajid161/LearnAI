@@ -3,6 +3,7 @@ import { App } from "./App";
 import symbol from "./assets/brand/learnai-symbol.png";
 import strings from "./shell-strings.json";
 import "./startup.css";
+import { GuidancePanel } from "./features/guidance/GuidancePanel";
 
 export function StartupIntro({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
@@ -39,5 +40,12 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
 }
 export function AppEntry() {
   const [intro, setIntro] = useState(true);
-  return intro ? <StartupIntro onComplete={() => setIntro(false)} /> : <App />;
+  return intro ? (
+    <StartupIntro onComplete={() => setIntro(false)} />
+  ) : (
+    <>
+      <App />
+      <GuidancePanel />
+    </>
+  );
 }

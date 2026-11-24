@@ -5,3 +5,13 @@
 .challenge-footer { align-items:center; }
 .challenge-footer>div:first-child { max-width:540px; }
 .challenge-footer strong { line-height:1.65; }
+.live-evidence { border:1px solid #cbbadd; border-radius:16px; background:#f3edf8; padding:18px; margin-bottom:18px; }
+.live-evidence summary { font-weight:700; cursor:pointer; line-height:1.5; }
+.live-evidence p,.live-evidence small { line-height:1.65; }
+.live-evidence svg { display:block; width:100%; max-width:340px; margin:12px auto; overflow:visible; }
+.live-evidence dl { display:flex; gap:24px; flex-wrap:wrap; }
+.live-evidence dd { margin:4px 0; font-size:22px; font-weight:700; }
+.live-evidence dt { font-size:12px; color:#614b76; }
+.live-legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; }
+.usb-key { color:#643b94; font-weight:700; } .mouse-key { color:#247e78; font-weight:700; }
+.live-prediction { padding:12px; background:#e5dcef; border-radius:10px; }

@@ -34,7 +34,10 @@ test("startup shows owner branding without a skip button and enters automaticall
     expect(view.host.textContent).toContain("LearnAI");
     expect(view.host.querySelector('[data-testid="application"]')).toBeNull();
     await act(async () => vi.advanceTimersByTime(2700));
-    expect(view.host.textContent).toBe("Home");
+    expect(
+      view.host.querySelector('[data-testid="application"]')?.textContent,
+    ).toBe("Home");
+    expect(view.host.querySelector(".guidance-trigger")).not.toBeNull();
     expect(vi.getTimerCount()).toBe(0);
   } finally {
     await view.close();
@@ -44,7 +47,9 @@ test("reduced-motion users bypass the animated delay", async () => {
   const view = await launch(true);
   try {
     await act(async () => vi.advanceTimersByTime(200));
-    expect(view.host.textContent).toBe("Home");
+    expect(
+      view.host.querySelector('[data-testid="application"]')?.textContent,
+    ).toBe("Home");
   } finally {
     await view.close();
   }

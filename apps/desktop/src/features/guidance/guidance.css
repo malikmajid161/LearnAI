@@ -1,0 +1,16 @@
+.guidance-widget { position:fixed; bottom:22px; right:22px; z-index:80; color:#29163e; }
+.guidance-trigger { background:#522b87; color:#fff; border:1px solid #522b87; border-radius:30px; padding:15px 22px; box-shadow:0 5px 20px #29163e22; font-weight:700; }
+.guidance-panel { position:absolute; bottom:64px; right:0; width:min(420px,calc(100vw - 32px)); max-height:min(720px,calc(100dvh - 110px)); overflow:auto; overscroll-behavior:contain; background:#faf7ff; border:1px solid #cfc1df; border-radius:20px; box-shadow:0 18px 65px #29163e26; padding:22px; }
+.guidance-panel header { display:flex; gap:16px; align-items:center; justify-content:space-between; }
+.guidance-panel h2 { font-size:21px; margin:0; }
+.guidance-panel p { line-height:1.75; }
+.guidance-intro { color:#61536d; font-size:13px; }
+.guidance-panel form { display:grid; gap:10px; }
+.guidance-panel input { min-width:0; border:1px solid #b9a5cc; border-radius:10px; padding:12px; background:#fff; color:#29163e; font:inherit; }
+.guidance-response { background:#eee7f6; border-radius:12px; padding:16px; margin:18px 0; }
+.guidance-response small { display:block; margin-top:15px; color:#61536d; }
+.guidance-suggestions { display:grid; gap:8px; margin-top:12px; }
+.guidance-suggestions button { text-align:start; line-height:1.6; }
+.guidance-panel .language-switch { margin:18px 0; }
+.guidance-panel button:focus-visible,.guidance-panel input:focus-visible { outline:3px solid #966ebd; outline-offset:3px; }
+@media(max-width:600px) { .guidance-widget { bottom:12px; right:12px; } .guidance-panel { padding:18px; } }
