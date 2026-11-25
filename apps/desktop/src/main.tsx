@@ -1,3 +1,4 @@
+import { InterfaceProvider } from "./InterfaceLanguage";
 import { createRoot } from "react-dom/client";
 import { AppEntry } from "./AppEntry";
 import "./styles.css";
@@ -7,4 +8,8 @@ import "./home-layout.css";
 import "./ui-foundations.css";
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
-createRoot(root).render(<AppEntry />);
+createRoot(root).render(
+  <InterfaceProvider>
+    <AppEntry />
+  </InterfaceProvider>,
+);

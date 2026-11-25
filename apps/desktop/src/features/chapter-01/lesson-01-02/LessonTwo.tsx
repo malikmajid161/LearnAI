@@ -1,3 +1,5 @@
+import { useInterfaceLanguage } from "../../../InterfaceLanguage";
+import urduSections from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/learning.urdu.json";
 import { WhatIf } from "./visual-learning/WhatIf";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "../../../BrandLogo";
@@ -27,6 +29,10 @@ const clock = (ms: number) =>
   `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
 export function LessonTwo() {
+  const { language } = useInterfaceLanguage();
+  const ur = language === "ur";
+  const u = (english: string, urdu: string) => (ur ? urdu : english);
+  const displaySections = ur ? urduSections : sections;
   const [index, setIndex] = useState(0),
     [playing, setPlaying] = useState(false),
     [speed, setSpeed] = useState(1),
@@ -46,7 +52,7 @@ export function LessonTwo() {
   }, [quiz]);
   const audio = useRef<HTMLAudioElement>(null);
   const clip = clips[index],
-    section = sections[clip.scene - 1];
+    section = displaySections[clip.scene - 1];
   const finished = index === clips.length - 1 && elapsed >= clip.duration - 150;
   useEffect(() => {
     const player = audio.current;
@@ -115,14 +121,16 @@ export function LessonTwo() {
           <BrandLogo />
         </a>
         <nav>
-          <a href="#/chapter/1">Chapter 1</a>
-          <span>Lesson 1.2</span>
+          <a href="#/chapter/1">{u("Chapter 1", "باب ۱")}</a>
+          <span>{u("Lesson 1.2", "سبق ۱.۲")}</span>
         </nav>
       </header>
       <main>
         <div className="l12-heading">
           <div>
-            <p className="l12-kicker">Understand the method</p>
+            <p className="l12-kicker">
+              {u("Understand the method", "طریقہ سمجھیں")}
+            </p>
             <h1>
               AI <span>vs</span> Ordinary Software
             </h1>
@@ -136,7 +144,7 @@ export function LessonTwo() {
           </span>
         </div>
         <div className="lesson-bridge">
-          <strong>From Lesson 1.1</strong>
+          <strong>{u("From Lesson 1.1", "سبق ۱.۱ سے آگے")}</strong>
           <p>
             You saw how examples help Robo recognise an object. Now inspect how
             software decisions come from written instructions or learned
@@ -145,8 +153,8 @@ export function LessonTwo() {
         </div>
         <div className="l12-layout">
           <aside aria-label="Lesson sections">
-            <h2>In this lesson</h2>
-            {sections.map((s, i) => (
+            <h2>{u("In this lesson", "اس سبق میں")}</h2>
+            {displaySections.map((s, i) => (
               <button
                 key={s.title}
                 aria-current={clip.scene === i + 1 ? "step" : undefined}
@@ -182,7 +190,7 @@ export function LessonTwo() {
               <p className="l12-takeaway">{section.explanation}</p>
             </div>
             <div className="l12-caption" aria-live="off">
-              <span>Teacher</span>
+              <span>{u("Teacher", "استاد")}</span>
               <p>{clip.text}</p>
             </div>
             <div className="l12-controls">
@@ -214,7 +222,11 @@ export function LessonTwo() {
                     setPlaying(!playing);
                   }}
                 >
-                  {playing ? "Pause" : finished ? "Replay lesson" : "Play"}
+                  {playing
+                    ? u("Pause", "روکیں")
+                    : finished
+                      ? u("Replay lesson", "سبق دوبارہ چلائیں")
+                      : u("Play", "چلائیں")}
                 </button>
                 <button
                   onClick={() => select(index + 1)}
@@ -236,7 +248,9 @@ export function LessonTwo() {
                   </select>
                 </label>
                 <button aria-pressed={muted} onClick={() => setMuted(!muted)}>
-                  {muted ? "Sound off" : "Sound on"}
+                  {muted
+                    ? u("Sound off", "آواز بند")
+                    : u("Sound on", "آواز آن")}
                 </button>
               </div>
               {error && <p role="alert">{error}</p>}
@@ -267,8 +281,10 @@ export function LessonTwo() {
         <WhatIf onExplore={() => setPlaying(false)} />
         <section className="l12-activity-slot" aria-label="Lesson 1.2 activity">
           <div>
-            <p className="l12-kicker">Independent activity</p>
-            <h2>Apply what you learned</h2>
+            <p className="l12-kicker">
+              {u("Independent activity", "انفرادی سرگرمی")}
+            </p>
+            <h2>{u("Apply what you learned", "جو سیکھا ہے اسے آزمائیں")}</h2>
             <p>The separate Lesson 1.2 activity is in preparation.</p>
           </div>
           <button disabled aria-label="Lesson 1.2 activity in preparation">
@@ -277,8 +293,15 @@ export function LessonTwo() {
         </section>
         <section className="l12-next">
           <div>
-            <p className="l12-kicker">Make the distinction</p>
-            <h2>Can you explain how it decides?</h2>
+            <p className="l12-kicker">
+              {u("Make the distinction", "فرق سمجھیں")}
+            </p>
+            <h2>
+              {u(
+                "Can you explain how it decides?",
+                "کیا آپ فیصلہ کرنے کا طریقہ سمجھا سکتے ہیں؟",
+              )}
+            </h2>
             <p>
               Check your understanding through visual traffic situations,
               pipeline ordering and software classification.
@@ -296,8 +319,10 @@ export function LessonTwo() {
           </button>
         </section>
         <details className="l12-transcript">
-          <summary>Read the complete lesson transcript</summary>
-          {sections.map((s, i) => (
+          <summary>
+            {u("Read the complete lesson transcript", "مکمل بیان پڑھیں")}
+          </summary>
+          {displaySections.map((s, i) => (
             <section key={s.title}>
               <h3>
                 {i + 1}. {s.title}

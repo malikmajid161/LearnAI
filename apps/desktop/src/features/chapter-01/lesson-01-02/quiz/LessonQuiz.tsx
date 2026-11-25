@@ -132,7 +132,7 @@ export function LessonQuiz({ onBack }: { onBack: () => void }) {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
   return (
-    <section className="scenario-quiz">
+    <section className="scenario-quiz" lang="en" dir="ltr">
       <header className="scenario-quiz-header">
         <span
           className="scenario-timer"

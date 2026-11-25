@@ -1,3 +1,4 @@
+import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { useEffect, useRef, useState } from "react";
 import { retrieveGuidance } from "@learnai/progress/guidance";
 import knowledge from "../../../../../content/chapters/ch01_what_is_ai/chatbot/knowledge.json";
@@ -5,19 +6,42 @@ import strings from "./strings.json";
 import "./guidance.css";
 
 export const assessmentRoute = (hash: string) => /\/quiz(?:\/|$)/.test(hash);
+type Reply = ReturnType<typeof retrieveGuidance>;
+type Turn = {
+  question: string;
+  lang: "en" | "ur";
+  reply: Reply;
+  expanded: boolean;
+};
+function questionLanguage(value: string): "en" | "ur" {
+  return /\b(kya|kia|kaise|kesay|kyun|hai|hain|samjhao|samajh|mujhe|batao|seekhta|seekhte|ka|ki|ke)\b/i.test(
+    value,
+  ) || /[\u0600-\u06ff]/.test(value)
+    ? "ur"
+    : "en";
+}
 export function GuidancePanel() {
-  const [hash, setHash] = useState(window.location.hash);
-  const [open, setOpen] = useState(false);
-  const [assessmentActive, setAssessmentActive] = useState(false);
-  const [lang, setLang] = useState<"en" | "ur">("en");
-  const [query, setQuery] = useState("");
-  const [response, setResponse] = useState<ReturnType<
-    typeof retrieveGuidance
-  > | null>(null);
-  const [expanded, setExpanded] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const t = (id: keyof typeof strings) => strings[id][lang];
+  const { language } = useInterfaceLanguage();
+  const ur = language === "ur";
+  const [hash, setHash] = useState(window.location.hash),
+    [open, setOpen] = useState(false),
+    [assessmentActive, setAssessmentActive] = useState(false),
+    [query, setQuery] = useState(""),
+    [turns, setTurns] = useState<Turn[]>([]);
+  const input = useRef<HTMLInputElement>(null),
+    trigger = useRef<HTMLButtonElement>(null),
+    conversation = useRef<HTMLDivElement>(null);
+  const labels: Partial<Record<keyof typeof strings, string>> = {
+    open: "روبو سے مدد لیں",
+    close: "مدد بند کریں",
+    input: "آپ کا سوال",
+    more: "مثال سے سمجھائیں",
+    source: "سبق کا حوالہ",
+    suggestions: "تجویز کردہ سوالات",
+    blocked: "جانچ کے دوران مدد بند ہے۔ مدد کے لیے سبق پر واپس جائیں۔",
+  };
+  const t = (id: keyof typeof strings) =>
+    ur ? (labels[id] ?? strings[id].en) : strings[id].en;
   const blocked = assessmentRoute(hash) || assessmentActive;
   const chapter = Number(
     hash.match(/chapter\/(\d+)/)?.[1] ?? hash.match(/lesson\/(\d+)/)?.[1] ?? 1,
@@ -25,37 +49,45 @@ export function GuidancePanel() {
   useEffect(() => {
     const change = () => {
       setHash(window.location.hash);
-      setResponse(null);
-      setQuery("");
-      setExpanded(false);
       setOpen(false);
+      setTurns([]);
+      setQuery("");
+    };
+    const assessment = (event: Event) => {
+      setAssessmentActive(Boolean((event as CustomEvent<boolean>).detail));
+      setOpen(false);
+      setTurns([]);
     };
     window.addEventListener("hashchange", change);
-    return () => window.removeEventListener("hashchange", change);
+    window.addEventListener("learnai:assessment-status", assessment);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("learnai:assessment-status", assessment);
+    };
   }, []);
   useEffect(() => {
     if (open && !blocked) input.current?.focus();
   }, [open, blocked]);
   useEffect(() => {
-    const change = (event: Event) => {
-      setAssessmentActive(Boolean((event as CustomEvent<boolean>).detail));
-      setOpen(false);
-    };
-    window.addEventListener("learnai:assessment-status", change);
-    return () =>
-      window.removeEventListener("learnai:assessment-status", change);
-  }, []);
+    if (conversation.current)
+      conversation.current.scrollTop = conversation.current.scrollHeight;
+  }, [turns]);
   function ask(value: string) {
-    setQuery(value);
-    setExpanded(false);
-    setResponse(
-      retrieveGuidance(knowledge, {
-        query: value,
-        chapter,
-        lang,
-        assessment: blocked,
-      }),
-    );
+    const question = value.trim().slice(0, 400);
+    if (!question || blocked) return;
+    const lang = questionLanguage(question);
+    const reply = retrieveGuidance(knowledge, {
+      query: question.replace(/\bwaht\b/gi, "what"),
+      chapter,
+      lang,
+      assessment: blocked,
+    });
+    setTurns((previous) => [
+      ...previous.slice(-19),
+      { question, lang, reply, expanded: false },
+    ]);
+    setQuery("");
+    input.current?.focus();
   }
   function close() {
     setOpen(false);
@@ -66,8 +98,8 @@ export function GuidancePanel() {
       <button
         ref={trigger}
         className="guidance-trigger"
-        aria-label="Ask Robo"
-        title="Ask Robo"
+        aria-label={ur ? "روبو سے پوچھیں" : "Ask Robo"}
+        title={ur ? "روبو سے پوچھیں" : "Ask Robo"}
         aria-expanded={open}
         aria-controls="lesson-guidance"
         onClick={() => setOpen(!open)}
@@ -86,90 +118,99 @@ export function GuidancePanel() {
           id="lesson-guidance"
           className="guidance-panel"
           aria-labelledby="guidance-title"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") close();
+          onKeyDown={(e) => {
+            if (e.key === "Escape") close();
           }}
         >
           <header>
-            <h2 id="guidance-title">{t("title")}</h2>
+            <div>
+              <span className="guidance-kicker">
+                {ur ? "سیکھنے کی رہنمائی" : "Learning guide"}
+              </span>
+              <h2 id="guidance-title">{ur ? "روبو سے پوچھیں" : "Ask Robo"}</h2>
+            </div>
             <button onClick={close} aria-label={t("close")}>
               ×
             </button>
           </header>
-          <div
-            className="language-switch"
-            role="group"
-            aria-label={t("english") + " / " + t("roman")}
-          >
-            {(["en", "ur"] as const).map((value) => (
-              <button
-                key={value}
-                aria-pressed={value === lang}
-                onClick={() => {
-                  setLang(value);
-                  setResponse(null);
-                  setExpanded(false);
-                }}
-              >
-                {t(value === "en" ? "english" : "roman")}
-              </button>
-            ))}
-          </div>
-          <p className="guidance-intro">{t("intro")}</p>
+          <p className="guidance-intro">
+            Ask in English or Roman Urdu. Explore the lesson with an explanation
+            or an example.
+          </p>
           {blocked ? (
-            <p role="status">{t("blocked")}</p>
+            <p className="guidance-blocked" role="status">
+              {t("blocked")}
+            </p>
           ) : (
             <>
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  ask(query);
-                }}
-              >
-                <label htmlFor="guidance-query">{t("input")}</label>
-                <input
-                  id="guidance-query"
-                  ref={input}
-                  maxLength={400}
-                  value={query}
-                  onChange={(event) => {
-                    setQuery(event.target.value);
-                    setResponse(null);
-                    setExpanded(false);
-                  }}
-                />
-                <button className="primary" disabled={!query.trim()}>
-                  {t("send")}
-                </button>
-              </form>
               <div
-                className="guidance-response"
-                role="status"
-                lang={lang === "ur" ? "ur-Latn" : "en"}
+                className="guidance-conversation"
+                ref={conversation}
+                role="log"
+                aria-label="Conversation with Robo"
+                aria-live="polite"
               >
-                {!response ? (
-                  <p>{t("empty")}</p>
-                ) : response.status === "found" ? (
-                  <>
-                    <p>{response.hint}</p>
-                    {!expanded ? (
-                      <button onClick={() => setExpanded(true)}>
-                        {t("more")}
-                      </button>
-                    ) : (
-                      <p>{response.explanation}</p>
-                    )}
-                    <small>
-                      {t("source")}: {response.source}
-                    </small>
-                  </>
+                {turns.length === 0 ? (
+                  <div className="guidance-empty">
+                    <span className="robo-guide-icon" aria-hidden="true">
+                      <span className="robo-guide-face">
+                        <i />
+                        <i />
+                      </span>
+                      <span className="robo-guide-mouth" />
+                    </span>
+                    <h3>What would you like to understand?</h3>
+                    <p>Ask a question or choose one below.</p>
+                  </div>
                 ) : (
-                  <p>
-                    {t(response.status === "blocked" ? "blocked" : "unknown")}
-                  </p>
+                  turns.map((turn, index) => (
+                    <div className="guidance-turn" key={index}>
+                      <p className="guidance-user-message">{turn.question}</p>
+                      <div
+                        className="guidance-response"
+                        lang={turn.lang === "ur" ? "ur-Latn" : "en"}
+                      >
+                        {turn.reply.status === "found" ? (
+                          <>
+                            <p>{turn.reply.hint}</p>
+                            {turn.expanded ? (
+                              <p>{turn.reply.explanation}</p>
+                            ) : (
+                              <button
+                                onClick={() =>
+                                  setTurns(
+                                    turns.map((value, i) =>
+                                      i === index
+                                        ? { ...value, expanded: true }
+                                        : value,
+                                    ),
+                                  )
+                                }
+                              >
+                                {strings.more[turn.lang]}
+                              </button>
+                            )}
+                            <small>
+                              {t("source")} · {turn.reply.source}
+                            </small>
+                          </>
+                        ) : (
+                          <p>
+                            {
+                              strings[
+                                turn.reply.status === "blocked"
+                                  ? "blocked"
+                                  : "unknown"
+                              ][turn.lang]
+                            }
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))
                 )}
               </div>
-              <details>
+              <details className="guidance-suggested">
                 <summary>{t("suggestions")}</summary>
                 <div className="guidance-suggestions">
                   {knowledge
@@ -177,13 +218,47 @@ export function GuidancePanel() {
                     .map((entry) => (
                       <button
                         key={entry.id}
-                        onClick={() => ask(entry.question[lang])}
+                        onClick={() => ask(entry.question.en)}
                       >
-                        {entry.question[lang]}
+                        {entry.question.en}
                       </button>
                     ))}
                 </div>
               </details>
+              <form
+                className="guidance-composer"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  ask(query);
+                }}
+              >
+                <label htmlFor="guidance-query">{t("input")}</label>
+                <div>
+                  <input
+                    id="guidance-query"
+                    ref={input}
+                    maxLength={400}
+                    value={query}
+                    autoComplete="off"
+                    placeholder={
+                      ur
+                        ? "سبق کے بارے میں سوال پوچھیں…"
+                        : "Ask about your lesson…"
+                    }
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                  <button
+                    type="submit"
+                    className="primary"
+                    disabled={!query.trim()}
+                  >
+                    {ur ? "بھیجیں" : "Send"} <span aria-hidden="true">↑</span>
+                  </button>
+                </div>
+                <small>
+                  {ur ? "بھیجنے کے لیے Enter دبائیں" : "Enter to send"}
+                </small>
+              </form>
             </>
           )}
         </section>

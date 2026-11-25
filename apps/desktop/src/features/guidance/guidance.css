@@ -184,3 +184,302 @@
   font-weight: 600;
   text-decoration: none;
 }
+/* Conversation layout: independent scroll region and a persistent bottom composer. */
+.guidance-widget .guidance-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(430px, calc(100vw - 28px));
+  height: min(690px, calc(100dvh - 118px));
+  max-height: calc(100dvh - 118px);
+  overflow: hidden;
+  padding: 22px;
+  gap: 0;
+  background: #faf8fd;
+  border: 1px solid #d0bfe1;
+  border-radius: 20px;
+  color: #291b3e;
+  --teal: #56318f;
+  --ink: #291b3e;
+  --line: #d8cfea;
+  box-shadow: 0 20px 70px #29163e29;
+}
+.guidance-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e3daec;
+  flex-shrink: 0;
+}
+.guidance-panel > header h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 5px 0 0;
+}
+.guidance-kicker {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #856b9a;
+  font-weight: 650;
+}
+.guidance-panel > header > button {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: 1px solid #d8cfea;
+  border-radius: 10px;
+  background: #f0e9f7;
+  color: #5e3c7c;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.guidance-panel .guidance-intro {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #74627e;
+  margin: 15px 0;
+  flex-shrink: 0;
+}
+.guidance-conversation {
+  flex: 1;
+  min-height: 100px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 4px 14px 0;
+  scrollbar-width: thin;
+}
+.guidance-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 200px;
+  padding: 22px 14px;
+}
+.guidance-empty > .robo-guide-icon {
+  margin: 8px 0 20px;
+  transform: scale(1.25);
+}
+.guidance-empty h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+  max-width: 230px;
+  margin: 0 0 8px;
+}
+.guidance-empty p {
+  font-size: 12px;
+  color: #83708d;
+  margin: 0;
+}
+.guidance-turn {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.guidance-user-message {
+  justify-self: end;
+  max-width: 88%;
+  background: #56318f;
+  color: #fff;
+  border-radius: 14px 14px 4px 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.65 !important;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.guidance-panel .guidance-response {
+  max-width: 96%;
+  background: #eee7f6;
+  border: 1px solid #e0d5eb;
+  border-radius: 14px 14px 14px 4px;
+  padding: 15px 17px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.guidance-response p {
+  margin: 0 0 10px;
+}
+.guidance-response p:last-child {
+  margin-bottom: 0;
+}
+.guidance-response button {
+  padding: 9px 12px;
+  min-height: 38px;
+  font-size: 12px;
+  border: 1px solid #c9b4de;
+  border-radius: 9px;
+  color: #58347b;
+  background: #faf8fd;
+  margin: 5px 0 0;
+}
+.guidance-response small {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #8a7597;
+  margin-top: 13px;
+}
+.guidance-suggested {
+  flex-shrink: 0;
+  border-top: 1px solid #e3daec;
+  padding: 13px 0;
+  font-size: 12px;
+  color: #6f5486;
+}
+.guidance-suggested summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.guidance-suggested[open] .guidance-suggestions {
+  max-height: 130px;
+  overflow: auto;
+  padding-right: 5px;
+  gap: 8px;
+  margin-top: 12px;
+}
+.guidance-suggestions button {
+  border: 1px solid #d9cce7;
+  border-radius: 8px;
+  background: #f4eef9;
+  color: #65467f;
+  padding: 9px 11px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.guidance-panel .guidance-composer {
+  display: block;
+  flex-shrink: 0;
+  border-top: 1px solid #ded2e9;
+  padding-top: 15px;
+  margin: 0;
+}
+.guidance-composer label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #765c8a;
+  margin-bottom: 8px;
+}
+.guidance-composer > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 85px;
+  align-items: stretch;
+  gap: 10px;
+}
+.guidance-composer input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border: 1px solid #c8b5dc;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fff;
+  color: #291b3e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.guidance-composer .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #56318f;
+  color: #fff;
+  border: 1px solid #56318f;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  min-width: 0;
+  min-height: 46px;
+  box-shadow: none;
+}
+.guidance-composer .primary:hover {
+  background: #43216f;
+  color: #fff;
+}
+.guidance-composer .primary:disabled {
+  background: #e5ddee;
+  color: #8d799b;
+  border-color: #ded1e9;
+  opacity: 1;
+}
+.guidance-composer > small {
+  display: block;
+  text-align: right;
+  color: #97849f;
+  font-size: 10px;
+  margin-top: 8px;
+}
+.guidance-blocked {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #685075;
+  background: #eee7f6;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+@media (max-width: 650px) {
+  .guidance-widget .guidance-panel {
+    padding: 18px;
+    height: min(650px, calc(100dvh - 100px));
+    max-height: calc(100dvh - 100px);
+    border-radius: 17px;
+  }
+  .guidance-composer > div {
+    grid-template-columns: minmax(0, 1fr) 75px;
+    gap: 8px;
+  }
+  .guidance-composer .primary {
+    padding: 10px;
+    font-size: 11px;
+  }
+  .guidance-panel > header h2 {
+    font-size: 21px;
+  }
+  .guidance-user-message {
+    font-size: 13px;
+  }
+}
+@media (max-height: 550px) {
+  .guidance-widget .guidance-panel {
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+    bottom: 0;
+    padding: 16px;
+  }
+  .guidance-panel .guidance-intro {
+    display: none;
+  }
+  .guidance-panel > header {
+    padding-bottom: 10px;
+  }
+  .guidance-conversation {
+    min-height: 55px;
+  }
+  .guidance-empty {
+    min-height: 90px;
+    padding: 12px;
+  }
+  .guidance-empty > .robo-guide-icon {
+    display: none;
+  }
+  .guidance-suggested {
+    padding: 9px 0;
+  }
+  .guidance-composer {
+    padding-top: 10px !important;
+  }
+  .guidance-composer > small {
+    margin-top: 5px;
+  }
+}

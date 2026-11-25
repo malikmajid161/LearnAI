@@ -1,3 +1,5 @@
+import { getInterfaceLanguage } from "./InterfaceLanguage";
+import interfaceUrdu from "./interface-urdu.json";
 import urManifest from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/ur-manifest.json";
 const urMouthData = import(
   "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/ur-mouth-energy.json"
@@ -30,9 +32,11 @@ export const lessonStrings = {
   ...stringData,
   strings: { ...stringData.strings, ...activityStrings.strings },
 } as Strings;
-export function text(key: string, lang: "en" | "ur" = "en") {
+export function text(key: string, lang?: "en" | "ur") {
   const value = lessonStrings.strings[key];
-  return value?.[lang] ?? value?.en ?? key;
+  if (lang === undefined && getInterfaceLanguage() === "ur")
+    return (interfaceUrdu as Record<string, string>)[key] ?? value?.en ?? key;
+  return value?.[lang ?? "en"] ?? value?.en ?? key;
 }
 export function makeRuntime(changed: () => void) {
   const world = new World(),

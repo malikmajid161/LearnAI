@@ -132,8 +132,8 @@
       "software",
       "hisaab",
       "timer",
-      "AI",
-      "ai"
+      "ordinary software",
+      "written rules"
     ],
     "question": {
       "en": "Is a calculator AI because it is fast?",
@@ -197,6 +197,125 @@
     "explanation": {
       "en": "These are small inspectable demonstrations. Word counts cannot reliably infer feelings or intent. Matching a book to selected interests is a limited recommendation rule, not knowledge of a person. Change the input and inspect how the computed result changes.",
       "ur": "Yeh chhoti jaanchi ja sakne wali misaalain hain. Lafzon ki ginti jazbaat ya niyyat ka bharosaymand faisla nahi. Dilchaspi se kitab milana aik mehdood rule hai, insan ki samajh nahi. Input badlo aur hisaab se banta natija dekho."
+    }
+  },
+  {
+    "id": "1.ai",
+    "chapter": 1,
+    "terms": [
+      "ai",
+      "artificial intelligence",
+      "what is ai",
+      "explain ai",
+      "ai kya hai",
+      "ai kia hai"
+    ],
+    "question": {
+      "en": "What is AI?",
+      "ur": "AI kya hai?"
+    },
+    "hint": {
+      "en": "AI means artificial intelligence. It includes systems that recognise pictures or speech, make predictions, process language or generate content.",
+      "ur": "AI ka matlab artificial intelligence hai. Is mein tasveer ya awaz pehchanna, andaza lagana, zaban par kaam karna aur naya content banana shamil hai."
+    },
+    "explanation": {
+      "en": "Many modern AI systems learn patterns from examples. In Lesson 1.1, Robo compares supplied drawing measurements with labelled examples. In Lesson 1.2, a small camera model learns quiet and busy road measurements. These models have limited tasks and can make mistakes.",
+      "ur": "Bohat se AI systems misaalon se patterns seekhte hain. Lesson 1.1 mein Robo di hui paimaishon ko naam wali misaalon se milata hai. Lesson 1.2 ka camera model quiet aur busy road ki paimaish seekhta hai. Dono chhote tasks hain aur ghalati ho sakti hai."
+    }
+  },
+  {
+    "id": "1.2.methods",
+    "chapter": 1,
+    "terms": [
+      "ai vs software",
+      "ai versus software",
+      "fixed timer",
+      "explicit rules",
+      "learned patterns",
+      "difference ai"
+    ],
+    "question": {
+      "en": "How is AI different from ordinary software?",
+      "ur": "AI aur ordinary software mein kya farq hai?"
+    },
+    "hint": {
+      "en": "Both are software. Here the ordinary controller follows a written schedule, while the camera model forms its decision pattern from labelled examples.",
+      "ur": "Dono software hain. Yahan ordinary controller likha hua schedule follow karta hai, jab ke camera model labelled misaalon se apna decision pattern banata hai."
+    },
+    "explanation": {
+      "en": "The fixed signal alternates every 12 simulated seconds. The camera classifier learns class averages from sample images, predicts quiet or busy, and passes that estimate to ordinary controller code. An AI application often combines learned predictions with written rules.",
+      "ur": "Fixed signal har 12 simulated seconds baad direction badalta hai. Camera classifier misaali images se class averages seekhta hai, quiet ya busy predict karta hai aur controller code ko andaza deta hai. AI application mein learned prediction aur likhe huay rules dono ho sakte hain."
+    }
+  },
+  {
+    "id": "1.2.training",
+    "chapter": 1,
+    "terms": [
+      "training",
+      "prediction",
+      "train model",
+      "retrain",
+      "model"
+    ],
+    "question": {
+      "en": "What is the difference between training and prediction?",
+      "ur": "Training aur prediction mein kya farq hai?"
+    },
+    "hint": {
+      "en": "Training creates a model from examples. Prediction uses that trained model to estimate an answer for an input.",
+      "ur": "Training misaalon se model banati hai. Prediction us trained model ko istemal kar ke input ka andaza deti hai."
+    },
+    "explanation": {
+      "en": "Our traffic model measures occupied pixels in labelled thumbnails and calculates quiet and busy averages during training. For a new image, it measures the pixels and selects the nearer average. Changed training data requires retraining; a new input alone does not change the stored averages.",
+      "ur": "Traffic model training mein labelled thumbnails ke occupied pixels naap kar quiet aur busy averages nikalta hai. Nayi image ke liye pixels ko averages se milata hai. Training data badle to dobara train karna hota hai. Sirf naya input dene se purane averages nahi badalte."
+    }
+  },
+  {
+    "id": "1.2.camera",
+    "chapter": 1,
+    "terms": [
+      "traffic",
+      "junction",
+      "camera",
+      "road",
+      "quiet",
+      "busy",
+      "pixel coverage"
+    ],
+    "question": {
+      "en": "How does the traffic camera model make its prediction?",
+      "ur": "Traffic camera model prediction kaise karta hai?"
+    },
+    "hint": {
+      "en": "It measures vehicle-colour pixels in a simplified camera thumbnail and compares that measurement with averages learned from quiet and busy examples.",
+      "ur": "Yeh simplified camera thumbnail mein gari ke rang wale pixels naapta hai aur quiet aur busy misaalon se seekhe huay averages se milata hai."
+    },
+    "explanation": {
+      "en": "The closest class average determines the label. Swapping teaching labels swaps which measurements belong to each class, so an incorrect label can change the prediction. The model cannot identify an ambulance or judge road safety.",
+      "ur": "Jis class ka average qareeb ho us ka label milta hai. Teaching labels ulat dene se har class ki paimaish bhi badal jati hai, is liye ghalat label prediction ko badal sakta hai. Yeh model ambulance nahi pehchanta aur road safety ka faisla nahi karta."
+    }
+  },
+  {
+    "id": "1.2.whatif",
+    "chapter": 1,
+    "terms": [
+      "what if",
+      "experiment",
+      "school rush",
+      "change conditions",
+      "simulated"
+    ],
+    "question": {
+      "en": "What can I change in the What if experiment?",
+      "ur": "What if mein kya badal sakta hoon?"
+    },
+    "hint": {
+      "en": "Open Try a change, select balanced arrivals, school rush or incorrect labels, then inspect the same two controllers. Pause and predict lets you explain a frozen camera measurement.",
+      "ur": "Try a change kholo, balanced arrivals, school rush ya incorrect labels chuno aur dono controllers dekho. Pause and predict par camera ki ruki hui paimaish ka jawab de sakte ho."
+    },
+    "explanation": {
+      "en": "Both controllers receive matching arrivals. Changing the traffic changes the input; changing the teaching labels retrains the model. Compare arrivals, waiting and cleared counts, and report the conditions. A camera-informed controller is not guaranteed to outperform the fixed one in every run.",
+      "ur": "Dono controllers ko aik jaisi arrivals milti hain. Traffic badalne se input badalta hai. Teaching labels badalne se model dobara train hota hai. Arrivals, waiting aur cleared counts ko conditions ke saath compare karo. Camera wala controller har run mein behtar ho yeh zaroori nahi."
     }
   }
 ]

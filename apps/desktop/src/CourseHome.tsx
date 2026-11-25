@@ -4,7 +4,10 @@ import { BrandLogo } from "./BrandLogo";
 import { quizText } from "./features/chapter-01/quiz/ChapterQuiz";
 import type { PreviewSummary } from "./features/chapter-01/quiz/preview-results";
 import { ChapterNavigation } from "./features/chapter-01/ChapterNavigation";
-import { useState } from "react";
+import {
+  InterfaceLanguageSwitch,
+  useInterfaceLanguage,
+} from "./InterfaceLanguage";
 import { Classroom } from "@learnai/stage/classroom";
 import strings from "./shell-strings.json";
 import type { Page } from "./navigation";
@@ -18,7 +21,7 @@ export function CourseHome({
   navigate: (page: Page) => void;
   quizSummary?: PreviewSummary | null;
 }) {
-  const [lang, setLang] = useState<"en" | "ur">("en");
+  const { language: lang } = useInterfaceLanguage();
   const text = (id: keyof typeof strings) => strings[id][lang];
   return (
     <div className="app-shell course-shell">
@@ -33,22 +36,7 @@ export function CourseHome({
         >
           {text("home")}
         </a>
-        <div
-          className="language-switch"
-          role="group"
-          aria-label={text("language")}
-        >
-          {(["en", "ur"] as const).map((value) => (
-            <button
-              type="button"
-              key={value}
-              aria-pressed={lang === value}
-              onClick={() => setLang(value)}
-            >
-              {text(value === "en" ? "english" : "roman")}
-            </button>
-          ))}
-        </div>
+        <InterfaceLanguageSwitch />
       </header>
       <main className="course-main">
         {page === "home" ? (
@@ -199,9 +187,7 @@ export function CourseHome({
                     </small>
                     <h2>{text(n === 1 ? "lesson_one" : "lesson_two")}</h2>
                     <p>
-                      {n === 1
-                        ? text("detail")
-                        : "Compare explicit rules and learned patterns"}
+                      {n === 1 ? text("detail") : text("lesson_two_detail")}
                     </p>
                   </div>
                   <button

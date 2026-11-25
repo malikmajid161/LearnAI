@@ -22,9 +22,12 @@ export interface QuizSession {
   index: number;
   history: ReturnType<typeof gradeAttempt>[];
 }
-export const quizText = (id: string, lang: Lang) =>
-  (dictionary.strings as Record<string, Record<Lang, string>>)[id]?.[lang] ??
-  id;
+export const quizText = (id: string, lang: Lang) => {
+  const entry = (dictionary.strings as Record<string, Record<Lang, string>>)[
+    id
+  ];
+  return entry?.[lang === "ur" && !id.startsWith("quiz.") ? "en" : lang] ?? id;
+};
 export function ChapterQuiz({
   onBack,
   onLesson,

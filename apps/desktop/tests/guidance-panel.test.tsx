@@ -64,3 +64,27 @@ test("guidance gives a hint then explanation, clears on assessment navigation an
     vi.unstubAllGlobals();
   }
 });
+
+test("basic AI questions retrieve the definition rather than a rule-filter hint", () => {
+  for (const query of ["What is AI?", "AI", "Explain AI"])
+    expect(
+      retrieveGuidance(knowledge, {
+        query,
+        lang: "en",
+        chapter: 1,
+        assessment: false,
+      }),
+    ).toMatchObject({ status: "found", source: "1.ai" });
+  expect(
+    retrieveGuidance(knowledge, {
+      query: "AI kya hai?",
+      lang: "ur",
+      chapter: 1,
+      assessment: false,
+    }),
+  ).toMatchObject({
+    status: "found",
+    source: "1.ai",
+    hint: expect.stringContaining("artificial intelligence"),
+  });
+});

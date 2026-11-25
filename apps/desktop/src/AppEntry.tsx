@@ -1,3 +1,15 @@
+import {
+  AccessEntry,
+  AccessMenu,
+  TeacherHome,
+} from "./features/access/AccessEntry";
+import {
+  clearAccessSession,
+  readAccessSession,
+  saveAccessSession,
+  type AccessSession,
+} from "./features/access/preview-access";
+import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { useEffect, useState } from "react";
 import { App } from "./App";
 import symbol from "./assets/brand/learnai-symbol.png";
@@ -40,11 +52,45 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
 }
 export function AppEntry() {
   const [intro, setIntro] = useState(true);
-  return intro ? (
-    <StartupIntro onComplete={() => setIntro(false)} />
-  ) : (
+  const [session, setSession] = useState<AccessSession | null>(
+    readAccessSession,
+  );
+  const [courseOpen, setCourseOpen] = useState(false);
+  useInterfaceLanguage();
+  function enter(next: AccessSession) {
+    try {
+      saveAccessSession(next);
+    } catch {
+      /* Continue with an in-memory preview session. */
+    }
+    setSession(next);
+    setCourseOpen(false);
+  }
+  function leave() {
+    clearAccessSession();
+    setSession(null);
+    setCourseOpen(false);
+  }
+  if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
+  if (!session) return <AccessEntry onEnter={enter} />;
+  if (session.role === "teacher" && !courseOpen)
+    return (
+      <TeacherHome
+        session={session}
+        onCourse={() => setCourseOpen(true)}
+        onLeave={leave}
+      />
+    );
+  return (
     <>
       <App />
+      <AccessMenu
+        session={session}
+        onLeave={leave}
+        onTeacher={
+          session.role === "teacher" ? () => setCourseOpen(false) : undefined
+        }
+      />
       <GuidancePanel />
     </>
   );
