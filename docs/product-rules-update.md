@@ -22,4 +22,5 @@ Keep chapter visual learning, activities, quizzes and chatbot content in identif
 
 ## Specification files
 
-The current SRDS and editable diagrams are in `docs/srds/`. Requirements and design describe intended behaviour. Verify implementation and diagram semantics independently before reporting completion.
+The revised SRDS and editable diagram files are pending attachment. Their previously referenced local source folder was empty during this update. Requirements and design describe intended behaviour. Verify implementation and diagram semantics independently before reporting completion.
+
