@@ -15,7 +15,7 @@ None yet.
 - Baseline and post-cleanup: all module tests passed; training 1 passed; contract validator 11 schemas / 2 data files; lint/typecheck/production build passed.
 - Acceptance actual summary: P0 `13 passed, 0 failed`; contracts `9 passed, 0 failed`; player `10 passed, 0 failed`.
 - Corrected the README owner marker and reformatted five updated header comments after lint feedback. Existing large web-bundle advisory remains.
-- Native/browser click-through remains unverified because this chat's browser access has been unavailable. No target-hardware performance claim.
+- Browser access subsequently recovered. Chapter 2.1 was opened through the student preview in English and Urdu. Roman captions remained selected independently of the Urdu interface. No target-hardware performance claim.
 
 ## Step 2 — desktop packaging
 In progress. Local Rust/MSVC prerequisites are absent; preserve Tauri as selected stack and use Windows CI to compile the installer. Do not claim installer availability until its artifact exists.
@@ -30,3 +30,26 @@ Owner locked docs/requirements/LearnAI-SRDS.pdf on 26 November 2026. Follow that
 - Root workspace tools/lockfile changes are limited to packaging requested by the owner. No backend/access/sync feature change.
 - Desktop web/module regression verification is running. Installer compilation and installation are separate checks.
 - Question posted: contracts/stubs/ has no implemented stubs. Shared activity handoff must wait for Planner-supplied contracts rather than inventing an interface or editing the forbidden folder.
+
+## Browser verification — 26 November
+Actual DOM output after keyboard adjustment of the attendance slider:
+```text
+row "1 23"
+row "2 18"
+row "3 30"
+slider "پہلی نشست کے افراد" [active]: "23"
+strong: "کل: 71"
+```
+Before the adjustment the first row was 24 and the total was 72. This verifies the live sum, not a trained model. Captions showed Roman Urdu while interface buttons were Urdu script. Captured browser error/warning log output: `[]`. This is a focused Lesson 2.1 check, not full chapter or native verification.
+
+## Continued scope
+Owner requested Chapters 1–4 Majid scene/quiz work on the same branch and PR. Preserve the initial cleanup/desktop verification order, then publish the all-lesson content plan and complete lessons in curriculum order. Before each chapter, consult Class 9–10 textbooks only for reading-level calibration; write original narration. Stub-dependent lessons remain non-finalized. No new Khuzaima module behaviour is authorized.
+
+## Content planning prepared during native compilation
+Draft plans/content-plan.md covers all 27 lessons, with original bilingual anchor narration, concepts, scenario order, computation, practice and pending handoffs. Full recording scripts/specs are still required per lesson before building. Read an actual Grade 9 textbook sample after fetching the official PDF; Grade 10 sample review is pending. An initial ad-hoc check counted the non-lesson interface heading; corrected its heading filter without changing lesson content. Actual corrected output:
+```text
+Lessons: 27
+Concepts introduced: 59
+Errors: []
+```
+This checks existing concept IDs and prerequisite order; it is not acceptance of full lesson implementation.
