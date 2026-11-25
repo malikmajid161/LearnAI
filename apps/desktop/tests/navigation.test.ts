@@ -9,7 +9,7 @@ test("a fresh launch opens Home; only existing chapter and lesson routes resolve
   expect(readPage("#/home")).toBe("home");
   expect(readPage("#/chapter/1")).toBe("chapter");
   expect(readPage("#/lesson/1.1")).toBe("lesson");
-  expect(readPage("#/lesson/1.2")).toBe("home");
+  expect(readPage("#/lesson/1.2")).toBe("lesson-two");
   expect(readPage("#/chapter/2")).toBe("home");
   const home = renderToStaticMarkup(
     createElement(CourseHome, { page: "home", navigate: () => {} }),
@@ -22,6 +22,7 @@ test("a fresh launch opens Home; only existing chapter and lesson routes resolve
     createElement(CourseHome, { page: "chapter", navigate: () => {} }),
   );
   expect(chapter).toContain("Open lesson");
-  expect(chapter).toContain("AI versus ordinary software");
+  expect(chapter).toContain("AI vs Ordinary Software");
   expect(chapter).not.toContain("Start the lesson");
 });
+

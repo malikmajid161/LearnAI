@@ -1,3 +1,4 @@
+import { LessonTwo } from "./features/chapter-01/lesson-01-02/LessonTwo";
 import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-natural.png";
 import { BrandLogo } from "./BrandLogo";
 import { LessonNotes } from "./features/chapter-01/visual-learning/LessonNotes";
@@ -82,6 +83,7 @@ export function App() {
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
+  if (page === "lesson-two") return <LessonTwo />;
   if (page === "activity")
     return (
       <div className="app-shell lesson-shell">

@@ -206,18 +206,18 @@ export function CourseHome({
                       {text("lesson")} 1.{n}
                     </small>
                     <h2>{text(n === 1 ? "lesson_one" : "lesson_two")}</h2>
-                    <p>{text(n === 1 ? "detail" : "soon")}</p>
+                    <p>
+                      {n === 1
+                        ? text("detail")
+                        : "Compare explicit rules and learned patterns"}
+                    </p>
                   </div>
-                  {n === 1 ? (
-                    <button
-                      className="primary"
-                      onClick={() => navigate("lesson")}
-                    >
-                      {text("enter")} →
-                    </button>
-                  ) : (
-                    <span className="coming-soon">{text("soon")}</span>
-                  )}
+                  <button
+                    className="primary"
+                    onClick={() => navigate(n === 1 ? "lesson" : "lesson-two")}
+                  >
+                    {text("enter")} →
+                  </button>
                 </article>
               ))}
             </div>

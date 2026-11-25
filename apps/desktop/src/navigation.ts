@@ -1,6 +1,13 @@
-export type Page = "home" | "chapter" | "lesson" | "activity" | "quiz";
+export type Page =
+  | "lesson-two"
+  | "home"
+  | "chapter"
+  | "lesson"
+  | "activity"
+  | "quiz";
 export function pageHash(page: Page): string {
   return {
+    "lesson-two": "#/lesson/1.2",
     home: "#/home",
     chapter: "#/chapter/1",
     lesson: "#/lesson/1.1",
@@ -9,6 +16,7 @@ export function pageHash(page: Page): string {
   }[page];
 }
 export function readPage(hash: string): Page {
+  if (hash === "#/lesson/1.2") return "lesson-two";
   if (hash === "#/chapter/1") return "chapter";
   if (hash === "#/lesson/1.1") return "lesson";
   if (hash === "#/chapter/1/quiz") return "quiz";
