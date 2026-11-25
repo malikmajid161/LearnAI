@@ -45,17 +45,19 @@ Khuzaima asks the Planner for his specs and reviews in his own session, and appr
 ## 3. Product rules (never break)
 
 1. **Actions are scripted, outcomes are computed.** A scene script never contains an AI answer. Predictions, training steps, accuracies and errors always come from the real model. Never fake an AI result in an animation.
-2. **A lesson is never a video file.** The scene is rendered live from state: `scene = f(state)`. Assets (images, audio, sounds) are allowed. Pre-rendered video lessons are not.
+2. **Interactive lessons and supplementary videos.** Main lessons use live scenes rendered from state. Selected topics and the final project may include explanatory videos with playback controls. Activity results still come from computation.
 3. **Autopilot and student use the same functions.** What a character does in the guided demonstration calls the same function the student's own action calls.
 4. **Offline first, then sync.** The app works fully offline on the lab PC: lessons, activities, quizzes, accounts and progress. Everything is also kept on a server and syncs when the internet is available, through one API contract. A lesson uses the internet only where its spec says so, and then shows a clear message when offline instead of failing. Fonts, audio, models and pre-trained weights ship with the app. What else the server does is still open (D21).
 5. **Target hardware:** Intel i3, 4 GB RAM, no GPU, Windows 10. Everything must run there.
-6. **Bilingual.** Every user-visible string is a keyed id with both `ur` and `en`. No hardcoded text. Right-to-left layout must work. The stage and graphs are not mirrored.
+6. **Language.** English is the default interface language. Urdu interface translations use Urdu script and right-to-left layout. Roman Urdu may be used in explanatory captions and help. Interface strings use keyed translations. Caption and narration settings are separate. The stage and graphs are not mirrored. Chapter assessments are in English.
 7. **Users are minors.** No email addresses and no data beyond a name, a student ID, a password and progress. Passwords and codes are stored hashed, never in plain text. A student sees only their own data; a teacher sees only their own classes. Student data and images are never sent to a third-party service. Where the server is hosted needs a privacy check (D21).
 8. **Progression.** Students go in order only. Only a teacher can unlock out of order (for one student or for a whole class), and every teacher unlock is logged.
 9. **Concepts are connected.** Every lesson declares what it introduces and what it builds on, using ids from the concept map (`contracts/concepts.json`). Lessons never assume a concept that no earlier lesson introduced.
 10. **Never claim what was not done.** Do not say something was tested, run or verified unless it was, with the output to show for it.
 
 ## 3A. The engine: how a lesson runs
+
+Use “lesson segment” in documentation and learner-facing explanations. Existing schema and event identifiers such as `beat` and `beat_completed` remain compatibility identifiers until a reviewed contract migration.
 
 This is the contract between the player, stage, widgets, quiz, progress and the training service. Exact file formats are fixed by the schemas in `contracts/` (task P1-contracts-01); until then the behaviour below is what counts. The technology is in `docs/architecture.md` section 4 (D10) and is not repeated here.
 
@@ -77,7 +79,7 @@ This is the contract between the player, stage, widgets, quiz, progress and the 
 - A beat has narration (string ids and audio per language), an animation (a scene-state spec), an optional widget, reactions, and an advance rule (`studentAction` or `timer`).
 - The timeline (which beats exist and their order) is fixed by the file. Student input changes what a widget computes and which reaction line is spoken. It never changes the beats.
 
-### Beat lifecycle
+### Lesson segment lifecycle
 
 `pending` then `entering` then `playing` then (`waiting`) then `done`.
 - `entering`: the stage is set to the beat's start state and its widget is mounted.
@@ -111,11 +113,11 @@ The stage draws from scene state only. Characters are rigged (named parts and jo
 
 ### Narration, captions, language
 
-Every visible string is a keyed id with `ur` and `en`, resolved by the language runtime only. Captions are always on, two lines at most, and always match the audio language. If an audio file is missing, captions run on a timer, the lesson continues and the defect is logged. Audio files are `audio/<lang>/<beat>.mp3`, ASCII names.
+Every visible string is a keyed id with `ur` and `en`, resolved by the language runtime only. Captions use the selected caption language, including explanatory Roman Urdu where supplied. Caption and narration settings are separate and clearly labelled. If an audio file is missing, captions run on a timer, the lesson continues and the defect is logged. Audio files are `audio/<lang>/<beat>.mp3`, ASCII names.
 
 ### Quiz and gating
 
-The quiz reads the chapter bank, scores the answers, shows the explanation for every wrong answer, emits `quiz_submitted`, and emits `chapter_passed` when the score is at least `PASS_THRESHOLD` (0.70). Only Progress writes unlock state. Lesson quizzes are practice (tracked, no gate); only the chapter quiz gates the next chapter; retries are unlimited and the questions are reshuffled (D7).
+The quiz reads the chapter bank, scores the answers, shows the explanation for every wrong answer, emits `quiz_submitted`, and emits `chapter_passed` when the score is at least `PASS_THRESHOLD` (0.70). Only Progress writes unlock state. Lesson quizzes are practice (tracked, no gate); only the chapter quiz gates the next chapter; up to three scored full-quiz attempts are available. Each attempt shuffles question order and replaces a subset of items. There is no per-question retry during an active attempt. After three unsuccessful scored attempts, a fourth completion attempt awards minimum passing credit of 70 percent when all required items are completed. Store its completion-based status separately from actual responses and earlier scores. Timed attempts support review before submission and submit automatically on expiry. Progress and Guidance owns attempt history and concept-level revision recommendations. This supersedes the earlier unlimited-retry rule in D7.
 
 ### Progress events and lesson context
 

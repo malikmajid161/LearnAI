@@ -43,7 +43,7 @@ Phase 1 turns these into schemas. This is the agreed shape.
 - `result = { score 0..1, attempts, details }`.
 - A widget never reads player state and never navigates.
 
-**Quiz bank** (one per chapter): questions tagged with `lesson`, `level` (topic / lesson / chapter) and `concepts[]`. Every wrong answer shows the explanation. Lesson quizzes are practice (tracked, no gate). Only the chapter quiz gates the next chapter, at `PASS_THRESHOLD`, with unlimited retries and reshuffled questions (decision D7, chosen by Majid on 2026-11-21).
+**Quiz bank** (one per chapter): questions tagged with `lesson`, `level` (topic / lesson / chapter) and `concepts[]`. Every wrong answer shows the explanation. Lesson quizzes are practice (tracked, no gate). Only the chapter quiz gates the next chapter, at `PASS_THRESHOLD`, with three scored full-quiz attempts and a fourth completion attempt after three unsuccessful attempts. Shuffle order and replace a subset of items on each attempt. The completion attempt grants minimum passing credit after all required items are completed, with its status and actual responses recorded separately. See `product-rules-update.md`.
 
 **Progress events:** `lesson_started`, `beat_completed`, `activity_completed`, `quiz_submitted`, `chapter_passed`, `chapter_unlocked {chapter, via: sequence|teacher, scope: student|class, teacherId}`, `concept_mastered`, `final_project_started`, `final_project_submitted`. Shared constant: `PASS_THRESHOLD = 0.70`.
 
