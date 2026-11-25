@@ -3,3 +3,19 @@
 @media(max-width:700px){.c2-lesson-grid,.c2-learning-layout{grid-template-columns:1fr}.c2-section-nav{position:static;display:flex;overflow:auto;gap:8px;padding:12px}.c2-section-nav h2{display:none}.c2-section-nav button{min-width:170px;max-width:200px;margin:0}.c2-heading h1{font-size:32px}.c2-main{padding:24px 14px 140px}.c2-shell .topbar{flex-wrap:wrap;padding:18px;gap:16px}.c2-shell .topbar nav{order:3;flex-basis:100%;font-size:13px}.c2-inputs{grid-template-columns:1fr 1fr}.c2-inputs article{padding:14px}.c2-chapter-assessment,.c2-assessment-head{align-items:flex-start;flex-direction:column}.c2-sort-targets{grid-template-columns:1fr}.c2-sort-row{grid-template-columns:1fr}.c2-order-row{gap:8px;padding:10px}.c2-order-row button{padding:8px}.c2-caption{padding:22px}.c2-caption p{font-size:16px}.c2-bottom-nav{align-items:stretch;flex-direction:column}.c2-scene{padding:12px}.c2-player-controls{padding:20px}.c2-player-controls .c2-toolbar{gap:9px}.c2-player-controls button{flex:1}.c2-flow-strip{gap:14px}.c2-question{font-size:20px}}
 @media(max-width:420px){.c2-inputs{grid-template-columns:1fr}.c2-metrics{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.c2-shell *{transition:none!important;animation:none!important}}
+
+/* Focus the active representation without stacking four long panels. */
+.c2-view-text .c2-inputs,
+.c2-view-image .c2-inputs,
+.c2-view-audio .c2-inputs,
+.c2-view-numbers .c2-inputs { grid-template-columns: 1fr; }
+.c2-view-text .c2-inputs>article:not(:nth-child(1)),
+.c2-view-image .c2-inputs>article:not(:nth-child(2)),
+.c2-view-audio .c2-inputs>article:not(:nth-child(3)),
+.c2-view-numbers .c2-inputs>article:not(:nth-child(4)) { display:none; }
+.c2-scene .c2-inputs article { min-height:200px; }
+.c2-plot circle { transition: cx .25s,cy .25s,fill .25s; }
+@media(min-width:701px) and (max-width:1050px) {
+ .c2-view-overview .c2-inputs,.c2-view-table .c2-inputs,.c2-view-explore .c2-inputs,.c2-view-bridge .c2-inputs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(prefers-reduced-motion:reduce){.c2-plot circle{transition:none;}}

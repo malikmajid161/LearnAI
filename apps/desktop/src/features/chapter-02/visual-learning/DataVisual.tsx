@@ -10,6 +10,7 @@ import {
   recycling,
   containers,
   qualityRows,
+  gardenTest,
   type Sample,
 } from "../data/models";
 export function EvidenceLab({
@@ -38,21 +39,18 @@ export function EvidenceLab({
           ] ?? view)
         : "sun",
     ),
-    [rows, setRows] = useState<Sample[]>(recycling.map((r) => ({ ...r }))),
+    [rows, setRows] = useState<Sample[]>(
+      recycling.map((r, i) => ({
+        ...r,
+        label: !editable && view === "explore" && i === 0 ? "can" : r.label,
+      })),
+    ),
     [x, setX] = useState(2.5),
     [y, setY] = useState(7.5);
   const data = lesson === 2 ? rows : qualityRows(mode),
     details = inspect(data),
     answer = predict(data, x, y),
-    test = evaluate(data, lesson === 2 ? containers : undefinedTest());
-  function undefinedTest() {
-    return [
-      { id: "test-s1", x: 2.5, y: 2, label: "healthy", group: "sun" },
-      { id: "test-s2", x: 8.5, y: 2.5, label: "damaged", group: "sun" },
-      { id: "test-h1", x: 8.5, y: 8.5, label: "healthy", group: "shade" },
-      { id: "test-h2", x: 2.5, y: 8.5, label: "damaged", group: "shade" },
-    ];
-  }
+    test = evaluate(data, lesson === 2 ? containers : gardenTest);
   const name = (v: string) =>
     ({
       bottle: t("Bottle", "بوتل"),

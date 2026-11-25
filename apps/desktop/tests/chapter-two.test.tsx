@@ -251,3 +251,54 @@ test("a refreshed active attempt restores the original clock and answers", async
     localStorage.clear();
   }
 });
+test("fourth guided completion preserves raw marks and cannot create a fifth scored attempt", async () => {
+  localStorage.clear();
+  sessionStorage.clear();
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const seed = {
+    scope: "chapter",
+    startedAt: "2026-11-25",
+    submittedAt: "2026-11-25",
+    seconds: 1500,
+    points: 0,
+    available: 36,
+    raw: 0,
+    awarded: 0,
+    completion: false,
+    answers: {},
+    concepts: {},
+  };
+  for (let i = 0; i < 3; i++) recordAttempt({ ...seed, id: `old-${i}` });
+  const chosen = selectTasks("chapter", 4),
+    answers = Object.fromEntries(
+      chosen.map((q) => [q.id, q.answer.map(() => "2")]),
+    );
+  saveDraft({
+    id: "fourth",
+    scope: "chapter",
+    began: Date.now(),
+    index: chosen.length - 1,
+    answers,
+  });
+  const host = document.createElement("div"),
+    root = createRoot(host);
+  try {
+    await act(async () =>
+      root.render(<Assessment scope="chapter" lang="en" onBack={() => {}} />),
+    );
+    const submit = Array.from(host.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Submit full attempt"),
+    )!;
+    await act(async () => submit.click());
+    const saved = readProgress().attempts.at(-1)!;
+    expect(saved.completion).toBe(true);
+    expect(saved.raw).toBeLessThan(0.7);
+    expect(saved.awarded).toBe(0.7);
+    expect(readProgress().attempts).toHaveLength(4);
+    expect(host.textContent).not.toContain("New full attempt");
+  } finally {
+    await act(async () => root.unmount());
+    vi.unstubAllGlobals();
+    localStorage.clear();
+  }
+});

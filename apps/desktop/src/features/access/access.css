@@ -473,3 +473,41 @@ html[dir="rtl"] .course-hero {
     font-size: 11px;
   }
 }
+
+/* Access actions own both foreground and background in every state. */
+.access-screen .access-primary:not(:disabled) {
+  background: #56318f;
+  border-color: #56318f;
+  color: #fff;
+}
+.access-screen .access-primary:hover:not(:disabled),
+.access-screen .access-primary:focus-visible:not(:disabled) {
+  background: #43216f;
+  border-color: #43216f;
+  color: #fff;
+}
+.access-screen .access-primary:active:not(:disabled) {
+  background: #351858;
+  border-color: #351858;
+  color: #fff;
+}
+.access-screen button:disabled,
+.access-menu button:disabled {
+  background: #e5ddee;
+  border-color: #cbbbdc;
+  color: #675475;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.access-roles button:hover:not([aria-pressed="true"]),
+.access-screen .language-switch button:hover:not([aria-pressed="true"]),
+.access-menu .language-switch button:hover:not([aria-pressed="true"]) {
+  background: #dfd2ee;
+  color: #452660;
+}
+.access-roles button[aria-pressed="true"]:hover,
+.access-screen .language-switch button[aria-pressed="true"]:hover,
+.access-menu .language-switch button[aria-pressed="true"]:hover {
+  background: #43216f;
+  color: #fff;
+}

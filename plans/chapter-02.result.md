@@ -16,7 +16,7 @@
 
 ## Verification
 - npm ci --ignore-scripts: 0 vulnerabilities.
-- npm run test --workspace @learnai/desktop: 23 files, 53 tests passed.
+- npm run test --workspace @learnai/desktop: 24 files, 55 tests passed.
 - npm run typecheck --workspace @learnai/desktop: passed after correcting a NodeList iteration in the new test.
 - npm run build --workspace @learnai/desktop: passed; existing large-bundle advisory remains.
 - python tools/dev.py lint: passed (layout, ESLint, Prettier, Ruff).
@@ -34,3 +34,12 @@
 - Why can shade performance improve? The same nearest-example function receives relevant labelled shade evidence; the fixed test set is unchanged.
 - Is the quiz just multiple choice? No: sorted groups and ordered workflows receive per-part scores and support drag/drop and keyboard operation.
 - Where is progress stored? Under the current preview class/student key on this device, including answers, timestamps, concepts and scores.
+
+## UI follow-up
+- Reduced generic hover-rule specificity so component action colours are preserved.
+- Explicit accessible access-button colours for normal, hover, focus, active and disabled states.
+- Contrast regression passes in both stylesheet load orders; foreground/background ratio stays at least 4.5:1.
+- Focused data representations avoid unnecessary stacked panels; guided label-change scene uses changed teaching evidence.
+- Added verification of the fourth completion award with raw marks retained and no fifth scored attempt.
+- Final targeted run: 14 tests passed; typecheck, build, ESLint and diff whitespace checks passed.
+- Browser preview inspection remains pending because browser access was unavailable; computed-style regression is automated, not a manual browser review.
