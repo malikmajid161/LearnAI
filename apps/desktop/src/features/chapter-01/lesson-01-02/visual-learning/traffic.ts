@@ -76,7 +76,7 @@ export function simulateTraffic(
 
   const countAt = (road: 0 | 1) =>
     cars
-      .filter((car) => car.road === road && car.position <= 45)
+      .filter((car) => car.road === road && car.position <= 33)
       .map((car) => car.position);
   for (
     let tick = 0;
@@ -100,7 +100,7 @@ export function simulateTraffic(
       for (const car of cars
         .filter((car) => car.road === road)
         .sort((a, b) => b.position - a.position)) {
-        const stop = green !== road && car.position <= 45 ? 45 : 150;
+        const stop = green !== road && car.position <= 33 ? 33 : 150;
         const position = Math.min(car.position + 1, ahead - 7, stop);
         ahead = position;
         if (position > 105) cleared++;
@@ -109,6 +109,21 @@ export function simulateTraffic(
     }
     cars = next;
   }
+  // Interpolate within a physics tick for smooth rendering without crossing a stop line or another car.
+  const fraction = (Math.max(0, Math.min(120, seconds)) * 10) % 1;
+  const interpolated: Car[] = [];
+  for (const road of [0, 1] as const) {
+    let ahead = 150;
+    for (const car of cars
+      .filter((car) => car.road === road)
+      .sort((a, b) => b.position - a.position)) {
+      const stop = green !== road && car.position <= 33 ? 33 : 150;
+      const position = Math.min(105, car.position + fraction, ahead - 7, stop);
+      interpolated.push({ ...car, position });
+      ahead = position;
+    }
+  }
+  cars = interpolated;
   const observation = predictCamera(cameraPixels(countAt(0)), means);
   return {
     cars,

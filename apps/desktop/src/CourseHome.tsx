@@ -1,5 +1,5 @@
 import chapterOneIcon from "./assets/chapter-icons/chapter-01-robot.png";
-import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-natural.png";
+import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-modern.png";
 import { BrandLogo } from "./BrandLogo";
 import { quizText } from "./features/chapter-01/quiz/ChapterQuiz";
 import type { PreviewSummary } from "./features/chapter-01/quiz/preview-results";
@@ -112,14 +112,6 @@ export function CourseHome({
                 </div>
               </div>
             </section>
-            <div className="course-benefits">
-              {["watch", "try", "learn"].map((id, i) => (
-                <span key={id}>
-                  <b aria-hidden="true">{["1", "2", "3"][i]}</b>
-                  {text(id as "watch")}
-                </span>
-              ))}
-            </div>
             <section aria-labelledby="chapters-title">
               <h2 id="chapters-title">{text("chapters")}</h2>
               <div className="chapter-grid">

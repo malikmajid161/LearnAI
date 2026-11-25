@@ -1,5 +1,10 @@
+import {
+  LessonSections,
+  LessonTranscript,
+  LearningWhatIf,
+} from "./features/chapter-01/visual-learning/LearningLayout";
 import { LessonTwo } from "./features/chapter-01/lesson-01-02/LessonTwo";
-import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-natural.png";
+import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-modern.png";
 import { BrandLogo } from "./BrandLogo";
 import { LessonNotes } from "./features/chapter-01/visual-learning/LessonNotes";
 import { useEffect, useRef, useState } from "react";
@@ -162,7 +167,7 @@ export function App() {
       <CourseHome page={page} navigate={navigate} quizSummary={quizSummary} />
     );
   return (
-    <div className="app-shell lesson-shell">
+    <div className="app-shell lesson-shell l11-updated">
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <BrandLogo />
@@ -280,7 +285,81 @@ export function App() {
               </div>
 
               <div className="classroom-layout">
+                <LessonSections
+                  active={scene}
+                  onSelect={(index) => runtime.player.seek?.(index)}
+                />
                 <div className="lesson-surface">
+                  <PlayerView
+                    player={runtime.player}
+                    labels={labels}
+                    reduceMotion={reduceMotion}
+                    activity={
+                      scene >= 6 && scene <= 8 ? (
+                        <EverydayControls
+                          key={scene}
+                          runtime={runtime}
+                          lab={lab}
+                        />
+                      ) : undefined
+                    }
+                    status={
+                      <div className="speaker-line">
+                        <span
+                          className="speaker-dot"
+                          data-active={runtime.audio.isSpeaking()}
+                        />
+                        {t(
+                          "speaker." + (runtime.audio.speaker() ?? "narrator"),
+                        )}
+                        <span>
+                          {runtime.audio.getStatus() === "ur-pending"
+                            ? t("audio.ur.pending")
+                            : t(lang === "ur" ? "audio.ur" : "audio.en")}
+                        </span>
+                      </div>
+                    }
+                    onHint={() => setHint(!hint)}
+                    stage={
+                      <div className="classroom-scene-frame" key={scene}>
+                        <div className="scene-chapter-label">
+                          {t("scene." + scene)}
+                        </div>
+                        <Classroom
+                          backgroundUrl={classroomBackground}
+                          state={world}
+                          title={t("stage.title")}
+                          labels={{
+                            teacher: t("stage.teacher"),
+                            student: t("stage.student"),
+                            robot: t("stage.robot"),
+                          }}
+                          covers={lab.covers}
+                          speaker={
+                            runtime.audio.speaker() === "narrator"
+                              ? undefined
+                              : runtime.audio.speaker()
+                          }
+                          speaking={runtime.audio.isSpeaking()}
+                          mouth={runtime.audio.mouthPose()}
+                          reduceMotion={reduceMotion}
+                          board={<Board lab={lab} world={world} />}
+                          foreground={
+                            scene >= 2 &&
+                            scene <= 3 &&
+                            lab.memory.length > 0 ? (
+                              <ThoughtBubble
+                                student={world.actors.find(
+                                  (a) => a.id === "student",
+                                )}
+                                memory={lab.memory}
+                              />
+                            ) : undefined
+                          }
+                        />
+                      </div>
+                    }
+                  />
                   <div className="lesson-timeline">
                     <div>
                       <strong>{t("timeline.title")}</strong>
@@ -321,69 +400,6 @@ export function App() {
                       </button>
                     </div>
                   </div>
-                  <PlayerView
-                    player={runtime.player}
-                    labels={labels}
-                    reduceMotion={reduceMotion}
-                    activity={
-                      scene >= 6 && scene <= 8 ? (
-                        <EverydayControls
-                          key={scene}
-                          runtime={runtime}
-                          lab={lab}
-                        />
-                      ) : undefined
-                    }
-                    status={
-                      <div className="speaker-line">
-                        <span
-                          className="speaker-dot"
-                          data-active={runtime.audio.isSpeaking()}
-                        />
-                        {t(
-                          "speaker." + (runtime.audio.speaker() ?? "narrator"),
-                        )}
-                        <span>
-                          {runtime.audio.getStatus() === "ur-pending"
-                            ? t("audio.ur.pending")
-                            : t(lang === "ur" ? "audio.ur" : "audio.en")}
-                        </span>
-                      </div>
-                    }
-                    onHint={() => setHint(!hint)}
-                    stage={
-                      <Classroom
-                        backgroundUrl={classroomBackground}
-                        state={world}
-                        title={t("stage.title")}
-                        labels={{
-                          teacher: t("stage.teacher"),
-                          student: t("stage.student"),
-                          robot: t("stage.robot"),
-                        }}
-                        covers={lab.covers}
-                        speaker={
-                          runtime.audio.speaker() === "narrator"
-                            ? undefined
-                            : runtime.audio.speaker()
-                        }
-                        speaking={runtime.audio.isSpeaking()}
-                        mouth={runtime.audio.mouthPose()}
-                        reduceMotion={reduceMotion}
-                        board={<Board lab={lab} world={world} />}
-                        foreground={
-                          scene >= 2 && scene <= 3 && lab.memory.length > 0 ? (
-                            <ThoughtBubble
-                              student={world.actors.find(
-                                (a) => a.id === "student",
-                              )}
-                              memory={lab.memory}
-                            />
-                          ) : undefined
-                        }
-                      />
-                    }
-                  />
                   {hint && (
                     <aside className="hint-card" role="status">
                       {t("app.hint")}
@@ -543,6 +559,20 @@ export function App() {
               </div>
             </>
           )
+        )}
+        {started && (
+          <>
+            <LearningWhatIf onOpen={() => runtime?.player.pause()} />
+            <LessonTranscript
+              lang={lang}
+              onSelect={(index) => runtime?.player.seek?.(index)}
+            />
+            <div className="lesson-next-link">
+              <a href="#/lesson/1.2">
+                Continue to Lesson 1.2 · AI vs Ordinary Software →
+              </a>
+            </div>
+          </>
         )}
         <details className="lesson-notes">
           <summary>{t("app.notes")}</summary>

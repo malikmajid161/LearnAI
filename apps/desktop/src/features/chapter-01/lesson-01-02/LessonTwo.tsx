@@ -34,6 +34,16 @@ export function LessonTwo() {
     [elapsed, setElapsed] = useState(0),
     [quiz, setQuiz] = useState(false),
     [error, setError] = useState("");
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("learnai:assessment-status", { detail: quiz }),
+    );
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("learnai:assessment-status", { detail: false }),
+      );
+    };
+  }, [quiz]);
   const audio = useRef<HTMLAudioElement>(null);
   const clip = clips[index],
     section = sections[clip.scene - 1];
@@ -125,6 +135,14 @@ export function LessonTwo() {
             {Math.ceil(total / 60000)} min · English narration
           </span>
         </div>
+        <div className="lesson-bridge">
+          <strong>From Lesson 1.1</strong>
+          <p>
+            You saw how examples help Robo recognise an object. Now inspect how
+            software decisions come from written instructions or learned
+            patterns.
+          </p>
+        </div>
         <div className="l12-layout">
           <aside aria-label="Lesson sections">
             <h2>In this lesson</h2>
@@ -143,6 +161,7 @@ export function LessonTwo() {
           </aside>
           <section className="l12-player" aria-label="Narrated learning">
             <div
+              key={clip.scene}
               className={`l12-stage scene-${clip.scene} ${playing ? "is-playing" : "is-paused"}`}
             >
               <div className="l12-scene-heading">

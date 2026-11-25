@@ -115,10 +115,12 @@ export function TrafficVisual({
   section,
   seconds,
   traffic,
+  hidePrediction = false,
 }: {
   section: number;
   seconds: number;
   traffic?: "quiet" | "rush";
+  hidePrediction?: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const fixed = simulateTraffic(seconds, false, section, traffic),
@@ -136,7 +138,7 @@ export function TrafficVisual({
     camera(
       ctx,
       learned.cars
-        .filter((c) => c.road === 0 && c.position <= 45)
+        .filter((c) => c.road === 0 && c.position <= 33)
         .map((c) => c.position),
       650,
       84,
@@ -167,7 +169,7 @@ export function TrafficVisual({
                 </div>
                 <div>
                   <dt>Waiting</dt>
-                  <dd>{s.cars.filter((c) => c.position <= 45).length}</dd>
+                  <dd>{s.cars.filter((c) => c.position <= 33).length}</dd>
                 </div>
                 <div>
                   <dt>Cleared</dt>
@@ -185,9 +187,11 @@ export function TrafficVisual({
               Camera model · nearest learned average
             </span>
             <h3>
-              {learned.demand === "busy"
-                ? "Busy road predicted"
-                : "Quiet road predicted"}
+              {hidePrediction
+                ? "Make your prediction below"
+                : learned.demand === "busy"
+                  ? "Busy road predicted"
+                  : "Quiet road predicted"}
             </h3>
             <p>
               Measured vehicle pixels <strong>{learned.measurement}</strong> ·

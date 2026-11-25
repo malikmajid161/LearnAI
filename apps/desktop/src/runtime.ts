@@ -123,9 +123,9 @@ export function makeRuntime(changed: () => void) {
     },
     log: (defect) => defects.push(defect),
   });
+  const unsubscribePlayer = player.subscribe(changed);
   let frame = 0,
     last = 0,
-    lastPaint = 0,
     dead = false;
   const tick = (now: number) => {
     if (dead) return;
@@ -142,10 +142,6 @@ export function makeRuntime(changed: () => void) {
       lab.tick(world.snapshot().clock);
       player.tick(delta);
       audio.sync(player.getState().clockMs);
-    }
-    if (now - lastPaint >= 1000 / 30) {
-      changed();
-      lastPaint = now;
     }
     frame = requestAnimationFrame(tick);
   };
@@ -190,6 +186,7 @@ export function makeRuntime(changed: () => void) {
       dead = true;
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", onVisibility);
+      unsubscribePlayer();
       player.destroy();
       audio.destroy();
     },

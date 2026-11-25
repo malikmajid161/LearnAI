@@ -8,6 +8,7 @@ export const assessmentRoute = (hash: string) => /\/quiz(?:\/|$)/.test(hash);
 export function GuidancePanel() {
   const [hash, setHash] = useState(window.location.hash);
   const [open, setOpen] = useState(false);
+  const [assessmentActive, setAssessmentActive] = useState(false);
   const [lang, setLang] = useState<"en" | "ur">("en");
   const [query, setQuery] = useState("");
   const [response, setResponse] = useState<ReturnType<
@@ -17,7 +18,7 @@ export function GuidancePanel() {
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const t = (id: keyof typeof strings) => strings[id][lang];
-  const blocked = assessmentRoute(hash);
+  const blocked = assessmentRoute(hash) || assessmentActive;
   const chapter = Number(
     hash.match(/chapter\/(\d+)/)?.[1] ?? hash.match(/lesson\/(\d+)/)?.[1] ?? 1,
   );
@@ -35,6 +36,15 @@ export function GuidancePanel() {
   useEffect(() => {
     if (open && !blocked) input.current?.focus();
   }, [open, blocked]);
+  useEffect(() => {
+    const change = (event: Event) => {
+      setAssessmentActive(Boolean((event as CustomEvent<boolean>).detail));
+      setOpen(false);
+    };
+    window.addEventListener("learnai:assessment-status", change);
+    return () =>
+      window.removeEventListener("learnai:assessment-status", change);
+  }, []);
   function ask(value: string) {
     setQuery(value);
     setExpanded(false);
@@ -56,11 +66,20 @@ export function GuidancePanel() {
       <button
         ref={trigger}
         className="guidance-trigger"
+        aria-label="Ask Robo"
+        title="Ask Robo"
         aria-expanded={open}
         aria-controls="lesson-guidance"
         onClick={() => setOpen(!open)}
       >
-        {t("open")}
+        <span className="robo-guide-icon" aria-hidden="true">
+          <span className="robo-guide-face">
+            <i />
+            <i />
+          </span>
+          <span className="robo-guide-mouth" />
+        </span>
+        <span className="guidance-label-hidden">{t("open")}</span>
       </button>
       {open && (
         <section

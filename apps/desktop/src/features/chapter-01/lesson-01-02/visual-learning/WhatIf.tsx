@@ -1,3 +1,4 @@
+import { simulateTraffic } from "./traffic";
 import { useEffect, useRef, useState } from "react";
 import { TrafficVisual } from "./TrafficVisual";
 const scenarios = [
@@ -25,6 +26,8 @@ const scenarios = [
 ];
 export function WhatIf({ onExplore }: { onExplore: () => void }) {
   const [open, setOpen] = useState(false);
+  const [question, setQuestion] = useState(false);
+  const [answer, setAnswer] = useState<string | null>(null);
   const [scenario, setScenario] = useState(0),
     [seconds, setSeconds] = useState(0),
     [running, setRunning] = useState(false);
@@ -51,6 +54,12 @@ export function WhatIf({ onExplore }: { onExplore: () => void }) {
     return () => cancelAnimationFrame(frame);
   }, [running]);
   const current = scenarios[scenario];
+  const observation = simulateTraffic(
+    seconds,
+    true,
+    current.section,
+    current.traffic,
+  );
   return (
     <section className="what-if" aria-label="What if simulation">
       <header>
@@ -71,6 +80,8 @@ export function WhatIf({ onExplore }: { onExplore: () => void }) {
         onClick={() => {
           if (!open) onExplore();
           setOpen(!open);
+          setQuestion(false);
+          setAnswer(null);
           setRunning(false);
         }}
       >
@@ -86,6 +97,8 @@ export function WhatIf({ onExplore }: { onExplore: () => void }) {
                 onClick={() => {
                   onExplore();
                   setScenario(i);
+                  setQuestion(false);
+                  setAnswer(null);
                   setSeconds(0);
                   setRunning(true);
                 }}
@@ -101,12 +114,72 @@ export function WhatIf({ onExplore }: { onExplore: () => void }) {
             section={current.section}
             seconds={seconds}
             traffic={current.traffic}
+            hidePrediction={question && answer === null}
           />
+          <div className="what-if-question">
+            {!question ? (
+              <button
+                onClick={() => {
+                  setRunning(false);
+                  setQuestion(true);
+                  setAnswer(null);
+                }}
+              >
+                Pause and predict
+              </button>
+            ) : (
+              <>
+                <h3>Which label is nearer to this camera measurement?</h3>
+                <p>
+                  Vehicle pixels {observation.measurement} · Quiet average{" "}
+                  {observation.means.quiet} · Busy average{" "}
+                  {observation.means.busy}
+                </p>
+                <div className="what-if-answer-buttons">
+                  {["quiet", "busy"].map((value) => (
+                    <button
+                      key={value}
+                      disabled={answer !== null}
+                      aria-pressed={answer === value}
+                      onClick={() => setAnswer(value)}
+                    >
+                      {value === "quiet" ? "Quiet road" : "Busy road"}
+                    </button>
+                  ))}
+                </div>
+                {answer !== null && (
+                  <p role="status">
+                    <strong>
+                      {answer === observation.demand
+                        ? "Correct. "
+                        : "Compare the distances again. "}
+                    </strong>
+                    The computed prediction is {observation.demand}, because
+                    that learned class average is nearer to the measured pixels.
+                    {current.section === 8
+                      ? " Here the supplied training labels are deliberately wrong."
+                      : " This estimate does not verify road safety."}
+                  </p>
+                )}
+                <button
+                  disabled={answer === null}
+                  className="l12-primary"
+                  onClick={() => {
+                    setQuestion(false);
+                    setRunning(seconds < 60);
+                  }}
+                >
+                  Continue this simulation →
+                </button>
+              </>
+            )}
+          </div>
           <footer>
             <span>{seconds.toFixed(1)} / 60 simulated seconds</span>
             <div>
               <button
                 className="l12-primary"
+                disabled={question}
                 onClick={() => {
                   onExplore();
                   if (seconds >= 60) setSeconds(0);
@@ -122,6 +195,8 @@ export function WhatIf({ onExplore }: { onExplore: () => void }) {
               <button
                 onClick={() => {
                   setSeconds(0);
+                  setQuestion(false);
+                  setAnswer(null);
                   setRunning(false);
                 }}
               >

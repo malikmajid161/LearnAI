@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import assessment from "../../../../../../../content/chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/assessment.json";
 import { TrafficVisual } from "../visual-learning/TrafficVisual";
 import {
   simulateTraffic,
+  trainCamera,
   predictCamera,
   cameraPixels,
 } from "../visual-learning/traffic";
@@ -13,6 +15,11 @@ type Task = {
   options?: string[];
   correct?: string;
   explanation: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+  time?: number;
+  positions?: number[];
+  swapped?: boolean;
+  traffic?: "quiet" | "rush";
 };
 const pipeline = [
   "Collect representative road images",
@@ -20,96 +27,7 @@ const pipeline = [
   "Train and evaluate the model",
   "Use the model on a new camera image",
 ];
-const tasks: Task[] = [
-  {
-    title: "Identify the decision method",
-    prompt:
-      "Place each part of the junction system in the appropriate category. A system can combine different methods.",
-    type: "classify",
-    explanation:
-      "The schedule and safety condition are explicit instructions. The camera classifier learns its reference measurements from labelled examples.",
-  },
-  {
-    title: "Build the learning pipeline",
-    prompt:
-      "Arrange the stages from first to last. Drag a row, or use its Up and Down buttons.",
-    type: "order",
-    explanation:
-      "Collect relevant data, label and check it, train and evaluate, then apply the resulting model to a new input.",
-  },
-  {
-    title: "Trace the ordinary controller",
-    prompt:
-      "The fixed controller starts with East green and alternates every 12 seconds. The scene is paused at 18 seconds. Which direction has green?",
-    type: "signal",
-    options: ["East", "North"],
-    correct: "North",
-    explanation:
-      "East receives seconds 0–12. North receives seconds 12–24. This decision comes directly from the written timing rule.",
-  },
-  {
-    title: "Read a camera prediction",
-    prompt:
-      "This fresh thumbnail contains five visible vehicle shapes. Predict which learned group its pixel measurement is nearest to.",
-    type: "camera",
-    options: ["quiet", "busy"],
-    correct: predictCamera(cameraPixels([40, 33, 26, 19, 12])).label,
-    explanation:
-      "Compare the image measurement with the averages calculated from quiet and busy training examples. The nearest average determines this small model’s prediction.",
-  },
-  {
-    title: "Diagnose incorrect training data",
-    prompt:
-      "Quiet images were labelled busy, and busy images were labelled quiet. The model is retrained. Which repair addresses the source of the mistake?",
-    type: "choice",
-    options: [
-      "Correct the labels, retrain, then evaluate on separate images",
-      "Change the heading colour",
-      "Assume the new predictions are correct because training finished",
-    ],
-    correct: "Correct the labels, retrain, then evaluate on separate images",
-    explanation:
-      "Incorrect labels change the learned class averages. Repair the evidence and evaluate the new model, rather than simply changing its appearance.",
-  },
-  {
-    title: "Inspect the measured result",
-    prompt:
-      "The two controllers receive identical arrivals. Read the camera-informed controller’s Cleared count at 42 simulated seconds and enter it below.",
-    type: "measure",
-    explanation:
-      "Cleared counts cars that have crossed. It differs from arrivals and cars still waiting. Comparisons should use measured values under matching conditions.",
-  },
-  {
-    title: "Recognise a limit",
-    prompt:
-      "An ambulance enters the road. This camera model only measures vehicle-colour coverage. What can you conclude?",
-    type: "choice",
-    options: [
-      "A busy/quiet prediction is insufficient to identify an ambulance or decide emergency priority",
-      "It must understand emergencies because it is AI",
-      "Every busy road contains an ambulance",
-    ],
-    correct:
-      "A busy/quiet prediction is insufficient to identify an ambulance or decide emergency priority",
-    explanation:
-      "The model was trained for a narrow task. Another task needs suitable data, methods, evaluation and safety engineering.",
-  },
-  {
-    title: "Choose the evidence",
-    prompt:
-      "A supplier claims a signal is intelligent because it has a robot logo and responds quickly. Which evidence helps establish whether it uses a learned model?",
-    type: "choice",
-    options: [
-      "Inspect its training data, learning method, inputs and evaluation",
-      "Measure only the brightness of the display",
-      "Check the logo size",
-    ],
-    correct:
-      "Inspect its training data, learning method, inputs and evaluation",
-    explanation:
-      "Appearance and speed do not explain the decision method. Inspect how the behaviour was formed and whether it performs on suitable new examples.",
-  },
-];
+const tasks = assessment as Task[];
 const categories = ["Written instruction", "Learned from examples"];
 const systems = [
   "Alternate green every 12 seconds",
@@ -118,9 +36,16 @@ const systems = [
 ];
 const classification = [categories[0], categories[1], categories[0]];
 function expected(task: Task) {
-  return task.type === "measure"
-    ? String(simulateTraffic(42, true, 7).cleared)
-    : task.correct;
+  if (task.type === "measure")
+    return String(
+      simulateTraffic(task.time ?? 42, true, 7, task.traffic).cleared,
+    );
+  if (task.type === "camera")
+    return predictCamera(
+      cameraPixels(task.positions ?? [40]),
+      trainCamera(task.swapped),
+    ).label;
+  return task.correct;
 }
 
 export function LessonQuiz({ onBack }: { onBack: () => void }) {
@@ -130,7 +55,31 @@ export function LessonQuiz({ onBack }: { onBack: () => void }) {
     [order, setOrder] = useState([2, 0, 3, 1]),
     [orderTouched, setOrderTouched] = useState(false),
     [submitted, setSubmitted] = useState(false);
+  const taskHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    taskHeading.current?.focus({ preventScroll: true });
+  }, [index, submitted]);
+  const deadline = useRef(Date.now() + 25 * 60 * 1000);
+  const [remaining, setRemaining] = useState(25 * 60);
+  useEffect(() => {
+    if (submitted) return;
+    const timer = window.setInterval(() => {
+      const value = Math.max(
+        0,
+        Math.ceil((deadline.current - Date.now()) / 1000),
+      );
+      setRemaining(value);
+      if (value === 0) setSubmitted(true);
+    }, 500);
+    return () => window.clearInterval(timer);
+  }, [submitted]);
   const task = tasks[index];
+  const options = task.options ?? [];
+  const optionOffset = index % Math.max(1, options.length);
+  const displayedOptions = [
+    ...options.slice(optionOffset),
+    ...options.slice(0, optionOffset),
+  ];
   const answered = (i: number) =>
     tasks[i].type === "classify"
       ? mapping.every(Boolean)
@@ -150,6 +99,27 @@ export function LessonQuiz({ onBack }: { onBack: () => void }) {
   );
   const score = points.reduce((a, b) => a + b, 0),
     maximum = maxima.reduce((a, b) => a + b, 0);
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!submitted || reported.current) return;
+    reported.current = true;
+    window.dispatchEvent(
+      new CustomEvent("learnai:lesson-assessment-submitted", {
+        detail: {
+          lesson: "1.2",
+          earned: score,
+          available: maximum,
+          percentage: Math.round((score / maximum) * 100),
+          responses: answers,
+          classification: mapping,
+          order,
+          submittedAt: new Date().toISOString(),
+          reason: remaining === 0 ? "time-expired" : "student",
+          difficulty: tasks.map((t) => t.difficulty),
+        },
+      }),
+    );
+  }, [submitted, score, maximum, answers, mapping, order, remaining]);
   const move = (from: number, to: number) => {
     if (to < 0 || to >= order.length) return;
     const next = [...order];
@@ -164,11 +134,20 @@ export function LessonQuiz({ onBack }: { onBack: () => void }) {
   return (
     <section className="scenario-quiz">
       <header className="scenario-quiz-header">
+        <span
+          className="scenario-timer"
+          role="timer"
+          aria-label="Time remaining"
+        >
+          {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}{" "}
+          remaining
+        </span>
         <p className="l12-kicker">Lesson 1.2 · Scenario assessment</p>
         <h1>Run the junction. Explain the decisions.</h1>
         <p>
-          Eight tasks combine visual evidence, classification, ordering and
-          reasoning. Review your work before submitting the complete assessment.
+          18 tasks progress from Easy to Medium to Hard using visual evidence,
+          classification, ordering and reasoning. Review your work before
+          submitting the complete assessment.
         </p>
       </header>
       <nav className="scenario-steps" aria-label="Assessment tasks">
@@ -199,22 +178,37 @@ export function LessonQuiz({ onBack }: { onBack: () => void }) {
       <article className="scenario-card">
         <header>
           <p className="l12-kicker">
-            Task {index + 1} of {tasks.length} · {maxima[index]}{" "}
-            {maxima[index] === 1 ? "mark" : "marks"}
+            {task.difficulty} · Task {index + 1} of {tasks.length} ·{" "}
+            {maxima[index]} {maxima[index] === 1 ? "mark" : "marks"}
           </p>
-          <h2>{task.title}</h2>
+          <h2 ref={taskHeading} tabIndex={-1}>
+            {task.title}
+          </h2>
           <p>{task.prompt}</p>
         </header>
-        {task.type === "signal" && <TrafficVisual section={2} seconds={18} />}
-        {task.type === "measure" && <TrafficVisual section={7} seconds={42} />}
+        {task.type === "signal" && (
+          <TrafficVisual section={2} seconds={task.time ?? 18} />
+        )}
+        {task.type === "measure" && (
+          <TrafficVisual
+            section={7}
+            seconds={task.time ?? 42}
+            traffic={task.traffic}
+          />
+        )}
         {task.type === "camera" && (
           <div className="quiz-camera">
             <div className="camera-grid">
-              {cameraPixels([40, 33, 26, 19, 12]).map((v, i) => (
+              {cameraPixels(task.positions ?? [40]).map((v, i) => (
                 <i key={i} style={{ background: v ? "#f4c35d" : "#263e48" }} />
               ))}
             </div>
-            <p>Camera thumbnail · yellow pixels represent vehicle colour.</p>
+            <p>
+              Camera thumbnail · yellow pixels represent vehicle colour.{" "}
+              {task.swapped
+                ? "Training labels are swapped."
+                : "Training labels are correct."}
+            </p>
           </div>
         )}
         {task.type === "classify" && (
@@ -287,7 +281,7 @@ export function LessonQuiz({ onBack }: { onBack: () => void }) {
             role="radiogroup"
             aria-label={task.title}
           >
-            {task.options.map((option) => (
+            {displayedOptions.map((option) => (
               <label
                 key={option}
                 className={answers[index] === option ? "selected" : ""}
