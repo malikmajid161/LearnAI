@@ -1,3 +1,4 @@
+import { SceneIcon } from "./visual-learning/SceneIcon";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "../../BrandLogo";
 import {
@@ -67,7 +68,9 @@ export function ChapterTwo() {
               {lessons.map((l, i) => (
                 <article className="c2-card c2-lesson-card" key={l.id}>
                   <div className="c2-lesson-icon" aria-hidden="true">
-                    {["Aa", "▦", "◉"][i]}
+                    <SceneIcon
+                      name={(["text", "image", "numbers"] as const)[i]}
+                    />
                   </div>
                   <span className="eyebrow">{l.id}</span>
                   <h2>{l.title[lang]}</h2>
@@ -119,6 +122,13 @@ export function ChapterTwo() {
               </span>
               <h1>{lesson?.title[lang] ?? ui("assessment", lang)}</h1>
               {lesson && (
+                <p>
+                  {lang === "ur"
+                    ? "پہلے مختصر وضاحت دیکھیں، پھر معلومات بدل کر آزمائیں۔ آخر میں سرگرمی اور جانچ کریں۔"
+                    : "Watch one idea at a time, try a change, then apply it in the activity and quiz."}
+                </p>
+              )}
+              {lesson && (
                 <nav
                   className="c2-tabs"
                   aria-label={lang === "ur" ? "سبق کے حصے" : "Lesson areas"}
@@ -155,11 +165,7 @@ export function ChapterTwo() {
             ) : (
               lesson && (
                 <>
-                  <LessonPlayer
-                    key={`${lesson.id}:${lang}`}
-                    lesson={lesson}
-                    lang={lang}
-                  />
+                  <LessonPlayer key={lesson.id} lesson={lesson} lang={lang} />
                   <div className="c2-bottom-nav">
                     <a
                       className="c2-button"

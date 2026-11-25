@@ -1,3 +1,11 @@
+import { Scene } from "./Scene";
+import romanCaptions from "../../../../../../content/chapters/ch02_data_the_fuel_of_ai/captions.roman.json";
+import {
+  readMediaPreferences,
+  saveMediaPreferences,
+  captionAt,
+  type CaptionLanguage,
+} from "./media";
 import { useEffect, useRef, useState } from "react";
 import { type Lesson, type Language, ui } from "../content";
 import { EvidenceLab } from "./DataVisual";
@@ -16,6 +24,10 @@ export function LessonPlayer({
   lesson: Lesson;
   lang: Language;
 }) {
+  const [media, setMedia] = useState(readMediaPreferences);
+  const [checkAnswer, setCheckAnswer] = useState<number | null>(null),
+    [checkShown, setCheckShown] = useState(false),
+    [waiting, setWaiting] = useState(false);
   const [index, setIndex] = useState(0),
     [playing, setPlaying] = useState(false),
     [elapsed, setElapsed] = useState(0),
@@ -26,11 +38,10 @@ export function LessonPlayer({
   const audio = useRef<HTMLAudioElement>(null),
     finished = useRef(false);
   const section = lesson.sections[index];
-  const durations = lesson.sections.map((s, i) =>
-    lang === "en"
-      ? ((manifest as Record<string, number>)[`${lesson.id}.${i + 1}`] ??
-        Math.max(8000, s.text.en.split(/\s+/).length * 410))
-      : Math.max(12000, s.text.ur.split(/\s+/).length * 600),
+  const durations = lesson.sections.map(
+    (s, i) =>
+      (manifest as Record<string, number>)[`${lesson.id}.${i + 1}`] ??
+      Math.max(8000, s.text.en.split(/\s+/).length * 410),
   );
   const total = durations.reduce((a, b) => a + b, 0),
     before = durations.slice(0, index).reduce((a, b) => a + b, 0),
@@ -42,11 +53,26 @@ export function LessonPlayer({
     setIndex(Math.max(0, Math.min(lesson.sections.length - 1, i)));
     setElapsed(offset);
     setError("");
+    setCheckAnswer(null);
+    setCheckShown(false);
+    setWaiting(false);
     finished.current = false;
-    if (audio.current) audio.current.currentTime = offset / 1000;
+    if (audio.current) {
+      audio.current.pause();
+      audio.current.currentTime = offset / 1000;
+    }
   }
   function end() {
     if (finished.current) return;
+    if (
+      section.checkpoint &&
+      (!checkShown || checkAnswer !== section.checkpoint.correct)
+    ) {
+      setPlaying(false);
+      setElapsed(duration);
+      setWaiting(true);
+      return;
+    }
     finished.current = true;
     markSection(lesson.id, index);
     if (index < lesson.sections.length - 1) select(index + 1);
@@ -64,7 +90,7 @@ export function LessonPlayer({
     if (!a) return;
     a.playbackRate = speed;
     a.muted = muted;
-    if (playing && lang === "en" && url)
+    if (playing && url)
       void a.play().catch(() => {
         setError(ui("audioError", lang));
         setPlaying(false);
@@ -81,9 +107,7 @@ export function LessonPlayer({
       setElapsed((old) =>
         Math.min(
           duration,
-          lang === "en" && url && audio.current
-            ? audio.current.currentTime * 1000
-            : old + dt,
+          url && audio.current ? audio.current.currentTime * 1000 : old + dt,
         ),
       );
       frame = requestAnimationFrame(tick);
@@ -108,6 +132,17 @@ export function LessonPlayer({
     select(i, remain);
   }
   const number = Number(lesson.id.split(".")[1]);
+  const captionText =
+    media.captions === "roman"
+      ? ((romanCaptions as Record<string, string[]>)[lesson.id]?.[index] ??
+        section.text.en)
+      : section.text[media.captions];
+  function changeCaptions(value: CaptionLanguage) {
+    const next = { ...media, captions: value };
+    setMedia(next);
+    saveMediaPreferences(next);
+  }
+
   return (
     <>
       <div className="c2-learning-layout">
@@ -134,6 +169,16 @@ export function LessonPlayer({
             <span>
               {index + 1} / {lesson.sections.length}
             </span>
+            <button
+              className="primary c2-header-play"
+              onClick={() => setPlaying(!playing)}
+            >
+              {playing
+                ? ui("pause", lang)
+                : lang === "ur"
+                  ? "وضاحت سنیں"
+                  : "Play explanation"}
+            </button>
           </header>
           <div className={`c2-scene c2-view-${section.view}`}>
             <div className="c2-flow-strip" aria-hidden="true">
@@ -147,24 +192,136 @@ export function LessonPlayer({
               <i>→</i>
               <span>{lang === "ur" ? "جانچ" : "Inspect"}</span>
             </div>
-            <EvidenceLab
-              key={`${lesson.id}:${index}`}
+            <Scene
               lesson={number}
+              view={section.view}
               lang={lang}
               clock={elapsed}
-              editable={false}
-              view={section.view}
             />
           </div>
           <div className="c2-caption">
             <span className="eyebrow">
               {lang === "ur" ? "استاد" : "TEACHER"}
             </span>
-            <p>{section.text[lang]}</p>
+            <p
+              className="c2-spoken-caption"
+              dir={media.captions === "ur" ? "rtl" : "ltr"}
+              lang={
+                media.captions === "ur"
+                  ? "ur"
+                  : media.captions === "roman"
+                    ? "ur-Latn"
+                    : "en"
+              }
+            >
+              {captionAt(captionText, elapsed, duration)}
+            </p>
+            <details>
+              <summary>
+                {lang === "ur"
+                  ? "اس حصے کی مکمل وضاحت"
+                  : "Full explanation for this part"}
+              </summary>
+              <p>{section.detail[lang]}</p>
+            </details>
           </div>
+          {section.checkpoint && (
+            <section
+              className="c2-checkpoint"
+              aria-label={
+                lang === "ur" ? "سمجھ کی جانچ" : "Check your understanding"
+              }
+            >
+              <span className="eyebrow">
+                {lang === "ur" ? "رکیں اور سوچیں" : "PAUSE AND THINK"}
+              </span>
+              <h3>{section.checkpoint.question[lang]}</h3>
+              <div className="c2-check-options">
+                {section.checkpoint.options.map((option, i) => (
+                  <button
+                    key={i}
+                    aria-pressed={checkAnswer === i}
+                    onClick={() => {
+                      setCheckAnswer(i);
+                      setCheckShown(false);
+                      setPlaying(false);
+                    }}
+                  >
+                    {option[lang]}
+                  </button>
+                ))}
+              </div>
+              <button
+                disabled={checkAnswer === null}
+                onClick={() => {
+                  setCheckShown(true);
+                  if (checkAnswer === section.checkpoint!.correct) {
+                    markSection(lesson.id, index);
+                    setWaiting(false);
+                  }
+                }}
+              >
+                {ui("check", lang)}
+              </button>
+              {checkShown && (
+                <p className="c2-insight" role="status">
+                  {checkAnswer === section.checkpoint.correct
+                    ? ui("correct", lang)
+                    : lang === "ur"
+                      ? "دوبارہ سوچیں"
+                      : "Think again"}
+                  . {section.checkpoint.explanation[lang]}
+                </p>
+              )}
+              {waiting && (
+                <p>
+                  {lang === "ur"
+                    ? "آگے بڑھنے سے پہلے اس سوال پر سوچیں۔"
+                    : "Playback paused here. Think about this question before continuing."}
+                </p>
+              )}
+            </section>
+          )}
           {error && <p role="alert">{error}</p>}
-          {lang === "ur" && <p>{ui("voiceUnavailable", lang)}</p>}
+
           <div className="c2-player-controls">
+            <div className="c2-media-settings">
+              <label>
+                {lang === "ur" ? "کیپشن" : "Captions"}
+                <select
+                  data-media-control="captions"
+                  value={media.captions}
+                  onChange={(e) =>
+                    changeCaptions(e.target.value as CaptionLanguage)
+                  }
+                >
+                  <option value="en">English</option>
+                  <option value="roman">Roman Urdu</option>
+                  <option value="ur">اردو</option>
+                </select>
+              </label>
+              <label>
+                {lang === "ur" ? "آواز" : "Voice"}
+                <select
+                  data-media-control="voice"
+                  value="en"
+                  aria-describedby="c2-voice-note"
+                  onChange={() => {}}
+                >
+                  <option value="en">English</option>
+                  <option value="ur" disabled>
+                    {lang === "ur"
+                      ? "اردو — اس باب کی ریکارڈنگ دستیاب نہیں"
+                      : "Urdu — recording not available for this chapter"}
+                  </option>
+                </select>
+              </label>
+              <small id="c2-voice-note">
+                {lang === "ur"
+                  ? "انٹرفیس بدلنے سے آواز یا کیپشن کی زبان نہیں بدلے گی۔"
+                  : "Interface language does not change your voice or captions."}
+              </small>
+            </div>
             <label>
               {ui("timeline", lang)} · {time(before + elapsed)} / {time(total)}
               <input
@@ -222,9 +379,8 @@ export function LessonPlayer({
             <p role="status">{ui("finished", lang)}</p>
           )}
           <audio
-            key={url}
             ref={audio}
-            src={lang === "en" ? url : undefined}
+            src={url}
             onLoadedMetadata={() => {
               if (audio.current)
                 audio.current.currentTime = Math.min(
@@ -262,7 +418,12 @@ export function LessonPlayer({
         </button>
         {open && (
           <div className="c2-experiment">
-            <EvidenceLab lesson={number} lang={lang} />
+            <EvidenceLab
+              key={`${lesson.id}:${index}`}
+              lesson={number}
+              lang={lang}
+              view={section.view}
+            />
           </div>
         )}
       </section>

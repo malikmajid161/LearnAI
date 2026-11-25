@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { type Language, ui } from "../content";
+import { type Language, ui, conceptLabel } from "../content";
 import { selectTasks, scoreTasks, taskPoints } from "./tasks";
 import { TaskInput } from "./TaskInput";
 import {
@@ -154,7 +154,7 @@ export function Assessment({
           .filter(([, v]) => v.correct < v.total)
           .map(([k, v]) => (
             <p key={k}>
-              {k.replaceAll("-", " ")} · {v.correct}/{v.total}{" "}
+              {conceptLabel(k, lang)} · {v.correct}/{v.total}{" "}
               <a
                 href={`#/lesson/${k === "data-types" || k === "representation" || k === "units" || k === "task-evidence" || k === "meaning" ? "2.1" : k === "label" || k === "feature" || k === "example" || k === "dataset" || k === "distance" || k === "coverage" || k === "test" || k === "roles" ? "2.2" : "2.3"}`}
               >

@@ -43,3 +43,13 @@
 - Added verification of the fourth completion award with raw marks retained and no fifth scored attempt.
 - Final targeted run: 14 tests passed; typecheck, build, ESLint and diff whitespace checks passed.
 - Browser preview inspection remains pending because browser access was unavailable; computed-style regression is automated, not a manual browser review.
+
+## Learning clarity and language correction (26 November 2026)
+- Interface language is separate from caption/media preferences; Roman Urdu captions restored for every Chapter 2 section. Interface switching retains the section and audio source.
+- Existing Lesson 1.1 Urdu recordings, Roman-caption strings, manifests and runtime have zero diff against the base branch.
+- Rewrote English spoken text into short everyday explanations, regenerated the 24 English clips at normal pace, and kept the longer written explanation per section.
+- Guided scenes focus on one concrete source or result; detailed controls stay in experiments and activities. Added nine embedded understanding checks.
+- Added base-8 spacing, 14/16/32 typography, 16 px radii and consistent SVG icons to revised Chapter 2/access screens; recorded guidance in docs/ui-guidelines.md.
+- 25 desktop test files / 59 tests pass; final targeted suite 18 tests pass. Typecheck, build, lint and contract validation pass. Existing bundle-size advisory remains.
+- Urdu narration for Chapter 2 remains unavailable; the UI does not silently substitute or overwrite an existing Urdu voice. English narration remains playable with an Urdu interface and Roman captions.
+- Caption sentence timing is proportional to the clip duration, not word-aligned speech timing. Browser visual review remains pending.

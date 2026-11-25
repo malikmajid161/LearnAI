@@ -42,7 +42,7 @@ export function EvidenceLab({
     [rows, setRows] = useState<Sample[]>(
       recycling.map((r, i) => ({
         ...r,
-        label: !editable && view === "explore" && i === 0 ? "can" : r.label,
+        label: view === "explore" && i === 0 ? "can" : r.label,
       })),
     ),
     [x, setX] = useState(2.5),
@@ -258,7 +258,7 @@ export function EvidenceLab({
                   d={`M ${30 + n * 30} 12 V 252 M 30 ${252 - n * 24} H 330`}
                   stroke="#ddd4ea"
                 />
-                <text x={30 + n * 30} y="270" textAnchor="middle" fontSize="11">
+                <text x={30 + n * 30} y="270" textAnchor="middle" fontSize="14">
                   {n}
                 </text>
               </g>
@@ -278,7 +278,7 @@ export function EvidenceLab({
                 <text
                   x={30 + r.x! * 30}
                   y={235 - r.y! * 24}
-                  fontSize="10"
+                  fontSize="14"
                   textAnchor="middle"
                 >
                   {r.id}

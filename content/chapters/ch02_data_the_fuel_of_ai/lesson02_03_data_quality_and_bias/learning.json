@@ -15,10 +15,15 @@
         "ur": "پراعتماد جواب بھی غلط ہو سکتا ہے"
       },
       "text": {
+        "en": "The school garden has leaves from sunny and shaded places. Our small model learns to name them healthy or damaged from simple drawing measurements. Will examples from sunlight also work in shade? We will check both groups, not guess.",
+        "ur": "باغ میں دھوپ اور سائے کے پتے ہیں۔ ماڈل تصویری پیمائشوں سے صحت مند یا خراب کا جواب سیکھتا ہے۔ کیا صرف دھوپ کی مثالیں سائے پر کام کریں گی؟ دونوں کی جانچ کریں گے۔"
+      },
+      "view": "overview",
+      "detail": {
         "en": "The school garden uses a small model to classify synthetic leaf samples as healthy or damaged. Each sample has two measured drawing features and a known condition: sun or shade. The question is whether collected examples represent both conditions. A model can appear useful on familiar samples yet fail on a group that was poorly represented. Inspect the data before blaming the computer speed or interface.",
         "ur": "اسکول کے باغ میں فرضی پتوں کو صحت مند یا خراب پہچاننا ہے۔ دھوپ اور سائے کے نمونے موجود ہیں۔ اگر ایک حالت کی مثالیں کم ہوں تو اس پر جواب کم درست ہو سکتے ہیں۔"
       },
-      "view": "overview"
+      "checkpoint": null
     },
     {
       "title": {
@@ -26,10 +31,35 @@
         "ur": "گم قدر صفر نہیں ہوتی"
       },
       "text": {
+        "en": "One measurement is missing. The blank does not mean zero. Our check leaves this incomplete row out and shows one missing value. Try to find the real measurement before using the row. Never silently invent it.",
+        "ur": "ایک پیمائش گم ہے۔ خالی خانے کا مطلب صفر نہیں۔ جانچ نامکمل قطار کو الگ کرکے کمی دکھاتی ہے۔ اصل پیمائش تلاش کریں، خاموشی سے خود نہ بنائیں۔"
+      },
+      "view": "missing",
+      "detail": {
         "en": "One leaf row has no measurement. A blank field means the value was not recorded; it does not mean zero. Replacing every blank with zero can invent evidence. Our computation excludes incomplete teaching rows and reports how many were excluded. In a real investigation, first check whether the missing value can be measured again. If not, document the treatment instead of silently hiding it.",
         "ur": "خالی خانہ بتاتا ہے کہ پیمائش نہیں ملی۔ اس کا مطلب صفر نہیں۔ یہ مشق نامکمل قطار کو سکھانے سے الگ رکھتی ہے اور اس کی گنتی دکھاتی ہے۔"
       },
-      "view": "missing"
+      "checkpoint": {
+        "question": {
+          "en": "A leaf measurement is blank. Should we silently replace it with zero?",
+          "ur": "پتے کی پیمائش خالی ہے۔ کیا چپکے سے صفر لکھ دیں؟"
+        },
+        "options": [
+          {
+            "en": "Yes, blank means zero",
+            "ur": "ہاں، خالی صفر ہے"
+          },
+          {
+            "en": "No, find or document the missing measurement",
+            "ur": "نہیں، اصل پیمائش تلاش کریں یا کمی درج کریں"
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "Blank means not recorded. Zero would be a specific measurement that we do not have.",
+          "ur": "خالی یعنی درج نہیں۔ صفر ایک الگ پیمائش ہے جس کا ثبوت نہیں۔"
+        }
+      }
     },
     {
       "title": {
@@ -37,10 +67,15 @@
         "ur": "دہرائی ہوئی قطار نئی معلومات نہیں"
       },
       "text": {
+        "en": "This row has been copied. The same ID and the same measurements appear again. The total row count rises, but we have not observed another leaf. Our check counts the duplicate and keeps only one copy for teaching.",
+        "ur": "یہ ایک ہی قطار کی نقل ہے۔ شناخت اور پیمائشیں وہی ہیں۔ کل گنتی بڑھی مگر نیا پتا نہیں دیکھا۔ جانچ نقل کی گنتی دکھاتی ہے اور ایک ہی مثال رکھتی ہے۔"
+      },
+      "view": "duplicates",
+      "detail": {
         "en": "Copying one leaf row creates a duplicate. It increases the displayed row count without introducing a new leaf. Repetition can make a collection look larger than its actual coverage. Our inspection compares the row identifier, measurements, condition and label. Exact duplicate records are excluded from the teaching set. Similar measurements from genuinely different leaves are not automatically duplicates.",
         "ur": "ایک ہی پتے کی قطار نقل کرنے سے نئی مثال نہیں بنتی۔ عین نقل الگ کی جاتی ہے۔ دو مختلف پتوں کی پیمائش ملتی ہو تو وہ لازماً ایک ہی مثال نہیں۔"
       },
-      "view": "duplicates"
+      "checkpoint": null
     },
     {
       "title": {
@@ -48,10 +83,39 @@
         "ur": "غلط لیبل غلط تعلق سکھاتا ہے"
       },
       "text": {
+        "en": "A healthy leaf has been given the damaged label. The model cannot read our intention; it uses the answer it was given. Check the label against the original observation. Then correct it and compare the predictions.",
+        "ur": "صحت مند پتے پر خراب کا لیبل ہے۔ ماڈل ہماری نیت نہیں پڑھتا، دیا ہوا جواب لیتا ہے۔ لیبل کو اصل مشاہدے سے ملائیں، درست کریں اور جوابوں کا موازنہ کریں۔"
+      },
+      "view": "labels",
+      "detail": {
         "en": "Now attach the damaged label to a known healthy example. The model still uses its supplied features and the label it was given. It has no independent way to discover that the answer was entered incorrectly. Compare predictions before and after correcting the label. Quality work includes checking labels against a trustworthy source; changing a label only to improve a reported score would invalidate the investigation.",
         "ur": "صحت مند پتے کو خراب لکھنے سے ماڈل کو غلط جواب ملتا ہے۔ ماڈل خود درستگی نہیں جانتا۔ لیبل اصل معلومات سے ملا کر درست کریں، صرف اسکور بڑھانے کے لیے نہ بدلیں۔"
       },
-      "view": "labels"
+      "checkpoint": {
+        "question": {
+          "en": "A healthy leaf has the damaged label. Which repair fits?",
+          "ur": "صحت مند پتے پر خراب کا لیبل ہے۔ درست حل کیا ہے؟"
+        },
+        "options": [
+          {
+            "en": "Change the screen colour",
+            "ur": "اسکرین کا رنگ بدلیں"
+          },
+          {
+            "en": "Verify and correct the label",
+            "ur": "لیبل جانچ کر درست کریں"
+          },
+          {
+            "en": "Copy the row",
+            "ur": "قطار نقل کریں"
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "The wrong answer label is the fault. Verify it using the original observation.",
+          "ur": "خرابی جواب کے لیبل میں ہے۔ اصل مشاہدے سے تصدیق کریں۔"
+        }
+      }
     },
     {
       "title": {
@@ -59,10 +123,15 @@
         "ur": "مجموعے میں کس کی مثالیں کم ہیں؟"
       },
       "text": {
+        "en": "Teaching examples currently come from sunlight only. The sun tests pass, but the shade tests fail. This is why we show each group separately. A single overall score can hide a group that is not working well.",
+        "ur": "سکھانے کی مثالیں صرف دھوپ کی ہیں۔ دھوپ کی جانچ درست اور سائے کی غلط ہے۔ اسی لیے گروپ الگ دکھاتے ہیں۔ صرف کل اسکور کمزور گروپ چھپا سکتا ہے۔"
+      },
+      "view": "bias",
+      "detail": {
         "en": "Start with teaching examples collected only in sunlight. Test on both sun and shade leaves. Count correct answers for each condition separately. A single overall percentage may hide a weaker result for shade samples. Sampling bias means the way examples were selected does not represent the intended use well enough. In this synthetic investigation, shade leaves have a different drawing pattern, so coverage matters.",
         "ur": "پہلے صرف دھوپ کی مثالوں سے سکھائیں۔ پھر دھوپ اور سائے کی الگ جانچ کریں۔ مجموعی فیصد کمزور گروپ کو چھپا سکتی ہے۔ نمونے چننے کا طریقہ استعمال کی جگہ کی نمائندگی کرنا چاہیے۔"
       },
-      "view": "bias"
+      "checkpoint": null
     },
     {
       "title": {
@@ -70,10 +139,35 @@
         "ur": "معلومات بہتر کریں، پھر منصفانہ جانچیں"
       },
       "text": {
+        "en": "Add correctly labelled shade examples. Keep the test leaves exactly the same. Now compare the sun and shade scores again. In this small investigation, the missing kind of teaching evidence has been added. It helps these tests, but it is not a promise about every future leaf.",
+        "ur": "سائے کی درست مثالیں شامل کریں۔ جانچ کے پتے وہی رکھیں۔ دونوں گروپ پھر دیکھیں۔ اس تحقیق میں کم معلومات پوری کرنے سے جانچ بہتر ہوتی ہے، ہر آئندہ پتے کی ضمانت نہیں۔"
+      },
+      "view": "explore",
+      "detail": {
         "en": "Add accurately labelled shade examples to the teaching collection. Keep the held-out test items unchanged. Recompute predictions and compare both group scores. Improvement should be explained by the added relevant evidence, not by moving difficult test items into training. Better coverage can help this model, but it does not prove fairness or reliability for all future data. Report what was checked and what remains unknown.",
         "ur": "سائے کی درست مثالیں شامل کریں مگر جانچ کی مثالیں وہی رہنے دیں۔ دونوں گروپوں کی کارکردگی دوبارہ دیکھیں۔ بہتر نتیجہ ہر آنے والی مثال کی ضمانت نہیں۔"
       },
-      "view": "explore"
+      "checkpoint": {
+        "question": {
+          "en": "After adding shade teaching examples, should the comparison use the same test leaves?",
+          "ur": "سائے کی مثالیں شامل کرنے کے بعد موازنے میں جانچ کے پتے وہی رہیں؟"
+        },
+        "options": [
+          {
+            "en": "Yes, keep the checks unchanged",
+            "ur": "ہاں، جانچ وہی رکھیں"
+          },
+          {
+            "en": "No, replace hard tests with easy ones",
+            "ur": "نہیں، مشکل کی جگہ آسان لیں"
+          }
+        ],
+        "correct": 0,
+        "explanation": {
+          "en": "A fixed test set helps us compare the effect of the changed teaching data.",
+          "ur": "جانچ وہی رہے تو سکھانے کی معلومات بدلنے کا اثر سمجھ آتا ہے۔"
+        }
+      }
     },
     {
       "title": {
@@ -81,10 +175,15 @@
         "ur": "ثبوت کے مطابق قدم چنیں"
       },
       "text": {
+        "en": "Match the repair to the problem. Find missing measurements. Remove exact copies. Verify wrong labels. Collect examples from missing conditions. Change one thing at a time so you can explain why the result changed.",
+        "ur": "مسئلے کے مطابق حل چنیں۔ گم پیمائش تلاش کریں، نقل الگ کریں، غلط لیبل جانچیں اور کم حالتوں کی مثالیں لیں۔ ایک وقت میں ایک چیز بدلیں تاکہ وجہ سمجھ آئے۔"
+      },
+      "view": "review",
+      "detail": {
         "en": "An incomplete row needs investigation. A repeated record needs a duplicate check. An incorrect label needs verification. A missing condition needs new representative examples. These problems require different actions. Use the experiment controls one change at a time and explain the effect using the computed counts and group results. More data is not a universal repair: relevant, accurate and appropriately collected evidence is the goal.",
         "ur": "ہر مسئلے کا الگ حل ہے۔ نامکمل پیمائش دوبارہ دیکھیں، نقل الگ کریں، لیبل کی تصدیق کریں اور کم حالات کی مثالیں جمع کریں۔ ایک وقت میں ایک تبدیلی کا اثر دیکھیں۔"
       },
-      "view": "review"
+      "checkpoint": null
     },
     {
       "title": {
@@ -92,10 +191,15 @@
         "ur": "اب تربیت کا طریقہ سیکھیں"
       },
       "text": {
+        "en": "You now know what data can look like, how examples and labels fit together, and why quality matters. Try explaining one garden mistake in your own words. Then take the chapter assessment. Chapter 3 will show more about how learning and testing work.",
+        "ur": "اب ڈیٹا کی اقسام، مثالیں، لیبل اور معیار کا مطلب واضح ہے۔ باغ کی ایک غلطی اپنے الفاظ میں سمجھائیں، پھر باب کی جانچ دیں۔ اگلا باب سیکھنے اور جانچنے کا طریقہ آگے بڑھائے گا۔"
+      },
+      "view": "bridge",
+      "detail": {
         "en": "Chapter 2 connected data types, labelled examples and quality checks. You have seen that a model answer depends on the information it receives. Chapter 3 follows the next step: how a model learns a relationship from examples and why testing must use new evidence. Before leaving, explain one garden mistake and its repair, then try the chapter assessment with the lesson guide closed.",
         "ur": "اس باب میں ڈیٹا کی اقسام، لیبل اور معیار سمجھا۔ اگلے باب میں مثالوں سے سیکھنے اور نئی معلومات پر جانچنے کا طریقہ دیکھیں گے۔"
       },
-      "view": "bridge"
+      "checkpoint": null
     }
   ]
 }

@@ -3,48 +3,48 @@
     "id": "2.2.1",
     "speaker": "teacher",
     "scene": 1,
-    "text": "A recycling station wants to distinguish bottles from cans using two measured drawing features: height and width. A dataset is an organised collection of examples for a purpose. It is not simply any large folder. Decide what counts as one example, which measurements describe it and which answer is needed. Our synthetic drawings are deliberately simple so you can inspect every example used by the model."
+    "text": "A recycling station needs to sort bottles and cans. We will give our small model examples with the right names. This organised collection of examples is a dataset. Watch how an example becomes one row."
   },
   {
     "id": "2.2.2",
     "speaker": "teacher",
     "scene": 2,
-    "text": "Each row describes one container. Height and width are features: the supplied information used to compare examples. Bottle or can is the label: the target answer for this task. An example identifier helps us refer to a row, but it is not evidence about the container. The same object could have a different label in another task, such as recyclable or not recyclable."
+    "text": "Look at row b1. It describes one bottle. Its width and height are features: information about the item. Bottle is the label: the answer we want the model to learn. The code b1 only identifies this example."
   },
   {
     "id": "2.2.3",
     "speaker": "teacher",
     "scene": 3,
-    "text": "Select a container drawing and attach its correct label. That label becomes part of the learning evidence. It does not physically change the object. A tall narrow bottle still has the same measurements if someone names it can. Incorrect labels can teach the wrong association. Compare the drawing, its measured features and the chosen answer before saving the example into the dataset."
+    "text": "Give each item the name that matches it. A bottle should be labelled bottle; a can should be labelled can. A wrong name does not change the item, but it gives the model the wrong answer to learn."
   },
   {
     "id": "2.2.4",
     "speaker": "teacher",
     "scene": 4,
-    "text": "Our small nearest-neighbour model measures distance between a test item and each labelled example. It returns the label of the nearest example. Both axes use the same synthetic measurement scale. This model does not understand recycling or inspect a photograph. Its decision is limited to the two measurements provided. Change the test item on the plot and watch which example becomes nearest."
+    "text": "The green ring is a new item. Our model finds the nearest teaching point and uses its label. Move the ring in the experiment to see that comparison change. This model uses only the supplied width and height. It does not see a real photograph."
   },
   {
     "id": "2.2.5",
     "speaker": "teacher",
     "scene": 5,
-    "text": "Keep the test object in the same position. First predict what will happen if you reverse the nearest example label. Then make the change. The distances stay the same, but the returned answer can change because the nearest example now carries another label. The result below is computed from the current rows. It is not a scripted success animation. Correct the label before moving on."
+    "text": "The test item has not moved. But the nearest example now has the wrong label, can. Look at the prediction: it changes even though the item is still the same. Correct that label in the experiment and watch the answer change back."
   },
   {
     "id": "2.2.6",
     "speaker": "teacher",
     "scene": 6,
-    "text": "A dataset containing only one bottle shape gives a narrow view of bottles. Add a second shape while keeping labels accurate. More examples help only when they add useful evidence for the intended task. Repeating the same row increases a count but adds no new shape. A balanced collection is useful to inspect, but equal counts alone do not guarantee good coverage or reliable predictions."
+    "text": "Different bottle shapes give different examples. Copying the same bottle many times does not show a new shape. Collect useful variety and keep each label correct. A large row count alone does not mean a useful dataset."
   },
   {
     "id": "2.2.7",
     "speaker": "teacher",
     "scene": 7,
-    "text": "The station keeps a separate set of synthetic test containers. Their expected labels are known for checking, but the model does not use them as teaching examples. Predict first, then compare the returned label with the expected answer. Correct predictions divided by checked examples gives the measured accuracy on this small test set. It describes these examples, not every container in the world."
+    "text": "Now check two new containers that were not teaching examples. Compare each model answer with its correct label. If both are right, this test is two out of two. That result describes these checks, not every container the model may meet."
   },
   {
     "id": "2.2.8",
     "speaker": "teacher",
     "scene": 8,
-    "text": "You can now identify an example, feature and label. You can also explain why changing a label changes a prediction without changing the object. In Lesson 2.3, investigate what happens when data is missing, repeated or collected from only one condition. Chapter 3 will explain training and testing in more detail. Save your conclusions: which evidence changed, which computation changed and what the model still cannot know."
+    "text": "An example is one item. Features describe it. A label names the answer for the task. A dataset organises those examples. Next, we will inspect mistakes in the collection and see why the way we collect data matters."
   }
 ]

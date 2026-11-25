@@ -15,10 +15,15 @@
         "ur": "ایک تقریب، کئی طرح کی معلومات"
       },
       "text": {
+        "en": "Imagine you are helping at a school science fair. You have a message, a poster, a recording and a visitor list. Each tells you something different. Let us open them one at a time.",
+        "ur": "سوچیں آپ اسکول کی سائنسی نمائش میں مدد کر رہے ہیں۔ پیغام، پوسٹر، ریکارڈنگ اور حاضری کی فہرست الگ معلومات دیتے ہیں۔ انہیں ایک ایک کرکے دیکھتے ہیں۔"
+      },
+      "view": "overview",
+      "detail": {
         "en": "The school is preparing an open day. The desk receives a written invitation, a poster, an announcement recording and a visitor-count table. They all describe the same event, but they preserve different information. A poster shows colour and layout. A recording keeps sound over time. Before choosing an AI tool, decide what information the task actually needs.",
         "ur": "اسکول میں ایک تقریب کی تیاری ہے۔ دعوت کا پیغام، پوسٹر، اعلان کی آواز اور حاضری کی جدول الگ معلومات رکھتے ہیں۔ پہلے طے کریں کہ کام کے لیے کس معلومات کی ضرورت ہے۔"
       },
-      "view": "overview"
+      "checkpoint": null
     },
     {
       "title": {
@@ -26,10 +31,39 @@
         "ur": "متن میں الفاظ ہوتے ہیں"
       },
       "text": {
+        "en": "This invitation is text. It stores the words we type. If you add a word, the character count changes. Counting letters does not mean the computer understands the invitation.",
+        "ur": "یہ دعوت کا متن ہے۔ اس میں لکھے ہوئے الفاظ محفوظ ہیں۔ لفظ شامل کرنے سے حروف کی گنتی بدلتی ہے۔ حروف گننا پیغام سمجھنا نہیں ہے۔"
+      },
+      "view": "text",
+      "detail": {
         "en": "Read the invitation: Science fair starts at nine. Text preserves words in a sequence. A computer stores the characters using numerical codes. Counting characters is a calculation, not an understanding of the message. Change the wording on the desk and watch the count update. Two messages can have the same length and completely different meanings.",
         "ur": "دعوت کے الفاظ ایک ترتیب میں لکھے ہیں۔ کمپیوٹر حروف کو عددی صورت میں محفوظ کرتا ہے۔ پیغام بدلنے سے حروف کی گنتی بدلتی ہے، لیکن گنتی کا مطلب پیغام سمجھنا نہیں۔"
       },
-      "view": "text"
+      "checkpoint": {
+        "question": {
+          "en": "If you add a word to the invitation, which value should change?",
+          "ur": "دعوت میں لفظ شامل کریں تو کون سی قدر بدلے گی؟"
+        },
+        "options": [
+          {
+            "en": "Character count",
+            "ur": "حروف کی گنتی"
+          },
+          {
+            "en": "Visitor count",
+            "ur": "افراد کی تعداد"
+          },
+          {
+            "en": "Pixel count",
+            "ur": "پکسلز کی تعداد"
+          }
+        ],
+        "correct": 0,
+        "explanation": {
+          "en": "The message is text, so its character count changes. Attendance and the poster were not edited.",
+          "ur": "متن بدلا ہے اس لیے حروف کی گنتی بدلے گی۔ حاضری یا پوسٹر نہیں بدلا۔"
+        }
+      }
     },
     {
       "title": {
@@ -37,10 +71,15 @@
         "ur": "تصاویر بصری معلومات رکھتی ہیں"
       },
       "text": {
+        "en": "Look closely at this small poster. It is made of coloured squares called pixels. Eight squares across and eight down make sixty-four pixels. Changing the grid changes the count, but a bigger picture is not always a clearer picture.",
+        "ur": "اس چھوٹے پوسٹر کو دیکھیں۔ رنگین خانے پکسلز ہیں۔ آٹھ چوڑے اور آٹھ اونچے خانوں سے چونسٹھ پکسلز بنتے ہیں۔ بڑی تصویر لازماً صاف تصویر نہیں۔"
+      },
+      "view": "image",
+      "detail": {
         "en": "The poster is a grid of coloured picture elements called pixels. Width multiplied by height gives the number of pixels. Increasing the resolution creates more positions in the grid; it does not automatically make the poster more useful. A clear relevant picture can help a visual task. A large blurred picture can still hide what matters. Inspect the grid as its resolution changes.",
         "ur": "پوسٹر رنگین نقطوں یعنی پکسلز سے بنتا ہے۔ چوڑائی اور اونچائی کو ضرب دیں تو پکسلز کی تعداد ملتی ہے۔ زیادہ پکسلز سے تصویر کی معلومات لازماً بہتر نہیں ہوتیں۔"
       },
-      "view": "image"
+      "checkpoint": null
     },
     {
       "title": {
@@ -48,10 +87,39 @@
         "ur": "آواز وقت کے ساتھ بدلتی ہے"
       },
       "text": {
+        "en": "An audio recording stores sound as it changes over time. These bars show a simple sound pattern, not written words. Three seconds at eight thousand measurements each second gives twenty-four thousand measurements. A transcript keeps words, but may lose the tone of voice.",
+        "ur": "ریکارڈنگ وقت کے ساتھ بدلتی آواز محفوظ کرتی ہے۔ یہ شکل الفاظ نہیں، آواز کا اتار چڑھاؤ ہے۔ تین سیکنڈ میں ہر سیکنڈ آٹھ ہزار پیمائشیں ہوں تو کل چوبیس ہزار ہوں گی۔"
+      },
+      "view": "audio",
+      "detail": {
         "en": "The announcement recording contains changes in a sound signal. Its waveform shows amplitude over time, not written words. A sample rate tells us how many measurements are stored each second. Duration multiplied by sample rate gives the sample count. Listening to a recording and reading its transcript are different ways to receive information: the transcript may lose the speaker tone and background sounds.",
         "ur": "اعلان کی ریکارڈنگ میں وقت کے ساتھ آواز کا اتار چڑھاؤ محفوظ ہوتا ہے۔ لہروں کی شکل الفاظ نہیں ہے۔ دورانیے اور نمونوں کی رفتار سے محفوظ پیمائشوں کی تعداد معلوم ہوتی ہے۔"
       },
-      "view": "audio"
+      "checkpoint": {
+        "question": {
+          "en": "You need to hear how the announcement sounded. What do you open?",
+          "ur": "اعلان کی اصل آواز سننی ہے۔ کیا کھولیں؟"
+        },
+        "options": [
+          {
+            "en": "A transcript",
+            "ur": "لکھا ہوا متن"
+          },
+          {
+            "en": "The audio recording",
+            "ur": "آواز کی ریکارڈنگ"
+          },
+          {
+            "en": "The visitor table",
+            "ur": "افراد کی جدول"
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "The recording preserves sound. A transcript preserves words, but not every sound or tone.",
+          "ur": "ریکارڈنگ آواز محفوظ کرتی ہے۔ لکھا متن ہر آواز اور لہجہ نہیں رکھتا۔"
+        }
+      }
     },
     {
       "title": {
@@ -59,10 +127,15 @@
         "ur": "اعداد کا مطلب اور اکائی ضروری ہیں"
       },
       "text": {
+        "en": "The visitor list has three counts: twenty-four, eighteen and thirty. Add them to get seventy-two visitors. Keep the word visitors with the number. Seventy-two visitors and seventy-two degrees mean very different things.",
+        "ur": "فہرست میں چوبیس، اٹھارہ اور تیس افراد ہیں۔ جمع کریں تو بہتر افراد ہیں۔ عدد کے ساتھ افراد کا مطلب رکھیں۔ افراد اور ڈگری الگ پیمائشیں ہیں۔"
+      },
+      "view": "numbers",
+      "detail": {
         "en": "The event desk records visitor counts for three sessions. The total is computed by adding those counts. A number on its own is incomplete: thirty visitors is different from thirty degrees. Keep column names, units and collection time with the values. An identification number is a name-like code, not a measurement that should be averaged. The intended meaning determines which calculations make sense.",
         "ur": "حاضری کے اعداد کو جمع کرکے کل تعداد نکلتی ہے۔ تیس افراد اور تیس ڈگری الگ چیزیں ہیں۔ عنوان اور اکائی ساتھ رکھیں۔ شناختی نمبر کی اوسط نکالنا عام طور پر مفید نہیں۔"
       },
-      "view": "numbers"
+      "checkpoint": null
     },
     {
       "title": {
@@ -70,10 +143,35 @@
         "ur": "جدول میں مختلف اقسام ہو سکتی ہیں"
       },
       "text": {
+        "en": "In this table, each row is one session. One column gives its name; another gives its visitor count. A table can hold words and numbers together. Read the column heading before using a value.",
+        "ur": "اس جدول کی ہر قطار ایک نشست ہے۔ کالم میں نام یا افراد کی تعداد ہے۔ جدول میں الفاظ اور اعداد ساتھ ہو سکتے ہیں۔ قدر استعمال کرنے سے پہلے عنوان پڑھیں۔"
+      },
+      "view": "table",
+      "detail": {
         "en": "Each row in the attendance table represents one session. Columns describe properties such as session name and visitor count. A table is an organisation of data, rather than a guarantee that every value is numerical. A photo file name in a column points to an image; it is not the image itself. Inspect what each cell represents before choosing the input for a task.",
         "ur": "جدول کی ہر قطار ایک نشست کی مثال ہے۔ کالم میں نام بھی ہو سکتا ہے اور تعداد بھی۔ تصویر کی فائل کا نام خود تصویر نہیں۔ ہر خانے کا مطلب دیکھنا ضروری ہے۔"
       },
-      "view": "table"
+      "checkpoint": {
+        "question": {
+          "en": "A table contains a session name and visitor count. Must all table cells be numbers?",
+          "ur": "جدول میں نشست کا نام اور افراد کی گنتی ہے۔ کیا سب خانے اعداد ہوں؟"
+        },
+        "options": [
+          {
+            "en": "Yes",
+            "ur": "ہاں"
+          },
+          {
+            "en": "No; columns may describe different kinds of information",
+            "ur": "نہیں، کالم مختلف معلومات رکھ سکتے ہیں"
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "The session name is text. The visitor count is a numerical measurement. They can share a table.",
+          "ur": "نشست کا نام متن اور حاضری عددی پیمائش ہے۔ دونوں ایک جدول میں ہو سکتے ہیں۔"
+        }
+      }
     },
     {
       "title": {
@@ -81,10 +179,15 @@
         "ur": "سوال کے مطابق معلومات چنیں"
       },
       "text": {
+        "en": "Now choose the evidence for your job. To count visitors, use the visitor list. To hear the announcement, use the recording. To inspect poster colours, use the picture. Open Try a change below and check one change at a time.",
+        "ur": "اب کام کے مطابق معلومات چنیں۔ افراد گننے کے لیے فہرست، اعلان سننے کے لیے ریکارڈنگ اور رنگ دیکھنے کے لیے تصویر لیں۔ نیچے تجربے میں ایک وقت میں ایک تبدیلی کریں۔"
+      },
+      "view": "explore",
+      "detail": {
         "en": "To count recorded visitors, use the attendance numbers. To reproduce an announcement sound, use audio. To inspect poster colours, use the image. A task may combine several sources, but extra files are not automatically helpful. Use the controls to change one input and predict which measurement should change. Then compare your prediction with the computed result. Do not collect a real student photograph or personal recording for this exercise.",
         "ur": "حاضری کے لیے اعداد، اعلان سننے کے لیے آواز اور پوسٹر کے رنگ دیکھنے کے لیے تصویر چنیں۔ ایک معلومات بدلیں اور دیکھیں کون سی گنتی بدلی۔ مشق میں صرف فرضی معلومات استعمال کریں۔"
       },
-      "view": "explore"
+      "checkpoint": null
     },
     {
       "title": {
@@ -92,10 +195,15 @@
         "ur": "معلومات سے مثالوں کی طرف"
       },
       "text": {
+        "en": "One event gives us several kinds of data. Choose the kind that helps answer your question. Next, we will put examples into a dataset and give them useful labels. First, try the activity to check that you can choose the right evidence.",
+        "ur": "ایک تقریب سے کئی طرح کا ڈیٹا ملتا ہے۔ سوال کے لیے مفید قسم چنیں۔ اگلے سبق میں مثالوں کا ڈیٹا سیٹ بنائیں گے اور لیبل دیں گے۔ پہلے سرگرمی میں اپنی سمجھ آزمائیں۔"
+      },
+      "view": "bridge",
+      "detail": {
         "en": "You have seen text, images, sound and numerical measurements. File extensions are clues about storage, but the represented information is what matters. The next lesson organises examples for a task and attaches the answers we want a model to learn. Keep this distinction: a file is a container, a feature describes an example and a label names the answer for a particular learning task.",
         "ur": "اب آپ متن، تصویر، آواز اور اعداد میں فرق کر سکتے ہیں۔ اگلے سبق میں مثالیں منظم کریں گے اور درست جواب کے لیبل لگائیں گے۔ فائل، خصوصیت اور لیبل کا مطلب الگ ہے۔"
       },
-      "view": "bridge"
+      "checkpoint": null
     }
   ]
 }
