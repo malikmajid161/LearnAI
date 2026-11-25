@@ -20,6 +20,8 @@ None yet.
 ## Step 2 — desktop packaging
 In progress. Local Rust/MSVC prerequisites are absent; preserve Tauri as selected stack and use Windows CI to compile the installer. Do not claim installer availability until its artifact exists.
 
+Update: installer runs 45688920546 and 45689111674 passed. Artifact 15058766738 exists (333948826 bytes). Two local downloads failed at the network layer; see ops/errors/cleanup-01-artifact-download.report.md. Installer build is verified; local native launch and target-hardware checks are not.
+
 ## Locked baseline update
 Owner locked docs/requirements/LearnAI-SRDS.pdf on 26 November 2026. Follow that exact baseline for subsequent work; preserve the document. Initial existing-code deviations are tracked in docs/srs-implementation-gaps.md. No prior prototype behaviour is treated as a requirement exception.
 
@@ -53,3 +55,14 @@ Concepts introduced: 59
 Errors: []
 ```
 This checks existing concept IDs and prerequisite order; it is not acceptance of full lesson implementation.
+
+## Localized player cleanup verification
+Moved Chapter 2 player labels to keyed English/Urdu content strings and made its section counter explicitly LTR in the RTL interface. Existing tests unchanged. Browser audio observation after Play: `paused: false, ready: 4, time: 0.01931`; after Pause: `paused: true, ready: 4, time: 8.017647`. Horizontal overflow check: `false`; counter text: `1 / 8`; error/warning log: `[]`. This verifies media transport, not a human listening review.
+
+All module tests, contract validation, lint, typecheck and production build passed again. Actual acceptance summary lines:
+```text
+13 passed, 0 failed
+9 passed, 0 failed
+10 passed, 0 failed
+```
+Full unedited command logs are retained in local deliverables outside the tracked repository because their process banners contain machine paths. Existing CODEOWNERS warnings, jsdom scrollTo notices and the >500 kB bundle advisory remain disclosed; no blanket warning-free claim.

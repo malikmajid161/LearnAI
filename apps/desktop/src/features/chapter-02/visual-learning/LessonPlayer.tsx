@@ -18,7 +18,7 @@ const audioFiles = import.meta.glob(
 ) as Record<string, string>;
 const time = (n: number) =>
   `${Math.floor(n / 60000)}:${String(Math.floor(n / 1000) % 60).padStart(2, "0")}`;
-/** Lesson Player at this module boundary. */
+/** Keep playback, captions and exploration on the selected lesson's audio clock. */
 export function LessonPlayer({
   lesson,
   lang,
@@ -51,6 +51,7 @@ export function LessonPlayer({
   const url = Object.entries(audioFiles).find(([p]) =>
     p.endsWith(`/${lesson.id}.${index + 1}.wav`),
   )?.[1];
+  /** Reset transient checks when navigating; seeking does not mark completion. */
   function select(i: number, offset = 0) {
     setIndex(Math.max(0, Math.min(lesson.sections.length - 1, i)));
     setElapsed(offset);
@@ -64,6 +65,7 @@ export function LessonPlayer({
       audio.current.currentTime = offset / 1000;
     }
   }
+  /** Record a completed section only after its required understanding check. */
   function end() {
     if (finished.current) return;
     if (
@@ -126,6 +128,7 @@ export function LessonPlayer({
     },
     [],
   );
+  /** Convert the lesson timeline to a section and its local audio offset. */
   function seek(value: number) {
     let remain = value,
       i = 0;
@@ -168,31 +171,27 @@ export function LessonPlayer({
           <header>
             <span className="eyebrow">{lesson.scenario[lang]}</span>
             <h2>{section.title[lang]}</h2>
-            <span>
+            <span dir="ltr">
               {index + 1} / {lesson.sections.length}
             </span>
             <button
               className="primary c2-header-play"
               onClick={() => setPlaying(!playing)}
             >
-              {playing
-                ? ui("pause", lang)
-                : lang === "ur"
-                  ? "وضاحت سنیں"
-                  : "Play explanation"}
+              {playing ? ui("pause", lang) : ui("playExplanation", lang)}
             </button>
           </header>
           <div className={`c2-scene c2-view-${section.view}`}>
             <div className="c2-flow-strip" aria-hidden="true">
-              <span>{lang === "ur" ? "معلومات" : "Evidence"}</span>
+              <span>{ui("evidence", lang)}</span>
               <i
                 style={{ transform: `translateX(${(elapsed / 150) % 100}px)` }}
               >
                 →
               </i>
-              <span>{lang === "ur" ? "پیمائش" : "Measure"}</span>
+              <span>{ui("measure", lang)}</span>
               <i>→</i>
-              <span>{lang === "ur" ? "جانچ" : "Inspect"}</span>
+              <span>{ui("inspect", lang)}</span>
             </div>
             <Scene
               lesson={number}
@@ -202,9 +201,7 @@ export function LessonPlayer({
             />
           </div>
           <div className="c2-caption">
-            <span className="eyebrow">
-              {lang === "ur" ? "استاد" : "TEACHER"}
-            </span>
+            <span className="eyebrow">{ui("teacher", lang)}</span>
             <p
               className="c2-spoken-caption"
               dir={media.captions === "ur" ? "rtl" : "ltr"}
@@ -219,24 +216,16 @@ export function LessonPlayer({
               {captionAt(captionText, elapsed, duration)}
             </p>
             <details>
-              <summary>
-                {lang === "ur"
-                  ? "اس حصے کی مکمل وضاحت"
-                  : "Full explanation for this part"}
-              </summary>
+              <summary>{ui("fullExplanation", lang)}</summary>
               <p>{section.detail[lang]}</p>
             </details>
           </div>
           {section.checkpoint && (
             <section
               className="c2-checkpoint"
-              aria-label={
-                lang === "ur" ? "سمجھ کی جانچ" : "Check your understanding"
-              }
+              aria-label={ui("understandingCheck", lang)}
             >
-              <span className="eyebrow">
-                {lang === "ur" ? "رکیں اور سوچیں" : "PAUSE AND THINK"}
-              </span>
+              <span className="eyebrow">{ui("pauseAndThink", lang)}</span>
               <h3>{section.checkpoint.question[lang]}</h3>
               <div className="c2-check-options">
                 {section.checkpoint.options.map((option, i) => (
@@ -269,19 +258,11 @@ export function LessonPlayer({
                 <p className="c2-insight" role="status">
                   {checkAnswer === section.checkpoint.correct
                     ? ui("correct", lang)
-                    : lang === "ur"
-                      ? "دوبارہ سوچیں"
-                      : "Think again"}
+                    : ui("thinkAgain", lang)}
                   . {section.checkpoint.explanation[lang]}
                 </p>
               )}
-              {waiting && (
-                <p>
-                  {lang === "ur"
-                    ? "آگے بڑھنے سے پہلے اس سوال پر سوچیں۔"
-                    : "Playback paused here. Think about this question before continuing."}
-                </p>
-              )}
+              {waiting && <p>{ui("checkpointWait", lang)}</p>}
             </section>
           )}
           {error && <p role="alert">{error}</p>}
@@ -289,7 +270,7 @@ export function LessonPlayer({
           <div className="c2-player-controls">
             <div className="c2-media-settings">
               <label>
-                {lang === "ur" ? "کیپشن" : "Captions"}
+                {ui("captions", lang)}
                 <select
                   data-media-control="captions"
                   value={media.captions}
@@ -297,31 +278,27 @@ export function LessonPlayer({
                     changeCaptions(e.target.value as CaptionLanguage)
                   }
                 >
-                  <option value="en">English</option>
-                  <option value="roman">Roman Urdu</option>
-                  <option value="ur">اردو</option>
+                  <option value="en">{ui("englishLanguage", lang)}</option>
+                  <option value="roman">{ui("romanLanguage", lang)}</option>
+                  <option value="ur">{ui("urduLanguage", lang)}</option>
                 </select>
               </label>
               <label>
-                {lang === "ur" ? "آواز" : "Voice"}
+                {ui("voice", lang)}
                 <select
                   data-media-control="voice"
                   value="en"
                   aria-describedby="c2-voice-note"
                   onChange={() => {}}
                 >
-                  <option value="en">English</option>
+                  <option value="en">{ui("englishLanguage", lang)}</option>
                   <option value="ur" disabled>
-                    {lang === "ur"
-                      ? "اردو — اس باب کی ریکارڈنگ دستیاب نہیں"
-                      : "Urdu — recording not available for this chapter"}
+                    {ui("urduRecordingUnavailable", lang)}
                   </option>
                 </select>
               </label>
               <small id="c2-voice-note">
-                {lang === "ur"
-                  ? "انٹرفیس بدلنے سے آواز یا کیپشن کی زبان نہیں بدلے گی۔"
-                  : "Interface language does not change your voice or captions."}
+                {ui("independentMediaLanguage", lang)}
               </small>
             </div>
             <label>
@@ -400,15 +377,9 @@ export function LessonPlayer({
         </section>
       </div>
       <section className="c2-card">
-        <span className="eyebrow">
-          {lang === "ur" ? "سبب اور اثر" : "CAUSE AND EFFECT"}
-        </span>
+        <span className="eyebrow">{ui("causeAndEffect", lang)}</span>
         <h2>{ui("whatif", lang)}</h2>
-        <p>
-          {lang === "ur"
-            ? "ایک وقت میں ایک معلومات بدلیں۔ پہلے اندازہ کریں، پھر حساب دیکھیں۔"
-            : "Change one input at a time. Predict first, then compare the computed result."}
-        </p>
+        <p>{ui("experimentInstructions", lang)}</p>
         <button
           aria-expanded={open}
           onClick={() => {

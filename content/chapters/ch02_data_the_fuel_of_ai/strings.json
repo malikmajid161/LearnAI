@@ -246,5 +246,81 @@
   "storageError": {
     "en": "Progress could not be saved. Keep this page open to retain the current result.",
     "ur": "پیش رفت محفوظ نہیں ہو سکی۔ موجودہ نتیجہ برقرار رکھنے کے لیے صفحہ کھلا رکھیں۔"
+  },
+  "playExplanation": {
+    "en": "Play explanation",
+    "ur": "وضاحت سنیں"
+  },
+  "evidence": {
+    "en": "Evidence",
+    "ur": "معلومات"
+  },
+  "measure": {
+    "en": "Measure",
+    "ur": "پیمائش"
+  },
+  "inspect": {
+    "en": "Inspect",
+    "ur": "جانچ"
+  },
+  "teacher": {
+    "en": "TEACHER",
+    "ur": "استاد"
+  },
+  "fullExplanation": {
+    "en": "Full explanation for this part",
+    "ur": "اس حصے کی مکمل وضاحت"
+  },
+  "understandingCheck": {
+    "en": "Check your understanding",
+    "ur": "سمجھ کی جانچ"
+  },
+  "pauseAndThink": {
+    "en": "PAUSE AND THINK",
+    "ur": "رکیں اور سوچیں"
+  },
+  "thinkAgain": {
+    "en": "Think again",
+    "ur": "دوبارہ سوچیں"
+  },
+  "checkpointWait": {
+    "en": "Playback paused here. Think about this question before continuing.",
+    "ur": "آگے بڑھنے سے پہلے اس سوال پر سوچیں۔"
+  },
+  "captions": {
+    "en": "Captions",
+    "ur": "کیپشن"
+  },
+  "voice": {
+    "en": "Voice",
+    "ur": "آواز"
+  },
+  "englishLanguage": {
+    "en": "English",
+    "ur": "English"
+  },
+  "romanLanguage": {
+    "en": "Roman Urdu",
+    "ur": "Roman Urdu"
+  },
+  "urduLanguage": {
+    "en": "اردو",
+    "ur": "اردو"
+  },
+  "urduRecordingUnavailable": {
+    "en": "Urdu — recording not available for this chapter",
+    "ur": "اردو — اس باب کی ریکارڈنگ دستیاب نہیں"
+  },
+  "independentMediaLanguage": {
+    "en": "Interface language does not change your voice or captions.",
+    "ur": "انٹرفیس بدلنے سے آواز یا کیپشن کی زبان نہیں بدلے گی۔"
+  },
+  "causeAndEffect": {
+    "en": "CAUSE AND EFFECT",
+    "ur": "سبب اور اثر"
+  },
+  "experimentInstructions": {
+    "en": "Change one input at a time. Predict first, then compare the computed result.",
+    "ur": "ایک وقت میں ایک معلومات بدلیں۔ پہلے اندازہ کریں، پھر حساب دیکھیں۔"
   }
 }
