@@ -1,0 +1,50 @@
+[
+  {
+    "title": "The event desk",
+    "headline": "What information does an assistant need?",
+    "text": "The school event desk receives a written message, a poster, a voice announcement and an attendance table. Each carries information in a different form. In Chapter 1 you saw a model use examples. Now inspect the data those examples can contain.",
+    "view": "overview"
+  },
+  {
+    "title": "Text",
+    "headline": "Words carry a message.",
+    "text": "The written note says the science exhibition begins at nine. Text data represents words and symbols. A language application may classify the note or extract its date, but it still needs a method appropriate to that task.",
+    "view": "text"
+  },
+  {
+    "title": "Images",
+    "headline": "A picture records visual information.",
+    "text": "The exhibition poster contains shapes, colours and printed words. An image is represented through pixel measurements. A computer can process the picture as image data, or a recognition system can attempt to read its text. Those are related but different tasks.",
+    "view": "image"
+  },
+  {
+    "title": "Audio",
+    "headline": "Sound changes over time.",
+    "text": "The announcement is an audio signal. Samples record changes in sound over time. A speech recogniser can predict words from this sound. An audio file is not automatically the same data as a typed transcript, and recognition can make mistakes.",
+    "view": "audio"
+  },
+  {
+    "title": "Numbers and tables",
+    "headline": "Measurements need meaning and units.",
+    "text": "The attendance table records visitor counts at different times. Numbers help us calculate totals and compare measurements. A count of people differs from a temperature, even when the displayed number is the same. Keep column names and units with the values.",
+    "view": "numbers"
+  },
+  {
+    "title": "Choose data for the task",
+    "headline": "Start with the question you need to answer.",
+    "text": "To count recorded visitors, inspect the attendance table. To reproduce the announcement sound, use the audio. To find visual poster colours, use the image. Some tasks can use several sources together. Choose evidence because it contains the needed information, not because it has an impressive file name.",
+    "view": "task"
+  },
+  {
+    "title": "Change one input",
+    "headline": "Observe what changes and what stays the same.",
+    "text": "Try the learning controls below. Change a visitor count and the total recalculates. Edit the message and its character count changes. Increase image resolution and the pixel count changes. These are representations and calculations, not evidence that a model has already been trained.",
+    "view": "explore"
+  },
+  {
+    "title": "From data to examples",
+    "headline": "Next we will organise examples and labels.",
+    "text": "You can now distinguish text, images, audio and numerical measurements. A single school event can produce several data types. In Lesson 2.2 we will organise relevant examples into a dataset and attach labels where the task needs them. The source, purpose and meaning of data should remain clear.",
+    "view": "bridge"
+  }
+]
