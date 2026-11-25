@@ -1,3 +1,4 @@
+// Computes nearest-example object recognition from labelled feature measurements. Owner: Khuzaima.
 export type Features = readonly [number, number];
 export type Label = "usb" | "mouse";
 export interface Example {
@@ -10,6 +11,7 @@ export interface Prediction {
   distance: number | null;
   nearestId: string | null;
 }
+/** Validate at this module boundary. */
 function validate(features: Features) {
   if (
     features.length !== 2 ||

@@ -1,3 +1,4 @@
+// Retrieves authored chapter hints and explanations without network access. Owner: Khuzaima.
 /** Local curated retrieval, not a generative model. No storage or network. */
 export interface GuidanceEntry {
   id: string;
@@ -13,6 +14,7 @@ export interface GuidanceRequest {
   chapter: number;
   assessment: boolean;
 }
+/** Tokens at this module boundary. */
 function tokens(value: string) {
   return value
     .toLocaleLowerCase()
@@ -21,6 +23,7 @@ function tokens(value: string) {
     .split(/\s+/)
     .filter(Boolean);
 }
+/** Retrieve Guidance at this module boundary. */
 export function retrieveGuidance(
   entries: readonly GuidanceEntry[],
   request: GuidanceRequest,
