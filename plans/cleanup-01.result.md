@@ -19,3 +19,6 @@ None yet.
 
 ## Step 2 — desktop packaging
 In progress. Local Rust/MSVC prerequisites are absent; preserve Tauri as selected stack and use Windows CI to compile the installer. Do not claim installer availability until its artifact exists.
+
+## Locked baseline update
+Owner locked docs/requirements/LearnAI-SRDS.pdf on 26 November 2026. Follow that exact baseline for subsequent work; preserve the document. Initial existing-code deviations are tracked in docs/srs-implementation-gaps.md. No prior prototype behaviour is treated as a requirement exception.
