@@ -1,3 +1,4 @@
+import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
 import {
   LessonSections,
   LessonTranscript,
@@ -88,6 +89,7 @@ export function App() {
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
+  if (page === "chapter-two") return <ChapterTwo />;
   if (page === "lesson-two") return <LessonTwo />;
   if (page === "activity")
     return (

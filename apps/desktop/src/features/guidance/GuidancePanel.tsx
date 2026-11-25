@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { retrieveGuidance } from "@learnai/progress/guidance";
 import knowledge from "../../../../../content/chapters/ch01_what_is_ai/chatbot/knowledge.json";
 import strings from "./strings.json";
+import chapterTwoKnowledge from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/chatbot/knowledge.json";
+const allKnowledge = [...knowledge, ...chapterTwoKnowledge];
 import "./guidance.css";
 
 export const assessmentRoute = (hash: string) => /\/quiz(?:\/|$)/.test(hash);
@@ -32,6 +34,13 @@ export function GuidancePanel() {
     trigger = useRef<HTMLButtonElement>(null),
     conversation = useRef<HTMLDivElement>(null);
   const labels: Partial<Record<keyof typeof strings, string>> = {
+    title: "اس سبق کے بارے میں پوچھیں",
+    intro: "سبق کو وضاحت یا مثال کے ساتھ سمجھیں۔",
+    send: "بھیجیں",
+    empty: "سوال لکھیں یا نیچے سے چنیں۔",
+    chapter: "باب",
+    unknown:
+      "اس سوال کے متعلق نوٹ نہیں ملا۔ تجویز کردہ سوال چنیں یا استاد سے پوچھیں۔",
     open: "روبو سے مدد لیں",
     close: "مدد بند کریں",
     input: "آپ کا سوال",
@@ -76,7 +85,7 @@ export function GuidancePanel() {
     const question = value.trim().slice(0, 400);
     if (!question || blocked) return;
     const lang = questionLanguage(question);
-    const reply = retrieveGuidance(knowledge, {
+    const reply = retrieveGuidance(allKnowledge, {
       query: question.replace(/\bwaht\b/gi, "what"),
       chapter,
       lang,
@@ -134,8 +143,9 @@ export function GuidancePanel() {
             </button>
           </header>
           <p className="guidance-intro">
-            Ask in English or Roman Urdu. Explore the lesson with an explanation
-            or an example.
+            {ur
+              ? "انگریزی، اردو یا رومن اردو میں پوچھیں۔ وضاحت یا مثال سے سبق سمجھیں۔"
+              : "Ask in English or Roman Urdu. Explore the lesson with an explanation or an example."}
           </p>
           {blocked ? (
             <p className="guidance-blocked" role="status">
@@ -159,8 +169,12 @@ export function GuidancePanel() {
                       </span>
                       <span className="robo-guide-mouth" />
                     </span>
-                    <h3>What would you like to understand?</h3>
-                    <p>Ask a question or choose one below.</p>
+                    <h3>
+                      {ur
+                        ? "آپ کیا سمجھنا چاہتے ہیں؟"
+                        : "What would you like to understand?"}
+                    </h3>
+                    <p>{t("empty")}</p>
                   </div>
                 ) : (
                   turns.map((turn, index) => (
@@ -187,7 +201,7 @@ export function GuidancePanel() {
                                   )
                                 }
                               >
-                                {strings.more[turn.lang]}
+                                {t("more")}
                               </button>
                             )}
                             <small>
@@ -213,7 +227,7 @@ export function GuidancePanel() {
               <details className="guidance-suggested">
                 <summary>{t("suggestions")}</summary>
                 <div className="guidance-suggestions">
-                  {knowledge
+                  {allKnowledge
                     .filter((entry) => entry.chapter === chapter)
                     .map((entry) => (
                       <button

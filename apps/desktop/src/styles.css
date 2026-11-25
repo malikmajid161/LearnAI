@@ -39,7 +39,7 @@ button {
   font-weight: 600;
   transition: background 0.15s;
 }
-button:hover:not(:disabled) {
+:where(button):hover:where(:not(:disabled)) {
   background: #eaf0e5;
   border-color: #a4bcb1;
 }
@@ -69,7 +69,7 @@ button[aria-pressed="true"] {
   padding: 14px 21px;
   border-radius: 10px;
 }
-.primary:hover:not(:disabled) {
+:where(.primary):hover:where(:not(:disabled)) {
   background: #174b4e;
   border-color: #174b4e;
 }

@@ -16,20 +16,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 22px max(28px, calc((100vw - 1260px) / 2));
+  padding: 24px max(24px, calc((100vw - 96px) / 2));
   border-bottom: 1px solid #ded4e9;
   background: #faf8fd;
 }
 .access-screen > header > div {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 .access-screen .language-switch {
   display: flex;
   gap: 4px;
   border: 1px solid #d8cfea;
-  border-radius: 11px;
+  border-radius:16px;
   padding: 4px;
   background: #ece5f4;
 }
@@ -40,9 +40,9 @@
 }
 .access-screen .language-switch button {
   border: 0;
-  border-radius: 7px;
-  padding: 9px 14px;
-  font-size: 12px;
+  border-radius:16px;
+  padding: 8px 16px;
+  font-size: 14px;
   color: #6b5a78;
   background: transparent;
 }
@@ -56,14 +56,14 @@
   display: grid;
   grid-template-columns: 1fr 470px;
   align-items: center;
-  gap: 100px;
-  padding: 65px 32px 80px;
+  gap: 96px;
+  padding: 64px 32px 64px;
 }
 .access-intro {
   max-width: 540px;
 }
 .access-kicker {
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 2px;
   text-transform: uppercase;
   font-weight: 650;
@@ -73,11 +73,11 @@
   font-size: clamp(38px, 4.5vw, 64px);
   line-height: 1.1;
   letter-spacing: -2px;
-  margin: 22px 0 28px;
+  margin: 24px 0 24px;
   color: #2e1846;
 }
 .access-intro > p:not(.access-kicker) {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.85;
   color: #73627f;
   max-width: 42ch;
@@ -86,16 +86,16 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 36px;
-  font-size: 13px;
+  gap: 16px;
+  margin-top: 32px;
+  font-size: 14px;
   color: #6b4b87;
 }
 .access-journey > span {
-  padding: 12px 16px;
+  padding: 8px 16px;
   border: 1px solid #d9cce6;
   background: #e9e1f2;
-  border-radius: 11px;
+  border-radius:16px;
 }
 .access-journey i {
   font-style: normal;
@@ -104,35 +104,35 @@
 .access-card {
   background: #faf8fd;
   border: 1px solid #d7c9e7;
-  border-radius: 22px;
+  border-radius:16px;
   padding: 32px;
-  box-shadow: 0 18px 50px #3d21580b;
+  box-shadow:0 4px 16px rgb(0 0 0 / .1);
 }
 .access-card h2 {
-  font-size: 25px;
+  font-size: 32px;
   letter-spacing: -0.6px;
   line-height: 1.35;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 .access-card > p {
-  font-size: 13px;
+  font-size: 14px;
   color: #776382;
   line-height: 1.7;
 }
 .access-roles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 5px;
+  gap: 8px;
+  padding: 4px;
   background: #ede6f5;
   border: 1px solid #e1d6eb;
-  border-radius: 13px;
-  margin: 25px 0;
+  border-radius:16px;
+  margin: 24px 0;
 }
 .access-roles button {
-  padding: 12px;
+  padding: 8px;
   border: 0;
-  border-radius: 9px;
+  border-radius:16px;
   background: transparent;
   color: #80688e;
   font-size: 14px;
@@ -142,16 +142,16 @@
 .access-roles button[aria-pressed="true"] {
   background: #56318f;
   color: #fff;
-  box-shadow: 0 3px 10px #56318f14;
+  box-shadow:0 4px 16px rgb(0 0 0 / .1);
 }
 .access-card form {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 .access-card label {
   display: grid;
-  gap: 9px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 14px;
   font-weight: 600;
   color: #6e547e;
   margin: 0;
@@ -160,9 +160,9 @@
   height: 46px;
   min-width: 0;
   width: 100%;
-  padding: 11px 13px;
+  padding: 8px 16px;
   border: 1px solid #cebadf;
-  border-radius: 10px;
+  border-radius:16px;
   background: #fff;
   color: #291b3e;
   font: inherit;
@@ -170,7 +170,7 @@
   font-size: 14px;
 }
 .access-card label small {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
   color: #9c87a7;
@@ -179,11 +179,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   min-height: 48px;
-  padding: 13px 20px;
+  padding: 16px 16px;
   border: 1px solid #56318f;
-  border-radius: 11px;
+  border-radius:16px;
   background: #56318f;
   color: #fff;
   font-size: 14px;
@@ -196,29 +196,29 @@
 }
 .access-card .access-primary {
   width: 100%;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 .access-preview-note {
-  font-size: 10px !important;
+  font-size: 14px !important;
   line-height: 1.6 !important;
   color: #a08aac !important;
-  margin: 20px 0 0;
+  margin: 16px 0 0;
 }
 .access-teacher-note {
-  padding: 18px;
+  padding: 16px;
   background: #eee7f6;
-  border-radius: 12px;
+  border-radius:16px;
   color: #796284;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.75;
 }
 .access-error {
   color: #8e3458;
   background: #f8e6ed;
   border: 1px solid #ecc5d2;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 12px;
+  border-radius:16px;
+  padding: 8px;
+  font-size: 14px;
   line-height: 1.6;
   margin: 0;
 }
@@ -231,19 +231,19 @@
 .teacher-screen main {
   max-width: 1260px;
   margin: auto;
-  padding: 40px 32px 80px;
+  padding: 32px 32px 64px;
 }
 .teacher-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 34px;
+  gap: 32px;
+  margin-bottom: 32px;
 }
 .teacher-heading h1 {
-  font-size: 40px;
+  font-size: 32px;
   letter-spacing: -1px;
-  margin: 12px 0;
+  margin: 8px 0;
 }
 .teacher-heading p {
   font-size: 14px;
@@ -253,12 +253,12 @@
 .teacher-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 26px;
+  gap: 24px;
 }
 .teacher-grid .access-card {
   display: grid;
   align-content: start;
-  gap: 20px;
+  gap: 16px;
 }
 .teacher-grid .access-card h2 {
   margin: 0;
@@ -268,30 +268,30 @@
   margin: 0;
   list-style: none;
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .teacher-students li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   padding: 16px;
   background: #eee7f6;
   border: 1px solid #e0d3ec;
-  border-radius: 10px;
+  border-radius:16px;
   font-size: 14px;
 }
 .teacher-students span {
-  font-size: 11px;
+  font-size: 14px;
   color: #8b749a;
 }
 .teacher-screen > header > div > button {
-  padding: 10px 14px;
+  padding: 8px 16px;
   border: 1px solid #d8cfea;
-  border-radius: 10px;
+  border-radius:16px;
   background: #eee7f6;
   color: #5f3d7d;
-  font-size: 12px;
+  font-size: 14px;
 }
 .access-menu {
   position: fixed;
@@ -304,10 +304,10 @@
   height: 48px;
   background: #d9c9eb;
   border: 1px solid #c9b1dd;
-  border-radius: 15px;
+  border-radius:16px;
   color: #5b387a;
   font-weight: 700 !important;
-  font-size: 18px !important;
+  font-size: 16px !important;
 }
 .access-menu > section {
   position: absolute;
@@ -316,43 +316,43 @@
   width: 250px;
   background: #faf8fd;
   border: 1px solid #d5c5e3;
-  border-radius: 15px;
-  box-shadow: 0 14px 40px #291b3e1f;
-  padding: 20px;
+  border-radius:16px;
+  box-shadow:0 4px 16px rgb(0 0 0 / .1);
+  padding: 16px;
   display: grid;
-  gap: 12px;
+  gap: 8px;
   color: #291b3e;
 }
 .access-menu > section > strong {
   font-size: 16px;
 }
 .access-menu > section > small {
-  font-size: 11px;
+  font-size: 14px;
   color: #8d769a;
 }
 .access-menu > section > button {
-  font-size: 12px;
+  font-size: 14px;
   min-height: 40px;
-  padding: 10px 14px;
+  padding: 8px 16px;
   background: #eee7f6;
   color: #5d3b7b;
   border: 1px solid #d8cfea;
-  border-radius: 9px;
+  border-radius:16px;
   text-align: start;
 }
 .access-menu .language-switch {
   display: flex;
   gap: 4px;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid #d8cfea;
-  border-radius: 9px;
+  border-radius:16px;
   background: #ede6f5;
 }
 .access-menu .language-switch button {
-  font-size: 11px;
-  padding: 8px 10px;
+  font-size: 14px;
+  padding: 8px 8px;
   border: 0;
-  border-radius: 7px;
+  border-radius:16px;
   background: transparent;
   color: #776185;
 }
@@ -391,28 +391,28 @@ html[dir="rtl"] .course-hero {
 }
 @media (max-width: 1000px) {
   .access-layout {
-    gap: 45px;
+    gap: 48px;
     grid-template-columns: 1fr 420px;
-    padding: 50px 28px;
+    padding: 48px 24px;
   }
   .access-intro h1 {
-    font-size: 43px;
+    font-size: 32px;
   }
   .access-intro > p:not(.access-kicker) {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 @media (max-width: 800px) {
   .access-layout {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 32px;
     max-width: 580px;
-    padding: 32px 22px 60px;
+    padding: 32px 24px 64px;
   }
   .access-intro h1 {
-    font-size: 39px;
+    font-size: 32px;
     max-width: 13ch;
-    margin: 17px 0;
+    margin: 16px 0;
   }
   .access-intro > p:not(.access-kicker) {
     font-size: 14px;
@@ -421,7 +421,7 @@ html[dir="rtl"] .course-hero {
     display: none;
   }
   .access-card {
-    padding: 26px;
+    padding: 24px;
   }
   .teacher-grid {
     grid-template-columns: 1fr;
@@ -430,10 +430,10 @@ html[dir="rtl"] .course-hero {
     display: block;
   }
   .teacher-heading .access-primary {
-    margin-top: 20px;
+    margin-top: 16px;
   }
   .teacher-screen main {
-    padding: 28px 22px;
+    padding: 24px 24px;
   }
   .teacher-heading h1 {
     font-size: 32px;
@@ -441,21 +441,21 @@ html[dir="rtl"] .course-hero {
 }
 @media (max-width: 650px) {
   .access-screen > header {
-    padding: 16px 20px;
-    gap: 14px;
+    padding: 16px 16px;
+    gap: 16px;
   }
   .access-screen .brand-wordmark {
     width: 140px;
     height: 42px;
   }
   .access-screen .language-switch button {
-    padding: 8px 11px;
-    font-size: 11px;
+    padding: 8px 8px;
+    font-size: 14px;
   }
   .access-avatar {
     width: 48px;
     height: 42px;
-    border-radius: 12px;
+    border-radius:16px;
   }
   .access-menu {
     right: 7px;
@@ -465,11 +465,62 @@ html[dir="rtl"] .course-hero {
     top: 52px;
   }
   .teacher-screen > header > div {
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     justify-content: flex-end;
   }
   .teacher-screen > header > div > button {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
+
+/* Access actions own both foreground and background in every state. */
+.access-screen .access-primary:not(:disabled) {
+  background: #56318f;
+  border-color: #56318f;
+  color: #fff;
+}
+.access-screen .access-primary:hover:not(:disabled),
+.access-screen .access-primary:focus-visible:not(:disabled) {
+  background: #43216f;
+  border-color: #43216f;
+  color: #fff;
+}
+.access-screen .access-primary:active:not(:disabled) {
+  background: #351858;
+  border-color: #351858;
+  color: #fff;
+}
+.access-screen button:disabled,
+.access-menu button:disabled {
+  background: #e5ddee;
+  border-color: #cbbbdc;
+  color: #675475;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.access-roles button:hover:not([aria-pressed="true"]),
+.access-screen .language-switch button:hover:not([aria-pressed="true"]),
+.access-menu .language-switch button:hover:not([aria-pressed="true"]) {
+  background: #dfd2ee;
+  color: #452660;
+}
+.access-roles button[aria-pressed="true"]:hover,
+.access-screen .language-switch button[aria-pressed="true"]:hover,
+.access-menu .language-switch button[aria-pressed="true"]:hover {
+  background: #43216f;
+  color: #fff;
+}
+
+.access-card h2 {font-size:32px;line-height:1.2;letter-spacing:-.02em;}
+.access-card>p,.access-card label,.access-card input,.access-roles button,.access-primary {font-size:16px;line-height:1.6;}
+.access-card label small,.access-preview-note {font-size:14px!important;line-height:1.4!important;color:#6b557c!important;}
+.access-card {padding:32px;box-shadow:0 4px 16px rgb(0 0 0 / .1);}
+.access-card input {height:48px;}
+
+.access-screen .access-intro h1,.access-screen .teacher-heading h1 {font-size:32px;line-height:1.2;letter-spacing:-.02em;}
+.access-kicker {font-size:14px;line-height:1.4;letter-spacing:.08em;}
+
+.access-roles button {color:#675475;}
+.access-roles button[aria-pressed="true"]{color:#fff;}
+.access-menu>section{box-shadow:0 20px 40px rgb(0 0 0 / .16);}

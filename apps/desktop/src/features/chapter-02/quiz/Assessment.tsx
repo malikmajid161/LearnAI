@@ -1,0 +1,305 @@
+import { useEffect, useRef, useState } from "react";
+import { type Language, ui, conceptLabel } from "../content";
+import { selectTasks, scoreTasks, taskPoints } from "./tasks";
+import { TaskInput } from "./TaskInput";
+import {
+  readProgress,
+  recordAttempt,
+  readDraft,
+  saveDraft,
+  clearDraft,
+  type Attempt,
+} from "../progress/store";
+const limit = 25 * 60;
+export function Assessment({
+  scope,
+  lang,
+  onBack,
+}: {
+  scope: string;
+  lang: Language;
+  onBack: () => void;
+}) {
+  const [restored] = useState(() => readDraft(scope));
+  const [history, setHistory] = useState(() =>
+      readProgress().attempts.filter((a) => a.scope === scope),
+    ),
+    [started, setStarted] = useState(!!restored),
+    [index, setIndex] = useState(restored?.index ?? 0),
+    [answers, setAnswers] = useState<Record<string, string[]>>(
+      restored?.answers ?? {},
+    ),
+    [remaining, setRemaining] = useState(limit),
+    [result, setResult] = useState<Attempt | null>(null),
+    [error, setError] = useState("");
+  const number = history.length + 1,
+    completion = scope === "chapter" && number >= 4,
+    selected = selectTasks(scope, number),
+    began = useRef(restored?.began ?? Date.now()),
+    submitted = useRef(false),
+    id = useRef(restored?.id ?? crypto.randomUUID());
+  const current = selected[index],
+    ready = selected.every(
+      (q) =>
+        answers[q.id]?.length === q.answer.length &&
+        answers[q.id].every(Boolean),
+    );
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("learnai:assessment-status", {
+        detail: started && !result,
+      }),
+    );
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("learnai:assessment-status", { detail: false }),
+      );
+    };
+  }, [started, result]);
+  useEffect(() => {
+    if (
+      started &&
+      !result &&
+      !saveDraft({
+        id: id.current,
+        scope,
+        began: began.current,
+        index,
+        answers,
+      })
+    )
+      setError(ui("storageError", lang));
+  }, [started, result, scope, index, answers, lang]);
+  function finish(expired = false) {
+    if (submitted.current) return;
+    if (!expired && !ready) {
+      setError(ui("answerFirst", lang));
+      return;
+    }
+    submitted.current = true;
+    const score = scoreTasks(selected, answers),
+      a: Attempt = {
+        ...score,
+        id: id.current,
+        scope,
+        startedAt: new Date(began.current).toISOString(),
+        submittedAt: new Date().toISOString(),
+        seconds: Math.min(
+          limit,
+          Math.round((Date.now() - began.current) / 1000),
+        ),
+        awarded: completion && ready ? Math.max(0.7, score.raw) : score.raw,
+        completion: completion && ready,
+        answers,
+      };
+    if (!recordAttempt(a)) setError(ui("storageError", lang));
+    clearDraft(scope);
+    setResult(a);
+  }
+  const finishRef = useRef(finish);
+  useEffect(() => {
+    finishRef.current = finish;
+  });
+  useEffect(() => {
+    if (!started || result) return;
+    const timer = window.setInterval(() => {
+      const left = Math.max(
+        0,
+        limit - Math.floor((Date.now() - began.current) / 1000),
+      );
+      setRemaining(left);
+      if (left === 0 && !completion) finishRef.current(true);
+    }, 500);
+    return () => window.clearInterval(timer);
+  }, [started, result, completion]);
+  function start() {
+    submitted.current = false;
+    id.current = crypto.randomUUID();
+    began.current = Date.now();
+    setIndex(0);
+    setRemaining(limit);
+    setAnswers({});
+    setResult(null);
+    setError("");
+    setStarted(true);
+  }
+  function retry() {
+    setHistory(readProgress().attempts.filter((a) => a.scope === scope));
+    setStarted(false);
+    setResult(null);
+  }
+  if (result)
+    return (
+      <section className="c2-card c2-assessment">
+        <span className="eyebrow">{ui("result", lang)}</span>
+        <h2>
+          {result.awarded >= 0.7 ? ui("passed", lang) : ui("notyet", lang)}
+        </h2>
+        <div className="c2-metrics">
+          <article>
+            <span>{ui("marks", lang)}</span>
+            <strong>
+              {result.points}/{result.available} ·{" "}
+              {Math.round(result.raw * 100)}%
+            </strong>
+          </article>
+          <article>
+            <span>{ui("awarded", lang)}</span>
+            <strong>{Math.round(result.awarded * 100)}%</strong>
+          </article>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        <h3>{ui("revise", lang)}</h3>
+        {Object.entries(result.concepts)
+          .filter(([, v]) => v.correct < v.total)
+          .map(([k, v]) => (
+            <p key={k}>
+              {conceptLabel(k, lang)} · {v.correct}/{v.total}{" "}
+              <a
+                href={`#/lesson/${k === "data-types" || k === "representation" || k === "units" || k === "task-evidence" || k === "meaning" ? "2.1" : k === "label" || k === "feature" || k === "example" || k === "dataset" || k === "distance" || k === "coverage" || k === "test" || k === "roles" ? "2.2" : "2.3"}`}
+              >
+                {ui("continue", lang)} →
+              </a>
+            </p>
+          ))}
+        <details>
+          <summary>
+            {lang === "ur"
+              ? "جوابات اور وضاحتیں"
+              : "Review answers and explanations"}
+          </summary>
+          {selected.map((q) => (
+            <article className="c2-review" key={q.id}>
+              <h3>{q.stem[lang]}</h3>
+              <p>
+                {taskPoints(q, result.answers[q.id])}/{q.answer.length}
+              </p>
+              <p>{q.explanation[lang]}</p>
+              <p>
+                {q.answer
+                  .map((a) => q.options.find((o) => o.id === a)?.text[lang])
+                  .join(" · ")}
+              </p>
+            </article>
+          ))}
+        </details>
+        <div className="c2-toolbar">
+          <button onClick={onBack}>{ui("continue", lang)}</button>
+          {(scope !== "chapter" || number < 4) && (
+            <button className="primary" onClick={retry}>
+              {lang === "ur" ? "پوری جانچ دوبارہ" : "New full attempt"}
+            </button>
+          )}
+        </div>
+      </section>
+    );
+  if (!started && scope === "chapter" && history.length >= 4)
+    return (
+      <section className="c2-card">
+        <h2>{ui("result", lang)}</h2>
+        <p>
+          {ui("awarded", lang)}:{" "}
+          {Math.round(Math.max(...history.map((a) => a.awarded)) * 100)}%
+        </p>
+        <button onClick={onBack}>{ui("continue", lang)}</button>
+      </section>
+    );
+  if (!started)
+    return (
+      <section className="c2-card c2-assessment">
+        <span className="eyebrow">
+          {ui(scope === "chapter" ? "assessment" : "practice", lang)}
+        </span>
+        <h2>
+          {selected.length}{" "}
+          {lang === "ur"
+            ? "مختلف کام · آسان سے مشکل"
+            : "mixed tasks · Easy to Hard"}
+        </h2>
+        <p>{ui("timed", lang)}</p>
+        <p>
+          {ui("attempt", lang)} {number}
+          {scope === "chapter" && number <= 3 ? " / 3" : ""}
+        </p>
+        {completion && <p className="c2-insight">{ui("fourth", lang)}</p>}
+        <button className="primary" onClick={start}>
+          {ui("start", lang)} →
+        </button>
+        <h3>{ui("history", lang)}</h3>
+        {history.length ? (
+          history.map((a) => (
+            <p key={a.id}>
+              {new Date(a.submittedAt).toLocaleString(
+                lang === "ur" ? "ur-PK" : "en-GB",
+              )}{" "}
+              · {a.points}/{a.available} · {Math.round(a.raw * 100)}% ·{" "}
+              {a.seconds}s
+            </p>
+          ))
+        ) : (
+          <p>{ui("noResult", lang)}</p>
+        )}
+      </section>
+    );
+  return (
+    <section className="c2-card c2-assessment">
+      <header className="c2-assessment-head">
+        <div>
+          <span>
+            {ui("attempt", lang)} {number}
+          </span>
+          <h2>
+            {ui(current.difficulty as "easy", lang)} · {index + 1}/
+            {selected.length}
+          </h2>
+        </div>
+        <strong role="timer">
+          {ui("remaining", lang)} {Math.floor(remaining / 60)}:
+          {String(remaining % 60).padStart(2, "0")}
+        </strong>
+      </header>
+      <progress max={selected.length} value={index + 1} />
+      <h3 className="c2-question">{current.stem[lang]}</h3>
+      <TaskInput
+        task={current}
+        answer={answers[current.id]}
+        lang={lang}
+        onChange={(a) => {
+          setAnswers({ ...answers, [current.id]: a });
+          setError("");
+        }}
+      />
+      {error && <p role="alert">{error}</p>}
+      <div className="c2-toolbar">
+        <button disabled={index === 0} onClick={() => setIndex(index - 1)}>
+          {ui("previous", lang)}
+        </button>
+        {index < selected.length - 1 ? (
+          <button className="primary" onClick={() => setIndex(index + 1)}>
+            {ui("next", lang)} →
+          </button>
+        ) : (
+          <button className="primary" onClick={() => finish()}>
+            {ui("submit", lang)}
+          </button>
+        )}
+      </div>
+      <div className="c2-question-map">
+        {selected.map((q, i) => (
+          <button
+            key={q.id}
+            aria-current={i === index ? "step" : undefined}
+            aria-label={`${i + 1} ${answers[q.id]?.every(Boolean) ? ui("correct", lang) : ui("unanswered", lang)}`}
+            onClick={() => setIndex(i)}
+          >
+            {i + 1}
+            {answers[q.id]?.length === q.answer.length &&
+            answers[q.id].every(Boolean)
+              ? " ✓"
+              : ""}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

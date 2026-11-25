@@ -1,0 +1,250 @@
+{
+  "chapter": {
+    "en": "Chapter 2",
+    "ur": "باب ۲"
+  },
+  "title": {
+    "en": "Data: the fuel of AI",
+    "ur": "ڈیٹا: مصنوعی ذہانت کی بنیاد"
+  },
+  "home": {
+    "en": "Home",
+    "ur": "ہوم"
+  },
+  "learning": {
+    "en": "Learning",
+    "ur": "سیکھیں"
+  },
+  "activity": {
+    "en": "Activity",
+    "ur": "سرگرمی"
+  },
+  "quiz": {
+    "en": "Quiz",
+    "ur": "جانچ"
+  },
+  "open": {
+    "en": "Open lesson",
+    "ur": "سبق کھولیں"
+  },
+  "back": {
+    "en": "Back",
+    "ur": "واپس"
+  },
+  "next": {
+    "en": "Next",
+    "ur": "اگلا"
+  },
+  "previous": {
+    "en": "Previous",
+    "ur": "پچھلا"
+  },
+  "play": {
+    "en": "Play",
+    "ur": "چلائیں"
+  },
+  "pause": {
+    "en": "Pause",
+    "ur": "روکیں"
+  },
+  "sound": {
+    "en": "Sound on",
+    "ur": "آواز جاری"
+  },
+  "mute": {
+    "en": "Sound off",
+    "ur": "آواز بند"
+  },
+  "speed": {
+    "en": "Speed",
+    "ur": "رفتار"
+  },
+  "timeline": {
+    "en": "Lesson timeline",
+    "ur": "سبق کی ٹائم لائن"
+  },
+  "sections": {
+    "en": "In this lesson",
+    "ur": "اس سبق میں"
+  },
+  "whatif": {
+    "en": "What if you change the evidence?",
+    "ur": "اگر معلومات بدلیں تو؟"
+  },
+  "try": {
+    "en": "Try a change",
+    "ur": "تبدیلی آزمائیں"
+  },
+  "close": {
+    "en": "Close experiment",
+    "ur": "تجربہ بند کریں"
+  },
+  "reset": {
+    "en": "Reset",
+    "ur": "دوبارہ شروع"
+  },
+  "check": {
+    "en": "Check my work",
+    "ur": "میرا کام جانچیں"
+  },
+  "submit": {
+    "en": "Submit full attempt",
+    "ur": "پوری جانچ جمع کریں"
+  },
+  "start": {
+    "en": "Start assessment",
+    "ur": "جانچ شروع کریں"
+  },
+  "continue": {
+    "en": "Continue learning",
+    "ur": "سیکھنا جاری رکھیں"
+  },
+  "correct": {
+    "en": "Correct",
+    "ur": "درست"
+  },
+  "revise": {
+    "en": "Concepts to revise",
+    "ur": "دہرانے کے تصورات"
+  },
+  "history": {
+    "en": "Attempt history",
+    "ur": "کوششوں کا ریکارڈ"
+  },
+  "result": {
+    "en": "Your result",
+    "ur": "آپ کا نتیجہ"
+  },
+  "marks": {
+    "en": "Raw marks",
+    "ur": "حاصل شدہ نمبر"
+  },
+  "awarded": {
+    "en": "Awarded result",
+    "ur": "درج شدہ نتیجہ"
+  },
+  "remaining": {
+    "en": "Time remaining",
+    "ur": "باقی وقت"
+  },
+  "unanswered": {
+    "en": "Unanswered",
+    "ur": "بغیر جواب"
+  },
+  "attempt": {
+    "en": "Attempt",
+    "ur": "کوشش"
+  },
+  "practice": {
+    "en": "Lesson practice",
+    "ur": "سبق کی مشق"
+  },
+  "assessment": {
+    "en": "Chapter assessment",
+    "ur": "باب کی جانچ"
+  },
+  "ready": {
+    "en": "Ready to explore",
+    "ur": "سیکھنے کے لیے تیار"
+  },
+  "transcript": {
+    "en": "Full lesson transcript",
+    "ur": "مکمل سبق کا متن"
+  },
+  "notes": {
+    "en": "Lesson notes",
+    "ur": "سبق کے نوٹس"
+  },
+  "finished": {
+    "en": "Lesson complete. Explore the activity or continue to the next lesson.",
+    "ur": "سبق مکمل ہوا۔ سرگرمی آزمائیں یا اگلا سبق کھولیں۔"
+  },
+  "voiceUnavailable": {
+    "en": "Urdu captions are available; recorded Urdu narration is not included yet.",
+    "ur": "اردو متن موجود ہے۔ اردو کی ریکارڈ شدہ آواز ابھی شامل نہیں۔"
+  },
+  "audioError": {
+    "en": "Audio could not start. Play again or use the captions.",
+    "ur": "آواز نہیں چل سکی۔ دوبارہ چلائیں یا متن پڑھیں۔"
+  },
+  "choose": {
+    "en": "Choose an answer",
+    "ur": "جواب چنیں"
+  },
+  "easy": {
+    "en": "Easy",
+    "ur": "آسان"
+  },
+  "medium": {
+    "en": "Medium",
+    "ur": "درمیانہ"
+  },
+  "hard": {
+    "en": "Hard",
+    "ur": "مشکل"
+  },
+  "passed": {
+    "en": "Passed",
+    "ur": "کامیاب"
+  },
+  "notyet": {
+    "en": "Revise the concepts below before your next full attempt.",
+    "ur": "اگلی پوری کوشش سے پہلے درج ذیل تصورات دہرائیں۔"
+  },
+  "fourth": {
+    "en": "Guided completion: finish every task. Your raw score stays visible; completion awards 70%.",
+    "ur": "رہنمائی کے ساتھ تکمیل: ہر کام مکمل کریں۔ اصل نمبر محفوظ رہیں گے؛ تکمیل پر ۷۰ فیصد درج ہوں گے۔"
+  },
+  "timed": {
+    "en": "25 minutes. Submit once at the end; answers can be changed before submission. Retry the whole assessment, not individual questions.",
+    "ur": "۲۵ منٹ۔ آخر میں ایک بار جمع کریں۔ جمع کرنے سے پہلے جواب بدل سکتے ہیں۔ دوبارہ کوشش پوری جانچ کی ہے۔"
+  },
+  "sortHelp": {
+    "en": "Drag a card onto a category, or choose its category with the select control.",
+    "ur": "کارڈ کو زمرے میں لے جائیں یا فہرست سے زمرہ چنیں۔"
+  },
+  "orderHelp": {
+    "en": "Put the actions in order. Drag to swap, or use Up and Down.",
+    "ur": "قدم ترتیب دیں۔ گھسیٹ کر بدلیں یا اوپر اور نیچے کے بٹن استعمال کریں۔"
+  },
+  "up": {
+    "en": "Up",
+    "ur": "اوپر"
+  },
+  "down": {
+    "en": "Down",
+    "ur": "نیچے"
+  },
+  "answerFirst": {
+    "en": "Answer every task before submitting.",
+    "ur": "جمع کرنے سے پہلے ہر کام کا جواب دیں۔"
+  },
+  "latest": {
+    "en": "Latest result",
+    "ur": "آخری نتیجہ"
+  },
+  "noResult": {
+    "en": "No attempts yet",
+    "ur": "ابھی کوئی کوشش نہیں"
+  },
+  "overview": {
+    "en": "Explore three connected lessons, then apply your reasoning in the chapter assessment.",
+    "ur": "تین مربوط اسباق سیکھیں، پھر باب کی جانچ میں اپنی سمجھ آزمائیں۔"
+  },
+  "completeActivity": {
+    "en": "Apply it independently",
+    "ur": "خود آزمائیں"
+  },
+  "activityIntro": {
+    "en": "Choose suitable evidence, inspect the result and explain what changed.",
+    "ur": "مناسب معلومات چنیں، نتیجہ دیکھیں اور تبدیلی سمجھائیں۔"
+  },
+  "saved": {
+    "en": "Saved on this device for the current student.",
+    "ur": "اس آلے پر موجودہ طالب علم کے لیے محفوظ ہے۔"
+  },
+  "storageError": {
+    "en": "Progress could not be saved. Keep this page open to retain the current result.",
+    "ur": "پیش رفت محفوظ نہیں ہو سکی۔ موجودہ نتیجہ برقرار رکھنے کے لیے صفحہ کھلا رکھیں۔"
+  }
+}

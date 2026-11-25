@@ -14,9 +14,9 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 |---|---|---|---|---|
 | 1.1 | What is AI? | built | builder:majid | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
 | 1.2 | AI vs Ordinary Software | built | builder:majid | PR #16; scene and lesson quiz; independent review pending |
-| 2.1 | Types of data | planned | none | |
-| 2.2 | Labels and datasets | planned | none | |
-| 2.3 | Data quality and bias | planned | none | |
+| 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 2.3 | Data quality and bias | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 3.1 | Learning from examples | planned | none | |
 | 3.2 | Training versus testing data | planned | none | |
 | 3.3 | Learning without labels | planned | none | |
@@ -46,9 +46,9 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 |---|---|---|---|---|
 | 1.1 | What is AI? | built | builder:majid | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
 | 1.2 | AI versus ordinary software | planned | none | |
-| 2.1 | Types of data | planned | none | |
-| 2.2 | Labels and datasets | planned | none | |
-| 2.3 | Data quality and bias | planned | none | |
+| 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 2.3 | Data quality and bias | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 3.1 | Learning from examples | planned | none | |
 | 3.2 | Training versus testing data | planned | none | |
 | 3.3 | Learning without labels | planned | none | |
