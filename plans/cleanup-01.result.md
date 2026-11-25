@@ -22,3 +22,11 @@ In progress. Local Rust/MSVC prerequisites are absent; preserve Tauri as selecte
 
 ## Locked baseline update
 Owner locked docs/requirements/LearnAI-SRDS.pdf on 26 November 2026. Follow that exact baseline for subsequent work; preserve the document. Initial existing-code deviations are tracked in docs/srs-implementation-gaps.md. No prior prototype behaviour is treated as a requirement exception.
+
+## Native packaging preparation
+- Added Tauri CLI 2.12.6, pinned Rust crate declarations, native main window, per-user NSIS setup and offline WebView2 mode.
+- Added make run-desktop/build-desktop, Python jobs and run-desktop.bat; Windows CI uploads the setup EXE as a PR artifact.
+- `tauri info`: WebView2 detected; rustc, cargo, rustup and Visual Studio C++ Build Tools absent locally. Native compilation is delegated to Windows CI, not claimed locally.
+- Root workspace tools/lockfile changes are limited to packaging requested by the owner. No backend/access/sync feature change.
+- Desktop web/module regression verification is running. Installer compilation and installation are separate checks.
+- Question posted: contracts/stubs/ has no implemented stubs. Shared activity handoff must wait for Planner-supplied contracts rather than inventing an interface or editing the forbidden folder.
