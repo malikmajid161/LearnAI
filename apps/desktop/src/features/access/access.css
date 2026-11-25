@@ -1,3 +1,4 @@
+/* Access implementation. Owner: Majid. */
 @font-face {
   font-family: "LearnAI Urdu";
   src: url("../../assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
@@ -29,7 +30,7 @@
   display: flex;
   gap: 4px;
   border: 1px solid #d8cfea;
-  border-radius:16px;
+  border-radius: 16px;
   padding: 4px;
   background: #ece5f4;
 }
@@ -40,7 +41,7 @@
 }
 .access-screen .language-switch button {
   border: 0;
-  border-radius:16px;
+  border-radius: 16px;
   padding: 8px 16px;
   font-size: 14px;
   color: #6b5a78;
@@ -95,7 +96,7 @@
   padding: 8px 16px;
   border: 1px solid #d9cce6;
   background: #e9e1f2;
-  border-radius:16px;
+  border-radius: 16px;
 }
 .access-journey i {
   font-style: normal;
@@ -104,9 +105,9 @@
 .access-card {
   background: #faf8fd;
   border: 1px solid #d7c9e7;
-  border-radius:16px;
+  border-radius: 16px;
   padding: 32px;
-  box-shadow:0 4px 16px rgb(0 0 0 / .1);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
 }
 .access-card h2 {
   font-size: 32px;
@@ -126,13 +127,13 @@
   padding: 4px;
   background: #ede6f5;
   border: 1px solid #e1d6eb;
-  border-radius:16px;
+  border-radius: 16px;
   margin: 24px 0;
 }
 .access-roles button {
   padding: 8px;
   border: 0;
-  border-radius:16px;
+  border-radius: 16px;
   background: transparent;
   color: #80688e;
   font-size: 14px;
@@ -142,7 +143,7 @@
 .access-roles button[aria-pressed="true"] {
   background: #56318f;
   color: #fff;
-  box-shadow:0 4px 16px rgb(0 0 0 / .1);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
 }
 .access-card form {
   display: grid;
@@ -162,7 +163,7 @@
   width: 100%;
   padding: 8px 16px;
   border: 1px solid #cebadf;
-  border-radius:16px;
+  border-radius: 16px;
   background: #fff;
   color: #291b3e;
   font: inherit;
@@ -183,7 +184,7 @@
   min-height: 48px;
   padding: 16px 16px;
   border: 1px solid #56318f;
-  border-radius:16px;
+  border-radius: 16px;
   background: #56318f;
   color: #fff;
   font-size: 14px;
@@ -207,7 +208,7 @@
 .access-teacher-note {
   padding: 16px;
   background: #eee7f6;
-  border-radius:16px;
+  border-radius: 16px;
   color: #796284;
   font-size: 14px;
   line-height: 1.75;
@@ -216,7 +217,7 @@
   color: #8e3458;
   background: #f8e6ed;
   border: 1px solid #ecc5d2;
-  border-radius:16px;
+  border-radius: 16px;
   padding: 8px;
   font-size: 14px;
   line-height: 1.6;
@@ -278,7 +279,7 @@
   padding: 16px;
   background: #eee7f6;
   border: 1px solid #e0d3ec;
-  border-radius:16px;
+  border-radius: 16px;
   font-size: 14px;
 }
 .teacher-students span {
@@ -288,7 +289,7 @@
 .teacher-screen > header > div > button {
   padding: 8px 16px;
   border: 1px solid #d8cfea;
-  border-radius:16px;
+  border-radius: 16px;
   background: #eee7f6;
   color: #5f3d7d;
   font-size: 14px;
@@ -304,7 +305,7 @@
   height: 48px;
   background: #d9c9eb;
   border: 1px solid #c9b1dd;
-  border-radius:16px;
+  border-radius: 16px;
   color: #5b387a;
   font-weight: 700 !important;
   font-size: 16px !important;
@@ -316,8 +317,8 @@
   width: 250px;
   background: #faf8fd;
   border: 1px solid #d5c5e3;
-  border-radius:16px;
-  box-shadow:0 4px 16px rgb(0 0 0 / .1);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
   padding: 16px;
   display: grid;
   gap: 8px;
@@ -337,7 +338,7 @@
   background: #eee7f6;
   color: #5d3b7b;
   border: 1px solid #d8cfea;
-  border-radius:16px;
+  border-radius: 16px;
   text-align: start;
 }
 .access-menu .language-switch {
@@ -345,14 +346,14 @@
   gap: 4px;
   padding: 4px;
   border: 1px solid #d8cfea;
-  border-radius:16px;
+  border-radius: 16px;
   background: #ede6f5;
 }
 .access-menu .language-switch button {
   font-size: 14px;
   padding: 8px 8px;
   border: 0;
-  border-radius:16px;
+  border-radius: 16px;
   background: transparent;
   color: #776185;
 }
@@ -455,7 +456,7 @@ html[dir="rtl"] .course-hero {
   .access-avatar {
     width: 48px;
     height: 42px;
-    border-radius:16px;
+    border-radius: 16px;
   }
   .access-menu {
     right: 7px;
@@ -512,15 +513,51 @@ html[dir="rtl"] .course-hero {
   color: #fff;
 }
 
-.access-card h2 {font-size:32px;line-height:1.2;letter-spacing:-.02em;}
-.access-card>p,.access-card label,.access-card input,.access-roles button,.access-primary {font-size:16px;line-height:1.6;}
-.access-card label small,.access-preview-note {font-size:14px!important;line-height:1.4!important;color:#6b557c!important;}
-.access-card {padding:32px;box-shadow:0 4px 16px rgb(0 0 0 / .1);}
-.access-card input {height:48px;}
+.access-card h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.access-card > p,
+.access-card label,
+.access-card input,
+.access-roles button,
+.access-primary {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.access-card label small,
+.access-preview-note {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  color: #6b557c !important;
+}
+.access-card {
+  padding: 32px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
+}
+.access-card input {
+  height: 48px;
+}
 
-.access-screen .access-intro h1,.access-screen .teacher-heading h1 {font-size:32px;line-height:1.2;letter-spacing:-.02em;}
-.access-kicker {font-size:14px;line-height:1.4;letter-spacing:.08em;}
+.access-screen .access-intro h1,
+.access-screen .teacher-heading h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.access-kicker {
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
 
-.access-roles button {color:#675475;}
-.access-roles button[aria-pressed="true"]{color:#fff;}
-.access-menu>section{box-shadow:0 20px 40px rgb(0 0 0 / .16);}
+.access-roles button {
+  color: #675475;
+}
+.access-roles button[aria-pressed="true"] {
+  color: #fff;
+}
+.access-menu > section {
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.16);
+}

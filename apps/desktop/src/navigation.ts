@@ -1,3 +1,4 @@
+// Navigation implementation. Owner: Majid.
 export type Page =
   | "chapter-two"
   | "lesson-two"
@@ -6,6 +7,7 @@ export type Page =
   | "lesson"
   | "activity"
   | "quiz";
+/** Page Hash at this module boundary. */
 export function pageHash(page: Page): string {
   return {
     "lesson-two": "#/lesson/1.2",
@@ -17,6 +19,7 @@ export function pageHash(page: Page): string {
     quiz: "#/chapter/1/quiz",
   }[page];
 }
+/** Read Page at this module boundary. */
 export function readPage(hash: string): Page {
   if (
     /^#\/(?:chapter\/2(?:\/quiz)?|lesson\/2\.[123](?:\/(?:activity|quiz))?)$/.test(

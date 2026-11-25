@@ -1,3 +1,4 @@
+// Scene icon implementation. Owner: Majid.
 export function SceneIcon({
   name,
 }: {

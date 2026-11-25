@@ -1,3 +1,4 @@
+// Preserves this module public exports and scaffold entry point. Owner: Majid.
 import constants from "../../../contracts/constants.json";
 export interface Question {
   id: string;
@@ -30,6 +31,7 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
   }
   return result;
 }
+/** Create Attempt at this module boundary. */
 export function createAttempt(
   bank: QuizBank,
   seed: number,
@@ -50,6 +52,7 @@ export function createAttempt(
     })),
   };
 }
+/** Answer Question at this module boundary. */
 export function answerQuestion(
   attempt: Attempt,
   id: string,
@@ -63,6 +66,7 @@ export function answerQuestion(
     return attempt;
   return { ...attempt, answers: { ...attempt.answers, [id]: option } };
 }
+/** Grade Attempt at this module boundary. */
 export function gradeAttempt(attempt: Attempt) {
   const total = attempt.questions.length;
   const answered = attempt.questions.filter((q) =>
@@ -82,6 +86,7 @@ export function gradeAttempt(attempt: Attempt) {
       correct * 100 >= total * (constants.PASS_THRESHOLD * 100),
   };
 }
+/** Submit Attempt at this module boundary. */
 export function submitAttempt(
   attempt: Attempt,
   scope: "lesson" | "chapter" = "chapter",

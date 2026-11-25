@@ -1,3 +1,4 @@
+// Renders the focused Chapter 2 guided visual from current evidence. Owner: Majid.
 import { SceneIcon } from "./SceneIcon";
 import { type Language } from "../content";
 import {
@@ -13,6 +14,7 @@ import {
   inspect,
   type Sample,
 } from "../data/models";
+/** Container Picture at this module boundary. */
 export function ContainerPicture({ item }: { item: Sample }) {
   const width = 24 + (item.x ?? 2) * 4,
     height = 34 + (item.y ?? 2) * 6,
@@ -39,6 +41,7 @@ export function ContainerPicture({ item }: { item: Sample }) {
     </svg>
   );
 }
+/** Scene at this module boundary. */
 export function Scene({
   lesson,
   view,

@@ -1,3 +1,4 @@
+// Guidance panel implementation. Owner: Majid.
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { useEffect, useRef, useState } from "react";
 import { retrieveGuidance } from "@learnai/progress/guidance";
@@ -15,6 +16,7 @@ type Turn = {
   reply: Reply;
   expanded: boolean;
 };
+/** Question Language at this module boundary. */
 function questionLanguage(value: string): "en" | "ur" {
   return /\b(kya|kia|kaise|kesay|kyun|hai|hain|samjhao|samajh|mujhe|batao|seekhta|seekhte|ka|ki|ke)\b/i.test(
     value,
@@ -22,6 +24,7 @@ function questionLanguage(value: string): "en" | "ur" {
     ? "ur"
     : "en";
 }
+/** Guidance Panel at this module boundary. */
 export function GuidancePanel() {
   const { language } = useInterfaceLanguage();
   const ur = language === "ur";

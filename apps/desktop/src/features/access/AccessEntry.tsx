@@ -1,3 +1,4 @@
+// Access entry implementation. Owner: Majid.
 import { useState } from "react";
 import { BrandLogo } from "../../BrandLogo";
 import {
@@ -13,6 +14,7 @@ import {
   type AccessSession,
 } from "./preview-access";
 import "./access.css";
+/** Access Entry at this module boundary. */
 export function AccessEntry({
   onEnter,
 }: {
@@ -188,6 +190,7 @@ export function AccessEntry({
     </div>
   );
 }
+/** Teacher Home at this module boundary. */
 export function TeacherHome({
   session,
   onCourse,
@@ -317,6 +320,7 @@ export function TeacherHome({
     </div>
   );
 }
+/** Access Menu at this module boundary. */
 export function AccessMenu({
   session,
   onLeave,

@@ -1,3 +1,4 @@
+// Coordinates the existing Chapter 1 practice mission state. Owner: Majid.
 import {
   act,
   predict,
@@ -103,6 +104,7 @@ const baseline = () =>
   teachingPictures
     .filter((p) => p.id !== "compact-example")
     .map(({ id, features, label }): Example => ({ id, features, label }));
+/** Create Practice at this module boundary. */
 export function createPractice(
   mission = 0,
   completed: number[] = [],
@@ -137,12 +139,14 @@ export function createPractice(
     coverage: 0,
   };
 }
+/** Current Trials at this module boundary. */
 export function currentTrials(state: Practice) {
   const trials = new Map<string, Trial>();
   for (const trial of state.trials)
     if (trial.version === state.version) trials.set(trial.object, trial);
   return [...trials.values()];
 }
+/** Round Score at this module boundary. */
 export function roundScore(state: Practice): Round {
   const trials = currentTrials(state);
   return {
@@ -152,6 +156,7 @@ export function roundScore(state: Practice): Round {
     total: trials.length,
   };
 }
+/** Can Edit at this module boundary. */
 export function canEdit(state: Practice) {
   return (
     state.mission === 0 ||
@@ -171,6 +176,7 @@ export type PracticeAction =
   | { type: "coverage-restore" }
   | { type: "mission"; number: number }
   | { type: "restart" };
+/** Practice Action at this module boundary. */
 export function practiceAction(
   previous: Practice,
   action: PracticeAction,

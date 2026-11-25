@@ -1,3 +1,4 @@
+// Explore implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
 import { Mouth } from "@learnai/stage/mouth";
@@ -17,6 +18,7 @@ import {
   type PracticeAction,
   type Practice,
 } from "./practice";
+/** Picture Art at this module boundary. */
 function PictureArt({ art }: { art: string }) {
   return (
     <svg viewBox="-45 -38 90 76" aria-hidden="true">
@@ -25,6 +27,7 @@ function PictureArt({ art }: { art: string }) {
   );
 }
 
+/** Explore at this module boundary. */
 export function Explore({
   runtime,
   initialPractice,
@@ -416,7 +419,10 @@ export function Explore({
           </section>
         </div>
         <aside className="challenge-sidebar">
-          <LiveEvidence model={session.model} lang={runtime.player.getState().lang} />
+          <LiveEvidence
+            model={session.model}
+            lang={runtime.player.getState().lang}
+          />
           <section className="mission-goals">
             <span className="eyebrow">{t("challenge.goals")}</span>
             {criteria.map((c) => (

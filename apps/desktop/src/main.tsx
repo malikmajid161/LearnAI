@@ -1,3 +1,4 @@
+// Starts the application entry point. Owner: Majid.
 import { InterfaceProvider } from "./InterfaceLanguage";
 import { createRoot } from "react-dom/client";
 import { AppEntry } from "./AppEntry";

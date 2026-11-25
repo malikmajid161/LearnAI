@@ -1,3 +1,4 @@
+// Renders editable evidence controls and computed results. Owner: Majid.
 import { useState } from "react";
 import { type Language, ui } from "../content";
 import {
@@ -13,6 +14,7 @@ import {
   gardenTest,
   type Sample,
 } from "../data/models";
+/** Evidence Lab at this module boundary. */
 export function EvidenceLab({
   lesson,
   lang,

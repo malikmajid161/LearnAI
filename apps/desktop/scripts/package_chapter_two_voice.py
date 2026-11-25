@@ -1,4 +1,6 @@
-"""Validate Chapter 2 narration assets and update measured durations."""
+"""Validate Chapter 2 narration assets and update measured durations.
+
+Owner: Majid."""
 import json
 import wave
 from pathlib import Path

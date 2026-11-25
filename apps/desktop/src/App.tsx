@@ -1,3 +1,4 @@
+// Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
 import {
   LessonSections,
@@ -34,6 +35,7 @@ import {
 } from "./features/chapter-01/quiz/preview-results";
 import { readPage, pageHash, type Page } from "./navigation";
 import { EverydayControls } from "./features/chapter-01/visual-learning/EverydayBoard";
+/** App at this module boundary. */
 export function App() {
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [quizSummary, setQuizSummary] = useState(readPreviewResults);

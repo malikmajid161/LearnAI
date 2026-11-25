@@ -1,3 +1,4 @@
+// Computes Chapter 2 evidence statistics and nearest-example predictions. Owner: Majid.
 export interface Sample {
   id: string;
   x: number | null;
@@ -31,6 +32,7 @@ export const gardenTest: Sample[] = [
   { id: "t3", x: 8.5, y: 8.5, label: "healthy", group: "shade" },
   { id: "t4", x: 2.5, y: 8.5, label: "damaged", group: "shade" },
 ];
+/** Inspect at this module boundary. */
 export function inspect(rows: readonly Sample[]) {
   const seen = new Set<string>();
   let missing = 0,
@@ -63,6 +65,7 @@ export function inspect(rows: readonly Sample[]) {
     ),
   };
 }
+/** Predict at this module boundary. */
 export function predict(rows: readonly Sample[], x: number, y: number) {
   if (!Number.isFinite(x) || !Number.isFinite(y))
     return { label: "unknown", nearest: null, distance: null };
@@ -76,6 +79,7 @@ export function predict(rows: readonly Sample[], x: number, y: number) {
     ? { label: best.row.label, nearest: best.row.id, distance: best.distance }
     : { label: "unknown", nearest: null, distance: null };
 }
+/** Evaluate at this module boundary. */
 export function evaluate(rows: readonly Sample[], test: readonly Sample[]) {
   const valid = test.filter((r) => r.x !== null && r.y !== null);
   const predictions = valid.map((r) => ({
@@ -101,6 +105,7 @@ export function evaluate(rows: readonly Sample[], test: readonly Sample[]) {
     predictions,
   };
 }
+/** Quality Rows at this module boundary. */
 export function qualityRows(mode: string): Sample[] {
   const rows = (
     mode === "coverage" ? garden : garden.filter((r) => r.group === "sun")

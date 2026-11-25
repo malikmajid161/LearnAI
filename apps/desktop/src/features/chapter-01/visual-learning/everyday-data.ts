@@ -1,3 +1,4 @@
+// Everyday data implementation. Owner: Majid.
 export const sentences = [
   "Please bring the book",
   "I opened the book",

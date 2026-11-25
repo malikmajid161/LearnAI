@@ -1,3 +1,4 @@
+// Interface language implementation. Owner: Majid.
 import {
   createContext,
   useContext,
@@ -6,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 export type InterfaceLanguage = "en" | "ur";
+/** Read Language at this module boundary. */
 function readLanguage(): InterfaceLanguage {
   try {
     return localStorage.getItem("learnai.interface-language") === "ur"
@@ -21,6 +23,7 @@ const Context = createContext<{
   language: InterfaceLanguage;
   setLanguage: (value: InterfaceLanguage) => void;
 }>({ language: "en", setLanguage: () => {} });
+/** Interface Provider at this module boundary. */
 export function InterfaceProvider({ children }: { children: ReactNode }) {
   const [language, setState] = useState<InterfaceLanguage>(currentLanguage);
   const setLanguage = (value: InterfaceLanguage) => {
@@ -43,6 +46,7 @@ export function InterfaceProvider({ children }: { children: ReactNode }) {
   );
 }
 export const useInterfaceLanguage = () => useContext(Context);
+/** Interface Language Switch at this module boundary. */
 export function InterfaceLanguageSwitch() {
   const { language, setLanguage } = useInterfaceLanguage();
   return (

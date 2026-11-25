@@ -1,17 +1,92 @@
-.challenge-next-step,.test-instruction { padding:16px 18px; border:1px solid #d4c6e5; border-radius:12px; background:#eee7f6; color:#352348; line-height:1.65; }
-.test-instruction { margin:18px 0; font-size:15px; }
-.challenge-workspace [data-control="next-object"] { display:block; margin-top:14px; border-color:#765395; color:#4f2d72; }
-.challenge-workspace button:disabled { opacity:1; background:#e8e2ed; color:#665b6e; border-color:#d2c8db; cursor:not-allowed; }
-.challenge-footer { align-items:center; }
-.challenge-footer>div:first-child { max-width:540px; }
-.challenge-footer strong { line-height:1.65; }
-.live-evidence { border:1px solid #cbbadd; border-radius:16px; background:#f3edf8; padding:18px; margin-bottom:18px; }
-.live-evidence summary { font-weight:700; cursor:pointer; line-height:1.5; }
-.live-evidence p,.live-evidence small { line-height:1.65; }
-.live-evidence svg { display:block; width:100%; max-width:340px; margin:12px auto; overflow:visible; }
-.live-evidence dl { display:flex; gap:24px; flex-wrap:wrap; }
-.live-evidence dd { margin:4px 0; font-size:22px; font-weight:700; }
-.live-evidence dt { font-size:12px; color:#614b76; }
-.live-legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; }
-.usb-key { color:#643b94; font-weight:700; } .mouse-key { color:#247e78; font-weight:700; }
-.live-prediction { padding:12px; background:#e5dcef; border-radius:10px; }
+/* Activity implementation. Owner: Majid. */
+.challenge-next-step,
+.test-instruction {
+  padding: 16px 18px;
+  border: 1px solid #d4c6e5;
+  border-radius: 12px;
+  background: #eee7f6;
+  color: #352348;
+  line-height: 1.65;
+}
+.test-instruction {
+  margin: 18px 0;
+  font-size: 15px;
+}
+.challenge-workspace [data-control="next-object"] {
+  display: block;
+  margin-top: 14px;
+  border-color: #765395;
+  color: #4f2d72;
+}
+.challenge-workspace button:disabled {
+  opacity: 1;
+  background: #e8e2ed;
+  color: #665b6e;
+  border-color: #d2c8db;
+  cursor: not-allowed;
+}
+.challenge-footer {
+  align-items: center;
+}
+.challenge-footer > div:first-child {
+  max-width: 540px;
+}
+.challenge-footer strong {
+  line-height: 1.65;
+}
+.live-evidence {
+  border: 1px solid #cbbadd;
+  border-radius: 16px;
+  background: #f3edf8;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.live-evidence summary {
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.live-evidence p,
+.live-evidence small {
+  line-height: 1.65;
+}
+.live-evidence svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 12px auto;
+  overflow: visible;
+}
+.live-evidence dl {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.live-evidence dd {
+  margin: 4px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.live-evidence dt {
+  font-size: 12px;
+  color: #614b76;
+}
+.live-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+.usb-key {
+  color: #643b94;
+  font-weight: 700;
+}
+.mouse-key {
+  color: #247e78;
+  font-weight: 700;
+}
+.live-prediction {
+  padding: 12px;
+  background: #e5dcef;
+  border-radius: 10px;
+}

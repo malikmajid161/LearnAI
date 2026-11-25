@@ -1,12 +1,15 @@
+// Tasks implementation. Owner: Majid.
 import bank from "../../../../../../content/chapters/ch02_data_the_fuel_of_ai/quiz/tasks.json";
 export type Task = (typeof bank)[number];
 export const tasks = bank;
+/** Hash at this module boundary. */
 function hash(text: string) {
   let value = 2166136261;
   for (const char of text)
     value = Math.imul(value ^ char.charCodeAt(0), 16777619);
   return value >>> 0;
 }
+/** Select Tasks at this module boundary. */
 export function selectTasks(scope: string, attempt: number) {
   const pool =
     scope === "chapter" ? tasks : tasks.filter((q) => q.lesson === scope);
@@ -18,12 +21,14 @@ export function selectTasks(scope: string, attempt: number) {
     ordered.filter((q) => q.difficulty === d).slice(0, count),
   );
 }
+/** Task Points at this module boundary. */
 export function taskPoints(task: Task, answer: string[] = []) {
   return task.answer.reduce(
     (n, value, i) => n + (answer[i] === value ? 1 : 0),
     0,
   );
 }
+/** Score Tasks at this module boundary. */
 export function scoreTasks(
   selected: Task[],
   answers: Record<string, string[]>,

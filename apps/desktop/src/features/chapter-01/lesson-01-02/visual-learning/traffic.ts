@@ -1,3 +1,4 @@
+// Traffic implementation. Owner: Majid.
 export type Demand = "quiet" | "busy";
 export type Car = { id: number; road: 0 | 1; position: number };
 export type TrafficState = {
@@ -28,6 +29,7 @@ export const trainingImages = [
   { positions: [40, 33, 26, 19, 12], label: "busy" as Demand },
   { positions: [40, 33, 26, 19, 12, 5], label: "busy" as Demand },
 ];
+/** Train Camera at this module boundary. */
 export function trainCamera(swapped = false) {
   const means = { quiet: 0, busy: 0 },
     counts = { quiet: 0, busy: 0 };
@@ -47,6 +49,7 @@ export function trainCamera(swapped = false) {
   means.busy /= counts.busy;
   return means;
 }
+/** Predict Camera at this module boundary. */
 export function predictCamera(
   pixels: readonly number[],
   means = trainCamera(),

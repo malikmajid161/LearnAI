@@ -1,4 +1,6 @@
-"""Training service bootstrap. Model endpoints are added by later specs."""
+"""Training service bootstrap. Model endpoints are added by later specs.
+
+Owner: Majid."""
 
 from fastapi import FastAPI
 

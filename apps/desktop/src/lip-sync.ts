@@ -1,3 +1,4 @@
+// Lip sync implementation. Owner: Majid.
 import type { MouthPose } from "@learnai/stage/mouth";
 export interface MouthCue {
   at_ms: number;
@@ -13,6 +14,7 @@ export function poseForViseme(id: number): MouthPose {
   if ([4, 6, 14, 15, 19].includes(id)) return "wide";
   return "open";
 }
+/** Mouth At at this module boundary. */
 export function mouthAt(
   cues: readonly MouthCue[],
   elapsedMs: number,

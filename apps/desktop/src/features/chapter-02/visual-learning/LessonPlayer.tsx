@@ -1,3 +1,4 @@
+// Coordinates Chapter 2 narration, captions, seeking and understanding checks. Owner: Majid.
 import { Scene } from "./Scene";
 import romanCaptions from "../../../../../../content/chapters/ch02_data_the_fuel_of_ai/captions.roman.json";
 import {
@@ -17,6 +18,7 @@ const audioFiles = import.meta.glob(
 ) as Record<string, string>;
 const time = (n: number) =>
   `${Math.floor(n / 60000)}:${String(Math.floor(n / 1000) % 60).padStart(2, "0")}`;
+/** Lesson Player at this module boundary. */
 export function LessonPlayer({
   lesson,
   lang,

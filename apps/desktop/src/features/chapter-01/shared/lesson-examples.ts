@@ -1,3 +1,4 @@
+// Lesson examples implementation. Owner: Majid.
 import type { Example } from "@learnai/widgets-sim/recognizer";
 export const trainingExamples: Example[] = [
   { id: "metal", features: [0.88, 0.94], label: "usb" },

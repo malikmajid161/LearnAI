@@ -1,9 +1,11 @@
+// Activity implementation. Owner: Majid.
 import { useState } from "react";
 import { type Language, ui } from "../content";
 import { tasks, taskPoints } from "../quiz/tasks";
 import { TaskInput } from "../quiz/TaskInput";
 import { EvidenceLab } from "../visual-learning/DataVisual";
 import { markActivity } from "../progress/store";
+/** Activity at this module boundary. */
 export function Activity({ lesson, lang }: { lesson: number; lang: Language }) {
   const chosen = tasks.filter(
     (q) => q.lesson === `2.${lesson}` && ["sort", "order"].includes(q.kind),

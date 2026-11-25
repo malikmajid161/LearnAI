@@ -1,3 +1,4 @@
+// Maintains the existing module state and persistence boundary. Owner: Majid.
 import { readAccessSession } from "../../access/preview-access";
 export interface Attempt {
   id: string;
@@ -23,10 +24,12 @@ const blank = (): ChapterProgress => ({
   sections: {},
   activities: {},
 });
+/** Progress Key at this module boundary. */
 export function progressKey() {
   const s = readAccessSession();
   return `learnai.chapter2.${s?.classId ?? "local"}.${s?.id ?? "guest"}.v1`;
 }
+/** Read Progress at this module boundary. */
 export function readProgress(): ChapterProgress {
   try {
     const p = JSON.parse(localStorage.getItem(progressKey()) ?? "null");
@@ -37,6 +40,7 @@ export function readProgress(): ChapterProgress {
     return blank();
   }
 }
+/** Save Progress at this module boundary. */
 export function saveProgress(p: ChapterProgress) {
   try {
     localStorage.setItem(progressKey(), JSON.stringify(p));
@@ -46,21 +50,25 @@ export function saveProgress(p: ChapterProgress) {
     return false;
   }
 }
+/** Record Attempt at this module boundary. */
 export function recordAttempt(a: Attempt) {
   const p = readProgress();
   if (!p.attempts.some((x) => x.id === a.id)) p.attempts.push(a);
   return saveProgress(p);
 }
+/** Mark Section at this module boundary. */
 export function markSection(lesson: string, index: number) {
   const p = readProgress();
   p.sections[lesson] = [...new Set([...(p.sections[lesson] ?? []), index])];
   return saveProgress(p);
 }
+/** Mark Activity at this module boundary. */
 export function markActivity(lesson: string) {
   const p = readProgress();
   p.activities[lesson] = true;
   return saveProgress(p);
 }
+/** Chapter Passed at this module boundary. */
 export function chapterPassed(p = readProgress()) {
   return p.attempts.some((a) => a.scope === "chapter" && a.awarded >= 0.7);
 }
@@ -72,6 +80,7 @@ export interface AssessmentDraft {
   index: number;
   answers: Record<string, string[]>;
 }
+/** Read Draft at this module boundary. */
 export function readDraft(scope: string): AssessmentDraft | null {
   try {
     const d = JSON.parse(
@@ -84,6 +93,7 @@ export function readDraft(scope: string): AssessmentDraft | null {
     return null;
   }
 }
+/** Save Draft at this module boundary. */
 export function saveDraft(d: AssessmentDraft) {
   try {
     localStorage.setItem(
@@ -95,6 +105,7 @@ export function saveDraft(d: AssessmentDraft) {
     return false;
   }
 }
+/** Clear Draft at this module boundary. */
 export function clearDraft(scope: string) {
   try {
     localStorage.removeItem(progressKey() + ".draft." + scope);

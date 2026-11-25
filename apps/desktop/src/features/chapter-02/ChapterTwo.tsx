@@ -1,3 +1,4 @@
+// Chapter two implementation. Owner: Majid.
 import { SceneIcon } from "./visual-learning/SceneIcon";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "../../BrandLogo";
@@ -11,6 +12,7 @@ import { Assessment } from "./quiz/Assessment";
 import { Activity } from "./activity/Activity";
 import { readProgress } from "./progress/store";
 import "./chapter.css";
+/** Chapter Two at this module boundary. */
 export function ChapterTwo() {
   const { language: lang } = useInterfaceLanguage(),
     [hash, setHash] = useState(window.location.hash),

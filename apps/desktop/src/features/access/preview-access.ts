@@ -1,3 +1,4 @@
+// Preview access implementation. Owner: Majid.
 export type AccessRole = "student" | "teacher";
 export interface LocalClass {
   id: string;
@@ -20,6 +21,7 @@ export interface LocalStudent {
 const classKey = "learnai.preview.class.v1",
   studentsKey = "learnai.preview.students.v1",
   sessionKey = "learnai.preview.access.v1";
+/** Read Class at this module boundary. */
 export function readClass(): LocalClass {
   try {
     const c = JSON.parse(localStorage.getItem(classKey) ?? "null");
@@ -41,9 +43,11 @@ export function readClass(): LocalClass {
     teacher: "Teacher",
   };
 }
+/** Save Class at this module boundary. */
 export function saveClass(value: LocalClass) {
   localStorage.setItem(classKey, JSON.stringify(value));
 }
+/** Read Students at this module boundary. */
 export function readStudents(): LocalStudent[] {
   try {
     const values: unknown = JSON.parse(
@@ -62,6 +66,7 @@ export function readStudents(): LocalStudent[] {
     return [];
   }
 }
+/** Join Class at this module boundary. */
 export function joinClass(
   id: string,
   name: string,
@@ -92,6 +97,7 @@ export function joinClass(
     classId: group.id,
   };
 }
+/** Read Access Session at this module boundary. */
 export function readAccessSession(): AccessSession | null {
   try {
     const s = JSON.parse(sessionStorage.getItem(sessionKey) ?? "null");
@@ -108,9 +114,11 @@ export function readAccessSession(): AccessSession | null {
   }
   return null;
 }
+/** Save Access Session at this module boundary. */
 export function saveAccessSession(session: AccessSession) {
   sessionStorage.setItem(sessionKey, JSON.stringify(session));
 }
+/** Clear Access Session at this module boundary. */
 export function clearAccessSession() {
   try {
     sessionStorage.removeItem(sessionKey);

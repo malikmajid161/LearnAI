@@ -1,48 +1,53 @@
-# Desktop lesson preview
+# Desktop application — Majid
 
-**Owner:** Majid
+## Run and verify the current web shell
 
-The student screen now runs Lesson 1.1, rather than the player regression demo.
-From the repository root:
+From the repository root, run `npm ci`, then `python tools/dev.py lesson`. Open the local URL printed by Vite. `python tools/dev.py lesson-build` writes the production web assets to `apps/desktop/dist/`. A web asset build is not a Windows installer.
+
+The book/logo introduction opens role selection. Student/teacher access is a passwordless local preview. Enter the teacher-configured class code and a Student ID; no secure authentication or sync is claimed.
+
+## Routes
+
+| Area | Hash route |
+|---|---|
+| Course home | `#/home` |
+| Chapter 1 | `#/chapter/1` |
+| First classroom lecture | `#/lesson/1.1` |
+| Traffic lecture | `#/lesson/1.2` |
+| Existing Chapter 1 activity / quiz | `#/chapter/1/activity`, `#/chapter/1/quiz` |
+| Chapter 2 | `#/chapter/2` |
+| Chapter 2 lectures | `#/lesson/2.1`, `#/lesson/2.2`, `#/lesson/2.3` |
+| Existing Chapter 2 activity / practice | append `/activity` or `/quiz` to the lecture route |
+| Chapter 2 assessment | `#/chapter/2/quiz` |
+
+## Source boundaries
+
+- `src/AppEntry.tsx`: opening branding and preview role boundary.
+- `src/App.tsx`, `navigation.ts`, `CourseHome.tsx`: shell and route dispatch.
+- `src/runtime.ts`, `audio.ts`, `lip-sync.ts`: Chapter 1 timeline, narration and mouth timing.
+- `src/features/chapter-01/visual-learning/`: Lesson 1.1 classroom and computed demonstrations.
+- `src/features/chapter-01/lesson-01-02/`: Lesson 1.2 scene and assessment.
+- `src/features/chapter-02/visual-learning/`: focused lectures, narration and media preferences.
+- `src/features/chapter-02/quiz/`: existing mixed task assessment.
+- `activity/`, `progress/` and `features/guidance/`: existing delegated preview adapters; new module behaviour remains Khuzaima work under the cleanup task.
+- `scripts/`: optional authoring/asset validation, not application runtime.
+- `tests/`: regression checks. Cleanup leaves these files unchanged.
+
+## Content and voice
+
+Authored content lives under `content/chapters/`, never source code. See [the complete source map](../../docs/codebase-map.md). Lesson 1.1's existing Urdu recordings and Roman captions are preserved, with their provenance and quality limits in its `voice/REPLACEMENT.md`. Chapter 2 has English recordings, English/Urdu-script/Roman captions and separate interface controls; Chapter 2 Urdu recordings remain pending. A caption script does not imply a new recorded voice exists.
+
+## Validation
 
 ```text
-npm ci
-python tools/dev.py lesson
-```
-
-Open the local address printed by Vite (port 4330). Start the lesson to allow
-browser audio. `python tools/dev.py lesson-build` produces `apps/desktop/dist`;
-serve that directory with a local static server. Its relative asset URLs and
-bundled MP3s require no external font, model or speech service at runtime.
-
-The twelve-scene story explains Ali's learning first, then relates it to Robo.
-After the story, Try with Robo has four linked teaching, repair, removal and unseen-object challenges. Numerical
-model settings are intentionally absent from the first lesson. The same pure
-model reducer powers guided and student actions. It compares provided shape/plug
-measurements, not camera pixels. Arithmetic and column carries are computed.
-Demo timers describe illustrative character pacing, not measured human speed.
-
-English uses installed Windows speech voices generated at build time; Urdu audio
-is explicitly pending, with Roman Urdu captions available. Pausing, speed,
-repeat, back, sound and caption language are available. Leaving the visible tab
-pauses playback. This preview has in-memory progress events only; accounts,
-unlocks, persistent progress and sync remain separate planned modules.
-
-Validation:
-
-```text
-python apps/desktop/scripts/check_lesson.py
+python tools/dev.py test
+python tools/dev.py test-contracts
+python tools/dev.py lint
 python tools/dev.py typecheck
-python tools/dev.py test-desktop
 python tools/dev.py lesson-build
+python tests/acceptance/P0-02/check_p0_02.py
+python tests/acceptance/P1-contracts-01/check_p1_contracts_01.py
+python tests/acceptance/P1-player-01/check_p1_player_01.py
 ```
 
-Owner review, independent review and the target school hardware run are pending.
-
-The guided lesson runs about six minutes and includes actual digit recognition,
-next-word suggestions and preference-based book ranking. Speech-mouth events
-are generated alongside each audio file; audio hashes detect mismatched assets.
-Activity correctness and prediction agreement are separate; the final challenge
-requires real 5/5 coverage after improving evidence. Authoring scripts for local
-voice packaging and digit-model regeneration are in scripts/. Those jobs are
-optional; Python/scikit-learn/speech generation is not used at app runtime.
+Manual click-through, listening review, native packaging and i3/4 GB performance are recorded separately. Never infer them from unit tests.

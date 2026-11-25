@@ -1,3 +1,4 @@
+# Generate_l12_voice implementation. Owner: Majid.
 param([string]$LessonFolder)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Speech

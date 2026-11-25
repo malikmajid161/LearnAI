@@ -1,4 +1,5 @@
-﻿param([string]$Voice="Microsoft David Desktop",[ValidateRange(-10,10)][int]$Rate=0)
+# Generate_chapter_two_voice implementation. Owner: Majid.
+param([string]$Voice="Microsoft David Desktop",[ValidateRange(-10,10)][int]$Rate=0)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Speech
 $chapterRoot=Join-Path $PSScriptRoot '../../../content/chapters/ch02_data_the_fuel_of_ai'

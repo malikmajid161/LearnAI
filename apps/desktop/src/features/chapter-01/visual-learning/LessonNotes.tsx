@@ -1,4 +1,6 @@
+// Lesson notes implementation. Owner: Majid.
 import { text } from "../../../runtime";
+/** Lesson Notes at this module boundary. */
 export function LessonNotes({ lang }: { lang: "en" | "ur" }) {
   const t = (key: string) => text(key, lang);
   return (

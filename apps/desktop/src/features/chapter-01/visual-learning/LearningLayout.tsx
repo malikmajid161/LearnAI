@@ -1,9 +1,11 @@
+// Learning layout implementation. Owner: Majid.
 import { useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
 import { predict, type Example } from "@learnai/widgets-sim/recognizer";
 import scene from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/scene.json";
 import { text } from "../../../runtime";
 
+/** Lesson Sections at this module boundary. */
 export function LessonSections({
   active,
   onSelect,
@@ -41,6 +43,7 @@ export function LessonSections({
     </aside>
   );
 }
+/** Lesson Transcript at this module boundary. */
 export function LessonTranscript({
   onSelect,
   lang,
@@ -92,6 +95,7 @@ const variants = [
       "The same compact example is now incorrectly labelled mouse. Its supplied label changes the model’s prediction.",
   },
 ];
+/** Learning What If at this module boundary. */
 export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
   const [open, setOpen] = useState(false),
     [selected, setSelected] = useState(0);

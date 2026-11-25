@@ -1,3 +1,4 @@
+// Player view implementation. Owner: Majid.
 import { useEffect, useState, type ReactNode } from "react";
 import type { Language, Player, Speed } from "../engine/index";
 
@@ -29,6 +30,7 @@ export interface PlayerViewProps {
   onHint?: () => void;
   reduceMotion?: boolean;
 }
+/** Player View at this module boundary. */
 export function PlayerView({
   player,
   labels,

@@ -1,6 +1,8 @@
+// Thought bubble implementation. Owner: Majid.
 import { ObjectArt } from "@learnai/stage/classroom";
 import type { Actor } from "@learnai/stage/world";
 
+/** Thought Bubble at this module boundary. */
 export function ThoughtBubble({
   student,
   memory,

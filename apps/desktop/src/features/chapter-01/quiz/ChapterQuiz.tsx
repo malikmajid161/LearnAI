@@ -1,3 +1,4 @@
+// Chapter quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import {
   answerQuestion,
@@ -28,6 +29,7 @@ export const quizText = (id: string, lang: Lang) => {
   ];
   return entry?.[lang === "ur" && !id.startsWith("quiz.") ? "en" : lang] ?? id;
 };
+/** Chapter Quiz at this module boundary. */
 export function ChapterQuiz({
   onBack,
   onLesson,

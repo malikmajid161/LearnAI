@@ -1,8 +1,10 @@
+// Everyday board implementation. Owner: Majid.
 import { useRef, useState } from "react";
 import digitModel from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
 import { books } from "./everyday-data";
 import type { LabState } from "./lab";
 import { text as t, type Runtime } from "../../../runtime";
+/** Everyday Board at this module boundary. */
 export function EverydayBoard({ lab }: { lab: LabState }) {
   return (
     <g
@@ -215,6 +217,7 @@ export function EverydayBoard({ lab }: { lab: LabState }) {
     </g>
   );
 }
+/** Everyday Controls at this module boundary. */
 export function EverydayControls({
   runtime,
   lab,

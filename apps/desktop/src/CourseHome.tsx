@@ -1,3 +1,4 @@
+// Course home implementation. Owner: Majid.
 import chapterOneIcon from "./assets/chapter-icons/chapter-01-robot.png";
 import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-modern.png";
 import { BrandLogo } from "./BrandLogo";
@@ -12,6 +13,7 @@ import { Classroom } from "@learnai/stage/classroom";
 import strings from "./shell-strings.json";
 import type { Page } from "./navigation";
 
+/** Course Home at this module boundary. */
 export function CourseHome({
   page,
   navigate,

@@ -1,3 +1,4 @@
+// World implementation. Owner: Majid.
 export interface Point {
   x: number;
   y: number;
@@ -41,6 +42,7 @@ const point = (value: unknown): Point | undefined => {
     ? { x: p.x, y: p.y }
     : undefined;
 };
+/** Actor Hand at this module boundary. */
 export function actorHand(actor: Actor): Point {
   return actor.hand ?? { x: actor.at.x + 4.6, y: actor.at.y - 13 };
 }

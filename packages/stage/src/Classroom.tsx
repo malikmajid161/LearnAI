@@ -1,7 +1,9 @@
+// Classroom implementation. Owner: Majid.
 import { useId, type ReactNode } from "react";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
 
+/** Object Art at this module boundary. */
 export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
   const metalId = useId().replace(/:/g, "") + "metal";
   const plasticId = metalId + "plastic";
@@ -229,6 +231,7 @@ export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
   );
 }
 
+/** Arm at this module boundary. */
 function Arm({
   shoulder,
   hand,
@@ -266,6 +269,7 @@ function Arm({
     </g>
   );
 }
+/** Character at this module boundary. */
 function Character({
   actor,
   clock,
@@ -514,6 +518,7 @@ export interface ClassroomProps {
   covers?: number;
   reduceMotion?: boolean;
 }
+/** Classroom at this module boundary. */
 export function Classroom({
   state,
   title,

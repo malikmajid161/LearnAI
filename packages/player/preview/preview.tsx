@@ -1,3 +1,4 @@
+// Preview implementation. Owner: Majid.
 import { useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -36,6 +37,7 @@ const browserClock: PreviewClock = {
     };
   },
 };
+/** Stage at this module boundary. */
 function Stage({ state }: { state: StageState }) {
   return (
     <svg viewBox="0 0 1000 480" role="img" aria-label={labels["demo.stage"]}>
@@ -123,6 +125,7 @@ function Stage({ state }: { state: StageState }) {
     </svg>
   );
 }
+/** Preview at this module boundary. */
 function Preview({
   store,
   player,
@@ -219,6 +222,7 @@ function Preview({
     </main>
   );
 }
+/** Mount Preview at this module boundary. */
 export function mountPreview(
   container: HTMLElement,
   options: { clock?: PreviewClock } = {},

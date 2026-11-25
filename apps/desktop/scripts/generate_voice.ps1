@@ -1,3 +1,4 @@
+# Generate_voice implementation. Owner: Majid.
 # Generate speech and mouth events together using installed Windows voices.
 param([string]$OutputFolder = "")
 $ErrorActionPreference = 'Stop'

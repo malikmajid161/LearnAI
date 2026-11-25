@@ -1,3 +1,4 @@
+// Lesson two implementation. Owner: Majid.
 import { useInterfaceLanguage } from "../../../InterfaceLanguage";
 import urduSections from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/learning.urdu.json";
 import { WhatIf } from "./visual-learning/WhatIf";
@@ -28,6 +29,7 @@ const total = clips.reduce((sum, clip) => sum + clip.duration, 0);
 const clock = (ms: number) =>
   `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
+/** Lesson Two at this module boundary. */
 export function LessonTwo() {
   const { language } = useInterfaceLanguage();
   const ur = language === "ur";

@@ -1,5 +1,7 @@
+// Task input implementation. Owner: Majid.
 import { type Language, ui } from "../content";
 import type { Task } from "./tasks";
+/** Task Input at this module boundary. */
 export function TaskInput({
   task,
   answer = [],

@@ -1,8 +1,10 @@
+// Stores narration and caption preferences independently of interface language. Owner: Majid.
 export type CaptionLanguage = "en" | "ur" | "roman";
 export interface MediaPreferences {
   captions: CaptionLanguage;
   voice: "en" | "ur";
 }
+/** Read Media Preferences at this module boundary. */
 export function readMediaPreferences(): MediaPreferences {
   try {
     const p = JSON.parse(
@@ -16,6 +18,7 @@ export function readMediaPreferences(): MediaPreferences {
     return { captions: "en", voice: "en" };
   }
 }
+/** Save Media Preferences at this module boundary. */
 export function saveMediaPreferences(p: MediaPreferences) {
   try {
     localStorage.setItem("learnai.lesson-media.v1", JSON.stringify(p));
@@ -23,6 +26,7 @@ export function saveMediaPreferences(p: MediaPreferences) {
     /* In-memory preferences still apply. */
   }
 }
+/** Caption Chunks at this module boundary. */
 export function captionChunks(text: string) {
   return (
     text
@@ -31,6 +35,7 @@ export function captionChunks(text: string) {
       .filter(Boolean) ?? [text]
   );
 }
+/** Caption At at this module boundary. */
 export function captionAt(text: string, elapsed: number, duration: number) {
   const chunks = captionChunks(text);
   return (

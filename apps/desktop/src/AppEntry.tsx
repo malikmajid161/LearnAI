@@ -1,3 +1,4 @@
+// App entry implementation. Owner: Majid.
 import {
   AccessEntry,
   AccessMenu,
@@ -17,6 +18,7 @@ import strings from "./shell-strings.json";
 import "./startup.css";
 import { GuidancePanel } from "./features/guidance/GuidancePanel";
 
+/** Startup Intro at this module boundary. */
 export function StartupIntro({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
     const reduced = window.matchMedia?.(
@@ -50,6 +52,7 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
     </main>
   );
 }
+/** App Entry at this module boundary. */
 export function AppEntry() {
   const [intro, setIntro] = useState(true);
   const [session, setSession] = useState<AccessSession | null>(

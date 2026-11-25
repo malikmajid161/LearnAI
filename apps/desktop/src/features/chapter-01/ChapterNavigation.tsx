@@ -1,6 +1,8 @@
+// Chapter navigation implementation. Owner: Majid.
 import { pageHash, type Page } from "../../navigation";
 import dictionary from "../../../../../content/chapters/ch01_what_is_ai/quiz/strings.json";
 import "./chapter-navigation.css";
+/** Chapter Navigation at this module boundary. */
 export function ChapterNavigation({
   active,
   navigate,

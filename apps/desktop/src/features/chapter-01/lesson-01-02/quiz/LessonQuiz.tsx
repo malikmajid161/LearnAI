@@ -1,3 +1,4 @@
+// Lesson quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import assessment from "../../../../../../../content/chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/assessment.json";
 import { TrafficVisual } from "../visual-learning/TrafficVisual";
@@ -35,6 +36,7 @@ const systems = [
   "Never show conflicting green signals",
 ];
 const classification = [categories[0], categories[1], categories[0]];
+/** Expected at this module boundary. */
 function expected(task: Task) {
   if (task.type === "measure")
     return String(
@@ -48,6 +50,7 @@ function expected(task: Task) {
   return task.correct;
 }
 
+/** Lesson Quiz at this module boundary. */
 export function LessonQuiz({ onBack }: { onBack: () => void }) {
   const [index, setIndex] = useState(0),
     [answers, setAnswers] = useState<Record<number, string>>({}),

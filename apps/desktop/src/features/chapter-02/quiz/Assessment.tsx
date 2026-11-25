@@ -1,3 +1,4 @@
+// Assessment implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import { type Language, ui, conceptLabel } from "../content";
 import { selectTasks, scoreTasks, taskPoints } from "./tasks";
@@ -11,6 +12,7 @@ import {
   type Attempt,
 } from "../progress/store";
 const limit = 25 * 60;
+/** Assessment at this module boundary. */
 export function Assessment({
   scope,
   lang,

@@ -1,4 +1,6 @@
-"""Author bundled Urdu clips with the pinned local MMS model; no runtime TTS."""
+"""Author bundled Urdu clips with the pinned local MMS model; no runtime TTS.
+
+Owner: Majid."""
 
 import hashlib
 import json

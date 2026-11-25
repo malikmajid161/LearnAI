@@ -1,3 +1,4 @@
+// Labels implementation. Owner: Majid.
 import type { PlayerLabels } from "../src/index";
 export const labels = {
   "control.back": "Back",

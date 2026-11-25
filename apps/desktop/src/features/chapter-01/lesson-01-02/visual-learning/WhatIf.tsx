@@ -1,3 +1,4 @@
+// What if implementation. Owner: Majid.
 import { simulateTraffic } from "./traffic";
 import { useEffect, useRef, useState } from "react";
 import { TrafficVisual } from "./TrafficVisual";
@@ -24,6 +25,7 @@ const scenarios = [
       "Keep the school-rush arrivals, swap the training labels and retrain. Compare the camera estimate and both outcomes.",
   },
 ];
+/** What If at this module boundary. */
 export function WhatIf({ onExplore }: { onExplore: () => void }) {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState(false);

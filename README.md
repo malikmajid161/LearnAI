@@ -18,7 +18,7 @@ Beginners with no coding background learn AI through animated lessons and hands-
 
 ## Status
 
-Foundation tooling is implemented in P0-02. The plan, rules and folder structure are in place; there is no working lesson app yet: Lesson 1.1 ("What is AI?") is the pilot, and its spec is the next thing written. The previous prototype is kept on the branch `archive/demo-v0`.
+The current browser app includes Chapter 1 lessons 1.1/1.2 and Chapter 2 lessons 2.1/2.2/2.3. Their review state and missing narration/integration work are recorded in `docs/lesson-status.md` and the lesson result files. The native Windows installer is being added on `build/cleanup-01`; do not treat a browser build as an installer.
 
 Where every lesson stands: `docs/lesson-status.md`. Open decisions: `docs/open-questions.md`.
 
@@ -104,3 +104,23 @@ These are development tools and module skeletons, not a working lesson app.
 ## Contributing
 
 See `CONTRIBUTING.md`. In short: work only in your own paths, branch from the latest `main`, small pull requests, never push to `main`, no secrets in the repo.
+
+## Find the code in under a minute
+
+Start with [the codebase map](docs/codebase-map.md). Each source file identifies its purpose and owner. See [the desktop guide](apps/desktop/README.md) for startup, routes, narration and validation.
+
+- **Lecture content:** `content/chapters/chNN_name/lessonNN_MM_name/` (text, voice scripts, audio, settings).
+- **Live visuals and controls:** `apps/desktop/src/features/chapter-NN/visual-learning/`; Lesson 1.2 has its own `lesson-01-02/` folder.
+- **Quiz:** chapter `quiz/` content and feature `quiz/` rendering, reusable scoring in `packages/quiz/src/`.
+- **Khuzaima modules:** `packages/widgets/`, `packages/progress/`, `packages/final-project/`, dashboards and access/sync. Cleanup does not transfer their ownership.
+- **Tests:** each module `tests/`; acceptance checks in `tests/acceptance/` are unchanged.
+
+## Current local run
+
+```text
+npm ci
+python -m pip install -e "services/training[dev]"
+python tools/dev.py lesson
+```
+
+Open the printed local URL. Student preview uses the class code shown by teacher setup; it is passwordless preview access, not secure authentication. English/Urdu interface is separate from narration and Roman captions. Missing recordings are reported rather than replaced without approval.

@@ -1,3 +1,4 @@
+// Preview results implementation. Owner: Majid.
 /** Anonymous browser-preview summary; the Progress module owns student records. */
 export interface PreviewResult {
   correct: number;
@@ -10,6 +11,7 @@ export interface PreviewSummary {
   attempts: number;
 }
 const key = "learnai.preview.chapter-1.quiz.v1";
+/** Read Preview Results at this module boundary. */
 export function readPreviewResults(): PreviewSummary | null {
   try {
     const value = JSON.parse(localStorage.getItem(key) ?? "null");
@@ -33,6 +35,7 @@ export function readPreviewResults(): PreviewSummary | null {
     return null;
   }
 }
+/** Record Preview Result at this module boundary. */
 export function recordPreviewResult(
   previous: PreviewSummary | null,
   result: { correct: number; total: number },
@@ -49,6 +52,7 @@ export function recordPreviewResult(
       : last;
   return { last, best, attempts: (previous?.attempts ?? 0) + 1 };
 }
+/** Save Preview Results at this module boundary. */
 export function savePreviewResults(summary: PreviewSummary) {
   try {
     localStorage.setItem(key, JSON.stringify(summary));

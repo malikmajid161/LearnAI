@@ -1,3 +1,4 @@
+// Live evidence implementation. Owner: Majid.
 import { predict, type RecognizerState } from "@learnai/widgets-sim/recognizer";
 import { text } from "../../../runtime";
 

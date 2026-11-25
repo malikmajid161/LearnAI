@@ -1,3 +1,4 @@
+// Traffic visual implementation. Owner: Majid.
 import { useEffect, useRef } from "react";
 import {
   cameraPixels,
@@ -6,6 +7,7 @@ import {
   type TrafficState,
 } from "./traffic";
 
+/** Camera at this module boundary. */
 function camera(
   context: CanvasRenderingContext2D,
   positions: number[],
@@ -22,6 +24,7 @@ function camera(
     }
   });
 }
+/** Junction at this module boundary. */
 function junction(
   ctx: CanvasRenderingContext2D,
   state: TrafficState,
@@ -111,6 +114,7 @@ function junction(
     435,
   );
 }
+/** Traffic Visual at this module boundary. */
 export function TrafficVisual({
   section,
   seconds,
