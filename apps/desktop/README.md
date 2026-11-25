@@ -1,4 +1,6 @@
-# Desktop application — Majid
+# Desktop application
+
+**Owner:** Majid
 
 ## Run and verify the current web shell
 
@@ -8,17 +10,17 @@ The book/logo introduction opens role selection. Student/teacher access is a pas
 
 ## Routes
 
-| Area | Hash route |
-|---|---|
-| Course home | `#/home` |
-| Chapter 1 | `#/chapter/1` |
-| First classroom lecture | `#/lesson/1.1` |
-| Traffic lecture | `#/lesson/1.2` |
-| Existing Chapter 1 activity / quiz | `#/chapter/1/activity`, `#/chapter/1/quiz` |
-| Chapter 2 | `#/chapter/2` |
-| Chapter 2 lectures | `#/lesson/2.1`, `#/lesson/2.2`, `#/lesson/2.3` |
+| Area                                   | Hash route                                         |
+| -------------------------------------- | -------------------------------------------------- |
+| Course home                            | `#/home`                                           |
+| Chapter 1                              | `#/chapter/1`                                      |
+| First classroom lecture                | `#/lesson/1.1`                                     |
+| Traffic lecture                        | `#/lesson/1.2`                                     |
+| Existing Chapter 1 activity / quiz     | `#/chapter/1/activity`, `#/chapter/1/quiz`         |
+| Chapter 2                              | `#/chapter/2`                                      |
+| Chapter 2 lectures                     | `#/lesson/2.1`, `#/lesson/2.2`, `#/lesson/2.3`     |
 | Existing Chapter 2 activity / practice | append `/activity` or `/quiz` to the lecture route |
-| Chapter 2 assessment | `#/chapter/2/quiz` |
+| Chapter 2 assessment                   | `#/chapter/2/quiz`                                 |
 
 ## Source boundaries
 
