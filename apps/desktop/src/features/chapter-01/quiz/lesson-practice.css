@@ -101,9 +101,14 @@
   line-height: 1.6;
   padding: 16px;
 }
-.lesson-practice-options button > span {
+.lesson-practice-options button > span:first-child {
   flex: 0 0 24px;
   font-weight: 700;
+}
+.lesson-practice-option-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
 }
 .lesson-practice-actions {
   display: flex;

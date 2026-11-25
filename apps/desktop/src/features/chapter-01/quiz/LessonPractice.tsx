@@ -1,6 +1,11 @@
 // Runs untimed Lesson 1.1 practice without chapter credit or unlock writes. Owner: Majid.
-import { useRef, useState } from "react";
-import { answerQuestion, createAttempt, submitAttempt } from "@learnai/quiz";
+import { useRef, useState, type ReactNode } from "react";
+import {
+  answerQuestion,
+  createAttempt,
+  submitAttempt,
+  type Attempt,
+} from "@learnai/quiz";
 import bank from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/quiz.json";
 import dictionary from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/practice-strings.json";
 import { BrandLogo } from "../../../BrandLogo";
@@ -25,9 +30,18 @@ function createPractice(seed: number, number = 1) {
 export function LessonPractice({
   onBack,
   onOutcomes,
+  onPracticeComplete,
+  beforeQuestions,
+  attemptNumber = 1,
 }: {
   onBack: () => void;
   onOutcomes?: (events: NonNullable<ReturnType<typeof submitAttempt>>) => void;
+  onPracticeComplete?: (
+    attempt: Attempt,
+    events: NonNullable<ReturnType<typeof submitAttempt>>,
+  ) => void;
+  beforeQuestions?: ReactNode;
+  attemptNumber?: number;
 }) {
   const { language } = useInterfaceLanguage();
   const strings = dictionary.strings as Record<
@@ -36,7 +50,9 @@ export function LessonPractice({
   >;
   const text = (id: string) => strings[id][language];
   const ui = (id: string) => text(`practice.${id}`);
-  const [attempt, setAttempt] = useState(() => createPractice(1));
+  const [attempt, setAttempt] = useState(() =>
+    createPractice(attemptNumber, attemptNumber),
+  );
   const [index, setIndex] = useState(0),
     [review, setReview] = useState(false);
   const [error, setError] = useState(false);
@@ -63,6 +79,7 @@ export function LessonPractice({
     setIndex(0);
     setError(false);
     onOutcomes?.(events);
+    onPracticeComplete?.(attempt, events);
   }
 
   /** A retry starts a fresh complete practice; it is never a scored chapter attempt. */
@@ -89,6 +106,7 @@ export function LessonPractice({
         <InterfaceLanguageSwitch />
       </header>
       <main className="lesson-practice-main">
+        {beforeQuestions}
         <header className="lesson-practice-heading">
           <h1>{ui(review ? "review" : "title")}</h1>
           <p>{ui(review ? "reviewNote" : "intro")}</p>
@@ -136,7 +154,10 @@ export function LessonPractice({
                 <span aria-hidden="true">
                   {String.fromCharCode(65 + optionIndex)}
                 </span>
-                {text(option.text)}
+                <span className="lesson-practice-option-text">
+                  {" "}
+                  {text(option.text)}
+                </span>
               </button>
             ))}
           </div>

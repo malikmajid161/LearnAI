@@ -1,6 +1,6 @@
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
-import { LessonPractice } from "./features/chapter-01/quiz/LessonPractice";
+import { LessonQuizWorkflow } from "./features/chapter-01/quiz/LessonQuizWorkflow";
 import {
   InterfaceLanguageSwitch,
   useInterfaceLanguage,
@@ -103,7 +103,7 @@ export function App() {
   if (page === "chapter-two") return <ChapterTwo />;
   if (page === "lesson-practice")
     return (
-      <LessonPractice
+      <LessonQuizWorkflow
         onBack={() => navigate("lesson")}
         onOutcomes={(events) =>
           window.dispatchEvent(

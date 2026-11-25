@@ -7,6 +7,18 @@ Owner: Majid. Lock: builder:majid. Branch: build/cleanup-01. Review channel: dra
 
 Complete Majid's lesson scenes and quizzes in curriculum order: 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3. Preserve the locked SRDS baseline and existing tests. Never merge or push main. Do not add Khuzaima features. A scene with an unavailable activity provider is not a finalized whole lesson.
 
+## Additional owner instructions — 26 November 2026
+
+The intended audience includes students across Pakistan with different prior knowledge and learning speeds. Deliver a dependable application with interesting stories, smooth live visual explanations, practical experimentation and clear step-by-step navigation. Keep the locked SRS unchanged. For each concept provide an accessible core explanation, optional support and a deeper challenge; do not label children as low or high ability in the interface.
+
+Questions, choices and explanations must be understandable on their own. Use everyday wording: a short USB rather than an unexplained compact design; an example and its name before technical terms such as evidence or label. Every distractor must represent a relevant misunderstanding. Remove unrelated joke answers such as a faster animation or classroom chair. Explain the correct answer with the visible scenario, then explain why the alternatives do not solve that problem. Detailed explanation should add concrete steps and reasoning, not harder vocabulary. Recheck both English and Urdu grammar and meaning.
+
+Quiz includes practical scenario work, drag/drop with keyboard/tap equivalents, ordering, diagnosis and questions as one coherent workflow. Explain what to do, show what changed and provide a clear next step. Preserve whole-attempt retry and chapter assessment policy. This work belongs in Majid's Quiz paths; do not use it to build Khuzaima's independent activities.
+
+Preserve the previously selected male voice and existing narration assets. A downloaded model.safetensors file is present (6601886504 bytes); its tensor-header data ends exactly at the file size. The header does not identify its source model. Verify the model configuration, tokenizer and approved voice provenance before using it; do not claim that a generic safetensors filename proves it is the approved source. Record missing full narration honestly. Do not replace it with an already rejected voice.
+
+Browser wording review also flagged Lesson 1.2: “camera-informed controller”, “labelled examples” and metrics need plain definitions before use. Address these during that lesson's ordered pass, without abandoning the active Lesson 1.1 workflow.
+
 ## Per-lesson evidence
 
 Before each task re-read AGENTS sections 3, 3A, 4, 4A, 6, 13 and the PR comments. Author a short lesson spec before product changes. Include concepts from the existing concept map, original English and Urdu narration, an everyday example, simple explanation, technical explanation, character actions, required assets, computed demonstrations, practice questions and activity handoff. Content holds data/assets only. Stage coordinates are left-to-right in either interface language.

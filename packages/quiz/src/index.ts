@@ -1,6 +1,7 @@
 // Preserves this module public exports and scaffold entry point. Owner: Majid.
 import constants from "../../../contracts/constants.json";
 export * from "./assessment-policy";
+export * from "./practical-rubric";
 export interface Question {
   id: string;
   lesson: string;
