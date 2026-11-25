@@ -1,4 +1,5 @@
 export type Page =
+  | "chapter-two"
   | "lesson-two"
   | "home"
   | "chapter"
@@ -8,6 +9,7 @@ export type Page =
 export function pageHash(page: Page): string {
   return {
     "lesson-two": "#/lesson/1.2",
+    "chapter-two": "#/chapter/2",
     home: "#/home",
     chapter: "#/chapter/1",
     lesson: "#/lesson/1.1",
@@ -16,6 +18,12 @@ export function pageHash(page: Page): string {
   }[page];
 }
 export function readPage(hash: string): Page {
+  if (
+    /^#\/(?:chapter\/2(?:\/quiz)?|lesson\/2\.[123](?:\/(?:activity|quiz))?)$/.test(
+      hash,
+    )
+  )
+    return "chapter-two";
   if (hash === "#/lesson/1.2") return "lesson-two";
   if (hash === "#/chapter/1") return "chapter";
   if (hash === "#/lesson/1.1") return "lesson";

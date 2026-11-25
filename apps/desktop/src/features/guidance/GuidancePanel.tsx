@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { retrieveGuidance } from "@learnai/progress/guidance";
 import knowledge from "../../../../../content/chapters/ch01_what_is_ai/chatbot/knowledge.json";
 import strings from "./strings.json";
+import chapterTwoKnowledge from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/chatbot/knowledge.json";
+const allKnowledge = [...knowledge, ...chapterTwoKnowledge];
 import "./guidance.css";
 
 export const assessmentRoute = (hash: string) => /\/quiz(?:\/|$)/.test(hash);
@@ -76,7 +78,7 @@ export function GuidancePanel() {
     const question = value.trim().slice(0, 400);
     if (!question || blocked) return;
     const lang = questionLanguage(question);
-    const reply = retrieveGuidance(knowledge, {
+    const reply = retrieveGuidance(allKnowledge, {
       query: question.replace(/\bwaht\b/gi, "what"),
       chapter,
       lang,
@@ -213,7 +215,7 @@ export function GuidancePanel() {
               <details className="guidance-suggested">
                 <summary>{t("suggestions")}</summary>
                 <div className="guidance-suggestions">
-                  {knowledge
+                  {allKnowledge
                     .filter((entry) => entry.chapter === chapter)
                     .map((entry) => (
                       <button

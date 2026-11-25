@@ -1,0 +1,101 @@
+{
+  "id": "2.1",
+  "title": {
+    "en": "Types of data",
+    "ur": "ڈیٹا کی اقسام"
+  },
+  "scenario": {
+    "en": "The school event control desk",
+    "ur": "اسکول کی تقریب کا کنٹرول ڈیسک"
+  },
+  "sections": [
+    {
+      "title": {
+        "en": "One event, several kinds of evidence",
+        "ur": "ایک تقریب، کئی طرح کی معلومات"
+      },
+      "text": {
+        "en": "The school is preparing an open day. The desk receives a written invitation, a poster, an announcement recording and a visitor-count table. They all describe the same event, but they preserve different information. A poster shows colour and layout. A recording keeps sound over time. Before choosing an AI tool, decide what information the task actually needs.",
+        "ur": "اسکول میں ایک تقریب کی تیاری ہے۔ دعوت کا پیغام، پوسٹر، اعلان کی آواز اور حاضری کی جدول الگ معلومات رکھتے ہیں۔ پہلے طے کریں کہ کام کے لیے کس معلومات کی ضرورت ہے۔"
+      },
+      "view": "overview"
+    },
+    {
+      "title": {
+        "en": "Text carries words",
+        "ur": "متن میں الفاظ ہوتے ہیں"
+      },
+      "text": {
+        "en": "Read the invitation: Science fair starts at nine. Text preserves words in a sequence. A computer stores the characters using numerical codes. Counting characters is a calculation, not an understanding of the message. Change the wording on the desk and watch the count update. Two messages can have the same length and completely different meanings.",
+        "ur": "دعوت کے الفاظ ایک ترتیب میں لکھے ہیں۔ کمپیوٹر حروف کو عددی صورت میں محفوظ کرتا ہے۔ پیغام بدلنے سے حروف کی گنتی بدلتی ہے، لیکن گنتی کا مطلب پیغام سمجھنا نہیں۔"
+      },
+      "view": "text"
+    },
+    {
+      "title": {
+        "en": "Images preserve visual information",
+        "ur": "تصاویر بصری معلومات رکھتی ہیں"
+      },
+      "text": {
+        "en": "The poster is a grid of coloured picture elements called pixels. Width multiplied by height gives the number of pixels. Increasing the resolution creates more positions in the grid; it does not automatically make the poster more useful. A clear relevant picture can help a visual task. A large blurred picture can still hide what matters. Inspect the grid as its resolution changes.",
+        "ur": "پوسٹر رنگین نقطوں یعنی پکسلز سے بنتا ہے۔ چوڑائی اور اونچائی کو ضرب دیں تو پکسلز کی تعداد ملتی ہے۔ زیادہ پکسلز سے تصویر کی معلومات لازماً بہتر نہیں ہوتیں۔"
+      },
+      "view": "image"
+    },
+    {
+      "title": {
+        "en": "Audio preserves change over time",
+        "ur": "آواز وقت کے ساتھ بدلتی ہے"
+      },
+      "text": {
+        "en": "The announcement recording contains changes in a sound signal. Its waveform shows amplitude over time, not written words. A sample rate tells us how many measurements are stored each second. Duration multiplied by sample rate gives the sample count. Listening to a recording and reading its transcript are different ways to receive information: the transcript may lose the speaker tone and background sounds.",
+        "ur": "اعلان کی ریکارڈنگ میں وقت کے ساتھ آواز کا اتار چڑھاؤ محفوظ ہوتا ہے۔ لہروں کی شکل الفاظ نہیں ہے۔ دورانیے اور نمونوں کی رفتار سے محفوظ پیمائشوں کی تعداد معلوم ہوتی ہے۔"
+      },
+      "view": "audio"
+    },
+    {
+      "title": {
+        "en": "Numbers need meaning and units",
+        "ur": "اعداد کا مطلب اور اکائی ضروری ہیں"
+      },
+      "text": {
+        "en": "The event desk records visitor counts for three sessions. The total is computed by adding those counts. A number on its own is incomplete: thirty visitors is different from thirty degrees. Keep column names, units and collection time with the values. An identification number is a name-like code, not a measurement that should be averaged. The intended meaning determines which calculations make sense.",
+        "ur": "حاضری کے اعداد کو جمع کرکے کل تعداد نکلتی ہے۔ تیس افراد اور تیس ڈگری الگ چیزیں ہیں۔ عنوان اور اکائی ساتھ رکھیں۔ شناختی نمبر کی اوسط نکالنا عام طور پر مفید نہیں۔"
+      },
+      "view": "numbers"
+    },
+    {
+      "title": {
+        "en": "A table can hold mixed data",
+        "ur": "جدول میں مختلف اقسام ہو سکتی ہیں"
+      },
+      "text": {
+        "en": "Each row in the attendance table represents one session. Columns describe properties such as session name and visitor count. A table is an organisation of data, rather than a guarantee that every value is numerical. A photo file name in a column points to an image; it is not the image itself. Inspect what each cell represents before choosing the input for a task.",
+        "ur": "جدول کی ہر قطار ایک نشست کی مثال ہے۔ کالم میں نام بھی ہو سکتا ہے اور تعداد بھی۔ تصویر کی فائل کا نام خود تصویر نہیں۔ ہر خانے کا مطلب دیکھنا ضروری ہے۔"
+      },
+      "view": "table"
+    },
+    {
+      "title": {
+        "en": "Choose evidence for the question",
+        "ur": "سوال کے مطابق معلومات چنیں"
+      },
+      "text": {
+        "en": "To count recorded visitors, use the attendance numbers. To reproduce an announcement sound, use audio. To inspect poster colours, use the image. A task may combine several sources, but extra files are not automatically helpful. Use the controls to change one input and predict which measurement should change. Then compare your prediction with the computed result. Do not collect a real student photograph or personal recording for this exercise.",
+        "ur": "حاضری کے لیے اعداد، اعلان سننے کے لیے آواز اور پوسٹر کے رنگ دیکھنے کے لیے تصویر چنیں۔ ایک معلومات بدلیں اور دیکھیں کون سی گنتی بدلی۔ مشق میں صرف فرضی معلومات استعمال کریں۔"
+      },
+      "view": "explore"
+    },
+    {
+      "title": {
+        "en": "From inputs to examples",
+        "ur": "معلومات سے مثالوں کی طرف"
+      },
+      "text": {
+        "en": "You have seen text, images, sound and numerical measurements. File extensions are clues about storage, but the represented information is what matters. The next lesson organises examples for a task and attaches the answers we want a model to learn. Keep this distinction: a file is a container, a feature describes an example and a label names the answer for a particular learning task.",
+        "ur": "اب آپ متن، تصویر، آواز اور اعداد میں فرق کر سکتے ہیں۔ اگلے سبق میں مثالیں منظم کریں گے اور درست جواب کے لیبل لگائیں گے۔ فائل، خصوصیت اور لیبل کا مطلب الگ ہے۔"
+      },
+      "view": "bridge"
+    }
+  ]
+}

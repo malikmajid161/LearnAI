@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.1.1",
+    "speaker": "teacher",
+    "scene": 1,
+    "text": "The school is preparing an open day. The desk receives a written invitation, a poster, an announcement recording and a visitor-count table. They all describe the same event, but they preserve different information. A poster shows colour and layout. A recording keeps sound over time. Before choosing an AI tool, decide what information the task actually needs."
+  },
+  {
+    "id": "2.1.2",
+    "speaker": "teacher",
+    "scene": 2,
+    "text": "Read the invitation: Science fair starts at nine. Text preserves words in a sequence. A computer stores the characters using numerical codes. Counting characters is a calculation, not an understanding of the message. Change the wording on the desk and watch the count update. Two messages can have the same length and completely different meanings."
+  },
+  {
+    "id": "2.1.3",
+    "speaker": "teacher",
+    "scene": 3,
+    "text": "The poster is a grid of coloured picture elements called pixels. Width multiplied by height gives the number of pixels. Increasing the resolution creates more positions in the grid; it does not automatically make the poster more useful. A clear relevant picture can help a visual task. A large blurred picture can still hide what matters. Inspect the grid as its resolution changes."
+  },
+  {
+    "id": "2.1.4",
+    "speaker": "teacher",
+    "scene": 4,
+    "text": "The announcement recording contains changes in a sound signal. Its waveform shows amplitude over time, not written words. A sample rate tells us how many measurements are stored each second. Duration multiplied by sample rate gives the sample count. Listening to a recording and reading its transcript are different ways to receive information: the transcript may lose the speaker tone and background sounds."
+  },
+  {
+    "id": "2.1.5",
+    "speaker": "teacher",
+    "scene": 5,
+    "text": "The event desk records visitor counts for three sessions. The total is computed by adding those counts. A number on its own is incomplete: thirty visitors is different from thirty degrees. Keep column names, units and collection time with the values. An identification number is a name-like code, not a measurement that should be averaged. The intended meaning determines which calculations make sense."
+  },
+  {
+    "id": "2.1.6",
+    "speaker": "teacher",
+    "scene": 6,
+    "text": "Each row in the attendance table represents one session. Columns describe properties such as session name and visitor count. A table is an organisation of data, rather than a guarantee that every value is numerical. A photo file name in a column points to an image; it is not the image itself. Inspect what each cell represents before choosing the input for a task."
+  },
+  {
+    "id": "2.1.7",
+    "speaker": "teacher",
+    "scene": 7,
+    "text": "To count recorded visitors, use the attendance numbers. To reproduce an announcement sound, use audio. To inspect poster colours, use the image. A task may combine several sources, but extra files are not automatically helpful. Use the controls to change one input and predict which measurement should change. Then compare your prediction with the computed result. Do not collect a real student photograph or personal recording for this exercise."
+  },
+  {
+    "id": "2.1.8",
+    "speaker": "teacher",
+    "scene": 8,
+    "text": "You have seen text, images, sound and numerical measurements. File extensions are clues about storage, but the represented information is what matters. The next lesson organises examples for a task and attaches the answers we want a model to learn. Keep this distinction: a file is a container, a feature describes an example and a label names the answer for a particular learning task."
+  }
+]

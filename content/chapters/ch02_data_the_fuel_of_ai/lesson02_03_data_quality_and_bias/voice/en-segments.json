@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.3.1",
+    "speaker": "teacher",
+    "scene": 1,
+    "text": "The school garden uses a small model to classify synthetic leaf samples as healthy or damaged. Each sample has two measured drawing features and a known condition: sun or shade. The question is whether collected examples represent both conditions. A model can appear useful on familiar samples yet fail on a group that was poorly represented. Inspect the data before blaming the computer speed or interface."
+  },
+  {
+    "id": "2.3.2",
+    "speaker": "teacher",
+    "scene": 2,
+    "text": "One leaf row has no measurement. A blank field means the value was not recorded; it does not mean zero. Replacing every blank with zero can invent evidence. Our computation excludes incomplete teaching rows and reports how many were excluded. In a real investigation, first check whether the missing value can be measured again. If not, document the treatment instead of silently hiding it."
+  },
+  {
+    "id": "2.3.3",
+    "speaker": "teacher",
+    "scene": 3,
+    "text": "Copying one leaf row creates a duplicate. It increases the displayed row count without introducing a new leaf. Repetition can make a collection look larger than its actual coverage. Our inspection compares the row identifier, measurements, condition and label. Exact duplicate records are excluded from the teaching set. Similar measurements from genuinely different leaves are not automatically duplicates."
+  },
+  {
+    "id": "2.3.4",
+    "speaker": "teacher",
+    "scene": 4,
+    "text": "Now attach the damaged label to a known healthy example. The model still uses its supplied features and the label it was given. It has no independent way to discover that the answer was entered incorrectly. Compare predictions before and after correcting the label. Quality work includes checking labels against a trustworthy source; changing a label only to improve a reported score would invalidate the investigation."
+  },
+  {
+    "id": "2.3.5",
+    "speaker": "teacher",
+    "scene": 5,
+    "text": "Start with teaching examples collected only in sunlight. Test on both sun and shade leaves. Count correct answers for each condition separately. A single overall percentage may hide a weaker result for shade samples. Sampling bias means the way examples were selected does not represent the intended use well enough. In this synthetic investigation, shade leaves have a different drawing pattern, so coverage matters."
+  },
+  {
+    "id": "2.3.6",
+    "speaker": "teacher",
+    "scene": 6,
+    "text": "Add accurately labelled shade examples to the teaching collection. Keep the held-out test items unchanged. Recompute predictions and compare both group scores. Improvement should be explained by the added relevant evidence, not by moving difficult test items into training. Better coverage can help this model, but it does not prove fairness or reliability for all future data. Report what was checked and what remains unknown."
+  },
+  {
+    "id": "2.3.7",
+    "speaker": "teacher",
+    "scene": 7,
+    "text": "An incomplete row needs investigation. A repeated record needs a duplicate check. An incorrect label needs verification. A missing condition needs new representative examples. These problems require different actions. Use the experiment controls one change at a time and explain the effect using the computed counts and group results. More data is not a universal repair: relevant, accurate and appropriately collected evidence is the goal."
+  },
+  {
+    "id": "2.3.8",
+    "speaker": "teacher",
+    "scene": 8,
+    "text": "Chapter 2 connected data types, labelled examples and quality checks. You have seen that a model answer depends on the information it receives. Chapter 3 follows the next step: how a model learns a relationship from examples and why testing must use new evidence. Before leaving, explain one garden mistake and its repair, then try the chapter assessment with the lesson guide closed."
+  }
+]
