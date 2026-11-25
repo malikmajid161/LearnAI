@@ -1,5 +1,11 @@
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
+import { LessonPractice } from "./features/chapter-01/quiz/LessonPractice";
+import {
+  InterfaceLanguageSwitch,
+  useInterfaceLanguage,
+} from "./InterfaceLanguage";
+import lessonInterface from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/interface.json";
 import {
   LessonSections,
   LessonTranscript,
@@ -37,6 +43,9 @@ import { readPage, pageHash, type Page } from "./navigation";
 import { EverydayControls } from "./features/chapter-01/visual-learning/EverydayBoard";
 /** App at this module boundary. */
 export function App() {
+  const { language: interfaceLanguage } = useInterfaceLanguage();
+  const lessonUi = (key: keyof typeof lessonInterface) =>
+    lessonInterface[key][interfaceLanguage];
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [quizSummary, setQuizSummary] = useState(readPreviewResults);
   const [quizSession, setQuizSession] = useState<QuizSession | null>(null);
@@ -92,6 +101,17 @@ export function App() {
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
   if (page === "chapter-two") return <ChapterTwo />;
+  if (page === "lesson-practice")
+    return (
+      <LessonPractice
+        onBack={() => navigate("lesson")}
+        onOutcomes={(events) =>
+          window.dispatchEvent(
+            new CustomEvent("learnai:quiz-outcomes", { detail: events }),
+          )
+        }
+      />
+    );
   if (page === "lesson-two") return <LessonTwo />;
   if (page === "activity")
     return (
@@ -122,7 +142,11 @@ export function App() {
             ))}
           </div>
         </header>
-        <ChapterNavigation active="activity" navigate={navigate} lang={lang} />
+        <ChapterNavigation
+          active="activity"
+          navigate={navigate}
+          lang={interfaceLanguage}
+        />
         <main>
           {runtime ? (
             <Explore
@@ -187,8 +211,14 @@ export function App() {
           <span aria-hidden="true">/</span>
           <span aria-current="page">{t("app.lesson_number")}</span>
         </nav>
+        <InterfaceLanguageSwitch />
       </header>
-      <ChapterNavigation active="lesson" navigate={navigate} lang={lang} />
+      <ChapterNavigation
+        active="lesson"
+        navigate={navigate}
+        lang={interfaceLanguage}
+        showCrumbs={false}
+      />
       <main>
         <div className="lesson-heading">
           <div>
@@ -528,8 +558,14 @@ export function App() {
                 </aside>
               </div>
               <div className="lesson-settings">
+                <button
+                  type="button"
+                  onClick={() => navigate("lesson-practice")}
+                >
+                  {lessonUi("practiceLink")}
+                </button>
                 <button type="button" onClick={() => navigate("quiz")}>
-                  {quizText("quiz.start", lang)} →
+                  {lessonUi("chapterQuizLink")}
                 </button>
                 <button
                   type="button"
@@ -572,9 +608,7 @@ export function App() {
               onSelect={(index) => runtime?.player.seek?.(index)}
             />
             <div className="lesson-next-link">
-              <a href="#/lesson/1.2">
-                Continue to Lesson 1.2 · AI vs Ordinary Software →
-              </a>
+              <a href="#/lesson/1.2">{lessonUi("continueLesson")}</a>
             </div>
           </>
         )}

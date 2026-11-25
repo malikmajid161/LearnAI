@@ -1,0 +1,114 @@
+{
+  "sectionsLabel": {
+    "en": "Lesson 1.1 sections",
+    "ur": "سبق ۱.۱ کے حصے"
+  },
+  "sectionsTitle": {
+    "en": "In this lesson",
+    "ur": "اس سبق میں"
+  },
+  "transcript": {
+    "en": "Read the lesson transcript",
+    "ur": "سبق کا مکمل متن پڑھیں"
+  },
+  "goToNarration": {
+    "en": "Go to narration {number}",
+    "ur": "وضاحت نمبر {number} پر جائیں"
+  },
+  "causeEffect": {
+    "en": "Explore cause and effect",
+    "ur": "تبدیلی کا اثر دیکھیں"
+  },
+  "experimentTitle": {
+    "en": "What if Robo sees different examples?",
+    "ur": "اگر روبو کو الگ مثالیں دکھائیں تو؟"
+  },
+  "experimentInstructions": {
+    "en": "Keep the test object the same. Change the teaching evidence and inspect the computed prediction.",
+    "ur": "جانچنے والی چیز وہی رکھیں۔ سکھانے والی مثالیں بدلیں، پھر حساب سے نکلا جواب دیکھیں۔"
+  },
+  "openExperiment": {
+    "en": "Try a change →",
+    "ur": "تبدیلی آزمائیں ←"
+  },
+  "closeExperiment": {
+    "en": "Close experiment",
+    "ur": "تجربہ بند کریں"
+  },
+  "oneDesign": {
+    "en": "One design",
+    "ur": "ایک شکل کی مثال"
+  },
+  "differentDesign": {
+    "en": "Add a different design",
+    "ur": "الگ شکل کی مثال شامل کریں"
+  },
+  "incorrectLabel": {
+    "en": "Use an incorrect label",
+    "ur": "مثال کو غلط نام دیں"
+  },
+  "oneDesignExplanation": {
+    "en": "Only the long metal design is available. The compact USB is too far from that example under this model’s distance limit.",
+    "ur": "ابھی صرف لمبی دھاتی ڈرائیو کی مثال موجود ہے۔ چھوٹی ڈرائیو کی پیمائش اس مثال سے کافی مختلف ہے، اس لیے یہ محدود ماڈل اسے نہیں پہچانتا۔"
+  },
+  "differentDesignExplanation": {
+    "en": "The compact design now has a nearby labelled example. The model has evidence that supports calling it a USB drive.",
+    "ur": "اب چھوٹی ڈرائیو سے ملتی جلتی مثال بھی موجود ہے، جسے USB ڈرائیو کا نام دیا گیا ہے۔ ماڈل اپنا جواب اسی مثال سے نکالتا ہے۔"
+  },
+  "incorrectLabelExplanation": {
+    "en": "The same compact example is now incorrectly labelled mouse. Its supplied label changes the model’s prediction.",
+    "ur": "اب اسی چھوٹی ڈرائیو کی مثال کو غلطی سے ماؤس کہا گیا ہے۔ مثال کے ساتھ دیا گیا غلط نام ماڈل کا جواب بدل دیتا ہے۔"
+  },
+  "sameObject": {
+    "en": "Same test object",
+    "ur": "جانچ کے لیے وہی چیز"
+  },
+  "compactUsb": {
+    "en": "Compact USB drive",
+    "ur": "چھوٹی USB ڈرائیو"
+  },
+  "availableExamples": {
+    "en": "Available teaching examples",
+    "ur": "سکھانے کے لیے موجود مثالیں"
+  },
+  "metalDesign": {
+    "en": "Long metal design",
+    "ur": "لمبی دھاتی شکل"
+  },
+  "compactDesign": {
+    "en": "Compact design",
+    "ur": "چھوٹی شکل"
+  },
+  "usb": {
+    "en": "USB drive",
+    "ur": "USB ڈرائیو"
+  },
+  "mouse": {
+    "en": "Mouse",
+    "ur": "ماؤس"
+  },
+  "unknown": {
+    "en": "I do not know yet",
+    "ur": "میں ابھی نہیں پہچان سکا"
+  },
+  "prediction": {
+    "en": "Robo predicts",
+    "ur": "روبو کا حساب سے نکلا جواب"
+  },
+  "measurementLimit": {
+    "en": "This classroom recogniser compares supplied shape measurements. It does not inspect a real photograph.",
+    "ur": "یہ تعلیمی ماڈل چیزوں کی دی گئی پیمائشوں کا موازنہ کرتا ہے۔ یہ اصل تصویر کو دیکھ کر چیز نہیں پہچانتا۔"
+  },
+  "continueLesson": {
+    "en": "Continue to Lesson 1.2 · AI vs Ordinary Software →",
+    "ur": "سبق ۱.۲ پر جائیں · AI اور عام سافٹ ویئر کا فرق ←"
+  },
+  "practiceLink": {
+    "en": "Practise Lesson 1.1 →",
+    "ur": "سبق ۱.۱ کی مشق کریں ←"
+  },
+  "chapterQuizLink": {
+    "en": "Chapter 1 assessment →",
+    "ur": "باب ۱ کی جانچ ←"
+  }
+}

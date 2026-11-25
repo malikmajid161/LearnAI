@@ -146,5 +146,17 @@
   "lesson_two_detail": {
     "en": "Compare explicit rules and learned patterns",
     "ur": "لکھے ہوئے قواعد اور سیکھے ہوئے نمونوں کا فرق سمجھیں۔"
+  },
+  "interfaceLanguage": {
+    "en": "Interface language",
+    "ur": "انٹرفیس کی زبان"
+  },
+  "englishLanguage": {
+    "en": "English",
+    "ur": "English"
+  },
+  "urduLanguage": {
+    "en": "اردو",
+    "ur": "اردو"
   }
 }

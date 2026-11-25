@@ -22,7 +22,7 @@ Every lesson passes `{lang, initialState, config}` and receives `onChange(state)
 
 ### 1.1 What is AI?
 - Idea: a recogniser can use labelled examples; a different appearance need not mean a different object. Some AI systems learn patterns for a limited task. Avoid claiming that every AI system learns in the same way as a person.
-- Introduces: `ai`, `narrow_ai`. Builds on: none. Explain examples and names informally; formal `label`/`dataset` definitions come in Chapter 2.
+- Introduces: `ai`, `learned_program`, `narrow_ai`. Builds on: none. Explain examples and names informally; formal `label`/`dataset` definitions come in Chapter 2.
 - Example → simple → technical → handoff: Ali meets an unfamiliar USB drive; sees different USB designs; Robo compares supplied measurements; the student predicts what a changed example will do.
 - EN anchor: “These objects look different, but both store files. Robo needs useful examples to recognise a new design.”
 - UR anchor: “یہ چیزیں الگ دکھائی دیتی ہیں، لیکن دونوں میں فائلیں محفوظ ہوتی ہیں۔ نئی شکل پہچاننے کے لیے روبو کو مناسب مثالیں چاہییں۔”
@@ -32,7 +32,7 @@ Every lesson passes `{lang, initialState, config}` and receives `onChange(state)
 - Internet: none. Existing Urdu voice provenance must be preserved; natural voice quality remains a review item.
 
 ### 1.2 AI vs ordinary software
-- Introduces: `rule_based_program`, `learned_program`. Builds on: `ai`, `narrow_ai`.
+- Introduces: `rule_based_program`. Builds on: `ai`, `learned_program`, `narrow_ai`.
 - Scenario: school-junction controller. A fixed timer follows written instructions. A learned camera classifier estimates queue category from labelled simplified thumbnails; a controller still applies explicit safety rules. No spam or repeated human-learning story.
 - Sequence: watch a quiet junction; write a timer instruction; change arrivals; inspect labelled thumbnails; compute class means; compare a new thumbnail; inspect a wrong label; discuss limits and other applications; handoff.
 - EN: “A written rule tells a program what to do. A learned pattern comes from examples. One application can use both.”
@@ -233,3 +233,5 @@ After Chapter 10 the Final Project Workspace remains Khuzaima's module. Majid's 
 26 November 2026, before chapter-specific drafting: searched official Class IX/X computer-science sources. STBB's IX/X catalogues and Class X Computer Science 2025–26 book entry were accessible. NBF Grade 9 and NCERT IX PDF requests timed out through the browsing fetch; STBB X PDF exceeded that fetcher's size limit. Catalogue discovery alone is not a textbook reading-level review. Retrieve/read sample pages before claiming each chapter's calibration complete. Sources: https://portal.stbb.edu.pk/ebooks/class.php?id=10 ; https://portal.stbb.edu.pk/ebooks/book.php?id=204 ; https://www.nbf.org.pk/sites/default/files/Computer%20Grade%209-1.pdf . Do not copy narration or exercises from these books.
 
 Subsequent local fetch of NBF Grade 9 succeeded (167 pages). Visually read physical page 10 / printed page 7: an introductory explanation uses hardware/software, information and arithmetic with concrete counting-device illustrations. For LearnAI, introduce technical terms with a visible example, shorten the longer textbook-style sentences and avoid assuming programming knowledge. This observation calibrates vocabulary; no textbook wording or image is included in the app. Grade 10 sample review remains pending.
+
+STBB Grade 10 local fetch also succeeded. Visually read physical page 10 / printed page 6: step lists connect a familiar everyday task to the idea of an algorithm, and arithmetic examples include average and percentage. For Chapter 1's distinction, explain written instructions through visible actions rather than code; do not assume the student already understands a model, label or training. The sample is reading-level evidence only; no wording or images are copied. PDF rendering reported font/form metadata warnings, but the inspected sample rendered legibly.

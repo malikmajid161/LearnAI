@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import interfaceStrings from "./shell-strings.json";
 export type InterfaceLanguage = "en" | "ur";
 /** Read Language at this module boundary. */
 function readLanguage(): InterfaceLanguage {
@@ -53,14 +54,14 @@ export function InterfaceLanguageSwitch() {
     <div
       className="language-switch"
       role="group"
-      aria-label="Interface language"
+      aria-label={interfaceStrings.interfaceLanguage[language]}
     >
       <button
         type="button"
         aria-pressed={language === "en"}
         onClick={() => setLanguage("en")}
       >
-        English
+        {interfaceStrings.englishLanguage[language]}
       </button>
       <button
         type="button"
@@ -68,7 +69,7 @@ export function InterfaceLanguageSwitch() {
         aria-pressed={language === "ur"}
         onClick={() => setLanguage("ur")}
       >
-        اردو
+        {interfaceStrings.urduLanguage[language]}
       </button>
     </div>
   );

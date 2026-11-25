@@ -1,5 +1,7 @@
 # Lesson 1.1: human learning, then everyday AI
 
+Continuation scope: plans/L1.1-completion.spec.md, authorized by the owner's Chapters 1–4 task on 26 November 2026. Existing story/audio remain preserved; complete bilingual visual-learning labels before further lesson work. Whole-lesson finalization still needs provider and independent review.
+
 Status: built for owner/independent review; not finalized
 Lock: builder:majid
 Branch: build/L1.1

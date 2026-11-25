@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "1.1.practice.q1": {
+      "en": "Ali sees an unfamiliar object. Which first step would help him understand it?",
+      "ur": "علی پہلی بار ایک چیز دیکھتا ہے۔ اسے سمجھنے کے لیے پہلے کیا کرنا بہتر ہے؟"
+    },
+    "1.1.practice.q1.a": {
+      "en": "Ask what it does and compare examples.",
+      "ur": "اس کا کام پوچھے اور مثالوں کا موازنہ کرے۔"
+    },
+    "1.1.practice.q1.b": {
+      "en": "Decide from its colour alone.",
+      "ur": "صرف رنگ سے فیصلہ کرے۔"
+    },
+    "1.1.practice.q1.c": {
+      "en": "Assume every small object is a mouse.",
+      "ur": "ہر چھوٹی چیز کو ماؤس سمجھے۔"
+    },
+    "1.1.practice.q1.d": {
+      "en": "Memorise its name without asking its use.",
+      "ur": "کام پوچھے بغیر صرف نام یاد کرے۔"
+    },
+    "1.1.practice.q1.why": {
+      "en": "Asking about use and comparing examples gives useful evidence. Colour, size or a memorised name alone does not explain the object.",
+      "ur": "کام پوچھنے اور مثالیں دیکھنے سے مفید معلومات ملتی ہیں۔ صرف رنگ، سائز یا یاد کیا ہوا نام چیز کا کام نہیں سمجھاتا۔"
+    },
+    "1.1.practice.q2": {
+      "en": "One USB drive has a metal body and another has a plastic body. What can both still do?",
+      "ur": "ایک USB ڈرائیو دھات کی ہے اور دوسری پلاسٹک کی۔ دونوں کا کون سا کام ایک ہو سکتا ہے؟"
+    },
+    "1.1.practice.q2.a": {
+      "en": "Identify every object nearby.",
+      "ur": "آس پاس کی ہر چیز پہچاننا۔"
+    },
+    "1.1.practice.q2.b": {
+      "en": "Store files.",
+      "ur": "فائلیں محفوظ کرنا۔"
+    },
+    "1.1.practice.q2.c": {
+      "en": "Only work if their colours match.",
+      "ur": "صرف ایک جیسے رنگ پر کام کرنا۔"
+    },
+    "1.1.practice.q2.d": {
+      "en": "Become a different object whenever the body changes.",
+      "ur": "بیرونی شکل بدلنے پر الگ قسم کی چیز بن جانا۔"
+    },
+    "1.1.practice.q2.why": {
+      "en": "Different bodies can hold the same kind of storage device. Matching colours are not required; a USB drive does not become an all-purpose recognizer.",
+      "ur": "الگ بیرونی شکل میں بھی ایک ہی کام کرنے والی ڈرائیو ہو سکتی ہے۔ رنگ ایک ہونا ضروری نہیں، اور USB ڈرائیو ہر چیز پہچاننے والا نظام نہیں۔"
+    },
+    "1.1.practice.q3": {
+      "en": "Robo has seen only a long USB design. What evidence could help with a compact USB?",
+      "ur": "روبو نے صرف لمبی USB ڈرائیو دیکھی ہے۔ چھوٹی ڈرائیو پہچاننے میں کون سی مثال مدد دے سکتی ہے؟"
+    },
+    "1.1.practice.q3.a": {
+      "en": "An unrelated classroom chair.",
+      "ur": "کلاس کی غیر متعلقہ کرسی۔"
+    },
+    "1.1.practice.q3.b": {
+      "en": "A faster animation without new evidence.",
+      "ur": "نئی مثال کے بغیر تیز حرکت۔"
+    },
+    "1.1.practice.q3.c": {
+      "en": "A compact USB example with the correct name.",
+      "ur": "درست نام کے ساتھ چھوٹی USB ڈرائیو کی مثال۔"
+    },
+    "1.1.practice.q3.d": {
+      "en": "More copies of the same long design only.",
+      "ur": "صرف اسی لمبی شکل کی مزید نقلیں۔"
+    },
+    "1.1.practice.q3.why": {
+      "en": "A different correctly named design adds relevant evidence. Repeating one design, showing an unrelated object or speeding up the screen does not add that missing example.",
+      "ur": "درست نام والی الگ شکل سے متعلقہ مثال ملتی ہے۔ ایک ہی شکل دہرانے، غیر متعلقہ چیز دکھانے یا حرکت تیز کرنے سے وہ کمی پوری نہیں ہوتی۔"
+    },
+    "1.1.practice.q4": {
+      "en": "A USB example was incorrectly named Mouse. Robo now repeats that name. What should be checked?",
+      "ur": "USB کی مثال کو غلطی سے ماؤس کہا گیا۔ روبو اب وہی نام بتاتا ہے۔ کیا جانچنا چاہیے؟"
+    },
+    "1.1.practice.q4.a": {
+      "en": "Only the colour of the page.",
+      "ur": "صرف صفحے کا رنگ۔"
+    },
+    "1.1.practice.q4.b": {
+      "en": "Only how loudly the teacher speaks.",
+      "ur": "صرف استاد کی آواز کی بلندی۔"
+    },
+    "1.1.practice.q4.c": {
+      "en": "Nothing, because models always fix names themselves.",
+      "ur": "کچھ نہیں، ماڈل ہمیشہ نام خود درست کر لیتے ہیں۔"
+    },
+    "1.1.practice.q4.d": {
+      "en": "The name supplied with the example.",
+      "ur": "مثال کے ساتھ دیا گیا نام۔"
+    },
+    "1.1.practice.q4.why": {
+      "en": "This recognizer uses the supplied names. A wrong name can change its answer; page colour or loudness does not correct the example.",
+      "ur": "یہ ماڈل مثالوں کے ساتھ دیے گئے نام استعمال کرتا ہے۔ غلط نام جواب بدل سکتا ہے؛ صفحے کا رنگ یا بلند آواز اسے درست نہیں کرتی۔"
+    },
+    "1.1.practice.q5": {
+      "en": "A test object is unlike the examples available to this small recognizer. Which response can be reasonable?",
+      "ur": "جانچنے والی چیز اس چھوٹے ماڈل کی مثالوں سے مختلف ہے۔ کون سا جواب مناسب ہو سکتا ہے؟"
+    },
+    "1.1.practice.q5.a": {
+      "en": "I do not know yet.",
+      "ur": "میں ابھی نہیں پہچان سکا۔"
+    },
+    "1.1.practice.q5.b": {
+      "en": "I understand every object in the world.",
+      "ur": "میں دنیا کی ہر چیز سمجھتا ہوں۔"
+    },
+    "1.1.practice.q5.c": {
+      "en": "Every unknown object must be a USB drive.",
+      "ur": "ہر نامعلوم چیز USB ڈرائیو ہے۔"
+    },
+    "1.1.practice.q5.d": {
+      "en": "The student must have broken the computer.",
+      "ur": "طالب علم نے ضرور کمپیوٹر خراب کیا ہے۔"
+    },
+    "1.1.practice.q5.why": {
+      "en": "This particular model has an unknown response when its evidence is too different. That limit is not proof of a broken computer, and it is not a rule that every AI system uses.",
+      "ur": "اس خاص ماڈل میں مثالیں بہت مختلف ہوں تو نامعلوم جواب آ سکتا ہے۔ یہ کمپیوٹر خراب ہونے کا ثبوت نہیں، اور ہر AI نظام لازماً یہی اصول استعمال نہیں کرتا۔"
+    },
+    "1.1.practice.q6": {
+      "en": "Robo recognizes one new USB correctly. What is the most careful next step?",
+      "ur": "روبو نے ایک نئی USB درست پہچان لی۔ اب محتاط اگلا قدم کیا ہے؟"
+    },
+    "1.1.practice.q6.a": {
+      "en": "Stop checking because one success proves all cases.",
+      "ur": "جانچ بند کر دیں کیونکہ ایک کامیابی تمام صورتیں ثابت کرتی ہے۔"
+    },
+    "1.1.practice.q6.b": {
+      "en": "Try several varied objects and inspect mistakes.",
+      "ur": "کئی مختلف چیزیں آزمائیں اور غلطیاں دیکھیں۔"
+    },
+    "1.1.practice.q6.c": {
+      "en": "Claim it can recognize everything.",
+      "ur": "دعویٰ کریں کہ یہ ہر چیز پہچان سکتا ہے۔"
+    },
+    "1.1.practice.q6.d": {
+      "en": "Hide every later wrong answer.",
+      "ur": "بعد کے سب غلط جواب چھپا دیں۔"
+    },
+    "1.1.practice.q6.why": {
+      "en": "One successful case gives evidence about that case. Varied tests can reveal limits; hiding errors or making a universal claim gives no reliable evidence.",
+      "ur": "ایک کامیاب مثال صرف اسی صورت کے بارے میں ثبوت دیتی ہے۔ مختلف جانچ سے حدود سامنے آ سکتی ہیں؛ غلطیاں چھپانے یا ہر چیز پہچاننے کا دعویٰ کرنے سے معتبر ثبوت نہیں ملتا۔"
+    },
+    "1.1.practice.q7": {
+      "en": "Two students write the same digit with different shapes. Why should both styles be tried?",
+      "ur": "دو طالب علم ایک ہی ہندسہ الگ انداز میں لکھتے ہیں۔ دونوں انداز کیوں آزمانے چاہییں؟"
+    },
+    "1.1.practice.q7.a": {
+      "en": "A model never makes handwriting mistakes.",
+      "ur": "ماڈل لکھائی میں کبھی غلطی نہیں کرتا۔"
+    },
+    "1.1.practice.q7.b": {
+      "en": "Only the page number matters.",
+      "ur": "صرف صفحہ نمبر اہم ہے۔"
+    },
+    "1.1.practice.q7.c": {
+      "en": "The picture values can differ even when the intended digit is the same.",
+      "ur": "مطلوبہ ہندسہ ایک ہونے پر بھی تصویر کی قدریں الگ ہو سکتی ہیں۔"
+    },
+    "1.1.practice.q7.d": {
+      "en": "The intended digit must change whenever handwriting changes.",
+      "ur": "لکھائی بدلنے پر ہندسہ لازماً بدل جاتا ہے۔"
+    },
+    "1.1.practice.q7.why": {
+      "en": "Writing styles can produce different pixel patterns. Testing varied styles checks whether this recognizer handles them; handwriting does not guarantee a correct model answer.",
+      "ur": "لکھنے کے الگ انداز سے پکسلز کا انداز بدل سکتا ہے۔ مختلف انداز آزمانے سے معلوم ہوتا ہے کہ یہ ماڈل انہیں پہچانتا ہے یا نہیں۔"
+    },
+    "1.1.practice.q8": {
+      "en": "A next-word suggestion fits the sentence pattern. What should the writer still check?",
+      "ur": "اگلے لفظ کی تجویز جملے کے انداز میں ٹھیک لگتی ہے۔ لکھنے والے کو پھر بھی کیا دیکھنا چاہیے؟"
+    },
+    "1.1.practice.q8.a": {
+      "en": "Assume every fluent suggestion is true.",
+      "ur": "روانی والی ہر تجویز کو سچ سمجھ لیں۔"
+    },
+    "1.1.practice.q8.b": {
+      "en": "Use it only because it appeared first.",
+      "ur": "صرف پہلے آنے کی وجہ سے اسے استعمال کریں۔"
+    },
+    "1.1.practice.q8.c": {
+      "en": "Ignore the rest of the sentence.",
+      "ur": "باقی جملہ نظر انداز کریں۔"
+    },
+    "1.1.practice.q8.d": {
+      "en": "Whether it expresses the intended meaning.",
+      "ur": "کیا یہ مطلوبہ مطلب بتاتی ہے؟"
+    },
+    "1.1.practice.q8.why": {
+      "en": "A likely continuation can still be unsuitable. Check meaning and facts rather than treating order or fluent wording as proof.",
+      "ur": "ممکنہ اگلا لفظ پھر بھی نامناسب ہو سکتا ہے۔ ترتیب یا روانی کو ثبوت سمجھنے کے بجائے مطلب اور حقائق جانچیں۔"
+    },
+    "1.1.practice.q9": {
+      "en": "A reader marks several science books as liked. Why might a small recommender suggest another science book?",
+      "ur": "ایک قاری کئی سائنسی کتابیں پسند کرتا ہے۔ چھوٹا سفارشی ماڈل دوسری سائنسی کتاب کیوں دکھا سکتا ہے؟"
+    },
+    "1.1.practice.q9.a": {
+      "en": "It compares book features with the supplied preferences.",
+      "ur": "وہ کتاب کی خصوصیات کا دی گئی پسند سے موازنہ کرتا ہے۔"
+    },
+    "1.1.practice.q9.b": {
+      "en": "It knows every thought of the reader.",
+      "ur": "وہ قاری کی ہر سوچ جانتا ہے۔"
+    },
+    "1.1.practice.q9.c": {
+      "en": "Every student must like the same books.",
+      "ur": "ہر طالب علم کو ایک ہی کتابیں پسند ہونی چاہییں۔"
+    },
+    "1.1.practice.q9.d": {
+      "en": "The first book in any list is always best.",
+      "ur": "ہر فہرست کی پہلی کتاب ہمیشہ بہترین ہے۔"
+    },
+    "1.1.practice.q9.why": {
+      "en": "This example uses the preferences and book descriptions it was given. It does not read minds or establish that every reader has the same interests.",
+      "ur": "یہ مثال دی گئی پسند اور کتابوں کی معلومات استعمال کرتی ہے۔ یہ ذہن نہیں پڑھتی اور تمام قارئین کی پسند ایک ہونے کا ثبوت نہیں دیتی۔"
+    },
+    "1.1.practice.q10": {
+      "en": "A calculator adds a long list very quickly. Does speed alone show it learned from examples?",
+      "ur": "کیلکولیٹر لمبی فہرست تیزی سے جمع کرتا ہے۔ کیا صرف رفتار سے ثابت ہوتا ہے کہ اس نے مثالوں سے سیکھا؟"
+    },
+    "1.1.practice.q10.a": {
+      "en": "No. Computers cannot follow arithmetic instructions.",
+      "ur": "نہیں۔ کمپیوٹر حساب کی ہدایات پر چل نہیں سکتے۔"
+    },
+    "1.1.practice.q10.b": {
+      "en": "No. Written arithmetic instructions can explain the calculation.",
+      "ur": "نہیں۔ حساب کی لکھی ہوئی ہدایات سے بھی یہ کام ہو سکتا ہے۔"
+    },
+    "1.1.practice.q10.c": {
+      "en": "Yes. All fast programs learn from examples.",
+      "ur": "ہاں۔ ہر تیز پروگرام مثالوں سے سیکھتا ہے۔"
+    },
+    "1.1.practice.q10.d": {
+      "en": "Yes. A larger answer always means AI.",
+      "ur": "ہاں۔ بڑا جواب ہمیشہ AI ہوتا ہے۔"
+    },
+    "1.1.practice.q10.why": {
+      "en": "Computers can execute written arithmetic steps quickly. Speed or a large number alone does not demonstrate learning; Lesson 1.2 explores that difference further.",
+      "ur": "کمپیوٹر حساب کے لکھے ہوئے مراحل تیزی سے چلا سکتے ہیں۔ رفتار یا بڑا عدد اکیلے سیکھنے کا ثبوت نہیں۔ سبق ۱.۲ اس فرق کو مزید واضح کرتا ہے۔"
+    },
+    "1.1.practice.q11": {
+      "en": "You want to see how a new teaching example changes Robo. What makes the comparison clearer?",
+      "ur": "آپ دیکھنا چاہتے ہیں کہ نئی مثال روبو کا جواب کیسے بدلتی ہے۔ موازنہ کیسے واضح ہوگا؟"
+    },
+    "1.1.practice.q11.a": {
+      "en": "Compare results without noting the examples used.",
+      "ur": "استعمال شدہ مثالیں دیکھے بغیر جواب ملائیں۔"
+    },
+    "1.1.practice.q11.b": {
+      "en": "Write the desired answer before running the model.",
+      "ur": "ماڈل چلانے سے پہلے مطلوبہ جواب لکھ دیں۔"
+    },
+    "1.1.practice.q11.c": {
+      "en": "Keep the test object fixed and change one teaching example.",
+      "ur": "جانچنے والی چیز وہی رکھیں اور سکھانے کی ایک مثال بدلیں۔"
+    },
+    "1.1.practice.q11.d": {
+      "en": "Change every object and every name at once.",
+      "ur": "سب چیزیں اور نام ایک ساتھ بدل دیں۔"
+    },
+    "1.1.practice.q11.why": {
+      "en": "Keeping the test object fixed makes the effect of a changed example easier to inspect. Changing everything or supplying the desired result hides what actually caused the difference.",
+      "ur": "جانچنے والی چیز وہی رکھنے سے نئی مثال کا اثر واضح ہوتا ہے۔ ہر چیز بدلنے یا مطلوبہ جواب پہلے لکھ دینے سے اصل وجہ چھپ جاتی ہے۔"
+    },
+    "1.1.practice.q12": {
+      "en": "Which description best fits the small Robo recognizer in this lesson?",
+      "ur": "اس سبق کے چھوٹے روبو ماڈل کی درست وضاحت کون سی ہے؟"
+    },
+    "1.1.practice.q12.a": {
+      "en": "It understands everything just like a person.",
+      "ur": "وہ انسان کی طرح ہر بات سمجھتا ہے۔"
+    },
+    "1.1.practice.q12.b": {
+      "en": "It cannot make any mistake after one example.",
+      "ur": "ایک مثال کے بعد وہ کوئی غلطی نہیں کر سکتا۔"
+    },
+    "1.1.practice.q12.c": {
+      "en": "It sees details that were never supplied to it.",
+      "ur": "وہ ایسی معلومات بھی دیکھتا ہے جو اسے دی ہی نہیں گئیں۔"
+    },
+    "1.1.practice.q12.d": {
+      "en": "It uses supplied examples for a limited recognition task.",
+      "ur": "وہ محدود پہچان کے کام میں دی گئی مثالیں استعمال کرتا ہے۔"
+    },
+    "1.1.practice.q12.why": {
+      "en": "The recognizer has a limited task and limited evidence. Its useful results do not mean human-level understanding, perfect answers or access to information it never received.",
+      "ur": "اس ماڈل کا کام اور اس کی معلومات محدود ہیں۔ مفید جواب کا مطلب انسانی سمجھ، ہر بار درست جواب یا ایسی معلومات تک رسائی نہیں جو اسے ملی ہی نہیں۔"
+    },
+    "practice.title": {
+      "en": "Practise what you discovered",
+      "ur": "جو سیکھا ہے، اسے آزمائیں"
+    },
+    "practice.intro": {
+      "en": "Work at your own pace. Review your choices, then submit the whole practice.",
+      "ur": "اپنی رفتار سے کام کریں۔ اپنے جواب دیکھیں، پھر پوری مشق جمع کریں۔"
+    },
+    "practice.previous": {
+      "en": "Previous",
+      "ur": "پچھلا"
+    },
+    "practice.next": {
+      "en": "Next",
+      "ur": "اگلا"
+    },
+    "practice.submit": {
+      "en": "Submit practice",
+      "ur": "مشق جمع کریں"
+    },
+    "practice.incomplete": {
+      "en": "Answer each item before submitting.",
+      "ur": "جمع کرنے سے پہلے ہر سوال کا جواب دیں۔"
+    },
+    "practice.review": {
+      "en": "Review your thinking",
+      "ur": "اپنی سمجھ کا جائزہ لیں"
+    },
+    "practice.reviewNote": {
+      "en": "Read the explanation for each choice. You can repeat this practice.",
+      "ur": "ہر جواب کی وضاحت پڑھیں۔ آپ یہ مشق دوبارہ کر سکتے ہیں۔"
+    },
+    "practice.retry": {
+      "en": "Repeat practice",
+      "ur": "مشق دوبارہ کریں"
+    },
+    "practice.back": {
+      "en": "Back to learning",
+      "ur": "سبق پر واپس جائیں"
+    },
+    "practice.correct": {
+      "en": "Your choice is correct.",
+      "ur": "آپ کا جواب درست ہے۔"
+    },
+    "practice.incorrect": {
+      "en": "Review this idea.",
+      "ur": "اس بات کو دوبارہ سمجھیں۔"
+    },
+    "practice.correctAnswer": {
+      "en": "Correct choice",
+      "ur": "درست جواب"
+    },
+    "practice.progress": {
+      "en": "Item {number} of {total}",
+      "ur": "سوال {number} از {total}"
+    },
+    "practice.questionList": {
+      "en": "Practice items",
+      "ur": "مشق کے سوالات"
+    }
+  }
+}

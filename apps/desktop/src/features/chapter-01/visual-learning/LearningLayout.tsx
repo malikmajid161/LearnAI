@@ -1,9 +1,17 @@
-// Learning layout implementation. Owner: Majid.
+// Presents Lesson 1.1 navigation, transcript and computed example comparisons. Owner: Majid.
 import { useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
 import { predict, type Example } from "@learnai/widgets-sim/recognizer";
 import scene from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/scene.json";
 import { text } from "../../../runtime";
+import { useInterfaceLanguage } from "../../../InterfaceLanguage";
+import dictionary from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/interface.json";
+
+/** Resolve interface text without changing the student's selected narration language. */
+function useLessonInterface() {
+  const { language } = useInterfaceLanguage();
+  return (key: keyof typeof dictionary) => dictionary[key][language];
+}
 
 /** Lesson Sections at this module boundary. */
 export function LessonSections({
@@ -13,9 +21,10 @@ export function LessonSections({
   active: number;
   onSelect: (index: number) => void;
 }) {
+  const ui = useLessonInterface();
   return (
-    <aside className="lesson-section-list" aria-label="Lesson 1.1 sections">
-      <h2>In this lesson</h2>
+    <aside className="lesson-section-list" aria-label={ui("sectionsLabel")}>
+      <h2>{ui("sectionsTitle")}</h2>
       {Array.from({ length: 12 }, (_, i) => i + 1).map((number) => {
         const index = scene.beats.findIndex((beat) =>
           beat.animation.actions.some(
@@ -51,14 +60,18 @@ export function LessonTranscript({
   onSelect: (index: number) => void;
   lang: "en" | "ur";
 }) {
+  const ui = useLessonInterface();
   return (
     <details className="lesson-transcript">
-      <summary>Read the lesson transcript</summary>
+      <summary>{ui("transcript")}</summary>
       {scene.beats.map((beat, index) => (
         <p key={beat.id}>
           <button
             onClick={() => onSelect(index)}
-            aria-label={`Go to narration ${index + 1}`}
+            aria-label={ui("goToNarration").replace(
+              "{number}",
+              String(index + 1),
+            )}
           >
             {index + 1}
           </button>
@@ -75,28 +88,30 @@ const examples: Example[] = [
 ];
 const variants = [
   {
-    name: "One design",
+    name: "oneDesign",
     examples: examples.slice(0, 1),
-    explanation:
-      "Only the long metal design is available. The compact USB is too far from that example under this model’s distance limit.",
+    explanation: "oneDesignExplanation",
   },
   {
-    name: "Add a different design",
+    name: "differentDesign",
     examples,
-    explanation:
-      "The compact design now has a nearby labelled example. The model has evidence that supports calling it a USB drive.",
+    explanation: "differentDesignExplanation",
   },
   {
-    name: "Use an incorrect label",
+    name: "incorrectLabel",
     examples: examples.map((e) =>
       e.id === "compact" ? { ...e, label: "mouse" as const } : e,
     ),
-    explanation:
-      "The same compact example is now incorrectly labelled mouse. Its supplied label changes the model’s prediction.",
+    explanation: "incorrectLabelExplanation",
   },
-];
-/** Learning What If at this module boundary. */
+] satisfies {
+  name: keyof typeof dictionary;
+  examples: Example[];
+  explanation: keyof typeof dictionary;
+}[];
+/** Compare the same query against changed evidence using the existing recognizer. */
 export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
+  const ui = useLessonInterface();
   const [open, setOpen] = useState(false),
     [selected, setSelected] = useState(0);
   const variant = variants[selected],
@@ -104,12 +119,9 @@ export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="learning-what-if">
       <header>
-        <p className="eyebrow">Explore cause and effect</p>
-        <h2>What if Robo sees different examples?</h2>
-        <p>
-          Keep the test object the same. Change the teaching evidence and
-          inspect the computed prediction.
-        </p>
+        <p className="eyebrow">{ui("causeEffect")}</p>
+        <h2>{ui("experimentTitle")}</h2>
+        <p>{ui("experimentInstructions")}</p>
       </header>
       <button
         aria-expanded={open}
@@ -119,7 +131,7 @@ export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
           setOpen(!open);
         }}
       >
-        {open ? "Close experiment" : "Try a change →"}
+        {ui(open ? "closeExperiment" : "openExperiment")}
       </button>
       {open && (
         <div id="lesson-one-what-if">
@@ -130,45 +142,46 @@ export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
                 aria-pressed={selected === i}
                 onClick={() => setSelected(i)}
               >
-                {variant.name}
+                {ui(variant.name)}
               </button>
             ))}
           </div>
           <div className="learning-evidence-comparison">
             <div>
-              <small>Same test object</small>
+              <small>{ui("sameObject")}</small>
               <svg
                 viewBox="-45 -35 90 70"
                 role="img"
-                aria-label="Compact USB drive"
+                aria-label={ui("compactUsb")}
               >
                 <ObjectArt kind="usb-compact" />
               </svg>
-              <h3>Compact USB drive</h3>
+              <h3>{ui("compactUsb")}</h3>
             </div>
             <div>
-              <small>Available teaching examples</small>
+              <small>{ui("availableExamples")}</small>
               {variant.examples.map((e) => (
                 <p key={e.id}>
-                  {e.id === "metal" ? "Long metal design" : "Compact design"}
-                  <strong>{e.label === "usb" ? "USB drive" : "Mouse"}</strong>
+                  {ui(e.id === "metal" ? "metalDesign" : "compactDesign")}
+                  <strong>{ui(e.label === "usb" ? "usb" : "mouse")}</strong>
                 </p>
               ))}
-              <small>Robo predicts</small>
+              <small>{ui("prediction")}</small>
               <h3 aria-live="polite">
-                {result.label === "usb"
-                  ? "USB drive"
-                  : result.label === "mouse"
-                    ? "Mouse"
-                    : "I do not know yet"}
+                {ui(
+                  result.label === "usb"
+                    ? "usb"
+                    : result.label === "mouse"
+                      ? "mouse"
+                      : "unknown",
+                )}
               </h3>
             </div>
           </div>
-          <p className="learning-what-if-explanation">{variant.explanation}</p>
-          <small>
-            This classroom recogniser compares supplied shape measurements. It
-            does not inspect a real photograph.
-          </small>
+          <p className="learning-what-if-explanation">
+            {ui(variant.explanation)}
+          </p>
+          <small>{ui("measurementLimit")}</small>
         </div>
       )}
     </section>

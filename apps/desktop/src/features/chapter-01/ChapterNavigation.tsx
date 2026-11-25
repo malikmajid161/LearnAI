@@ -7,10 +7,12 @@ export function ChapterNavigation({
   active,
   navigate,
   lang = "en",
+  showCrumbs = true,
 }: {
   active: Page;
   navigate: (page: Page) => void;
   lang?: "en" | "ur";
+  showCrumbs?: boolean;
 }) {
   const text = (id: string) =>
     (dictionary.strings as Record<string, { en: string; ur: string }>)[
@@ -31,17 +33,19 @@ export function ChapterNavigation({
   );
   return (
     <div className="chapter-navigation">
-      <nav className="chapter-crumbs" aria-label={text("location")}>
-        {link("home", text("home"))}
-        <span aria-hidden="true">/</span>
-        {link("chapter", text("chapter"))}
-        {active !== "chapter" && (
-          <>
-            <span aria-hidden="true">/</span>
-            <span>{text(active)}</span>
-          </>
-        )}
-      </nav>
+      {showCrumbs && (
+        <nav className="chapter-crumbs" aria-label={text("location")}>
+          {link("home", text("home"))}
+          <span aria-hidden="true">/</span>
+          {link("chapter", text("chapter"))}
+          {active !== "chapter" && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>{text(active)}</span>
+            </>
+          )}
+        </nav>
+      )}
       <nav className="chapter-module-tabs" aria-label={text("modules")}>
         {(["lesson", "activity", "quiz"] as const).map((page) =>
           link(page, text(page)),
