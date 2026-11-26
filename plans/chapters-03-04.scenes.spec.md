@@ -17,3 +17,16 @@ Each lesson also receives canonical scene.json, strings.json and quiz.json compa
 Read-level research before this chapter drafting: repeated official Grade IX/X textbook search on 26 November; use the already inspected NBF Grade 9 introductory and STBB Grade 10 step/algorithm samples only to calibrate vocabulary. Use visible familiar examples and short procedural explanations; copy no text or illustrations.
 
 After constructing all four chapters, run all module suites/lint/typecheck/build/contracts/acceptance, compare calculation outputs with references, then verify every lesson's English/Urdu controls, captions, audio, practical quiz, navigation and error output. Native run and target hardware remain separate evidence. Mark lesson build states honestly; no finalization with missing provider integration.
+
+## Amendment 1: stale route and card-count assertions (Planner, unconfirmed until Majid confirms in the PR)
+
+Reason: `plans/cleanup-01.spec.md` step 1 says "Preserve all existing tests unchanged", but Chapters 3-4 are now built and two older assertions describe the repo before they existed. CI on 9528dd4 fails only on these two (desktop vitest, 2 failed, 68 passed).
+
+Majid asked in chat to remove these conflicts. This amendment records that approval for exactly these edits and nothing else:
+
+1. `apps/desktop/tests/chapter-two.test.tsx`: `readPage("#/lesson/3.1")` is expected to be `"guided-course"` (was `"home"`). Add `readPage("#/lesson/5.1")` expected `"home"`, so an absent chapter is still checked. Rename the test title from "absent Chapter 3" to "absent Chapter 5".
+2. `apps/desktop/tests/navigation.test.ts`: the "Coming soon" count is 6 (was 8).
+
+Rules: change expected values only. Do not delete, skip or weaken any other assertion. Do not touch `tests/acceptance/`. The Builder lists both edits in the result file. Re-run the desktop suite and report real output.
+
+Planner check, in a scratch copy of 9528dd4 and not committed: before the edit 2 failed, 12 passed (the two files). After the edit 14/14 passed in those files and 70/70 in the full desktop suite (29 files, 4 workers). Prettier check passed. `ruff` is not installed in the Planner session, so the Python lint step was not run.
