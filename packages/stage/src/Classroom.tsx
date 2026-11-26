@@ -2,6 +2,7 @@
 import { useId, type ReactNode } from "react";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
+import { walkingPose, bendJoint } from "./presentation";
 export { LearningObject } from "./LearningObject";
 export { presenterAt, assistantAt } from "./presentation";
 export type { MouthPose } from "./Mouth";
@@ -244,12 +245,7 @@ function Arm({
   hand: [number, number];
   sleeve: string;
 }) {
-  const dx = hand[0] - shoulder[0],
-    dy = hand[1] - shoulder[1];
-  const elbow: [number, number] = [
-    shoulder[0] + dx * 0.47 + (dx < 0 ? -7 : 7),
-    shoulder[1] + dy * 0.5,
-  ];
+  const elbow = bendJoint(shoulder, hand, 32, 35, shoulder[0] < 0 ? 1 : -1);
   return (
     <g data-part="arm" strokeLinecap="round" strokeLinejoin="round">
       <path
@@ -287,21 +283,7 @@ function Character({
   const robot = actor.rig === "robot",
     teacher = actor.rig === "teacher";
   const scale = teacher ? 1.03 : robot ? 0.96 : 0.91;
-  const walk = Boolean(actor.tween);
-  const walkPhase = actor.tween
-    ? Math.max(
-        0,
-        Math.min(
-          1,
-          (clock - actor.tween.start) / Math.max(1, actor.tween.duration),
-        ),
-      )
-    : 0;
-  const stride = Math.sin(Math.PI * walkPhase);
-  const swing = walk ? Math.sin((clock - actor.since) / 135) * 13 * stride : 0;
-  const bob = walk
-    ? Math.abs(Math.sin((clock - actor.since) / 135)) * 1.7 * stride
-    : 0;
+  const { swing, leftLift, rightLift, bob } = walkingPose(actor, clock);
   const hip = robot ? -68 : teacher ? -80 : -67,
     shoulder = robot ? -119 : teacher ? -139 : -119;
   const head = robot ? -161 : teacher ? -179 : -155;
@@ -333,19 +315,27 @@ function Character({
       >
         <g data-part="left-leg">
           <path
-            d={`M-12 ${hip}L${-13 + swing * 0.45} ${hip * 0.49}L${-14 + swing} -8`}
+            d={`M-12 ${hip}L${-13 + swing * 0.45} ${hip * 0.49}L${-14 + swing} ${-8 - leftLift}`}
             stroke={robot ? "#477c88" : "#384d61"}
             strokeWidth={teacher ? 16 : 14}
           />
-          <path d={`M${-21 + swing} -6h20`} stroke="#263c49" strokeWidth="9" />
+          <path
+            d={`M${-21 + swing} ${-6 - leftLift}h20`}
+            stroke="#263c49"
+            strokeWidth="9"
+          />
         </g>
         <g data-part="right-leg">
           <path
-            d={`M12 ${hip}L${14 - swing * 0.45} ${hip * 0.49}L${15 - swing} -8`}
+            d={`M12 ${hip}L${14 - swing * 0.45} ${hip * 0.49}L${15 - swing} ${-8 - rightLift}`}
             stroke={robot ? "#5f9399" : "#455b6d"}
             strokeWidth={teacher ? 16 : 14}
           />
-          <path d={`M${8 - swing} -6h21`} stroke="#263c49" strokeWidth="9" />
+          <path
+            d={`M${8 - swing} ${-6 - rightLift}h21`}
+            stroke="#263c49"
+            strokeWidth="9"
+          />
         </g>
       </g>
       <g transform={`translate(0 ${-bob})`}>
@@ -412,7 +402,11 @@ function Character({
           hand={[-35 - swing * 0.3, hip - 3]}
           sleeve={sleeve}
         />
-        <Arm shoulder={[26, shoulder + 6]} hand={right} sleeve={sleeve} />
+        <Arm
+          shoulder={[26, shoulder + 6]}
+          hand={[right[0], right[1] + bob]}
+          sleeve={sleeve}
+        />
         <g
           data-part="head"
           transform={`translate(0 ${head}) rotate(${headTilt})`}
@@ -922,3 +916,5 @@ export function Classroom({
     </svg>
   );
 }
+
+export { DiscoveryRoom } from "./DiscoveryRoom";

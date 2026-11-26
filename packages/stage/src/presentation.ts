@@ -70,3 +70,52 @@ export function assistantAt(clock: number): Actor {
     hand: { x: 87.5, y: 76.5 + Math.sin(time / 1500) * 0.5 },
   };
 }
+
+/** Bounded jointed gait from the same world clock; a stopped actor has planted feet. */
+export function walkingPose(actor: Actor, clock: number) {
+  if (!actor.tween) return { swing: 0, leftLift: 0, rightLift: 0, bob: 0 };
+  const phase = Math.max(
+    0,
+    Math.min(
+      1,
+      (clock - actor.tween.start) / Math.max(1, actor.tween.duration),
+    ),
+  );
+  if (phase === 0 || phase === 1)
+    return { swing: 0, leftLift: 0, rightLift: 0, bob: 0 };
+  const distance = Math.hypot(
+    (actor.at.x - actor.tween.from.x) * 10,
+    (actor.at.y - actor.tween.from.y) * 6,
+  );
+  const envelope = Math.sin(Math.PI * phase);
+  const step = Math.sin((distance * Math.PI) / 28);
+  return {
+    swing: step * 18 * envelope,
+    leftLift: Math.max(0, step) * 9 * envelope,
+    rightLift: Math.max(0, -step) * 9 * envelope,
+    bob: Math.abs(step) * 2 * envelope,
+  };
+}
+/** A bend point for articulated limbs, using two rigid segment lengths. */
+export function bendJoint(
+  from: [number, number],
+  to: [number, number],
+  upper: number,
+  lower: number,
+  side = 1,
+): [number, number] {
+  const dx = to[0] - from[0],
+    dy = to[1] - from[1],
+    distance = Math.max(0.001, Math.hypot(dx, dy));
+  const reach = Math.max(
+    Math.abs(upper - lower) + 0.001,
+    Math.min(upper + lower - 0.001, distance),
+  );
+  const along = (upper * upper - lower * lower + reach * reach) / (2 * reach);
+  const perpendicular =
+    Math.sqrt(Math.max(0, upper * upper - along * along)) * side;
+  return [
+    from[0] + (dx / distance) * along - (dy / distance) * perpendicular,
+    from[1] + (dy / distance) * along + (dx / distance) * perpendicular,
+  ];
+}

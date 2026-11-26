@@ -4,8 +4,8 @@
   color: #24153e;
 }
 .l11-updated > main {
-  max-width: 1480px;
-  padding: 32px;
+  max-width: 1200px;
+  padding: 24px 32px;
   margin: auto;
 }
 .l11-updated .lesson-heading {
@@ -20,9 +20,9 @@
 }
 .l11-updated .classroom-layout {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 250px;
+  grid-template-columns: 208px minmax(0, 1fr);
   align-items: start;
-  gap: 20px;
+  gap: 24px;
 }
 .lesson-section-list {
   padding: 16px 12px;
@@ -501,5 +501,71 @@
   }
   .l11-updated .learning-what-if-options button {
     width: 100%;
+  }
+}
+
+/* The demonstration stays primary; supporting reading follows the player. */
+.l11-updated .classroom-layout > .learning-sidebar {
+  grid-column: 2;
+  padding: 24px;
+}
+.l11-updated .lesson-section-list {
+  grid-row: 1 / span 2;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+.l11-updated .lesson-heading h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+.l11-updated .lesson-heading {
+  margin-bottom: 24px;
+}
+.l11-updated .learning-sidebar h2 {
+  font-size: 24px;
+  margin: 8px 0 16px;
+}
+.l11-updated .learning-sidebar p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.l11-updated [data-role="controls"] {
+  padding: 16px;
+  gap: 8px;
+  margin-top: 8px;
+}
+.l11-updated [data-role="controls"] button {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.l11-updated .lesson-timeline {
+  padding: 16px;
+}
+.l11-updated .lesson-timeline input {
+  margin: 8px 0;
+}
+.l11-updated .intro-copy {
+  padding: 32px;
+}
+.l11-updated .intro-copy h2 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+.l11-updated .intro-copy p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .l11-updated .classroom-layout {
+    grid-template-columns: 1fr;
+  }
+  .l11-updated .lesson-section-list {
+    grid-row: auto;
+    position: static;
+    max-height: 200px;
+  }
+  .l11-updated .classroom-layout > .learning-sidebar {
+    grid-column: 1;
   }
 }
