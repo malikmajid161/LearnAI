@@ -11,6 +11,9 @@ Use this index to locate the implementation before changing it. Ownership stays 
 | Chapter 1 lesson 1.2 | `apps/desktop/src/features/chapter-01/lesson-01-02/` |
 | Chapter 2 lectures | `apps/desktop/src/features/chapter-02/visual-learning/` |
 | Chapter 2 authored content | `content/chapters/ch02_data_the_fuel_of_ai/lesson02_*/` |
+| Chapter 3–4 live scenes, calculations and practical assessment UI | `apps/desktop/src/features/guided-learning/` |
+| Chapter 3 lessons | `content/chapters/ch03_how_machines_learn/lesson03_*/` |
+| Chapter 4 lessons | `content/chapters/ch04_training_and_evaluating_models/lesson04_*/` |
 | Chapter quizzes | `content/chapters/chNN_*/quiz/`, chapter UI `quiz/` folders |
 | Widget logic | `packages/widgets/sim/src/` (Khuzaima) |
 | Local guidance engine | `packages/progress/src/guidance.ts` (Khuzaima) |

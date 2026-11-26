@@ -108,7 +108,7 @@ export function CourseHome({
                 {Array.from({ length: 10 }, (_, i) => (
                   <article
                     className={
-                      i <= 1 ? "chapter-card available-chapter" : "chapter-card"
+                      i <= 3 ? "chapter-card available-chapter" : "chapter-card"
                     }
                     key={i}
                   >
@@ -150,10 +150,12 @@ export function CourseHome({
                       {text("chapter")} {i + 1}
                     </small>
                     <h3>{text(`c${i + 1}` as "c1")}</h3>
-                    {i <= 1 ? (
+                    {i <= 3 ? (
                       <button
                         onClick={() =>
-                          navigate(i === 0 ? "chapter" : "chapter-two")
+                          i < 2
+                            ? navigate(i === 0 ? "chapter" : "chapter-two")
+                            : (window.location.hash = `#/chapter/${i + 1}`)
                         }
                       >
                         {text("available")} →

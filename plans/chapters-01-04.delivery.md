@@ -7,6 +7,10 @@ Owner: Majid. Lock: builder:majid. Branch: build/cleanup-01. Review channel: dra
 
 Complete Majid's lesson scenes and quizzes in curriculum order: 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3. Preserve the locked SRDS baseline and existing tests. Never merge or push main. Do not add Khuzaima features. A scene with an unavailable activity provider is not a finalized whole lesson.
 
+## Owner change to delivery order
+
+Majid subsequently instructed: “4 chapters bana tu lo phir ik ik test akrna”. Build all Chapters 1–4 lesson surfaces/content first, then perform the detailed per-lesson verification pass. This supersedes the earlier requirement to finish every manual test before constructing the following lesson. Continue basic compilation checks to avoid stacking broken code. Keep all unverified work clearly marked; this does not waive the final tests, ownership rules, locked SRS or honest narration/provider gaps.
+
 ## Additional owner instructions — 26 November 2026
 
 The intended audience includes students across Pakistan with different prior knowledge and learning speeds. Deliver a dependable application with interesting stories, smooth live visual explanations, practical experimentation and clear step-by-step navigation. Keep the locked SRS unchanged. For each concept provide an accessible core explanation, optional support and a deeper challenge; do not label children as low or high ability in the interface.

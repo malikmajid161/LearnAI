@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "3.1.1.n": {
+      "en": "A school sports store receives two kinds of practice balls. Robo must help sort them. Colour alone is not reliable because both kinds can have many colours. We will use diameter and mass: how wide and how heavy a ball is. First inspect balls whose kind is already known. Keep a new ball separate for a later prediction.",
+      "ur": "اسکول میں دو طرح کی مشق کی گیندیں آئی ہیں۔ روبو انہیں الگ کرے گا۔ صرف رنگ کافی نہیں، کیونکہ دونوں طرح کی گیندوں کے کئی رنگ ہو سکتے ہیں۔ ہم چوڑائی اور وزن استعمال کریں گے۔ پہلے معلوم قسم کی گیندیں دیکھیں۔ نئی گیند بعد میں جواب آزمانے کے لیے الگ رکھیں۔"
+    },
+    "3.1.1.title": {
+      "en": "A new delivery of balls",
+      "ur": "گیندوں کی نئی کھیپ"
+    },
+    "3.1.2.n": {
+      "en": "Each dot is one ball. Left to right shows diameter and bottom to top shows mass. The measurements are scaled to fit this board. A dot’s colour shows its known kind for teaching. The model receives measurements and a known answer. It receives neither a photograph nor a hidden answer for the new ball.",
+      "ur": "ہر نقطہ ایک گیند ہے۔ دائیں بائیں چوڑائی اور اوپر نیچے وزن ہے۔ پیمائشوں کو بورڈ میں دکھانے کے لیے ایک پیمانے پر لایا گیا ہے۔ نقطے کا رنگ سکھانے کے لیے معلوم قسم بتاتا ہے۔ ماڈل کو پیمائش اور معلوم جواب ملتا ہے، نئی گیند کی تصویر یا چھپا جواب نہیں۔"
+    },
+    "3.1.2.title": {
+      "en": "Read one dot",
+      "ur": "ایک نقطہ سمجھیں"
+    },
+    "3.1.3.n": {
+      "en": "A model is a mathematical way to turn input information into an answer. Here two measurements go in and a ball kind comes out. The dividing line separates the answers of this small model. Its starting settings do not yet capture the useful differences. Training means adjusting those settings using the known examples.",
+      "ur": "ماڈل معلومات سے جواب نکالنے کا ریاضی پر مبنی طریقہ ہے۔ یہاں دو پیمائشیں اندر جاتی ہیں اور گیند کی قسم نکلتی ہے۔ لکیر اس چھوٹے ماڈل کے دو جواب الگ کرتی ہے۔ ابتدائی ترتیبات میں مفید فرق ابھی نہیں سیکھا گیا۔ معلوم مثالوں سے ان ترتیبات کو بدلنا تربیت ہے۔"
+    },
+    "3.1.3.title": {
+      "en": "What is a model?",
+      "ur": "ماڈل کیا ہے؟"
+    },
+    "3.1.4.n": {
+      "en": "The model tries a teaching example and compares its prediction with the known kind. A mistake changes its weights and starting value a little. A weight controls how strongly a measurement affects the answer. This simple method is called a perceptron. The line moves only when these real calculations change it; not every update improves every example.",
+      "ur": "ماڈل ایک مثال کا جواب اصل قسم سے ملاتا ہے۔ غلطی ہو تو وزن اور ابتدائی قدر تھوڑی بدلتے ہیں۔ وزن طے کرتا ہے کہ پیمائش جواب پر کتنا اثر ڈالے۔ اس طریقے کو پرسیپٹرون کہتے ہیں۔ حساب بدلنے سے لکیر بدلتی ہے؛ ہر تبدیلی ہر مثال کو بہتر نہیں کرتی۔"
+    },
+    "3.1.4.title": {
+      "en": "One adjustment at a time",
+      "ur": "ایک وقت میں ایک تبدیلی"
+    },
+    "3.1.5.n": {
+      "en": "Prediction means using the current model on a new input. Change the new ball’s measurements. Its dot moves and the current learned settings determine its answer. Changing the teaching steps can also change that answer. The illustration’s colour never supplies the answer. The guided scene and your controls call the same prediction calculation.",
+      "ur": "پیش گوئی میں موجودہ ماڈل نئی معلومات کا جواب دیتا ہے۔ نئی گیند کی پیمائش بدلیں۔ نقطہ بدلے گا اور موجودہ ترتیبات جواب نکالیں گی۔ تربیتی مراحل بدلنے سے بھی جواب بدل سکتا ہے۔ تصویر کا رنگ جواب نہیں دیتا۔ منظر اور آپ کے کنٹرول ایک ہی حساب استعمال کرتے ہیں۔"
+    },
+    "3.1.5.title": {
+      "en": "Try the new ball",
+      "ur": "نئی گیند آزمائیں"
+    },
+    "3.1.6.n": {
+      "en": "Learning from examples with known answers is called supervised learning. Those answers guide the adjustments. A person does not have to click each training step; the computer can repeat them. But wrong teaching names or missing ball designs can still cause errors. Repeating poor examples many times does not make their information correct.",
+      "ur": "معلوم جواب والی مثالوں سے سیکھنے کو سپروائزڈ لرننگ کہتے ہیں۔ جواب تبدیلی کی رہنمائی کرتے ہیں۔ انسان ہر تربیتی مرحلے پر کلک نہیں کرتا؛ کمپیوٹر خود دہرا سکتا ہے۔ غلط نام یا اہم شکلوں کی کمی پھر بھی غلطی پیدا کر سکتی ہے۔ ناقص مثالیں بار بار دہرانے سے درست نہیں ہوتیں۔"
+    },
+    "3.1.6.title": {
+      "en": "Known answers guide learning",
+      "ur": "معلوم جواب رہنمائی کرتے ہیں"
+    },
+    "3.1.7.n": {
+      "en": "The current counters describe the records being inspected. Good answers on the teaching balls do not prove that every new ball will work. A fair check uses examples kept out of training. In the next lesson we will reserve a separate test tray first. Then we can check whether the pattern works beyond the examples used to adjust it.",
+      "ur": "موجودہ اعداد انہی ریکارڈوں کے ہیں جنہیں دیکھ رہے ہیں۔ تربیتی گیندوں پر اچھا جواب ہر نئی گیند کی کامیابی ثابت نہیں کرتا۔ مناسب جانچ میں تربیت سے الگ مثالیں استعمال ہوتی ہیں۔ اگلے سبق میں پہلے الگ جانچ ٹرے رکھیں گے، پھر دیکھیں گے کہ انداز نئی مثالوں پر بھی کام کرتا ہے یا نہیں۔"
+    },
+    "3.1.7.title": {
+      "en": "Success has limits",
+      "ur": "کامیابی کی حدود"
+    },
+    "3.1.8.n": {
+      "en": "Explain the difference in your own words. During training, known answers adjust the model. During prediction, the current model answers an input. The practical quiz asks you to organise that workflow and interpret a changed result. Independent activities have a separate provider. This guided scene must not invent that provider’s result or pretend it was completed.",
+      "ur": "فرق اپنے الفاظ میں بتائیں۔ تربیت میں معلوم جواب ماڈل بدلتے ہیں۔ پیش گوئی میں موجودہ ماڈل معلومات کا جواب دیتا ہے۔ عملی کوئز میں مراحل ترتیب دیں اور بدلے نتیجے کو سمجھیں۔ الگ سرگرمی کا اپنا حصہ ہے۔ یہ رہنمائی والا منظر اس کا فرضی نتیجہ یا مکمل ہونے کا دعویٰ نہیں کرتا۔"
+    },
+    "3.1.8.title": {
+      "en": "Explain and apply",
+      "ur": "سمجھائیں اور استعمال کریں"
+    },
+    "3.1.quiz.1": {
+      "en": "What information teaches the ball model which group a ball belongs to?",
+      "ur": "گیند کے ماڈل کو گروپ سکھانے کے لیے کون سی معلومات چاہیے؟"
+    },
+    "3.1.quiz.1.why": {
+      "en": "A labelled example pairs measurements with a known answer. During training, the model compares its prediction with that answer and adjusts its rule. Button colour is unrelated to the ball.",
+      "ur": "نام والی مثال میں پیمائش اور درست جواب ساتھ ہیں۔ تربیت میں ماڈل اپنا اندازہ جواب سے ملا کر طریقہ بدلتا ہے۔ بٹن کا رنگ گیند سے متعلق نہیں۔"
+    },
+    "3.1.quiz.1.0": {
+      "en": "Measurements together with the correct group",
+      "ur": "پیمائش کے ساتھ درست گروپ"
+    },
+    "3.1.quiz.1.1": {
+      "en": "Measurements without any correct groups",
+      "ur": "درست گروپ کے بغیر پیمائش"
+    },
+    "3.1.quiz.1.2": {
+      "en": "The colour of the app buttons",
+      "ur": "ایپ کے بٹنوں کا رنگ"
+    },
+    "3.1.quiz.2": {
+      "en": "Robo gets one training ball wrong. What should the training step use?",
+      "ur": "روبو تربیت کی ایک گیند غلط بتاتا ہے۔ تربیتی مرحلہ کیا استعمال کرے؟"
+    },
+    "3.1.quiz.2.why": {
+      "en": "The known training label tells the update which way to correct the mistake. A final test must remain separate from these updates, or it stops being a fair test.",
+      "ur": "تربیت کا معلوم نام بتاتا ہے کہ غلطی کس طرف درست کرنی ہے۔ آخری جانچ کو اس تبدیلی سے الگ رکھیں ورنہ وہ مناسب جانچ نہیں رہے گی۔"
+    },
+    "3.1.quiz.2.0": {
+      "en": "The difference between the prediction and known group",
+      "ur": "اندازے اور معلوم گروپ کا فرق"
+    },
+    "3.1.quiz.2.1": {
+      "en": "A random group chosen by the animation",
+      "ur": "اینیمیشن کا بے ترتیب گروپ"
+    },
+    "3.1.quiz.2.2": {
+      "en": "The answer from an untouched final test",
+      "ur": "محفوظ آخری جانچ کا جواب"
+    },
+    "3.1.quiz.3": {
+      "en": "The training examples are all small balls. What would make the lesson evidence more useful?",
+      "ur": "تربیتی مثالیں سب چھوٹی گیندیں ہیں۔ معلومات بہتر کیسے ہوں گی؟"
+    },
+    "3.1.quiz.3.why": {
+      "en": "Different valid examples cover more of the task. Repetition alone does not show a larger ball, and animation speed does not change the information used for training.",
+      "ur": "مختلف درست مثالیں کام کے زیادہ حالات دکھاتی ہیں۔ صرف تکرار بڑی گیند نہیں دکھاتی اور حرکت کی رفتار تربیت کی معلومات نہیں بدلتی۔"
+    },
+    "3.1.quiz.3.0": {
+      "en": "Add varied ball measurements with checked group names",
+      "ur": "مختلف گیندوں کی پیمائش اور جانچے ہوئے نام شامل کریں"
+    },
+    "3.1.quiz.3.1": {
+      "en": "Repeat only the same small ball many times",
+      "ur": "صرف اسی چھوٹی گیند کو بار بار دہرائیں"
+    },
+    "3.1.quiz.3.2": {
+      "en": "Make Robo move faster",
+      "ur": "روبو کی حرکت تیز کریں"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "3.3.1.n": {
+      "en": "A school library receives books without subject labels. We have page counts and the proportion of illustrations. Can a computer find similar groups from those measurements? It has not been given Science or History answers. The task is to discover groups, not to guess subject names from information it never received.",
+      "ur": "کتب خانے میں موضوع کے نام کے بغیر کتابیں آئی ہیں۔ ہمارے پاس صفحات اور تصویروں والے حصے کی پیمائش ہے۔ کیا کمپیوٹر ان سے ملتے گروپ بنا سکتا ہے؟ اسے سائنس یا تاریخ کے جواب نہیں ملے۔ کام گروپ ڈھونڈنا ہے، بغیر معلومات موضوع کا نام بتانا نہیں۔"
+    },
+    "3.3.1.title": {
+      "en": "Books without subject names",
+      "ur": "موضوع کے نام کے بغیر کتابیں"
+    },
+    "3.3.2.n": {
+      "en": "One dot is one book. Left to right shows page count on a shared scale; bottom to top shows illustration proportion. Nearby books have similar values for these two features. Their subjects can still differ. Similarity depends on which measurements you choose, so explain the axes before interpreting the groups.",
+      "ur": "ایک نقطہ ایک کتاب ہے۔ دائیں بائیں صفحات اور اوپر نیچے تصویروں کا حصہ ایک پیمانے پر ہے۔ قریب کتابوں کی یہ دو خصوصیات ملتی ہیں، موضوع پھر بھی الگ ہو سکتا ہے۔ مشابہت چنی پیمائشوں پر ہے، اس لیے گروپ سمجھنے سے پہلے محور پڑھیں۔"
+    },
+    "3.3.2.title": {
+      "en": "Read the book map",
+      "ur": "کتابوں کا نقشہ پڑھیں"
+    },
+    "3.3.3.n": {
+      "en": "Learning patterns without supplied answer labels is called unsupervised learning. Clustering is one example: similar measurements are placed together. A cluster number only identifies a group. Group One does not automatically mean Science. Someone must inspect the books and decide whether that grouping serves the library’s purpose.",
+      "ur": "بغیر معلوم جواب کے انداز تلاش کرنے کو اَن سپروائزڈ لرننگ کہتے ہیں۔ کلسٹرنگ میں ملتی پیمائشیں ساتھ آتی ہیں۔ گروپ نمبر صرف شناخت ہے۔ گروپ ایک خودبخود سائنس نہیں بنتا۔ اصل کتابیں دیکھ کر فیصلہ کریں کہ تقسیم کتب خانے کے کام آتی ہے یا نہیں۔"
+    },
+    "3.3.3.title": {
+      "en": "No known answer labels",
+      "ur": "معلوم جواب کے نام نہیں"
+    },
+    "3.3.4.n": {
+      "en": "Our method is k-means. The letter k gives the requested number of groups. The method starts with that many centres. Each book joins its nearest centre. Then each centre moves to the average position of its members. These are actual numeric calculations; the animation does not paint a preselected group answer.",
+      "ur": "طریقے کا نام کے مینز ہے۔ کے مطلوبہ گروپوں کی تعداد بتاتا ہے۔ اتنے مرکز رکھ کر ہر کتاب قریب ترین مرکز سے ملاتے ہیں۔ پھر مرکز ممبروں کی اوسط جگہ جاتا ہے۔ یہ اصل عددی حساب ہے؛ حرکت پہلے سے چنے گروپ کا جواب نہیں بناتی۔"
+    },
+    "3.3.4.title": {
+      "en": "Begin with centres",
+      "ur": "مرکز سے شروع کریں"
+    },
+    "3.3.5.n": {
+      "en": "An iteration is one round of assigning points and moving centres. Further rounds can change membership. Change the iteration control and watch computed centres and group counts. If a group has no members, this small implementation keeps its previous centre. It never divides by zero and shows a made-up position.",
+      "ur": "اٹریشن نقطے ملانے اور مرکز بدلنے کا ایک چکر ہے۔ اگلے چکر ممبر بدل سکتے ہیں۔ کنٹرول بدل کر حساب سے بنے مرکز اور تعداد دیکھیں۔ خالی گروپ کا مرکز اس چھوٹے طریقے میں پچھلی جگہ رہتا ہے۔ صفر سے تقسیم کرکے فرضی جگہ نہیں دکھاتے۔"
+    },
+    "3.3.5.title": {
+      "en": "Assign, average, repeat",
+      "ur": "ملائیں، اوسط لیں، دہرائیں"
+    },
+    "3.3.6.n": {
+      "en": "Changing k changes the question asked of the same books. More groups are not always more useful. Too many can split similar neighbours; too few can combine very different books. Compare the members and the intended purpose. Page counts cannot tell the computer what the librarian hopes to achieve.",
+      "ur": "کے بدلنے سے انہی کتابوں سے پوچھا سوال بدلتا ہے۔ زیادہ گروپ ہمیشہ مفید نہیں۔ بہت زیادہ ملتی کتابیں بانٹ سکتے ہیں، بہت کم الگ کتابیں ملا سکتے ہیں۔ ممبر اور مقصد ملائیں۔ صفحات کی تعداد کمپیوٹر کو کتب دار کا مقصد نہیں بتاتی۔"
+    },
+    "3.3.6.title": {
+      "en": "Try another group count",
+      "ur": "گروپوں کی تعداد بدلیں"
+    },
+    "3.3.7.n": {
+      "en": "We have no reference subject labels in this task, so a subject-classification accuracy would be meaningless. Inspect distances, group sizes and whether the chosen features are useful instead. A group may reveal a pattern, but it does not prove every member shares every property. Names and interpretation require separate evidence.",
+      "ur": "یہاں اصل موضوع کے نام نہیں، اس لیے موضوع پہچاننے کی درستگی بے معنی ہوگی۔ فاصلے، تعداد اور چنی خصوصیات دیکھیں۔ گروپ کوئی انداز دکھا سکتا ہے، مگر ہر ممبر ہر بات میں ایک نہیں۔ نام اور مطلب کے لیے الگ ثبوت چاہیے۔"
+    },
+    "3.3.7.title": {
+      "en": "Do not invent subject accuracy",
+      "ur": "موضوع کی فرضی درستگی نہ بتائیں"
+    },
+    "3.3.8.n": {
+      "en": "Known answers guided supervised learning. Here measurements are grouped without those answers. Both methods use data and depend on its features. In the practical quiz choose the method that fits the task. Chapter 4 next asks how to measure mistakes when separate reference answers are available.",
+      "ur": "سپروائزڈ طریقے میں معلوم جواب رہنمائی کرتے تھے۔ یہاں ان کے بغیر پیمائشیں گروپ ہوتی ہیں۔ دونوں ڈیٹا اور اس کی خصوصیات استعمال کرتے ہیں۔ عملی کوئز میں کام کے مطابق طریقہ چنیں۔ باب ۴ میں الگ اصل جواب سے غلطیاں ناپیں گے۔"
+    },
+    "3.3.8.title": {
+      "en": "Choose the learning method",
+      "ur": "سیکھنے کا طریقہ چنیں"
+    },
+    "3.3.quiz.1": {
+      "en": "The library records have page counts and picture shares but no subject names. What can grouping do?",
+      "ur": "کتابوں میں صفحات اور تصویروں کا حصہ ہے مگر مضمون کے نام نہیں۔ گروپ کیا کر سکتے ہیں؟"
+    },
+    "3.3.quiz.1.why": {
+      "en": "Clustering compares the measurements that are present. It can find groups of similar books, but a person must inspect what those groups mean; no subject labels were supplied.",
+      "ur": "گروپ بنانا موجود پیمائش کا موازنہ ہے۔ ملتی کتابیں اکٹھی ہو سکتی ہیں مگر مطلب انسان دیکھے گا؛ مضمون کے نام دیے ہی نہیں گئے۔"
+    },
+    "3.3.quiz.1.0": {
+      "en": "Put similar measurements together",
+      "ur": "ملتی پیمائش ساتھ رکھنا"
+    },
+    "3.3.quiz.1.1": {
+      "en": "Prove every book topic automatically",
+      "ur": "ہر کتاب کا مضمون خود ثابت کرنا"
+    },
+    "3.3.quiz.1.2": {
+      "en": "Find the correct subject label from an absent answer column",
+      "ur": "غائب جواب کے خانے سے درست مضمون نکالنا"
+    },
+    "3.3.quiz.2": {
+      "en": "A book is assigned to a centre. What happens next in this grouping method?",
+      "ur": "کتاب ایک مرکز کو مل گئی۔ اس طریقے میں آگے کیا ہوتا ہے؟"
+    },
+    "3.3.quiz.2.why": {
+      "en": "Assignment chooses a nearby centre; the update then averages its assigned measurements. Repeating these two steps changes the groups using the data rather than an answer key.",
+      "ur": "پہلے قریب مرکز چنتے ہیں پھر اس کی پیمائشوں کی اوسط لیتے ہیں۔ دونوں مرحلے دہرانے سے گروپ معلومات سے بدلتے ہیں، جوابوں کی فہرست سے نہیں۔"
+    },
+    "3.3.quiz.2.0": {
+      "en": "Move each centre to the average of its assigned books",
+      "ur": "مرکز کو اس کی کتابوں کی اوسط پر لانا"
+    },
+    "3.3.quiz.2.1": {
+      "en": "Give every book the same subject name",
+      "ur": "ہر کتاب کو ایک مضمون کہنا"
+    },
+    "3.3.quiz.2.2": {
+      "en": "Read the hidden final-test answer",
+      "ur": "چھپا آخری جواب پڑھنا"
+    },
+    "3.3.quiz.3": {
+      "en": "Changing the number of groups changes the picture. Which conclusion is reasonable?",
+      "ur": "گروپوں کی تعداد بدلنے سے تصویر بدلتی ہے۔ کون سی بات مناسب ہے؟"
+    },
+    "3.3.quiz.3.why": {
+      "en": "The method divides the available measurements using the chosen number of centres. More centres can split one useful group into several pieces; inspect the purpose before choosing a setting.",
+      "ur": "طریقہ چنے مراکز کے مطابق پیمائش بانٹتا ہے۔ زیادہ مراکز ایک مفید گروپ کو ٹکڑوں میں بانٹ سکتے ہیں؛ ترتیب چننے سے پہلے مقصد دیکھیں۔"
+    },
+    "3.3.quiz.3.0": {
+      "en": "Grouping depends on settings and measured features",
+      "ur": "گروپ ترتیب اور ناپی ہوئی خصوصیات پر منحصر ہیں"
+    },
+    "3.3.quiz.3.1": {
+      "en": "The newest picture proves the real subjects",
+      "ur": "نئی تصویر اصل مضامین ثابت کرتی ہے"
+    },
+    "3.3.quiz.3.2": {
+      "en": "More groups always means better understanding",
+      "ur": "زیادہ گروپ ہمیشہ بہتر سمجھ ہیں"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "4.3.1.n": {
+      "en": "A school garden records a weather measurement and water use on different days. Small irregular changes appear in its readings. We want a model to capture a useful relationship, not every accidental wobble. These are original schematic examples for learning. They are not measurements from a real school or advice for watering a farm.",
+      "ur": "باغ مختلف دنوں کی موسم کی پیمائش اور پانی لکھتا ہے۔ ریکارڈوں میں چھوٹے بے ترتیب فرق ہیں۔ ماڈل سے مفید تعلق چاہیے، ہر معمولی فرق کا پیچھا نہیں۔ یہ سیکھنے کی بنائی ہوئی مثالیں ہیں، اصل اسکول کی پیمائش یا کھیتی کے پانی کی ہدایت نہیں۔"
+    },
+    "4.3.1.title": {
+      "en": "A pattern and irregular readings",
+      "ur": "انداز اور پیمائش کا فرق"
+    },
+    "4.3.2.n": {
+      "en": "Training readings build the model. Validation readings help compare settings. A final test stays separate until the choice is fixed. The plot uses different marks for these roles. The prediction calculation receives training records only. It does not secretly copy validation or test answers into the model to make its errors look smaller.",
+      "ur": "تربیت سے ماڈل بنتا ہے۔ ویلیڈیشن سے ترتیبات ملاتے ہیں۔ آخری ٹیسٹ انتخاب تک الگ رہتا ہے۔ گراف میں کام کے الگ نشان ہیں۔ حساب کو صرف تربیتی ریکارڈ ملتے ہیں؛ کم غلطی دکھانے کے لیے ویلیڈیشن یا ٹیسٹ کے جواب خفیہ طور پر نہیں ملائے جاتے۔"
+    },
+    "4.3.2.title": {
+      "en": "Three separate roles",
+      "ur": "تین الگ کام"
+    },
+    "4.3.3.n": {
+      "en": "For a new weather value, this model finds the k nearest training readings and averages their water values. The number k controls how local the answer is. One neighbour can follow individual irregular readings closely. Many neighbours make a smoother answer. Both are actual calculations from the same teaching data, not decorative curves chosen in advance.",
+      "ur": "نئی موسم کی قدر کے لیے ماڈل قریب ترین کے ریکارڈ لے کر پانی کی اوسط نکالتا ہے۔ کے جواب کا مقامی ہونا بدلتا ہے۔ ایک پڑوسی انفرادی اتار چڑھاؤ کے قریب رہ سکتا ہے۔ زیادہ پڑوسی جواب ہموار کرتے ہیں۔ دونوں اسی تربیت کے اصل حساب ہیں، پہلے چنی لکیریں نہیں۔"
+    },
+    "4.3.3.title": {
+      "en": "Predict from nearby readings",
+      "ur": "قریب پیمائش سے جواب"
+    },
+    "4.3.4.n": {
+      "en": "Overfitting means following training details that do not help on new examples. A small training error alone is not enough evidence of a useful model. Compare validation error on separate readings. A wiggly line is a reason to investigate, not a complete test by itself. The numbers and the data separation matter more than how attractive the curve looks.",
+      "ur": "اوورفٹنگ میں ماڈل ایسی تربیتی تفصیل کے پیچھے چلتا ہے جو نئی مثالوں میں مدد نہیں دیتی۔ صرف کم تربیتی غلطی کافی ثبوت نہیں۔ الگ ویلیڈیشن کی غلطی ملائیں۔ مڑی لکیر جانچ کا اشارہ ہے، اکیلی مکمل جانچ نہیں۔ اصل اعداد اور الگ ڈیٹا خوبصورت لکیر سے اہم ہیں۔"
+    },
+    "4.3.4.title": {
+      "en": "Following training details too closely",
+      "ur": "تربیتی فرق کے بہت پیچھے"
+    },
+    "4.3.5.n": {
+      "en": "Underfitting means the model is too limited to capture a useful relationship. It may perform poorly even on training examples. Averaging too broadly can ignore meaningful changes. Change k and inspect both training and validation errors. Do not memorise a single neighbour count as the best choice for every dataset.",
+      "ur": "اَنڈرفٹنگ میں ماڈل مفید تعلق پکڑنے کے لیے بہت محدود ہے۔ تربیتی مثالوں پر بھی خراب ہو سکتا ہے۔ بہت وسیع اوسط اہم فرق نظر انداز کر سکتی ہے۔ کے بدل کر تربیت اور ویلیڈیشن دونوں غلطیاں دیکھیں۔ ایک تعداد ہر ڈیٹا کے لیے بہترین یاد نہ کریں۔"
+    },
+    "4.3.5.title": {
+      "en": "Missing the useful relationship",
+      "ur": "مفید تعلق رہ جانا"
+    },
+    "4.3.6.n": {
+      "en": "For each record, compare predicted water with the reference amount. Square the difference so positive and negative differences do not cancel. Average these squared values: this is mean squared error. Lower means smaller errors for those records under this measure. It is not percentage accuracy, so the interface keeps the two measurements distinct.",
+      "ur": "ہر ریکارڈ میں پیش گوئی اور اصل پانی کا فرق لیں۔ مربع کریں تاکہ مثبت منفی فرق ختم نہ ہوں۔ مربع قدروں کی اوسط، اوسط مربعی غلطی ہے۔ اس پیمائش میں کم عدد کم غلطی ہے۔ یہ درستگی کا فیصد نہیں، اس لیے اسکرین دونوں الگ بتاتی ہے۔"
+    },
+    "4.3.6.title": {
+      "en": "Measure the error",
+      "ur": "غلطی ناپیں"
+    },
+    "4.3.7.n": {
+      "en": "Use validation records to compare possible settings. Fix your choice before opening the final test. If you choose again after seeing test results, that set is now guiding selection. Changing k clears the displayed final result in this scene. A new claim of improvement requires a suitable new evaluation, not repeated hunting through the same test answers.",
+      "ur": "ویلیڈیشن سے ممکنہ ترتیبات ملائیں۔ آخری ٹیسٹ سے پہلے انتخاب طے کریں۔ نتیجہ دیکھ کر دوبارہ چنیں تو ٹیسٹ انتخاب بننے لگا۔ کے بدلنے پر آخری نتیجہ ہٹ جاتا ہے۔ بہتری کے نئے دعوے کے لیے مناسب نئی جانچ چاہیے، انہی جوابوں میں پسند کا عدد تلاش کرنا نہیں۔"
+    },
+    "4.3.7.title": {
+      "en": "Choose, then open the final test",
+      "ur": "چنیں، پھر آخری ٹیسٹ کھولیں"
+    },
+    "4.3.8.n": {
+      "en": "A useful model needs good data, a suitable method and a fair check. Report what was trained, which examples were reserved and which errors were measured. The practical quiz asks you to diagnose results rather than pick the most complicated model. In Chapter 5 we will open a small neural network and inspect another way to represent a learned pattern.",
+      "ur": "مفید ماڈل کو اچھا ڈیٹا، مناسب طریقہ اور منصفانہ جانچ چاہیے۔ بتائیں تربیت کیا، مثالیں کون سی الگ، غلطی کون سی ناپی۔ عملی کوئز میں پیچیدہ ماڈل چننے کے بجائے نتائج سمجھیں۔ باب ۵ میں چھوٹا نیورل نیٹ ورک کھول کر سیکھے انداز کا دوسرا طریقہ دیکھیں گے۔"
+    },
+    "4.3.8.title": {
+      "en": "Bring the ideas together",
+      "ur": "خیالات ایک ساتھ لائیں"
+    },
+    "4.3.quiz.1": {
+      "en": "Which readings should choose the number of neighbours?",
+      "ur": "قریب ریکارڈ کی تعداد چننے کے لیے کون سی معلومات ہوں؟"
+    },
+    "4.3.quiz.1.why": {
+      "en": "Training fits the rule and validation compares settings. A small training error can reflect memorising noise. Keeping the final test separate preserves one later check of the selected model.",
+      "ur": "تربیت طریقہ بناتی ہے اور تصدیق ترتیبوں کا موازنہ کرتی ہے۔ کم تربیتی غلطی شور یاد کرنے سے بھی ہے۔ آخری جانچ الگ رکھیں تاکہ چنے ماڈل کو بعد میں جانچیں۔"
+    },
+    "4.3.quiz.1.0": {
+      "en": "Validation readings, after fitting on training readings",
+      "ur": "تربیت کے بعد تصدیقی ریکارڈ"
+    },
+    "4.3.quiz.1.1": {
+      "en": "Final-test readings used again after every change",
+      "ur": "ہر تبدیلی کے بعد آخری جانچ"
+    },
+    "4.3.quiz.1.2": {
+      "en": "Only the smallest training error",
+      "ur": "صرف تربیت کی سب سے کم غلطی"
+    },
+    "4.3.quiz.2": {
+      "en": "A model follows every training bump but misses the validation trend. What is the concern?",
+      "ur": "ماڈل تربیت کا ہر اتار چڑھاؤ لیتا ہے مگر تصدیق کا رجحان چھوڑتا ہے۔ مسئلہ کیا ہے؟"
+    },
+    "4.3.quiz.2.why": {
+      "en": "Overfitting means learning details that do not carry over well to other examples. Compare training and validation errors together; a very small training error alone is not enough.",
+      "ur": "حد سے زیادہ یاد کرنا ایسی تفصیل سیکھنا ہے جو نئی مثالوں پر کام نہ آئے۔ تربیت اور تصدیق دونوں غلطیاں ملائیں؛ صرف چھوٹی تربیتی غلطی کافی نہیں۔"
+    },
+    "4.3.quiz.2.0": {
+      "en": "It may be overfitting the training details",
+      "ur": "وہ تربیت کی تفصیل حد سے زیادہ یاد کر رہا ہو"
+    },
+    "4.3.quiz.2.1": {
+      "en": "It must be the best model because training error is low",
+      "ur": "کم تربیتی غلطی سے لازماً بہترین ہے"
+    },
+    "4.3.quiz.2.2": {
+      "en": "Its graph colour is wrong",
+      "ur": "گراف کا رنگ غلط ہے"
+    },
+    "4.3.quiz.3": {
+      "en": "A nearly flat model misses the trend in both training and validation. What is a sensible next step?",
+      "ur": "تقریباً سیدھا ماڈل تربیت اور تصدیق دونوں کا رجحان چھوڑتا ہے۔ اگلا قدم کیا ہو؟"
+    },
+    "4.3.quiz.3.why": {
+      "en": "Underfitting can happen when a model is too restricted to capture the useful relationship. Compare a suitable alternative using validation data, while leaving the final test untouched.",
+      "ur": "بہت محدود ماڈل مفید تعلق نہیں پکڑتا جسے کم سیکھنا کہتے ہیں۔ تصدیقی معلومات سے مناسب متبادل ملائیں، آخری جانچ الگ رہے۔"
+    },
+    "4.3.quiz.3.0": {
+      "en": "Try a less restrictive setting and compare validation error",
+      "ur": "کم پابندی والی ترتیب اور تصدیقی غلطی ملائیں"
+    },
+    "4.3.quiz.3.1": {
+      "en": "Keep it because simple always means correct",
+      "ur": "سادہ ہمیشہ درست ہے اس لیے رکھیں"
+    },
+    "4.3.quiz.3.2": {
+      "en": "Use the final-test answers as new training answers",
+      "ur": "آخری جواب تربیت میں ڈالیں"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
 import { LessonQuizWorkflow } from "./features/chapter-01/quiz/LessonQuizWorkflow";
@@ -100,6 +101,7 @@ export function App() {
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((key) => [key, t(key)]),
   ) as PlayerLabels;
+  if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;
   if (page === "lesson-practice")
     return (

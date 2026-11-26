@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "3.2.1.n": {
+      "en": "The store wants to check a new delivery. Showing Robo every answer first would make that check less useful. Divide the recorded balls before training. One tray builds the model. Another stays out of training and checks the model later. Both have known reference answers, but those answers have different jobs.",
+      "ur": "دکان نئی کھیپ کی جانچ چاہتی ہے۔ پہلے ہر جواب روبو کو دکھا دینے سے جانچ کم مفید ہوگی۔ تربیت سے پہلے ریکارڈ بانٹیں۔ ایک ٹرے ماڈل بنائے گی۔ دوسری تربیت سے باہر رہ کر بعد میں جانچے گی۔ دونوں کے معلوم جواب ہیں، مگر کام الگ ہیں۔"
+    },
+    "3.2.1.title": {
+      "en": "Keep some examples unseen",
+      "ur": "کچھ مثالیں الگ رکھیں"
+    },
+    "3.2.2.n": {
+      "en": "Training data helps build the model. Test data checks it on examples not used for that building. A record belongs to one tray, never both. Filled dots are teaching examples; outlined dots are test examples. The axes still show the same measurements. Their mark tells you which job the record has.",
+      "ur": "تربیتی ڈیٹا ماڈل بنانے میں مدد دیتا ہے۔ جانچ کا ڈیٹا ایسی مثالوں پر اسے آزماتا ہے جو بنانے میں نہیں آئیں۔ ایک ریکارڈ دونوں ٹرے میں نہیں آتا۔ بھرے نقطے تربیت، خالی دائرے جانچ ہیں۔ محور وہی پیمائش ہیں؛ نشان ریکارڈ کا کام بتاتا ہے۔"
+    },
+    "3.2.2.title": {
+      "en": "Two roles, no overlap",
+      "ur": "دو کام، کوئی مشترک مثال نہیں"
+    },
+    "3.2.3.n": {
+      "en": "A split is the division into these sets. Change the training share and inspect both counts. A saved seed makes the shuffle repeatable: identical settings produce the same membership. The seed is not an answer key. A repeatable split may still be unrepresentative if the original examples miss important designs.",
+      "ur": "سپلٹ مثالوں کی ان حصوں میں تقسیم ہے۔ تربیتی حصہ بدل کر دونوں تعدادیں دیکھیں۔ محفوظ سیڈ شفل کو دوبارہ ویسا بناتا ہے۔ ایک ترتیب پر ممبر ایک رہتے ہیں۔ سیڈ جواب نہیں۔ اصل مثالوں میں اہم شکلیں نہ ہوں تو ایک جیسی تقسیم بھی نمائندہ نہیں ہوگی۔"
+    },
+    "3.2.3.title": {
+      "en": "Make a repeatable split",
+      "ur": "دوبارہ ویسی تقسیم"
+    },
+    "3.2.4.n": {
+      "en": "This scene uses a nearest-example classifier. For a new measurement, it finds the closest teaching dot and uses that dot’s name. Test names are excluded from this search. This is a simple, inspectable model, not a claim that the computer understands a ball as a person does.",
+      "ur": "یہ منظر قریب ترین مثال والا ماڈل استعمال کرتا ہے۔ نئی پیمائش کے لیے سب سے قریب تربیتی نقطہ ڈھونڈ کر اس کا نام لیتا ہے۔ جانچ کے نام تلاش میں شامل نہیں۔ یہ آسانی سے دیکھا جانے والا طریقہ ہے، انسان جیسی گیند کی سمجھ کا دعویٰ نہیں۔"
+    },
+    "3.2.4.title": {
+      "en": "Use the training tray only",
+      "ur": "صرف تربیتی ٹرے لیں"
+    },
+    "3.2.5.n": {
+      "en": "The model predicts each reserved point. After the prediction, compare it with the separate reference answer. A match is correct for that record. A mismatch is an error to inspect. The counters are computed from these comparisons. They describe this split, not every ball or every school.",
+      "ur": "ماڈل ہر محفوظ نقطے کا جواب نکالتا ہے۔ اس کے بعد الگ اصل جواب سے ملائیں۔ ملنے پر اس ریکارڈ کا جواب درست اور نہ ملنے پر جانچنے والی غلطی ہے۔ اعداد ان موازنوں سے نکلتے ہیں۔ یہ اسی تقسیم کے ہیں، ہر گیند یا ہر اسکول کے نہیں۔"
+    },
+    "3.2.5.title": {
+      "en": "Open the test tray",
+      "ur": "جانچ کی ٹرے کھولیں"
+    },
+    "3.2.6.n": {
+      "en": "Generalization means applying the learned pattern beyond its training examples. Separate test results provide evidence, but their meaning depends on what the test contains. If all examples have nearly identical designs, an unusual new design may still fail. Coverage and data quality from Chapter 2 remain important.",
+      "ur": "جنرلائزیشن سیکھے ہوئے انداز کو تربیت سے الگ مثالوں پر استعمال کرنا ہے۔ الگ جانچ ثبوت دیتی ہے، مگر اس میں کیا ہے یہ بھی اہم ہے۔ تمام شکلیں تقریباً ایک ہوں تو انوکھی نئی شکل پھر بھی مشکل ہوگی۔ باب ۲ کا معیار اور نمائندگی اہم رہتے ہیں۔"
+    },
+    "3.2.6.title": {
+      "en": "Working beyond familiar examples",
+      "ur": "دیکھی ہوئی مثالوں سے آگے"
+    },
+    "3.2.7.n": {
+      "en": "Repeatedly choosing settings from test answers starts using that set for model selection. It is no longer an untouched final check. Later we will introduce validation data for choosing settings and keep another final test. Here, change the split to understand membership rather than hunt for an impressive percentage.",
+      "ur": "ٹیسٹ کے جواب سے بار بار ترتیبات چننے پر وہ حصہ انتخاب میں استعمال ہونے لگتا ہے۔ پھر وہ محفوظ آخری جانچ نہیں۔ آگے ترتیب چننے کے لیے ویلیڈیشن اور الگ آخری ٹیسٹ رکھیں گے۔ یہاں تقسیم سمجھنے کو بدلیں، صرف اچھی شرح ڈھونڈنے کے لیے نہیں۔"
+    },
+    "3.2.7.title": {
+      "en": "Do not use the test to tune",
+      "ur": "جانچ سے ترتیبات نہ بنائیں"
+    },
+    "3.2.8.n": {
+      "en": "Reserve examples, build the model from training records, predict the test records, then compare with their references. Retain record IDs so overlap can be checked. In the practical quiz, find a record that leaked into both jobs. Next we will remove answer labels and look for groups instead.",
+      "ur": "مثالیں الگ رکھیں، تربیتی ریکارڈ سے ماڈل بنائیں، ٹیسٹ کے جواب نکالیں، پھر اصل سے ملائیں۔ شناختی نمبر رکھیں تاکہ مشترک ریکارڈ پکڑیں۔ عملی کوئز میں دونوں حصوں میں آئی مثال ڈھونڈیں۔ آگے جوابوں کے نام ہٹا کر گروپ تلاش کریں گے۔"
+    },
+    "3.2.8.title": {
+      "en": "Describe a fair workflow",
+      "ur": "مناسب مراحل بتائیں"
+    },
+    "3.2.quiz.1": {
+      "en": "Which tray should the model learn from?",
+      "ur": "ماڈل کو کس ٹرے سے سیکھنا چاہیے؟"
+    },
+    "3.2.quiz.1.why": {
+      "en": "Training uses the training tray. The final-test tray is kept separate so it can check predictions on records that did not teach the model. Learning from both would remove that separation.",
+      "ur": "سیکھنے کے لیے تربیت کی ٹرے ہے۔ آخری جانچ الگ رہتی ہے تاکہ ان ریکارڈ پر اندازہ جانچیں جن سے ماڈل نہیں سیکھا۔ دونوں سے سیکھنا یہ فرق ختم کرتا ہے۔"
+    },
+    "3.2.quiz.1.0": {
+      "en": "The training tray",
+      "ur": "تربیت کی ٹرے"
+    },
+    "3.2.quiz.1.1": {
+      "en": "The sealed final-test tray",
+      "ur": "محفوظ آخری جانچ کی ٹرے"
+    },
+    "3.2.quiz.1.2": {
+      "en": "Both trays, then report the second tray as unseen",
+      "ur": "دونوں، پھر دوسری کو نئی جانچ کہنا"
+    },
+    "3.2.quiz.2": {
+      "en": "The same ball record appears in training and test. What should you do?",
+      "ur": "ایک ہی گیند کا ریکارڈ تربیت اور جانچ دونوں میں ہے۔ کیا کریں؟"
+    },
+    "3.2.quiz.2.why": {
+      "en": "A copied record is familiar to the model even if its filename changes. Keep copies of the same original together so the test does not reward remembering a training example.",
+      "ur": "فائل کا نام بدلنے سے نقل نئی نہیں ہوتی۔ ایک اصل کی نقلیں ایک حصے میں رکھیں تاکہ جانچ یاد کی ہوئی مثال کا انعام نہ دے۔"
+    },
+    "3.2.quiz.2.0": {
+      "en": "Keep that ball in only one partition",
+      "ur": "گیند کو صرف ایک حصے میں رکھیں"
+    },
+    "3.2.quiz.2.1": {
+      "en": "Change the test tray colour",
+      "ur": "جانچ کی ٹرے کا رنگ بدلیں"
+    },
+    "3.2.quiz.2.2": {
+      "en": "Count the copied record as new evidence",
+      "ur": "نقل کو نئی معلومات گنیں"
+    },
+    "3.2.quiz.3": {
+      "en": "You repeatedly change the model after looking at final-test mistakes. Why is the final score less reliable?",
+      "ur": "آخری جانچ کی غلطیاں دیکھ کر بار بار ماڈل بدلیں تو اس کا نمبر کم قابل بھروسا کیوں ہے؟"
+    },
+    "3.2.quiz.3.why": {
+      "en": "Repeated decisions based on final-test answers let information from that test influence the model. Use validation data for choices and save the final test for the final check.",
+      "ur": "آخری جواب دیکھ کر فیصلے کریں تو ان کی معلومات ماڈل پر اثر کرتی ہیں۔ انتخاب کے لیے تصدیقی معلومات اور آخری جانچ آخر کے لیے رکھیں۔"
+    },
+    "3.2.quiz.3.0": {
+      "en": "The final test has started guiding model choices",
+      "ur": "آخری جانچ ماڈل کے انتخاب میں استعمال ہونے لگی ہے"
+    },
+    "3.2.quiz.3.1": {
+      "en": "The test has too many button clicks",
+      "ur": "جانچ میں بٹن زیادہ دبے ہیں"
+    },
+    "3.2.quiz.3.2": {
+      "en": "Separate data can never be useful",
+      "ur": "الگ معلومات کبھی کام نہیں آتیں"
+    }
+  }
+}

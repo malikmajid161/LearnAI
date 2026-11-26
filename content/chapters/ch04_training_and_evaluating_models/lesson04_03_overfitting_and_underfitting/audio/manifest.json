@@ -1,0 +1,42 @@
+{
+  "4.3.1": {
+    "duration_ms": 22181,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.2": {
+    "duration_ms": 23230,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.3": {
+    "duration_ms": 24065,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.4": {
+    "duration_ms": 23375,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.5": {
+    "duration_ms": 21665,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.6": {
+    "duration_ms": 23295,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.7": {
+    "duration_ms": 24285,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  },
+  "4.3.8": {
+    "duration_ms": 22531,
+    "voice": "Microsoft David Desktop",
+    "language": "en"
+  }
+}

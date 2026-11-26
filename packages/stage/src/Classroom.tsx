@@ -505,6 +505,11 @@ function Character({
   );
 }
 
+/** Reuse the existing rig in another state-driven room without lesson knowledge. */
+export function GuidedCharacter(props: Parameters<typeof Character>[0]) {
+  return <Character {...props} />;
+}
+
 export interface ClassroomProps {
   state: WorldState;
   title: string;
