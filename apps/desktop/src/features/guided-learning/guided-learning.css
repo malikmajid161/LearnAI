@@ -419,3 +419,7 @@
     flex-direction: column;
   }
 }
+
+.gl-simulation-transport {
+  margin-top: 24px;
+}

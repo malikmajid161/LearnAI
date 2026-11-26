@@ -10,8 +10,8 @@
       "ur": "کچھ مثالیں الگ رکھیں"
     },
     "3.2.2.n": {
-      "en": "Training data helps build the model. Test data checks it on examples not used for that building. A record belongs to one tray, never both. Filled dots are teaching examples; outlined dots are test examples. The axes still show the same measurements. Their mark tells you which job the record has.",
-      "ur": "تربیتی ڈیٹا ماڈل بنانے میں مدد دیتا ہے۔ جانچ کا ڈیٹا ایسی مثالوں پر اسے آزماتا ہے جو بنانے میں نہیں آئیں۔ ایک ریکارڈ دونوں ٹرے میں نہیں آتا۔ بھرے نقطے تربیت، خالی دائرے جانچ ہیں۔ محور وہی پیمائش ہیں؛ نشان ریکارڈ کا کام بتاتا ہے۔"
+      "en": "The left tray contains teaching records. The separate tray contains test records. Every ball keeps its record number, so we can check that the same record is not in both trays. Teaching names help build the model. Test reference names are kept for checking its predictions afterwards. Moving a record to another tray changes its job, not the physical ball.",
+      "ur": "بائیں ٹرے میں سکھانے کے ریکارڈ ہیں۔ الگ ٹرے میں جانچ کے ریکارڈ ہیں۔ ہر گیند کا ریکارڈ نمبر ہے تاکہ دیکھیں ایک ریکارڈ دونوں ٹرے میں نہ ہو۔ سکھانے کے نام ماڈل بنانے میں مدد دیتے ہیں۔ جانچ کے اصل نام بعد میں اندازہ ملانے کے لیے ہیں۔ ریکارڈ کی ٹرے بدلنے سے اس کا کام بدلتا ہے، اصل گیند نہیں۔"
     },
     "3.2.2.title": {
       "en": "Two roles, no overlap",
@@ -26,16 +26,16 @@
       "ur": "دوبارہ ویسی تقسیم"
     },
     "3.2.4.n": {
-      "en": "This scene uses a nearest-example classifier. For a new measurement, it finds the closest teaching dot and uses that dot’s name. Test names are excluded from this search. This is a simple, inspectable model, not a claim that the computer understands a ball as a person does.",
-      "ur": "یہ منظر قریب ترین مثال والا ماڈل استعمال کرتا ہے۔ نئی پیمائش کے لیے سب سے قریب تربیتی نقطہ ڈھونڈ کر اس کا نام لیتا ہے۔ جانچ کے نام تلاش میں شامل نہیں۔ یہ آسانی سے دیکھا جانے والا طریقہ ہے، انسان جیسی گیند کی سمجھ کا دعویٰ نہیں۔"
+      "en": "For this check, Robo uses a nearest-example classifier. Classifier means a method that chooses a group. It compares the new ball measurements with the teaching cards and uses the name on the most similar card. The reserved test names are not searched. Watch one test ball move out for a prediction, then compare that prediction with its separate checked answer.",
+      "ur": "اس جانچ میں روبو قریب مثال کا گروپ چننے والا طریقہ استعمال کرتا ہے۔ کلاسیفائر ایسا طریقہ ہے جو گروپ بتاتا ہے۔ نئی گیند کی پیمائش سکھانے والے کارڈ سے ملتی ہے اور سب سے ملتے کارڈ کا نام لیا جاتا ہے۔ الگ جانچ کے نام تلاش میں شامل نہیں۔ جانچ کی ایک گیند نکلتے دیکھیں، پھر اندازہ الگ جانچے جواب سے ملائیں۔"
     },
     "3.2.4.title": {
       "en": "Use the training tray only",
       "ur": "صرف تربیتی ٹرے لیں"
     },
     "3.2.5.n": {
-      "en": "The model predicts each reserved point. After the prediction, compare it with the separate reference answer. A match is correct for that record. A mismatch is an error to inspect. The counters are computed from these comparisons. They describe this split, not every ball or every school.",
-      "ur": "ماڈل ہر محفوظ نقطے کا جواب نکالتا ہے۔ اس کے بعد الگ اصل جواب سے ملائیں۔ ملنے پر اس ریکارڈ کا جواب درست اور نہ ملنے پر جانچنے والی غلطی ہے۔ اعداد ان موازنوں سے نکلتے ہیں۔ یہ اسی تقسیم کے ہیں، ہر گیند یا ہر اسکول کے نہیں۔"
+      "en": "Follow the highlighted record number from the reserved tray. Robo makes a prediction without using that record's checked name. Only afterwards do we compare the two answers. Matching answers count as correct; different answers count as errors. The totals come from all the actual comparisons in this split. Replaying the moving ball does not create another test record.",
+      "ur": "الگ ٹرے کے روشن ریکارڈ نمبر کو دیکھیں۔ روبو اس ریکارڈ کا جانچا نام لیے بغیر اندازہ بناتا ہے۔ اس کے بعد دونوں جواب ملتے ہیں۔ ملتے جواب درست اور مختلف جواب غلط گنے جاتے ہیں۔ کل نمبر اس تقسیم کے اصل موازنوں سے آتے ہیں۔ گیند کی حرکت دہرانے سے نیا جانچ ریکارڈ نہیں بنتا۔"
     },
     "3.2.5.title": {
       "en": "Open the test tray",

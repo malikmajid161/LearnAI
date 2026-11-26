@@ -10,32 +10,32 @@
       "ur": "انداز اور پیمائش کا فرق"
     },
     "4.3.2.n": {
-      "en": "Training readings build the model. Validation readings help compare settings. A final test stays separate until the choice is fixed. The plot uses different marks for these roles. The prediction calculation receives training records only. It does not secretly copy validation or test answers into the model to make its errors look smaller.",
-      "ur": "تربیت سے ماڈل بنتا ہے۔ ویلیڈیشن سے ترتیبات ملاتے ہیں۔ آخری ٹیسٹ انتخاب تک الگ رہتا ہے۔ گراف میں کام کے الگ نشان ہیں۔ حساب کو صرف تربیتی ریکارڈ ملتے ہیں؛ کم غلطی دکھانے کے لیے ویلیڈیشن یا ٹیسٹ کے جواب خفیہ طور پر نہیں ملائے جاتے۔"
+      "en": "The garden has three sets of recorded days. Teaching days build the model. Separate validation days help compare settings. The final-test bed stays locked until you choose to inspect it. Each open bed shows a weather reading, recorded water and a model suggestion. These are different jobs for the records. Only teaching days supply the model's examples.",
+      "ur": "باغ میں دنوں کے ریکارڈ کے تین حصے ہیں۔ سکھانے والے دن ماڈل بناتے ہیں۔ الگ تصدیقی دن ترتیبوں کا موازنہ کرتے ہیں۔ آخری جانچ کی کیاری اس وقت تک محفوظ ہے جب تک آپ دیکھنا نہ چنیں۔ کھلی کیاری موسم کی پیمائش، ریکارڈ کیا پانی اور ماڈل کا اندازہ دکھاتی ہے۔ ریکارڈ کے یہ الگ کام ہیں۔ صرف تربیتی دن ماڈل کو مثال دیتے ہیں۔"
     },
     "4.3.2.title": {
       "en": "Three separate roles",
       "ur": "تین الگ کام"
     },
     "4.3.3.n": {
-      "en": "For a new weather value, this model finds the k nearest training readings and averages their water values. The number k controls how local the answer is. One neighbour can follow individual irregular readings closely. Many neighbours make a smoother answer. Both are actual calculations from the same teaching data, not decorative curves chosen in advance.",
-      "ur": "نئی موسم کی قدر کے لیے ماڈل قریب ترین کے ریکارڈ لے کر پانی کی اوسط نکالتا ہے۔ کے جواب کا مقامی ہونا بدلتا ہے۔ ایک پڑوسی انفرادی اتار چڑھاؤ کے قریب رہ سکتا ہے۔ زیادہ پڑوسی جواب ہموار کرتے ہیں۔ دونوں اسی تربیت کے اصل حساب ہیں، پہلے چنی لکیریں نہیں۔"
+      "en": "For a new weather reading, Robo finds the k nearest teaching readings and averages their recorded water amounts. Watch the suggested amount fill beside the recorded amount. One neighbour follows a single day closely. More neighbours combine more days. The water amounts are calculated from those records. This example demonstrates prediction; it is not a watering instruction for a real garden.",
+      "ur": "موسم کی نئی پیمائش کے لیے روبو قریب ترین کے تربیتی ریکارڈ لیتا ہے اور ان کے پانی کی اوسط نکالتا ہے۔ ریکارڈ کیے پانی کے ساتھ اندازے کی مقدار بھرتے دیکھیں۔ ایک پڑوسی ایک دن کے قریب رہتا ہے۔ زیادہ پڑوسی زیادہ دن ملاتے ہیں۔ پانی کی مقدار انہی ریکارڈ سے نکلتی ہے۔ مثال اندازہ سمجھاتی ہے؛ حقیقی باغ کو پانی دینے کی ہدایت نہیں۔"
     },
     "4.3.3.title": {
       "en": "Predict from nearby readings",
       "ur": "قریب پیمائش سے جواب"
     },
     "4.3.4.n": {
-      "en": "Overfitting means following training details that do not help on new examples. A small training error alone is not enough evidence of a useful model. Compare validation error on separate readings. A wiggly line is a reason to investigate, not a complete test by itself. The numbers and the data separation matter more than how attractive the curve looks.",
-      "ur": "اوورفٹنگ میں ماڈل ایسی تربیتی تفصیل کے پیچھے چلتا ہے جو نئی مثالوں میں مدد نہیں دیتی۔ صرف کم تربیتی غلطی کافی ثبوت نہیں۔ الگ ویلیڈیشن کی غلطی ملائیں۔ مڑی لکیر جانچ کا اشارہ ہے، اکیلی مکمل جانچ نہیں۔ اصل اعداد اور الگ ڈیٹا خوبصورت لکیر سے اہم ہیں۔"
+      "en": "Overfitting means following teaching details that do not help on new days. A suggestion may match the teaching bed closely but differ more in the validation bed. Compare those two amounts and their errors. Looking busy or using a more complicated method does not prove learning. Separate checking days show whether the useful relationship carries over.",
+      "ur": "اوورفٹنگ کا مطلب سکھانے کی ایسی تفصیل پکڑنا ہے جو نئے دنوں میں مدد نہ کرے۔ اندازہ تربیتی کیاری میں قریب مگر تصدیقی کیاری میں زیادہ مختلف ہو سکتا ہے۔ دونوں مقداریں اور غلطیاں ملائیں۔ زیادہ حرکت یا پیچیدہ طریقہ سیکھنے کا ثبوت نہیں۔ الگ جانچ کے دن دکھاتے ہیں مفید تعلق آگے بھی کام آیا یا نہیں۔"
     },
     "4.3.4.title": {
       "en": "Following training details too closely",
       "ur": "تربیتی فرق کے بہت پیچھے"
     },
     "4.3.5.n": {
-      "en": "Underfitting means the model is too limited to capture a useful relationship. It may perform poorly even on training examples. Averaging too broadly can ignore meaningful changes. Change k and inspect both training and validation errors. Do not memorise a single neighbour count as the best choice for every dataset.",
-      "ur": "اَنڈرفٹنگ میں ماڈل مفید تعلق پکڑنے کے لیے بہت محدود ہے۔ تربیتی مثالوں پر بھی خراب ہو سکتا ہے۔ بہت وسیع اوسط اہم فرق نظر انداز کر سکتی ہے۔ کے بدل کر تربیت اور ویلیڈیشن دونوں غلطیاں دیکھیں۔ ایک تعداد ہر ڈیٹا کے لیے بہترین یاد نہ کریں۔"
+      "en": "Underfitting means the model is too limited to capture a useful relationship. Averaging nearly every day can give a similar suggestion for very different weather readings. That may miss changes even in the teaching bed. Change k, compare the recorded and suggested amounts, then inspect training and validation errors. There is no neighbour count that is best for every dataset.",
+      "ur": "انڈرفٹنگ کا مطلب ماڈل اتنا محدود ہے کہ مفید تعلق نہیں پکڑتا۔ تقریباً سارے دنوں کی اوسط مختلف موسم کے لیے ملتی تجویز دے سکتی ہے۔ اس سے تربیتی کیاری میں بھی تبدیلی چھوٹ سکتی ہے۔ کے بدلیں، ریکارڈ اور اندازے کی مقدار ملائیں، پھر تربیتی اور تصدیقی غلطی دیکھیں۔ ہر ڈیٹاسیٹ کے لیے ایک ہی بہترین تعداد نہیں ہوتی۔"
     },
     "4.3.5.title": {
       "en": "Missing the useful relationship",

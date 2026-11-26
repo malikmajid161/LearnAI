@@ -402,5 +402,169 @@
   "answered": {
     "en": "Tasks completed",
     "ur": "مکمل کام"
+  },
+  "knownExamples": {
+    "en": "Examples with checked names",
+    "ur": "جانچے نام والی مثالیں"
+  },
+  "newBall": {
+    "en": "A new ball to sort",
+    "ur": "بانٹنے کے لیے نئی گیند"
+  },
+  "modelDecision": {
+    "en": "Robo predicts",
+    "ur": "روبو کا اندازہ"
+  },
+  "referenceAnswer": {
+    "en": "Checked answer",
+    "ur": "جانچا جواب"
+  },
+  "separateTest": {
+    "en": "Kept out of training",
+    "ur": "تربیت سے الگ رکھا"
+  },
+  "sealedTest": {
+    "en": "Final test stays sealed",
+    "ur": "آخری جانچ محفوظ ہے"
+  },
+  "measuredWidth": {
+    "en": "Width",
+    "ur": "چوڑائی"
+  },
+  "measuredMass": {
+    "en": "Mass",
+    "ur": "وزن"
+  },
+  "noSubjectNames": {
+    "en": "Groups have numbers, not subject answers",
+    "ur": "گروپ کے نمبر ہیں، مضمون کے جواب نہیں"
+  },
+  "bookPages": {
+    "en": "Page measurement",
+    "ur": "صفحات کی پیمائش"
+  },
+  "bookPictures": {
+    "en": "Picture share",
+    "ur": "تصویروں کا حصہ"
+  },
+  "inspectFruit": {
+    "en": "Send for inspection",
+    "ur": "مزید جانچ کے لیے"
+  },
+  "allowFruit": {
+    "en": "Allow through",
+    "ur": "آگے جانے دیں"
+  },
+  "referenceSound": {
+    "en": "Checked: sound",
+    "ur": "جانچ: ٹھیک"
+  },
+  "referenceDamaged": {
+    "en": "Checked: damaged",
+    "ur": "جانچ: خراب"
+  },
+  "predictionSound": {
+    "en": "Predicted: sound",
+    "ur": "اندازہ: ٹھیک"
+  },
+  "predictionDamaged": {
+    "en": "Predicted: damaged",
+    "ur": "اندازہ: خراب"
+  },
+  "matchedSound": {
+    "en": "Sound fruit, correctly allowed",
+    "ur": "ٹھیک پھل، درست آگے گیا"
+  },
+  "matchedDamage": {
+    "en": "Damage, correctly flagged",
+    "ur": "خراب پھل، درست نشان لگا"
+  },
+  "falseAlarmTray": {
+    "en": "Sound fruit, unnecessary inspection",
+    "ur": "ٹھیک پھل، غیر ضروری جانچ"
+  },
+  "missedDamageTray": {
+    "en": "Damaged fruit, wrongly allowed",
+    "ur": "خراب پھل، غلط آگے گیا"
+  },
+  "measuredWater": {
+    "en": "Recorded water",
+    "ur": "ریکارڈ کیا پانی"
+  },
+  "predictedWater": {
+    "en": "Suggested by model",
+    "ur": "ماڈل کا اندازہ"
+  },
+  "waterDifference": {
+    "en": "Difference in amounts",
+    "ur": "مقدار کا فرق"
+  },
+  "weatherReading": {
+    "en": "Weather reading",
+    "ur": "موسم کی پیمائش"
+  },
+  "teachingDays": {
+    "en": "Recorded teaching days",
+    "ur": "سکھانے والے دنوں کا ریکارڈ"
+  },
+  "nearbyDays": {
+    "en": "Nearby teaching readings",
+    "ur": "قریب تربیتی پیمائشیں"
+  },
+  "separateDays": {
+    "en": "Separate checking days",
+    "ur": "جانچ کے الگ دن"
+  },
+  "inspectOne": {
+    "en": "Follow the highlighted record",
+    "ur": "روشن کیے ریکارڈ کو دیکھیں"
+  },
+  "predictionNotColour": {
+    "en": "Measurements go in; a predicted group comes out",
+    "ur": "پیمائش اندر جاتی ہے، گروپ کا اندازہ نکلتا ہے"
+  },
+  "learningObjects": {
+    "en": "Animated demonstration using the current calculated results",
+    "ur": "موجودہ حساب سے متحرک وضاحت"
+  },
+  "groupShelf": {
+    "en": "Shelf",
+    "ur": "شیلف"
+  },
+  "record": {
+    "en": "Record",
+    "ur": "ریکارڈ"
+  },
+  "matchingPair": {
+    "en": "Prediction matches the checked answer",
+    "ur": "اندازہ جانچے جواب سے ملا"
+  },
+  "differentPair": {
+    "en": "Prediction differs from the checked answer",
+    "ur": "اندازہ جانچے جواب سے مختلف ہے"
+  },
+  "validation": {
+    "en": "Validation records",
+    "ur": "تصدیقی ریکارڈ"
+  },
+  "shortClass0": {
+    "en": "A",
+    "ur": "الف"
+  },
+  "shortClass1": {
+    "en": "B",
+    "ur": "ب"
+  },
+  "runSimulation": {
+    "en": "Run simulation",
+    "ur": "سیمولیشن چلائیں"
+  },
+  "pauseSimulation": {
+    "en": "Pause simulation",
+    "ur": "سیمولیشن روکیں"
+  },
+  "restartSimulation": {
+    "en": "Replay this result",
+    "ur": "یہ نتیجہ دوبارہ دکھائیں"
   }
 }

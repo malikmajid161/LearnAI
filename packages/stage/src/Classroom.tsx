@@ -2,6 +2,7 @@
 import { useId, type ReactNode } from "react";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
+export { LearningObject } from "./LearningObject";
 
 /** Object Art at this module boundary. */
 export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
@@ -339,7 +340,7 @@ function Character({
         />
         <path
           data-part="torso"
-          d={`M-23 ${shoulder - 6}Q-32 ${shoulder + 1}-30 ${shoulder + 19}L-25 ${hip + 3}Q0 ${hip + 10}25 ${hip + 3}L30 ${shoulder + 19}Q32 ${shoulder + 1}23 ${shoulder - 6}Z`}
+          d={`M-23 ${shoulder - 6} Q-32 ${shoulder + 1} -30 ${shoulder + 19} L-25 ${hip + 3} Q0 ${hip + 10} 25 ${hip + 3} L30 ${shoulder + 19} Q32 ${shoulder + 1} 23 ${shoulder - 6} Z`}
           fill={robot ? "#a4d0cd" : sleeve}
           stroke={robot ? "#477b83" : "#b4b5a6"}
           strokeWidth="1.5"
