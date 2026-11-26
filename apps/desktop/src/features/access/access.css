@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 24px max(24px, calc((100vw - 96px) / 2));
+  padding: 24px max(24px, calc((100vw - 1260px) / 2));
   border-bottom: 1px solid #ded4e9;
   background: #faf8fd;
 }

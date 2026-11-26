@@ -8,7 +8,7 @@ No independent activity provider, chatbot engine or Progress storage was impleme
 
 Typecheck, targeted lint, production build and the six calculation checks passed. Production build still reports its existing large-chunk warning. Native execution and complete lesson-by-lesson English/Urdu verification have not been run for this checkpoint.
 
-## Exact check output
+## Recorded check excerpts (workspace path removed)
 
 ```text
 > @learnai/desktop@0.1.0 typecheck
@@ -20,7 +20,7 @@ Typecheck, targeted lint, production build and the six calculation checks passed
 > vitest run --root . tests/guided-calculations.test.ts
 
 
- RUN  v5.1.1 C:/Users/Admin/Desktop/fyp/LearnAI-L2.1/apps/desktop
+ RUN  v5.1.1 <workspace>/apps/desktop
 
 
  Test Files  1 passed (1)
@@ -32,3 +32,9 @@ Typecheck, targeted lint, production build and the six calculation checks passed
 ```text
 22 authored content files validated; 48 English narration clips present
 ```
+
+## Follow-up verification
+
+Eight new interface checks pass: all six lessons exercise narration transport/repeat, captions, Urdu controls, live What-if input changes and stable audio sources; chapter checks cover four whole attempts, separate completion credit and a single timed-out submission. Three prior timeout cases pass with one worker (four tests). Two unchanged old assertions still require Chapter 3 to be absent and eight chapters to say Coming soon; test dispute posted on PR #18. No existing test was changed.
+
+Fixed repeat while playing, consistent assessment-status notifications, deadline enforcement on late answers, timer formatting, narration-result path disclosure and room for the fixed guidance rail. Login header padding now follows its content container. Browser preview confirmed the corrected Chapter 3.1 layout and narration timeline movement. Further visual checks were stopped by physical Escape; full bilingual/manual/native verification remains pending. Installer build 45756154239 succeeded in CI; not installed or run locally.

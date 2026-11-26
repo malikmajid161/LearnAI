@@ -12,4 +12,4 @@ Owner: Majid. Source code stays here; scripts, narration and practical task text
 - GuidedTask.tsx: ordering, classification and choice controls with keyboard alternatives.
 - guided-learning.css: consistent spacing, responsive layout and control contrast.
 
-Tests: apps/desktop/tests/guided-calculations.test.ts. Narration authoring/validation: apps/desktop/scripts/*guided*. Independent activities and durable Progress remain separate providers, not implemented here. Mixed practical task JSON is internal pending the shared schema extension.
+Tests: apps/desktop/tests/guided-calculations.test.ts. Narration authoring/validation: apps/desktop/scripts/_guided_. Independent activities and durable Progress remain separate providers, not implemented here. Mixed practical task JSON is internal pending the shared schema extension.

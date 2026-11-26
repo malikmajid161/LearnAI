@@ -27,6 +27,7 @@ export function GuidedPlayer({
   const [index, setIndex] = useState(0),
     [clock, setClock] = useState(0),
     [playing, setPlaying] = useState(false);
+  const [transportRevision, setTransportRevision] = useState(0);
   const [speed, setSpeed] = useState(1),
     [muted, setMuted] = useState(false),
     [open, setOpen] = useState(false);
@@ -60,6 +61,7 @@ export function GuidedPlayer({
     audio.current?.pause();
     setIndex(Math.max(0, Math.min(lesson.sections.length - 1, next)));
     setClock(offset);
+    setTransportRevision((value) => value + 1);
     setAudioError(false);
     lastSource.current = "";
     if (audio.current) audio.current.currentTime = offset / 1000;
@@ -84,7 +86,7 @@ export function GuidedPlayer({
         setPlaying(false);
       });
     else element.pause();
-  }, [playing, source, speed, muted]);
+  }, [playing, source, speed, muted, transportRevision]);
   useEffect(() => {
     if (!playing) return;
     let frame = 0,

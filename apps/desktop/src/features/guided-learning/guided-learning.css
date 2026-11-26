@@ -8,6 +8,20 @@
   min-height: 100vh;
   font-size: 16px;
   line-height: 1.6;
+  width: calc(100% - var(--guide-rail, 80px));
+  margin-right: var(--guide-rail, 80px);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.gl-shell[lang="ur"] {
+  font-family: "LearnAI Urdu", "Segoe UI", sans-serif;
+}
+.gl-header .language-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gl-card {
+  min-width: 0;
 }
 .gl-shell * {
   box-sizing: border-box;
