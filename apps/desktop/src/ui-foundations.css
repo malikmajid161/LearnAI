@@ -123,6 +123,26 @@ body {
 .lesson-shell .learning-sidebar {
   overflow-wrap: break-word;
 }
+/* Learning surfaces share one card treatment across chapters. */
+.lesson-shell .intro-card,
+.lesson-shell .lesson-surface,
+.lesson-shell .learning-sidebar,
+.l12 .scenario-card,
+.c2-shell .c2-card,
+.c2-shell .c2-player {
+  border: 1px solid #d6c9e7;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(43, 28, 66, 0.06);
+}
+.lesson-shell .learning-sidebar,
+.l12 .scenario-card > header {
+  padding: 24px;
+}
+.c2-section-nav button,
+.lesson-shell .lesson-section-list button {
+  min-height: 48px;
+  line-height: 1.5;
+}
 .l12 .l12-next {
   gap: 28px;
 }

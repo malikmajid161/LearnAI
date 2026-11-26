@@ -9,6 +9,12 @@ import {
 } from "./scene-state";
 import { LessonStage } from "./LessonStage";
 import { captionAt } from "../chapter-02/visual-learning/media";
+import { speechPose } from "./speech-motion";
+
+const speechAssets = import.meta.glob(
+  "../../../../../content/chapters/ch0[34]*/lesson*/audio/*/mouth-energy.json",
+  { eager: true, import: "default" },
+) as Record<string, { step_ms: number; clips: Record<string, number[]> }>;
 
 const narrationAssets = import.meta.glob(
   "../../../../../content/chapters/ch0[34]*/lesson*/audio/*/*.mp3",
@@ -50,6 +56,11 @@ export function GuidedPlayer({
     ([path]) =>
       path.includes(`/audio/${voiceLanguage}/`) &&
       path.endsWith(`/${part.id}.mp3`),
+  )?.[1];
+  const speech = Object.entries(speechAssets).find(
+    ([path]) =>
+      path.includes(`/audio/${voiceLanguage}/`) &&
+      path.includes(`/lesson0${lesson.chapter}_0${lesson.lesson}_`),
   )?.[1];
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
@@ -219,6 +230,12 @@ export function GuidedPlayer({
             title={lesson.scenario[language]}
             language={language}
             speaking={playing && !!source && !muted}
+            mouth={speechPose(
+              speech?.clips[part.id],
+              clock,
+              playing && !!source && !muted && !open,
+              speech?.step_ms,
+            )}
             part={index}
             experiment={open}
           />

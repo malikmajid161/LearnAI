@@ -3,6 +3,8 @@ import { useId, type ReactNode } from "react";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
 export { LearningObject } from "./LearningObject";
+export { presenterAt, assistantAt } from "./presentation";
+export type { MouthPose } from "./Mouth";
 
 /** Object Art at this module boundary. */
 export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
@@ -285,9 +287,21 @@ function Character({
   const robot = actor.rig === "robot",
     teacher = actor.rig === "teacher";
   const scale = teacher ? 1.03 : robot ? 0.96 : 0.91;
-  const walk = Boolean(actor.tween),
-    swing = walk ? Math.sin((clock - actor.since) / 135) * 13 : 0;
-  const bob = walk ? Math.abs(Math.sin((clock - actor.since) / 135)) * 1.7 : 0;
+  const walk = Boolean(actor.tween);
+  const walkPhase = actor.tween
+    ? Math.max(
+        0,
+        Math.min(
+          1,
+          (clock - actor.tween.start) / Math.max(1, actor.tween.duration),
+        ),
+      )
+    : 0;
+  const stride = Math.sin(Math.PI * walkPhase);
+  const swing = walk ? Math.sin((clock - actor.since) / 135) * 13 * stride : 0;
+  const bob = walk
+    ? Math.abs(Math.sin((clock - actor.since) / 135)) * 1.7 * stride
+    : 0;
   const hip = robot ? -68 : teacher ? -80 : -67,
     shoulder = robot ? -119 : teacher ? -139 : -119;
   const head = robot ? -161 : teacher ? -179 : -155;
@@ -298,6 +312,12 @@ function Character({
     ];
   const sleeve = robot ? "#83b9bc" : teacher ? "#e9dfca" : "#e9e5d8";
   const gaze = actor.hand ? Math.sign(actor.hand.x - actor.at.x) * 1.8 : 1;
+  const blinkTime =
+    (Math.max(0, clock) + (robot ? 1300 : teacher ? 0 : 700)) % 4700;
+  const eyeOpen = blinkTime > 4100 && blinkTime < 4240 ? 0.12 : 1;
+  const headTilt =
+    (actor.move === "react" ? -5 : actor.move === "reach" ? 3 : 0) +
+    (speaking ? Math.sin(clock / 480) * 1.1 : Math.sin(clock / 1500) * 0.5);
   return (
     <g
       data-character={actor.id}
@@ -395,7 +415,7 @@ function Character({
         <Arm shoulder={[26, shoulder + 6]} hand={right} sleeve={sleeve} />
         <g
           data-part="head"
-          transform={`translate(0 ${head}) rotate(${actor.move === "react" ? -5 : actor.move === "reach" ? 3 : 0})`}
+          transform={`translate(0 ${head}) rotate(${headTilt})`}
         >
           {robot ? (
             <>
@@ -436,14 +456,14 @@ function Character({
               />
               <path
                 d="M-23-3Q-30-24-13-31Q4-39 21-25L24-8L17-17Q4-12-9-21L-19-10L-20 4Z"
-                fill={teacher ? "#434644" : "#3c4145"}
+                fill={teacher ? "#343a48" : "#3c4145"}
               />
               {teacher && (
                 <>
                   <path
                     d="M-19 15Q0 33 19 15Q13 33 0 34Q-13 33-19 15"
-                    fill="#777067"
-                    opacity=".45"
+                    fill="#b77d5f"
+                    opacity=".18"
                   />
                   <path
                     d="M-16-9q5-3 10-1M6-10q5-2 10 1"
@@ -467,7 +487,10 @@ function Character({
               />
             </g>
           )}
-          <g data-part="eyes" transform={`translate(${gaze} 0)`}>
+          <g
+            data-part="eyes"
+            transform={`translate(${gaze} 0) scale(1 ${eyeOpen})`}
+          >
             {[-9, 9].map((x) => (
               <g key={x}>
                 <ellipse

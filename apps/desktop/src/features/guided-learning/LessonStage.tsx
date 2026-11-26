@@ -1,5 +1,11 @@
 // Composes concrete animated demonstrations from computed state. Owner: Majid.
-import { GuidedCharacter } from "@learnai/stage/classroom";
+import {
+  GuidedCharacter,
+  LearningObject,
+  presenterAt,
+  assistantAt,
+  type MouthPose,
+} from "@learnai/stage/classroom";
 import { type CalculatedScene } from "./scene-state";
 import { guideText, type Language } from "./catalog";
 import { BallScene, BookScene } from "./ObjectScenes";
@@ -15,6 +21,7 @@ export function LessonStage({
   speaking,
   part = 0,
   experiment = false,
+  mouth = "rest",
 }: {
   state: CalculatedScene;
   kind: string;
@@ -24,11 +31,20 @@ export function LessonStage({
   speaking: boolean;
   part?: number;
   experiment?: boolean;
+  mouth?: MouthPose;
 }) {
   const text = (key: string) =>
     guideText(key as Parameters<typeof guideText>[0], language);
   const props = { state, clock, language, part, experiment };
-  const lift = Math.sin(clock / 1100) * 0.5;
+  const presenter = presenterAt(clock);
+  const propKind =
+    kind === "clusters"
+      ? "book"
+      : kind === "complexity"
+        ? "plant"
+        : ["accuracy", "matrix"].includes(kind)
+          ? "fruit"
+          : "ball";
   return (
     <svg
       className="guided-stage"
@@ -72,26 +88,22 @@ export function LessonStage({
       ) : (
         <GardenScene {...props} />
       )}
+      <rect x="121" y="473" width="48" height="8" rx="4" fill="#9c829f" />
+      <path d="M128 481V535M163 481V535" stroke="#927e9d" strokeWidth="5" />
       <GuidedCharacter
-        actor={{
-          id: "teacher",
-          rig: "teacher",
-          at: { x: 8, y: 91 + lift },
-          move: "reach",
-          since: 0,
-          hand: { x: 17, y: 61 + Math.sin(clock / 1200) },
-        }}
+        actor={presenter.actor}
         clock={clock}
         speaking={speaking}
+        mouth={mouth}
+      />
+      <LearningObject
+        kind={propKind}
+        x={presenter.prop.x}
+        y={presenter.prop.y}
+        size={24}
       />
       <GuidedCharacter
-        actor={{
-          id: "robot",
-          rig: "robot",
-          at: { x: 92, y: 91 - lift },
-          move: "listen",
-          since: 0,
-        }}
+        actor={assistantAt(clock)}
         clock={clock}
         speaking={false}
       />

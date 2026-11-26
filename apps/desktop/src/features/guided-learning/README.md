@@ -16,3 +16,5 @@ Owner: Majid. Source code stays here; scripts, narration and practical task text
 - guided-learning.css: consistent spacing, responsive layout and control contrast.
 
 Tests: apps/desktop/tests/guided-calculations.test.ts. Narration authoring/validation: apps/desktop/scripts/_guided_. Independent activities and durable Progress remain separate providers, not implemented here. Mixed practical task JSON is internal pending the shared schema extension.
+
+Presentation gestures: packages/stage/src/presentation.ts. English mouth activity uses measured audio/en/mouth-energy.json, authored with apps/desktop/scripts/build_guided_mouth_energy.py. Regenerate those envelopes when a narration recording changes. It is energy-driven activity, not phoneme alignment.
