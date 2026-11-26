@@ -19,7 +19,7 @@ test("a fresh launch opens Home; only existing chapter and lesson routes resolve
   expect(home).toContain("Explore Chapter 1");
   expect(home).not.toContain("Start the lesson");
   expect(home.match(/class="chapter-card/g)).toHaveLength(10);
-  expect(home.match(/Coming soon/g)).toHaveLength(8);
+  expect(home.match(/Coming soon/g)).toHaveLength(6);
   const chapter = renderToStaticMarkup(
     createElement(CourseHome, { page: "chapter", navigate: () => {} }),
   );

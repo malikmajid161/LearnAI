@@ -30,3 +30,5 @@ Majid asked in chat to remove these conflicts. This amendment records that appro
 Rules: change expected values only. Do not delete, skip or weaken any other assertion. Do not touch `tests/acceptance/`. The Builder lists both edits in the result file. Re-run the desktop suite and report real output.
 
 Planner check, in a scratch copy of 9528dd4 and not committed: before the edit 2 failed, 12 passed (the two files). After the edit 14/14 passed in those files and 70/70 in the full desktop suite (29 files, 4 workers). Prettier check passed. `ruff` is not installed in the Planner session, so the Python lint step was not run.
+
+Execution note: the Builder could not make these edits, so Majid directed the Planner in chat to make exactly these two edits on the `planner/chapters-03-04-fix` branch (PR #19). They are expected-value changes in two test files, 4 lines in total, and nothing else.

@@ -99,12 +99,13 @@ test("multi-part scoring awards partial credit once per position", () => {
   expect(s.raw).toBeCloseTo(1 / 3);
   expect(scoreTasks([q], {}).points).toBe(0);
 });
-test("chapter routes resolve all lesson areas without exposing absent Chapter 3", () => {
+test("chapter routes resolve all lesson areas without exposing absent Chapter 5", () => {
   for (const l of [1, 2, 3])
     for (const part of ["", "/activity", "/quiz"])
       expect(readPage(`#/lesson/2.${l}${part}`)).toBe("chapter-two");
   expect(readPage("#/chapter/2/quiz")).toBe("chapter-two");
-  expect(readPage("#/lesson/3.1")).toBe("home");
+  expect(readPage("#/lesson/3.1")).toBe("guided-course");
+  expect(readPage("#/lesson/5.1")).toBe("home");
 });
 test("chapter guidance retrieves authored content and blocks during quizzes", () => {
   for (const e of knowledge)

@@ -20,7 +20,7 @@ Typecheck, targeted lint, production build and the six calculation checks passed
 > vitest run --root . tests/guided-calculations.test.ts
 
 
- RUN  v5.1.1 C:/Users/Admin/Desktop/fyp/LearnAI-L2.1/apps/desktop
+ RUN  v5.1.1 <repo>/apps/desktop
 
 
  Test Files  1 passed (1)
