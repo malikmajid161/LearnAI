@@ -68,11 +68,11 @@ root.innerHTML = `<div class="la-data-preview">
   </header>
   <main class="la-data-preview__main">
       <div class="la-data-preview__tabs" role="tablist" aria-label="Chapter 2 activity preview">
-      <button type="button" role="tab" data-activity="types"></button>
-      <button type="button" role="tab" data-activity="dataset"></button>
-      <button type="button" role="tab" data-activity="quality"></button>
+      <button id="tab-types" type="button" role="tab" aria-controls="activity-panel" data-activity="types"></button>
+      <button id="tab-dataset" type="button" role="tab" aria-controls="activity-panel" data-activity="dataset"></button>
+      <button id="tab-quality" type="button" role="tab" aria-controls="activity-panel" data-activity="quality"></button>
     </div>
-    <div id="data-type-widget"></div>
+    <div id="activity-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-types"><div id="data-type-widget"></div></div>
   </main>
   <footer class="la-data-preview__footer"><span data-preview="footer"></span><span class="la-data-preview__offline"><i aria-hidden="true"></i><span data-preview="offline"></span></span></footer>
 </div>`;
@@ -91,6 +91,7 @@ function updateChrome(): void {
       const selected = button.dataset.activity === activeActivity;
       button.setAttribute("aria-selected", String(selected));
       button.tabIndex = selected ? 0 : -1;
+      button.setAttribute("aria-controls", "activity-panel");
       button.textContent =
         previewText[
           button.dataset.activity === "types"
@@ -110,6 +111,11 @@ function updateChrome(): void {
     '[data-preview="lesson"]',
   );
   if (lessonTitle) lessonTitle.textContent = previewText[lessonKey][language];
+  const activeTab = root?.querySelector<HTMLButtonElement>(
+    `[data-activity="${activeActivity}"]`,
+  );
+  const panel = root?.querySelector<HTMLElement>("#activity-panel");
+  if (activeTab && panel) panel.setAttribute("aria-labelledby", activeTab.id);
   root
     ?.querySelector(".la-data-preview__tabs")
     ?.setAttribute("aria-label", previewText.activities[language]);
@@ -196,6 +202,37 @@ root
         return;
       activeActivity = activity;
       mountActivity();
+    });
+    button.addEventListener("keydown", (event: KeyboardEvent) => {
+      const tabs = Array.from(
+        root!.querySelectorAll<HTMLButtonElement>("[data-activity]"),
+      );
+      const index = tabs.indexOf(button);
+      const nextIndex =
+        event.key === "ArrowRight"
+          ? (index + 1) % tabs.length
+          : event.key === "ArrowLeft"
+            ? (index - 1 + tabs.length) % tabs.length
+            : event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? tabs.length - 1
+                : -1;
+      if (nextIndex < 0) return;
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      const activity = nextTab.dataset.activity;
+      if (
+        activity !== "types" &&
+        activity !== "dataset" &&
+        activity !== "quality"
+      )
+        return;
+      activeActivity = activity;
+      mountActivity();
+      root
+        ?.querySelector<HTMLButtonElement>(`[data-activity="${activity}"]`)
+        ?.focus();
     });
   });
 

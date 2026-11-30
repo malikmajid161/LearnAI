@@ -1,13 +1,13 @@
 .la-data-explorer {
-  --la-ink: var(--learnai-ink, #203047);
-  --la-muted: var(--learnai-muted, #5f7086);
+  --la-ink: var(--learnai-ink, #17243a);
+  --la-muted: var(--learnai-muted, #586579);
   --la-canvas: var(--learnai-canvas, #f4f7fb);
   --la-surface: var(--learnai-surface, #ffffff);
-  --la-line: var(--learnai-line, #dce5ef);
-  --la-accent: var(--learnai-accent, #3f6f9f);
-  --la-accent-soft: var(--learnai-accent-soft, #e8f1fa);
-  --la-positive: var(--learnai-positive, #287a67);
-  --la-positive-soft: var(--learnai-positive-soft, #e7f5ef);
+  --la-line: var(--learnai-line, #d9e1ea);
+  --la-accent: var(--learnai-accent, #275dad);
+  --la-accent-soft: var(--learnai-accent-soft, #eaf1fb);
+  --la-positive: var(--learnai-positive, #23834a);
+  --la-positive-soft: var(--learnai-positive-soft, #e7f6ec);
   --la-warning: var(--learnai-warning, #9a6420);
   --la-warning-soft: var(--learnai-warning-soft, #fff4dc);
   box-sizing: border-box;
@@ -160,7 +160,7 @@
   padding: 12px 20px;
   color: var(--la-ink);
   font-size: 1.25rem;
-  box-shadow: 0 8px 20px #20304712;
+  box-shadow: 0 8px 20px #17243a12;
 }
 
 .la-data-sample__visual--image {
@@ -175,8 +175,8 @@
   width: 31px;
   height: 31px;
   border-radius: 50%;
-  background: #f1bd55;
-  box-shadow: 0 0 0 8px #f1bd552e;
+  background: #efb536;
+  box-shadow: 0 0 0 8px #efb5362e;
 }
 
 .la-data-sample__cloud {
@@ -187,7 +187,9 @@
   height: 30px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 19px -14px 0 -2px #fff, 47px -3px 0 -5px #fff;
+  box-shadow:
+    19px -14px 0 -2px #fff,
+    47px -3px 0 -5px #fff;
 }
 
 .la-data-sample__hill {
@@ -215,9 +217,15 @@
   background: #8272ba;
 }
 
-.la-data-sample__visual--sound span:nth-child(3n) { height: 57px; }
-.la-data-sample__visual--sound span:nth-child(3n + 1) { height: 40px; }
-.la-data-sample__visual--sound span:nth-child(4n) { height: 70px; }
+.la-data-sample__visual--sound span:nth-child(3n) {
+  height: 57px;
+}
+.la-data-sample__visual--sound span:nth-child(3n + 1) {
+  height: 40px;
+}
+.la-data-sample__visual--sound span:nth-child(4n) {
+  height: 70px;
+}
 
 .la-data-sample__table-wrap {
   overflow-x: auto;
@@ -319,13 +327,26 @@
   font-size: 0.76rem !important;
   font-weight: 700 !important;
   text-align: center;
-  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
 }
 
-.la-data-explorer__choice:hover { border-color: var(--la-accent); transform: translateY(-2px); }
-.la-data-explorer__choice.is-selected { border-color: var(--la-accent); background: var(--la-accent-soft); box-shadow: inset 0 0 0 1px var(--la-accent); }
+.la-data-explorer__choice:hover {
+  border-color: var(--la-accent);
+  transform: translateY(-2px);
+}
+.la-data-explorer__choice.is-selected {
+  border-color: var(--la-accent);
+  background: var(--la-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--la-accent);
+}
 .la-data-explorer__choice:focus-visible,
-.la-data-explorer__actions button:focus-visible { outline: 3px solid #f1bd55; outline-offset: 3px; }
+.la-data-explorer__actions button:focus-visible {
+  outline: 3px solid #efb536;
+  outline-offset: 3px;
+}
 
 .la-data-explorer__choice-icon {
   display: grid;
@@ -353,9 +374,21 @@
   font-weight: 750;
 }
 
-.la-data-explorer__primary { border: 1px solid var(--la-accent); background: var(--la-accent); color: #fff !important; }
-.la-data-explorer__primary:disabled { border-color: var(--la-line); background: #e8edf2; color: var(--la-muted) !important; cursor: not-allowed; }
-.la-data-explorer__secondary { border: 1px solid var(--la-line); background: var(--la-surface); }
+.la-data-explorer__primary {
+  border: 1px solid var(--la-accent);
+  background: var(--la-accent);
+  color: #fff !important;
+}
+.la-data-explorer__primary:disabled {
+  border-color: var(--la-line);
+  background: #e8edf2;
+  color: var(--la-muted) !important;
+  cursor: not-allowed;
+}
+.la-data-explorer__secondary {
+  border: 1px solid var(--la-line);
+  background: var(--la-surface);
+}
 
 .la-data-explorer__keyboard {
   margin: 12px 0 0;
@@ -372,27 +405,56 @@
   font-size: 0.88rem;
 }
 
-.la-data-explorer__hint { background: #fff8e8; color: #704f15; }
-.la-data-explorer__feedback.is-correct { background: var(--la-positive-soft); color: var(--la-positive); }
-.la-data-explorer__feedback.is-retry { background: var(--la-warning-soft); color: #775015; }
-.la-data-explorer__completion { display: grid; width: fit-content; gap: 2px; background: var(--la-positive-soft); color: var(--la-positive); }
-.la-data-explorer__completion strong { font-size: 1.25rem; }
+.la-data-explorer__hint {
+  background: #fff8e8;
+  color: #704f15;
+}
+.la-data-explorer__feedback.is-correct {
+  background: var(--la-positive-soft);
+  color: var(--la-positive);
+}
+.la-data-explorer__feedback.is-retry {
+  background: var(--la-warning-soft);
+  color: #775015;
+}
+.la-data-explorer__completion {
+  display: grid;
+  width: fit-content;
+  gap: 2px;
+  background: var(--la-positive-soft);
+  color: var(--la-positive);
+}
+.la-data-explorer__completion strong {
+  font-size: 1.25rem;
+}
 
 @media (max-width: 760px) {
-  .la-data-explorer__layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-  .la-data-explorer__choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .la-data-explorer__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .la-data-explorer__choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 580px) {
-  .la-data-explorer__layout { grid-template-columns: 1fr; }
+  .la-data-explorer__layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 420px) {
-  .la-data-explorer__header { align-items: flex-start; }
-  .la-data-explorer__choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .la-data-explorer__header {
+    align-items: flex-start;
+  }
+  .la-data-explorer__choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .la-data-explorer__progress span,
-  .la-data-explorer__choice { transition: none; }
+  .la-data-explorer__choice {
+    transition: none;
+  }
 }
