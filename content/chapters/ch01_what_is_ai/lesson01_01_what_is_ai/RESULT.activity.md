@@ -2,7 +2,7 @@
 
 Builder for: Khuzaima
 Branch: build/L1.1-activity
-Spec version built: local L1.1 activity spec, approved for direct implementation by Khuzaima on 2026-11-30
+Spec version built: dd8ad7a (L1.1 activity spec, approved for direct implementation by Khuzaima on 2026-11-30)
 
 ## What was built (plain words)
 
@@ -16,7 +16,7 @@ Built a bilingual, guided AI-or-not sorting activity with drag-and-drop and keyb
 - `content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/`: activity spec and widget configuration.
 - `content/chapters/ch01_what_is_ai/activity/README.md` and `chatbot/knowledge.md`.
 - Package scripts and TypeScript settings for preview, build, and test discovery.
-- `docs/lesson-status.md`: activity lock/status recorded as building under builder:khuzaima.
+- `docs/lesson-status.md`: activity status recorded as built under builder:khuzaima; draft PR #20 is open.
 
 ## Commands run
 
