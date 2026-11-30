@@ -44,7 +44,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | planned | none | |
+| 1.1 | What is AI? | building | builder:khuzaima | Activity implementation authorized by owner 2026-11-30 |
 | 1.2 | AI versus ordinary software | planned | none | |
 | 2.1 | Types of data | planned | none | |
 | 2.2 | Labels and datasets | planned | none | |

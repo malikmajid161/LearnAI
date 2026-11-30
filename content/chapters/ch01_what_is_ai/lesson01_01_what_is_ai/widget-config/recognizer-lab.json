@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "titleId": "1.1.4.r.title",
+  "subtitleId": "1.1.4.r.subtitle",
+  "guideTitleId": "1.1.4.r.guide.title",
+  "progressId": "1.1.4.r.progress",
+  "progressLabelId": "1.1.4.r.progress.label",
+  "featuresTitleId": "1.1.4.r.features.title",
+  "examplesTitleId": "1.1.4.r.examples.title",
+  "resultTitleId": "1.1.4.r.result.title",
+  "thresholdId": "1.1.4.r.threshold",
+  "guessPromptId": "1.1.4.r.guess.prompt",
+  "runButtonId": "1.1.4.r.run",
+  "addExampleId": "1.1.4.r.addExample",
+  "nextButtonId": "1.1.4.r.next",
+  "replayId": "1.1.4.r.replay",
+  "feedbackCorrectId": "1.1.4.r.feedback.correct",
+  "feedbackIncorrectId": "1.1.4.r.feedback.different",
+  "feedbackUnknownId": "1.1.4.r.feedback.unknown",
+  "resultGuessId": "1.1.4.r.result.guess",
+  "resultModelId": "1.1.4.r.result.model",
+  "resultClosestId": "1.1.4.r.result.closest",
+  "resultDistanceId": "1.1.4.r.result.distance",
+  "resultExpectedId": "1.1.4.r.result.expected",
+  "completeTitleId": "1.1.4.r.complete.title",
+  "completeBodyId": "1.1.4.r.complete.body",
+  "finishButtonId": "1.1.4.r.finish",
+  "objectLabelId": "1.1.4.r.object.label",
+  "experimentHintId": "1.1.4.r.experiment.hint",
+  "offlineId": "1.1.4.r.offline",
+  "unknownLabelId": "1.1.4.r.label.unknown",
+  "threshold": 0.4,
+  "labels": [
+    { "id": "ball", "labelId": "1.1.4.r.label.ball", "symbol": "●" },
+    { "id": "star", "labelId": "1.1.4.r.label.star", "symbol": "✦" }
+  ],
+  "features": [
+    { "id": "roundness", "labelId": "1.1.4.r.feature.roundness" },
+    { "id": "pointiness", "labelId": "1.1.4.r.feature.pointiness" }
+  ],
+  "examples": [
+    { "id": "round-ball", "label": "ball", "features": [1, 0], "symbol": "●" },
+    { "id": "pointed-star", "label": "star", "features": [0, 1], "symbol": "✦" }
+  ],
+  "testCases": [
+    {
+      "id": "yellow-star",
+      "label": "star",
+      "labelId": "1.1.4.r.label.star",
+      "descriptionId": "1.1.4.r.object.star",
+      "features": [0.1, 0.9],
+      "symbol": "✦",
+      "promptId": "1.1.4.r.step.star.prompt",
+      "whyId": "1.1.4.r.step.star.why"
+    },
+    {
+      "id": "blue-ball",
+      "label": "ball",
+      "labelId": "1.1.4.r.label.ball",
+      "descriptionId": "1.1.4.r.object.ball",
+      "features": [0.9, 0.1],
+      "symbol": "●",
+      "promptId": "1.1.4.r.step.ball.prompt",
+      "whyId": "1.1.4.r.step.ball.why"
+    },
+    {
+      "id": "unknown-shape",
+      "label": "Unknown",
+      "labelId": "1.1.4.r.label.unknown",
+      "descriptionId": "1.1.4.r.object.unknown",
+      "features": [0.5, 0.5],
+      "symbol": "⬟",
+      "promptId": "1.1.4.r.step.unknown.prompt",
+      "whyId": "1.1.4.r.step.unknown.why"
+    }
+  ]
+}

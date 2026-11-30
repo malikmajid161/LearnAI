@@ -1,1 +1,30 @@
-export {};
+export {
+  mountGuidedSort,
+  validateGuidedSortConfig,
+  type BilingualText,
+  type GuidedSortConfig,
+  type GuidedSortHandle,
+  type GuidedSortProps,
+  type GuidedSortResult,
+  type GuidedSortState,
+  type SortCard,
+  type SortStep,
+  type SortZone,
+  type WidgetLanguage,
+  type WidgetStrings,
+} from "./guided-sort";
+export { recognizeNearestExample, type LabeledExample, type RecognitionResult } from "./recognizer";
+export {
+  mountRecognizerLab,
+  validateRecognizerLabConfig,
+  type RecognizerExample,
+  type RecognizerFeature,
+  type RecognizerLabel,
+  type RecognizerLabConfig,
+  type RecognizerLabHandle,
+  type RecognizerLabProps,
+  type RecognizerLabResult,
+  type RecognizerLabState,
+  type RecognizerPredictionRecord,
+  type RecognizerTestCase,
+} from "./recognizer-lab";

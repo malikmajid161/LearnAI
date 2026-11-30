@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "titleId": "1.1.4.w.title",
+  "subtitleId": "1.1.4.w.subtitle",
+  "guideTitleId": "1.1.4.w.guide.title",
+  "boardTitleId": "1.1.4.w.board.title",
+  "progressId": "1.1.4.w.progress",
+  "showMeId": "1.1.4.w.showMe",
+  "replayId": "1.1.4.w.replay",
+  "hintButtonId": "1.1.4.w.hintButton",
+  "eyebrowId": "1.1.4.w.eyebrow",
+  "whyLabelId": "1.1.4.w.why.label",
+  "keyboardHelpId": "1.1.4.w.keyboard.help",
+  "demoPrefixId": "1.1.4.w.demo.prefix",
+  "dragHintId": "1.1.4.w.board.dragHint",
+  "dropHereId": "1.1.4.w.board.dropHere",
+  "cardsLabelId": "1.1.4.w.board.cards",
+  "progressLabelId": "1.1.4.w.progress.label",
+  "attemptsLabelId": "1.1.4.w.footer.attempts",
+  "accessibleFooterId": "1.1.4.w.footer.accessible",
+  "correctFeedbackId": "1.1.4.w.feedback.correct",
+  "completionTitleId": "1.1.4.w.complete.title",
+  "completionActionId": "1.1.4.w.complete.action",
+  "completionWhyId": "1.1.4.w.complete.why",
+  "completionBoardId": "1.1.4.w.complete.board",
+  "keyboardPickedId": "1.1.4.w.keyboard.picked",
+  "keyboardCancelledId": "1.1.4.w.keyboard.cancelled",
+  "cards": [
+    {
+      "id": "photo-suggestions",
+      "labelId": "1.1.4.w.card.photo.label",
+      "descriptionId": "1.1.4.w.card.photo.description",
+      "symbol": "▧"
+    },
+    {
+      "id": "calculator",
+      "labelId": "1.1.4.w.card.calculator.label",
+      "descriptionId": "1.1.4.w.card.calculator.description",
+      "symbol": "＋"
+    },
+    {
+      "id": "voice-typing",
+      "labelId": "1.1.4.w.card.voice.label",
+      "descriptionId": "1.1.4.w.card.voice.description",
+      "symbol": "◖"
+    },
+    {
+      "id": "alarm-clock",
+      "labelId": "1.1.4.w.card.alarm.label",
+      "descriptionId": "1.1.4.w.card.alarm.description",
+      "symbol": "◷"
+    }
+  ],
+  "zones": [
+    {
+      "id": "learns",
+      "labelId": "1.1.4.w.zone.learns.label",
+      "descriptionId": "1.1.4.w.zone.learns.description"
+    },
+    {
+      "id": "rules",
+      "labelId": "1.1.4.w.zone.rules.label",
+      "descriptionId": "1.1.4.w.zone.rules.description"
+    }
+  ],
+  "steps": [
+    {
+      "id": "sort-photo-suggestions",
+      "cardId": "photo-suggestions",
+      "correctZoneId": "learns",
+      "actionId": "1.1.4.w.step.photo.action",
+      "whyId": "1.1.4.w.step.photo.why",
+      "hintId": "1.1.4.w.step.photo.hint"
+    },
+    {
+      "id": "sort-calculator",
+      "cardId": "calculator",
+      "correctZoneId": "rules",
+      "actionId": "1.1.4.w.step.calculator.action",
+      "whyId": "1.1.4.w.step.calculator.why",
+      "hintId": "1.1.4.w.step.calculator.hint"
+    },
+    {
+      "id": "sort-voice-typing",
+      "cardId": "voice-typing",
+      "correctZoneId": "learns",
+      "actionId": "1.1.4.w.step.voice.action",
+      "whyId": "1.1.4.w.step.voice.why",
+      "hintId": "1.1.4.w.step.voice.hint"
+    },
+    {
+      "id": "sort-alarm-clock",
+      "cardId": "alarm-clock",
+      "correctZoneId": "rules",
+      "actionId": "1.1.4.w.step.alarm.action",
+      "whyId": "1.1.4.w.step.alarm.why",
+      "hintId": "1.1.4.w.step.alarm.hint"
+    }
+  ]
+}
