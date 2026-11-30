@@ -4,27 +4,46 @@ import {
   type ExplorerLanguage,
   type ExplorerStrings,
 } from "../../src/data-type-explorer";
-import configFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_01_types_of_data/widget-config/data-type-explorer.json";
-import stringsFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_01_types_of_data/widget-config/strings.json";
+import {
+  mountDatasetLab,
+  type DatasetLabConfig,
+  type DatasetLabStrings,
+} from "../../src/dataset-lab";
+import type { DatasetLabHandle, DataTypeExplorerHandle } from "../../src/index";
+import type { DatasetLabResult } from "../../src/dataset-lab";
+import type { DataTypeExplorerResult } from "../../src/data-type-explorer";
+import typesConfigFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_01_types_of_data/widget-config/data-type-explorer.json";
+import typesStringsFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_01_types_of_data/widget-config/strings.json";
+import datasetConfigFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/widget-config/dataset-lab.json";
+import datasetStringsFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/widget-config/strings.json";
 import "./preview.css";
 
 const root = document.querySelector<HTMLElement>("#preview-root");
 if (!root) throw new Error("Preview root is missing");
 
-const config = configFile as unknown as DataTypeExplorerConfig;
-const strings = stringsFile.strings as ExplorerStrings;
+const typesConfig = typesConfigFile as unknown as DataTypeExplorerConfig;
+const typesStrings = typesStringsFile.strings as ExplorerStrings;
+const datasetConfig = datasetConfigFile as unknown as DatasetLabConfig;
+const datasetStrings = datasetStringsFile.strings as DatasetLabStrings;
 const previewText: Record<string, Record<ExplorerLanguage, string>> = {
   chapter: {
     en: "Chapter 2 · Data, the fuel of AI",
     ur: "Chapter 2 · Data, AI ka fuel",
   },
-  lesson: {
+  lessonTypes: {
     en: "Lesson 2.1 · Types of data",
     ur: "Lesson 2.1 · Data ki qisamein",
   },
+  lessonDataset: {
+    en: "Lessons 2.2–2.3 · Labels, datasets, quality and bias",
+    ur: "Lessons 2.2–2.3 · Labels, datasets, quality aur bias",
+  },
   language: { en: "Preview language", ur: "Preview ki zaban" },
+  activities: { en: "Chapter 2 activities", ur: "Chapter 2 ki activities" },
   english: { en: "English", ur: "English" },
   romanUrdu: { en: "Roman Urdu", ur: "Roman Urdu" },
+  activityTypes: { en: "Data types", ur: "Data ki qisamein" },
+  activityDataset: { en: "Label a dataset", ur: "Dataset ko label karein" },
   footer: {
     en: "LearnAI · Interactive AI lessons",
     ur: "LearnAI · Interactive AI lessons",
@@ -38,31 +57,84 @@ root.innerHTML = `<div class="la-data-preview">
     <div class="la-data-preview__lesson"><span data-preview="chapter"></span><strong data-preview="lesson"></strong></div>
     <div class="la-data-preview__language" role="group" aria-label=""><button type="button" data-language="en"></button><button type="button" data-language="ur"></button></div>
   </header>
-  <main class="la-data-preview__main"><div id="data-type-widget"></div></main>
+  <main class="la-data-preview__main">
+    <div class="la-data-preview__tabs" role="tablist" aria-label="Chapter 2 activity preview">
+      <button type="button" role="tab" data-activity="types"></button>
+      <button type="button" role="tab" data-activity="dataset"></button>
+    </div>
+    <div id="data-type-widget"></div>
+  </main>
   <footer class="la-data-preview__footer"><span data-preview="footer"></span><span class="la-data-preview__offline"><i aria-hidden="true"></i><span data-preview="offline"></span></span></footer>
 </div>`;
 
 const widgetRoot = root.querySelector<HTMLElement>("#data-type-widget");
-if (!widgetRoot) throw new Error("Data type widget mount point is missing");
+if (!widgetRoot) throw new Error("Activity mount point is missing");
 
 let language: ExplorerLanguage = "en";
-const widget = mountDataTypeExplorer(widgetRoot, {
-  lang: language,
-  config,
-  strings,
-  onComplete(result) {
+let activeActivity: "types" | "dataset" = "types";
+let activeWidget: DataTypeExplorerHandle | DatasetLabHandle | null = null;
+
+function updateChrome(): void {
+  root
+    ?.querySelectorAll<HTMLButtonElement>("[data-activity]")
+    .forEach((button) => {
+      const selected = button.dataset.activity === activeActivity;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      button.textContent =
+        previewText[
+          button.dataset.activity === "types"
+            ? "activityTypes"
+            : "activityDataset"
+        ][language];
+    });
+  const lessonKey =
+    activeActivity === "types" ? "lessonTypes" : "lessonDataset";
+  const lessonTitle = root?.querySelector<HTMLElement>(
+    '[data-preview="lesson"]',
+  );
+  if (lessonTitle) lessonTitle.textContent = previewText[lessonKey][language];
+  root
+    ?.querySelector(".la-data-preview__tabs")
+    ?.setAttribute("aria-label", previewText.activities[language]);
+}
+
+function mountActivity(): void {
+  activeWidget?.destroy();
+  widgetRoot?.replaceChildren();
+  if (!widgetRoot) return;
+  const onTypeComplete = (result: DataTypeExplorerResult) => {
     widgetRoot.dataset.score = String(result.score);
     widgetRoot.dataset.attempts = String(result.attempts);
-  },
-});
+  };
+  const onDatasetComplete = (result: DatasetLabResult) => {
+    widgetRoot.dataset.score = String(result.score);
+    widgetRoot.dataset.attempts = String(result.attempts);
+  };
+  activeWidget =
+    activeActivity === "types"
+      ? mountDataTypeExplorer(widgetRoot, {
+          lang: language,
+          config: typesConfig,
+          strings: typesStrings,
+          onComplete: onTypeComplete,
+        })
+      : mountDatasetLab(widgetRoot, {
+          lang: language,
+          config: datasetConfig,
+          strings: datasetStrings,
+          onComplete: onDatasetComplete,
+        });
+  updateChrome();
+}
 
 function applyLanguage(next: ExplorerLanguage): void {
   language = next;
   document.documentElement.lang = language;
-  widget.setLang(language);
+  activeWidget?.setLang(language);
   root?.querySelectorAll<HTMLElement>("[data-preview]").forEach((element) => {
     const key = element.dataset.preview;
-    if (key)
+    if (key && key !== "lesson")
       element.textContent =
         previewText[key]?.[language] ?? previewText[key]?.en ?? key;
   });
@@ -82,6 +154,7 @@ function applyLanguage(next: ExplorerLanguage): void {
   root
     ?.querySelector(".la-data-preview__language")
     ?.setAttribute("aria-label", previewText.language[language]);
+  updateChrome();
 }
 
 root
@@ -93,4 +166,16 @@ root
     });
   });
 
+root
+  .querySelectorAll<HTMLButtonElement>("[data-activity]")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const activity = button.dataset.activity;
+      if (activity !== "types" && activity !== "dataset") return;
+      activeActivity = activity;
+      mountActivity();
+    });
+  });
+
 applyLanguage(language);
+mountActivity();
