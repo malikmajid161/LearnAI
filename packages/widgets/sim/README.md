@@ -8,7 +8,7 @@
 
 ## Chapter 2 preview
 
-Run `npm run preview:data-types --workspace @learnai/widgets-sim` to serve the Chapter 2.1–2.3 prototype activities at `http://127.0.0.1:5182`.
+Run `npm run preview:data-types --workspace @learnai/widgets-sim` to serve the Chapter 2.1–2.3 prototype activities at `http://127.0.0.1:5183`.
 
 ## Checks
 
