@@ -27,14 +27,14 @@ Built an editable labelled dataset activity. Students can change feature values,
 
 ## Acceptance tests
 
-No Planner acceptance tests exist for Lessons 2.2–2.3. Unit tests cover the actual prediction and statistics functions. Browser interaction checks are still pending for this new lab.
+No Planner acceptance tests exist for Lesson 2.2. Unit tests cover the actual prediction and statistics functions. Browser interaction checks verified label edits update class counts and prediction, and clearing a feature marks the row missing and updates the usable-row count.
 
 ## What was not done and why
 
 - No desktop-player integration; the preview is a development harness.
 - No lesson status or lock change; the lesson spec and its handoff are not present.
 - Roman Urdu text is a draft awaiting human language review.
-- More Chapter 2 lessons and later chapter activities remain to be implemented.
+- The separate Chapter 2.3 quality scenario is documented in `lesson02_03_data_quality_and_bias/RESULT.activity.md`.
 
 ## Question:
 

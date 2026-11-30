@@ -3,7 +3,7 @@
 - **Owner:** Khuzaima
 - **What:** Activity and Simulation Engine: widget host and reusable widgets
 - **Inside:** reusable simulation widgets in `src/`, unit tests in `tests/`, and local development previews.
-- **Current prototypes:** Chapter 2.1 data-type explorer and Chapter 2.2 editable labelled-dataset lab (also demonstrates missing values, label counts, and prediction shifts). The Lesson 1.1 sorter and recognizer are on `build/L1.1-activity` until that PR is merged.
+- **Current prototypes:** Chapter 2.1 data-type explorer, Chapter 2.2 editable labelled-dataset lab, and a separate Chapter 2.3 data-quality scenario with missing and uneven examples. The Lesson 1.1 sorter and recognizer are on `build/L1.1-activity` until that PR is merged.
 - **Task status:** review prototype only; P1-widgets-01 still needs its approved spec and acceptance suite.
 
 ## Chapter 2 preview

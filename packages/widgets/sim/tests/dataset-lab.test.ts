@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import configFile from "../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/widget-config/dataset-lab.json";
 import stringsFile from "../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/widget-config/strings.json";
+import qualityConfigFile from "../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_03_data_quality_and_bias/widget-config/dataset-lab.json";
+import qualityStringsFile from "../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_03_data_quality_and_bias/widget-config/strings.json";
 import {
   createDatasetLabResult,
   getDatasetStatistics,
@@ -12,6 +14,8 @@ import {
 
 const config = configFile as unknown as DatasetLabConfig;
 const strings = stringsFile.strings as DatasetLabStrings;
+const qualityConfig = qualityConfigFile as unknown as DatasetLabConfig;
+const qualityStrings = qualityStringsFile.strings as DatasetLabStrings;
 
 describe("Chapter 2.2 editable labelled dataset", () => {
   test("config provides valid features, labels, examples, and bilingual guidance", () => {
@@ -137,5 +141,41 @@ describe("Chapter 2.2 editable labelled dataset", () => {
     expect(() => validateDatasetLabConfig(invalid, strings)).toThrow(
       /invalid dataset feature/,
     );
+  });
+});
+
+describe("Chapter 2.3 data-quality starting scenario", () => {
+  test("starts with a visible missing value and an uneven label distribution", () => {
+    expect(() =>
+      validateDatasetLabConfig(qualityConfig, qualityStrings),
+    ).not.toThrow();
+    expect(
+      getDatasetStatistics(
+        qualityConfig.examples,
+        qualityConfig.features,
+        qualityConfig.labels,
+      ),
+    ).toEqual({
+      totalRows: 6,
+      usableRows: 5,
+      missingCells: 1,
+      labelCounts: { sunny: 4, rainy: 1 },
+    });
+  });
+
+  test("computes a prediction using only complete examples", () => {
+    expect(
+      predictNearestExample(
+        qualityConfig.examples,
+        qualityConfig.features,
+        qualityConfig.query,
+        qualityConfig.labels,
+        qualityConfig.unknownThreshold,
+      ),
+    ).toMatchObject({
+      labelId: "rainy",
+      nearestExampleId: "ex-05",
+      unknown: false,
+    });
   });
 });

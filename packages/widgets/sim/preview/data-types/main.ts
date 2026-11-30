@@ -16,6 +16,8 @@ import typesConfigFile from "../../../../../content/chapters/ch02_data_the_fuel_
 import typesStringsFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_01_types_of_data/widget-config/strings.json";
 import datasetConfigFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/widget-config/dataset-lab.json";
 import datasetStringsFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/widget-config/strings.json";
+import qualityConfigFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_03_data_quality_and_bias/widget-config/dataset-lab.json";
+import qualityStringsFile from "../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson02_03_data_quality_and_bias/widget-config/strings.json";
 import "./preview.css";
 
 const root = document.querySelector<HTMLElement>("#preview-root");
@@ -25,6 +27,8 @@ const typesConfig = typesConfigFile as unknown as DataTypeExplorerConfig;
 const typesStrings = typesStringsFile.strings as ExplorerStrings;
 const datasetConfig = datasetConfigFile as unknown as DatasetLabConfig;
 const datasetStrings = datasetStringsFile.strings as DatasetLabStrings;
+const qualityConfig = qualityConfigFile as unknown as DatasetLabConfig;
+const qualityStrings = qualityStringsFile.strings as DatasetLabStrings;
 const previewText: Record<string, Record<ExplorerLanguage, string>> = {
   chapter: {
     en: "Chapter 2 · Data, the fuel of AI",
@@ -35,8 +39,8 @@ const previewText: Record<string, Record<ExplorerLanguage, string>> = {
     ur: "Lesson 2.1 · Data ki qisamein",
   },
   lessonDataset: {
-    en: "Lessons 2.2–2.3 · Labels, datasets, quality and bias",
-    ur: "Lessons 2.2–2.3 · Labels, datasets, quality aur bias",
+    en: "Lesson 2.2 · Labels and datasets",
+    ur: "Lesson 2.2 · Labels aur datasets",
   },
   language: { en: "Preview language", ur: "Preview ki zaban" },
   activities: { en: "Chapter 2 activities", ur: "Chapter 2 ki activities" },
@@ -44,6 +48,11 @@ const previewText: Record<string, Record<ExplorerLanguage, string>> = {
   romanUrdu: { en: "Roman Urdu", ur: "Roman Urdu" },
   activityTypes: { en: "Data types", ur: "Data ki qisamein" },
   activityDataset: { en: "Label a dataset", ur: "Dataset ko label karein" },
+  lessonQuality: {
+    en: "Lesson 2.3 · Data quality and bias",
+    ur: "Lesson 2.3 · Data quality aur bias",
+  },
+  activityQuality: { en: "Check data quality", ur: "Data quality jaanchein" },
   footer: {
     en: "LearnAI · Interactive AI lessons",
     ur: "LearnAI · Interactive AI lessons",
@@ -58,9 +67,10 @@ root.innerHTML = `<div class="la-data-preview">
     <div class="la-data-preview__language" role="group" aria-label=""><button type="button" data-language="en"></button><button type="button" data-language="ur"></button></div>
   </header>
   <main class="la-data-preview__main">
-    <div class="la-data-preview__tabs" role="tablist" aria-label="Chapter 2 activity preview">
+      <div class="la-data-preview__tabs" role="tablist" aria-label="Chapter 2 activity preview">
       <button type="button" role="tab" data-activity="types"></button>
       <button type="button" role="tab" data-activity="dataset"></button>
+      <button type="button" role="tab" data-activity="quality"></button>
     </div>
     <div id="data-type-widget"></div>
   </main>
@@ -71,7 +81,7 @@ const widgetRoot = root.querySelector<HTMLElement>("#data-type-widget");
 if (!widgetRoot) throw new Error("Activity mount point is missing");
 
 let language: ExplorerLanguage = "en";
-let activeActivity: "types" | "dataset" = "types";
+let activeActivity: "types" | "dataset" | "quality" = "types";
 let activeWidget: DataTypeExplorerHandle | DatasetLabHandle | null = null;
 
 function updateChrome(): void {
@@ -85,11 +95,17 @@ function updateChrome(): void {
         previewText[
           button.dataset.activity === "types"
             ? "activityTypes"
-            : "activityDataset"
+            : button.dataset.activity === "quality"
+              ? "activityQuality"
+              : "activityDataset"
         ][language];
     });
   const lessonKey =
-    activeActivity === "types" ? "lessonTypes" : "lessonDataset";
+    activeActivity === "types"
+      ? "lessonTypes"
+      : activeActivity === "quality"
+        ? "lessonQuality"
+        : "lessonDataset";
   const lessonTitle = root?.querySelector<HTMLElement>(
     '[data-preview="lesson"]',
   );
@@ -121,8 +137,9 @@ function mountActivity(): void {
         })
       : mountDatasetLab(widgetRoot, {
           lang: language,
-          config: datasetConfig,
-          strings: datasetStrings,
+          config: activeActivity === "quality" ? qualityConfig : datasetConfig,
+          strings:
+            activeActivity === "quality" ? qualityStrings : datasetStrings,
           onComplete: onDatasetComplete,
         });
   updateChrome();
@@ -171,7 +188,12 @@ root
   .forEach((button) => {
     button.addEventListener("click", () => {
       const activity = button.dataset.activity;
-      if (activity !== "types" && activity !== "dataset") return;
+      if (
+        activity !== "types" &&
+        activity !== "dataset" &&
+        activity !== "quality"
+      )
+        return;
       activeActivity = activity;
       mountActivity();
     });
