@@ -10,6 +10,7 @@ import {
 import { LessonStage } from "./LessonStage";
 import { captionAt } from "../chapter-02/visual-learning/media";
 import { speechPose } from "./speech-motion";
+import { directionAt } from "./direction";
 
 const speechAssets = import.meta.glob(
   "../../../../../content/chapters/ch0[34]*/lesson*/audio/*/mouth-energy.json",
@@ -68,6 +69,11 @@ export function GuidedPlayer({
     lesson.kind,
     open ? settings : guidedSettings(lesson.kind, index),
     open ? 1 : Math.min(1, (clock + 1500) / Math.max(1500, duration * 0.55)),
+  );
+  const direction = directionAt(
+    open ? simulationClock : clock,
+    open ? 12000 : duration,
+    open,
   );
 
   /** Navigation resets the local clock but never fabricates section completion. */
@@ -236,9 +242,31 @@ export function GuidedPlayer({
               playing && !!source && !muted && !open,
               speech?.step_ms,
             )}
+            duration={open ? 12000 : duration}
             part={index}
             experiment={open}
           />
+          <ol
+            className="gl-action-strip"
+            aria-label={text("demonstrationSteps")}
+          >
+            {(
+              [
+                "observeAction",
+                "prepareAction",
+                "performAction",
+                "inspectAction",
+              ] as const
+            ).map((key, i) => (
+              <li
+                key={key}
+                aria-current={direction.step === i ? "step" : undefined}
+              >
+                <span>{i + 1}</span>
+                {text(key)}
+              </li>
+            ))}
+          </ol>
           <div
             className="gl-caption"
             dir={captionLanguage === "ur" ? "rtl" : "ltr"}

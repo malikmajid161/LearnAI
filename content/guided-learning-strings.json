@@ -566,5 +566,25 @@
   "restartSimulation": {
     "en": "Replay this result",
     "ur": "یہ نتیجہ دوبارہ دکھائیں"
+  },
+  "demonstrationSteps": {
+    "en": "Follow the demonstration",
+    "ur": "وضاحت کے مراحل دیکھیں"
+  },
+  "observeAction": {
+    "en": "Observe",
+    "ur": "دیکھیں"
+  },
+  "prepareAction": {
+    "en": "Prepare",
+    "ur": "تیار کریں"
+  },
+  "performAction": {
+    "en": "Follow the action",
+    "ur": "عمل دیکھیں"
+  },
+  "inspectAction": {
+    "en": "Inspect the result",
+    "ur": "نتیجہ جانچیں"
   }
 }

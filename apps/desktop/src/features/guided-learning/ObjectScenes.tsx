@@ -1,5 +1,5 @@
 // Animates concrete ball and book demonstrations from computed scene state. Owner: Majid.
-import { LearningObject } from "@learnai/stage/classroom";
+import { LearningObject, GuidedCharacter } from "@learnai/stage/classroom";
 import { guideText, type Language } from "./catalog";
 import type { CalculatedScene, PlotPoint } from "./scene-state";
 export type SceneProps = {
@@ -23,6 +23,34 @@ export const ease = (value: number) => {
 export const phaseAt = (clock: number, delay = 0, length = 2500) =>
   ease((clock - delay) / length);
 
+/** A visible carrier accompanies an object rather than leaving it to float by itself. */
+export function ObjectCarrier({
+  x,
+  y,
+  clock,
+}: {
+  x: number;
+  y: number;
+  clock: number;
+}) {
+  return (
+    <g transform={`translate(${x - 16} ${y + 58}) scale(.28)`}>
+      <GuidedCharacter
+        actor={{
+          id: "demonstrator",
+          rig: "robot",
+          at: { x: 0, y: 0 },
+          move: "carry",
+          since: 0,
+          hand: { x: 8, y: -16 },
+        }}
+        clock={clock}
+        speaking={false}
+      />
+    </g>
+  );
+}
+
 /** Separate trays keep membership visible; no point coordinates stand in for the objects. */
 export function BallScene({
   state,
@@ -35,12 +63,15 @@ export function BallScene({
   const t = (key: Parameters<typeof guideText>[0]) => guideText(key, language);
   const known = state.points.filter((item) => !item.test),
     reserved = state.points.filter((item) => item.test);
-  const index = Math.floor(clock / 4500) % Math.max(1, reserved.length);
+  const index = Math.min(
+    Math.max(0, reserved.length - 1),
+    Math.floor(clock / 4000),
+  );
   const inspected = split
     ? reserved[index]
-    : known[Math.floor(clock / 4500) % Math.max(1, known.length)];
+    : known[Math.min(known.length - 1, Math.floor(clock / 4000))];
   const query = state.query;
-  const progress = phaseAt(clock % 4500, 900, 2200);
+  const progress = phaseAt(clock, 3500, 3500);
   const result = split ? inspected?.prediction : query?.prediction;
   const reveal = experiment || part >= 2;
   const tray = (rows: PlotPoint[], x: number, label: string) => (
@@ -188,13 +219,20 @@ export function BallScene({
             </g>
           ))}
           {reveal && result !== undefined && (
-            <LearningObject
-              kind="ball"
-              x={660 + (result ? 650 - 660 : 340 - 660) * progress}
-              y={240 + 98 * progress}
-              size={48}
-              value={query?.x}
-            />
+            <>
+              <ObjectCarrier
+                x={660 + (result ? 650 - 660 : 340 - 660) * progress}
+                y={240 + 98 * progress}
+                clock={clock}
+              />
+              <LearningObject
+                kind="ball"
+                x={660 + (result ? 650 - 660 : 340 - 660) * progress}
+                y={240 + 98 * progress}
+                size={48}
+                value={query?.x}
+              />
+            </>
           )}
           <text x="520" y="455" textAnchor="middle" fontSize="16">
             {inspected

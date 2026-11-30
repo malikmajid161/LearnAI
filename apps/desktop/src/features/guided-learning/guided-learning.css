@@ -473,3 +473,43 @@
 .gl-simulation-transport {
   margin-top: 24px;
 }
+
+.gl-action-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px 0;
+  margin: 0;
+}
+.gl-action-strip li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #eee8f4;
+  color: #5d4a72;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.gl-action-strip li[aria-current] {
+  background: #d9eae3;
+  color: #245c50;
+  box-shadow: inset 0 0 0 1px #81b4a1;
+}
+.gl-action-strip li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: #faf8fc;
+  border-radius: 8px;
+  font-weight: 700;
+}
+@media (max-width: 650px) {
+  .gl-action-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

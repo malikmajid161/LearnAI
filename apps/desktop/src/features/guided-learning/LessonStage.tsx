@@ -10,6 +10,7 @@ import { type CalculatedScene } from "./scene-state";
 import { guideText, type Language } from "./catalog";
 import { BallScene, BookScene } from "./ObjectScenes";
 import { FruitScene, GardenScene } from "./InspectionScenes";
+import { directionAt } from "./direction";
 
 /** Scene props use one narration clock; the surrounding Urdu layout never mirrors the stage. */
 export function LessonStage({
@@ -22,6 +23,7 @@ export function LessonStage({
   part = 0,
   experiment = false,
   mouth = "rest",
+  duration = 10000,
 }: {
   state: CalculatedScene;
   kind: string;
@@ -32,11 +34,19 @@ export function LessonStage({
   part?: number;
   experiment?: boolean;
   mouth?: MouthPose;
+  duration?: number;
 }) {
   const text = (key: string) =>
     guideText(key as Parameters<typeof guideText>[0], language);
-  const props = { state, clock, language, part, experiment };
-  const presenter = presenterAt(clock);
+  const direction = directionAt(clock, duration, experiment);
+  const props = {
+    state,
+    clock: direction.motionClock,
+    language,
+    part,
+    experiment,
+  };
+  const presenter = presenterAt(Math.min(9900, direction.motionClock));
   const propKind =
     kind === "clusters"
       ? "book"
@@ -103,7 +113,7 @@ export function LessonStage({
         size={24}
       />
       <GuidedCharacter
-        actor={assistantAt(clock)}
+        actor={assistantAt(Math.min(9900, direction.motionClock))}
         clock={clock}
         speaking={false}
       />

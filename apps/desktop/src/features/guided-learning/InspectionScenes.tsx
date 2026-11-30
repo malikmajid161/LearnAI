@@ -14,8 +14,8 @@ export function FruitScene({
 }: SceneProps & { matrix?: boolean }) {
   const t = (key: Parameters<typeof guideText>[0]) => guideText(key, language);
   const rows = state.records ?? [],
-    active = rows[Math.floor(clock / 4500) % Math.max(1, rows.length)];
-  const progress = phaseAt(clock % 4500, 800, 2500),
+    active = rows[Math.min(rows.length - 1, Math.floor(clock / 4000))];
+  const progress = phaseAt(clock, 3500, 3500),
     reveal = experiment || part >= 1;
   if (matrix)
     return (
@@ -198,7 +198,7 @@ export function GardenScene({
         const bed = state.garden?.find((item) => item.role === role),
           x = 190 + column * 226;
         const record =
-          bed?.rows[Math.floor(clock / 6000) % Math.max(1, bed.rows.length)];
+          bed?.rows[Math.min(bed.rows.length - 1, Math.floor(clock / 4000))];
         return (
           <g key={role}>
             <rect
