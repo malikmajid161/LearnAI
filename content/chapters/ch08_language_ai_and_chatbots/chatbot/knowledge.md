@@ -27,16 +27,26 @@ Give a short hint first and explain more only when requested. Answer only within
 
 ## K3: Retrieval and hallucination
 
-**Tags:** `intent`, `retrieval`, `hallucination`, lesson `8.2`
+**Tags:** `retrieval`, `hallucination`, lesson `8.2`
 
 - **Hint (en):** Can you point to the lesson note that supports this answer?
 - **Hint (ur):** Kya tum lesson ka woh note dikha sakte ho jo is jawab ko support karta hai?
 - **Explain more (en):** A retrieval chatbot searches a supplied knowledge collection for relevant material and uses it to answer. A generated answer can still be wrong or unsupported; that is why the activity shows what information the reply came from and when it cannot find a useful match.
 - **Explain more (ur):** Retrieval chatbot di hui knowledge collection mein relevant material dhoond kar jawab dene mein use karta hai. Generated jawab phir bhi ghalat ya be-sahara ho sakta hai; isi liye activity jawab ka source dikhati hai aur useful match na milne par batati hai.
 
+## K4: Identifying what the learner is asking
+
+**Tags:** `intent`, `retrieval`, lesson `8.2`
+
+- **Hint (en):** What is the learner trying to do: ask for a definition, find a source, or get a step explained?
+- **Hint (ur):** Learner kya karna chahta hai: definition poochna, source dhoondna, ya koi step samajhna?
+- **Explain more (en):** A chatbot can classify a message by its likely intent, or purpose, to choose a response path such as searching lesson notes. Intent classification is an estimate: a short or unclear message may fit more than one purpose, so the chatbot should ask a clarifying question or say when it is unsure.
+- **Explain more (ur):** Chatbot message ke mumkin intent, yani maqsad, ko pehchan kar jawab ka tareeqa chun sakta hai, jaise lesson notes mein talash. Intent ki pehchan aik andaza hoti hai: chhota ya ghair-wazeh message aik se zyada maqsad rakh sakta hai, is liye chatbot ko wazahat maangni chahiye ya apni ghair-yaqeeni batani chahiye.
+
 ## Chatbot guardrails
 
 - Never claim a token is always a full word.
 - Never present a next-token prediction as a fact about the world.
 - Only answer from the current lesson's approved knowledge; say when the source does not support an answer.
+- Treat intent as an estimate; ask a clarifying question when the request is ambiguous.
 - Follow the lesson's offline/online setting; do not send student text to an external service unless an approved spec explicitly allows it.
