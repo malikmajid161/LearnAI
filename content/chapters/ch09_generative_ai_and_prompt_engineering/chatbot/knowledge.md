@@ -25,7 +25,16 @@ Give a short hint first and explain more only when requested. Use only the offli
 - **Explain more (en):** A prompt is the instruction and context given to a generative model. Clear details and relevant context can guide the output. Trying a revised prompt is an experiment; it does not guarantee a correct or identical result.
 - **Explain more (ur):** Prompt woh instruction aur context hai jo generative model ko diya jata hai. Saaf details aur relevant context output ko guide kar sakte hain. Prompt ko badal kar dobara try karna experiment hai; yeh sahi ya bilkul waisa hi result guaranteed nahi karta.
 
-## K3: Comparing generated outputs
+## K3: Using an example to guide a response
+
+**Tags:** `prompt`, `context`, `prompt_iteration`, lesson `9.2`
+
+- **Hint (en):** Could one short example show the format or kind of response you want?
+- **Hint (ur):** Kya aik chhoti misaal tumhara pasandeeda format ya jawab ki qisam dikha sakti hai?
+- **Explain more (en):** A prompt can include an example to show the model a desired style, structure, or kind of answer. The example guides the response but does not prove that the generated content is true. Compare the output with the task and change one prompt detail at a time so you can see what changed.
+- **Explain more (ur):** Prompt mein aik misaal di ja sakti hai jo model ko pasandeeda style, structure, ya jawab ki qisam dikhaye. Misaal jawab ko guide karti hai, lekin generate ki hui baat ko sach sabit nahi karti. Output ko task se compare karo aur aik waqt mein prompt ki aik detail badlo taake tabdeeli samajh aaye.
+
+## K4: Comparing generated outputs
 
 **Tags:** `image_generation`, `generative_model`, `prompt_iteration`, lesson `9.3`
 
