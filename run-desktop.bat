@@ -1,5 +1,9 @@
 @echo off
-rem Runs the native development window from the repository root. Owner: Majid.
+rem Opens the native app or its live developer window. Owner: Majid.
 cd /d "%~dp0"
-python tools/dev.py run-desktop
+if "%~1"=="--dev" (
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0apps\desktop\scripts\open_desktop.ps1" -Development
+) else (
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0apps\desktop\scripts\open_desktop.ps1"
+)
 exit /b %errorlevel%
