@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  background: #f4f7fb;
+  color: #203047;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button { font: inherit; }
+
+.la-data-preview { min-height: 100vh; display: flex; flex-direction: column; }
+.la-data-preview__topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 12px clamp(16px, 4vw, 36px); background: #fff; border-bottom: 1px solid #dce5ef; }
+.la-data-preview__brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; color: #203047; font-weight: 800; text-decoration: none; }
+.la-data-preview__mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: #3f6f9f; color: #fff; font-weight: 900; }
+.la-data-preview__lesson { display: grid; gap: 3px; text-align: center; }
+.la-data-preview__lesson span { color: #5f7086; font-size: 0.8rem; }
+.la-data-preview__lesson strong { font-size: 0.95rem; }
+.la-data-preview__language { display: flex; justify-self: end; gap: 4px; border: 1px solid #dce5ef; border-radius: 14px; background: #f4f7fb; padding: 4px; }
+.la-data-preview__language button { border: 0; border-radius: 10px; background: transparent; padding: 9px 12px; color: #5f7086; cursor: pointer; font-size: 0.82rem; font-weight: 700; }
+.la-data-preview__language button.is-selected { background: #fff; color: #203047; box-shadow: 0 2px 7px #20304717; }
+.la-data-preview__language button:focus-visible { outline: 3px solid #f1bd55; outline-offset: 2px; }
+.la-data-preview__main { width: min(1080px, 100%); margin: 0 auto; padding: clamp(18px, 4vw, 38px) 20px; }
+.la-data-preview__footer { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; border-top: 1px solid #dce5ef; background: #fff; padding: 15px clamp(16px, 4vw, 36px); color: #5f7086; font-size: 0.8rem; }
+.la-data-preview__offline { display: inline-flex; align-items: center; gap: 7px; }
+.la-data-preview__offline i { width: 8px; height: 8px; border-radius: 50%; background: #287a67; box-shadow: 0 0 0 4px #e7f5ef; }
+
+@media (max-width: 650px) {
+  .la-data-preview__topbar { grid-template-columns: 1fr auto; }
+  .la-data-preview__lesson { grid-column: 1 / -1; grid-row: 2; }
+  .la-data-preview__language { grid-column: 2; grid-row: 1; }
+}

@@ -1,0 +1,76 @@
+{
+  "titleId": "2.1.4.w.title",
+  "introId": "2.1.4.w.intro",
+  "guideTitleId": "2.1.4.w.guide.title",
+  "stepLabelId": "2.1.4.w.step",
+  "sampleLabelId": "2.1.4.w.sample",
+  "chooseLabelId": "2.1.4.w.choose",
+  "checkButtonId": "2.1.4.w.check",
+  "hintButtonId": "2.1.4.w.hint.button",
+  "hintLabelId": "2.1.4.w.hint.label",
+  "correctFeedbackId": "2.1.4.w.feedback.correct",
+  "incorrectFeedbackId": "2.1.4.w.feedback.retry",
+  "completionTitleId": "2.1.4.w.complete.title",
+  "completionBodyId": "2.1.4.w.complete.body",
+  "progressLabelId": "2.1.4.w.progress",
+  "keyboardHelpId": "2.1.4.w.keyboard",
+  "types": {
+    "number": "2.1.4.w.type.number",
+    "text": "2.1.4.w.type.text",
+    "image": "2.1.4.w.type.image",
+    "sound": "2.1.4.w.type.sound",
+    "table": "2.1.4.w.type.table"
+  },
+  "examples": [
+    {
+      "id": "temperature",
+      "type": "number",
+      "titleId": "2.1.4.w.example.temperature.title",
+      "sampleId": "2.1.4.w.example.temperature.sample",
+      "guideId": "2.1.4.w.example.temperature.guide",
+      "hintId": "2.1.4.w.example.temperature.hint",
+      "explanationId": "2.1.4.w.example.temperature.explain"
+    },
+    {
+      "id": "weather-note",
+      "type": "text",
+      "titleId": "2.1.4.w.example.note.title",
+      "sampleId": "2.1.4.w.example.note.sample",
+      "guideId": "2.1.4.w.example.note.guide",
+      "hintId": "2.1.4.w.example.note.hint",
+      "explanationId": "2.1.4.w.example.note.explain"
+    },
+    {
+      "id": "weather-image",
+      "type": "image",
+      "titleId": "2.1.4.w.example.image.title",
+      "sampleId": "2.1.4.w.example.image.sample",
+      "guideId": "2.1.4.w.example.image.guide",
+      "hintId": "2.1.4.w.example.image.hint",
+      "explanationId": "2.1.4.w.example.image.explain"
+    },
+    {
+      "id": "bird-call",
+      "type": "sound",
+      "titleId": "2.1.4.w.example.sound.title",
+      "sampleId": "2.1.4.w.example.sound.sample",
+      "guideId": "2.1.4.w.example.sound.guide",
+      "hintId": "2.1.4.w.example.sound.hint",
+      "explanationId": "2.1.4.w.example.sound.explain"
+    },
+    {
+      "id": "weather-table",
+      "type": "table",
+      "titleId": "2.1.4.w.example.table.title",
+      "sampleId": "2.1.4.w.example.table.sample",
+      "guideId": "2.1.4.w.example.table.guide",
+      "hintId": "2.1.4.w.example.table.hint",
+      "explanationId": "2.1.4.w.example.table.explain",
+      "sampleRows": [
+        ["2.1.4.w.example.table.day", "2.1.4.w.example.table.temp"],
+        ["2.1.4.w.example.table.mon", "2.1.4.w.example.table.24"],
+        ["2.1.4.w.example.table.tue", "2.1.4.w.example.table.26"]
+      ]
+    }
+  ]
+}

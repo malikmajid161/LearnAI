@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "preview:data-types": "vite --config vite.data-types.config.ts --host 127.0.0.1 --strictPort",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   }

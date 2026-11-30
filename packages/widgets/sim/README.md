@@ -2,5 +2,16 @@
 
 - **Owner:** Khuzaima
 - **What:** Activity and Simulation Engine: widget host and reusable widgets
-- **Inside (when built):** `README.md`, `src/` (code), `tests/`, `package.json`
-- **Status:** empty. No code until an approved spec names this path (`AGENTS.md` sections 4 and 5).
+- **Inside:** reusable simulation widgets in `src/`, unit tests in `tests/`, and local development previews.
+- **Current prototype:** Chapter 2.1 data-type explorer. The Lesson 1.1 sorter and recognizer are on `build/L1.1-activity` until that PR is merged.
+- **Task status:** review prototype only; P1-widgets-01 still needs its approved spec and acceptance suite.
+
+## Chapter 2.1 preview
+
+Run `npm run preview:data-types --workspace @learnai/widgets-sim` to serve the data-type explorer at `http://127.0.0.1:5182`.
+
+## Checks
+
+- `npm run typecheck --workspace @learnai/widgets-sim`
+- `npm run test --workspace @learnai/widgets-sim`
+- `npm run lint`
