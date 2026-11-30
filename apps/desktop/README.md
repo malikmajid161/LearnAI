@@ -2,6 +2,12 @@
 
 **Owner:** Majid
 
+## Open the native desktop app
+
+Double-click root `run-desktop.bat`. It opens a local release build, the extracted executable in `apps/desktop/portable/`, or an installed LearnAI app. If none exists, it prints the download/development instructions. The GitHub Windows workflow publishes both a full installer and a smaller portable executable. A portable build needs installed WebView2, but not Rust or Node.
+
+For live source updates, run `run-desktop.bat --dev` with Rust and Visual Studio C++ build tools installed. Portable/installed builds show their compiled snapshot until replaced with a newer build. Native execution and browser preview are separate checks.
+
 ## Run and verify the current web shell
 
 From the repository root, run `npm ci`, then `python tools/dev.py lesson`. Open the local URL printed by Vite. `python tools/dev.py lesson-build` writes the production web assets to `apps/desktop/dist/`. A web asset build is not a Windows installer.

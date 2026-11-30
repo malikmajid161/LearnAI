@@ -8,3 +8,5 @@ Keep Tauri and the existing installed WebView2 runtime. In addition to the full 
 Paths: .github/workflows/desktop-windows.yml, desktop launch scripts, docs and results. No Khuzaima modules, contracts or acceptance tests. Preserve current branch work; inspect new remote changes without automatically merging others' work.
 
 Verify launcher path handling, frontend build, GitHub installer/portable build, then launch the native executable and inspect the visible app if the artifact transfer succeeds. Report transfer failures and missing native tools honestly. Installer success alone is not native execution evidence.
+
+Owner clarification: normal users launch the app from a branded LearnAI Desktop/Start Menu icon, never batch or source files. Add installer shortcuts and explicit branded setup/uninstaller icons. Developer-only portable setup may copy a verified local executable to LocalAppData and create the same shortcuts; do not expose developer commands as the student flow.
