@@ -322,5 +322,49 @@
   "experimentInstructions": {
     "en": "Change one input at a time. Predict first, then compare the computed result.",
     "ur": "ایک وقت میں ایک معلومات بدلیں۔ پہلے اندازہ کریں، پھر حساب دیکھیں۔"
+  },
+  "workshopTitle": {
+    "en": "Recycling workshop",
+    "ur": "ری سائیکلنگ کی ورکشاپ"
+  },
+  "workshopObserve": {
+    "en": "Look at the object",
+    "ur": "چیز کو غور سے دیکھیں"
+  },
+  "workshopLabel": {
+    "en": "Give the example its correct name",
+    "ur": "مثال کو اس کا درست نام دیں"
+  },
+  "workshopCompare": {
+    "en": "Compare with the examples",
+    "ur": "مثالوں سے موازنہ کریں"
+  },
+  "workshopSort": {
+    "en": "Check the model’s answer",
+    "ur": "ماڈل کا جواب دیکھیں"
+  },
+  "workshopBottle": {
+    "en": "Bottle",
+    "ur": "بوتل"
+  },
+  "workshopCan": {
+    "en": "Can",
+    "ur": "کین"
+  },
+  "workshopChanged": {
+    "en": "The shape stayed the same. Only its teaching name changed.",
+    "ur": "شکل وہی رہی۔ صرف سکھانے کا نام بدلا۔"
+  },
+  "workshopLimit": {
+    "en": "This model compares width and height. It does not see the picture.",
+    "ur": "یہ ماڈل چوڑائی اور اونچائی کا موازنہ کرتا ہے۔ یہ تصویر نہیں دیکھتا۔"
+  },
+  "workshopExamples": {
+    "en": "Teaching examples",
+    "ur": "سکھانے کی مثالیں"
+  },
+  "workshopNew": {
+    "en": "New object",
+    "ur": "نئی چیز"
   }
 }

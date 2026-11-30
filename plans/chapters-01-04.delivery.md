@@ -40,3 +40,11 @@ PR #18 records that contracts/stubs contains no provider implementation. The Pla
 ## Completion evidence
 
 The final report must distinguish scene/quiz delivery, unavailable narration, provider stubs, native installer build, actual native run checks and target-machine checks. Passing web tests is not proof of native playback or Windows 10 i3/4 GB performance.
+
+## Owner visual redesign — 30 November 2026
+
+Majid supplied a Chapter 2.2 screen recording showing a tall, fragmented player and repeated scrolling between scene, reading, checkpoint and transport. He requested compact professional UI and original character-led physical demonstrations inspired by the supplied game reference, without copying its assets. He also reiterated practical mixed-format quiz tasks rather than MCQs alone.
+
+Current slice: Chapter 2.2 workshop presentation in the existing Scene module, clock-driven pickup/walk/place, actual nearest-example result determines destination, bilingual keyed workshop labels. Put playback before optional explanation and checkpoint, collapse media preferences and reduce oversized scene/card spacing. Keep existing model functions and Khuzaima activity providers untouched. This is the first redesign slice, not completion of every lesson or quiz redesign.
+
+Validation: existing Chapter 2 media tests 4/4; new workshop/transport tests 3/3; desktop typecheck; targeted lint; production build. Production build retains the existing large-chunk warning. No existing tests were changed. Live preview server is port 4330. The Codex panel-open tool returned queued; browser-control tools report local browser access unavailable, so visual browser/native verification is still pending. Do not describe it as manually verified. Full CI has pre-existing chapter/navigation test disputes pending owner review.

@@ -198,7 +198,100 @@ export function LessonPlayer({
               view={section.view}
               lang={lang}
               clock={elapsed}
+              duration={duration}
             />
+          </div>
+          <div className="c2-player-controls">
+            <details className="c2-media-preferences">
+              <summary>
+                {ui("captions", lang)} � {ui("voice", lang)}
+              </summary>
+              <div className="c2-media-settings">
+                <label>
+                  {ui("captions", lang)}
+                  <select
+                    data-media-control="captions"
+                    value={media.captions}
+                    onChange={(e) =>
+                      changeCaptions(e.target.value as CaptionLanguage)
+                    }
+                  >
+                    <option value="en">{ui("englishLanguage", lang)}</option>
+                    <option value="roman">{ui("romanLanguage", lang)}</option>
+                    <option value="ur">{ui("urduLanguage", lang)}</option>
+                  </select>
+                </label>
+                <label>
+                  {ui("voice", lang)}
+                  <select
+                    data-media-control="voice"
+                    value="en"
+                    aria-describedby="c2-voice-note"
+                    onChange={() => {}}
+                  >
+                    <option value="en">{ui("englishLanguage", lang)}</option>
+                    <option value="ur" disabled>
+                      {ui("urduRecordingUnavailable", lang)}
+                    </option>
+                  </select>
+                </label>
+                <small id="c2-voice-note">
+                  {ui("independentMediaLanguage", lang)}
+                </small>
+              </div>
+            </details>
+            <label>
+              {ui("timeline", lang)} · {time(before + elapsed)} / {time(total)}
+              <input
+                type="range"
+                min="0"
+                max={total}
+                step="100"
+                value={before + elapsed}
+                onChange={(e) => seek(+e.target.value)}
+              />
+            </label>
+            <div className="c2-toolbar">
+              <button disabled={index === 0} onClick={() => select(index - 1)}>
+                {ui("previous", lang)}
+              </button>
+              <button
+                className="primary"
+                aria-pressed={playing}
+                onClick={() => {
+                  if (
+                    index === lesson.sections.length - 1 &&
+                    elapsed >= duration
+                  )
+                    select(0);
+                  setPlaying(!playing);
+                }}
+              >
+                {ui(playing ? "pause" : "play", lang)}
+              </button>
+              <button
+                disabled={index === lesson.sections.length - 1}
+                onClick={() => select(index + 1)}
+              >
+                {ui("next", lang)}
+              </button>
+              <label>
+                {ui("speed", lang)}
+                <select
+                  value={speed}
+                  onChange={(e) => setSpeed(+e.target.value)}
+                >
+                  {[0.5, 1, 1.5, 2].map((n) => (
+                    <option key={n} value={n}>
+                      {n}×
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button aria-pressed={muted} onClick={() => setMuted(!muted)}>
+                {ui(muted ? "mute" : "sound", lang)}
+              </button>
+            </div>
           </div>
           <div className="c2-caption">
             <span className="eyebrow">{ui("teacher", lang)}</span>
@@ -267,93 +360,6 @@ export function LessonPlayer({
           )}
           {error && <p role="alert">{error}</p>}
 
-          <div className="c2-player-controls">
-            <div className="c2-media-settings">
-              <label>
-                {ui("captions", lang)}
-                <select
-                  data-media-control="captions"
-                  value={media.captions}
-                  onChange={(e) =>
-                    changeCaptions(e.target.value as CaptionLanguage)
-                  }
-                >
-                  <option value="en">{ui("englishLanguage", lang)}</option>
-                  <option value="roman">{ui("romanLanguage", lang)}</option>
-                  <option value="ur">{ui("urduLanguage", lang)}</option>
-                </select>
-              </label>
-              <label>
-                {ui("voice", lang)}
-                <select
-                  data-media-control="voice"
-                  value="en"
-                  aria-describedby="c2-voice-note"
-                  onChange={() => {}}
-                >
-                  <option value="en">{ui("englishLanguage", lang)}</option>
-                  <option value="ur" disabled>
-                    {ui("urduRecordingUnavailable", lang)}
-                  </option>
-                </select>
-              </label>
-              <small id="c2-voice-note">
-                {ui("independentMediaLanguage", lang)}
-              </small>
-            </div>
-            <label>
-              {ui("timeline", lang)} · {time(before + elapsed)} / {time(total)}
-              <input
-                type="range"
-                min="0"
-                max={total}
-                step="100"
-                value={before + elapsed}
-                onChange={(e) => seek(+e.target.value)}
-              />
-            </label>
-            <div className="c2-toolbar">
-              <button disabled={index === 0} onClick={() => select(index - 1)}>
-                {ui("previous", lang)}
-              </button>
-              <button
-                className="primary"
-                aria-pressed={playing}
-                onClick={() => {
-                  if (
-                    index === lesson.sections.length - 1 &&
-                    elapsed >= duration
-                  )
-                    select(0);
-                  setPlaying(!playing);
-                }}
-              >
-                {ui(playing ? "pause" : "play", lang)}
-              </button>
-              <button
-                disabled={index === lesson.sections.length - 1}
-                onClick={() => select(index + 1)}
-              >
-                {ui("next", lang)}
-              </button>
-              <label>
-                {ui("speed", lang)}
-                <select
-                  value={speed}
-                  onChange={(e) => setSpeed(+e.target.value)}
-                >
-                  {[0.5, 1, 1.5, 2].map((n) => (
-                    <option key={n} value={n}>
-                      {n}×
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button aria-pressed={muted} onClick={() => setMuted(!muted)}>
-                {ui(muted ? "mute" : "sound", lang)}
-              </button>
-            </div>
-          </div>
           {elapsed >= duration && index === lesson.sections.length - 1 && (
             <p role="status">{ui("finished", lang)}</p>
           )}
