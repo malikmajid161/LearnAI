@@ -5,6 +5,8 @@ An interactive visual AI learning platform for secondary school students (Class 
 - Team: Muhammad Majid Ali (FA23-BAI-045), Khuzaima Ishtiaq (FA23-BAI-029)
 - Supervisor: Dr. Jamal Hussain Shah
 
+**Working with the current UI:** use branch `build/cleanup-01` while PR #18 is open. Khuzaima: read [the module and UI setup guide](docs/khuzaima-start-here.md) before starting a parallel task. It lists your folders, current integration screens and native download instructions.
+
 ## What it is
 
 Beginners with no coding background learn AI through animated lessons and hands-on activities. Each lesson plays by itself first (characters, narration, a real example), then hands control to the student, who predicts, experiments and finishes an activity. Every AI result on screen is computed for real, not pre-recorded.

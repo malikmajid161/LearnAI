@@ -484,3 +484,112 @@
     margin-top: 5px;
   }
 }
+
+/* One conversation scrollbar; header and composer never shrink or scroll away. */
+.guidance-widget .guidance-panel {
+  position: fixed;
+  top: 16px;
+  bottom: 16px;
+  right: calc(var(--guide-rail, 80px) + 8px);
+  width: min(480px, calc(100vw - var(--guide-rail, 80px) - 24px));
+  height: auto;
+  max-height: none;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.guidance-panel .guidance-conversation {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  padding: 8px 8px 16px 0;
+  overflow-anchor: none;
+}
+.guidance-turn {
+  flex: none;
+  min-width: 0;
+}
+.guidance-panel .guidance-user-message {
+  max-width: 92%;
+  font-size: 16px;
+  line-height: 1.5 !important;
+}
+.guidance-panel .guidance-response {
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 16px;
+}
+.guidance-panel .guidance-response small {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.guidance-panel .guidance-intro {
+  font-size: 14px;
+  margin: 16px 0;
+}
+.guidance-panel .guidance-suggested {
+  margin-top: 16px;
+}
+.guidance-panel .guidance-suggested[open] .guidance-suggestions {
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+.guidance-panel .guidance-suggestions button {
+  font-size: 14px;
+  padding: 8px 16px;
+}
+.guidance-panel .guidance-composer {
+  padding-top: 16px;
+}
+.guidance-composer input,
+.guidance-composer .primary {
+  font-size: 16px;
+  min-height: 48px;
+}
+.guidance-composer label,
+.guidance-composer > small {
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .guidance-widget .guidance-panel {
+    left: 8px;
+    right: 8px;
+    top: 72px;
+    bottom: 8px;
+    width: auto;
+    padding: 16px;
+  }
+  .guidance-panel .guidance-intro {
+    margin: 8px 0;
+  }
+}
+@media (max-height: 600px) {
+  .guidance-widget .guidance-panel {
+    top: 8px;
+    bottom: 8px;
+    padding: 16px;
+  }
+  .guidance-panel .guidance-intro {
+    display: none;
+  }
+  .guidance-panel > header {
+    padding-bottom: 8px;
+  }
+  .guidance-panel .guidance-composer {
+    padding-top: 8px;
+  }
+  .guidance-composer > small {
+    margin-top: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guidance-panel .guidance-conversation {
+    scroll-behavior: auto;
+  }
+}

@@ -81,8 +81,25 @@ export function GuidancePanel() {
     if (open && !blocked) input.current?.focus();
   }, [open, blocked]);
   useEffect(() => {
-    if (conversation.current)
-      conversation.current.scrollTop = conversation.current.scrollHeight;
+    const panel = conversation.current;
+    if (!panel || !turns.length) return;
+    const replies = panel.querySelectorAll<HTMLElement>(".guidance-response");
+    const reply = replies.item(replies.length - 1);
+    if (!reply) return;
+    const top =
+      panel.scrollTop +
+      reply.getBoundingClientRect().top -
+      panel.getBoundingClientRect().top -
+      8;
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (typeof panel.scrollTo === "function") {
+      panel.scrollTo({
+        top: Math.max(0, top),
+        behavior: reduced ? "auto" : "smooth",
+      });
+    } else panel.scrollTop = Math.max(0, top);
   }, [turns]);
   function ask(value: string) {
     const question = value.trim().slice(0, 400);
@@ -99,7 +116,11 @@ export function GuidancePanel() {
       { question, lang, reply, expanded: false },
     ]);
     setQuery("");
-    input.current?.focus();
+    const suggestions = conversation.current?.querySelector<HTMLDetailsElement>(
+      ".guidance-suggested",
+    );
+    if (suggestions) suggestions.open = false;
+    input.current?.focus({ preventScroll: true });
   }
   function close() {
     setOpen(false);
@@ -226,22 +247,22 @@ export function GuidancePanel() {
                     </div>
                   ))
                 )}
+                <details className="guidance-suggested">
+                  <summary>{t("suggestions")}</summary>
+                  <div className="guidance-suggestions">
+                    {allKnowledge
+                      .filter((entry) => entry.chapter === chapter)
+                      .map((entry) => (
+                        <button
+                          key={entry.id}
+                          onClick={() => ask(entry.question.en)}
+                        >
+                          {entry.question.en}
+                        </button>
+                      ))}
+                  </div>
+                </details>
               </div>
-              <details className="guidance-suggested">
-                <summary>{t("suggestions")}</summary>
-                <div className="guidance-suggestions">
-                  {allKnowledge
-                    .filter((entry) => entry.chapter === chapter)
-                    .map((entry) => (
-                      <button
-                        key={entry.id}
-                        onClick={() => ask(entry.question.en)}
-                      >
-                        {entry.question.en}
-                      </button>
-                    ))}
-                </div>
-              </details>
               <form
                 className="guidance-composer"
                 onSubmit={(event) => {
