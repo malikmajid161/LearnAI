@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "1.1",
+  "chapter": 1,
+  "lesson": 1,
+  "introduces": ["ai"],
+  "builds_on": [],
+  "beats": [
+    {
+      "id": "1.1.1",
+      "type": "example",
+      "narration": { "string": "1.1.1.n", "audio": { "en": "1.1.1.mp3" } },
+      "animation": {
+        "start": {
+          "background": "classroom",
+          "characters": [
+            { "id": "teacher", "rig": "teacher", "at": { "x": 20, "y": 60 } },
+            { "id": "ali", "rig": "student", "at": { "x": 65, "y": 62 } },
+            { "id": "robo", "rig": "robo", "at": { "x": 80, "y": 60 } }
+          ],
+          "objects": [
+            { "id": "usb", "asset": "usb_drive", "at": { "x": 50, "y": 75 } }
+          ]
+        },
+        "actions": [
+          { "at": 800, "do": "move", "target": "ali", "name": "react" },
+          { "at": 2000, "do": "move", "target": "teacher", "name": "walk" },
+          { "at": 3200, "do": "move", "target": "teacher", "name": "reach" },
+          { "at": 4000, "do": "act", "target": "usb", "name": "highlight" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 1000 }
+    },
+    {
+      "id": "1.1.2",
+      "type": "example",
+      "narration": { "string": "1.1.2.n", "audio": { "en": "1.1.2.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 500, "do": "move", "target": "teacher", "name": "pick_up" },
+          { "at": 1500, "do": "move", "target": "ali", "name": "listen" },
+          { "at": 2800, "do": "move", "target": "ali", "name": "react" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 800 }
+    },
+    {
+      "id": "1.1.3",
+      "type": "simple",
+      "narration": { "string": "1.1.3.n", "audio": { "en": "1.1.3.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 600, "do": "act", "target": "usb", "name": "highlight" },
+          { "at": 1800, "do": "move", "target": "robo", "name": "walk" },
+          { "at": 3000, "do": "move", "target": "robo", "name": "listen" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 800 }
+    },
+    {
+      "id": "1.1.4",
+      "type": "simple",
+      "narration": { "string": "1.1.4.n", "audio": { "en": "1.1.4.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 400, "do": "move", "target": "robo", "name": "reach" },
+          { "at": 1500, "do": "act", "target": "usb", "name": "highlight" },
+          { "at": 2800, "do": "move", "target": "robo", "name": "react" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 800 }
+    },
+    {
+      "id": "1.1.5",
+      "type": "technical",
+      "narration": { "string": "1.1.5.n", "audio": { "en": "1.1.5.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 300, "do": "move", "target": "teacher", "name": "walk" },
+          { "at": 1200, "do": "move", "target": "robo", "name": "idle" },
+          { "at": 2500, "do": "move", "target": "ali", "name": "listen" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 800 }
+    },
+    {
+      "id": "1.1.6",
+      "type": "technical",
+      "narration": { "string": "1.1.6.n", "audio": { "en": "1.1.6.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 500, "do": "move", "target": "robo", "name": "reach" },
+          { "at": 1800, "do": "act", "target": "usb", "name": "highlight" },
+          { "at": 3000, "do": "move", "target": "robo", "name": "react" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 800 }
+    },
+    {
+      "id": "1.1.7",
+      "type": "technical",
+      "narration": { "string": "1.1.7.n", "audio": { "en": "1.1.7.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 400, "do": "move", "target": "robo", "name": "idle" },
+          { "at": 1500, "do": "move", "target": "teacher", "name": "reach" },
+          { "at": 2800, "do": "move", "target": "robo", "name": "react" }
+        ]
+      },
+      "advance": { "on": "timer", "ms": 800 }
+    },
+    {
+      "id": "1.1.8",
+      "type": "activity",
+      "narration": { "string": "1.1.8.n", "audio": { "en": "1.1.8.mp3" } },
+      "animation": {
+        "actions": [
+          { "at": 300, "do": "move", "target": "ali", "name": "walk" },
+          { "at": 1200, "do": "move", "target": "robo", "name": "listen" }
+        ]
+      },
+      "widget": {
+        "name": "l1-1-sim",
+        "initialState": { "examples_count": 1, "wrong_label": false },
+        "config": { "target": "new_usb", "mode": "low" },
+        "outputs": ["correct", "partial", "wrong"]
+      },
+      "reactions": {
+        "correct": "1.1.8.r_correct",
+        "partial": "1.1.8.r_partial",
+        "wrong": "1.1.8.r_wrong"
+      },
+      "advance": { "on": "studentAction" }
+    }
+  ]
+}

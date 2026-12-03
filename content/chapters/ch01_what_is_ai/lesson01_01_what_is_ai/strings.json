@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "1.1.1.n": {
+      "en": "Ali has never seen a USB drive before. He holds it up and stares at it. What is this thing?",
+      "ur": "Ali ne pehle kabhi USB drive nahi dekhi. Woh use uthata hai aur ghurta hai. Yeh cheez kya hai?"
+    },
+    "1.1.2.n": {
+      "en": "The teacher picks it up and says: this is a USB drive. It stores files. Ali nods and remembers.",
+      "ur": "Teacher use uthata hai aur kehta hai: yeh USB drive hai. Ismein files hoti hain. Ali sir hilata hai aur yaad rakhta hai."
+    },
+    "1.1.3.n": {
+      "en": "Now Robo has never seen a USB drive either. Robo is a learning machine, just like you in this class.",
+      "ur": "Ab Robo ne bhi kabhi USB drive nahi dekhi. Robo ek seekhne wali machine hai, bilkul tumhare jaise is class mein."
+    },
+    "1.1.4.n": {
+      "en": "Robo looks at the USB drive carefully. Robo compares it to examples it has seen before and makes a guess.",
+      "ur": "Robo USB drive ko dhyan se dekhta hai. Robo use pehle dekhe gaye examples se compare karta hai aur andaza lagata hai."
+    },
+    "1.1.5.n": {
+      "en": "This is exactly how AI works. It learns from labelled examples and uses that learning to recognise new things.",
+      "ur": "AI bilkul isi tarah kaam karta hai. Yeh labelled examples se seekhta hai aur us seekh ko nai cheezein pehchanno ke liye use karta hai."
+    },
+    "1.1.6.n": {
+      "en": "More examples make Robo smarter. With one example Robo guesses right {{score:percent}} of the time. Try adding more.",
+      "ur": "Zyada examples Robo ko smarter banate hain. Ek example ke saath Robo {{score:percent}} baar sahi andaza lagata hai. Aur examples add karo."
+    },
+    "1.1.7.n": {
+      "en": "One wrong label breaks Robo. A bad example teaches a bad lesson. Garbage in, garbage out.",
+      "ur": "Ek galat label Robo ko kharab kar deta hai. Bura example buri seekh deta hai. Ganda daalo, ganda niklega."
+    },
+    "1.1.8.n": {
+      "en": "Now it is your turn. Give Robo examples and watch it learn. Can you get Robo to score above eighty percent?",
+      "ur": "Ab teri bari hai. Robo ko examples do aur use seekhte dekho. Kya tum Robo ko assi percent se upar score karwa sakte ho?"
+    },
+    "1.1.8.r_correct": {
+      "en": "Excellent! Robo scored {{score:percent}} with {{attempts:int}} tries. Good examples make AI powerful.",
+      "ur": "Shabaash! Robo ne {{attempts:int}} koshishon mein {{score:percent}} score kiya. Ache examples AI ko takatwar banate hain."
+    },
+    "1.1.8.r_partial": {
+      "en": "Getting there! Robo scored {{score:percent}}. Add more examples and see the score climb.",
+      "ur": "Ho raha hai! Robo ne {{score:percent}} score kiya. Aur examples daalo aur score barhte dekho."
+    },
+    "1.1.8.r_wrong": {
+      "en": "Robo scored {{score:percent}}. It needs more examples. Keep trying.",
+      "ur": "Robo ne {{score:percent}} score kiya. Use aur examples chahiye. Koshish jari rakho."
+    }
+  }
+}

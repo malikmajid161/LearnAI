@@ -46,5 +46,18 @@ export const labels = {
   "demo.move.pick_up": "Picking up",
   "demo.move.carry": "Carrying",
   "demo.move.place": "Placing",
+  "demo.character.ali": "Ali",
+  "demo.character.robo": "Robo",
+  "demo.board.heading": "AI CONCEPTS",
+  "demo.board.line1": "● Supervised Learning",
+  "demo.board.line2": "● Training Data",
+  "demo.board.line3": "● Pattern Recognition",
+  "demo.board.line4": "● Prediction",
+  "demo.chalk.eq": "AI = Learning from Examples",
+  "demo.chalk.fn": "f(examples) → prediction",
+  "demo.robo.screen1": "AI LEARN",
+  "demo.robo.screen2": "████████ 87%",
+  "demo.robo.screen3": "examples: 12",
+  "demo.usb.label": "USB",
 } satisfies PlayerLabels & Record<string, string>;
 export const label = (id: string) => labels[id as keyof typeof labels] ?? id;
