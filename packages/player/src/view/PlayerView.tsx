@@ -1,0 +1,163 @@
+import { useEffect, useState, type ReactNode } from "react";
+import type { Language, Player, Speed } from "../engine/index";
+
+export const PLAYER_LABEL_IDS = [
+  "control.back",
+  "control.play",
+  "control.pause",
+  "control.next",
+  "control.repeat",
+  "control.hint",
+  "control.retry",
+  "speed.0.5",
+  "speed.1",
+  "speed.1.5",
+  "speed.2",
+  "lang.en",
+  "lang.ur",
+  "widget.error",
+  "lesson.done",
+] as const;
+export type PlayerLabelId = (typeof PLAYER_LABEL_IDS)[number];
+export type PlayerLabels = Record<PlayerLabelId, string>;
+export interface PlayerViewProps {
+  player: Player;
+  labels: PlayerLabels;
+  stage?: ReactNode;
+  activity?: ReactNode;
+  onHint?: () => void;
+  reduceMotion?: boolean;
+}
+export function PlayerView({
+  player,
+  labels,
+  stage,
+  activity,
+  onHint,
+  reduceMotion = false,
+}: PlayerViewProps) {
+  const [state, setState] = useState(() => player.getState());
+  useEffect(() => {
+    const off = player.subscribe(setState);
+    setState(player.getState());
+    return off;
+  }, [player]);
+  return (
+    <section
+      data-role="player"
+      data-phase={state.phase}
+      data-reduce-motion={String(reduceMotion)}
+    >
+      <div data-role="beat-strip">
+        {state.beatIds.map((id) => (
+          <span
+            key={id}
+            data-beat-id={id}
+            data-done={String(state.completedBeats.includes(id))}
+            aria-current={id === state.beatId ? "step" : undefined}
+            title={id}
+          />
+        ))}
+      </div>
+      <div data-role="stage" dir="ltr">
+        {stage}
+      </div>
+      <p data-role="caption" aria-live="polite">
+        {state.caption}
+      </p>
+      <div data-role="activity">{activity}</div>
+      {state.widgetError && (
+        <div data-role="widget-error" role="alert">
+          <span>{labels["widget.error"]}</span>
+          <button
+            type="button"
+            data-control="retry"
+            onClick={() => player.retryWidget()}
+          >
+            {labels["control.retry"]}
+          </button>
+        </div>
+      )}
+      {state.finished && (
+        <p data-role="done" role="status">
+          {labels["lesson.done"]}
+        </p>
+      )}
+      <div data-role="controls">
+        <div className="transport-controls">
+          <button
+            type="button"
+            data-control="back"
+            disabled={!state.canBack}
+            onClick={() => player.back()}
+          >
+            {labels["control.back"]}
+          </button>
+          <button
+            type="button"
+            data-control="play-pause"
+            aria-pressed={state.paused}
+            disabled={state.finished}
+            onClick={() => (state.paused ? player.resume() : player.pause())}
+          >
+            {labels[state.paused ? "control.play" : "control.pause"]}
+          </button>
+          <button
+            type="button"
+            data-control="next"
+            disabled={!state.canNext}
+            onClick={() => player.next()}
+          >
+            {labels["control.next"]}
+          </button>
+          <button
+            type="button"
+            data-control="repeat"
+            disabled={!state.canBack}
+            onClick={() => player.repeat()}
+          >
+            {labels["control.repeat"]}
+          </button>
+          <button
+            type="button"
+            data-control="hint"
+            disabled={!onHint}
+            onClick={onHint}
+          >
+            {labels["control.hint"]}
+          </button>
+        </div>
+        <div className="setting-controls">
+          <div className="control-group">
+            {([0.5, 1, 1.5, 2] as Speed[]).map((speed) => (
+              <button
+                type="button"
+                key={speed}
+                data-control="speed"
+                data-speed={speed}
+                aria-pressed={state.speed === speed}
+                onClick={() => player.setSpeed(speed)}
+              >
+                {labels[`speed.${speed}`]}
+              </button>
+            ))}
+          </div>
+          <div className="control-group">
+            {(["en", "ur"] as Language[]).map((lang) => (
+              <button
+                type="button"
+                key={lang}
+                data-control="lang"
+                data-lang={lang}
+                aria-pressed={state.lang === lang}
+                onClick={() => player.setLang(lang)}
+              >
+                {labels[`lang.${lang}`]}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
