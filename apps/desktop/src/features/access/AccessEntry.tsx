@@ -112,7 +112,7 @@ export function AccessEntry({
             }}
           >
             <label>
-              {ur ? "نام (اختیاری)" : "Name (optional)"}
+              {ur ? "نام" : "Name"}
               <input
                 value={name}
                 maxLength={50}
