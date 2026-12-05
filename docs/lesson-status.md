@@ -107,3 +107,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 ## Log
 
 - 2026-11-21: one status file replaces 27 `STATUS.md` files. All lessons are `planned`; no spec is written. Lesson 1.1 was retitled "What is AI?" (opens with AI around us); nothing was locked.
+
+## Activity ownership across all chapters
+
+Every activity part is assigned to Khuzaima with Activity lock: builder:khuzaima. Lesson and quiz locks in earlier rows apply to those parts only. Activity deletion and rebuilding is authorized by plans/all-chapters-activity-handoff.md.

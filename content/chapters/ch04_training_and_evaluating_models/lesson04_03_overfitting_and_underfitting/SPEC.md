@@ -1,5 +1,9 @@
 # Lesson 4.3: Overfitting and underfitting
 
+Activity owner: Khuzaima
+Activity lock: builder:khuzaima
+Activity authorization: plans/all-chapters-activity-handoff.md supersedes older activity exclusions and whole-lesson lock interpretations.
+
 Status: owner-authorized scene build, 26 November 2026. Owner: Majid. Lock: builder:majid.
 Branch: build/cleanup-01. PR #18. Internet: none.
 Introduces: overfitting, underfitting. Builds on: training, model, train_test_split, generalization, accuracy.
