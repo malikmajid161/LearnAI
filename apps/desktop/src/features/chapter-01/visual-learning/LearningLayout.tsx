@@ -110,7 +110,13 @@ const variants = [
   explanation: keyof typeof dictionary;
 }[];
 /** Compare the same query against changed evidence using the existing recognizer. */
-export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
+export function LearningWhatIf({
+  onOpen,
+  onChange,
+}: {
+  onOpen: () => void;
+  onChange?: (examples: Example[]) => void;
+}) {
   const ui = useLessonInterface();
   const [open, setOpen] = useState(false),
     [selected, setSelected] = useState(0);
@@ -127,7 +133,10 @@ export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
         aria-expanded={open}
         aria-controls="lesson-one-what-if"
         onClick={() => {
-          if (!open) onOpen();
+          if (!open) {
+            onOpen();
+            onChange?.(variants[selected].examples);
+          }
           setOpen(!open);
         }}
       >
@@ -140,7 +149,10 @@ export function LearningWhatIf({ onOpen }: { onOpen: () => void }) {
               <button
                 key={variant.name}
                 aria-pressed={selected === i}
-                onClick={() => setSelected(i)}
+                onClick={() => {
+                  setSelected(i);
+                  onChange?.(variant.examples);
+                }}
               >
                 {ui(variant.name)}
               </button>

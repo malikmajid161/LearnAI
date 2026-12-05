@@ -1,3 +1,4 @@
+import { HeaderAccount } from "../access/HeaderAccount";
 // Chapter two implementation. Owner: Majid.
 import { SceneIcon } from "./visual-learning/SceneIcon";
 import { useEffect, useState } from "react";
@@ -57,6 +58,7 @@ export function ChapterTwo() {
           )}
         </nav>
         <InterfaceLanguageSwitch />
+        <HeaderAccount />
       </header>
       <main className="c2-main">
         {!lesson && mode !== "quiz" ? (

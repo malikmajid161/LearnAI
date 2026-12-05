@@ -1,3 +1,4 @@
+import { HeaderAccount } from "../../access/HeaderAccount";
 // Chapter quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import {
@@ -137,6 +138,7 @@ export function ChapterQuiz({
             </button>
           ))}
         </div>
+        <HeaderAccount />
       </header>
       <ChapterNavigation
         active="quiz"

@@ -1,11 +1,11 @@
 // Explore implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
-import { Mouth } from "@learnai/stage/mouth";
 import type { Label } from "@learnai/widgets-sim/recognizer";
 import { text, type Runtime } from "../../../runtime";
 import "./activity.css";
-import { LiveEvidence } from "./LiveEvidence";
+import dictionary from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/interface.json";
+import { useInterfaceLanguage } from "../../../InterfaceLanguage";
 import {
   canEdit,
   createPractice,
@@ -37,6 +37,9 @@ export function Explore({
   initialPractice?: Practice | null;
   onPracticeChange?: (practice: Practice) => void;
 }) {
+  const { language } = useInterfaceLanguage();
+  const ui = (key: string) =>
+    dictionary[key as keyof typeof dictionary][language];
   const t = (key: string) => text(key, runtime.player.getState().lang);
   const answerName = (answer: Answer) =>
     t(
@@ -52,7 +55,7 @@ export function Explore({
     ),
     [teachingId, setTeachingId] = useState("metal"),
     [teachingLabel, setTeachingLabel] = useState<Label>("usb"),
-    [bankOpen, setBankOpen] = useState(true);
+    [dragging, setDragging] = useState(false);
   useEffect(() => {
     onPracticeChange?.(session);
   }, [session, onPracticeChange]);
@@ -68,10 +71,6 @@ export function Explore({
       runtime.audio.playReaction(
         "reaction." + next.model.prediction.label,
         runtime.player.getState().lang,
-      );
-    if (action.type === "mission" || action.type === "restart")
-      setBankOpen(
-        action.type === "mission" ? action.number === 0 : session.mission === 0,
       );
   };
   const result = session.model.prediction,
@@ -144,25 +143,33 @@ export function Explore({
   const lastTrial = [...session.trials]
     .reverse()
     .find((r) => r.version === session.version && r.object === session.chosen);
+
+  const selectedPicture = teachingPictures.find((p) => p.id === teachingId)!;
+  const chosenPicture = testPictures.find((p) => p.id === session.chosen)!;
+  const addExample = () =>
+    send({ type: "teach", id: teachingId, label: teachingLabel });
+  const task = criteria.find((c) => !c.done);
   return (
-    <section className="challenge-workspace" aria-labelledby="explore-title">
+    <section
+      className="challenge-workspace discovery-activity"
+      aria-labelledby="explore-title"
+      dir={language === "ur" ? "rtl" : "ltr"}
+    >
       <header className="challenge-heading">
         <div>
           <span className="eyebrow">{t("challenge.eyebrow")}</span>
           <h2 id="explore-title" ref={title} tabIndex={-1}>
-            {t("challenge.title")}
+            {ui("activityTitle")}
           </h2>
-          <p>{t("challenge.subtitle")}</p>
+          <p>{ui("activityIntro")}</p>
         </div>
         <span className="challenge-progress">
-          {session.completed.length + " / 4"}
-          <small>{t("challenge.finished")}</small>
+          {session.completed.length} / 4
         </span>
       </header>
       <nav className="mission-rail" aria-label={t("challenge.navigation")}>
         {[0, 1, 2, 3].map((i) => (
           <button
-            type="button"
             key={i}
             data-mission={i}
             disabled={i > 0 && !session.completed.includes(i - 1)}
@@ -174,133 +181,40 @@ export function Explore({
                 ? "✓"
                 : String(i + 1).padStart(2, "0")}
             </span>
-            <strong>{t("challenge.mission." + i + ".title")}</strong>
+            <strong>{ui(`activityMission${i}`)}</strong>
           </button>
         ))}
       </nav>
-      <div className="mission-intro">
-        <span className="mission-number">
-          {String(session.mission + 1).padStart(2, "0")}
-        </span>
+      <div className="discovery-mission">
+        <span>{String(session.mission + 1).padStart(2, "0")}</span>
         <div>
-          <h3>{t("challenge.mission." + session.mission + ".heading")}</h3>
-          <p>{t("challenge.mission." + session.mission + ".body")}</p>
+          <h3>{ui(`activityMission${session.mission}`)}</h3>
+          <p>{ui(`activityGoal${session.mission}`)}</p>
         </div>
       </div>
-      <p className="challenge-next-step" role="status">
-        {done
-          ? t("challenge.complete")
-          : t("challenge.nextstep") +
-            " " +
-            t(criteria.find((c) => !c.done)?.key ?? "challenge.keeptrying")}
-      </p>
-      <div className="challenge-layout">
-        <div className="challenge-main">
-          <section className="evidence-tray">
-            <div className="tray-heading">
-              <h3>
-                {t("challenge.examples")}
-                <span>{session.model.examples.length}</span>
-              </h3>
-              {(session.mission === 0 || session.mission === 3) && (
-                <button
-                  type="button"
-                  onClick={() => setBankOpen(!bankOpen)}
-                  aria-expanded={bankOpen}
-                >
-                  {t(bankOpen ? "challenge.closebank" : "challenge.openbank")}
-                </button>
-              )}
-            </div>
-            {session.model.examples.length === 0 ? (
-              <p className="evidence-empty">{t("challenge.empty")}</p>
-            ) : (
-              <div className="editable-examples">
-                {session.model.examples.map((e) => {
-                  const picture = teachingPictures.find((p) => p.id === e.id);
-                  return (
-                    <article key={e.id} data-example={e.id}>
-                      <PictureArt art={picture?.art ?? "usb-metal"} />
-                      <span>{t(picture?.title ?? "stage.usb")}</span>
-                      {session.mission === 1 ? (
-                        <label>
-                          <span className="sr-only">{t("challenge.name")}</span>
-                          <select
-                            aria-label={
-                              t("challenge.name") +
-                              " " +
-                              t(picture?.title ?? "stage.usb")
-                            }
-                            disabled={!canEdit(session)}
-                            value={e.label}
-                            onChange={(event) =>
-                              send({
-                                type: "relabel",
-                                id: e.id,
-                                label: event.target.value as Label,
-                              })
-                            }
-                          >
-                            <option value="usb">{answerName("usb")}</option>
-                            <option value="mouse">{answerName("mouse")}</option>
-                          </select>
-                        </label>
-                      ) : (
-                        <strong>{answerName(e.label)}</strong>
-                      )}
-                      {(session.mission === 0 || session.mission === 3) && (
-                        <button
-                          type="button"
-                          className="remove-example"
-                          aria-label={
-                            t("challenge.remove") +
-                            " " +
-                            t(picture?.title ?? "stage.usb")
-                          }
-                          onClick={() => send({ type: "remove", id: e.id })}
-                        >
-                          ×
-                        </button>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-            {session.mission === 1 && !session.mistake && (
-              <p className="context-note">{t("challenge.runfirst")}</p>
-            )}
-            {session.mission === 2 && (
-              <div className="coverage-controls">
-                <button
-                  type="button"
-                  data-control="remove-mouse"
-                  disabled={session.coverage !== 1}
-                  onClick={() => send({ type: "coverage-remove" })}
-                >
-                  {t("challenge.removemouse")}
-                </button>
-                <button
-                  type="button"
-                  data-control="restore-mouse"
-                  disabled={session.coverage !== 3}
-                  onClick={() => send({ type: "coverage-restore" })}
-                >
-                  {t("challenge.restoremouse")}
-                </button>
-              </div>
-            )}
-          </section>
-          {bankOpen && (session.mission === 0 || session.mission === 3) && (
-            <section className="teaching-bank">
-              <h3>{t("challenge.pickexample")}</h3>
-              <div className="teaching-pictures">
+      <div className="discovery-lab-grid">
+        <section className="discovery-evidence">
+          <header>
+            <h3>{ui("activityTeach")}</h3>
+            <span>{session.model.examples.length}</span>
+          </header>
+          {(session.mission === 0 || session.mission === 3) && (
+            <>
+              <div className="discovery-palette teaching-pictures">
                 {teachingPictures.map((p) => (
                   <button
-                    type="button"
                     key={p.id}
                     data-teaching={p.id}
                     aria-pressed={teachingId === p.id}
+                    draggable
+                    onDragEnd={() => setDragging(false)}
+                    onDragStart={(event) => {
+                      setDragging(true);
+                      event.dataTransfer.effectAllowed = "copy";
+                      setTeachingId(p.id);
+                      setTeachingLabel(p.label);
+                      event.dataTransfer.setData("text/plain", p.id);
+                    }}
                     onClick={() => {
                       setTeachingId(p.id);
                       setTeachingLabel(p.label);
@@ -311,7 +225,7 @@ export function Explore({
                   </button>
                 ))}
               </div>
-              <div className="name-and-teach">
+              <div className="discovery-name-row">
                 <label>
                   {t("challenge.name")}
                   <select
@@ -323,275 +237,238 @@ export function Explore({
                   </select>
                 </label>
                 <button
-                  type="button"
+                  className="primary"
                   data-control="add-example"
+                  onClick={addExample}
+                >
+                  {ui("activityAdd")} +
+                </button>
+              </div>
+            </>
+          )}
+          <div
+            className="discovery-dropzone"
+            data-dragging={dragging}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "copy";
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragging(false);
+              const picture = teachingPictures.find(
+                (p) => p.id === e.dataTransfer.getData("text/plain"),
+              );
+              if (picture)
+                send({
+                  type: "teach",
+                  id: picture.id,
+                  label:
+                    picture.id === selectedPicture.id
+                      ? teachingLabel
+                      : picture.label,
+                });
+            }}
+          >
+            <h4>{ui("activityExamples")}</h4>
+            {!session.model.examples.length ? (
+              <p>{ui("activityDrag")}</p>
+            ) : (
+              <div className="editable-examples">
+                {session.model.examples.map((e) => {
+                  const p = teachingPictures.find((p) => p.id === e.id);
+                  return (
+                    <article key={e.id} data-example={e.id}>
+                      <PictureArt art={p?.art ?? "usb-metal"} />
+                      <span>{t(p?.title ?? "stage.usb")}</span>
+                      {session.mission === 1 ? (
+                        <select
+                          aria-label={
+                            t("challenge.name") +
+                            " " +
+                            t(p?.title ?? "stage.usb")
+                          }
+                          disabled={!canEdit(session)}
+                          value={e.label}
+                          onChange={(event) =>
+                            send({
+                              type: "relabel",
+                              id: e.id,
+                              label: event.target.value as Label,
+                            })
+                          }
+                        >
+                          <option value="usb">{answerName("usb")}</option>
+                          <option value="mouse">{answerName("mouse")}</option>
+                        </select>
+                      ) : (
+                        <strong>{answerName(e.label)}</strong>
+                      )}
+                      {(session.mission === 0 || session.mission === 3) && (
+                        <button
+                          aria-label={
+                            ui("activityRemove") +
+                            " " +
+                            t(p?.title ?? "stage.usb")
+                          }
+                          onClick={() => send({ type: "remove", id: e.id })}
+                        >
+                          ×
+                        </button>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          {session.mission === 1 && !session.mistake && (
+            <p className="discovery-tip">{t("challenge.runfirst")}</p>
+          )}
+          {session.mission === 2 && (
+            <div className="coverage-controls">
+              <button
+                data-control="remove-mouse"
+                disabled={session.coverage !== 1}
+                onClick={() => send({ type: "coverage-remove" })}
+              >
+                {t("challenge.removemouse")}
+              </button>
+              <button
+                data-control="restore-mouse"
+                disabled={session.coverage !== 3}
+                onClick={() => send({ type: "coverage-restore" })}
+              >
+                {t("challenge.restoremouse")}
+              </button>
+            </div>
+          )}
+        </section>
+        <section className="discovery-test">
+          <h3>{ui("activityPredict")}</h3>
+          <div className="discovery-test-object">
+            <PictureArt art={chosenPicture.art} />
+            <div>
+              <span>{ui("activityNew")}</span>
+              <strong>{t(chosenPicture.title)}</strong>
+            </div>
+          </div>
+          {objects.length > 1 && (
+            <div className="discovery-object-tabs">
+              {objects.map((p) => (
+                <button
+                  key={p.id}
+                  data-test-object={p.id}
+                  aria-pressed={session.chosen === p.id}
+                  onClick={() => send({ type: "choose", id: p.id })}
+                >
+                  <PictureArt art={p.art} />
+                  <span>{t(p.title)}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <fieldset className="discovery-prediction">
+            <legend>{ui("activityGuess")}</legend>
+            {(["usb", "mouse", "unknown"] as const).map((answer) => (
+              <button
+                key={answer}
+                data-guess={answer}
+                aria-pressed={session.guess === answer}
+                onClick={() => send({ type: "guess", answer })}
+              >
+                {answerName(answer)}
+              </button>
+            ))}
+          </fieldset>
+          <button
+            className="primary discovery-run"
+            data-control="predict"
+            disabled={!session.guess}
+            onClick={() => send({ type: "run" })}
+          >
+            {ui("activityRun")} →
+          </button>
+          {
+            <button
+              data-control="next-object"
+              disabled={!nextObject || !lastTrial}
+              onClick={() => send({ type: "next-object" })}
+            >
+              {ui("activityNextObject")} →
+            </button>
+          }
+          <div className="discovery-result" role="status">
+            <span>{ui("activityInspect")}</span>
+            {result ? (
+              <>
+                <strong>{answerName(result.label)}</strong>
+                <p>
+                  {ui(
+                    session.guess === result.label
+                      ? "activityMatch"
+                      : "activityDifferent",
+                  )}
+                </p>
+                {nearest && (
+                  <small>
+                    {ui("activityExamples")}: {t(nearest.title)}
+                  </small>
+                )}
+              </>
+            ) : (
+              <p>{ui("activityEmptyResult")}</p>
+            )}
+          </div>
+          <p className="discovery-limit">{ui("activityExplain")}</p>
+          {session.mission === 3 && (
+            <section className="score-card">
+              <span>{t("challenge.testscore")}</span>
+              <strong>{score.correct + " / " + score.total}</strong>
+              <p>{t("challenge.modelscore")}</p>
+              {score.total === 5 && score.correct < 5 && (
+                <button
                   onClick={() =>
-                    send({
-                      type: "teach",
-                      id: teachingId,
-                      label: teachingLabel,
+                    title.current?.scrollIntoView?.({
+                      behavior: "smooth",
+                      block: "start",
                     })
                   }
                 >
-                  {t("challenge.showexample")}
-                  <span aria-hidden="true">＋</span>
-                </button>
-              </div>
-            </section>
-          )}
-          <section className="test-bench">
-            <h3>{t("challenge.testobjects")}</h3>
-            <div className="challenge-objects">
-              {objects.map((p, i) => {
-                const trial = latest.find((r) => r.object === p.id);
-                return (
-                  <button
-                    type="button"
-                    key={p.id}
-                    data-test-object={p.id}
-                    aria-pressed={session.chosen === p.id}
-                    onClick={() => send({ type: "choose", id: p.id })}
-                  >
-                    <PictureArt art={p.art} />
-                    <span>{t(p.title)}</span>
-                    {session.mission === 3 && (
-                      <small>
-                        {trial
-                          ? trial.predicted === trial.truth
-                            ? "✓ " + t("challenge.named")
-                            : "! " + t("challenge.needs_example")
-                          : String(i + 1) + " / 5"}
-                      </small>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            <fieldset className="guess-choice">
-              <legend>{t("challenge.guess")}</legend>
-              <div>
-                {(["usb", "mouse", "unknown"] as Answer[]).map((a) => (
-                  <button
-                    type="button"
-                    key={a}
-                    data-guess={a}
-                    aria-pressed={session.guess === a}
-                    onClick={() => send({ type: "guess", answer: a })}
-                  >
-                    {answerName(a)}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <p className="test-instruction" role="status">
-              {t(
-                !session.guess
-                  ? "challenge.selectguess"
-                  : !lastTrial
-                    ? "challenge.pressask"
-                    : nextObject
-                      ? "challenge.continuetest"
-                      : done
-                        ? "challenge.complete"
-                        : "challenge.checkgoals",
-              )}
-            </p>
-            <button
-              type="button"
-              className="primary challenge-run"
-              data-control="predict"
-              disabled={!session.guess}
-              onClick={() => send({ type: "run" })}
-            >
-              {t("lab.test")}
-              <span aria-hidden="true">→</span>
-            </button>
-            {nextObject && (
-              <button
-                type="button"
-                data-control="next-object"
-                disabled={!lastTrial}
-                onClick={() => send({ type: "next-object" })}
-              >
-                {t("challenge.nextobject")} →
-              </button>
-            )}
-          </section>
-        </div>
-        <aside className="challenge-sidebar">
-          <LiveEvidence
-            model={session.model}
-            lang={runtime.player.getState().lang}
-          />
-          <section className="mission-goals">
-            <span className="eyebrow">{t("challenge.goals")}</span>
-            {criteria.map((c) => (
-              <div key={c.key} data-complete={String(c.done)}>
-                <span aria-hidden="true">{c.done ? "✓" : "○"}</span>
-                {t(c.key)}
-              </div>
-            ))}
-          </section>
-          <section
-            className="challenge-answer"
-            role="status"
-            data-result={result?.label ?? "none"}
-          >
-            <svg
-              className="robo-avatar"
-              viewBox="0 0 150 100"
-              aria-hidden="true"
-            >
-              <path d="M75 20V8" stroke="#427780" strokeWidth="4" />
-              <circle cx="75" cy="7" r="5" fill="#d3b063" />
-              <rect
-                x="25"
-                y="21"
-                width="100"
-                height="67"
-                rx="23"
-                fill="#b7d6cb"
-                stroke="#477780"
-                strokeWidth="3"
-              />
-              <rect
-                x="38"
-                y="33"
-                width="74"
-                height="31"
-                rx="12"
-                fill="#274c56"
-              />
-              <circle cx="59" cy="48" r="5" fill="#b4e3cd" />
-              <circle cx="91" cy="48" r="5" fill="#b4e3cd" />
-              <g transform="translate(75 55)">
-                <Mouth
-                  robot
-                  pose={
-                    runtime.audio.speaker() === "robot"
-                      ? runtime.audio.mouthPose()
-                      : "rest"
-                  }
-                />
-              </g>
-            </svg>
-            <span className="eyebrow">{t("lab.result")}</span>
-            <strong>
-              {result ? answerName(result.label) : t("challenge.waiting")}
-            </strong>
-            {result && (
-              <>
-                <p>
-                  {t(
-                    lastTrial?.predicted === lastTrial?.truth
-                      ? "challenge.namedright"
-                      : "challenge.needshelp",
-                  )}
-                </p>
-                <small>
-                  {t(
-                    lastTrial?.guess === result.label
-                      ? "lab.match"
-                      : "lab.mismatch",
-                  )}
-                </small>
-                {nearest && (
-                  <div className="nearest-example">
-                    <PictureArt art={nearest.art} />
-                    <span>
-                      {t("challenge.lookedlike")}
-                      <b>{t(nearest.title)}</b>
-                    </span>
-                  </div>
-                )}
-              </>
-            )}
-          </section>
-          {session.mission === 1 && session.mistake && (
-            <div className="before-after">
-              <h4>{t("challenge.compare")}</h4>
-              <div>
-                <span>{t("challenge.before")}</span>
-                <strong>{answerName(session.mistake.predicted)}</strong>
-              </div>
-              <div>
-                <span>{t("challenge.after")}</span>
-                <strong>
-                  {fixed && result ? answerName(result.label) : "—"}
-                </strong>
-              </div>
-            </div>
-          )}
-          {session.mission === 3 && (
-            <section className="score-card">
-              <span className="eyebrow">{t("challenge.testscore")}</span>
-              <strong>{score.correct + " / " + score.total}</strong>
-              <p>{t("challenge.modelscore")}</p>
-              <small>
-                {t("challenge.agreement") +
-                  " " +
-                  score.agreement +
-                  " / " +
-                  score.total}
-              </small>
-              <div className="test-progress">
-                <i style={{ width: (score.total / 5) * 100 + "%" }} />
-              </div>
-              <span>{score.total + " / 5 " + t("challenge.tested")}</span>
-              {session.rounds.length > 0 && (
-                <p className="previous-round">
-                  {t("challenge.firstscore") +
-                    " " +
-                    session.rounds[0].correct +
-                    " / " +
-                    session.rounds[0].total}
-                </p>
-              )}
-              {score.total === 5 && score.correct < 5 && (
-                <button type="button" onClick={() => setBankOpen(true)}>
                   {t("challenge.improvebutton")}
                 </button>
               )}
               {score.total === 5 && score.correct === 5 && (
-                <p className="challenge-success">{t("challenge.allcorrect")}</p>
+                <p>{t("challenge.allcorrect")}</p>
               )}
             </section>
           )}
-        </aside>
+        </section>
       </div>
       <footer className="challenge-footer">
-        <div>
+        <div role="status">
           <strong>
             {done
-              ? t(
-                  session.mission === 3
-                    ? "challenge.finalcomplete"
-                    : "challenge.complete",
-                )
-              : t("challenge.nextstep") +
-                " " +
-                t(criteria.find((c) => !c.done)?.key ?? "challenge.keeptrying")}
+              ? ui("activityReady")
+              : task
+                ? t(task.key)
+                : t("challenge.keeptrying")}
           </strong>
-          <small>{t("challenge.local")}</small>
         </div>
         <div>
-          <button type="button" onClick={() => send({ type: "restart" })}>
-            {t("challenge.restart")}
+          <button onClick={() => send({ type: "restart" })}>
+            {ui("activityRestart")}
           </button>
-          {session.mission < 3 && (
-            <button
-              type="button"
-              className="primary"
-              data-control="next-mission"
-              disabled={!done}
-              onClick={() =>
-                send({ type: "mission", number: session.mission + 1 })
-              }
-            >
-              {t("challenge.next")}
-              <span aria-hidden="true">→</span>
-            </button>
-          )}
+          <button
+            className="primary"
+            data-control="next-mission"
+            disabled={!done || session.mission === 3}
+            onClick={() =>
+              send({ type: "mission", number: session.mission + 1 })
+            }
+          >
+            {ui("activityNextMission")} →
+          </button>
         </div>
       </footer>
     </section>

@@ -1,3 +1,4 @@
+import { HeaderAccountContext } from "./features/access/HeaderAccount";
 // App entry implementation. Owner: Majid.
 import {
   AccessEntry,
@@ -88,16 +89,19 @@ export function AppEntry() {
       />
     );
   return (
-    <>
+    <HeaderAccountContext.Provider
+      value={
+        <AccessMenu
+          session={session}
+          onLeave={leave}
+          onTeacher={
+            session.role === "teacher" ? () => setCourseOpen(false) : undefined
+          }
+        />
+      }
+    >
       <App />
-      <AccessMenu
-        session={session}
-        onLeave={leave}
-        onTeacher={
-          session.role === "teacher" ? () => setCourseOpen(false) : undefined
-        }
-      />
       <GuidancePanel />
-    </>
+    </HeaderAccountContext.Provider>
   );
 }

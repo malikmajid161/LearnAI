@@ -1,3 +1,4 @@
+import { HeaderAccount } from "../access/HeaderAccount";
 // Connects Chapter 3–4 overviews to their individual narrated lessons. Owner: Majid.
 import { useEffect, useState } from "react";
 import { BrandLogo } from "../../BrandLogo";
@@ -40,6 +41,7 @@ export function GuidedCourse() {
           <BrandLogo />
         </a>
         <InterfaceLanguageSwitch />
+        <HeaderAccount />
       </header>
       <main>
         <nav className="gl-breadcrumb" aria-label={text("chapter")}>

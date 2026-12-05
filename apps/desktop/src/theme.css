@@ -2,15 +2,15 @@
 /* Shared brand palette: purple actions, teal emphasis, neutral lavender surfaces. */
 .course-shell,
 .lesson-shell {
-  --brand-primary: #522b87;
-  --brand-primary-hover: #452478;
+  --brand-primary: #276ac8;
+  --brand-primary-hover: #1c529c;
   --brand-accent: #006f68;
-  --brand-bg: #ece8f2;
-  --brand-surface: #f5f1f8;
-  --brand-inset: #e5e0f0;
-  --brand-border: #cfc1df;
-  --brand-text: #29163e;
-  --brand-muted: #64546f;
+  --brand-bg: #eef5ff;
+  --brand-surface: #ffffff;
+  --brand-inset: #e6f0fa;
+  --brand-border: #cfdeee;
+  --brand-text: #193c53;
+  --brand-muted: #526c81;
   --teal: var(--brand-primary);
   --paper: var(--brand-surface);
   --ink: var(--brand-text);
@@ -39,7 +39,7 @@
   color: #fff;
 }
 .course-shell .course-hero {
-  background: linear-gradient(120deg, #e8e1f1, #eeebf5);
+  background: linear-gradient(120deg, #e1f0ff, #e2f5f2);
   border-color: var(--brand-border);
   padding: 36px 40px;
   gap: 40px;

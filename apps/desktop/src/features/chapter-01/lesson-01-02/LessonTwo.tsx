@@ -1,3 +1,4 @@
+import { HeaderAccount } from "../../access/HeaderAccount";
 // Lesson two implementation. Owner: Majid.
 import { useInterfaceLanguage } from "../../../InterfaceLanguage";
 import urduSections from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/learning.urdu.json";
@@ -126,6 +127,7 @@ export function LessonTwo() {
           <a href="#/chapter/1">{u("Chapter 1", "باب ۱")}</a>
           <span>{u("Lesson 1.2", "سبق ۱.۲")}</span>
         </nav>
+        <HeaderAccount />
       </header>
       <main>
         <div className="l12-heading">

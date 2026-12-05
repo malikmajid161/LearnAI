@@ -110,5 +110,145 @@
   "chapterQuizLink": {
     "en": "Chapter 1 assessment →",
     "ur": "باب ۱ کی جانچ ←"
+  },
+  "discoveryTitle": {
+    "en": "Your first AI discovery",
+    "ur": "اے آئی سے پہلی ملاقات"
+  },
+  "discoverySubtitle": {
+    "en": "Explore how examples help us recognise things. Then see what Robo can learn.",
+    "ur": "دیکھیں کہ مثالیں ہمیں چیزیں پہچاننے میں کیسے مدد دیتی ہیں۔ پھر جانیں کہ روبو کیا سیکھ سکتا ہے۔"
+  },
+  "discoveryIntro": {
+    "en": "An unfamiliar object starts our story. Watch, ask questions, and explore how examples change an answer.",
+    "ur": "کہانی ایک نئی چیز سے شروع ہوتی ہے۔ دیکھیں، سوال کریں اور جانیں کہ مثالیں جواب کو کیسے بدلتی ہیں۔"
+  },
+  "activityTitle": {
+    "en": "Robo’s discovery workshop",
+    "ur": "روبو کی سیکھنے کی ورکشاپ"
+  },
+  "activityIntro": {
+    "en": "Give examples. Make a prediction. Test your idea. Improve what Robo learns.",
+    "ur": "مثالیں دیں، اپنا اندازہ بتائیں، جانچ کریں اور روبو کی مثالیں بہتر بنائیں۔"
+  },
+  "activityTeach": {
+    "en": "1 · Prepare the examples",
+    "ur": "۱ · مثالیں تیار کریں"
+  },
+  "activityPredict": {
+    "en": "2 · Predict, then test",
+    "ur": "۲ · اندازہ لگا کر جانچیں"
+  },
+  "activityInspect": {
+    "en": "3 · Investigate the answer",
+    "ur": "۳ · جواب کی وجہ تلاش کریں"
+  },
+  "activityDrag": {
+    "en": "Choose an object and its name. Drag it here, or press Add example.",
+    "ur": "چیز اور اس کا نام چنیں۔ یہاں کھینچیں یا مثال شامل کرنے کا بٹن دبائیں۔"
+  },
+  "activityAdd": {
+    "en": "Add example",
+    "ur": "مثال شامل کریں"
+  },
+  "activityExamples": {
+    "en": "Robo’s examples",
+    "ur": "روبو کی مثالیں"
+  },
+  "activityNew": {
+    "en": "Object to test",
+    "ur": "جانچنے کی چیز"
+  },
+  "activityGuess": {
+    "en": "What do you predict Robo will say?",
+    "ur": "آپ کے خیال میں روبو کیا جواب دے گا؟"
+  },
+  "activityRun": {
+    "en": "Test my prediction",
+    "ur": "میرا اندازہ جانچیں"
+  },
+  "activityUnknown": {
+    "en": "Not enough evidence",
+    "ur": "مثالیں کافی نہیں"
+  },
+  "activityResult": {
+    "en": "Robo’s computed answer",
+    "ur": "روبو کا حساب سے حاصل جواب"
+  },
+  "activityEmptyResult": {
+    "en": "Your test result will appear here.",
+    "ur": "جانچ کا نتیجہ یہاں نظر آئے گا۔"
+  },
+  "activityExplain": {
+    "en": "Robo compares the supplied measurements with its named examples. A photo is shown to help you recognise the object.",
+    "ur": "روبو دی گئی پیمائشوں کا نام والی مثالوں سے موازنہ کرتا ہے۔ تصویر آپ کی پہچان میں مدد کے لیے ہے۔"
+  },
+  "activityMatch": {
+    "en": "Your prediction matched Robo’s answer. Now check whether Robo was correct.",
+    "ur": "آپ کا اندازہ روبو کے جواب سے ملا۔ اب دیکھیں کہ روبو کا جواب درست بھی تھا یا نہیں۔"
+  },
+  "activityDifferent": {
+    "en": "Robo answered differently. Look at the examples before changing your prediction.",
+    "ur": "روبو کا جواب مختلف ہے۔ اپنا اندازہ بدلنے سے پہلے مثالیں دیکھیں۔"
+  },
+  "activityNextObject": {
+    "en": "Test another object",
+    "ur": "دوسری چیز جانچیں"
+  },
+  "activityNextMission": {
+    "en": "Next investigation",
+    "ur": "اگلی تحقیق"
+  },
+  "activityRestart": {
+    "en": "Restart this investigation",
+    "ur": "یہ تحقیق دوبارہ کریں"
+  },
+  "activityReady": {
+    "en": "Investigation complete. Continue when you are ready.",
+    "ur": "تحقیق مکمل ہو گئی۔ تیار ہوں تو آگے بڑھیں۔"
+  },
+  "activityRemove": {
+    "en": "Remove example",
+    "ur": "مثال ہٹائیں"
+  },
+  "activityBefore": {
+    "en": "Previous test",
+    "ur": "پچھلی جانچ"
+  },
+  "activityAfter": {
+    "en": "Current test",
+    "ur": "موجودہ جانچ"
+  },
+  "activityMission0": {
+    "en": "Build a useful collection",
+    "ur": "کام کی مثالیں جمع کریں"
+  },
+  "activityGoal0": {
+    "en": "Give Robo two different USB examples and one mouse. Then test a new USB and a mouse.",
+    "ur": "روبو کو دو مختلف یو ایس بی اور ایک ماؤس کی مثال دیں۔ پھر نئی یو ایس بی اور ماؤس جانچیں۔"
+  },
+  "activityMission1": {
+    "en": "Find the wrong name",
+    "ur": "غلط نام تلاش کریں"
+  },
+  "activityGoal1": {
+    "en": "One example has the wrong name. Test first, find the mistake, fix its name and test again.",
+    "ur": "ایک مثال کا نام غلط ہے۔ پہلے جانچ کریں، غلطی ڈھونڈیں، نام درست کریں اور دوبارہ جانچیں۔"
+  },
+  "activityMission2": {
+    "en": "What changes without evidence?",
+    "ur": "مثال نہ ہو تو کیا بدلتا ہے؟"
+  },
+  "activityGoal2": {
+    "en": "Test the mouse, remove its example, then test again. Restore the example and compare.",
+    "ur": "ماؤس جانچیں، اس کی مثال ہٹائیں اور پھر جانچیں۔ مثال واپس رکھ کر نتائج کا موازنہ کریں۔"
+  },
+  "activityMission3": {
+    "en": "Handle unfamiliar designs",
+    "ur": "نئی شکلیں پہچنوائیں"
+  },
+  "activityGoal3": {
+    "en": "Test all five new objects. Use the errors to improve the examples, then test the same objects again.",
+    "ur": "پانچوں نئی چیزیں جانچیں۔ غلطیوں کو دیکھ کر مثالیں بہتر کریں، پھر انہی چیزوں کو دوبارہ جانچیں۔"
   }
 }

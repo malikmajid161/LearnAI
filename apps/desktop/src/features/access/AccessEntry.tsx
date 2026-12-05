@@ -349,7 +349,6 @@ export function AccessMenu({
                 ? "طالب علم"
                 : "Student"}
           </small>
-          <InterfaceLanguageSwitch />
           {onTeacher && (
             <button
               onClick={() => {
