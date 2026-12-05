@@ -12,7 +12,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | built | none | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
+| 1.1 | What is AI? | building | builder:khuzaima | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
 | 1.2 | AI vs Ordinary Software | built | builder:majid | PR #16; scene and lesson quiz; independent review pending |
 | 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
@@ -44,7 +44,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | built | none | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
+| 1.1 | What is AI? | building | builder:khuzaima | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
 | 1.2 | AI versus ordinary software | planned | none | |
 | 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |

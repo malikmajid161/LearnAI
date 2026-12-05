@@ -283,18 +283,7 @@ export function LessonTwo() {
           </section>
         </div>
         <WhatIf onExplore={() => setPlaying(false)} />
-        <section className="l12-activity-slot" aria-label="Lesson 1.2 activity">
-          <div>
-            <p className="l12-kicker">
-              {u("Independent activity", "انفرادی سرگرمی")}
-            </p>
-            <h2>{u("Apply what you learned", "جو سیکھا ہے اسے آزمائیں")}</h2>
-            <p>The separate Lesson 1.2 activity is in preparation.</p>
-          </div>
-          <button disabled aria-label="Lesson 1.2 activity in preparation">
-            Activity · In preparation
-          </button>
-        </section>
+
         <section className="l12-next">
           <div>
             <p className="l12-kicker">

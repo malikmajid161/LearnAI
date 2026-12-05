@@ -9,8 +9,6 @@ import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { LessonTwo } from "./features/chapter-01/lesson-01-02/LessonTwo";
 import { BrandLogo } from "./BrandLogo";
 import { makeRuntime, type Runtime } from "./runtime";
-import type { Practice } from "./features/chapter-01/activity/practice";
-import { Explore } from "./features/chapter-01/activity/Explore";
 import { CourseHome } from "./CourseHome";
 import {
   ChapterQuiz,
@@ -29,7 +27,6 @@ export function App() {
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [quizSummary, setQuizSummary] = useState(readPreviewResults);
   const [quizSession, setQuizSession] = useState<QuizSession | null>(null);
-  const [practice, setPractice] = useState<Practice | null>(null);
   const [, redraw] = useState(0);
   const runtimeRef = useRef<Runtime | null>(null);
   useEffect(() => {
@@ -114,15 +111,7 @@ export function App() {
           lang={interfaceLanguage}
         />
         <main>
-          {runtime ? (
-            <Explore
-              runtime={runtime}
-              initialPractice={practice}
-              onPracticeChange={setPractice}
-            />
-          ) : (
-            <p role="status">{quizText("quiz.loading", lang)}</p>
-          )}
+          <p role="status">{interfaceLanguage === "ur" ? "سرگرمی جلد دستیاب ہوگی۔" : "Activity coming soon."}</p>
           <div className="quiz-actions">
             <button onClick={() => navigate("lesson")}>
               ← {quizText("quiz.nav.lesson", lang)}
