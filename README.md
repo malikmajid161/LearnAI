@@ -40,7 +40,7 @@ Every lesson has a scene part (Majid) and an activity part (Khuzaima). They meet
 | Job                             | Technology                             |
 | ------------------------------- | -------------------------------------- |
 | Lessons, scenes, quiz, progress | TypeScript, React, Vite                |
-| Offline desktop app             | Tauri                                  |
+| Offline desktop app             | Electron                               |
 | Training and prediction API     | Python, FastAPI, PyTorch, scikit-learn |
 | Local data                      | SQLite                                 |
 | Scene, quiz and contract files  | JSON Schema, validated in CI           |

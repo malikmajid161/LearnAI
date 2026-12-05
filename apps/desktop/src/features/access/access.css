@@ -587,3 +587,153 @@ html[dir="rtl"] .course-hero {
  .access-intro>p:not(.access-kicker) {margin:8px 0;}
  .access-card {width:100%;}
 }
+
+.sign-in-screen {
+  background: radial-gradient(ellipse at 15% 20%, #dcf1f1, transparent 60%), #eef5ff;
+}
+.sign-in-screen .access-cast {
+  overflow: hidden;
+  max-width: 460px;
+}
+.sign-in-screen .access-cast img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.sign-in-screen .access-roles button[aria-pressed="true"] {
+  background: #276ac8;
+}
+@media (max-width: 800px) {
+  .sign-in-screen .access-cast {
+    display: none;
+  }
+}
+/* Keep the entry form within the usable area of a short desktop window. */
+.sign-in-screen {
+  display: flex;
+  flex-direction: column;
+}
+
+.sign-in-screen > header {
+  padding: 10px max(20px, calc((100% - 1000px) / 2));
+}
+
+.sign-in-screen .brand-wordmark {
+  width: 136px;
+  height: 40px;
+}
+
+.sign-in-screen .language-switch {
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.sign-in-screen .language-switch button {
+  border-radius: 9px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.sign-in-screen .access-layout {
+  flex: 1;
+  min-height: 0;
+  max-width: 1000px;
+  gap: clamp(24px, 5vw, 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  padding: 20px 24px;
+}
+
+.sign-in-screen .access-intro h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  margin: 0 0 10px;
+}
+
+.sign-in-screen .access-intro > p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.sign-in-screen .access-cast {
+  margin-top: 16px;
+  border-radius: 16px;
+}
+
+.sign-in-screen .access-cast img {
+  height: clamp(148px, 25vh, 224px);
+  object-position: center 38%;
+}
+
+.sign-in-screen .access-card {
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.sign-in-screen .access-card h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+
+.sign-in-screen .access-card > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sign-in-screen .access-roles {
+  gap: 4px;
+  margin: 12px 0;
+  border-radius: 12px;
+}
+
+.sign-in-screen .access-roles button {
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.sign-in-screen .access-card form {
+  gap: 9px;
+}
+
+.sign-in-screen .access-card label {
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sign-in-screen .access-card input {
+  height: 38px;
+  min-height: 38px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.sign-in-screen .access-card .access-primary {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.sign-in-screen .access-card label small,
+.sign-in-screen .access-card .access-preview-note {
+  font-size: 12px !important;
+  color: #526c80 !important;
+}
+
+.sign-in-screen .access-card .access-preview-note {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .sign-in-screen .access-layout {
+    flex: 0 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    gap: 16px;
+    margin-block: 0 auto;
+    padding: 16px;
+  }
+}

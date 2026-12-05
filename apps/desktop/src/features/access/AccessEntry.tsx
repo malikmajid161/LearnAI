@@ -1,5 +1,6 @@
 // Access entry implementation. Owner: Majid.
 import { useState } from "react";
+import accessPhoto from "../../assets/chapter-covers/chapter-03.png";
 import { BrandLogo } from "../../BrandLogo";
 import {
   InterfaceLanguageSwitch,
@@ -54,16 +55,13 @@ export function AccessEntry({
     }
   }
   return (
-    <div className="access-screen">
+    <div className="access-screen sign-in-screen">
       <header>
         <BrandLogo />
         <InterfaceLanguageSwitch />
       </header>
       <main className="access-layout">
         <section className="access-intro">
-          <p className="access-kicker">
-            {ur ? "سیکھنے کا آغاز" : "Your learning space"}
-          </p>
           <h1>
             {ur ? "آئیے، مل کر AI سیکھیں۔" : "A new way to understand AI."}
           </h1>
@@ -72,12 +70,8 @@ export function AccessEntry({
               ? "کہانیاں دیکھیں، مثالیں آزمائیں اور اپنے نتائج سمجھیں۔ اپنا کردار منتخب کر کے آغاز کریں۔"
               : "Explore animated lessons, try examples and explain what you discover. Choose your role to begin."}
           </p>
-          <div className="access-journey">
-            <span>{ur ? "دیکھیں" : "Watch"}</span>
-            <i aria-hidden="true">→</i>
-            <span>{ur ? "آزمائیں" : "Explore"}</span>
-            <i aria-hidden="true">→</i>
-            <span>{ur ? "سمجھیں" : "Understand"}</span>
+          <div className="access-cast">
+            <img src={accessPhoto} alt="" width="1536" height="1024" />
           </div>
         </section>
         <section className="access-card">
