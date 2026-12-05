@@ -1,3 +1,4 @@
+// Player view implementation. Owner: Majid.
 import { useEffect, useState, type ReactNode } from "react";
 import type { Language, Player, Speed } from "../engine/index";
 
@@ -25,14 +26,17 @@ export interface PlayerViewProps {
   labels: PlayerLabels;
   stage?: ReactNode;
   activity?: ReactNode;
+  status?: ReactNode;
   onHint?: () => void;
   reduceMotion?: boolean;
 }
+/** Player View at this module boundary. */
 export function PlayerView({
   player,
   labels,
   stage,
   activity,
+  status,
   onHint,
   reduceMotion = false,
 }: PlayerViewProps) {
@@ -65,6 +69,7 @@ export function PlayerView({
       <p data-role="caption" aria-live="polite">
         {state.caption}
       </p>
+      {status && <div data-role="narration-status">{status}</div>}
       <div data-role="activity">{activity}</div>
       {state.widgetError && (
         <div data-role="widget-error" role="alert">

@@ -1,0 +1,254 @@
+{
+  "sectionsLabel": {
+    "en": "Lesson 1.1 sections",
+    "ur": "سبق ۱.۱ کے حصے"
+  },
+  "sectionsTitle": {
+    "en": "In this lesson",
+    "ur": "اس سبق میں"
+  },
+  "transcript": {
+    "en": "Read the lesson transcript",
+    "ur": "سبق کا مکمل متن پڑھیں"
+  },
+  "goToNarration": {
+    "en": "Go to narration {number}",
+    "ur": "وضاحت نمبر {number} پر جائیں"
+  },
+  "causeEffect": {
+    "en": "Explore cause and effect",
+    "ur": "تبدیلی کا اثر دیکھیں"
+  },
+  "experimentTitle": {
+    "en": "What if Robo sees different examples?",
+    "ur": "اگر روبو کو الگ مثالیں دکھائیں تو؟"
+  },
+  "experimentInstructions": {
+    "en": "Keep the test object the same. Change the teaching evidence and inspect the computed prediction.",
+    "ur": "جانچنے والی چیز وہی رکھیں۔ سکھانے والی مثالیں بدلیں، پھر حساب سے نکلا جواب دیکھیں۔"
+  },
+  "openExperiment": {
+    "en": "Try a change →",
+    "ur": "تبدیلی آزمائیں ←"
+  },
+  "closeExperiment": {
+    "en": "Close experiment",
+    "ur": "تجربہ بند کریں"
+  },
+  "oneDesign": {
+    "en": "One design",
+    "ur": "ایک شکل کی مثال"
+  },
+  "differentDesign": {
+    "en": "Add a different design",
+    "ur": "الگ شکل کی مثال شامل کریں"
+  },
+  "incorrectLabel": {
+    "en": "Use an incorrect label",
+    "ur": "مثال کو غلط نام دیں"
+  },
+  "oneDesignExplanation": {
+    "en": "Only the long metal design is available. The compact USB is too far from that example under this model’s distance limit.",
+    "ur": "ابھی صرف لمبی دھاتی ڈرائیو کی مثال موجود ہے۔ چھوٹی ڈرائیو کی پیمائش اس مثال سے کافی مختلف ہے، اس لیے یہ محدود ماڈل اسے نہیں پہچانتا۔"
+  },
+  "differentDesignExplanation": {
+    "en": "The compact design now has a nearby labelled example. The model has evidence that supports calling it a USB drive.",
+    "ur": "اب چھوٹی ڈرائیو سے ملتی جلتی مثال بھی موجود ہے، جسے USB ڈرائیو کا نام دیا گیا ہے۔ ماڈل اپنا جواب اسی مثال سے نکالتا ہے۔"
+  },
+  "incorrectLabelExplanation": {
+    "en": "The same compact example is now incorrectly labelled mouse. Its supplied label changes the model’s prediction.",
+    "ur": "اب اسی چھوٹی ڈرائیو کی مثال کو غلطی سے ماؤس کہا گیا ہے۔ مثال کے ساتھ دیا گیا غلط نام ماڈل کا جواب بدل دیتا ہے۔"
+  },
+  "sameObject": {
+    "en": "Same test object",
+    "ur": "جانچ کے لیے وہی چیز"
+  },
+  "compactUsb": {
+    "en": "Compact USB drive",
+    "ur": "چھوٹی USB ڈرائیو"
+  },
+  "availableExamples": {
+    "en": "Available teaching examples",
+    "ur": "سکھانے کے لیے موجود مثالیں"
+  },
+  "metalDesign": {
+    "en": "Long metal design",
+    "ur": "لمبی دھاتی شکل"
+  },
+  "compactDesign": {
+    "en": "Compact design",
+    "ur": "چھوٹی شکل"
+  },
+  "usb": {
+    "en": "USB drive",
+    "ur": "USB ڈرائیو"
+  },
+  "mouse": {
+    "en": "Mouse",
+    "ur": "ماؤس"
+  },
+  "unknown": {
+    "en": "I do not know yet",
+    "ur": "میں ابھی نہیں پہچان سکا"
+  },
+  "prediction": {
+    "en": "Robo predicts",
+    "ur": "روبو کا حساب سے نکلا جواب"
+  },
+  "measurementLimit": {
+    "en": "This classroom recogniser compares supplied shape measurements. It does not inspect a real photograph.",
+    "ur": "یہ تعلیمی ماڈل چیزوں کی دی گئی پیمائشوں کا موازنہ کرتا ہے۔ یہ اصل تصویر کو دیکھ کر چیز نہیں پہچانتا۔"
+  },
+  "continueLesson": {
+    "en": "Continue to Lesson 1.2 · AI vs Ordinary Software →",
+    "ur": "سبق ۱.۲ پر جائیں · AI اور عام سافٹ ویئر کا فرق ←"
+  },
+  "practiceLink": {
+    "en": "Practise Lesson 1.1 →",
+    "ur": "سبق ۱.۱ کی مشق کریں ←"
+  },
+  "chapterQuizLink": {
+    "en": "Chapter 1 assessment →",
+    "ur": "باب ۱ کی جانچ ←"
+  },
+  "discoveryTitle": {
+    "en": "Your first AI discovery",
+    "ur": "اے آئی سے پہلی ملاقات"
+  },
+  "discoverySubtitle": {
+    "en": "Explore how examples help us recognise things. Then see what Robo can learn.",
+    "ur": "دیکھیں کہ مثالیں ہمیں چیزیں پہچاننے میں کیسے مدد دیتی ہیں۔ پھر جانیں کہ روبو کیا سیکھ سکتا ہے۔"
+  },
+  "discoveryIntro": {
+    "en": "An unfamiliar object starts our story. Watch, ask questions, and explore how examples change an answer.",
+    "ur": "کہانی ایک نئی چیز سے شروع ہوتی ہے۔ دیکھیں، سوال کریں اور جانیں کہ مثالیں جواب کو کیسے بدلتی ہیں۔"
+  },
+  "activityTitle": {
+    "en": "Robo’s discovery workshop",
+    "ur": "روبو کی سیکھنے کی ورکشاپ"
+  },
+  "activityIntro": {
+    "en": "Give examples. Make a prediction. Test your idea. Improve what Robo learns.",
+    "ur": "مثالیں دیں، اپنا اندازہ بتائیں، جانچ کریں اور روبو کی مثالیں بہتر بنائیں۔"
+  },
+  "activityTeach": {
+    "en": "1 · Prepare the examples",
+    "ur": "۱ · مثالیں تیار کریں"
+  },
+  "activityPredict": {
+    "en": "2 · Predict, then test",
+    "ur": "۲ · اندازہ لگا کر جانچیں"
+  },
+  "activityInspect": {
+    "en": "3 · Investigate the answer",
+    "ur": "۳ · جواب کی وجہ تلاش کریں"
+  },
+  "activityDrag": {
+    "en": "Choose an object and its name. Drag it here, or press Add example.",
+    "ur": "چیز اور اس کا نام چنیں۔ یہاں کھینچیں یا مثال شامل کرنے کا بٹن دبائیں۔"
+  },
+  "activityAdd": {
+    "en": "Add example",
+    "ur": "مثال شامل کریں"
+  },
+  "activityExamples": {
+    "en": "Robo’s examples",
+    "ur": "روبو کی مثالیں"
+  },
+  "activityNew": {
+    "en": "Object to test",
+    "ur": "جانچنے کی چیز"
+  },
+  "activityGuess": {
+    "en": "What do you predict Robo will say?",
+    "ur": "آپ کے خیال میں روبو کیا جواب دے گا؟"
+  },
+  "activityRun": {
+    "en": "Test my prediction",
+    "ur": "میرا اندازہ جانچیں"
+  },
+  "activityUnknown": {
+    "en": "Not enough evidence",
+    "ur": "مثالیں کافی نہیں"
+  },
+  "activityResult": {
+    "en": "Robo’s computed answer",
+    "ur": "روبو کا حساب سے حاصل جواب"
+  },
+  "activityEmptyResult": {
+    "en": "Your test result will appear here.",
+    "ur": "جانچ کا نتیجہ یہاں نظر آئے گا۔"
+  },
+  "activityExplain": {
+    "en": "Robo compares the supplied measurements with its named examples. A photo is shown to help you recognise the object.",
+    "ur": "روبو دی گئی پیمائشوں کا نام والی مثالوں سے موازنہ کرتا ہے۔ تصویر آپ کی پہچان میں مدد کے لیے ہے۔"
+  },
+  "activityMatch": {
+    "en": "Your prediction matched Robo’s answer. Now check whether Robo was correct.",
+    "ur": "آپ کا اندازہ روبو کے جواب سے ملا۔ اب دیکھیں کہ روبو کا جواب درست بھی تھا یا نہیں۔"
+  },
+  "activityDifferent": {
+    "en": "Robo answered differently. Look at the examples before changing your prediction.",
+    "ur": "روبو کا جواب مختلف ہے۔ اپنا اندازہ بدلنے سے پہلے مثالیں دیکھیں۔"
+  },
+  "activityNextObject": {
+    "en": "Test another object",
+    "ur": "دوسری چیز جانچیں"
+  },
+  "activityNextMission": {
+    "en": "Next investigation",
+    "ur": "اگلی تحقیق"
+  },
+  "activityRestart": {
+    "en": "Restart this investigation",
+    "ur": "یہ تحقیق دوبارہ کریں"
+  },
+  "activityReady": {
+    "en": "Investigation complete. Continue when you are ready.",
+    "ur": "تحقیق مکمل ہو گئی۔ تیار ہوں تو آگے بڑھیں۔"
+  },
+  "activityRemove": {
+    "en": "Remove example",
+    "ur": "مثال ہٹائیں"
+  },
+  "activityBefore": {
+    "en": "Previous test",
+    "ur": "پچھلی جانچ"
+  },
+  "activityAfter": {
+    "en": "Current test",
+    "ur": "موجودہ جانچ"
+  },
+  "activityMission0": {
+    "en": "Build a useful collection",
+    "ur": "کام کی مثالیں جمع کریں"
+  },
+  "activityGoal0": {
+    "en": "Give Robo two different USB examples and one mouse. Then test a new USB and a mouse.",
+    "ur": "روبو کو دو مختلف یو ایس بی اور ایک ماؤس کی مثال دیں۔ پھر نئی یو ایس بی اور ماؤس جانچیں۔"
+  },
+  "activityMission1": {
+    "en": "Find the wrong name",
+    "ur": "غلط نام تلاش کریں"
+  },
+  "activityGoal1": {
+    "en": "One example has the wrong name. Test first, find the mistake, fix its name and test again.",
+    "ur": "ایک مثال کا نام غلط ہے۔ پہلے جانچ کریں، غلطی ڈھونڈیں، نام درست کریں اور دوبارہ جانچیں۔"
+  },
+  "activityMission2": {
+    "en": "What changes without evidence?",
+    "ur": "مثال نہ ہو تو کیا بدلتا ہے؟"
+  },
+  "activityGoal2": {
+    "en": "Test the mouse, remove its example, then test again. Restore the example and compare.",
+    "ur": "ماؤس جانچیں، اس کی مثال ہٹائیں اور پھر جانچیں۔ مثال واپس رکھ کر نتائج کا موازنہ کریں۔"
+  },
+  "activityMission3": {
+    "en": "Handle unfamiliar designs",
+    "ur": "نئی شکلیں پہچنوائیں"
+  },
+  "activityGoal3": {
+    "en": "Test all five new objects. Use the errors to improve the examples, then test the same objects again.",
+    "ur": "پانچوں نئی چیزیں جانچیں۔ غلطیوں کو دیکھ کر مثالیں بہتر کریں، پھر انہی چیزوں کو دوبارہ جانچیں۔"
+  }
+}

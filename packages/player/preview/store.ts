@@ -1,3 +1,4 @@
+// Maintains the existing module state and persistence boundary. Owner: Majid.
 import type {
   Data,
   Defect,
@@ -37,6 +38,7 @@ export interface PreviewState {
   hint: boolean;
 }
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+/** Create Preview Store at this module boundary. */
 export function createPreviewStore() {
   let state: PreviewState = {
     stage: { characters: [], objects: [], timeScale: 1 },

@@ -6,5 +6,9 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./recognizer": "./src/recognizer.ts",
+    "./everyday-ai": "./src/everyday-ai.ts"
   }
 }
