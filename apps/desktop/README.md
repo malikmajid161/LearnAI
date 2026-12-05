@@ -2,7 +2,18 @@
 
 **Owner:** Majid
 
-## Open the native desktop app
+## Run or build with Electron on Windows x64
+
+From the repository root, install dependencies with `npm ci`. Then run:
+
+```powershell
+npm run electron:start --workspace @learnai/desktop
+npm run electron:build --workspace @learnai/desktop
+```
+
+The first command builds the renderer and opens it in Electron. The second creates an unsigned installer in `apps/desktop/dist-electron/`.
+
+## Open the Tauri desktop app
 
 Double-click root `run-desktop.bat`. It opens a local release build, the extracted executable in `apps/desktop/portable/`, or an installed LearnAI app. If none exists, it prints the download/development instructions. The GitHub Windows workflow publishes both a full installer and a smaller portable executable. A portable build needs installed WebView2, but not Rust or Node.
 
