@@ -25,6 +25,8 @@ export interface PlayerViewProps {
   player: Player;
   labels: PlayerLabels;
   stage?: ReactNode;
+  captionInStage?: boolean;
+  onLanguageChange?: (language: Language) => void;
   activity?: ReactNode;
   status?: ReactNode;
   onHint?: () => void;
@@ -35,6 +37,8 @@ export function PlayerView({
   player,
   labels,
   stage,
+  captionInStage = false,
+  onLanguageChange,
   activity,
   status,
   onHint,
@@ -46,6 +50,15 @@ export function PlayerView({
     setState(player.getState());
     return off;
   }, [player]);
+  const caption = (
+    <p
+      data-role="caption"
+      dir={state.lang === "ur" ? "rtl" : "ltr"}
+      aria-live="polite"
+    >
+      {state.caption}
+    </p>
+  );
   return (
     <section
       data-role="player"
@@ -65,10 +78,9 @@ export function PlayerView({
       </div>
       <div data-role="stage" dir="ltr">
         {stage}
+        {captionInStage && caption}
       </div>
-      <p data-role="caption" aria-live="polite">
-        {state.caption}
-      </p>
+      {!captionInStage && caption}
       {status && <div data-role="narration-status">{status}</div>}
       <div data-role="activity">{activity}</div>
       {state.widgetError && (
@@ -155,7 +167,7 @@ export function PlayerView({
                 data-control="lang"
                 data-lang={lang}
                 aria-pressed={state.lang === lang}
-                onClick={() => player.setLang(lang)}
+                onClick={() => (onLanguageChange ?? player.setLang)(lang)}
               >
                 {labels[`lang.${lang}`]}
               </button>

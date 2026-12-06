@@ -40,8 +40,25 @@ export function readPage(hash: string): Page {
   if (hash === "#/lesson/1.2") return "lesson-two";
   if (hash === "#/lesson/1.1/practice") return "lesson-practice";
   if (hash === "#/chapter/1") return "chapter";
-  if (hash === "#/lesson/1.1") return "lesson";
+  if (
+    hash === "#/lesson/1.1" ||
+    (import.meta.env.DEV && hash === "#/lesson/1.1/preview")
+  )
+    return "lesson";
   if (hash === "#/chapter/1/quiz") return "quiz";
   if (hash === "#/chapter/1/activity") return "activity";
   return "home";
+}
+
+let playLessonTwoOnArrival = false;
+
+export function advanceToLessonTwo() {
+  playLessonTwoOnArrival = true;
+  window.location.hash = pageHash("lesson-two");
+}
+
+export function consumeLessonTwoAutoplay() {
+  const autoplay = playLessonTwoOnArrival;
+  playLessonTwoOnArrival = false;
+  return autoplay;
 }

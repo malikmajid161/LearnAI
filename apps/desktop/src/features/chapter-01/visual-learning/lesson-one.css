@@ -569,3 +569,230 @@
     grid-column: 1;
   }
 }
+
+/* AI introduction: bright shared surfaces, one clear task per scene. */
+.ai-introduction {
+  background: #eef5ff;
+  color: #193c53;
+}
+.ai-introduction > main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px;
+}
+.ai-intro-heading {
+  margin-bottom: 24px;
+}
+.ai-intro-heading h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 8px 0 16px;
+}
+.ai-intro-heading p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 720px;
+}
+.ai-intro-sections {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.ai-intro-sections button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #d2e1f2;
+  background: #fff;
+  color: #264761;
+  text-align: start;
+  font-size: 14px;
+  min-width: 0;
+}
+.ai-intro-sections button span {
+  color: #147e80;
+  font-weight: 700;
+}
+.ai-intro-sections button[aria-current="step"] {
+  background: #d9f0f0;
+  border-color: #53a5a5;
+  color: #124f50;
+}
+.ai-intro-player {
+  padding: 16px;
+  border: 1px solid #cbddef;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 16px #244d6810;
+}
+.ai-intro-live {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ai-intro-live .learning-room-canvas {
+  max-height: 480px;
+}
+.ai-scene-title {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #ffffffed;
+  color: #194c60;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-weight: 700;
+}
+.ai-introduction [data-role="caption"] {
+  background: #eef6ff;
+  border-radius: 16px;
+  color: #163f58;
+  padding: 24px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ai-voice-gap {
+  font-size: 14px;
+  color: #6b542c;
+  background: #fff3d8;
+  border-radius: 16px;
+  padding: 16px;
+}
+.ai-workflow {
+  background: #f3f8fd;
+  padding: 24px;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+.ai-workflow > div:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ai-workflow article {
+  background: #fff;
+  border: 1px solid #cbdfee;
+  border-top: 4px solid #178c91;
+  border-radius: 16px;
+  padding: 16px;
+}
+.ai-workflow article:nth-child(2) {
+  border-top-color: #5589de;
+}
+.ai-workflow article:nth-child(3) {
+  border-top-color: #e2a139;
+}
+.ai-workflow article span {
+  font-size: 14px;
+  color: #536e85;
+}
+.ai-workflow p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ai-workflow small {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.6;
+  color: #506a7d;
+}
+.ai-digit-experiment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  margin-top: 16px;
+  background: #e0efef;
+  border-radius: 16px;
+}
+.ai-digit-experiment svg {
+  width: 128px;
+  height: 128px;
+  border: 8px solid white;
+  border-radius: 16px;
+}
+.ai-digit-experiment > p {
+  flex-basis: 100%;
+}
+.ai-section-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+.ai-introduction button {
+  min-height: 44px;
+  border-radius: 16px;
+  padding: 8px 16px;
+}
+.ai-introduction button:disabled {
+  background: #e5ecf4;
+  color: #63788b;
+  opacity: 1;
+}
+.ai-start {
+  margin: 16px 0;
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+}
+.ai-introduction .topbar nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+@media (max-width: 800px) {
+  .ai-introduction > main {
+    padding: 16px;
+  }
+  .ai-intro-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-workflow > div:first-of-type {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-intro-cover {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  background: #eff7fb;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ai-intro-cover > img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+.ai-intro-cover > div {
+  padding: 24px;
+}
+.ai-intro-cover h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  color: #193f58;
+}
+.ai-intro-cover p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ai-intro-cover .ai-voice-gap {
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .ai-intro-cover {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ai-intro-cover > img {
+    min-height: 0;
+    height: 224px;
+  }
+}

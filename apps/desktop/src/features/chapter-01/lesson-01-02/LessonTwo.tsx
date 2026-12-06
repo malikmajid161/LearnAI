@@ -1,4 +1,6 @@
+import { HeaderAccount } from "../../access/HeaderAccount";
 // Lesson two implementation. Owner: Majid.
+import { consumeLessonTwoAutoplay } from "../../../navigation";
 import { useInterfaceLanguage } from "../../../InterfaceLanguage";
 import urduSections from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/learning.urdu.json";
 import { WhatIf } from "./visual-learning/WhatIf";
@@ -42,6 +44,9 @@ export function LessonTwo() {
     [elapsed, setElapsed] = useState(0),
     [quiz, setQuiz] = useState(false),
     [error, setError] = useState("");
+  useEffect(() => {
+    if (consumeLessonTwoAutoplay()) setPlaying(true);
+  }, []);
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent("learnai:assessment-status", { detail: quiz }),
@@ -126,6 +131,7 @@ export function LessonTwo() {
           <a href="#/chapter/1">{u("Chapter 1", "باب ۱")}</a>
           <span>{u("Lesson 1.2", "سبق ۱.۲")}</span>
         </nav>
+        <HeaderAccount />
       </header>
       <main>
         <div className="l12-heading">
