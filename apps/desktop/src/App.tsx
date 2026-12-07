@@ -1,16 +1,13 @@
 import { HeaderAccount } from "./features/access/HeaderAccount";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AIIntroduction } from "./features/chapter-01/visual-learning/AIIntroduction";
 import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
-import { LessonPractice } from "./features/chapter-01/quiz/LessonPractice";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { LessonTwo } from "./features/chapter-01/lesson-01-02/LessonTwo";
 import { BrandLogo } from "./BrandLogo";
-import { makeRuntime, type Runtime } from "./runtime";
-import type { Practice } from "./features/chapter-01/activity/practice";
-import { Explore } from "./features/chapter-01/activity/Explore";
+import { LessonOneActivity } from "./features/chapter-01/activity/LessonOneActivity";
 import { CourseHome } from "./CourseHome";
 import {
   ChapterQuiz,
@@ -25,32 +22,18 @@ import {
 } from "./features/chapter-01/quiz/preview-results";
 import { readPage, pageHash, type Page } from "./navigation";
 export function App() {
-  const { language: interfaceLanguage } = useInterfaceLanguage();
+  const { language: interfaceLanguage, setLanguage } = useInterfaceLanguage();
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [quizSummary, setQuizSummary] = useState(readPreviewResults);
   const [quizSession, setQuizSession] = useState<QuizSession | null>(null);
-  const [practice, setPractice] = useState<Practice | null>(null);
-  const [, redraw] = useState(0);
-  const runtimeRef = useRef<Runtime | null>(null);
-  useEffect(() => {
-    const runtime = makeRuntime(() => redraw((n) => n + 1));
-    runtimeRef.current = runtime;
-    redraw((n) => n + 1);
-    return () => {
-      runtime.destroy();
-      runtimeRef.current = null;
-    };
-  }, []);
   useEffect(() => {
     const change = () => {
-      runtimeRef.current?.player.pause();
       setPage(readPage(window.location.hash));
     };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
   const navigate = (next: Page) => {
-    runtimeRef.current?.player.pause();
     if (window.location.hash !== pageHash(next))
       window.location.hash = pageHash(next);
     setPage(next);
@@ -61,22 +44,10 @@ export function App() {
         : "smooth",
     });
   };
-  const runtime = runtimeRef.current;
   const lang = interfaceLanguage;
   if (page === "lesson") return <AIIntroduction />;
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;
-  if (page === "lesson-practice")
-    return (
-      <LessonPractice
-        onBack={() => navigate("lesson")}
-        onOutcomes={(events) =>
-          window.dispatchEvent(
-            new CustomEvent("learnai:quiz-outcomes", { detail: events }),
-          )
-        }
-      />
-    );
   if (page === "lesson-two") return <LessonTwo />;
   if (page === "activity")
     return (
@@ -100,7 +71,7 @@ export function App() {
               <button
                 key={value}
                 aria-pressed={lang === value}
-                onClick={() => runtime?.player.setLang(value)}
+                onClick={() => setLanguage(value)}
               >
                 {quizText(value === "en" ? "quiz.english" : "quiz.roman", lang)}
               </button>
@@ -114,23 +85,7 @@ export function App() {
           lang={interfaceLanguage}
         />
         <main>
-          {runtime ? (
-            <Explore
-              runtime={runtime}
-              initialPractice={practice}
-              onPracticeChange={setPractice}
-            />
-          ) : (
-            <p role="status">{quizText("quiz.loading", lang)}</p>
-          )}
-          <div className="quiz-actions">
-            <button onClick={() => navigate("lesson")}>
-              ← {quizText("quiz.nav.lesson", lang)}
-            </button>
-            <button className="primary" onClick={() => navigate("quiz")}>
-              {quizText("quiz.start", lang)} →
-            </button>
-          </div>
+          <LessonOneActivity />
         </main>
       </div>
     );
