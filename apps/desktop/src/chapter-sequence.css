@@ -222,7 +222,7 @@
   }
 }
 
-/* Photo cards share the outer card edge and fade into the copy background. */
+/* Photography fills its own column and follows the card corners. */
 #root
   .chapter-sequence
   :is(.chapter-intro, .chapter-quiz-card):has(> figure > img) {
@@ -251,14 +251,7 @@
   height: 100%;
   max-height: none;
   object-fit: cover;
-  mask-image: linear-gradient(to right, transparent, #000 25%);
-}
-#root
-  [dir="rtl"]
-  .chapter-sequence
-  :is(.sequence-banner, .sequence-practice-art)
-  > img {
-  mask-image: linear-gradient(to left, transparent, #000 25%);
+  object-position: center 46%;
 }
 @media (max-width: 570px) {
   #root
@@ -267,12 +260,10 @@
     > .sequence-panel-copy {
     padding: 16px;
   }
-  #root .chapter-sequence :is(.sequence-banner, .sequence-practice-art) > img,
   #root
-    [dir="rtl"]
     .chapter-sequence
-    :is(.sequence-banner, .sequence-practice-art)
-    > img {
-    mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    :is(.sequence-banner, .sequence-practice-art):has(> img) {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
   }
 }
