@@ -87,25 +87,26 @@
 #root .chapter-sequence .chapter-module-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 26px;
   margin: 0 0 18px;
   padding: 0;
   border-radius: 0;
   border: 1px solid #cbdced;
-  background: #fff;
+  background: transparent;
 }
 #root .chapter-sequence .chapter-module-tabs a {
-  min-height: 37px;
-  padding: 7px 12px;
+  min-height: 40px;
+  padding: 9px 14px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: #193c53;
   font-size: 0.9rem;
 }
-#root .chapter-sequence .chapter-module-tabs a[aria-current="page"] {
-  border-bottom: 2px solid #176e70;
-  color: #176e70;
+#root .chapter-overview .chapter-sequence .chapter-module-tabs a[aria-current="page"] {
+  background: transparent;
+  border-bottom: 3px solid #08766e;
+  color: #08766e;
 }
 #root .chapter-sequence .chapter-section-heading {
   margin: 18px 0 12px;
