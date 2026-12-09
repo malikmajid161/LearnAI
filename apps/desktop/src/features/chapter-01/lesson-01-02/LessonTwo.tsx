@@ -1,3 +1,4 @@
+import { pageHash } from "../../../navigation";
 import { HeaderAccount } from "../../access/HeaderAccount";
 // Lesson two implementation. Owner: Majid.
 import { useInterfaceLanguage } from "../../../InterfaceLanguage";
@@ -282,6 +283,20 @@ export function LessonTwo() {
             />
           </section>
         </div>
+        <section className="l12-next">
+          <div>
+            <h2>{u("Run the School Library", "اسکول کی لائبریری چلائیں")}</h2>
+            <p>
+              {u(
+                "Sort requests at the Rule Desk or the AI Desk.",
+                "درخواستیں قاعدے یا اے آئی کی میز پر رکھیں۔",
+              )}
+            </p>
+          </div>
+          <a className="l12-primary" href={pageHash("lesson-two-activity")}>
+            {u("Open library activity", "لائبریری کی سرگرمی کھولیں")}
+          </a>
+        </section>
         <WhatIf onExplore={() => setPlaying(false)} />
 
         <section className="l12-next">
