@@ -1,3 +1,4 @@
+import { CourseBack } from "../../../CourseBack";
 import introductionCover from "../../../assets/chapter-covers/chapter-01.png";
 import { HeaderAccount } from "../../access/HeaderAccount";
 // Live introductory lesson: canonical player clock, original Stage rigs, real digit model. Owner: Majid.
@@ -19,7 +20,11 @@ import {
 import { OfflineAudio } from "../../../audio";
 import { text } from "../../../runtime";
 import { ChapterNavigation } from "../ChapterNavigation";
-import { LearningWhatIf, LessonTimeline, LessonTranscript } from "./LearningLayout";
+import {
+  LearningWhatIf,
+  LessonTimeline,
+  LessonTranscript,
+} from "./LearningLayout";
 import { pageHash } from "../../../navigation";
 import content from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/introduction.json";
 import digits from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
@@ -228,6 +233,7 @@ export function AIIntroduction() {
         showCrumbs={false}
       />
       <main>
+        <CourseBack href={pageHash("chapter")} />
         <header className="ai-intro-heading">
           <p className="eyebrow">{ui("chapter")} · 1.1</p>
           <h1>{ui("title")}</h1>
@@ -352,7 +358,9 @@ export function AIIntroduction() {
             beatId={state.beatId}
             soundEnabled={runtime.audio.isEnabled()}
             onSelect={selectLine}
-            onToggleSound={() => runtime.audio.setEnabled(!runtime.audio.isEnabled())}
+            onToggleSound={() =>
+              runtime.audio.setEnabled(!runtime.audio.isEnabled())
+            }
           />
         )}
         <nav className="ai-section-actions">

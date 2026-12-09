@@ -45,19 +45,20 @@ test.each([2, 3, 4])(
   },
 );
 
-test("Lesson 2.1 defines data before showing the narrated lesson", () => {
-  window.history.replaceState(null, "", "#/lesson/2.1");
+test("Lesson 2.0 defines data and links to the existing Types of data lesson", () => {
+  window.history.replaceState(null, "", "#/lesson/2.0");
   const page = new DOMParser().parseFromString(
     renderToStaticMarkup(<ChapterTwo />),
     "text/html",
   );
   const opening = page.querySelector(".c2-lesson-opening");
-  expect(opening?.querySelector("h2")?.textContent).toBe("What is data?");
+  expect(page.querySelector("h1")?.textContent).toBe("What is data?");
   expect(opening?.querySelector("p")?.textContent).toContain(
-    "Data is information we record",
+    "That number is data",
   );
-  expect(opening?.querySelector("button")?.textContent).toBe(
-    "Start the lesson",
-  );
+  expect(opening?.querySelector("button")?.textContent).toBe("Try a question");
   expect(page.querySelector(".c2-player")).toBeNull();
+  expect(page.querySelector(".c2-data-question a")?.getAttribute("href")).toBe(
+    "#/lesson/2.1",
+  );
 });

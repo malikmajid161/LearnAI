@@ -1,3 +1,4 @@
+import { CourseBack } from "../../CourseBack";
 import { BrandLogo } from "../../BrandLogo";
 import { HeaderAccount } from "../access/HeaderAccount";
 import { ChapterSequence } from "../../ChapterSequence";
@@ -51,6 +52,15 @@ export function GuidedCourse() {
         <HeaderAccount />
       </header>
       <main>
+        {!overview && (
+          <CourseBack
+            href={
+              lesson && hash.endsWith("/practice")
+                ? `#/lesson/${lesson.id}`
+                : `#/chapter/${chapter}`
+            }
+          />
+        )}
         {!overview && (
           <header className="gl-title">
             <p>

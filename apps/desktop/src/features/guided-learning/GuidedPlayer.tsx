@@ -11,6 +11,8 @@ import { LessonStage } from "./LessonStage";
 import { captionAt } from "../chapter-02/visual-learning/media";
 import { speechPose } from "./speech-motion";
 import { directionAt } from "./direction";
+import { focusLessonArea } from "../../lesson-focus";
+import { elevenLabsNarration } from "../../elevenlabs-narration";
 
 const speechAssets = import.meta.glob(
   "../../../../../content/chapters/ch0[34]*/lesson*/audio/*/mouth-energy.json",
@@ -28,13 +30,15 @@ const displayTime = (value: number) =>
 export function GuidedPlayer({
   lesson,
   language,
+  autoPlay = false,
 }: {
   lesson: GuidedLesson;
   language: Language;
+  autoPlay?: boolean;
 }) {
   const [index, setIndex] = useState(0),
     [clock, setClock] = useState(0),
-    [playing, setPlaying] = useState(false);
+    [playing, setPlaying] = useState(autoPlay);
   const [transportRevision, setTransportRevision] = useState(0);
   const [simulationClock, setSimulationClock] = useState(0);
   const [simulationPlaying, setSimulationPlaying] = useState(true);
@@ -48,21 +52,33 @@ export function GuidedPlayer({
     }),
     [audioError, setAudioError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null),
-    lastSource = useRef("");
+    lastSource = useRef(""),
+    lessonHeading = useRef<HTMLHeadingElement>(null),
+    experimentHeading = useRef<HTMLHeadingElement>(null);
+  const tracks = lesson.sections.map((section) =>
+    elevenLabsNarration(section.id, voiceLanguage),
+  );
+  const durations = lesson.durations.map(
+    (duration, i) => tracks[i]?.duration ?? duration,
+  );
   const part = lesson.sections[index],
-    duration = lesson.durations[index];
-  const before = lesson.durations.slice(0, index).reduce((a, b) => a + b, 0),
-    total = lesson.durations.reduce((a, b) => a + b, 0);
-  const source = Object.entries(narrationAssets).find(
-    ([path]) =>
-      path.includes(`/audio/${voiceLanguage}/`) &&
-      path.endsWith(`/${part.id}.mp3`),
-  )?.[1];
-  const speech = Object.entries(speechAssets).find(
-    ([path]) =>
-      path.includes(`/audio/${voiceLanguage}/`) &&
-      path.includes(`/lesson0${lesson.chapter}_0${lesson.lesson}_`),
-  )?.[1];
+    duration = durations[index];
+  const before = durations.slice(0, index).reduce((a, b) => a + b, 0),
+    total = durations.reduce((a, b) => a + b, 0);
+  const source =
+    tracks[index]?.url ??
+    Object.entries(narrationAssets).find(
+      ([path]) =>
+        path.includes(`/audio/${voiceLanguage}/`) &&
+        path.endsWith(`/${part.id}.mp3`),
+    )?.[1];
+  const speech = tracks[index]
+    ? undefined
+    : Object.entries(speechAssets).find(
+        ([path]) =>
+          path.includes(`/audio/${voiceLanguage}/`) &&
+          path.includes(`/lesson0${lesson.chapter}_0${lesson.lesson}_`),
+      )?.[1];
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
   const calculated = calculateScene(
@@ -195,11 +211,8 @@ export function GuidedPlayer({
   const seek = (value: number) => {
     let offset = value,
       next = 0;
-    while (
-      next < lesson.durations.length - 1 &&
-      offset >= lesson.durations[next]
-    )
-      offset -= lesson.durations[next++];
+    while (next < durations.length - 1 && offset >= durations[next])
+      offset -= durations[next++];
     select(next, offset);
   };
   return (
@@ -222,9 +235,11 @@ export function GuidedPlayer({
             </button>
           ))}
         </aside>
-        <section className="gl-player">
+        <section className="gl-player course-player">
           <div className="gl-player-heading">
-            <h2>{lesson.strings[part.title][language]}</h2>
+            <h2 ref={lessonHeading} tabIndex={-1}>
+              {lesson.strings[part.title][language]}
+            </h2>
             <span dir="ltr">
               {index + 1} / {lesson.sections.length}
             </span>
@@ -268,7 +283,7 @@ export function GuidedPlayer({
             ))}
           </ol>
           <div
-            className="gl-caption"
+            className="gl-caption course-caption"
             dir={captionLanguage === "ur" ? "rtl" : "ltr"}
             lang={captionLanguage}
           >
@@ -328,8 +343,8 @@ export function GuidedPlayer({
                 {text("next")}
               </button>
             </div>
-            <div className="gl-media-settings">
-              <label>
+            <div className="gl-media-settings course-controls">
+              <label className="course-speed">
                 {text("speed")}
                 <select
                   value={speed}
@@ -406,7 +421,9 @@ export function GuidedPlayer({
         <p>{lesson.strings[part.narration][language]}</p>
       </section>
       <section className="gl-card gl-experiment">
-        <h2>{text("tryChange")}</h2>
+        <h2 ref={experimentHeading} tabIndex={-1}>
+          {text("tryChange")}
+        </h2>
         <p>{text("changeHelp")}</p>
         <button
           type="button"
@@ -416,9 +433,13 @@ export function GuidedPlayer({
               setSettings(guidedSettings(lesson.kind, index));
               setSimulationClock(0);
               setSimulationPlaying(true);
+              setPlaying(false);
+              focusLessonArea(experimentHeading.current);
+            } else {
+              focusLessonArea(lessonHeading.current);
+              if (clock < duration) setPlaying(true);
             }
             setOpen(!open);
-            setPlaying(false);
           }}
         >
           {text("tryChange")}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CourseBack } from "./CourseBack";
 import "./chapter-sequence.css";
 
 interface PracticeCard {
@@ -37,9 +38,7 @@ export function ChapterSequence({
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   return (
     <div className="chapter-sequence">
-      <a className="course-back" href="#/home">
-        {t("← Back to Home", "مرکزی صفحے پر واپس")}
-      </a>
+      <CourseBack href="#/home" />
       <section className="chapter-intro">
         <div className="sequence-panel-copy">
           <span className="eyebrow">

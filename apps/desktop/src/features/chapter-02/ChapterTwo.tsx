@@ -1,6 +1,8 @@
 import { BrandLogo } from "../../BrandLogo";
 import { HeaderAccount } from "../access/HeaderAccount";
+import { CourseBack } from "../../CourseBack";
 import { ChapterSequence } from "../../ChapterSequence";
+import { DataIntroduction, dataIntroduction } from "./DataIntroduction";
 // Chapter two implementation. Owner: Majid.
 import { useEffect, useState } from "react";
 import {
@@ -19,14 +21,16 @@ import "./chapter.css";
 import "./chapter-layout.css";
 
 const lessonIllustrations = [typesOfData, labelsAndDatasets, dataQuality];
-const dataDefinition = {
-  en: "Data is information we record so we can use it to answer a question. At a school fair, a message, a photo, a voice recording and a count of visitors are all data.",
-  ur: "ڈیٹا ایسی معلومات ہیں جو ہم کسی سوال کا جواب ڈھونڈنے کے لیے محفوظ کرتے ہیں۔ اسکول کے میلے میں ایک پیغام، تصویر، آواز کی ریکارڈنگ اور آنے والوں کی گنتی، سب ڈیٹا ہیں۔",
-};
 const lessonOpenings = [
   {
-    title: { en: "What is data?", ur: "ڈیٹا کیا ہے؟" },
-    description: dataDefinition,
+    title: {
+      en: "One fair, different kinds of data",
+      ur: "ایک میلہ، کئی طرح کا ڈیٹا",
+    },
+    description: {
+      en: "A message gives you words. A photo shows what you can see. A recording lets you hear sound. A visitor count gives you a number.",
+      ur: "پیغام میں الفاظ ہوتے ہیں۔ تصویر چیزوں کی شکل دکھاتی ہے۔ ریکارڈنگ سے آواز سنائی دیتی ہے۔ آنے والوں کی گنتی ایک عدد دیتی ہے۔",
+    },
     imageDescription: {
       en: "School fair volunteers with a poster, recorder, photo, and visitor tally.",
       ur: "اسکول کے میلے میں طلبہ کے پاس پوسٹر، ریکارڈر، تصویر اور آنے والوں کی گنتی ہے۔",
@@ -86,7 +90,8 @@ export function ChapterTwo() {
         ? "quiz"
         : "learning",
     scope = lesson?.id ?? "chapter",
-    overview = !lesson && mode !== "quiz";
+    introductory = hash === "#/lesson/2.0",
+    overview = !introductory && !lesson && mode !== "quiz";
   return (
     <div
       className={`app-shell c2-shell ${overview ? "chapter-overview c2-overview" : "ai-introduction c2-lesson-shell"}`}
@@ -100,10 +105,10 @@ export function ChapterTwo() {
           <a href="#/home">{ui("home", lang)}</a>
           <span>/</span>
           <a href="#/chapter/2">{ui("chapter", lang)}</a>
-          {lesson && (
+          {(introductory || lesson) && (
             <>
               <span>/</span>
-              <span>{lesson.id}</span>
+              <span>{introductory ? dataIntroduction.id : lesson?.id}</span>
             </>
           )}
         </nav>
@@ -111,20 +116,22 @@ export function ChapterTwo() {
         <HeaderAccount />
       </header>
       <main className={overview ? "c2-main course-main" : "c2-main"}>
-        {overview ? (
+        {introductory ? (
+          <DataIntroduction lang={lang} />
+        ) : overview ? (
           <ChapterSequence
             chapter={2}
             language={lang}
             title={ui("title", lang)}
             description={ui("overview", lang)}
             banner={<img src={typesOfData} alt="" width="1536" height="1024" />}
-            lessons={lessons.map((entry, i) => ({
+            lessons={[dataIntroduction, ...lessons].map((entry, i) => ({
               id: entry.id,
               title: entry.title[lang],
               description: entry.scenario[lang],
               art: (
                 <img
-                  src={lessonIllustrations[i]}
+                  src={lessonIllustrations[Math.max(0, i - 1)]}
                   alt=""
                   width="1536"
                   height="1024"
@@ -184,6 +191,13 @@ export function ChapterTwo() {
           />
         ) : (
           <>
+            <CourseBack
+              href={
+                lesson && mode !== "learning"
+                  ? `#/lesson/${lesson.id}`
+                  : "#/chapter/2"
+              }
+            />
             <header className="ai-intro-heading c2-route-heading">
               <span className="eyebrow">
                 {lesson?.id ?? ui("chapter", lang)}

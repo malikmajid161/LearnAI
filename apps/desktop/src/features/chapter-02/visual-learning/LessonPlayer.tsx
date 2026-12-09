@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import { type Lesson, type Language, ui } from "../content";
 import { EvidenceLab } from "./DataVisual";
 import { markSection } from "../progress/store";
+import { focusLessonArea } from "../../../lesson-focus";
+import { elevenLabsNarration } from "../../../elevenlabs-narration";
 import manifest from "../../../../../../content/chapters/ch02_data_the_fuel_of_ai/voice-manifest.json";
 const audioFiles = import.meta.glob(
   "../../../../../../content/chapters/ch02_data_the_fuel_of_ai/lesson*/audio/en/*.wav",
@@ -40,19 +42,32 @@ export function LessonPlayer({
     [open, setOpen] = useState(false),
     [error, setError] = useState("");
   const audio = useRef<HTMLAudioElement>(null),
-    finished = useRef(false);
+    finished = useRef(false),
+    playerHeading = useRef<HTMLHeadingElement>(null),
+    checkpointHeading = useRef<HTMLHeadingElement>(null),
+    experimentHeading = useRef<HTMLHeadingElement>(null);
   const section = lesson.sections[index];
+  const urduAvailable = lesson.sections.every((_, i) =>
+    elevenLabsNarration(`${lesson.id}.${i + 1}`, "ur"),
+  );
+  const voice = media.voice === "ur" && urduAvailable ? "ur" : "en";
+  const tracks = lesson.sections.map((_, i) =>
+    elevenLabsNarration(`${lesson.id}.${i + 1}`, voice),
+  );
   const durations = lesson.sections.map(
     (s, i) =>
+      tracks[i]?.duration ??
       (manifest as Record<string, number>)[`${lesson.id}.${i + 1}`] ??
       Math.max(8000, s.text.en.split(/\s+/).length * 410),
   );
   const total = durations.reduce((a, b) => a + b, 0),
     before = durations.slice(0, index).reduce((a, b) => a + b, 0),
     duration = durations[index];
-  const url = Object.entries(audioFiles).find(([p]) =>
-    p.endsWith(`/${lesson.id}.${index + 1}.wav`),
-  )?.[1];
+  const url =
+    tracks[index]?.url ??
+    Object.entries(audioFiles).find(([p]) =>
+      p.endsWith(`/${lesson.id}.${index + 1}.wav`),
+    )?.[1];
   /** Reset transient checks when navigating; seeking does not mark completion. */
   function select(i: number, offset = 0) {
     setIndex(Math.max(0, Math.min(lesson.sections.length - 1, i)));
@@ -68,6 +83,18 @@ export function LessonPlayer({
     }
   }
   /** Record a completed section only after its required understanding check. */
+  function completeSection() {
+    finished.current = true;
+    markSection(lesson.id, index);
+    if (index < lesson.sections.length - 1) {
+      select(index + 1);
+      return true;
+    }
+    setWaiting(false);
+    setPlaying(false);
+    setElapsed(duration);
+    return false;
+  }
   function end() {
     if (finished.current) return;
     if (
@@ -79,14 +106,11 @@ export function LessonPlayer({
       setWaiting(true);
       return;
     }
-    finished.current = true;
-    markSection(lesson.id, index);
-    if (index < lesson.sections.length - 1) select(index + 1);
-    else {
-      setPlaying(false);
-      setElapsed(duration);
-    }
+    completeSection();
   }
+  useEffect(() => {
+    if (waiting) focusLessonArea(checkpointHeading.current);
+  }, [waiting]);
   const endRef = useRef(end);
   useEffect(() => {
     endRef.current = end;
@@ -169,21 +193,24 @@ export function LessonPlayer({
             </button>
           ))}
         </aside>
-        <section className="c2-card c2-player">
+        <section className="c2-card c2-player course-player">
           <header>
             <span className="eyebrow">{lesson.scenario[lang]}</span>
-            <h2>{section.title[lang]}</h2>
+            <h2 ref={playerHeading} tabIndex={-1}>
+              {section.title[lang]}
+            </h2>
             <span dir="ltr">
               {index + 1} / {lesson.sections.length}
             </span>
             <button
               className="primary c2-header-play"
               onClick={() => setPlaying(!playing)}
+              disabled={waiting}
             >
               {playing ? ui("pause", lang) : ui("playExplanation", lang)}
             </button>
           </header>
-          <div className={`c2-scene c2-view-${section.view}`}>
+          <div className={`c2-scene course-stage c2-view-${section.view}`}>
             <div className="c2-flow-strip" aria-hidden="true">
               <span>{ui("evidence", lang)}</span>
               <i
@@ -203,7 +230,7 @@ export function LessonPlayer({
               duration={duration}
             />
           </div>
-          <div className="c2-player-controls">
+          <div className="c2-player-controls course-controls">
             <details className="c2-media-preferences">
               <summary>
                 {ui("captions", lang)} � {ui("voice", lang)}
@@ -227,13 +254,29 @@ export function LessonPlayer({
                   {ui("voice", lang)}
                   <select
                     data-media-control="voice"
-                    value="en"
+                    value={voice}
                     aria-describedby="c2-voice-note"
-                    onChange={() => {}}
+                    onChange={(event) => {
+                      const next = {
+                        ...media,
+                        voice:
+                          event.target.value === "ur"
+                            ? ("ur" as const)
+                            : ("en" as const),
+                      };
+                      setMedia(next);
+                      saveMediaPreferences(next);
+                      select(index);
+                    }}
                   >
                     <option value="en">{ui("englishLanguage", lang)}</option>
-                    <option value="ur" disabled>
-                      {ui("urduRecordingUnavailable", lang)}
+                    <option value="ur" disabled={!urduAvailable}>
+                      {ui(
+                        urduAvailable
+                          ? "urduLanguage"
+                          : "urduRecordingUnavailable",
+                        lang,
+                      )}
                     </option>
                   </select>
                 </label>
@@ -259,6 +302,7 @@ export function LessonPlayer({
               </button>
               <button
                 className="primary"
+                disabled={waiting}
                 aria-pressed={playing}
                 onClick={() => {
                   if (
@@ -277,7 +321,7 @@ export function LessonPlayer({
               >
                 {ui("next", lang)}
               </button>
-              <label>
+              <label className="course-speed">
                 {ui("speed", lang)}
                 <select
                   value={speed}
@@ -295,7 +339,7 @@ export function LessonPlayer({
               </button>
             </div>
           </div>
-          <div className="c2-caption">
+          <div className="c2-caption course-caption">
             <span className="eyebrow">{ui("teacher", lang)}</span>
             <p
               className="c2-spoken-caption"
@@ -321,7 +365,9 @@ export function LessonPlayer({
               aria-label={ui("understandingCheck", lang)}
             >
               <span className="eyebrow">{ui("pauseAndThink", lang)}</span>
-              <h3>{section.checkpoint.question[lang]}</h3>
+              <h3 ref={checkpointHeading} tabIndex={-1}>
+                {section.checkpoint.question[lang]}
+              </h3>
               <div className="c2-check-options">
                 {section.checkpoint.options.map((option, i) => (
                   <button
@@ -342,8 +388,12 @@ export function LessonPlayer({
                 onClick={() => {
                   setCheckShown(true);
                   if (checkAnswer === section.checkpoint!.correct) {
-                    markSection(lesson.id, index);
-                    setWaiting(false);
+                    const shouldPlay =
+                      waiting || elapsed >= duration - 60
+                        ? completeSection()
+                        : true;
+                    setPlaying(shouldPlay);
+                    focusLessonArea(playerHeading.current);
                   }
                 }}
               >
@@ -362,9 +412,11 @@ export function LessonPlayer({
           )}
           {error && <p role="alert">{error}</p>}
 
-          {elapsed >= duration && index === lesson.sections.length - 1 && (
-            <p role="status">{ui("finished", lang)}</p>
-          )}
+          {finished.current &&
+            elapsed >= duration &&
+            index === lesson.sections.length - 1 && (
+              <p role="status">{ui("finished", lang)}</p>
+            )}
           <audio
             ref={audio}
             src={url}
@@ -386,13 +438,23 @@ export function LessonPlayer({
       </div>
       <section className="c2-card">
         <span className="eyebrow">{ui("causeAndEffect", lang)}</span>
-        <h2>{ui("whatif", lang)}</h2>
+        <h2 ref={experimentHeading} tabIndex={-1}>
+          {ui("whatif", lang)}
+        </h2>
         <p>{ui("experimentInstructions", lang)}</p>
         <button
           aria-expanded={open}
           onClick={() => {
             setOpen(!open);
-            setPlaying(false);
+            if (open) {
+              focusLessonArea(
+                waiting ? checkpointHeading.current : playerHeading.current,
+              );
+              if (!waiting && !finished.current) setPlaying(true);
+            } else {
+              setPlaying(false);
+              focusLessonArea(experimentHeading.current);
+            }
           }}
         >
           {ui(open ? "close" : "try", lang)} →

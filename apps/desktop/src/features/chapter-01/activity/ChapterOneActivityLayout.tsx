@@ -1,3 +1,4 @@
+import { CourseBack } from "../../../CourseBack";
 import type { ReactNode } from "react";
 import { ChapterNavigation } from "../ChapterNavigation";
 import { BrandLogo } from "../../../BrandLogo";
@@ -52,6 +53,7 @@ export function ChapterOneActivityLayout({
         />
       )}
       <main className="chapter-one-activity-content">
+        <CourseBack href={lessonHash} />
         <header className="ai-intro-heading">
           <p className="eyebrow">
             {ur ? `سبق ${lesson} · سرگرمی` : `Lesson ${lesson} · Activity`}
@@ -60,11 +62,6 @@ export function ChapterOneActivityLayout({
           <p>{instruction}</p>
         </header>
         {children}
-        <footer>
-          <a href={lessonHash}>
-            {ur ? `سبق ${lesson} پر واپس جائیں` : `Back to Lesson ${lesson}`}
-          </a>
-        </footer>
       </main>
     </div>
   );

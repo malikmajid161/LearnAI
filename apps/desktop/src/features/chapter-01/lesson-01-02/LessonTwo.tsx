@@ -1,3 +1,4 @@
+import { CourseBack } from "../../../CourseBack";
 import { BrandLogo } from "../../../BrandLogo";
 import { HeaderAccount } from "../../access/HeaderAccount";
 import { lessonTwoPracticeHash, pageHash } from "../../../navigation";
@@ -229,9 +230,7 @@ export function LessonTwo() {
           showCrumbs={false}
         />
         <main>
-          <a href={pageHash("lesson-two")}>
-            {u("Back to lesson", "سبق پر واپس جائیں")}
-          </a>
+          <CourseBack href={pageHash("lesson-two")} />
           <LessonQuiz onBack={back} />
         </main>
       </div>
@@ -250,6 +249,7 @@ export function LessonTwo() {
         showCrumbs={false}
       />
       <main className="lesson-two-content">
+        <CourseBack href={pageHash("chapter")} />
         <header className="ai-intro-heading">
           <p className="eyebrow">{u("Chapter 1 · 1.2", "باب ۱ · ۱.۲")}</p>
           <h1>{u("AI and ordinary software", "اے آئی اور عام سافٹ ویئر")}</h1>

@@ -142,6 +142,27 @@
   border-color: #53a5a5;
   color: #124f50;
 }
+#root .c2-lesson-shell .c2-caption {
+  background: #193c53;
+  color: #f5fbff;
+}
+#root .c2-lesson-shell .c2-caption summary {
+  width: fit-content;
+  padding-block: 4px;
+  color: #a8e7df;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+#root .c2-lesson-shell .c2-caption summary:hover {
+  text-decoration: underline;
+}
+#root .c2-lesson-shell .c2-caption :is(p, .eyebrow) {
+  color: inherit;
+}
+.c2-lesson-shell :is(h2, h3)[tabindex="-1"],
+.gl-shell h2[tabindex="-1"] {
+  scroll-margin-block-start: 16px;
+}
 @media (max-width: 620px) {
   #root .c2-lesson-shell .c2-illustrated {
     grid-template-columns: minmax(0, 1fr);

@@ -1,3 +1,4 @@
+import { CourseBack } from "./CourseBack";
 import { HeaderAccount } from "./features/access/HeaderAccount";
 // Course home implementation. Owner: Majid.
 const chapterCovers = import.meta.glob("./assets/chapter-covers/*.png", {
@@ -166,9 +167,7 @@ export function CourseHome({
           </>
         ) : (
           <>
-            <button className="course-back" onClick={() => navigate("home")}>
-              ← {text("back")}
-            </button>
+            <CourseBack href="#/home" />
             <section className="chapter-intro">
               <span className="eyebrow">{text("chapter")} 1</span>
               <h1>{text("c1")}</h1>

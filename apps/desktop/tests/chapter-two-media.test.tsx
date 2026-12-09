@@ -93,13 +93,14 @@ test("switching Urdu interface keeps Roman captions, section position and Englis
     localStorage.clear();
   }
 });
-test("a learning checkpoint pauses progression and records completion after a correct explanation check", async () => {
+test("a checkpoint scrolls into view, then a correct answer resumes the next section", async () => {
   localStorage.clear();
   sessionStorage.clear();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const pause = vi
     .spyOn(HTMLMediaElement.prototype, "pause")
     .mockImplementation(() => {});
+  const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
   const host = document.createElement("div"),
     root = createRoot(host);
   try {
@@ -109,10 +110,19 @@ test("a learning checkpoint pauses progression and records completion after a co
     await act(async () =>
       (host.querySelectorAll("aside button")[1] as HTMLButtonElement).click(),
     );
+    const checkpointScroll = vi.fn(),
+      lessonScroll = vi.fn();
+    Object.assign(host.querySelector(".c2-checkpoint h3")!, {
+      scrollIntoView: checkpointScroll,
+    });
+    Object.assign(host.querySelector(".c2-player h2")!, {
+      scrollIntoView: lessonScroll,
+    });
     await act(async () =>
       host.querySelector("audio")!.dispatchEvent(new Event("ended")),
     );
     expect(host.textContent).toContain("Playback paused here");
+    expect(checkpointScroll).toHaveBeenCalledOnce();
     expect(readProgress().sections["2.1"]).toBeUndefined();
     const correct = Array.from(
       host.querySelectorAll(".c2-check-options button"),
@@ -126,12 +136,15 @@ test("a learning checkpoint pauses progression and records completion after a co
       ).click(),
     );
     expect(readProgress().sections["2.1"]).toContain(1);
-    expect(host.querySelector(".c2-checkpoint")?.textContent).toContain(
-      "The message is text",
+    expect(lessonScroll).toHaveBeenCalledOnce();
+    expect(host.querySelector("audio")?.getAttribute("src")).toContain(
+      "2.1.3.wav",
     );
+    expect(play).toHaveBeenCalled();
   } finally {
     await act(async () => root.unmount());
     pause.mockRestore();
+    play.mockRestore();
     vi.unstubAllGlobals();
     localStorage.clear();
   }

@@ -34,7 +34,7 @@ export function readPage(hash: string): Page {
   )
     return "guided-course";
   if (
-    /^#\/(?:chapter\/2(?:\/quiz)?|lesson\/2\.[123](?:\/(?:activity|quiz))?)$/.test(
+    /^#\/(?:chapter\/2(?:\/quiz)?|lesson\/2\.(?:0|[123](?:\/(?:activity|quiz))?))$/.test(
       hash,
     )
   )
