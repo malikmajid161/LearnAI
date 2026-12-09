@@ -31,7 +31,7 @@ export function CourseHome({
   const text = (id: keyof typeof strings) => strings[id][lang];
   return (
     <div
-      className={`app-shell course-shell learning-home${page === "home" ? " course-landing" : ""}`}
+      className={`app-shell course-shell learning-home${page === "home" ? " course-landing" : " chapter-overview"}`}
     >
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CourseBack } from "./CourseBack";
+import "./features/chapter-01/chapter-navigation.css";
 import "./chapter-sequence.css";
 
 interface PracticeCard {
