@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { expect, test, vi } from "vitest";
 import { InterfaceProvider } from "../src/InterfaceLanguage";
 import { LessonPractice } from "../src/features/chapter-01/quiz/LessonPractice";
-import { pageHash, readPage } from "../src/navigation";
+import { readPage } from "../src/navigation";
 import bank from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/quiz.json";
 import dictionary from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/practice-strings.json";
 import concepts from "../../../contracts/concepts.json";
@@ -39,7 +39,7 @@ test("the canonical lesson bank has twelve original bilingual items and existing
     expect(bank.questions.filter((q) => q.correctOptionId === id)).toHaveLength(
       3,
     );
-  expect(readPage(pageHash("lesson-practice"))).toBe("lesson-practice");
+  expect(readPage("#/lesson/1.1/practice")).toBe("activity");
 });
 
 test("practice permits edits, submits once, explains answers in both languages and retries the whole bank", async () => {

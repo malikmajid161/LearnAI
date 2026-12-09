@@ -3,7 +3,7 @@ export type Page =
   | "guided-course"
   | "chapter-two"
   | "lesson-two"
-  | "lesson-practice"
+  | "lesson-two-activity"
   | "home"
   | "chapter"
   | "lesson"
@@ -14,7 +14,7 @@ export function pageHash(page: Page): string {
   return {
     "guided-course": "#/chapter/3",
     "lesson-two": "#/lesson/1.2",
-    "lesson-practice": "#/lesson/1.1/practice",
+    "lesson-two-activity": "#/lesson/1.2/activity",
     "chapter-two": "#/chapter/2",
     home: "#/home",
     chapter: "#/chapter/1",
@@ -37,8 +37,9 @@ export function readPage(hash: string): Page {
     )
   )
     return "chapter-two";
+  if (hash === pageHash("lesson-two-activity")) return "lesson-two-activity";
   if (hash === "#/lesson/1.2") return "lesson-two";
-  if (hash === "#/lesson/1.1/practice") return "lesson-practice";
+  if (hash === "#/lesson/1.1/practice") return "activity";
   if (hash === "#/chapter/1") return "chapter";
   if (hash === "#/lesson/1.1") return "lesson";
   if (hash === "#/chapter/1/quiz") return "quiz";
