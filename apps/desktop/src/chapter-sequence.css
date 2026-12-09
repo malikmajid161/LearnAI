@@ -221,3 +221,58 @@
     margin-inline-start: auto;
   }
 }
+
+/* Photo cards share the outer card edge and fade into the copy background. */
+#root
+  .chapter-sequence
+  :is(.chapter-intro, .chapter-quiz-card):has(> figure > img) {
+  gap: 0;
+  padding: 0;
+}
+#root
+  .chapter-sequence
+  :is(.chapter-intro, .chapter-quiz-card):has(> figure > img)
+  > .sequence-panel-copy {
+  padding: 22px 26px;
+}
+#root
+  .chapter-sequence
+  :is(.sequence-banner, .sequence-practice-art):has(> img) {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  min-height: 170px;
+  border-radius: 0;
+}
+#root .chapter-sequence :is(.sequence-banner, .sequence-practice-art) > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, #000 25%);
+}
+#root
+  [dir="rtl"]
+  .chapter-sequence
+  :is(.sequence-banner, .sequence-practice-art)
+  > img {
+  mask-image: linear-gradient(to left, transparent, #000 25%);
+}
+@media (max-width: 570px) {
+  #root
+    .chapter-sequence
+    :is(.chapter-intro, .chapter-quiz-card):has(> figure > img)
+    > .sequence-panel-copy {
+    padding: 16px;
+  }
+  #root .chapter-sequence :is(.sequence-banner, .sequence-practice-art) > img,
+  #root
+    [dir="rtl"]
+    .chapter-sequence
+    :is(.sequence-banner, .sequence-practice-art)
+    > img {
+    mask-image: linear-gradient(to bottom, transparent, #000 28%);
+  }
+}
