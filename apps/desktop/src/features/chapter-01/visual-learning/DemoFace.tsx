@@ -3,7 +3,13 @@ export const demoFaces = [
   { skin: "#eeb787", hair: "#5a382f", eyes: 15, nose: 39, mouth: 49 },
 ] as const;
 
-type Face = (typeof demoFaces)[number];
+type Face = {
+  skin: string;
+  hair: string;
+  eyes: number;
+  nose: number;
+  mouth: number;
+};
 
 export function DemoFace({
   face,

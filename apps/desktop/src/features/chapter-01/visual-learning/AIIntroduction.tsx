@@ -19,6 +19,7 @@ import {
 import { OfflineAudio } from "../../../audio";
 import { text } from "../../../runtime";
 import { ChapterNavigation } from "../ChapterNavigation";
+import { LearningWhatIf, LessonTimeline, LessonTranscript } from "./LearningLayout";
 import { pageHash } from "../../../navigation";
 import content from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/introduction.json";
 import digits from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
@@ -188,15 +189,18 @@ export function AIIntroduction() {
   ) as PlayerLabels;
   const selected = digits.samples[sample];
   const answer = readDigit(digits.centroids, selected.pixels);
-  const select = (index: number) => {
+  const selectLine = (index: number) => {
     if (!started) {
       runtime.player.start();
       setStarted(true);
     }
+    runtime.player.seek?.(index);
+  };
+  const select = (index: number) => {
     const offset = content.sections
       .slice(0, index)
       .reduce((sum, s) => sum + s.lines.length, 0);
-    runtime.player.seek?.(offset);
+    selectLine(offset);
   };
   return (
     <div
@@ -343,6 +347,14 @@ export function AIIntroduction() {
             </section>
           )}
         </div>
+        {started && (
+          <LessonTimeline
+            beatId={state.beatId}
+            soundEnabled={runtime.audio.isEnabled()}
+            onSelect={selectLine}
+            onToggleSound={() => runtime.audio.setEnabled(!runtime.audio.isEnabled())}
+          />
+        )}
         <nav className="ai-section-actions">
           <button
             disabled={sectionIndex === 0}
@@ -357,6 +369,8 @@ export function AIIntroduction() {
             {ui("next")}
           </button>
         </nav>
+        <LearningWhatIf onOpen={() => runtime.player.pause()} />
+        <LessonTranscript lang={language} onSelect={selectLine} />
       </main>
       <footer>
         <a href="#/lesson/1.1/practice">{ui("practice")}</a>

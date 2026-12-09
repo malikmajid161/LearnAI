@@ -1,4 +1,6 @@
 // Navigation implementation. Owner: Majid.
+export const lessonTwoPracticeHash = "#/lesson/1.2/practice";
+
 export type Page =
   | "guided-course"
   | "chapter-two"
@@ -38,7 +40,8 @@ export function readPage(hash: string): Page {
   )
     return "chapter-two";
   if (hash === pageHash("lesson-two-activity")) return "lesson-two-activity";
-  if (hash === "#/lesson/1.2") return "lesson-two";
+  if (hash === pageHash("lesson-two") || hash === lessonTwoPracticeHash)
+    return "lesson-two";
   if (hash === "#/lesson/1.1/practice") return "activity";
   if (hash === "#/chapter/1") return "chapter";
   if (hash === "#/lesson/1.1") return "lesson";

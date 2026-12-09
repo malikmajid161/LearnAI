@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ChapterNavigation } from "../ChapterNavigation";
 import { BrandLogo } from "../../../BrandLogo";
 import { HeaderAccount } from "../../access/HeaderAccount";
 import {
@@ -42,6 +43,14 @@ export function ChapterOneActivityLayout({
         <InterfaceLanguageSwitch />
         <HeaderAccount />
       </header>
+      {lesson === "1.2" && (
+        <ChapterNavigation
+          active="activity"
+          lesson={lesson}
+          lang={language}
+          showCrumbs={false}
+        />
+      )}
       <main className="chapter-one-activity-content">
         <header className="ai-intro-heading">
           <p className="eyebrow">
