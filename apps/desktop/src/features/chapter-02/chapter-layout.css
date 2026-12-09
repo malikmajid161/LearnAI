@@ -1,0 +1,149 @@
+#root .app-shell.c2-shell {
+  --c2-ink: #193c53;
+  --c2-accent: #176e70;
+  --c2-border: #cbdced;
+  background: #eef5ff;
+  color: var(--c2-ink);
+}
+#root .app-shell.c2-overview {
+  background: #faf8f4;
+}
+#root .c2-shell > main {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 18px clamp(16px, 3vw, 32px) 32px;
+}
+#root .c2-shell .course-back {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 12px;
+  color: var(--c2-accent);
+}
+#root .c2-lesson-shell .c2-illustrated {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 30px);
+  min-height: 0;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #d4e7de;
+  border-radius: 18px;
+  background: #e9f4ef;
+  overflow: hidden;
+}
+.c2-illustrated > div {
+  align-self: center;
+  min-width: 0;
+}
+.c2-illustrated > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+}
+#root .c2-shell .c2-illustrated p {
+  margin: 0;
+  max-width: 54ch;
+  line-height: 1.6;
+}
+#root .c2-shell .c2-illustrated .primary {
+  margin-top: 16px;
+}
+#root .c2-shell :is(button.primary, a.primary) {
+  background: var(--c2-accent);
+  border-color: var(--c2-accent);
+  color: #fff;
+  box-shadow: none;
+}
+#root .c2-shell :is(button.primary, a.primary):hover:not(:disabled) {
+  background: #105658;
+}
+#root .c2-shell .c2-module-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--c2-border);
+  border-radius: 12px;
+  background: #fff;
+}
+#root .c2-shell .c2-module-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--c2-ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+#root .c2-shell .c2-module-tabs a:hover {
+  background: #e7f3f4;
+}
+#root .c2-shell .c2-module-tabs a[aria-current="page"] {
+  background: #d9eeee;
+  color: #124f50;
+  font-weight: 700;
+}
+#root .c2-overview .c2-lesson-row h2,
+#root .c2-lesson-opening h2 {
+  margin: 0 0 4px;
+  color: var(--c2-ink);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.25;
+}
+#root .c2-lesson-shell .c2-route-heading h1 {
+  margin-block: 4px;
+  color: var(--c2-ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+#root .c2-lesson-shell .c2-route-heading > p {
+  margin-block: 4px;
+}
+#root .c2-lesson-shell .c2-learning-layout {
+  display: block;
+}
+#root .c2-lesson-shell .c2-section-nav {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#root .c2-lesson-shell .c2-section-nav h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+}
+#root .c2-lesson-shell .c2-section-nav button {
+  align-items: center;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--c2-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--c2-ink);
+}
+#root .c2-lesson-shell .c2-section-nav button span {
+  color: var(--c2-accent);
+}
+#root .c2-lesson-shell .c2-section-nav button[aria-current="step"] {
+  background: #d9eeee;
+  border-color: #53a5a5;
+  color: #124f50;
+}
+@media (max-width: 620px) {
+  #root .c2-lesson-shell .c2-illustrated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

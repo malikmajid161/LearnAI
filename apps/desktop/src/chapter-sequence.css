@@ -1,0 +1,223 @@
+#root .chapter-sequence {
+  width: 100%;
+  color: #14213e;
+}
+#root .chapter-sequence .course-back {
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 5px 8px;
+  border: 1px solid #cbdced;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+#root .chapter-sequence :is(.chapter-intro, .chapter-quiz-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 32%);
+  align-items: center;
+  gap: 16px;
+  min-height: 190px;
+  margin-bottom: 14px;
+  padding: 22px 26px;
+  overflow: hidden;
+  border: 1px solid #cde4dc;
+  border-radius: 16px;
+  background: #e9f4ef;
+  box-shadow: none;
+}
+#root .chapter-sequence .chapter-intro h1 {
+  margin: 6px 0;
+  font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+  line-height: 1.15;
+}
+#root .chapter-sequence .chapter-intro p,
+#root .chapter-sequence .chapter-section-heading p,
+#root .chapter-sequence .chapter-quiz-card p {
+  margin: 4px 0;
+  color: #405671;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+#root .chapter-sequence .chapter-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+#root .chapter-sequence .chapter-facts li {
+  padding: 5px 9px;
+  border: 1px solid #c5dbd4;
+  border-radius: 7px;
+  background: #f4faf7;
+  font-size: 0.8rem;
+}
+#root .chapter-sequence :is(.sequence-banner, .sequence-practice-art) {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: min(100%, 300px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  color: #176e70;
+}
+.chapter-sequence :is(.sequence-banner, .sequence-practice-art) img {
+  width: 100%;
+  max-height: 154px;
+  height: auto;
+  object-fit: contain;
+}
+.chapter-sequence :is(.sequence-banner, .sequence-practice-art) .c2-scene-icon {
+  width: clamp(45px, 10vw, 105px);
+  height: auto;
+}
+.chapter-sequence .c2-scene-icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#root .chapter-sequence .chapter-navigation {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+#root .chapter-sequence .chapter-module-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid #cbdced;
+  background: #fff;
+}
+#root .chapter-sequence .chapter-module-tabs a {
+  min-height: 37px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #193c53;
+  font-size: 0.9rem;
+}
+#root .chapter-sequence .chapter-module-tabs a[aria-current="page"] {
+  border-bottom: 2px solid #176e70;
+  color: #176e70;
+}
+#root .chapter-sequence .chapter-section-heading {
+  margin: 18px 0 12px;
+}
+#root .chapter-sequence .chapter-section-heading h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+#root .chapter-sequence .chapter-lessons {
+  display: grid;
+  gap: 10px;
+}
+#root .chapter-sequence .lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #d1dee3;
+  border-radius: 12px;
+  background: #fff;
+}
+#root .chapter-sequence .lesson-symbol {
+  display: grid;
+  flex: 0 0 46px;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e1f0eb;
+  color: #176e70;
+}
+.chapter-sequence .lesson-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapter-sequence .lesson-symbol .c2-scene-icon {
+  width: 24px;
+}
+#root .chapter-sequence .lesson-number {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #e1f0eb;
+  color: #176e70;
+  font-size: 0.95rem;
+}
+.chapter-sequence .sequence-lesson-copy {
+  flex: 1;
+  min-width: 0;
+}
+#root .chapter-sequence .sequence-lesson-copy h3 {
+  margin: 2px 0;
+  font-size: 1.1rem;
+}
+#root .chapter-sequence .sequence-lesson-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+#root .chapter-sequence .sequence-lesson-copy small {
+  font-size: 0.77rem;
+  color: #48667d;
+  letter-spacing: normal;
+}
+#root .chapter-sequence .chapter-quiz-card {
+  border-color: #dfd3ed;
+  background: #f1eafa;
+}
+#root .chapter-sequence .chapter-activity-card {
+  border-color: #c0ded8;
+  background: #e3f3ee;
+}
+#root .chapter-sequence .chapter-quiz-card h3 {
+  margin: 6px 0;
+  font-size: 1.3rem;
+}
+#root .chapter-sequence a.sequence-action {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 37px;
+  padding: 6px 11px;
+  border: 1px solid #176e70;
+  border-radius: 7px;
+  background: #176e70;
+  color: #fff;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+#root .chapter-sequence a.sequence-action:hover {
+  background: #105658;
+}
+#root .chapter-sequence .chapter-quiz-card .sequence-action {
+  margin-top: 10px;
+}
+@media (max-width: 570px) {
+  #root .chapter-sequence :is(.chapter-intro, .chapter-quiz-card) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 14px;
+  }
+  #root .chapter-sequence :is(.sequence-banner, .sequence-practice-art) {
+    justify-self: center;
+  }
+  #root .chapter-sequence .lesson-card {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #root .chapter-sequence .lesson-card .sequence-action {
+    margin-inline-start: auto;
+  }
+}

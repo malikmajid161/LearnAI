@@ -1,7 +1,9 @@
+import { BrandLogo } from "../../BrandLogo";
 import { HeaderAccount } from "../access/HeaderAccount";
+import { ChapterSequence } from "../../ChapterSequence";
+import { SceneIcon } from "../chapter-02/visual-learning/SceneIcon";
 // Connects Chapter 3–4 overviews to their individual narrated lessons. Owner: Majid.
 import { useEffect, useState } from "react";
-import { BrandLogo } from "../../BrandLogo";
 import {
   InterfaceLanguageSwitch,
   useInterfaceLanguage,
@@ -30,9 +32,14 @@ export function GuidedCourse() {
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
   const lessons = guidedLessons.filter((item) => item.chapter === chapter);
+  const overview = !lesson && !hash.endsWith("/quiz");
   return (
     <div
-      className="gl-shell"
+      className={
+        overview
+          ? "gl-shell app-shell chapter-overview gl-overview"
+          : "gl-shell"
+      }
       dir={language === "ur" ? "rtl" : "ltr"}
       lang={language}
     >
@@ -44,36 +51,23 @@ export function GuidedCourse() {
         <HeaderAccount />
       </header>
       <main>
-        <nav className="gl-breadcrumb" aria-label={text("chapter")}>
-          <a href="#/home">{text("home")}</a>
-          <span aria-hidden="true">/</span>
-          <a href={`#/chapter/${chapter}`}>
-            {text("chapter")} {chapter}
-          </a>
-          {lesson && (
-            <>
-              <span aria-hidden="true">/</span>
-              <strong>
-                {text("lesson")} {lesson.id}
-              </strong>
-            </>
-          )}
-        </nav>
-        <header className="gl-title">
-          <p>
-            {text("chapter")} {chapter}
-          </p>
-          <h1>
-            {lesson
-              ? lesson.title[language]
-              : text(chapter === 3 ? "chapter3" : "chapter4")}
-          </h1>
-          <p>
-            {lesson
-              ? lesson.scenario[language]
-              : text(chapter === 3 ? "overview3" : "overview4")}
-          </p>
-        </header>
+        {!overview && (
+          <header className="gl-title">
+            <p>
+              {text("chapter")} {chapter}
+            </p>
+            <h1>
+              {lesson
+                ? lesson.title[language]
+                : text(chapter === 3 ? "chapter3" : "chapter4")}
+            </h1>
+            <p>
+              {lesson
+                ? lesson.scenario[language]
+                : text(chapter === 3 ? "overview3" : "overview4")}
+            </p>
+          </header>
+        )}
         {!lesson && hash.endsWith("/quiz") ? (
           <GuidedPractice
             key={`chapter-${chapter}`}
@@ -108,29 +102,37 @@ export function GuidedCourse() {
             </>
           )
         ) : (
-          <div className="gl-lesson-list">
-            <section className="gl-card">
-              <h2>{text("assessment")}</h2>
-              <p>{text("assessmentIntro")}</p>
-              <a className="gl-link-button" href={`#/chapter/${chapter}/quiz`}>
-                {text("start")}
-              </a>
-            </section>
-            {lessons.map((item) => (
-              <article className="gl-card" key={item.id}>
-                <span className="gl-lesson-number" dir="ltr">
-                  {item.id}
-                </span>
-                <div>
-                  <h2>{item.title[language]}</h2>
-                  <p>{item.scenario[language]}</p>
-                </div>
-                <a className="gl-link-button" href={`#/lesson/${item.id}`}>
-                  {text("open")} <span aria-hidden="true">→</span>
-                </a>
-              </article>
-            ))}
-          </div>
+          <ChapterSequence
+            chapter={chapter}
+            language={language}
+            title={text(chapter === 3 ? "chapter3" : "chapter4")}
+            description={text(chapter === 3 ? "overview3" : "overview4")}
+            banner={<SceneIcon name={chapter === 3 ? "image" : "numbers"} />}
+            lessons={lessons.map((item, index) => ({
+              id: item.id,
+              title: item.title[language],
+              description: item.scenario[language],
+              art: (
+                <SceneIcon
+                  name={
+                    index === 0 ? "image" : index === 1 ? "text" : "numbers"
+                  }
+                />
+              ),
+            }))}
+            activity={{
+              title: text("handoffTitle"),
+              description: text("handoffPending"),
+              href: `#/lesson/${chapter}.1/practice`,
+              art: <SceneIcon name="image" />,
+            }}
+            quiz={{
+              title: text("assessment"),
+              description: text("assessmentIntro"),
+              href: `#/chapter/${chapter}/quiz`,
+              art: <SceneIcon name="numbers" />,
+            }}
+          />
         )}
         {lesson && (
           <nav className="gl-footer-nav">

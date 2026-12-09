@@ -22,16 +22,18 @@ const time = (n: number) =>
 export function LessonPlayer({
   lesson,
   lang,
+  autoPlay = false,
 }: {
   lesson: Lesson;
   lang: Language;
+  autoPlay?: boolean;
 }) {
   const [media, setMedia] = useState(readMediaPreferences);
   const [checkAnswer, setCheckAnswer] = useState<number | null>(null),
     [checkShown, setCheckShown] = useState(false),
     [waiting, setWaiting] = useState(false);
   const [index, setIndex] = useState(0),
-    [playing, setPlaying] = useState(false),
+    [playing, setPlaying] = useState(autoPlay),
     [elapsed, setElapsed] = useState(0),
     [speed, setSpeed] = useState(1),
     [muted, setMuted] = useState(false),
