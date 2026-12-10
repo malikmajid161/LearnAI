@@ -1,0 +1,62 @@
+// Preview results implementation. Owner: Majid.
+/** Anonymous browser-preview summary; the Progress module owns student records. */
+export interface PreviewResult {
+  correct: number;
+  total: number;
+  at: string;
+}
+export interface PreviewSummary {
+  last: PreviewResult;
+  best: PreviewResult;
+  attempts: number;
+}
+const key = "learnai.preview.chapter-1.quiz.v2";
+/** Read Preview Results at this module boundary. */
+export function readPreviewResults(): PreviewSummary | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) ?? "null");
+    if (!value || !Number.isInteger(value.attempts) || value.attempts < 1)
+      return null;
+    for (const item of [value.last, value.best]) {
+      if (
+        !item ||
+        item.total !== 20 ||
+        !Number.isInteger(item.correct) ||
+        item.correct < 0 ||
+        item.correct > item.total ||
+        typeof item.at !== "string" ||
+        !Number.isFinite(Date.parse(item.at))
+      )
+        return null;
+    }
+    if (value.best.correct < value.last.correct) return null;
+    return value as PreviewSummary;
+  } catch {
+    return null;
+  }
+}
+/** Record Preview Result at this module boundary. */
+export function recordPreviewResult(
+  previous: PreviewSummary | null,
+  result: { correct: number; total: number },
+): PreviewSummary {
+  const last = {
+    correct: result.correct,
+    total: result.total,
+    at: new Date().toISOString(),
+  };
+  const best =
+    previous &&
+    previous.best.correct / previous.best.total >= last.correct / last.total
+      ? previous.best
+      : last;
+  return { last, best, attempts: (previous?.attempts ?? 0) + 1 };
+}
+/** Save Preview Results at this module boundary. */
+export function savePreviewResults(summary: PreviewSummary) {
+  try {
+    localStorage.setItem(key, JSON.stringify(summary));
+  } catch {
+    /* Keep the in-memory result when browser storage is unavailable. */
+  }
+}

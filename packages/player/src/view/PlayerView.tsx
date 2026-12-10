@@ -52,6 +52,7 @@ export function PlayerView({
   }, [player]);
   const caption = (
     <p
+      className="course-caption"
       data-role="caption"
       dir={state.lang === "ur" ? "rtl" : "ltr"}
       aria-live="polite"
@@ -76,7 +77,7 @@ export function PlayerView({
           />
         ))}
       </div>
-      <div data-role="stage" dir="ltr">
+      <div data-role="stage" className="course-stage" dir="ltr">
         {stage}
         {captionInStage && caption}
       </div>
@@ -100,7 +101,7 @@ export function PlayerView({
           {labels["lesson.done"]}
         </p>
       )}
-      <div data-role="controls">
+      <div data-role="controls" className="course-controls">
         <div className="transport-controls">
           <button
             type="button"
@@ -145,20 +146,21 @@ export function PlayerView({
           </button>
         </div>
         <div className="setting-controls">
-          <div className="control-group">
-            {([0.5, 1, 1.5, 2] as Speed[]).map((speed) => (
-              <button
-                type="button"
-                key={speed}
-                data-control="speed"
-                data-speed={speed}
-                aria-pressed={state.speed === speed}
-                onClick={() => player.setSpeed(speed)}
-              >
-                {labels[`speed.${speed}`]}
-              </button>
-            ))}
-          </div>
+          <label className="course-speed">
+            {state.lang === "ur" ? "رفتار" : "Speed"}
+            <select
+              value={state.speed}
+              onChange={(event) =>
+                player.setSpeed(Number(event.target.value) as Speed)
+              }
+            >
+              {([0.5, 1, 1.5, 2] as Speed[]).map((speed) => (
+                <option value={speed} key={speed}>
+                  {labels[`speed.${speed}`]}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="control-group">
             {(["en", "ur"] as Language[]).map((lang) => (
               <button
