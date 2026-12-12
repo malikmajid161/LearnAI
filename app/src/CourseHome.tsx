@@ -13,7 +13,7 @@ import type { PreviewSummary } from "../../chapters/ch01_what_is_ai/ui/quiz/prev
 import { ChapterNavigation } from "../../chapters/ch01_what_is_ai/ui/ChapterNavigation";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import strings from "./shell-strings.json";
-import type { Page } from "./navigation";
+import { pageHash, type Page } from "./navigation";
 
 /** Course Home at this module boundary. */
 export function CourseHome({
@@ -103,6 +103,9 @@ export function CourseHome({
             <p className="home-landing-footer">{text("home_footer")}</p>
             <section aria-labelledby="chapters-title">
               <h2 id="chapters-title">{text("chapters")}</h2>
+              <a className="primary" href={pageHash("model-lab")}>
+                {lang === "ur" ? "اے آئی ماڈلز کا موازنہ" : "Compare AI models"}
+              </a>
               <div className="chapter-grid">
                 {Array.from({ length: 10 }, (_, i) => (
                   <article

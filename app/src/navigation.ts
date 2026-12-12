@@ -2,6 +2,7 @@
 export const lessonTwoPracticeHash = "#/lesson/1.2/practice";
 
 export type Page =
+  | "model-lab"
   | "guided-course"
   | "chapter-two"
   | "lesson-two"
@@ -14,6 +15,7 @@ export type Page =
 /** Page Hash at this module boundary. */
 export function pageHash(page: Page): string {
   return {
+    "model-lab": "#/model-lab",
     "guided-course": "#/chapter/3",
     "lesson-two": "#/lesson/1.2",
     "lesson-two-activity": "#/lesson/1.2/activity",
@@ -27,6 +29,7 @@ export function pageHash(page: Page): string {
 }
 /** Read Page at this module boundary. */
 export function readPage(hash: string): Page {
+  if (hash === pageHash("model-lab")) return "model-lab";
   if (
     /^#\/(?:chapter\/[34](?:\/quiz)?|lesson\/[34]\.[123](?:\/practice)?)$/.test(
       hash,

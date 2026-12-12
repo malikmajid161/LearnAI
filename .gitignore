@@ -15,3 +15,5 @@ playwright-report/
 .ruff_cache/
 .pytest_cache/
 dist-electron/
+/LearnAI.exe
+/LearnAI.exe.blockmap

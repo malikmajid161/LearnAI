@@ -5,6 +5,7 @@ import strings from "./shell-strings.json";
 import { useEffect, useState } from "react";
 import { AIIntroduction } from "../../chapters/ch01_what_is_ai/ui/visual-learning/AIIntroduction";
 import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
+import { ModelLab } from "./features/guided-learning/ModelLab";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "../../chapters/ch02_data_the_fuel_of_ai/ui/ChapterTwo";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
@@ -46,6 +47,7 @@ export function App() {
     });
   };
   const lang = interfaceLanguage;
+  if (page === "model-lab") return <ModelLab />;
   if (page === "lesson") return <AIIntroduction />;
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;
