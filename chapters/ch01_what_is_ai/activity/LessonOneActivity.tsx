@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChapterOneActivityLayout } from "./ChapterOneActivityLayout";
+import { ObjectLab } from "./ObjectLab";
 import { useInterfaceLanguage } from "../../../app/src/InterfaceLanguage";
 import { pageHash } from "../../../app/src/navigation";
 import { compareDemoFace, demoFaces } from "../ui/visual-learning/DemoFace";
@@ -140,6 +141,7 @@ export function LessonOneActivity() {
       title={t("title")}
       instruction={t("instruction")}
     >
+      <ObjectLab />
       <div className="ai-intro-player course-player chapter-one-activity-player lesson-one-lab-grid">
         <div className="lesson-one-lab-scene">
           <div className="lesson-one-lab-device">

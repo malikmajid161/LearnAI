@@ -215,7 +215,14 @@ export function ChapterTwo() {
                 }}
               />
             ) : lesson && mode === "activity" ? (
-              <Activity key={lesson.id} lesson={index + 1} lang={lang} />
+              <>
+                <p className="course-experiment-prompt">
+                  {lang === "ur"
+                    ? "ایک وقت میں ڈیٹا کی صرف ایک چیز بدلیں۔ پھر بتائیں کہ اس تبدیلی سے نمونے یا نتیجے پر کیا اثر پڑا۔"
+                    : "Change one thing in the dataset. Explain what changed in the sample or result before you change anything else."}
+                </p>
+                <Activity key={lesson.id} lesson={index + 1} lang={lang} />
+              </>
             ) : (
               lesson && (
                 <>

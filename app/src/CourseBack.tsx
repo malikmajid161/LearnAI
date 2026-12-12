@@ -11,6 +11,7 @@ export function CourseBack({ href }: { href: string }) {
       aria-label={ur ? "واپس جائیں" : "Go back"}
     >
       <span aria-hidden="true">{ur ? "→" : "←"}</span>
+      <span>{ur ? "واپس" : "Back"}</span>
     </a>
   );
 }

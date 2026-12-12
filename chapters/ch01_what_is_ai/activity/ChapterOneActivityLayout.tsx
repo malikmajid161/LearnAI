@@ -19,7 +19,7 @@ export function ChapterOneActivityLayout({
 }) {
   const { language } = useInterfaceLanguage();
   const ur = language === "ur";
-  const lessonHash = pageHash(lesson === "1.1" ? "lesson" : "lesson-two");
+  const lessonHash = pageHash(lesson === "1.1" ? "chapter" : "lesson-two");
 
   return (
     <div

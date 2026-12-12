@@ -510,6 +510,19 @@ export function GuidedPlayer({
             )}
           </div>
         )}
+        <p className="gl-caption-note">
+          {lesson.chapter === 3
+            ? language === "ur"
+              ? "ایک ترتیب بدلیں اور دیکھیں کہ نتائج کیسے بدلتے ہیں۔"
+              : "Change one setting and compare the predictions or groups. Keep the other settings fixed so you can explain the difference."
+            : calculated.matrix && language === "ur"
+              ? "ہر قطار اصل لیبل اور ہر کالم پیش گوئی کا لیبل ہے۔ قطار اور کالم مختلف ہوں تو وہ غلط پیش گوئی ہے۔"
+              : calculated.matrix
+                ? "Rows show the actual label and columns show the prediction. Off-diagonal counts are mistakes. Compare them before and after changing a setting."
+                : language === "ur"
+                  ? "ترتیب بدلنے کے بعد تربیتی اور ٹیسٹ نتائج کا موازنہ کریں۔"
+                  : "Compare training and test results after changing a model setting. A model can fit the training examples and still perform poorly on unseen data."}
+        </p>
         <dl className="gl-metrics">
           {calculated.metrics.map((metric, i) => (
             <div key={`${metric.key}-${i}`}>
