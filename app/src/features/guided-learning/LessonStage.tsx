@@ -24,6 +24,7 @@ export function LessonStage({
   experiment = false,
   mouth = "rest",
   duration = 10000,
+  boardOnly = false,
 }: {
   state: CalculatedScene;
   kind: string;
@@ -35,6 +36,7 @@ export function LessonStage({
   experiment?: boolean;
   mouth?: MouthPose;
   duration?: number;
+  boardOnly?: boolean;
 }) {
   const text = (key: string) =>
     guideText(key as Parameters<typeof guideText>[0], language);
@@ -57,8 +59,8 @@ export function LessonStage({
           : "ball";
   return (
     <svg
-      className="guided-stage course-stage"
-      viewBox="0 0 1000 600"
+      className={boardOnly ? "guided-stage-board" : "guided-stage course-stage"}
+      viewBox={boardOnly ? "160 25 750 445" : "0 0 1000 600"}
       role="img"
       aria-label={text("learningObjects")}
     >
@@ -98,33 +100,37 @@ export function LessonStage({
       ) : (
         <GardenScene {...props} />
       )}
-      <rect x="121" y="473" width="48" height="8" rx="4" fill="#9c829f" />
-      <path d="M128 481V535M163 481V535" stroke="#927e9d" strokeWidth="5" />
-      <GuidedCharacter
-        actor={presenter.actor}
-        clock={clock}
-        speaking={speaking}
-        mouth={mouth}
-      />
-      <LearningObject
-        kind={propKind}
-        x={presenter.prop.x}
-        y={presenter.prop.y}
-        size={24}
-      />
-      <GuidedCharacter
-        actor={assistantAt(Math.min(9900, direction.motionClock))}
-        clock={clock}
-        speaking={false}
-      />
-      <g fill="#291b3e" fontSize="17" textAnchor="middle">
-        <text x="80" y="580">
-          {text("teacher")}
-        </text>
-        <text x="920" y="580">
-          {text("robot")}
-        </text>
-      </g>
+      {!boardOnly && (
+        <>
+          <rect x="121" y="473" width="48" height="8" rx="4" fill="#9c829f" />
+          <path d="M128 481V535M163 481V535" stroke="#927e9d" strokeWidth="5" />
+          <GuidedCharacter
+            actor={presenter.actor}
+            clock={clock}
+            speaking={speaking}
+            mouth={mouth}
+          />
+          <LearningObject
+            kind={propKind}
+            x={presenter.prop.x}
+            y={presenter.prop.y}
+            size={24}
+          />
+          <GuidedCharacter
+            actor={assistantAt(Math.min(9900, direction.motionClock))}
+            clock={clock}
+            speaking={false}
+          />
+          <g fill="#291b3e" fontSize="17" textAnchor="middle">
+            <text x="80" y="580">
+              {text("teacher")}
+            </text>
+            <text x="920" y="580">
+              {text("robot")}
+            </text>
+          </g>
+        </>
+      )}
       <rect x="240" y="494" width="580" height="52" rx="16" fill="#f6f3fb" />
       {state.metrics.slice(0, 2).map((metric, i) => (
         <text

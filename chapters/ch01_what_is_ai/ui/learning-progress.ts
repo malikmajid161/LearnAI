@@ -1,6 +1,6 @@
 import { readAccessSession, type AccessSession } from "../../../app/src/features/access/preview-access";
 
-const lessons = ["1.1", "1.2"] as const;
+const lessons = ["1.1", "1.2", "1.3"] as const;
 const completedInMemory = new Set<string>();
 
 function completionKey(lesson: (typeof lessons)[number], session: AccessSession | null) {
@@ -14,11 +14,14 @@ function completionKey(lesson: (typeof lessons)[number], session: AccessSession 
 
 export function markChapterOneLessonComplete(lesson: (typeof lessons)[number]) {
   const key = completionKey(lesson, readAccessSession());
-  completedInMemory.add(key);
   try {
     localStorage.setItem(key, "complete");
+    completedInMemory.add(key);
+    return true;
   } catch {
-    // Keep completion available in the current app session.
+    // Existing lessons keep their session fallback; new lessons can report failed saves.
+    if (lesson !== "1.3") completedInMemory.add(key);
+    return false;
   }
 }
 

@@ -1,3 +1,5 @@
+import { LectureHeading } from "../../../app/src/features/narrated-learning/LectureHeading";
+import { LectureFooter } from "../../../app/src/features/narrated-learning/LectureFooter";
 import { useRef, useState, type CSSProperties } from "react";
 import { CourseBack } from "../../../app/src/CourseBack";
 import introduction from "../lesson02_00_what_is_data/learning.json";
@@ -5,6 +7,7 @@ import { ConceptArt } from "../../../app/src/ConceptArt";
 import { markSection } from "./progress/store";
 import { DataWalkthrough } from "./visual-learning/DataWalkthrough";
 import "./data-introduction.css";
+import { DataIntroductionStory } from "./visual-learning/DataIntroductionStory";
 
 export { introduction as dataIntroduction };
 
@@ -13,6 +16,11 @@ const testCount = 10;
 const chartMaximum = Math.max(...practiceCounts, testCount);
 
 export function DataIntroduction({ lang }: { lang: "en" | "ur" }) {
+  const t=(en:string,ur:string)=>lang==="ur"?ur:en;
+  return <div className="c2-updated-introduction"><LectureHeading lesson="2.0" title={introduction.title[lang]} description={t("Watch an observation become a record, then follow a model's guess.","مشاہدے کو ریکارڈ بنتے دیکھیں، پھر ماڈل کا اندازہ سمجھیں۔")}/><DataIntroductionStory/><LectureFooter lesson="2.0"/></div>;
+}
+
+export function DataIntroductionActivity({ lang }: { lang: "en" | "ur" }) {
   const t = (en: string, ur: string) => (lang === "ur" ? ur : en);
   const numberFormat = new Intl.NumberFormat(lang);
   const number = (value: number) => numberFormat.format(value);
@@ -55,16 +63,8 @@ export function DataIntroduction({ lang }: { lang: "en" | "ur" }) {
   return (
     <div className="c2-data-lab">
       <CourseBack href="#/chapter/2" />
-      <header className="ai-intro-heading c2-route-heading c2-data-lab-heading">
-        <span className="eyebrow">2.0</span>
-        <h1>{introduction.title[lang]}</h1>
-        <p>
-          {t(
-            "Run a school fair simulation. Count the visitors and see how a model uses your counts to predict the next group.",
-            "اسکول کے میلے کی ایک فرضی سرگرمی آزمائیں۔ آنے والوں کو گنیں اور دیکھیں کہ ماڈل اگلے گروہ میں آنے والوں کی تعداد کا اندازہ کیسے لگاتا ہے۔",
-          )}
-        </p>
-      </header>
+      <LectureHeading lesson="2.0" phase="activity" title={introduction.title[lang]} description={t("Count the visitors, record the evidence and check the next prediction.","آنے والے گنیں، مشاہدے درج کریں اور اگلا اندازہ جانچیں۔")}/>
+
 
       <DataWalkthrough lang={lang} audio={walkthroughAudio} activity={activityHeading} />
       <div className="c2-data-workspace">

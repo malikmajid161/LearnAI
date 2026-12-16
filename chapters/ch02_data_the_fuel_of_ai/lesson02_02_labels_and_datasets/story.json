@@ -1,0 +1,129 @@
+{
+  "id": "2.2",
+  "title": {
+    "en": "Labels and datasets",
+    "ur": "لیبل اور ڈیٹا سیٹ"
+  },
+  "scenes": [
+    {
+      "id": "recycling",
+      "speaker": "sana",
+      "visual": "recycling",
+      "chapter": 0,
+      "text": {
+        "en": "At our school fair, bottles and cans must go into different recycling bins. How can we show a computer what each one looks like?",
+        "ur": "ہمارے اسکول کے میلے میں بوتلیں اور کین الگ ڈبوں میں ڈالنے ہیں۔ کمپیوٹر کو کیسے دکھائیں کہ ہر چیز کیسی ہوتی ہے؟"
+      }
+    },
+    {
+      "id": "examples",
+      "speaker": "robo",
+      "visual": "containers",
+      "chapter": 0,
+      "text": {
+        "en": "Start with examples we have checked. Here are drawings of two bottles and two cans. This organised collection is our dataset. One drawing is one example.",
+        "ur": "ایسی مثالوں سے شروع کرو جنہیں ہم نے جانچا ہو۔ یہاں دو بوتلوں اور دو کین کی تصویریں ہیں۔ یہ ترتیب دیا ہوا مجموعہ ہمارا ڈیٹا سیٹ ہے۔ ایک تصویر ایک مثال ہے۔"
+      }
+    },
+    {
+      "id": "row",
+      "speaker": "sana",
+      "visual": "row",
+      "chapter": 1,
+      "text": {
+        "en": "We put one example in each row. This row describes one bottle. Its short code helps us find it again.",
+        "ur": "ہم ہر قطار میں ایک مثال رکھتے ہیں۔ یہ قطار ایک بوتل بتاتی ہے۔ اس کا چھوٹا کوڈ اسے دوبارہ ڈھونڈنے میں مدد دیتا ہے۔"
+      }
+    },
+    {
+      "id": "features",
+      "speaker": "robo",
+      "visual": "features",
+      "chapter": 1,
+      "text": {
+        "en": "For this simple drawing model, we measure width and height. These measurements are features: information about the example. The row code is only an identifier. It does not tell us the shape.",
+        "ur": "اس سادہ تصویری ماڈل میں ہم چوڑائی اور اونچائی ناپتے ہیں۔ یہ پیمائشیں خصوصیات ہیں، یعنی مثال کے بارے میں معلومات۔ قطار کا کوڈ صرف شناخت ہے۔ وہ شکل نہیں بتاتا۔"
+      }
+    },
+    {
+      "id": "label",
+      "speaker": "sana",
+      "visual": "label",
+      "chapter": 2,
+      "text": {
+        "en": "And bottle is the answer we want the model to learn. That answer is the label. The measurements describe the example; the label names its group.",
+        "ur": "اور بوتل وہ جواب ہے جو ہم ماڈل کو سکھانا چاہتے ہیں۔ یہ جواب لیبل ہے۔ پیمائشیں مثال بیان کرتی ہیں اور لیبل اس کا گروہ بتاتا ہے۔"
+      }
+    },
+    {
+      "id": "purpose",
+      "speaker": "robo",
+      "visual": "purpose",
+      "chapter": 2,
+      "text": {
+        "en": "A label depends on the job. For sorting containers, the label might be bottle or can. For checking recycling rules, the same item might be labelled recyclable. Decide the task before naming the answers.",
+        "ur": "لیبل کام کے مطابق ہوتا ہے۔ ڈبے الگ کرنے میں لیبل بوتل یا کین ہو سکتا ہے۔ ری سائیکلنگ کی جانچ میں اسی چیز کا لیبل قابل بازیافت ہو سکتا ہے۔ جواب کا نام دینے سے پہلے کام طے کرو۔"
+      }
+    },
+    {
+      "id": "new-container",
+      "speaker": "sana",
+      "visual": "new-container",
+      "chapter": 3,
+      "text": {
+        "en": "Here is a new drawing. We know its width and height, but we hide its answer. How does our tiny model make a guess?",
+        "ur": "یہ نئی تصویر ہے۔ چوڑائی اور اونچائی معلوم ہیں، مگر ہم جواب چھپا دیتے ہیں۔ ہمارا چھوٹا ماڈل اندازہ کیسے لگاتا ہے؟"
+      }
+    },
+    {
+      "id": "nearest",
+      "speaker": "robo",
+      "visual": "nearest",
+      "chapter": 3,
+      "text": {
+        "en": "It compares those two measurements with the teaching examples. Our model finds the nearest example and uses that example's label. The highlighted row is chosen by the calculation, not by the animation.",
+        "ur": "وہ ان دو پیمائشوں کو سکھانے کی مثالوں سے ملاتا ہے۔ ہمارا ماڈل قریب ترین مثال کا لیبل لیتا ہے۔ نمایاں قطار حساب سے چنی جاتی ہے، اینیمیشن سے نہیں۔"
+      }
+    },
+    {
+      "id": "wrong-label",
+      "speaker": "sana",
+      "visual": "wrong-label",
+      "chapter": 4,
+      "text": {
+        "en": "What if I accidentally name a bottle as a can? The picture and its measurements have not changed, but the teaching answer is now wrong.",
+        "ur": "اگر میں غلطی سے بوتل کو کین کہہ دوں تو؟ تصویر اور پیمائشیں نہیں بدلیں، مگر سکھانے والا جواب غلط ہو گاا ہے۔"
+      }
+    },
+    {
+      "id": "wrong-result",
+      "speaker": "robo",
+      "visual": "wrong-result",
+      "chapter": 4,
+      "text": {
+        "en": "Watch the same new drawing again. A wrong label on its nearest example can change the model's answer. More rows do not fix a wrong name automatically. Check the labels against the actual items.",
+        "ur": "وہی نئی تصویر دوبارہ دیکھو۔ قریب ترین مثال کا غلط لیبل ماڈل کا جواب بدل سکتا ہے۔ زیادہ قطاریں خود بخود غلط نام درست نہیں کرتیں۔ لیبل اصل چیزوں سے ملا کر جانچو۔"
+      }
+    },
+    {
+      "id": "repair",
+      "speaker": "sana",
+      "visual": "repair",
+      "chapter": 5,
+      "text": {
+        "en": "I will correct the name, keep one row per example and check the measurements. I will also test a new example, rather than only repeat the teaching rows.",
+        "ur": "میں نام درست کروں گا، ہر مثال کی ایک قطار رکھوں گا اور پیمائشیں جانچوں گا۔ صرف سکھانے کی قطاریں دہرانے کے بجائے نئی مثال بھی آزماؤں گا۔"
+      }
+    },
+    {
+      "id": "bridge",
+      "speaker": "robo",
+      "visual": "dataset-recap",
+      "chapter": 5,
+      "text": {
+        "en": "That is the useful chain: examples form a dataset; features describe each example; labels give the answers for a task. The quality of this information matters. Let us investigate that in the school garden.",
+        "ur": "یہ مفید ترتیب ہے: مثالیں ڈیٹا سیٹ بناتی ہیں، خصوصیات ہر مثال کو بیان کرتی ہیں اور لیبل کام کا جواب دیتے ہیں۔ ان معلومات کا معیار اہم ہے۔ آؤ اسکول کے باغ میں اسے جانچیں۔"
+      }
+    }
+  ]
+}

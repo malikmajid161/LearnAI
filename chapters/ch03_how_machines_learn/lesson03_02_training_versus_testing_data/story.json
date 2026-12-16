@@ -1,0 +1,119 @@
+{
+  "id": "3.2",
+  "chapters": [
+    {
+      "en": "Keep some examples unseen",
+      "ur": "کچھ مثالیں الگ رکھیں"
+    },
+    {
+      "en": "Two roles, no overlap",
+      "ur": "دو کام، کوئی مشترک مثال نہیں"
+    },
+    {
+      "en": "Make a repeatable split",
+      "ur": "دوبارہ ویسی تقسیم"
+    },
+    {
+      "en": "Use the training tray only",
+      "ur": "صرف تربیتی ٹرے لیں"
+    },
+    {
+      "en": "Open the test tray",
+      "ur": "جانچ کی ٹرے کھولیں"
+    },
+    {
+      "en": "Working beyond familiar examples",
+      "ur": "دیکھی ہوئی مثالوں سے آگے"
+    },
+    {
+      "en": "Do not use the test to tune",
+      "ur": "جانچ سے ترتیبات نہ بنائیں"
+    },
+    {
+      "en": "Describe a fair workflow",
+      "ur": "مناسب مراحل بتائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "3.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "split",
+      "text": {
+        "en": "The store wants to check a new delivery. Showing Robo every answer first would make that check less useful. Divide the recorded balls before training. One tray builds the model. Another stays out of training and checks the model later. Both have known reference answers, but those answers have different jobs.",
+        "ur": "دکان نئی کھیپ کی جانچ چاہتی ہے۔ پہلے ہر جواب روبو کو دکھا دینے سے جانچ کم مفید ہوگی۔ تربیت سے پہلے ریکارڈ بانٹیں۔ ایک ٹرے ماڈل بنائے گی۔ دوسری تربیت سے باہر رہ کر بعد میں جانچے گی۔ دونوں کے معلوم جواب ہیں، مگر کام الگ ہیں۔"
+      }
+    },
+    {
+      "id": "3.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "split",
+      "text": {
+        "en": "The left tray contains teaching records. The separate tray contains test records. Every ball keeps its record number, so we can check that the same record is not in both trays. Teaching names help build the model. Test reference names are kept for checking its predictions afterwards. Moving a record to another tray changes its job, not the physical ball.",
+        "ur": "بائیں ٹرے میں سکھانے کے ریکارڈ ہیں۔ الگ ٹرے میں جانچ کے ریکارڈ ہیں۔ ہر گیند کا ریکارڈ نمبر ہے تاکہ دیکھیں ایک ریکارڈ دونوں ٹرے میں نہ ہو۔ سکھانے کے نام ماڈل بنانے میں مدد دیتے ہیں۔ جانچ کے اصل نام بعد میں اندازہ ملانے کے لیے ہیں۔ ریکارڈ کی ٹرے بدلنے سے اس کا کام بدلتا ہے، اصل گیند نہیں۔"
+      }
+    },
+    {
+      "id": "3.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "split",
+      "text": {
+        "en": "A split is the division into these sets. Change the training share and inspect both counts. A saved seed makes the shuffle repeatable: identical settings produce the same membership. The seed is not an answer key. A repeatable split may still be unrepresentative if the original examples miss important designs.",
+        "ur": "سپلٹ مثالوں کی ان حصوں میں تقسیم ہے۔ تربیتی حصہ بدل کر دونوں تعدادیں دیکھیں۔ محفوظ سیڈ شفل کو دوبارہ ویسا بناتا ہے۔ ایک ترتیب پر ممبر ایک رہتے ہیں۔ سیڈ جواب نہیں۔ اصل مثالوں میں اہم شکلیں نہ ہوں تو ایک جیسی تقسیم بھی نمائندہ نہیں ہوگی۔"
+      }
+    },
+    {
+      "id": "3.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "split",
+      "text": {
+        "en": "For this check, Robo uses a nearest-example classifier. Classifier means a method that chooses a group. It compares the new ball measurements with the teaching cards and uses the name on the most similar card. The reserved test names are not searched. Watch one test ball move out for a prediction, then compare that prediction with its separate checked answer.",
+        "ur": "اس جانچ میں روبو قریب مثال کا گروپ چننے والا طریقہ استعمال کرتا ہے۔ کلاسیفائر ایسا طریقہ ہے جو گروپ بتاتا ہے۔ نئی گیند کی پیمائش سکھانے والے کارڈ سے ملتی ہے اور سب سے ملتے کارڈ کا نام لیا جاتا ہے۔ الگ جانچ کے نام تلاش میں شامل نہیں۔ جانچ کی ایک گیند نکلتے دیکھیں، پھر اندازہ الگ جانچے جواب سے ملائیں۔"
+      }
+    },
+    {
+      "id": "3.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "split",
+      "text": {
+        "en": "Follow the highlighted record number from the reserved tray. Robo makes a prediction without using that record's checked name. Only afterwards do we compare the two answers. Matching answers count as correct; different answers count as errors. The totals come from all the actual comparisons in this split. Replaying the moving ball does not create another test record.",
+        "ur": "الگ ٹرے کے روشن ریکارڈ نمبر کو دیکھیں۔ روبو اس ریکارڈ کا جانچا نام لیے بغیر اندازہ بناتا ہے۔ اس کے بعد دونوں جواب ملتے ہیں۔ ملتے جواب درست اور مختلف جواب غلط گنے جاتے ہیں۔ کل نمبر اس تقسیم کے اصل موازنوں سے آتے ہیں۔ گیند کی حرکت دہرانے سے نیا جانچ ریکارڈ نہیں بنتا۔"
+      }
+    },
+    {
+      "id": "3.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "split",
+      "text": {
+        "en": "Generalization means applying the learned pattern beyond its training examples. Separate test results provide evidence, but their meaning depends on what the test contains. If all examples have nearly identical designs, an unusual new design may still fail. Coverage and data quality from Chapter 2 remain important.",
+        "ur": "جنرلائزیشن سیکھے ہوئے انداز کو تربیت سے الگ مثالوں پر استعمال کرنا ہے۔ الگ جانچ ثبوت دیتی ہے، مگر اس میں کیا ہے یہ بھی اہم ہے۔ تمام شکلیں تقریباً ایک ہوں تو انوکھی نئی شکل پھر بھی مشکل ہوگی۔ باب ۲ کا معیار اور نمائندگی اہم رہتے ہیں۔"
+      }
+    },
+    {
+      "id": "3.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "split",
+      "text": {
+        "en": "Repeatedly choosing settings from test answers starts using that set for model selection. It is no longer an untouched final check. Later we will introduce validation data for choosing settings and keep another final test. Here, change the split to understand membership rather than hunt for an impressive percentage.",
+        "ur": "ٹیسٹ کے جواب سے بار بار ترتیبات چننے پر وہ حصہ انتخاب میں استعمال ہونے لگتا ہے۔ پھر وہ محفوظ آخری جانچ نہیں۔ آگے ترتیب چننے کے لیے ویلیڈیشن اور الگ آخری ٹیسٹ رکھیں گے۔ یہاں تقسیم سمجھنے کو بدلیں، صرف اچھی شرح ڈھونڈنے کے لیے نہیں۔"
+      }
+    },
+    {
+      "id": "3.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "split",
+      "text": {
+        "en": "Reserve examples, build the model from training records, predict the test records, then compare with their references. Retain record IDs so overlap can be checked. In the practical quiz, find a record that leaked into both jobs. Next we will remove answer labels and look for groups instead.",
+        "ur": "مثالیں الگ رکھیں، تربیتی ریکارڈ سے ماڈل بنائیں، ٹیسٹ کے جواب نکالیں، پھر اصل سے ملائیں۔ شناختی نمبر رکھیں تاکہ مشترک ریکارڈ پکڑیں۔ عملی کوئز میں دونوں حصوں میں آئی مثال ڈھونڈیں۔ آگے جوابوں کے نام ہٹا کر گروپ تلاش کریں گے۔"
+      }
+    }
+  ]
+}

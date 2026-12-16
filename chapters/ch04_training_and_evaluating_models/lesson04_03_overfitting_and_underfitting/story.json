@@ -1,0 +1,119 @@
+{
+  "id": "4.3",
+  "chapters": [
+    {
+      "en": "A pattern and irregular readings",
+      "ur": "انداز اور پیمائش کا فرق"
+    },
+    {
+      "en": "Three separate roles",
+      "ur": "تین الگ کام"
+    },
+    {
+      "en": "Predict from nearby readings",
+      "ur": "قریب پیمائش سے جواب"
+    },
+    {
+      "en": "Following training details too closely",
+      "ur": "تربیتی فرق کے بہت پیچھے"
+    },
+    {
+      "en": "Missing the useful relationship",
+      "ur": "مفید تعلق رہ جانا"
+    },
+    {
+      "en": "Measure the error",
+      "ur": "غلطی ناپیں"
+    },
+    {
+      "en": "Choose, then open the final test",
+      "ur": "چنیں، پھر آخری ٹیسٹ کھولیں"
+    },
+    {
+      "en": "Bring the ideas together",
+      "ur": "خیالات ایک ساتھ لائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "4.3.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "complexity",
+      "text": {
+        "en": "A school garden records a weather measurement and water use on different days. Small irregular changes appear in its readings. We want a model to capture a useful relationship, not every accidental wobble. These are original schematic examples for learning. They are not measurements from a real school or advice for watering a farm.",
+        "ur": "باغ مختلف دنوں کی موسم کی پیمائش اور پانی لکھتا ہے۔ ریکارڈوں میں چھوٹے بے ترتیب فرق ہیں۔ ماڈل سے مفید تعلق چاہیے، ہر معمولی فرق کا پیچھا نہیں۔ یہ سیکھنے کی بنائی ہوئی مثالیں ہیں، اصل اسکول کی پیمائش یا کھیتی کے پانی کی ہدایت نہیں۔"
+      }
+    },
+    {
+      "id": "4.3.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "complexity",
+      "text": {
+        "en": "The garden has three sets of recorded days. Teaching days build the model. Separate validation days help compare settings. The final-test bed stays locked until you choose to inspect it. Each open bed shows a weather reading, recorded water and a model suggestion. These are different jobs for the records. Only teaching days supply the model's examples.",
+        "ur": "باغ میں دنوں کے ریکارڈ کے تین حصے ہیں۔ سکھانے والے دن ماڈل بناتے ہیں۔ الگ تصدیقی دن ترتیبوں کا موازنہ کرتے ہیں۔ آخری جانچ کی کیاری اس وقت تک محفوظ ہے جب تک آپ دیکھنا نہ چنیں۔ کھلی کیاری موسم کی پیمائش، ریکارڈ کیا پانی اور ماڈل کا اندازہ دکھاتی ہے۔ ریکارڈ کے یہ الگ کام ہیں۔ صرف تربیتی دن ماڈل کو مثال دیتے ہیں۔"
+      }
+    },
+    {
+      "id": "4.3.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "complexity",
+      "text": {
+        "en": "For a new weather reading, Robo finds the k nearest teaching readings and averages their recorded water amounts. Watch the suggested amount fill beside the recorded amount. One neighbour follows a single day closely. More neighbours combine more days. The water amounts are calculated from those records. This example demonstrates prediction; it is not a watering instruction for a real garden.",
+        "ur": "موسم کی نئی پیمائش کے لیے روبو قریب ترین کے تربیتی ریکارڈ لیتا ہے اور ان کے پانی کی اوسط نکالتا ہے۔ ریکارڈ کیے پانی کے ساتھ اندازے کی مقدار بھرتے دیکھیں۔ ایک پڑوسی ایک دن کے قریب رہتا ہے۔ زیادہ پڑوسی زیادہ دن ملاتے ہیں۔ پانی کی مقدار انہی ریکارڈ سے نکلتی ہے۔ مثال اندازہ سمجھاتی ہے؛ حقیقی باغ کو پانی دینے کی ہدایت نہیں۔"
+      }
+    },
+    {
+      "id": "4.3.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "complexity",
+      "text": {
+        "en": "Overfitting means following teaching details that do not help on new days. A suggestion may match the teaching bed closely but differ more in the validation bed. Compare those two amounts and their errors. Looking busy or using a more complicated method does not prove learning. Separate checking days show whether the useful relationship carries over.",
+        "ur": "اوورفٹنگ کا مطلب سکھانے کی ایسی تفصیل پکڑنا ہے جو نئے دنوں میں مدد نہ کرے۔ اندازہ تربیتی کیاری میں قریب مگر تصدیقی کیاری میں زیادہ مختلف ہو سکتا ہے۔ دونوں مقداریں اور غلطیاں ملائیں۔ زیادہ حرکت یا پیچیدہ طریقہ سیکھنے کا ثبوت نہیں۔ الگ جانچ کے دن دکھاتے ہیں مفید تعلق آگے بھی کام آیا یا نہیں۔"
+      }
+    },
+    {
+      "id": "4.3.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "complexity",
+      "text": {
+        "en": "Underfitting means the model is too limited to capture a useful relationship. Averaging nearly every day can give a similar suggestion for very different weather readings. That may miss changes even in the teaching bed. Change k, compare the recorded and suggested amounts, then inspect training and validation errors. There is no neighbour count that is best for every dataset.",
+        "ur": "انڈرفٹنگ کا مطلب ماڈل اتنا محدود ہے کہ مفید تعلق نہیں پکڑتا۔ تقریباً سارے دنوں کی اوسط مختلف موسم کے لیے ملتی تجویز دے سکتی ہے۔ اس سے تربیتی کیاری میں بھی تبدیلی چھوٹ سکتی ہے۔ کے بدلیں، ریکارڈ اور اندازے کی مقدار ملائیں، پھر تربیتی اور تصدیقی غلطی دیکھیں۔ ہر ڈیٹاسیٹ کے لیے ایک ہی بہترین تعداد نہیں ہوتی۔"
+      }
+    },
+    {
+      "id": "4.3.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "complexity",
+      "text": {
+        "en": "For each record, compare predicted water with the reference amount. Square the difference so positive and negative differences do not cancel. Average these squared values: this is mean squared error. Lower means smaller errors for those records under this measure. It is not percentage accuracy, so the interface keeps the two measurements distinct.",
+        "ur": "ہر ریکارڈ میں پیش گوئی اور اصل پانی کا فرق لیں۔ مربع کریں تاکہ مثبت منفی فرق ختم نہ ہوں۔ مربع قدروں کی اوسط، اوسط مربعی غلطی ہے۔ اس پیمائش میں کم عدد کم غلطی ہے۔ یہ درستگی کا فیصد نہیں، اس لیے اسکرین دونوں الگ بتاتی ہے۔"
+      }
+    },
+    {
+      "id": "4.3.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "complexity",
+      "text": {
+        "en": "Use validation records to compare possible settings. Fix your choice before opening the final test. If you choose again after seeing test results, that set is now guiding selection. Changing k clears the displayed final result in this scene. A new claim of improvement requires a suitable new evaluation, not repeated hunting through the same test answers.",
+        "ur": "ویلیڈیشن سے ممکنہ ترتیبات ملائیں۔ آخری ٹیسٹ سے پہلے انتخاب طے کریں۔ نتیجہ دیکھ کر دوبارہ چنیں تو ٹیسٹ انتخاب بننے لگا۔ کے بدلنے پر آخری نتیجہ ہٹ جاتا ہے۔ بہتری کے نئے دعوے کے لیے مناسب نئی جانچ چاہیے، انہی جوابوں میں پسند کا عدد تلاش کرنا نہیں۔"
+      }
+    },
+    {
+      "id": "4.3.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "complexity",
+      "text": {
+        "en": "A useful model needs good data, a suitable method and a fair check. Report what was trained, which examples were reserved and which errors were measured. The practical quiz asks you to diagnose results rather than pick the most complicated model. In Chapter 5 we will open a small neural network and inspect another way to represent a learned pattern.",
+        "ur": "مفید ماڈل کو اچھا ڈیٹا، مناسب طریقہ اور منصفانہ جانچ چاہیے۔ بتائیں تربیت کیا، مثالیں کون سی الگ، غلطی کون سی ناپی۔ عملی کوئز میں پیچیدہ ماڈل چننے کے بجائے نتائج سمجھیں۔ باب ۵ میں چھوٹا نیورل نیٹ ورک کھول کر سیکھے انداز کا دوسرا طریقہ دیکھیں گے۔"
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { InterfaceLanguageSwitch, useInterfaceLanguage } from "./InterfaceLangua
 import { HeaderAccount } from "./features/access/HeaderAccount";
 import { chapterLessons, courseProgress } from "./features/access/course-progress";
 import "./workspace.css";
+import { ActivityFooter } from "./features/narrated-learning/ActivityFooter";
 
 export function CourseWorkspace({ children }: { children: ReactNode }) {
   const { language } = useInterfaceLanguage();
@@ -29,7 +30,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   }, [hash]);
   const chapterFromRoute = hash.match(/^#\/(?:chapter|lesson)\/(10|[1-9])/);
   const lessonMatch = hash.match(/^#\/lesson\/((?:10|[1-9])\.\d)(?:\/(activity|practice|quiz))?$/);
-  const activityOne = hash === "#/chapter/1/activity";
+  const activityOne = hash === "#/chapter/1/activity" || hash === "#/lesson/1.1/practice";
   const lessonId = lessonMatch?.[1] ?? (activityOne ? "1.1" : undefined);
   const lessonAvailable = lessonId ? chapterLessons.flat().includes(lessonId) : false;
   const phase = activityOne || lessonMatch?.[2] === "activity" ? 1 : lessonMatch?.[2] === "quiz" || lessonMatch?.[2] === "practice" ? 2 : 0;
@@ -38,7 +39,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   const completed = courseProgress().completed;
   const nextChapter = chapterLessons.findIndex((ids) => ids.some((id) => !completed.has(id))) + 1;
   const quizChapter = chapterFromRoute?.[1] ?? (nextChapter || 4);
-  const active = hash === "#/model-lab" ? "lab" : (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
+  const active = hash === "#/model-lab" ? "lab" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
     : chapterFromRoute || hash === "#dashboard-course" ? "course" : "home";
   const links = [
     { id: "home", href: "#/home", icon: "⌂", label: t("Home", "ہوم") },
@@ -55,7 +56,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   }, [hash]);
 
   return (
-    <div className="course-workspace" dir={language === "ur" ? "rtl" : "ltr"}>
+    <div className="course-workspace" data-phase={hasFlow ? phase === 1 ? "activity" : phase === 2 ? "quiz" : "learning" : undefined} dir={language === "ur" ? "rtl" : "ltr"}>
       <a className="workspace-skip" href="#workspace-main" onClick={(event) => { event.preventDefault(); document.getElementById("workspace-main")?.focus(); }}>{t("Skip to content", "مواد پر جائیں")}</a>
       <aside className="workspace-sidebar">
         <a className="workspace-brand" href="#/home"><BrandLogo /></a>
@@ -81,12 +82,12 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
           {lessonId && <div className="workspace-lesson-context"><strong>{t("Lesson", "سبق")} <bdi>{lessonId}</bdi></strong><span>{!lessonAvailable ? t("Locked · Content in preparation", "مقفل · مواد تیار ہو رہا ہے") : completed.has(lessonId) ? t("Learning complete · Review anytime", "سبق مکمل · دوبارہ دیکھیں") : t("Learn at your own pace", "اپنی رفتار سے سیکھیں")}</span></div>}
           {lessonId && <nav className="workspace-lesson-steps" aria-label={t("Lesson steps", "سبق کے مراحل")}>
             {[t("Learning", "سبق سمجھیں"), t("Activity", "سرگرمی"), t("Quiz", "کوئز")].map((label, index) => {
-              const href = index === 0 ? `#/lesson/${lessonId}` : index === 1 ? lessonId === "1.1" ? "#/chapter/1/activity" : `#/lesson/${lessonId}/activity` : lessonId === "1.2" ? "#/lesson/1.2/practice" : `#/lesson/${lessonId}/quiz`;
-              return !lessonAvailable || (lessonId === "2.0" && index > 0) ? <span className="workspace-step-unavailable" key={label} title={!lessonAvailable ? t("Content is being prepared", "مواد تیار ہو رہا ہے") : t("This introduction has no separate activity or quiz", "اس تعارف کی الگ سرگرمی یا کوئز نہیں ہے")}><b>{index + 1}</b>{label}</span> : <a key={label} href={href} aria-current={phase === index ? "step" : undefined}><b>{index + 1}</b>{label}</a>;
+              const href = index === 0 ? `#/lesson/${lessonId}` : index === 1 ? `#/lesson/${lessonId}/activity` : `#/lesson/${lessonId}/quiz`;
+              return !lessonAvailable ? <span className="workspace-step-unavailable" key={label} title={!lessonAvailable ? t("Content is being prepared", "مواد تیار ہو رہا ہے") : t("This introduction has no separate activity or quiz", "اس تعارف کی الگ سرگرمی یا کوئز نہیں ہے")}><b>{index + 1}</b>{label}</span> : <a key={label} href={href} aria-current={phase === index ? "step" : undefined}><b>{index + 1}</b>{label}</a>;
             })}
           </nav>}
         </div>}
-        <div id="workspace-main" ref={contentRef} className={hasFlow ? "has-route-flow" : undefined} tabIndex={-1}>{children}</div>
+        <div id="workspace-main" ref={contentRef} className={hasFlow ? "has-route-flow" : undefined} tabIndex={-1}>{children}{phase === 1 && lessonAvailable && lessonId && <ActivityFooter lesson={lessonId}/>}</div>
       </div>
     </div>
   );

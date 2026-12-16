@@ -1,0 +1,2443 @@
+{
+  "provider": "Microsoft Edge neural TTS",
+  "language": "en",
+  "clips": [
+    {
+      "id": "3.1.1",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 0.04000000000000001,
+      "end": 21.455,
+      "text": "A school sports store receives two kinds of practice balls. Robo must help sort them. Colour alone is not reliable because both kinds can have many colours. We will use diameter and mass: how wide and how heavy a ball is. First inspect balls whose kind is already known. Keep a new ball separate for a later prediction.",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.2375
+        },
+        {
+          "text": "school",
+          "start": 0.2625,
+          "end": 0.55
+        },
+        {
+          "text": "sports",
+          "start": 0.575,
+          "end": 0.9
+        },
+        {
+          "text": "store",
+          "start": 0.925,
+          "end": 1.1875
+        },
+        {
+          "text": "receives",
+          "start": 1.2,
+          "end": 1.6375
+        },
+        {
+          "text": "two",
+          "start": 1.6625,
+          "end": 1.8375
+        },
+        {
+          "text": "kinds",
+          "start": 1.85,
+          "end": 2.175
+        },
+        {
+          "text": "of",
+          "start": 2.2,
+          "end": 2.2875
+        },
+        {
+          "text": "practice",
+          "start": 2.3125,
+          "end": 2.725
+        },
+        {
+          "text": "balls",
+          "start": 2.75,
+          "end": 3.2
+        },
+        {
+          "text": "Robo",
+          "start": 4.0875,
+          "end": 4.575
+        },
+        {
+          "text": "must",
+          "start": 4.5875,
+          "end": 4.8625
+        },
+        {
+          "text": "help",
+          "start": 4.8875,
+          "end": 5.1
+        },
+        {
+          "text": "sort",
+          "start": 5.125,
+          "end": 5.4125
+        },
+        {
+          "text": "them",
+          "start": 5.4375,
+          "end": 5.7125
+        },
+        {
+          "text": "Colour",
+          "start": 6.6,
+          "end": 6.95
+        },
+        {
+          "text": "alone",
+          "start": 6.975,
+          "end": 7.3125
+        },
+        {
+          "text": "is",
+          "start": 7.325,
+          "end": 7.45
+        },
+        {
+          "text": "not",
+          "start": 7.475,
+          "end": 7.6875
+        },
+        {
+          "text": "reliable",
+          "start": 7.7125,
+          "end": 8.2375
+        },
+        {
+          "text": "because",
+          "start": 8.25,
+          "end": 8.55
+        },
+        {
+          "text": "both",
+          "start": 8.575,
+          "end": 8.8125
+        },
+        {
+          "text": "kinds",
+          "start": 8.8375,
+          "end": 9.175
+        },
+        {
+          "text": "can",
+          "start": 9.2,
+          "end": 9.3375
+        },
+        {
+          "text": "have",
+          "start": 9.3625,
+          "end": 9.525
+        },
+        {
+          "text": "many",
+          "start": 9.5375,
+          "end": 9.7875
+        },
+        {
+          "text": "colours",
+          "start": 9.8,
+          "end": 10.2875
+        },
+        {
+          "text": "We",
+          "start": 11.175,
+          "end": 11.3125
+        },
+        {
+          "text": "will",
+          "start": 11.325,
+          "end": 11.4125
+        },
+        {
+          "text": "use",
+          "start": 11.4375,
+          "end": 11.625
+        },
+        {
+          "text": "diameter",
+          "start": 11.65,
+          "end": 12.1875
+        },
+        {
+          "text": "and",
+          "start": 12.2,
+          "end": 12.2875
+        },
+        {
+          "text": "mass",
+          "start": 12.3125,
+          "end": 12.7125
+        },
+        {
+          "text": "how",
+          "start": 12.95,
+          "end": 13.0625
+        },
+        {
+          "text": "wide",
+          "start": 13.0875,
+          "end": 13.4125
+        },
+        {
+          "text": "and",
+          "start": 13.425,
+          "end": 13.5
+        },
+        {
+          "text": "how",
+          "start": 13.525,
+          "end": 13.6625
+        },
+        {
+          "text": "heavy",
+          "start": 13.6875,
+          "end": 13.975
+        },
+        {
+          "text": "a",
+          "start": 14.0,
+          "end": 14.0625
+        },
+        {
+          "text": "ball",
+          "start": 14.075,
+          "end": 14.325
+        },
+        {
+          "text": "is",
+          "start": 14.3375,
+          "end": 14.625
+        },
+        {
+          "text": "First",
+          "start": 15.5,
+          "end": 15.875
+        },
+        {
+          "text": "inspect",
+          "start": 15.9,
+          "end": 16.3125
+        },
+        {
+          "text": "balls",
+          "start": 16.325,
+          "end": 16.65
+        },
+        {
+          "text": "whose",
+          "start": 16.675,
+          "end": 16.85
+        },
+        {
+          "text": "kind",
+          "start": 16.875,
+          "end": 17.1625
+        },
+        {
+          "text": "is",
+          "start": 17.175,
+          "end": 17.3
+        },
+        {
+          "text": "already",
+          "start": 17.325,
+          "end": 17.6875
+        },
+        {
+          "text": "known",
+          "start": 17.7125,
+          "end": 18.0875
+        },
+        {
+          "text": "Keep",
+          "start": 18.975,
+          "end": 19.2125
+        },
+        {
+          "text": "a",
+          "start": 19.225,
+          "end": 19.2875
+        },
+        {
+          "text": "new",
+          "start": 19.3,
+          "end": 19.475
+        },
+        {
+          "text": "ball",
+          "start": 19.4875,
+          "end": 19.7
+        },
+        {
+          "text": "separate",
+          "start": 19.725,
+          "end": 20.1625
+        },
+        {
+          "text": "for",
+          "start": 20.1875,
+          "end": 20.35
+        },
+        {
+          "text": "a",
+          "start": 20.3625,
+          "end": 20.425
+        },
+        {
+          "text": "later",
+          "start": 20.4375,
+          "end": 20.7625
+        },
+        {
+          "text": "prediction",
+          "start": 20.775,
+          "end": 21.375
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "3.1.3",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 22.2025,
+      "end": 41.504999999999995,
+      "text": "A model is a mathematical method that turns information into an answer. Imagine the sorting desk: the two measurements go to Robo, and its current rule chooses a tray. The first rule has not yet learned the useful differences. Training means changing its settings by comparing predictions with the checked names on the teaching cards.",
+      "words": [
+        {
+          "text": "A",
+          "start": 22.2625,
+          "end": 22.4
+        },
+        {
+          "text": "model",
+          "start": 22.4125,
+          "end": 22.7875
+        },
+        {
+          "text": "is",
+          "start": 22.8125,
+          "end": 22.925
+        },
+        {
+          "text": "a",
+          "start": 22.95,
+          "end": 23.0125
+        },
+        {
+          "text": "mathematical",
+          "start": 23.0375,
+          "end": 23.75
+        },
+        {
+          "text": "method",
+          "start": 23.775,
+          "end": 24.0875
+        },
+        {
+          "text": "that",
+          "start": 24.1125,
+          "end": 24.25
+        },
+        {
+          "text": "turns",
+          "start": 24.275,
+          "end": 24.575
+        },
+        {
+          "text": "information",
+          "start": 24.5875,
+          "end": 25.225
+        },
+        {
+          "text": "into",
+          "start": 25.25,
+          "end": 25.45
+        },
+        {
+          "text": "an",
+          "start": 25.475,
+          "end": 25.5625
+        },
+        {
+          "text": "answer",
+          "start": 25.5875,
+          "end": 26.05
+        },
+        {
+          "text": "Imagine",
+          "start": 26.925,
+          "end": 27.4
+        },
+        {
+          "text": "the",
+          "start": 27.425,
+          "end": 27.525
+        },
+        {
+          "text": "sorting",
+          "start": 27.55,
+          "end": 27.8875
+        },
+        {
+          "text": "desk",
+          "start": 27.9125,
+          "end": 28.225
+        },
+        {
+          "text": "the",
+          "start": 28.375,
+          "end": 28.4875
+        },
+        {
+          "text": "two",
+          "start": 28.5125,
+          "end": 28.675
+        },
+        {
+          "text": "measurements",
+          "start": 28.7,
+          "end": 29.2125
+        },
+        {
+          "text": "go",
+          "start": 29.2375,
+          "end": 29.35
+        },
+        {
+          "text": "to",
+          "start": 29.3625,
+          "end": 29.4625
+        },
+        {
+          "text": "Robo",
+          "start": 29.4875,
+          "end": 29.925
+        },
+        {
+          "text": "and",
+          "start": 30.15,
+          "end": 30.275
+        },
+        {
+          "text": "its",
+          "start": 30.3,
+          "end": 30.45
+        },
+        {
+          "text": "current",
+          "start": 30.475,
+          "end": 30.7625
+        },
+        {
+          "text": "rule",
+          "start": 30.775,
+          "end": 31.0125
+        },
+        {
+          "text": "chooses",
+          "start": 31.0375,
+          "end": 31.4125
+        },
+        {
+          "text": "a",
+          "start": 31.4375,
+          "end": 31.5
+        },
+        {
+          "text": "tray",
+          "start": 31.5125,
+          "end": 31.95
+        },
+        {
+          "text": "The",
+          "start": 32.8375,
+          "end": 32.975
+        },
+        {
+          "text": "first",
+          "start": 33.0,
+          "end": 33.3125
+        },
+        {
+          "text": "rule",
+          "start": 33.3375,
+          "end": 33.5875
+        },
+        {
+          "text": "has",
+          "start": 33.6,
+          "end": 33.775
+        },
+        {
+          "text": "not",
+          "start": 33.8,
+          "end": 34.0375
+        },
+        {
+          "text": "yet",
+          "start": 34.0625,
+          "end": 34.25
+        },
+        {
+          "text": "learned",
+          "start": 34.275,
+          "end": 34.5125
+        },
+        {
+          "text": "the",
+          "start": 34.5375,
+          "end": 34.6
+        },
+        {
+          "text": "useful",
+          "start": 34.625,
+          "end": 35.0
+        },
+        {
+          "text": "differences",
+          "start": 35.025,
+          "end": 35.6875
+        },
+        {
+          "text": "Training",
+          "start": 36.5625,
+          "end": 36.95
+        },
+        {
+          "text": "means",
+          "start": 36.9625,
+          "end": 37.2
+        },
+        {
+          "text": "changing",
+          "start": 37.2125,
+          "end": 37.6375
+        },
+        {
+          "text": "its",
+          "start": 37.6625,
+          "end": 37.8
+        },
+        {
+          "text": "settings",
+          "start": 37.825,
+          "end": 38.2125
+        },
+        {
+          "text": "by",
+          "start": 38.2375,
+          "end": 38.3875
+        },
+        {
+          "text": "comparing",
+          "start": 38.4125,
+          "end": 38.8875
+        },
+        {
+          "text": "predictions",
+          "start": 38.9,
+          "end": 39.4875
+        },
+        {
+          "text": "with",
+          "start": 39.5125,
+          "end": 39.65
+        },
+        {
+          "text": "the",
+          "start": 39.675,
+          "end": 39.7625
+        },
+        {
+          "text": "checked",
+          "start": 39.775,
+          "end": 40.0625
+        },
+        {
+          "text": "names",
+          "start": 40.075,
+          "end": 40.3875
+        },
+        {
+          "text": "on",
+          "start": 40.4125,
+          "end": 40.5
+        },
+        {
+          "text": "the",
+          "start": 40.5125,
+          "end": 40.6125
+        },
+        {
+          "text": "teaching",
+          "start": 40.625,
+          "end": 40.975
+        },
+        {
+          "text": "cards",
+          "start": 40.9875,
+          "end": 41.425
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "3.1.5",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 42.2275,
+      "end": 66.88,
+      "text": "Now watch the separate new ball. During prediction, its measurements enter the current model and it travels to the tray that model chooses. Change its width or mass and inspect the destination. Changing training steps may also change the decision. A wrong destination is evidence to examine, not something the animation hides. Your controls and the guided demonstration use the same calculation.",
+      "words": [
+        {
+          "text": "Now",
+          "start": 42.2875,
+          "end": 42.55
+        },
+        {
+          "text": "watch",
+          "start": 42.5625,
+          "end": 42.8875
+        },
+        {
+          "text": "the",
+          "start": 42.9125,
+          "end": 43.0375
+        },
+        {
+          "text": "separate",
+          "start": 43.0625,
+          "end": 43.5375
+        },
+        {
+          "text": "new",
+          "start": 43.55,
+          "end": 43.7
+        },
+        {
+          "text": "ball",
+          "start": 43.7125,
+          "end": 44.15
+        },
+        {
+          "text": "During",
+          "start": 45.025,
+          "end": 45.3625
+        },
+        {
+          "text": "prediction",
+          "start": 45.375,
+          "end": 45.9125
+        },
+        {
+          "text": "its",
+          "start": 46.1,
+          "end": 46.25
+        },
+        {
+          "text": "measurements",
+          "start": 46.2625,
+          "end": 46.775
+        },
+        {
+          "text": "enter",
+          "start": 46.7875,
+          "end": 47.025
+        },
+        {
+          "text": "the",
+          "start": 47.05,
+          "end": 47.1625
+        },
+        {
+          "text": "current",
+          "start": 47.1875,
+          "end": 47.5
+        },
+        {
+          "text": "model",
+          "start": 47.5125,
+          "end": 47.8875
+        },
+        {
+          "text": "and",
+          "start": 47.9,
+          "end": 47.9875
+        },
+        {
+          "text": "it",
+          "start": 48.0125,
+          "end": 48.0875
+        },
+        {
+          "text": "travels",
+          "start": 48.1,
+          "end": 48.55
+        },
+        {
+          "text": "to",
+          "start": 48.575,
+          "end": 48.6625
+        },
+        {
+          "text": "the",
+          "start": 48.675,
+          "end": 48.7875
+        },
+        {
+          "text": "tray",
+          "start": 48.8125,
+          "end": 49.05
+        },
+        {
+          "text": "that",
+          "start": 49.0625,
+          "end": 49.2125
+        },
+        {
+          "text": "model",
+          "start": 49.225,
+          "end": 49.5125
+        },
+        {
+          "text": "chooses",
+          "start": 49.5375,
+          "end": 50.0625
+        },
+        {
+          "text": "Change",
+          "start": 50.95,
+          "end": 51.3125
+        },
+        {
+          "text": "its",
+          "start": 51.3375,
+          "end": 51.4875
+        },
+        {
+          "text": "width",
+          "start": 51.5125,
+          "end": 51.7625
+        },
+        {
+          "text": "or",
+          "start": 51.775,
+          "end": 51.8875
+        },
+        {
+          "text": "mass",
+          "start": 51.9,
+          "end": 52.2375
+        },
+        {
+          "text": "and",
+          "start": 52.2625,
+          "end": 52.375
+        },
+        {
+          "text": "inspect",
+          "start": 52.4,
+          "end": 52.8
+        },
+        {
+          "text": "the",
+          "start": 52.8125,
+          "end": 52.8875
+        },
+        {
+          "text": "destination",
+          "start": 52.9,
+          "end": 53.65
+        },
+        {
+          "text": "Changing",
+          "start": 54.5375,
+          "end": 54.9875
+        },
+        {
+          "text": "training",
+          "start": 55.0125,
+          "end": 55.3875
+        },
+        {
+          "text": "steps",
+          "start": 55.4125,
+          "end": 55.7375
+        },
+        {
+          "text": "may",
+          "start": 55.75,
+          "end": 55.8875
+        },
+        {
+          "text": "also",
+          "start": 55.9125,
+          "end": 56.2
+        },
+        {
+          "text": "change",
+          "start": 56.225,
+          "end": 56.55
+        },
+        {
+          "text": "the",
+          "start": 56.5625,
+          "end": 56.65
+        },
+        {
+          "text": "decision",
+          "start": 56.6625,
+          "end": 57.175
+        },
+        {
+          "text": "A",
+          "start": 58.05,
+          "end": 58.175
+        },
+        {
+          "text": "wrong",
+          "start": 58.2,
+          "end": 58.4375
+        },
+        {
+          "text": "destination",
+          "start": 58.4625,
+          "end": 59.1125
+        },
+        {
+          "text": "is",
+          "start": 59.125,
+          "end": 59.2625
+        },
+        {
+          "text": "evidence",
+          "start": 59.275,
+          "end": 59.6375
+        },
+        {
+          "text": "to",
+          "start": 59.6625,
+          "end": 59.775
+        },
+        {
+          "text": "examine",
+          "start": 59.7875,
+          "end": 60.2625
+        },
+        {
+          "text": "not",
+          "start": 60.5375,
+          "end": 60.7125
+        },
+        {
+          "text": "something",
+          "start": 60.725,
+          "end": 61.0875
+        },
+        {
+          "text": "the",
+          "start": 61.1125,
+          "end": 61.2125
+        },
+        {
+          "text": "animation",
+          "start": 61.2375,
+          "end": 61.8125
+        },
+        {
+          "text": "hides",
+          "start": 61.8375,
+          "end": 62.3
+        },
+        {
+          "text": "Your",
+          "start": 63.175,
+          "end": 63.4
+        },
+        {
+          "text": "controls",
+          "start": 63.425,
+          "end": 63.9625
+        },
+        {
+          "text": "and",
+          "start": 63.9875,
+          "end": 64.05
+        },
+        {
+          "text": "the",
+          "start": 64.075,
+          "end": 64.175
+        },
+        {
+          "text": "guided",
+          "start": 64.2,
+          "end": 64.55
+        },
+        {
+          "text": "demonstration",
+          "start": 64.575,
+          "end": 65.325
+        },
+        {
+          "text": "use",
+          "start": 65.35,
+          "end": 65.5625
+        },
+        {
+          "text": "the",
+          "start": 65.5875,
+          "end": 65.7125
+        },
+        {
+          "text": "same",
+          "start": 65.725,
+          "end": 65.9875
+        },
+        {
+          "text": "calculation",
+          "start": 66.0125,
+          "end": 66.8
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "3.1.7",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 67.6275,
+      "end": 87.655,
+      "text": "The current counters describe the records being inspected. Good answers on the teaching balls do not prove that every new ball will work. A fair check uses examples kept out of training. In the next lesson we will reserve a separate test tray first. Then we can check whether the pattern works beyond the examples used to adjust it.",
+      "words": [
+        {
+          "text": "The",
+          "start": 67.6875,
+          "end": 67.825
+        },
+        {
+          "text": "current",
+          "start": 67.85,
+          "end": 68.175
+        },
+        {
+          "text": "counters",
+          "start": 68.2,
+          "end": 68.625
+        },
+        {
+          "text": "describe",
+          "start": 68.65,
+          "end": 69.125
+        },
+        {
+          "text": "the",
+          "start": 69.15,
+          "end": 69.25
+        },
+        {
+          "text": "records",
+          "start": 69.275,
+          "end": 69.7125
+        },
+        {
+          "text": "being",
+          "start": 69.725,
+          "end": 69.9875
+        },
+        {
+          "text": "inspected",
+          "start": 70.0125,
+          "end": 70.65
+        },
+        {
+          "text": "Good",
+          "start": 71.525,
+          "end": 71.725
+        },
+        {
+          "text": "answers",
+          "start": 71.75,
+          "end": 72.0875
+        },
+        {
+          "text": "on",
+          "start": 72.1125,
+          "end": 72.2125
+        },
+        {
+          "text": "the",
+          "start": 72.2375,
+          "end": 72.3375
+        },
+        {
+          "text": "teaching",
+          "start": 72.3625,
+          "end": 72.7375
+        },
+        {
+          "text": "balls",
+          "start": 72.7625,
+          "end": 73.1
+        },
+        {
+          "text": "do",
+          "start": 73.125,
+          "end": 73.2375
+        },
+        {
+          "text": "not",
+          "start": 73.2625,
+          "end": 73.475
+        },
+        {
+          "text": "prove",
+          "start": 73.5,
+          "end": 73.775
+        },
+        {
+          "text": "that",
+          "start": 73.8,
+          "end": 73.9625
+        },
+        {
+          "text": "every",
+          "start": 73.975,
+          "end": 74.2
+        },
+        {
+          "text": "new",
+          "start": 74.225,
+          "end": 74.3625
+        },
+        {
+          "text": "ball",
+          "start": 74.375,
+          "end": 74.6
+        },
+        {
+          "text": "will",
+          "start": 74.625,
+          "end": 74.775
+        },
+        {
+          "text": "work",
+          "start": 74.8,
+          "end": 75.1375
+        },
+        {
+          "text": "A",
+          "start": 76.0125,
+          "end": 76.1375
+        },
+        {
+          "text": "fair",
+          "start": 76.15,
+          "end": 76.4
+        },
+        {
+          "text": "check",
+          "start": 76.4125,
+          "end": 76.675
+        },
+        {
+          "text": "uses",
+          "start": 76.7,
+          "end": 77.0375
+        },
+        {
+          "text": "examples",
+          "start": 77.0625,
+          "end": 77.6625
+        },
+        {
+          "text": "kept",
+          "start": 77.6875,
+          "end": 77.9375
+        },
+        {
+          "text": "out",
+          "start": 77.9625,
+          "end": 78.1125
+        },
+        {
+          "text": "of",
+          "start": 78.1375,
+          "end": 78.2125
+        },
+        {
+          "text": "training",
+          "start": 78.225,
+          "end": 78.6875
+        },
+        {
+          "text": "In",
+          "start": 79.575,
+          "end": 79.75
+        },
+        {
+          "text": "the",
+          "start": 79.7625,
+          "end": 79.85
+        },
+        {
+          "text": "next",
+          "start": 79.8625,
+          "end": 80.1625
+        },
+        {
+          "text": "lesson",
+          "start": 80.175,
+          "end": 80.5125
+        },
+        {
+          "text": "we",
+          "start": 80.5375,
+          "end": 80.65
+        },
+        {
+          "text": "will",
+          "start": 80.6625,
+          "end": 80.825
+        },
+        {
+          "text": "reserve",
+          "start": 80.85,
+          "end": 81.2125
+        },
+        {
+          "text": "a",
+          "start": 81.2375,
+          "end": 81.3
+        },
+        {
+          "text": "separate",
+          "start": 81.325,
+          "end": 81.75
+        },
+        {
+          "text": "test",
+          "start": 81.775,
+          "end": 82.0125
+        },
+        {
+          "text": "tray",
+          "start": 82.025,
+          "end": 82.225
+        },
+        {
+          "text": "first",
+          "start": 82.25,
+          "end": 82.7
+        },
+        {
+          "text": "Then",
+          "start": 83.5875,
+          "end": 83.8375
+        },
+        {
+          "text": "we",
+          "start": 83.8625,
+          "end": 83.975
+        },
+        {
+          "text": "can",
+          "start": 83.9875,
+          "end": 84.15
+        },
+        {
+          "text": "check",
+          "start": 84.1625,
+          "end": 84.425
+        },
+        {
+          "text": "whether",
+          "start": 84.45,
+          "end": 84.6875
+        },
+        {
+          "text": "the",
+          "start": 84.7125,
+          "end": 84.825
+        },
+        {
+          "text": "pattern",
+          "start": 84.85,
+          "end": 85.2375
+        },
+        {
+          "text": "works",
+          "start": 85.2625,
+          "end": 85.5375
+        },
+        {
+          "text": "beyond",
+          "start": 85.55,
+          "end": 85.9125
+        },
+        {
+          "text": "the",
+          "start": 85.9375,
+          "end": 86.0125
+        },
+        {
+          "text": "examples",
+          "start": 86.0375,
+          "end": 86.65
+        },
+        {
+          "text": "used",
+          "start": 86.675,
+          "end": 86.8625
+        },
+        {
+          "text": "to",
+          "start": 86.8875,
+          "end": 86.9875
+        },
+        {
+          "text": "adjust",
+          "start": 87.0,
+          "end": 87.375
+        },
+        {
+          "text": "it",
+          "start": 87.4,
+          "end": 87.575
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "3.1.2",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 0.04000000000000001,
+      "end": 19.9925,
+      "text": "Each card is a measured ball with a checked group name. Width means how wide it is; mass means how heavy it is. Both measurements use a shared scale from zero to one so we can compare them. The new ball has measurements but no supplied group answer. Its drawing is only an illustration; Robo uses the measurements, not its colour.",
+      "words": [
+        {
+          "text": "Each",
+          "start": 0.1,
+          "end": 0.3625
+        },
+        {
+          "text": "card",
+          "start": 0.3875,
+          "end": 0.7
+        },
+        {
+          "text": "is",
+          "start": 0.7125,
+          "end": 0.8375
+        },
+        {
+          "text": "a",
+          "start": 0.8625,
+          "end": 0.925
+        },
+        {
+          "text": "measured",
+          "start": 0.9375,
+          "end": 1.3
+        },
+        {
+          "text": "ball",
+          "start": 1.3125,
+          "end": 1.575
+        },
+        {
+          "text": "with",
+          "start": 1.6,
+          "end": 1.7375
+        },
+        {
+          "text": "a",
+          "start": 1.7625,
+          "end": 1.8125
+        },
+        {
+          "text": "checked",
+          "start": 1.825,
+          "end": 2.1125
+        },
+        {
+          "text": "group",
+          "start": 2.125,
+          "end": 2.35
+        },
+        {
+          "text": "name",
+          "start": 2.3625,
+          "end": 2.675
+        },
+        {
+          "text": "Width",
+          "start": 3.5625,
+          "end": 3.825
+        },
+        {
+          "text": "means",
+          "start": 3.8375,
+          "end": 4.05
+        },
+        {
+          "text": "how",
+          "start": 4.075,
+          "end": 4.1875
+        },
+        {
+          "text": "wide",
+          "start": 4.2125,
+          "end": 4.4875
+        },
+        {
+          "text": "it",
+          "start": 4.5,
+          "end": 4.5875
+        },
+        {
+          "text": "is",
+          "start": 4.6125,
+          "end": 4.8375
+        },
+        {
+          "text": "mass",
+          "start": 5.075,
+          "end": 5.35
+        },
+        {
+          "text": "means",
+          "start": 5.375,
+          "end": 5.5875
+        },
+        {
+          "text": "how",
+          "start": 5.6,
+          "end": 5.7125
+        },
+        {
+          "text": "heavy",
+          "start": 5.7375,
+          "end": 6.0375
+        },
+        {
+          "text": "it",
+          "start": 6.0625,
+          "end": 6.1625
+        },
+        {
+          "text": "is",
+          "start": 6.1875,
+          "end": 6.4625
+        },
+        {
+          "text": "Both",
+          "start": 7.35,
+          "end": 7.6
+        },
+        {
+          "text": "measurements",
+          "start": 7.625,
+          "end": 8.15
+        },
+        {
+          "text": "use",
+          "start": 8.175,
+          "end": 8.3625
+        },
+        {
+          "text": "a",
+          "start": 8.3875,
+          "end": 8.4375
+        },
+        {
+          "text": "shared",
+          "start": 8.45,
+          "end": 8.775
+        },
+        {
+          "text": "scale",
+          "start": 8.8,
+          "end": 9.1375
+        },
+        {
+          "text": "from",
+          "start": 9.1625,
+          "end": 9.3625
+        },
+        {
+          "text": "zero",
+          "start": 9.3875,
+          "end": 9.675
+        },
+        {
+          "text": "to",
+          "start": 9.7,
+          "end": 9.8
+        },
+        {
+          "text": "one",
+          "start": 9.825,
+          "end": 10.1
+        },
+        {
+          "text": "so",
+          "start": 10.125,
+          "end": 10.2375
+        },
+        {
+          "text": "we",
+          "start": 10.25,
+          "end": 10.375
+        },
+        {
+          "text": "can",
+          "start": 10.4,
+          "end": 10.5375
+        },
+        {
+          "text": "compare",
+          "start": 10.55,
+          "end": 10.9
+        },
+        {
+          "text": "them",
+          "start": 10.9125,
+          "end": 11.125
+        },
+        {
+          "text": "The",
+          "start": 12.0125,
+          "end": 12.1375
+        },
+        {
+          "text": "new",
+          "start": 12.1625,
+          "end": 12.3125
+        },
+        {
+          "text": "ball",
+          "start": 12.325,
+          "end": 12.5625
+        },
+        {
+          "text": "has",
+          "start": 12.5875,
+          "end": 12.775
+        },
+        {
+          "text": "measurements",
+          "start": 12.8,
+          "end": 13.35
+        },
+        {
+          "text": "but",
+          "start": 13.375,
+          "end": 13.55
+        },
+        {
+          "text": "no",
+          "start": 13.575,
+          "end": 13.725
+        },
+        {
+          "text": "supplied",
+          "start": 13.75,
+          "end": 14.1625
+        },
+        {
+          "text": "group",
+          "start": 14.175,
+          "end": 14.425
+        },
+        {
+          "text": "answer",
+          "start": 14.4375,
+          "end": 14.8875
+        },
+        {
+          "text": "Its",
+          "start": 15.7625,
+          "end": 15.975
+        },
+        {
+          "text": "drawing",
+          "start": 15.9875,
+          "end": 16.3125
+        },
+        {
+          "text": "is",
+          "start": 16.3375,
+          "end": 16.4625
+        },
+        {
+          "text": "only",
+          "start": 16.4875,
+          "end": 16.725
+        },
+        {
+          "text": "an",
+          "start": 16.75,
+          "end": 16.8375
+        },
+        {
+          "text": "illustration",
+          "start": 16.8625,
+          "end": 17.5125
+        },
+        {
+          "text": "Robo",
+          "start": 17.7,
+          "end": 18.0
+        },
+        {
+          "text": "uses",
+          "start": 18.025,
+          "end": 18.3375
+        },
+        {
+          "text": "the",
+          "start": 18.3625,
+          "end": 18.45
+        },
+        {
+          "text": "measurements",
+          "start": 18.4625,
+          "end": 19.0
+        },
+        {
+          "text": "not",
+          "start": 19.1375,
+          "end": 19.3375
+        },
+        {
+          "text": "its",
+          "start": 19.35,
+          "end": 19.4875
+        },
+        {
+          "text": "colour",
+          "start": 19.5125,
+          "end": 19.9125
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "3.1.4",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 20.740000000000002,
+      "end": 44.6175,
+      "text": "Follow one teaching card. Robo predicts a group and checks the known answer. If they differ, it changes a little how strongly width and mass influence the decision. These strengths are called weights. This small learning method is a perceptron. The next prediction uses the updated weights. Training does not mean an animation simply moves every ball to the right tray.",
+      "words": [
+        {
+          "text": "Follow",
+          "start": 20.8,
+          "end": 21.2375
+        },
+        {
+          "text": "one",
+          "start": 21.2625,
+          "end": 21.5125
+        },
+        {
+          "text": "teaching",
+          "start": 21.5375,
+          "end": 21.925
+        },
+        {
+          "text": "card",
+          "start": 21.95,
+          "end": 22.35
+        },
+        {
+          "text": "Robo",
+          "start": 23.225,
+          "end": 23.65
+        },
+        {
+          "text": "predicts",
+          "start": 23.675,
+          "end": 24.1
+        },
+        {
+          "text": "a",
+          "start": 24.125,
+          "end": 24.1875
+        },
+        {
+          "text": "group",
+          "start": 24.2,
+          "end": 24.475
+        },
+        {
+          "text": "and",
+          "start": 24.5,
+          "end": 24.6125
+        },
+        {
+          "text": "checks",
+          "start": 24.6375,
+          "end": 24.925
+        },
+        {
+          "text": "the",
+          "start": 24.95,
+          "end": 25.05
+        },
+        {
+          "text": "known",
+          "start": 25.0625,
+          "end": 25.2625
+        },
+        {
+          "text": "answer",
+          "start": 25.2875,
+          "end": 25.7625
+        },
+        {
+          "text": "If",
+          "start": 26.65,
+          "end": 26.85
+        },
+        {
+          "text": "they",
+          "start": 26.875,
+          "end": 26.9875
+        },
+        {
+          "text": "differ",
+          "start": 27.0125,
+          "end": 27.3375
+        },
+        {
+          "text": "it",
+          "start": 27.5375,
+          "end": 27.625
+        },
+        {
+          "text": "changes",
+          "start": 27.6375,
+          "end": 28.0125
+        },
+        {
+          "text": "a",
+          "start": 28.0375,
+          "end": 28.1
+        },
+        {
+          "text": "little",
+          "start": 28.125,
+          "end": 28.35
+        },
+        {
+          "text": "how",
+          "start": 28.375,
+          "end": 28.5125
+        },
+        {
+          "text": "strongly",
+          "start": 28.525,
+          "end": 28.9875
+        },
+        {
+          "text": "width",
+          "start": 29.0125,
+          "end": 29.2875
+        },
+        {
+          "text": "and",
+          "start": 29.3125,
+          "end": 29.4125
+        },
+        {
+          "text": "mass",
+          "start": 29.4375,
+          "end": 29.725
+        },
+        {
+          "text": "influence",
+          "start": 29.75,
+          "end": 30.2625
+        },
+        {
+          "text": "the",
+          "start": 30.275,
+          "end": 30.3625
+        },
+        {
+          "text": "decision",
+          "start": 30.3875,
+          "end": 30.8875
+        },
+        {
+          "text": "These",
+          "start": 31.775,
+          "end": 32.05
+        },
+        {
+          "text": "strengths",
+          "start": 32.075,
+          "end": 32.475
+        },
+        {
+          "text": "are",
+          "start": 32.5,
+          "end": 32.625
+        },
+        {
+          "text": "called",
+          "start": 32.65,
+          "end": 32.925
+        },
+        {
+          "text": "weights",
+          "start": 32.9375,
+          "end": 33.4
+        },
+        {
+          "text": "This",
+          "start": 34.275,
+          "end": 34.5125
+        },
+        {
+          "text": "small",
+          "start": 34.525,
+          "end": 34.8125
+        },
+        {
+          "text": "learning",
+          "start": 34.8375,
+          "end": 35.1375
+        },
+        {
+          "text": "method",
+          "start": 35.1625,
+          "end": 35.475
+        },
+        {
+          "text": "is",
+          "start": 35.5,
+          "end": 35.625
+        },
+        {
+          "text": "a",
+          "start": 35.65,
+          "end": 35.7125
+        },
+        {
+          "text": "perceptron",
+          "start": 35.725,
+          "end": 36.5
+        },
+        {
+          "text": "The",
+          "start": 37.3625,
+          "end": 37.5
+        },
+        {
+          "text": "next",
+          "start": 37.5125,
+          "end": 37.8
+        },
+        {
+          "text": "prediction",
+          "start": 37.825,
+          "end": 38.3375
+        },
+        {
+          "text": "uses",
+          "start": 38.3625,
+          "end": 38.725
+        },
+        {
+          "text": "the",
+          "start": 38.75,
+          "end": 38.85
+        },
+        {
+          "text": "updated",
+          "start": 38.875,
+          "end": 39.375
+        },
+        {
+          "text": "weights",
+          "start": 39.3875,
+          "end": 39.825
+        },
+        {
+          "text": "Training",
+          "start": 40.6875,
+          "end": 41.0875
+        },
+        {
+          "text": "does",
+          "start": 41.1125,
+          "end": 41.2875
+        },
+        {
+          "text": "not",
+          "start": 41.3125,
+          "end": 41.525
+        },
+        {
+          "text": "mean",
+          "start": 41.5375,
+          "end": 41.7125
+        },
+        {
+          "text": "an",
+          "start": 41.7375,
+          "end": 41.8375
+        },
+        {
+          "text": "animation",
+          "start": 41.8625,
+          "end": 42.45
+        },
+        {
+          "text": "simply",
+          "start": 42.475,
+          "end": 42.825
+        },
+        {
+          "text": "moves",
+          "start": 42.8375,
+          "end": 43.1625
+        },
+        {
+          "text": "every",
+          "start": 43.1875,
+          "end": 43.425
+        },
+        {
+          "text": "ball",
+          "start": 43.4375,
+          "end": 43.6625
+        },
+        {
+          "text": "to",
+          "start": 43.6875,
+          "end": 43.7875
+        },
+        {
+          "text": "the",
+          "start": 43.8125,
+          "end": 43.9125
+        },
+        {
+          "text": "right",
+          "start": 43.925,
+          "end": 44.1125
+        },
+        {
+          "text": "tray",
+          "start": 44.125,
+          "end": 44.5375
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "3.1.6",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 45.364999999999995,
+      "end": 66.05499999999999,
+      "text": "Learning from examples with known answers is called supervised learning. Those answers guide the adjustments. A person does not have to click each training step; the computer can repeat them. But wrong teaching names or missing ball designs can still cause errors. Repeating poor examples many times does not make their information correct.",
+      "words": [
+        {
+          "text": "Learning",
+          "start": 45.425,
+          "end": 45.8
+        },
+        {
+          "text": "from",
+          "start": 45.825,
+          "end": 45.9875
+        },
+        {
+          "text": "examples",
+          "start": 46.0,
+          "end": 46.575
+        },
+        {
+          "text": "with",
+          "start": 46.6,
+          "end": 46.75
+        },
+        {
+          "text": "known",
+          "start": 46.775,
+          "end": 47.0
+        },
+        {
+          "text": "answers",
+          "start": 47.025,
+          "end": 47.4125
+        },
+        {
+          "text": "is",
+          "start": 47.425,
+          "end": 47.55
+        },
+        {
+          "text": "called",
+          "start": 47.575,
+          "end": 47.825
+        },
+        {
+          "text": "supervised",
+          "start": 47.85,
+          "end": 48.5125
+        },
+        {
+          "text": "learning",
+          "start": 48.5375,
+          "end": 48.925
+        },
+        {
+          "text": "Those",
+          "start": 49.8125,
+          "end": 50.1125
+        },
+        {
+          "text": "answers",
+          "start": 50.1375,
+          "end": 50.5375
+        },
+        {
+          "text": "guide",
+          "start": 50.5625,
+          "end": 50.85
+        },
+        {
+          "text": "the",
+          "start": 50.875,
+          "end": 50.975
+        },
+        {
+          "text": "adjustments",
+          "start": 51.0,
+          "end": 51.75
+        },
+        {
+          "text": "A",
+          "start": 52.6125,
+          "end": 52.75
+        },
+        {
+          "text": "person",
+          "start": 52.7625,
+          "end": 53.1125
+        },
+        {
+          "text": "does",
+          "start": 53.1375,
+          "end": 53.3
+        },
+        {
+          "text": "not",
+          "start": 53.3125,
+          "end": 53.5
+        },
+        {
+          "text": "have",
+          "start": 53.525,
+          "end": 53.7
+        },
+        {
+          "text": "to",
+          "start": 53.7125,
+          "end": 53.825
+        },
+        {
+          "text": "click",
+          "start": 53.85,
+          "end": 54.0875
+        },
+        {
+          "text": "each",
+          "start": 54.1125,
+          "end": 54.3125
+        },
+        {
+          "text": "training",
+          "start": 54.325,
+          "end": 54.7125
+        },
+        {
+          "text": "step",
+          "start": 54.7375,
+          "end": 55.025
+        },
+        {
+          "text": "the",
+          "start": 55.2375,
+          "end": 55.3375
+        },
+        {
+          "text": "computer",
+          "start": 55.3625,
+          "end": 55.875
+        },
+        {
+          "text": "can",
+          "start": 55.9,
+          "end": 56.0625
+        },
+        {
+          "text": "repeat",
+          "start": 56.0875,
+          "end": 56.4375
+        },
+        {
+          "text": "them",
+          "start": 56.4625,
+          "end": 56.6875
+        },
+        {
+          "text": "But",
+          "start": 57.575,
+          "end": 57.775
+        },
+        {
+          "text": "wrong",
+          "start": 57.8,
+          "end": 58.025
+        },
+        {
+          "text": "teaching",
+          "start": 58.05,
+          "end": 58.4125
+        },
+        {
+          "text": "names",
+          "start": 58.4375,
+          "end": 58.775
+        },
+        {
+          "text": "or",
+          "start": 58.7875,
+          "end": 58.8875
+        },
+        {
+          "text": "missing",
+          "start": 58.9,
+          "end": 59.2
+        },
+        {
+          "text": "ball",
+          "start": 59.225,
+          "end": 59.425
+        },
+        {
+          "text": "designs",
+          "start": 59.4375,
+          "end": 59.9
+        },
+        {
+          "text": "can",
+          "start": 59.925,
+          "end": 60.0875
+        },
+        {
+          "text": "still",
+          "start": 60.1125,
+          "end": 60.375
+        },
+        {
+          "text": "cause",
+          "start": 60.4,
+          "end": 60.675
+        },
+        {
+          "text": "errors",
+          "start": 60.7,
+          "end": 61.15
+        },
+        {
+          "text": "Repeating",
+          "start": 62.025,
+          "end": 62.5375
+        },
+        {
+          "text": "poor",
+          "start": 62.5625,
+          "end": 62.7875
+        },
+        {
+          "text": "examples",
+          "start": 62.8,
+          "end": 63.3875
+        },
+        {
+          "text": "many",
+          "start": 63.4,
+          "end": 63.6625
+        },
+        {
+          "text": "times",
+          "start": 63.6875,
+          "end": 64.075
+        },
+        {
+          "text": "does",
+          "start": 64.1,
+          "end": 64.275
+        },
+        {
+          "text": "not",
+          "start": 64.2875,
+          "end": 64.5
+        },
+        {
+          "text": "make",
+          "start": 64.525,
+          "end": 64.7
+        },
+        {
+          "text": "their",
+          "start": 64.725,
+          "end": 64.8875
+        },
+        {
+          "text": "information",
+          "start": 64.9125,
+          "end": 65.4875
+        },
+        {
+          "text": "correct",
+          "start": 65.5125,
+          "end": 65.975
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "3.1.8",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 66.8025,
+      "end": 90.3175,
+      "text": "Explain the difference in your own words. During training, known answers adjust the model. During prediction, the current model answers an input. The practical quiz asks you to organise that workflow and interpret a changed result. Independent activities have a separate provider. This guided scene must not invent that provider’s result or pretend it was completed.",
+      "words": [
+        {
+          "text": "Explain",
+          "start": 66.8625,
+          "end": 67.3625
+        },
+        {
+          "text": "the",
+          "start": 67.3875,
+          "end": 67.5
+        },
+        {
+          "text": "difference",
+          "start": 67.525,
+          "end": 67.9375
+        },
+        {
+          "text": "in",
+          "start": 67.9625,
+          "end": 68.075
+        },
+        {
+          "text": "your",
+          "start": 68.1,
+          "end": 68.2875
+        },
+        {
+          "text": "own",
+          "start": 68.3125,
+          "end": 68.45
+        },
+        {
+          "text": "words",
+          "start": 68.4625,
+          "end": 68.9125
+        },
+        {
+          "text": "During",
+          "start": 69.775,
+          "end": 70.0625
+        },
+        {
+          "text": "training",
+          "start": 70.0875,
+          "end": 70.5
+        },
+        {
+          "text": "known",
+          "start": 70.7,
+          "end": 70.925
+        },
+        {
+          "text": "answers",
+          "start": 70.95,
+          "end": 71.325
+        },
+        {
+          "text": "adjust",
+          "start": 71.35,
+          "end": 71.7
+        },
+        {
+          "text": "the",
+          "start": 71.725,
+          "end": 71.8125
+        },
+        {
+          "text": "model",
+          "start": 71.825,
+          "end": 72.2625
+        },
+        {
+          "text": "During",
+          "start": 73.1375,
+          "end": 73.475
+        },
+        {
+          "text": "prediction",
+          "start": 73.4875,
+          "end": 74.0625
+        },
+        {
+          "text": "the",
+          "start": 74.2625,
+          "end": 74.375
+        },
+        {
+          "text": "current",
+          "start": 74.4,
+          "end": 74.75
+        },
+        {
+          "text": "model",
+          "start": 74.7625,
+          "end": 75.1375
+        },
+        {
+          "text": "answers",
+          "start": 75.1625,
+          "end": 75.55
+        },
+        {
+          "text": "an",
+          "start": 75.575,
+          "end": 75.6875
+        },
+        {
+          "text": "input",
+          "start": 75.7125,
+          "end": 76.2125
+        },
+        {
+          "text": "The",
+          "start": 77.1,
+          "end": 77.2375
+        },
+        {
+          "text": "practical",
+          "start": 77.2625,
+          "end": 77.7875
+        },
+        {
+          "text": "quiz",
+          "start": 77.8125,
+          "end": 78.0875
+        },
+        {
+          "text": "asks",
+          "start": 78.1125,
+          "end": 78.4
+        },
+        {
+          "text": "you",
+          "start": 78.425,
+          "end": 78.5125
+        },
+        {
+          "text": "to",
+          "start": 78.5375,
+          "end": 78.6375
+        },
+        {
+          "text": "organise",
+          "start": 78.6625,
+          "end": 79.2
+        },
+        {
+          "text": "that",
+          "start": 79.225,
+          "end": 79.375
+        },
+        {
+          "text": "workflow",
+          "start": 79.4,
+          "end": 79.9125
+        },
+        {
+          "text": "and",
+          "start": 79.9375,
+          "end": 80.025
+        },
+        {
+          "text": "interpret",
+          "start": 80.05,
+          "end": 80.5375
+        },
+        {
+          "text": "a",
+          "start": 80.5625,
+          "end": 80.6125
+        },
+        {
+          "text": "changed",
+          "start": 80.625,
+          "end": 81.0375
+        },
+        {
+          "text": "result",
+          "start": 81.0625,
+          "end": 81.5625
+        },
+        {
+          "text": "Independent",
+          "start": 82.4375,
+          "end": 83.1125
+        },
+        {
+          "text": "activities",
+          "start": 83.1375,
+          "end": 83.7875
+        },
+        {
+          "text": "have",
+          "start": 83.8125,
+          "end": 83.95
+        },
+        {
+          "text": "a",
+          "start": 83.9625,
+          "end": 84.025
+        },
+        {
+          "text": "separate",
+          "start": 84.05,
+          "end": 84.5
+        },
+        {
+          "text": "provider",
+          "start": 84.525,
+          "end": 85.125
+        },
+        {
+          "text": "This",
+          "start": 86.0,
+          "end": 86.225
+        },
+        {
+          "text": "guided",
+          "start": 86.2375,
+          "end": 86.5875
+        },
+        {
+          "text": "scene",
+          "start": 86.6125,
+          "end": 86.875
+        },
+        {
+          "text": "must",
+          "start": 86.9,
+          "end": 87.1125
+        },
+        {
+          "text": "not",
+          "start": 87.125,
+          "end": 87.3125
+        },
+        {
+          "text": "invent",
+          "start": 87.325,
+          "end": 87.675
+        },
+        {
+          "text": "that",
+          "start": 87.7,
+          "end": 87.8375
+        },
+        {
+          "text": "provider’s",
+          "start": 87.85,
+          "end": 88.375
+        },
+        {
+          "text": "result",
+          "start": 88.4,
+          "end": 88.825
+        },
+        {
+          "text": "or",
+          "start": 88.85,
+          "end": 88.975
+        },
+        {
+          "text": "pretend",
+          "start": 88.9875,
+          "end": 89.3875
+        },
+        {
+          "text": "it",
+          "start": 89.4,
+          "end": 89.475
+        },
+        {
+          "text": "was",
+          "start": 89.5,
+          "end": 89.65
+        },
+        {
+          "text": "completed",
+          "start": 89.675,
+          "end": 90.2375
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    }
+  ]
+}

@@ -1,0 +1,951 @@
+{
+  "text": "Not without checking. Our teaching examples came only from sunny places. They do not show all the conditions in the garden. First we will inspect the information, then test both groups. No. Missing means we did not record the value. Zero is a real value. Measure it again if you can. Our check reports the incomplete row and leaves it out of this model, instead of inventing a measurement. No. It repeats the same observation. Our check counts the duplicate and keeps one copy. A genuinely new leaf can add information. A copied row does not add variety. Right. Good data needs useful measurements, checked labels and examples that fit the task. Cleaning the rows matters, but a clean dataset can still miss an important group. Now test our sun-only model on separate sunny and shaded examples. Compare the results for each group. One overall score can hide a group that gets poor answers. Add checked examples from both conditions, then test on the same held-out leaves again. The screen shows our calculated group results. Improvement here is evidence about these examples, not a promise about every real leaf.",
+  "voice": "en-US-GuyNeural",
+  "words": [
+    {
+      "text": "Not",
+      "start": 0.1,
+      "end": 0.4125
+    },
+    {
+      "text": "without",
+      "start": 0.4375,
+      "end": 0.7875
+    },
+    {
+      "text": "checking",
+      "start": 0.8,
+      "end": 1.2375
+    },
+    {
+      "text": "Our",
+      "start": 2.1,
+      "end": 2.325
+    },
+    {
+      "text": "teaching",
+      "start": 2.35,
+      "end": 2.7125
+    },
+    {
+      "text": "examples",
+      "start": 2.7375,
+      "end": 3.325
+    },
+    {
+      "text": "came",
+      "start": 3.35,
+      "end": 3.5625
+    },
+    {
+      "text": "only",
+      "start": 3.5875,
+      "end": 3.8625
+    },
+    {
+      "text": "from",
+      "start": 3.8875,
+      "end": 4.075
+    },
+    {
+      "text": "sunny",
+      "start": 4.1,
+      "end": 4.4125
+    },
+    {
+      "text": "places",
+      "start": 4.4375,
+      "end": 5.0375
+    },
+    {
+      "text": "They",
+      "start": 5.9125,
+      "end": 6.0625
+    },
+    {
+      "text": "do",
+      "start": 6.075,
+      "end": 6.2
+    },
+    {
+      "text": "not",
+      "start": 6.2125,
+      "end": 6.4125
+    },
+    {
+      "text": "show",
+      "start": 6.4375,
+      "end": 6.7
+    },
+    {
+      "text": "all",
+      "start": 6.725,
+      "end": 6.925
+    },
+    {
+      "text": "the",
+      "start": 6.95,
+      "end": 7.0625
+    },
+    {
+      "text": "conditions",
+      "start": 7.0875,
+      "end": 7.6625
+    },
+    {
+      "text": "in",
+      "start": 7.6875,
+      "end": 7.75
+    },
+    {
+      "text": "the",
+      "start": 7.775,
+      "end": 7.875
+    },
+    {
+      "text": "garden",
+      "start": 7.8875,
+      "end": 8.35
+    },
+    {
+      "text": "First",
+      "start": 9.225,
+      "end": 9.5875
+    },
+    {
+      "text": "we",
+      "start": 9.6125,
+      "end": 9.725
+    },
+    {
+      "text": "will",
+      "start": 9.75,
+      "end": 9.9
+    },
+    {
+      "text": "inspect",
+      "start": 9.925,
+      "end": 10.3
+    },
+    {
+      "text": "the",
+      "start": 10.325,
+      "end": 10.4125
+    },
+    {
+      "text": "information",
+      "start": 10.4375,
+      "end": 11.1
+    },
+    {
+      "text": "then",
+      "start": 11.2875,
+      "end": 11.4625
+    },
+    {
+      "text": "test",
+      "start": 11.4875,
+      "end": 11.8
+    },
+    {
+      "text": "both",
+      "start": 11.8125,
+      "end": 12.05
+    },
+    {
+      "text": "groups",
+      "start": 12.0625,
+      "end": 12.475
+    },
+    {
+      "text": "No.",
+      "start": 13.35,
+      "end": 13.9375
+    },
+    {
+      "text": "Missing",
+      "start": 14.8125,
+      "end": 15.2
+    },
+    {
+      "text": "means",
+      "start": 15.2125,
+      "end": 15.4625
+    },
+    {
+      "text": "we",
+      "start": 15.4875,
+      "end": 15.625
+    },
+    {
+      "text": "did",
+      "start": 15.65,
+      "end": 15.85
+    },
+    {
+      "text": "not",
+      "start": 15.875,
+      "end": 16.0875
+    },
+    {
+      "text": "record",
+      "start": 16.1,
+      "end": 16.4875
+    },
+    {
+      "text": "the",
+      "start": 16.5125,
+      "end": 16.5875
+    },
+    {
+      "text": "value",
+      "start": 16.6125,
+      "end": 17.075
+    },
+    {
+      "text": "Zero",
+      "start": 17.95,
+      "end": 18.45
+    },
+    {
+      "text": "is",
+      "start": 18.475,
+      "end": 18.6125
+    },
+    {
+      "text": "a",
+      "start": 18.6375,
+      "end": 18.7
+    },
+    {
+      "text": "real",
+      "start": 18.725,
+      "end": 19.0
+    },
+    {
+      "text": "value",
+      "start": 19.0125,
+      "end": 19.475
+    },
+    {
+      "text": "Measure",
+      "start": 20.3375,
+      "end": 20.7375
+    },
+    {
+      "text": "it",
+      "start": 20.7625,
+      "end": 20.8375
+    },
+    {
+      "text": "again",
+      "start": 20.8625,
+      "end": 21.2
+    },
+    {
+      "text": "if",
+      "start": 21.225,
+      "end": 21.35
+    },
+    {
+      "text": "you",
+      "start": 21.375,
+      "end": 21.5
+    },
+    {
+      "text": "can",
+      "start": 21.525,
+      "end": 21.925
+    },
+    {
+      "text": "Our",
+      "start": 22.8,
+      "end": 22.9875
+    },
+    {
+      "text": "check",
+      "start": 23.0,
+      "end": 23.2625
+    },
+    {
+      "text": "reports",
+      "start": 23.2875,
+      "end": 23.725
+    },
+    {
+      "text": "the",
+      "start": 23.75,
+      "end": 23.8625
+    },
+    {
+      "text": "incomplete",
+      "start": 23.8875,
+      "end": 24.4625
+    },
+    {
+      "text": "row",
+      "start": 24.475,
+      "end": 24.7375
+    },
+    {
+      "text": "and",
+      "start": 24.75,
+      "end": 24.85
+    },
+    {
+      "text": "leaves",
+      "start": 24.875,
+      "end": 25.125
+    },
+    {
+      "text": "it",
+      "start": 25.15,
+      "end": 25.2375
+    },
+    {
+      "text": "out",
+      "start": 25.2625,
+      "end": 25.4125
+    },
+    {
+      "text": "of",
+      "start": 25.425,
+      "end": 25.4875
+    },
+    {
+      "text": "this",
+      "start": 25.5125,
+      "end": 25.6875
+    },
+    {
+      "text": "model",
+      "start": 25.7125,
+      "end": 26.0375
+    },
+    {
+      "text": "instead",
+      "start": 26.3125,
+      "end": 26.6625
+    },
+    {
+      "text": "of",
+      "start": 26.675,
+      "end": 26.7625
+    },
+    {
+      "text": "inventing",
+      "start": 26.775,
+      "end": 27.225
+    },
+    {
+      "text": "a",
+      "start": 27.25,
+      "end": 27.3
+    },
+    {
+      "text": "measurement",
+      "start": 27.3125,
+      "end": 27.8875
+    },
+    {
+      "text": "No.",
+      "start": 28.7625,
+      "end": 29.35
+    },
+    {
+      "text": "It",
+      "start": 30.225,
+      "end": 30.4125
+    },
+    {
+      "text": "repeats",
+      "start": 30.4375,
+      "end": 30.8625
+    },
+    {
+      "text": "the",
+      "start": 30.8875,
+      "end": 31.0125
+    },
+    {
+      "text": "same",
+      "start": 31.025,
+      "end": 31.325
+    },
+    {
+      "text": "observation",
+      "start": 31.35,
+      "end": 32.1375
+    },
+    {
+      "text": "Our",
+      "start": 33.0125,
+      "end": 33.2
+    },
+    {
+      "text": "check",
+      "start": 33.2125,
+      "end": 33.4625
+    },
+    {
+      "text": "counts",
+      "start": 33.4875,
+      "end": 33.7875
+    },
+    {
+      "text": "the",
+      "start": 33.8125,
+      "end": 33.9375
+    },
+    {
+      "text": "duplicate",
+      "start": 33.9625,
+      "end": 34.525
+    },
+    {
+      "text": "and",
+      "start": 34.55,
+      "end": 34.6625
+    },
+    {
+      "text": "keeps",
+      "start": 34.6875,
+      "end": 34.9375
+    },
+    {
+      "text": "one",
+      "start": 34.9625,
+      "end": 35.1625
+    },
+    {
+      "text": "copy",
+      "start": 35.1875,
+      "end": 35.6625
+    },
+    {
+      "text": "A",
+      "start": 36.55,
+      "end": 36.7
+    },
+    {
+      "text": "genuinely",
+      "start": 36.7125,
+      "end": 37.2625
+    },
+    {
+      "text": "new",
+      "start": 37.2875,
+      "end": 37.4875
+    },
+    {
+      "text": "leaf",
+      "start": 37.5125,
+      "end": 37.8125
+    },
+    {
+      "text": "can",
+      "start": 37.8375,
+      "end": 38.0
+    },
+    {
+      "text": "add",
+      "start": 38.025,
+      "end": 38.2125
+    },
+    {
+      "text": "information",
+      "start": 38.225,
+      "end": 38.95
+    },
+    {
+      "text": "A",
+      "start": 39.825,
+      "end": 39.95
+    },
+    {
+      "text": "copied",
+      "start": 39.9625,
+      "end": 40.35
+    },
+    {
+      "text": "row",
+      "start": 40.375,
+      "end": 40.6125
+    },
+    {
+      "text": "does",
+      "start": 40.625,
+      "end": 40.8125
+    },
+    {
+      "text": "not",
+      "start": 40.8375,
+      "end": 41.0625
+    },
+    {
+      "text": "add",
+      "start": 41.0875,
+      "end": 41.25
+    },
+    {
+      "text": "variety",
+      "start": 41.275,
+      "end": 41.875
+    },
+    {
+      "text": "Right",
+      "start": 42.7625,
+      "end": 43.325
+    },
+    {
+      "text": "Good",
+      "start": 44.1875,
+      "end": 44.425
+    },
+    {
+      "text": "data",
+      "start": 44.45,
+      "end": 44.7125
+    },
+    {
+      "text": "needs",
+      "start": 44.7375,
+      "end": 44.9875
+    },
+    {
+      "text": "useful",
+      "start": 45.0125,
+      "end": 45.3625
+    },
+    {
+      "text": "measurements",
+      "start": 45.375,
+      "end": 45.9
+    },
+    {
+      "text": "checked",
+      "start": 46.0625,
+      "end": 46.325
+    },
+    {
+      "text": "labels",
+      "start": 46.35,
+      "end": 46.7125
+    },
+    {
+      "text": "and",
+      "start": 46.7375,
+      "end": 46.8125
+    },
+    {
+      "text": "examples",
+      "start": 46.825,
+      "end": 47.375
+    },
+    {
+      "text": "that",
+      "start": 47.4,
+      "end": 47.5375
+    },
+    {
+      "text": "fit",
+      "start": 47.5625,
+      "end": 47.7625
+    },
+    {
+      "text": "the",
+      "start": 47.7875,
+      "end": 47.8875
+    },
+    {
+      "text": "task",
+      "start": 47.9,
+      "end": 48.3625
+    },
+    {
+      "text": "Cleaning",
+      "start": 49.25,
+      "end": 49.625
+    },
+    {
+      "text": "the",
+      "start": 49.65,
+      "end": 49.75
+    },
+    {
+      "text": "rows",
+      "start": 49.775,
+      "end": 50.025
+    },
+    {
+      "text": "matters",
+      "start": 50.05,
+      "end": 50.475
+    },
+    {
+      "text": "but",
+      "start": 50.6875,
+      "end": 50.825
+    },
+    {
+      "text": "a",
+      "start": 50.8375,
+      "end": 50.9
+    },
+    {
+      "text": "clean",
+      "start": 50.9125,
+      "end": 51.1625
+    },
+    {
+      "text": "dataset",
+      "start": 51.1875,
+      "end": 51.6875
+    },
+    {
+      "text": "can",
+      "start": 51.7125,
+      "end": 51.8625
+    },
+    {
+      "text": "still",
+      "start": 51.875,
+      "end": 52.1375
+    },
+    {
+      "text": "miss",
+      "start": 52.15,
+      "end": 52.35
+    },
+    {
+      "text": "an",
+      "start": 52.375,
+      "end": 52.4625
+    },
+    {
+      "text": "important",
+      "start": 52.475,
+      "end": 52.925
+    },
+    {
+      "text": "group",
+      "start": 52.9375,
+      "end": 53.3
+    },
+    {
+      "text": "Now",
+      "start": 54.1625,
+      "end": 54.4
+    },
+    {
+      "text": "test",
+      "start": 54.4125,
+      "end": 54.7125
+    },
+    {
+      "text": "our",
+      "start": 54.7375,
+      "end": 54.85
+    },
+    {
+      "text": "sun-only",
+      "start": 54.875,
+      "end": 55.325
+    },
+    {
+      "text": "model",
+      "start": 55.3375,
+      "end": 55.7125
+    },
+    {
+      "text": "on",
+      "start": 55.7375,
+      "end": 55.8625
+    },
+    {
+      "text": "separate",
+      "start": 55.8875,
+      "end": 56.275
+    },
+    {
+      "text": "sunny",
+      "start": 56.3,
+      "end": 56.625
+    },
+    {
+      "text": "and",
+      "start": 56.65,
+      "end": 56.75
+    },
+    {
+      "text": "shaded",
+      "start": 56.775,
+      "end": 57.1375
+    },
+    {
+      "text": "examples",
+      "start": 57.1625,
+      "end": 57.8125
+    },
+    {
+      "text": "Compare",
+      "start": 58.675,
+      "end": 59.075
+    },
+    {
+      "text": "the",
+      "start": 59.1,
+      "end": 59.2125
+    },
+    {
+      "text": "results",
+      "start": 59.225,
+      "end": 59.7125
+    },
+    {
+      "text": "for",
+      "start": 59.7375,
+      "end": 59.9125
+    },
+    {
+      "text": "each",
+      "start": 59.9375,
+      "end": 60.125
+    },
+    {
+      "text": "group",
+      "start": 60.1375,
+      "end": 60.55
+    },
+    {
+      "text": "One",
+      "start": 61.425,
+      "end": 61.7
+    },
+    {
+      "text": "overall",
+      "start": 61.725,
+      "end": 62.1625
+    },
+    {
+      "text": "score",
+      "start": 62.1875,
+      "end": 62.5
+    },
+    {
+      "text": "can",
+      "start": 62.5125,
+      "end": 62.6625
+    },
+    {
+      "text": "hide",
+      "start": 62.6875,
+      "end": 62.9125
+    },
+    {
+      "text": "a",
+      "start": 62.9375,
+      "end": 63.0
+    },
+    {
+      "text": "group",
+      "start": 63.025,
+      "end": 63.275
+    },
+    {
+      "text": "that",
+      "start": 63.3,
+      "end": 63.4375
+    },
+    {
+      "text": "gets",
+      "start": 63.4625,
+      "end": 63.675
+    },
+    {
+      "text": "poor",
+      "start": 63.6875,
+      "end": 63.975
+    },
+    {
+      "text": "answers",
+      "start": 64.0,
+      "end": 64.4625
+    },
+    {
+      "text": "Add",
+      "start": 65.3375,
+      "end": 65.5875
+    },
+    {
+      "text": "checked",
+      "start": 65.6,
+      "end": 65.8625
+    },
+    {
+      "text": "examples",
+      "start": 65.8875,
+      "end": 66.4
+    },
+    {
+      "text": "from",
+      "start": 66.425,
+      "end": 66.5875
+    },
+    {
+      "text": "both",
+      "start": 66.6125,
+      "end": 66.825
+    },
+    {
+      "text": "conditions",
+      "start": 66.8375,
+      "end": 67.4
+    },
+    {
+      "text": "then",
+      "start": 67.625,
+      "end": 67.8125
+    },
+    {
+      "text": "test",
+      "start": 67.8375,
+      "end": 68.125
+    },
+    {
+      "text": "on",
+      "start": 68.15,
+      "end": 68.2375
+    },
+    {
+      "text": "the",
+      "start": 68.2625,
+      "end": 68.3625
+    },
+    {
+      "text": "same",
+      "start": 68.375,
+      "end": 68.65
+    },
+    {
+      "text": "held-out",
+      "start": 68.675,
+      "end": 69.075
+    },
+    {
+      "text": "leaves",
+      "start": 69.0875,
+      "end": 69.325
+    },
+    {
+      "text": "again",
+      "start": 69.35,
+      "end": 69.725
+    },
+    {
+      "text": "The",
+      "start": 70.6125,
+      "end": 70.75
+    },
+    {
+      "text": "screen",
+      "start": 70.7625,
+      "end": 71.0875
+    },
+    {
+      "text": "shows",
+      "start": 71.1125,
+      "end": 71.4125
+    },
+    {
+      "text": "our",
+      "start": 71.4375,
+      "end": 71.5625
+    },
+    {
+      "text": "calculated",
+      "start": 71.5875,
+      "end": 72.25
+    },
+    {
+      "text": "group",
+      "start": 72.2625,
+      "end": 72.5
+    },
+    {
+      "text": "results",
+      "start": 72.525,
+      "end": 73.075
+    },
+    {
+      "text": "Improvement",
+      "start": 73.9375,
+      "end": 74.4875
+    },
+    {
+      "text": "here",
+      "start": 74.5125,
+      "end": 74.7
+    },
+    {
+      "text": "is",
+      "start": 74.7125,
+      "end": 74.85
+    },
+    {
+      "text": "evidence",
+      "start": 74.875,
+      "end": 75.25
+    },
+    {
+      "text": "about",
+      "start": 75.275,
+      "end": 75.5125
+    },
+    {
+      "text": "these",
+      "start": 75.5375,
+      "end": 75.725
+    },
+    {
+      "text": "examples",
+      "start": 75.75,
+      "end": 76.325
+    },
+    {
+      "text": "not",
+      "start": 76.5,
+      "end": 76.7125
+    },
+    {
+      "text": "a",
+      "start": 76.725,
+      "end": 76.7875
+    },
+    {
+      "text": "promise",
+      "start": 76.8,
+      "end": 77.1875
+    },
+    {
+      "text": "about",
+      "start": 77.2125,
+      "end": 77.5
+    },
+    {
+      "text": "every",
+      "start": 77.5125,
+      "end": 77.7625
+    },
+    {
+      "text": "real",
+      "start": 77.775,
+      "end": 77.975
+    },
+    {
+      "text": "leaf",
+      "start": 78.0,
+      "end": 78.375
+    }
+  ]
+}

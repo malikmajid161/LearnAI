@@ -1,0 +1,119 @@
+{
+  "id": "4.2",
+  "chapters": [
+    {
+      "en": "Two mistakes, different effects",
+      "ur": "دو غلطیاں، الگ اثر"
+    },
+    {
+      "en": "Define Positive first",
+      "ur": "پہلے مثبت کا مطلب"
+    },
+    {
+      "en": "Give each case one cell",
+      "ur": "ہر مثال کا ایک خانہ"
+    },
+    {
+      "en": "A false positive",
+      "ur": "غلط مثبت"
+    },
+    {
+      "en": "A false negative",
+      "ur": "غلط منفی"
+    },
+    {
+      "en": "Change the decision setting",
+      "ur": "فیصلے کی ترتیب بدلیں"
+    },
+    {
+      "en": "Check the total",
+      "ur": "کل تعداد جانچیں"
+    },
+    {
+      "en": "Choose an improvement with evidence",
+      "ur": "ثبوت سے بہتری چنیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "4.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "matrix",
+      "text": {
+        "en": "At the fruit desk, a sound fruit can be wrongly flagged as damaged. A damaged fruit can also be wrongly allowed through as sound. Both reduce accuracy, but their effects differ. Before choosing an improvement, identify which error occurred and inspect the examples that caused it. One overall percentage does not tell this whole story.",
+        "ur": "ٹھیک پھل کو غلطی سے خراب کہہ سکتے ہیں۔ خراب پھل کو بھی ٹھیک سمجھ کر آگے بھیج سکتے ہیں۔ دونوں درستگی گھٹاتے ہیں، مگر اثر الگ ہے۔ بہتری چننے سے پہلے غلطی اور اس کی مثالیں دیکھیں۔ ایک مجموعی شرح یہ پوری بات نہیں بتاتی۔"
+      }
+    },
+    {
+      "id": "4.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "matrix",
+      "text": {
+        "en": "In this lesson, Positive means flagging damage. Negative means not flagging damage. These words do not mean good and bad. They name the decisions being counted. Define the positive condition before using false positive or false negative. If the positive condition changes, those error names refer to different cases.",
+        "ur": "یہاں مثبت کا مطلب نقصان کا نشان لگانا ہے۔ منفی کا مطلب نشان نہ لگانا۔ یہ اچھا برا نہیں بتاتے بلکہ فیصلوں کے نام ہیں۔ غلط مثبت یا غلط منفی کہنے سے پہلے مثبت حالت بتائیں۔ مثبت حالت بدلنے سے ان غلطیوں کا مطلب بدل جاتا ہے۔"
+      }
+    },
+    {
+      "id": "4.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "matrix",
+      "text": {
+        "en": "There are four inspection baskets. First read the checked condition: sound or damaged. Then read what Robo predicted. A sound fruit correctly allowed through belongs in one basket; a damaged fruit correctly flagged belongs in another. The other two baskets collect mistakes. These four destinations are the concrete version of a confusion matrix, a table that separates the kinds of result.",
+        "ur": "جانچ کی چار ٹوکریاں ہیں۔ پہلے جانچی حالت پڑھیں: ٹھیک یا خراب۔ پھر روبو کا اندازہ پڑھیں۔ درست آگے جانے والا ٹھیک پھل ایک ٹوکری میں اور درست نشان لگا خراب پھل دوسری میں ہے۔ باقی دو ٹوکریاں غلطیاں رکھتی ہیں۔ یہ چار منزلیں کنفیوژن میٹرکس کو سمجھاتی ہیں، جو نتیجوں کی قسم الگ کرنے والا جدول ہے۔"
+      }
+    },
+    {
+      "id": "4.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "matrix",
+      "text": {
+        "en": "Follow a sound fruit into the unnecessary-inspection basket. Robo predicted damage, but the checked condition is sound. This is a false positive, or false alarm. It can cause extra checking of a fruit that did not need it. Read both conditions on the basket. Its position on the screen does not define the mistake; the actual and predicted conditions do.",
+        "ur": "ٹھیک پھل کو غیر ضروری جانچ کی ٹوکری میں جاتے دیکھیں۔ روبو نے خراب کہا مگر جانچی حالت ٹھیک ہے۔ یہ فالس پازیٹو یا غلط خطرہ ہے۔ ایسے پھل کی اضافی جانچ ہو سکتی ہے جسے ضرورت نہ تھی۔ ٹوکری کی دونوں حالتیں پڑھیں۔ اسکرین پر جگہ غلطی کی تعریف نہیں؛ اصل اور اندازے کی حالت تعریف ہیں۔"
+      }
+    },
+    {
+      "id": "4.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "matrix",
+      "text": {
+        "en": "Now follow a damaged fruit that Robo wrongly allows through. This is a false negative, or missed damage. It reaches a different mistake basket because its consequence differs from a false alarm. The damaged appearance represents the checked condition; it is not copied into the model as an answer. Every destination still comes from a real prediction and its separate reference.",
+        "ur": "اب خراب پھل دیکھیں جسے روبو غلط آگے جانے دیتا ہے۔ یہ فالس نیگیٹو یا چھوٹا ہوا نقصان ہے۔ اس کی غلطی کی ٹوکری الگ ہے کیونکہ اثر غلط خطرے سے مختلف ہے۔ خراب شکل جانچی حالت دکھاتی ہے؛ یہ ماڈل کو جواب بنا کر نہیں دی جاتی۔ ہر منزل اب بھی اصل اندازے اور الگ جانچے جواب سے آتی ہے۔"
+      }
+    },
+    {
+      "id": "4.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "matrix",
+      "text": {
+        "en": "Move the decision control and recompute all predictions. Inspect both mistake counts. A setting may reduce one error while increasing the other. Do not assume one value is best everywhere. The useful trade-off depends on the task, the consequences of each mistake and results from a fair evaluation.",
+        "ur": "فیصلے کا کنٹرول بدل کر سب جواب دوبارہ نکالیں۔ دونوں غلطیوں کی تعداد دیکھیں۔ ایک کم تو دوسری بڑھ سکتی ہے۔ ایک قدر ہر جگہ بہترین نہیں۔ مناسب انتخاب کام، ہر غلطی کے اثر اور منصفانہ جانچ کے نتیجے پر منحصر ہے۔"
+      }
+    },
+    {
+      "id": "4.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "matrix",
+      "text": {
+        "en": "Every tested fruit belongs in exactly one cell. All four cells must add to the tested total. The two matching cells add to the correct count used for accuracy. This table is called a confusion matrix: it shows which classes were confused. It does not explain every cause; inspect the data and model as well.",
+        "ur": "ہر جانچا پھل ایک خانے میں آتا ہے۔ چاروں جمع کریں تو کل تعداد ملے۔ درست دو خانے درستگی کی صحیح تعداد دیتے ہیں۔ اسے کنفیوژن میٹرکس کہتے ہیں: یہ قسموں کی الجھن دکھاتی ہے۔ ہر وجہ نہیں بتاتی؛ ڈیٹا اور ماڈل بھی دیکھیں۔"
+      }
+    },
+    {
+      "id": "4.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "matrix",
+      "text": {
+        "en": "Use the practical quiz to place inspection cards and explain which mistake matters in a stated situation. Compare both classes, not accuracy alone. Lesson 4.3 introduces a different problem: a model may follow training details too closely or be too limited to capture a useful pattern. Separate data helps us notice both problems.",
+        "ur": "عملی کوئز میں کارڈ رکھیں اور دی گئی صورت میں اہم غلطی کی وجہ بتائیں۔ دونوں قسمیں دیکھیں، صرف درستگی نہیں۔ سبق ۴.۳ میں ماڈل تربیتی تفصیل کے بہت پیچھے چل سکتا ہے یا مفید انداز پکڑنے میں محدود ہو سکتا ہے۔ الگ ڈیٹا دونوں مسئلے دکھاتا ہے۔"
+      }
+    }
+  ]
+}

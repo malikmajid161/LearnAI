@@ -13,10 +13,11 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
 | 1.1 | What is AI? | building | builder:khuzaima | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
-| 1.2 | AI vs Ordinary Software | built | builder:majid | PR #16; scene and lesson quiz; independent review pending |
-| 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
-| 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
-| 2.3 | Data quality and bias | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 1.2 | AI vs Ordinary Software | building | builder:majid | Owner-requested simple explanation and step-by-step traffic revision, 16 December 2026; review pending |
+| 1.3 | AI in everyday life | building | builder:majid | Owner-authorized topic, original character artwork, computed recommendations and lesson quiz; 16 December 2026 |
+| 2.1 | Types of data | building | builder:majid | Owner-requested new Sana/Robo story and data visuals, 16 December 2026; complete bilingual narration and 3D male guide/cute Robo; human review pending |
+| 2.2 | Labels and datasets | building | builder:majid | Owner-requested new recycling story with actual nearest-example calculations, 16 December 2026; complete bilingual narration and live 3D characters; human review pending |
+| 2.3 | Data quality and bias | building | builder:majid | Owner-requested new garden story with computed quality/group results, 16 December 2026; complete bilingual narration and live 3D characters; human review pending |
 | 3.1 | Learning from examples | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
 | 3.2 | Training versus testing data | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
 | 3.3 | Learning without labels | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
@@ -46,6 +47,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 |---|---|---|---|---|
 | 1.1 | What is AI? | building | builder:khuzaima | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
 | 1.2 | AI versus ordinary software | planned | none | |
+| 1.3 | AI in everyday life | building | builder:khuzaima | Separate recommendation challenges and four-question practice implemented, 16 December 2026; verification in progress |
 | 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 2.3 | Data quality and bias | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |

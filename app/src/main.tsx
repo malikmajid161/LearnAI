@@ -9,6 +9,8 @@ import "./home-layout.css";
 import "./ui-foundations.css";
 import "./course-lab.css";
 import "./interface-system.css";
+import "./lesson-player-frame.css";
+import "./phase-pages.css";
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
 // Electron applies native page zoom. Match it in browser previews without doubling it.

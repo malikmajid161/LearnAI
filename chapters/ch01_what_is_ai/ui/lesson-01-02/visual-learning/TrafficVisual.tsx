@@ -170,6 +170,17 @@ export function TrafficVisual({
   const label = (en: string, urText: string) => (ur ? urText : en);
   return (
     <div className="traffic-visual">
+      <p className="traffic-reading-guide">
+        {section < 7
+          ? label(
+              "For now, both lights use 12 seconds. The lesson first explains the timer and trains the model. From “Check the result”, the right light uses the model's guess to choose 12 or 20 seconds.",
+              "ابھی دونوں لائٹیں ۱۲ سیکنڈ استعمال کرتی ہیں۔ پہلے سبق ٹائمر سمجھاتا اور ماڈل کو سکھاتا ہے۔ «نتیجہ جانچیں» سے دائیں لائٹ ماڈل کے اندازے سے ۱۲ یا ۲۰ سیکنڈ چنتی ہے۔",
+            )
+          : label(
+              "Left: a fixed 12-second timer. Right: the learned model guesses quiet or busy when a road turns green; a written rule chooses 12 or 20 seconds. Watch one full light change before comparing. AI may make a wrong guess.",
+              "بائیں: ہمیشہ ۱۲ سیکنڈ کا ٹائمر۔ دائیں: سڑک کی بتی سبز ہوتے وقت سیکھا ہوا ماڈل کم یا زیادہ ٹریفک کا اندازہ لگاتا ہے؛ لکھا ہوا اصول ۱۲ یا ۲۰ سیکنڈ چنتا ہے۔ موازنہ کرنے سے پہلے ایک بار بتی بدلنے دیں۔ اے آئی غلط اندازہ بھی لگا سکتی ہے۔",
+            )}
+      </p>
       <canvas
         ref={canvas}
         width="960"

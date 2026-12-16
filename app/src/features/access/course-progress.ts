@@ -6,7 +6,7 @@ import { lessons } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/conten
 import { guidedLessons } from "../guided-learning/catalog";
 
 export const chapterLessons = [
-  ["1.1", "1.2"],
+  ["1.1", "1.2", "1.3"],
   ["2.0", ...lessons.map(({ id }) => id)],
   guidedLessons.filter(({ chapter }) => chapter === 3).map(({ id }) => id),
   guidedLessons.filter(({ chapter }) => chapter === 4).map(({ id }) => id),
@@ -67,8 +67,10 @@ export function courseProgress(session = readAccessSession()) {
   ].flatMap((quiz) => quiz?.score === undefined ? [] : [{ score: quiz.score, at: quiz.at }]);
   const latestQuiz = [...quizzes].sort((a, b) => b.at - a.at)[0];
   const completedActivities = new Set(guidedLessons.filter(({ id }) => entry("activity." + id)).map(({ id }) => id));
+  if (entry("activity.1.3")) completedActivities.add("1.3");
   const activities = Object.values(dataProgress.activities).filter(Boolean).length
     + Number(Boolean(entry("activity.1")))
+    + Number(Boolean(entry("activity.1.3")))
     + guidedLessons.filter(({ id }) => completedActivities.has(id) || entry("practice." + id)).length;
   return { completed, quizzes, latestQuiz, activities, completedActivities };
 }

@@ -5,6 +5,7 @@ import { lessonTwoPracticeHash, pageHash } from "../../../../app/src/navigation"
 import { useInterfaceLanguage } from "../../../../app/src/InterfaceLanguage";
 import { WhatIf } from "./visual-learning/WhatIf";
 import { DifferenceSimulation } from "./DifferenceSimulation";
+import { SimpleTrafficSimulation } from "./SimpleTrafficSimulation";
 import { useEffect, useRef, useState } from "react";
 import { ChapterNavigation } from "../ChapterNavigation";
 import {
@@ -55,7 +56,8 @@ export function LessonTwo() {
   const { clips, total } = playback[language];
   const [index, setIndex] = useState(0),
     [playing, setPlaying] = useState(false),
-    [showDifference, setShowDifference] = useState(false),
+    [showDifference, setShowDifference] = useState(true),
+    [showTrafficIntro, setShowTrafficIntro] = useState(false),
     [speed, setSpeed] = useState(1),
     [muted, setMuted] = useState(false),
     [elapsed, setElapsed] = useState(0),
@@ -188,6 +190,7 @@ export function LessonTwo() {
   };
   const sectionLinks = [
     { index: -1, title: u("The difference", "فرق کیا ہے؟") },
+    { index: -2, title: u("Try one traffic decision", "ٹریفک کا ایک فیصلہ آزمائیں") },
     { index: 0, title: u("Two traffic lights", "دو ٹریفک لائٹیں") },
     { index: 1, title: u("A fixed timer", "مقررہ ٹائمر") },
     { index: 3, title: u("Learning from pictures", "تصویروں سے سیکھنا") },
@@ -196,13 +199,15 @@ export function LessonTwo() {
   ];
   const activeSection = showDifference
     ? 0
+    : showTrafficIntro ? 1
     : sectionLinks.reduce(
-        (current, link, i) => (index >= link.index ? i : current),
-        0,
+        (current, link, i) => (link.index >= 0 && index >= link.index ? i : current),
+        2,
       );
   function openSection(section: number) {
     const target = sectionLinks[section].index;
-    setShowDifference(target < 0);
+    setShowDifference(target === -1);
+    setShowTrafficIntro(target === -2);
     setPlaying(target >= 0);
     select(Math.max(0, target));
   }
@@ -248,8 +253,8 @@ export function LessonTwo() {
           <h1>{u("AI and ordinary software", "اے آئی اور عام سافٹ ویئر")}</h1>
           <p>
             {u(
-              "Try two ways to unlock a phone, then compare the decisions made by two traffic lights.",
-              "فون کھولنے کے دو طریقے آزمائیں، پھر دو ٹریفک لائٹوں کے فیصلوں کا موازنہ کریں۔",
+              "First understand the difference. Try a phone example, then make one simple traffic decision before watching the moving junctions.",
+              "پہلے فرق سمجھیں۔ فون کی مثال آزمائیں، پھر چلتے ہوئے چوراہے دیکھنے سے پہلے ٹریفک کا ایک سادہ فیصلہ آزمائیں۔",
             )}
           </p>
         </header>
@@ -273,6 +278,8 @@ export function LessonTwo() {
         <div className="lesson-stage-stack">
         {showDifference ? (
           <DifferenceSimulation />
+        ) : showTrafficIntro ? (
+          <SimpleTrafficSimulation />
         ) : (
           <>
             <section

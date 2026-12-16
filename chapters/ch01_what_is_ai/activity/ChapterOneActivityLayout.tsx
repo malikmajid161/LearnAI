@@ -5,6 +5,7 @@ import { useInterfaceLanguage } from "../../../app/src/InterfaceLanguage";
 import { pageHash } from "../../../app/src/navigation";
 import { ChapterNavigation } from "../ui/ChapterNavigation";
 import "./chapter-one-activity.css";
+import { LectureHeading } from "../../../app/src/features/narrated-learning/LectureHeading";
 
 export function ChapterOneActivityLayout({
   lesson,
@@ -37,13 +38,7 @@ export function ChapterOneActivityLayout({
       )}
       <main className="chapter-one-activity-content">
         <CourseBack href={lessonHash} />
-        <header className="ai-intro-heading">
-          <p className="eyebrow">
-            {ur ? `سبق ${lesson} · سرگرمی` : `Lesson ${lesson} · Activity`}
-          </p>
-          <h1>{title}</h1>
-          <p>{instruction}</p>
-        </header>
+        <LectureHeading lesson={lesson} title={title} description={instruction} phase="activity" />
         {children}
       </main>
     </div>

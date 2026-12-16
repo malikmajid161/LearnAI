@@ -10,6 +10,7 @@ import { guidedLessons } from "./features/guided-learning/catalog";
 
 const titles = new Map([
   ["1.1", strings.lesson_one], ["1.2", strings.lesson_two],
+  ["1.3", { en: "AI in everyday life", ur: "روزمرہ زندگی میں اے آئی" }],
   ...[intro, ...lessons, ...guidedLessons].map(({ id, title }) => [id, title] as const),
 ]);
 const chapterTitles = [strings.c1, strings.c2, strings.c3, strings.c4, strings.c5, strings.c6, strings.c7, strings.c8, strings.c9, strings.c10];
@@ -17,6 +18,7 @@ const concepts = ["scan", "data", "learn", "evaluate"] as const;
 const fairSamples = { sunny: [24, 48], rainy: [12, 24] } as const;
 const scenarios = new Map([
   ["1.1", strings.detail], ["1.2", strings.lesson_two_detail],
+  ["1.3", { en: "Follow everyday predictions and check their limits", ur: "روزمرہ کے اندازے اور ان کی حد سمجھیں" }],
   ...[intro, ...lessons, ...guidedLessons].map(({ id, scenario }) => [id, scenario] as const),
 ]);
 

@@ -1,4 +1,5 @@
-import { CourseHeader, TopicOpening } from "../../CourseInterface";
+import { LectureHeading } from "../narrated-learning/LectureHeading";
+import { CourseHeader } from "../../CourseInterface";
 import { ConceptArt } from "../../ConceptArt";
 import { courseProgress } from "../access/course-progress";
 import { CourseBack } from "../../CourseBack";
@@ -10,6 +11,7 @@ import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { guidedLessons, guideText } from "./catalog";
 import { GuidedPractice } from "./GuidedPractice";
 import { GuidedPlayer } from "./GuidedPlayer";
+import { UniformLessonStory } from "../narrated-learning/UniformLessonStory";
 import "./guided-learning.css";
 
 /** Hash changes retain the requested lesson rather than returning to its overview. */
@@ -55,21 +57,8 @@ export function GuidedCourse() {
           />
         )}
         {!overview && (
-          <header className="gl-title">
-            <p>
-              {text("chapter")} {chapter}
-            </p>
-            <h1>
-              {lesson
-                ? lesson.title[language]
-                : text(chapter === 3 ? "chapter3" : "chapter4")}
-            </h1>
-            <p>
-              {lesson
-                ? lesson.scenario[language]
-                : text(chapter === 3 ? "overview3" : "overview4")}
-            </p>
-          </header>
+          <LectureHeading phase={hash.endsWith("/activity") ? "activity" : hash.endsWith("/quiz") ? "quiz" : undefined} lesson={lesson?.id ?? String(chapter)} title={lesson?.title[language] ?? text(chapter===3?"chapter3":"chapter4")} description={lesson?.scenario[language] ?? text(chapter===3?"overview3":"overview4")}/>
+
         )}
         {!lesson && hash.endsWith("/quiz") ? (
           <GuidedPractice
@@ -92,19 +81,7 @@ export function GuidedCourse() {
             </>
           ) : (
             <>
-              <TopicOpening key={lesson.id} lesson={lesson.id}>
-                <GuidedPlayer key={lesson.id} lesson={lesson} language={language} />
-              </TopicOpening>
-              <section className="gl-card gl-handoff">
-                <h2>{text("handoffTitle")}</h2>
-                <p>{text("handoffPending")}</p>
-                <a
-                  className="gl-link-button"
-                  href={`#/lesson/${lesson.id}/activity`}
-                >
-                  {text("practice")}
-                </a>
-              </section>
+              <UniformLessonStory key={lesson.id} lesson={lesson.id} embedded />
             </>
           )
         ) : (
@@ -149,7 +126,7 @@ export function GuidedCourse() {
             <a className="gl-link-button" href="#/model-lab">{language === "ur" ? "ٹیوٹوریل کھولیں" : "Open Tutorial"}</a>
           </section>
         )}
-        {lesson && (
+        {lesson && hash.endsWith("/activity") && (
           <nav className="gl-footer-nav">
             <a href={`#/chapter/${chapter}`}>
               {text("chapter")} {chapter}

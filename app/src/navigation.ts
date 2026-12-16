@@ -9,6 +9,7 @@ export type Page =
   | "guided-course"
   | "chapter-two"
   | "lesson-two"
+  | "lesson-three"
   | "lesson-two-activity"
   | "home"
   | "chapter"
@@ -24,6 +25,7 @@ export function pageHash(page: Page): string {
     "model-lab": "#/model-lab",
     "guided-course": "#/chapter/3",
     "lesson-two": "#/lesson/1.2",
+    "lesson-three": "#/lesson/1.3",
     "lesson-two-activity": "#/lesson/1.2/activity",
     "chapter-two": "#/chapter/2",
     home: "#/home",
@@ -35,7 +37,8 @@ export function pageHash(page: Page): string {
 }
 /** Read Page at this module boundary. */
 export function readPage(hash: string): Page {
-  if (/^#\/lesson\/(?:1\.3|(?:[5-9]|10)\.[123])(?:\/(?:activity|quiz|practice))?$/.test(hash)) return "locked-lesson";
+  if (/^#\/lesson\/1\.3(?:\/(?:activity|quiz|practice))?$/.test(hash)) return "lesson-three";
+  if (/^#\/lesson\/(?:[5-9]|10)\.[123](?:\/(?:activity|quiz|practice))?$/.test(hash)) return "locked-lesson";
   if (hash === "#/lesson/1.1/quiz") return "lesson-practice";
   if (/^#\/(?:chapter\/(?:[5-9]|10)(?:\/.*)?|lesson\/(?:[5-9]|10)\..*)$/.test(hash)) return "locked-chapter";
   if (hash === pageHash("model-lab")) return "model-lab";
@@ -46,7 +49,7 @@ export function readPage(hash: string): Page {
   )
     return "guided-course";
   if (
-    /^#\/(?:chapter\/2(?:\/quiz)?|lesson\/2\.(?:0|[123](?:\/(?:activity|quiz))?))$/.test(
+    /^#\/(?:chapter\/2(?:\/quiz)?|lesson\/2\.(?:0|[123])(?:\/(?:activity|quiz))?)$/.test(
       hash,
     )
   )
@@ -54,7 +57,7 @@ export function readPage(hash: string): Page {
   if (hash === pageHash("lesson-two-activity")) return "lesson-two-activity";
   if (hash === pageHash("lesson-two") || hash === lessonTwoPracticeHash)
     return "lesson-two";
-  if (hash === "#/lesson/1.1/practice") return "activity";
+  if (hash === "#/lesson/1.1/practice" || hash === "#/lesson/1.1/activity") return "activity";
   if (hash === "#/chapter/1") return "chapter";
   if (
     hash === "#/lesson/1.1" ||

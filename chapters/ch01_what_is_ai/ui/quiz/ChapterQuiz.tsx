@@ -1,6 +1,7 @@
 import { HeaderAccount } from "../../../../app/src/features/access/HeaderAccount";
 // Chapter quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
+import { QuizFocusNotice, useQuizFocus } from "../../../../app/src/features/assessment/useQuizFocus";
 import {
   answerQuestion,
   createAttempt,
@@ -84,9 +85,9 @@ export function ChapterQuiz({
   const leave = (go: () => void) => {
     go();
   };
-  const submit = () => {
+  const submit = (forced = false) => {
     if (submission.current) return;
-    const events = submitAttempt(attempt);
+    const events = forced ? [{ type: "quiz_submitted" as const, data: { chapter: attempt.chapter, scope: "chapter" as const, score: score.score, attempts: attempt.number } }] : submitAttempt(attempt);
     if (!events) return;
     submission.current = true;
     setHistory((previous) => [...previous, score]);
@@ -106,11 +107,13 @@ export function ChapterQuiz({
     setIndex(0);
     setMode("question");
   };
+  const quizFocus = useQuizFocus(mode === "question" || mode === "review", `chapter1:${attempt.number}`, () => submit(true));
   return (
     <div
       className="app-shell lesson-shell quiz-shell chapter-one-quiz"
       dir={lang === "ur" ? "rtl" : "ltr"}
     >
+      <QuizFocusNotice warnings={quizFocus.warnings} submitted={mode === "result"}/>
       <header className="course-header">
         <a
           className="brand"
@@ -370,7 +373,7 @@ export function ChapterQuiz({
                   <button
                     className="primary"
                     disabled={score.answered !== score.total}
-                    onClick={submit}
+                    onClick={() => submit()}
                   >
                     {t("submit")}
                   </button>

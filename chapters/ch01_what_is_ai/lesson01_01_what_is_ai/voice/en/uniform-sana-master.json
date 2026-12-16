@@ -1,0 +1,872 @@
+{
+  "text": "AI stands for artificial intelligence. Think of software that can help a computer do jobs like recognizing a face or guessing your next word. A calculator follows a fixed rule to add numbers. Many AI programs learn patterns from lots of examples, then use what they learned to make a guess about something new. Place your card on the scanner. It reads the number on the card and checks the school's list. The camera sees a face. The phone checks how similar it is to the face saved earlier. Try it here with two cartoon faces. Yes. The keyboard guesses your next word. Video apps can use what you watched to suggest something you might like. Maps can use recent traffic speeds to suggest a faster road. Some AI tools can turn words or a picture into a short video. Try describing a student putting a bottle into a blue bin. Turn to a partner. Pick one example. What did the computer receive? Now tell your partner how you would check the answer.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "AI",
+      "start": 0.1,
+      "end": 0.5125
+    },
+    {
+      "text": "stands",
+      "start": 0.5375,
+      "end": 0.95
+    },
+    {
+      "text": "for",
+      "start": 0.975,
+      "end": 1.15
+    },
+    {
+      "text": "artificial",
+      "start": 1.175,
+      "end": 1.75
+    },
+    {
+      "text": "intelligence",
+      "start": 1.7625,
+      "end": 2.5
+    },
+    {
+      "text": "Think",
+      "start": 3.375,
+      "end": 3.6375
+    },
+    {
+      "text": "of",
+      "start": 3.65,
+      "end": 3.75
+    },
+    {
+      "text": "software",
+      "start": 3.775,
+      "end": 4.275
+    },
+    {
+      "text": "that",
+      "start": 4.3,
+      "end": 4.4375
+    },
+    {
+      "text": "can",
+      "start": 4.4625,
+      "end": 4.5875
+    },
+    {
+      "text": "help",
+      "start": 4.6125,
+      "end": 4.8125
+    },
+    {
+      "text": "a",
+      "start": 4.825,
+      "end": 4.8875
+    },
+    {
+      "text": "computer",
+      "start": 4.9,
+      "end": 5.3625
+    },
+    {
+      "text": "do",
+      "start": 5.3875,
+      "end": 5.5125
+    },
+    {
+      "text": "jobs",
+      "start": 5.525,
+      "end": 5.9125
+    },
+    {
+      "text": "like",
+      "start": 5.9375,
+      "end": 6.125
+    },
+    {
+      "text": "recognizing",
+      "start": 6.15,
+      "end": 6.775
+    },
+    {
+      "text": "a",
+      "start": 6.8,
+      "end": 6.8625
+    },
+    {
+      "text": "face",
+      "start": 6.875,
+      "end": 7.2375
+    },
+    {
+      "text": "or",
+      "start": 7.25,
+      "end": 7.375
+    },
+    {
+      "text": "guessing",
+      "start": 7.4,
+      "end": 7.7
+    },
+    {
+      "text": "your",
+      "start": 7.725,
+      "end": 7.8375
+    },
+    {
+      "text": "next",
+      "start": 7.8625,
+      "end": 8.1375
+    },
+    {
+      "text": "word",
+      "start": 8.1625,
+      "end": 8.5
+    },
+    {
+      "text": "A",
+      "start": 9.375,
+      "end": 9.5125
+    },
+    {
+      "text": "calculator",
+      "start": 9.525,
+      "end": 10.1875
+    },
+    {
+      "text": "follows",
+      "start": 10.2125,
+      "end": 10.5875
+    },
+    {
+      "text": "a",
+      "start": 10.6125,
+      "end": 10.675
+    },
+    {
+      "text": "fixed",
+      "start": 10.7,
+      "end": 11.0125
+    },
+    {
+      "text": "rule",
+      "start": 11.0375,
+      "end": 11.2625
+    },
+    {
+      "text": "to",
+      "start": 11.2875,
+      "end": 11.4125
+    },
+    {
+      "text": "add",
+      "start": 11.4375,
+      "end": 11.65
+    },
+    {
+      "text": "numbers",
+      "start": 11.675,
+      "end": 12.175
+    },
+    {
+      "text": "Many",
+      "start": 13.05,
+      "end": 13.4125
+    },
+    {
+      "text": "AI",
+      "start": 13.425,
+      "end": 13.7
+    },
+    {
+      "text": "programs",
+      "start": 13.725,
+      "end": 14.2625
+    },
+    {
+      "text": "learn",
+      "start": 14.2875,
+      "end": 14.5
+    },
+    {
+      "text": "patterns",
+      "start": 14.5125,
+      "end": 14.95
+    },
+    {
+      "text": "from",
+      "start": 14.975,
+      "end": 15.1375
+    },
+    {
+      "text": "lots",
+      "start": 15.1625,
+      "end": 15.4125
+    },
+    {
+      "text": "of",
+      "start": 15.425,
+      "end": 15.5
+    },
+    {
+      "text": "examples",
+      "start": 15.525,
+      "end": 16.075
+    },
+    {
+      "text": "then",
+      "start": 16.325,
+      "end": 16.4875
+    },
+    {
+      "text": "use",
+      "start": 16.5125,
+      "end": 16.675
+    },
+    {
+      "text": "what",
+      "start": 16.7,
+      "end": 16.8375
+    },
+    {
+      "text": "they",
+      "start": 16.8625,
+      "end": 16.9625
+    },
+    {
+      "text": "learned",
+      "start": 16.9875,
+      "end": 17.2125
+    },
+    {
+      "text": "to",
+      "start": 17.2375,
+      "end": 17.3
+    },
+    {
+      "text": "make",
+      "start": 17.3125,
+      "end": 17.4875
+    },
+    {
+      "text": "a",
+      "start": 17.5,
+      "end": 17.5625
+    },
+    {
+      "text": "guess",
+      "start": 17.5875,
+      "end": 17.8125
+    },
+    {
+      "text": "about",
+      "start": 17.8375,
+      "end": 18.0875
+    },
+    {
+      "text": "something",
+      "start": 18.1125,
+      "end": 18.45
+    },
+    {
+      "text": "new",
+      "start": 18.475,
+      "end": 18.775
+    },
+    {
+      "text": "Place",
+      "start": 19.6625,
+      "end": 19.9625
+    },
+    {
+      "text": "your",
+      "start": 19.9875,
+      "end": 20.125
+    },
+    {
+      "text": "card",
+      "start": 20.15,
+      "end": 20.4625
+    },
+    {
+      "text": "on",
+      "start": 20.4875,
+      "end": 20.575
+    },
+    {
+      "text": "the",
+      "start": 20.6,
+      "end": 20.6875
+    },
+    {
+      "text": "scanner",
+      "start": 20.7125,
+      "end": 21.2375
+    },
+    {
+      "text": "It",
+      "start": 22.125,
+      "end": 22.3125
+    },
+    {
+      "text": "reads",
+      "start": 22.3375,
+      "end": 22.575
+    },
+    {
+      "text": "the",
+      "start": 22.6,
+      "end": 22.7
+    },
+    {
+      "text": "number",
+      "start": 22.725,
+      "end": 23.0625
+    },
+    {
+      "text": "on",
+      "start": 23.0875,
+      "end": 23.175
+    },
+    {
+      "text": "the",
+      "start": 23.2,
+      "end": 23.3
+    },
+    {
+      "text": "card",
+      "start": 23.325,
+      "end": 23.675
+    },
+    {
+      "text": "and",
+      "start": 23.7,
+      "end": 23.8125
+    },
+    {
+      "text": "checks",
+      "start": 23.825,
+      "end": 24.1125
+    },
+    {
+      "text": "the",
+      "start": 24.125,
+      "end": 24.2375
+    },
+    {
+      "text": "school's",
+      "start": 24.25,
+      "end": 24.625
+    },
+    {
+      "text": "list",
+      "start": 24.6375,
+      "end": 25.0125
+    },
+    {
+      "text": "The",
+      "start": 25.9,
+      "end": 26.05
+    },
+    {
+      "text": "camera",
+      "start": 26.075,
+      "end": 26.525
+    },
+    {
+      "text": "sees",
+      "start": 26.55,
+      "end": 26.8125
+    },
+    {
+      "text": "a",
+      "start": 26.8375,
+      "end": 26.9
+    },
+    {
+      "text": "face",
+      "start": 26.9125,
+      "end": 27.425
+    },
+    {
+      "text": "The",
+      "start": 28.3,
+      "end": 28.4375
+    },
+    {
+      "text": "phone",
+      "start": 28.45,
+      "end": 28.6875
+    },
+    {
+      "text": "checks",
+      "start": 28.7,
+      "end": 28.975
+    },
+    {
+      "text": "how",
+      "start": 29.0,
+      "end": 29.1375
+    },
+    {
+      "text": "similar",
+      "start": 29.1625,
+      "end": 29.6875
+    },
+    {
+      "text": "it",
+      "start": 29.7125,
+      "end": 29.8
+    },
+    {
+      "text": "is",
+      "start": 29.825,
+      "end": 29.975
+    },
+    {
+      "text": "to",
+      "start": 30.0,
+      "end": 30.0875
+    },
+    {
+      "text": "the",
+      "start": 30.1,
+      "end": 30.225
+    },
+    {
+      "text": "face",
+      "start": 30.2375,
+      "end": 30.55
+    },
+    {
+      "text": "saved",
+      "start": 30.575,
+      "end": 30.8875
+    },
+    {
+      "text": "earlier",
+      "start": 30.9125,
+      "end": 31.425
+    },
+    {
+      "text": "Try",
+      "start": 32.3,
+      "end": 32.55
+    },
+    {
+      "text": "it",
+      "start": 32.5625,
+      "end": 32.6375
+    },
+    {
+      "text": "here",
+      "start": 32.6625,
+      "end": 32.875
+    },
+    {
+      "text": "with",
+      "start": 32.9,
+      "end": 33.0625
+    },
+    {
+      "text": "two",
+      "start": 33.0875,
+      "end": 33.275
+    },
+    {
+      "text": "cartoon",
+      "start": 33.3,
+      "end": 33.7375
+    },
+    {
+      "text": "faces",
+      "start": 33.7625,
+      "end": 34.35
+    },
+    {
+      "text": "Yes",
+      "start": 35.2375,
+      "end": 35.825
+    },
+    {
+      "text": "The",
+      "start": 36.6875,
+      "end": 36.825
+    },
+    {
+      "text": "keyboard",
+      "start": 36.85,
+      "end": 37.3125
+    },
+    {
+      "text": "guesses",
+      "start": 37.3375,
+      "end": 37.7
+    },
+    {
+      "text": "your",
+      "start": 37.725,
+      "end": 37.8625
+    },
+    {
+      "text": "next",
+      "start": 37.8875,
+      "end": 38.175
+    },
+    {
+      "text": "word",
+      "start": 38.2,
+      "end": 38.5625
+    },
+    {
+      "text": "Video",
+      "start": 39.4375,
+      "end": 39.8875
+    },
+    {
+      "text": "apps",
+      "start": 39.9125,
+      "end": 40.1375
+    },
+    {
+      "text": "can",
+      "start": 40.15,
+      "end": 40.3
+    },
+    {
+      "text": "use",
+      "start": 40.325,
+      "end": 40.5375
+    },
+    {
+      "text": "what",
+      "start": 40.55,
+      "end": 40.7125
+    },
+    {
+      "text": "you",
+      "start": 40.725,
+      "end": 40.85
+    },
+    {
+      "text": "watched",
+      "start": 40.875,
+      "end": 41.2375
+    },
+    {
+      "text": "to",
+      "start": 41.2625,
+      "end": 41.35
+    },
+    {
+      "text": "suggest",
+      "start": 41.375,
+      "end": 41.825
+    },
+    {
+      "text": "something",
+      "start": 41.8375,
+      "end": 42.175
+    },
+    {
+      "text": "you",
+      "start": 42.1875,
+      "end": 42.275
+    },
+    {
+      "text": "might",
+      "start": 42.3,
+      "end": 42.525
+    },
+    {
+      "text": "like",
+      "start": 42.5375,
+      "end": 42.875
+    },
+    {
+      "text": "Maps",
+      "start": 43.75,
+      "end": 44.15
+    },
+    {
+      "text": "can",
+      "start": 44.175,
+      "end": 44.325
+    },
+    {
+      "text": "use",
+      "start": 44.35,
+      "end": 44.55
+    },
+    {
+      "text": "recent",
+      "start": 44.575,
+      "end": 44.9375
+    },
+    {
+      "text": "traffic",
+      "start": 44.9625,
+      "end": 45.35
+    },
+    {
+      "text": "speeds",
+      "start": 45.3625,
+      "end": 45.7375
+    },
+    {
+      "text": "to",
+      "start": 45.7625,
+      "end": 45.8625
+    },
+    {
+      "text": "suggest",
+      "start": 45.875,
+      "end": 46.325
+    },
+    {
+      "text": "a",
+      "start": 46.35,
+      "end": 46.4125
+    },
+    {
+      "text": "faster",
+      "start": 46.425,
+      "end": 46.85
+    },
+    {
+      "text": "road",
+      "start": 46.875,
+      "end": 47.2125
+    },
+    {
+      "text": "Some",
+      "start": 48.0875,
+      "end": 48.4
+    },
+    {
+      "text": "AI",
+      "start": 48.425,
+      "end": 48.6625
+    },
+    {
+      "text": "tools",
+      "start": 48.6875,
+      "end": 49.0875
+    },
+    {
+      "text": "can",
+      "start": 49.1125,
+      "end": 49.2625
+    },
+    {
+      "text": "turn",
+      "start": 49.2875,
+      "end": 49.525
+    },
+    {
+      "text": "words",
+      "start": 49.5375,
+      "end": 49.8375
+    },
+    {
+      "text": "or",
+      "start": 49.8625,
+      "end": 49.975
+    },
+    {
+      "text": "a",
+      "start": 49.9875,
+      "end": 50.05
+    },
+    {
+      "text": "picture",
+      "start": 50.075,
+      "end": 50.45
+    },
+    {
+      "text": "into",
+      "start": 50.475,
+      "end": 50.65
+    },
+    {
+      "text": "a",
+      "start": 50.6625,
+      "end": 50.725
+    },
+    {
+      "text": "short",
+      "start": 50.7375,
+      "end": 51.0375
+    },
+    {
+      "text": "video",
+      "start": 51.05,
+      "end": 51.5375
+    },
+    {
+      "text": "Try",
+      "start": 52.425,
+      "end": 52.6625
+    },
+    {
+      "text": "describing",
+      "start": 52.675,
+      "end": 53.275
+    },
+    {
+      "text": "a",
+      "start": 53.3,
+      "end": 53.3625
+    },
+    {
+      "text": "student",
+      "start": 53.375,
+      "end": 53.8
+    },
+    {
+      "text": "putting",
+      "start": 53.825,
+      "end": 54.1
+    },
+    {
+      "text": "a",
+      "start": 54.125,
+      "end": 54.1875
+    },
+    {
+      "text": "bottle",
+      "start": 54.2,
+      "end": 54.55
+    },
+    {
+      "text": "into",
+      "start": 54.575,
+      "end": 54.8
+    },
+    {
+      "text": "a",
+      "start": 54.825,
+      "end": 54.9
+    },
+    {
+      "text": "blue",
+      "start": 54.9125,
+      "end": 55.125
+    },
+    {
+      "text": "bin",
+      "start": 55.1375,
+      "end": 55.45
+    },
+    {
+      "text": "Turn",
+      "start": 56.325,
+      "end": 56.6375
+    },
+    {
+      "text": "to",
+      "start": 56.6625,
+      "end": 56.7875
+    },
+    {
+      "text": "a",
+      "start": 56.8125,
+      "end": 56.9125
+    },
+    {
+      "text": "partner",
+      "start": 56.9375,
+      "end": 57.5375
+    },
+    {
+      "text": "Pick",
+      "start": 58.4,
+      "end": 58.6625
+    },
+    {
+      "text": "one",
+      "start": 58.675,
+      "end": 58.8625
+    },
+    {
+      "text": "example",
+      "start": 58.875,
+      "end": 59.5375
+    },
+    {
+      "text": "What",
+      "start": 60.4125,
+      "end": 60.675
+    },
+    {
+      "text": "did",
+      "start": 60.6875,
+      "end": 60.85
+    },
+    {
+      "text": "the",
+      "start": 60.875,
+      "end": 60.975
+    },
+    {
+      "text": "computer",
+      "start": 61.0,
+      "end": 61.525
+    },
+    {
+      "text": "receive",
+      "start": 61.5375,
+      "end": 62.1375
+    },
+    {
+      "text": "Now",
+      "start": 63.0,
+      "end": 63.2375
+    },
+    {
+      "text": "tell",
+      "start": 63.25,
+      "end": 63.475
+    },
+    {
+      "text": "your",
+      "start": 63.5,
+      "end": 63.65
+    },
+    {
+      "text": "partner",
+      "start": 63.675,
+      "end": 64.1125
+    },
+    {
+      "text": "how",
+      "start": 64.1375,
+      "end": 64.2875
+    },
+    {
+      "text": "you",
+      "start": 64.3125,
+      "end": 64.45
+    },
+    {
+      "text": "would",
+      "start": 64.475,
+      "end": 64.625
+    },
+    {
+      "text": "check",
+      "start": 64.6375,
+      "end": 64.8625
+    },
+    {
+      "text": "the",
+      "start": 64.8875,
+      "end": 64.9875
+    },
+    {
+      "text": "answer",
+      "start": 65.0,
+      "end": 65.45
+    }
+  ]
+}

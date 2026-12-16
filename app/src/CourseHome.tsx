@@ -21,6 +21,7 @@ export function CourseHome({ quizSummary }: { quizSummary?: PreviewSummary | nul
           lessons={[
             { id: "1.1", title: strings.lesson_one[language], description: strings.detail[language], art: <ConceptArt kind="scan" /> },
             { id: "1.2", title: strings.lesson_two[language], description: strings.lesson_two_detail[language], art: <ConceptArt kind="learn" /> },
+            { id: "1.3", title: t("AI in everyday life", "روزمرہ زندگی میں اے آئی"), description: t("Meet Sana and Robo. Explore photo search, voice typing and a phone that suggests what to watch next.", "ثنا اور روبو سے ملیں۔ تصویر کی تلاش، بول کر لکھنا اور فون کی ویڈیو تجاویز آزمائیں۔"), art: <ConceptArt kind="learn" /> },
           ]}
           activity={{
             title: t("Recognition practice", "پہچاننے کی مشق"),

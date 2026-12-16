@@ -1,5 +1,6 @@
 // Assessment implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
+import { QuizFocusNotice, useQuizFocus } from "../../../../app/src/features/assessment/useQuizFocus";
 import { type Language, ui, conceptLabel } from "../content";
 import { selectTasks, scoreTasks, taskPoints } from "./tasks";
 import { TaskInput } from "./TaskInput";
@@ -130,6 +131,7 @@ export function Assessment({
     setStarted(false);
     setResult(null);
   }
+  const quizFocus = useQuizFocus(started && !result, id.current, () => finish(true));
   if (result)
     return (
       <section className="c2-card c2-assessment">
@@ -219,6 +221,7 @@ export function Assessment({
             : "mixed tasks · Easy to Hard"}
         </h2>
         <p>{ui("timed", lang)}</p>
+        <QuizFocusNotice warnings={0}/>
         <p>
           {ui("attempt", lang)} {number}
           {scope === "chapter" && number <= 3 ? " / 3" : ""}
@@ -245,6 +248,7 @@ export function Assessment({
     );
   return (
     <section className="c2-card c2-assessment">
+      <QuizFocusNotice warnings={quizFocus.warnings}/>
       <header className="c2-assessment-head">
         <div>
           <span>

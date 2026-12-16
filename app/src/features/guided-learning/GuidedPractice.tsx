@@ -1,4 +1,5 @@
 import { GuidedTask, type Task } from "./GuidedTask";
+import { QuizFocusNotice, useQuizFocus } from "../assessment/useQuizFocus";
 import { recordCourseProgress } from "../access/course-progress";
 // Provides whole-attempt lesson practice with ordering and decision explanations. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
@@ -83,7 +84,7 @@ export function GuidedPractice({
       ),
     }));
   /** One guarded whole-attempt submission emits outcomes; Progress remains the only unlock writer. */
-  function finish(reason: "student" | "timeout") {
+  function finish(reason: "student" | "timeout" | "focus-limit") {
     if (deadline !== null && Date.now() >= deadline) reason = "timeout";
     if (submittedRef.current || (!complete && reason === "student")) return;
     submittedRef.current = true;
@@ -160,12 +161,14 @@ export function GuidedPractice({
       );
     };
   }, [chapter, started, submitted]);
+  const quizFocus = useQuizFocus(started && !submitted, `${lessonId}:${attempt}`, () => finish("focus-limit"));
   if (!started)
     return (
       <section className="gl-card">
         <h2>{text("assessment")}</h2>
         <p>{text("assessmentIntro")}</p>
         <p>{text("historyGap")}</p>
+        <QuizFocusNotice warnings={0}/>
         <button
           type="button"
           className="primary"
@@ -185,6 +188,7 @@ export function GuidedPractice({
       dir={chapter ? "ltr" : undefined}
       lang={activeLanguage}
     >
+      <QuizFocusNotice warnings={quizFocus.warnings} submitted={submitted}/>
       <header className="gl-card">
         <h2>{text("practiceTitle")}</h2>
         <p>

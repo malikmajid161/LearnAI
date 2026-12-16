@@ -1,0 +1,48 @@
+import dataRoom from "./assets/chapter-2-room.png?url";
+import workshop from "./assets/chapter-3-room.png?url";
+import studio from "./assets/chapter-4-room.png?url";
+import classroom from "../../../../chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-modern.png?url";
+export const chapterWorlds = {
+  1: {
+    room: classroom,
+    human: { en: "Learning guide", ur: "تعلیمی رہنما" },
+    title: { en: "The discovery classroom", ur: "دریافت کی جماعت" },
+    method: [
+      { en: "Observe", ur: "دیکھیں" },
+      { en: "Understand", ur: "سمجھیں" },
+      { en: "Check", ur: "جانچیں" },
+    ],
+  },
+  2: {
+    room: dataRoom,
+    human: { en: "Data explorer", ur: "ڈیٹا کا کھوجی" },
+    title: { en: "The evidence station", ur: "معلومات کی تحقیق" },
+    method: [
+      { en: "Collect", ur: "جمع کریں" },
+      { en: "Describe", ur: "بیان کریں" },
+      { en: "Check", ur: "جانچیں" },
+    ],
+  },
+  3: {
+    room: workshop,
+    human: { en: "Workshop mentor", ur: "ورکشاپ کا رہنما" },
+    title: { en: "The learning workshop", ur: "سیکھنے کی ورکشاپ" },
+    method: [
+      { en: "Collect examples", ur: "مثالیں جمع کریں" },
+      { en: "Update the model", ur: "ماڈل بہتر کریں" },
+      { en: "Try a new input", ur: "نئی معلومات آزمائیں" },
+      { en: "Explain the result", ur: "نتیجہ سمجھیں" },
+    ],
+  },
+  4: {
+    room: studio,
+    human: { en: "Test specialist", ur: "جانچ کا ماہر" },
+    title: { en: "The model testing studio", ur: "ماڈل کی جانچ کا اسٹوڈیو" },
+    method: [
+      { en: "Take a held-out case", ur: "الگ رکھی مثال لیں" },
+      { en: "Compare both answers", ur: "دونوں جواب ملائیں" },
+      { en: "Count the outcomes", ur: "نتائج گنیں" },
+      { en: "Review the errors", ur: "غلطیاں دیکھیں" },
+    ],
+  },
+} as const;

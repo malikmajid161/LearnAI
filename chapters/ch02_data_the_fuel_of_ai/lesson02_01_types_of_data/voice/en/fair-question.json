@@ -1,0 +1,132 @@
+{
+  "id": "fair-question",
+  "speaker": "sana",
+  "language": "en",
+  "path": "en/fair-question.mp3",
+  "start": 0,
+  "end": 9.2875,
+  "text": "Robo, the school fair starts tomorrow. I have a poster, a photo, a voice message and a visitor count. Are all of these data?",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.625
+    },
+    {
+      "text": "the",
+      "start": 0.7875,
+      "end": 0.9
+    },
+    {
+      "text": "school",
+      "start": 0.9125,
+      "end": 1.225
+    },
+    {
+      "text": "fair",
+      "start": 1.2375,
+      "end": 1.5375
+    },
+    {
+      "text": "starts",
+      "start": 1.55,
+      "end": 1.925
+    },
+    {
+      "text": "tomorrow",
+      "start": 1.9375,
+      "end": 2.4875
+    },
+    {
+      "text": "I",
+      "start": 3.3625,
+      "end": 3.5125
+    },
+    {
+      "text": "have",
+      "start": 3.525,
+      "end": 3.675
+    },
+    {
+      "text": "a",
+      "start": 3.6875,
+      "end": 3.7625
+    },
+    {
+      "text": "poster",
+      "start": 3.775,
+      "end": 4.3125
+    },
+    {
+      "text": "a",
+      "start": 4.5,
+      "end": 4.5625
+    },
+    {
+      "text": "photo",
+      "start": 4.575,
+      "end": 5.05
+    },
+    {
+      "text": "a",
+      "start": 5.2125,
+      "end": 5.25
+    },
+    {
+      "text": "voice",
+      "start": 5.2625,
+      "end": 5.575
+    },
+    {
+      "text": "message",
+      "start": 5.5875,
+      "end": 6.0125
+    },
+    {
+      "text": "and",
+      "start": 6.025,
+      "end": 6.1375
+    },
+    {
+      "text": "a",
+      "start": 6.15,
+      "end": 6.2
+    },
+    {
+      "text": "visitor",
+      "start": 6.2125,
+      "end": 6.5625
+    },
+    {
+      "text": "count",
+      "start": 6.575,
+      "end": 7.05
+    },
+    {
+      "text": "Are",
+      "start": 7.9125,
+      "end": 8.1375
+    },
+    {
+      "text": "all",
+      "start": 8.15,
+      "end": 8.3
+    },
+    {
+      "text": "of",
+      "start": 8.3125,
+      "end": 8.4
+    },
+    {
+      "text": "these",
+      "start": 8.4125,
+      "end": 8.6
+    },
+    {
+      "text": "data",
+      "start": 8.6125,
+      "end": 9.0375
+    }
+  ],
+  "voice": "en-US-AriaNeural"
+}

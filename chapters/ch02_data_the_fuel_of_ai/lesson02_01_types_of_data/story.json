@@ -1,0 +1,129 @@
+{
+  "id": "2.1",
+  "title": {
+    "en": "Types of data",
+    "ur": "ڈیٹا کی اقسام"
+  },
+  "scenes": [
+    {
+      "id": "fair-question",
+      "speaker": "sana",
+      "visual": "fair",
+      "chapter": 0,
+      "text": {
+        "en": "Robo, the school fair starts tomorrow. I have a poster, a photo, a voice message and a visitor count. Are all of these data?",
+        "ur": "روبو، اسکول کا میلہ کل ہے۔ میرے پاس پوسٹر، تصویر، صوتی پیغام اور آنے والوں کی گنتی ہے۔ کیا یہ سب ڈیٹا ہیں؟"
+      }
+    },
+    {
+      "id": "data-answer",
+      "speaker": "robo",
+      "visual": "four-types",
+      "chapter": 0,
+      "text": {
+        "en": "Yes. Data is information we record and use. It does not have to be a spreadsheet or a big collection of numbers. Each of your examples gives us a different kind of information.",
+        "ur": "ہاں۔ ڈیٹا وہ معلومات ہیں جو ہم درج کرتے اور استعمال کرتے ہیں۔ ضروری نہیں کہ وہ جدول یا بہت سے اعداد ہوں۔ تمہاری ہر مثال الگ قسم کی معلومات دیتی ہے۔"
+      }
+    },
+    {
+      "id": "text",
+      "speaker": "sana",
+      "visual": "text",
+      "chapter": 1,
+      "text": {
+        "en": "My poster says the fair opens at nine. Those words tell visitors when to arrive.",
+        "ur": "میرے پوسٹر پر لکھا ہے کہ میلہ نو بجے کھلے گا۔ یہ الفاظ آنے والوں کو وقت بتاتے ہیں۔"
+      }
+    },
+    {
+      "id": "text-meaning",
+      "speaker": "robo",
+      "visual": "text",
+      "chapter": 1,
+      "text": {
+        "en": "That is text data. Letters, words and sentences carry meaning. A computer can count the characters, but counting alone does not explain the message. Even a number written inside a sentence can be part of text.",
+        "ur": "یہ متنی ڈیٹا ہے۔ حروف، الفاظ اور جملے مطلب بتاتے ہیں۔ کمپیوٹر حروف گن سکتا ہے، مگر صرف گنتی سے پیغام کا مطلب نہیں ملتا۔ جملے میں لکھا ہوا عدد بھی متن کا حصہ ہو سکتا ہے۔"
+      }
+    },
+    {
+      "id": "image",
+      "speaker": "sana",
+      "visual": "image",
+      "chapter": 2,
+      "text": {
+        "en": "The photo shows our stall. It shows the colour and shape of the decorations. The poster's words do not show that.",
+        "ur": "تصویر ہمارا اسٹال دکھاتی ہے۔ اس میں سجاوٹ کا رنگ اور شکل نظر آتے ہیں۔ پوسٹر کے الفاظ یہ نہیں دکھاتے۔"
+      }
+    },
+    {
+      "id": "pixels",
+      "speaker": "robo",
+      "visual": "pixels",
+      "chapter": 2,
+      "text": {
+        "en": "A digital image is stored as tiny coloured squares called pixels. More pixels can show more detail, but a larger file is not automatically more useful. We still need a clear picture of the right thing.",
+        "ur": "ڈیجیٹل تصویر چھوٹے رنگین خانوں میں محفوظ ہوتی ہے جنہیں پکسل کہتے ہیں۔ زیادہ پکسل زیادہ تفصیل دکھا سکتے ہیں، مگر بڑی فائل خود بخود زیادہ مفید نہیں ہوتی۔ درست چیز کی صاف تصویر چاہیے۔"
+      }
+    },
+    {
+      "id": "audio-question",
+      "speaker": "sana",
+      "visual": "audio",
+      "chapter": 3,
+      "text": {
+        "en": "My friend recorded the announcement. The recording lets me hear the words and the sound of her voice.",
+        "ur": "میری دوست نے اعلان ریکارڈ کیا ہے۔ ریکارڈنگ میں الفاظ اور اس کی آواز دونوں سنائی دیتے ہیں۔"
+      }
+    },
+    {
+      "id": "audio-answer",
+      "speaker": "robo",
+      "visual": "audio",
+      "chapter": 3,
+      "text": {
+        "en": "That is audio data. It records sound over time. A transcript records the words as text, but it may lose tone or background sounds. A written sentence and a recording are different forms of information.",
+        "ur": "یہ صوتی ڈیٹا ہے۔ اس میں وقت کے ساتھ آواز محفوظ ہوتی ہے۔ متن میں الفاظ لکھے جا سکتے ہیں، مگر لہجہ یا پیچھے کی آوازیں رہ سکتی ہیں۔ لکھا جملہ اور ریکارڈنگ معلومات کی الگ صورتیں ہیں۔"
+      }
+    },
+    {
+      "id": "numbers",
+      "speaker": "sana",
+      "visual": "counts",
+      "chapter": 4,
+      "text": {
+        "en": "Now I count visitors at three stalls. These are numbers I can add. What should I write beside each count?",
+        "ur": "اب میں تین اسٹالوں پر آنے والوں کو گنتی ہوں۔ ان اعداد کو جمع کیا جا سکتا ہے۔ ہر گنتی کے ساتھ کیا لکھوں؟"
+      }
+    },
+    {
+      "id": "units",
+      "speaker": "robo",
+      "visual": "units",
+      "chapter": 4,
+      "text": {
+        "en": "Write what you measured and its unit. Twelve visitors is a count. Twelve centimetres is a length. The number twelve alone does not tell us which one you mean. Keep time and place with a measurement when they matter.",
+        "ur": "لکھو کہ کیا ناپا اور اس کی اکائی کیا ہے۔ بارہ آنے والے ایک گنتی ہے۔ بارہ سینٹی میٹر لمبائی ہے۔ صرف بارہ سے مطلب نہیں معلوم ہوتا۔ ضرورت ہو تو پیمائش کے ساتھ وقت اور جگہ بھی لکھو۔"
+      }
+    },
+    {
+      "id": "right-question",
+      "speaker": "sana",
+      "visual": "choose-evidence",
+      "chapter": 5,
+      "text": {
+        "en": "So I should choose the information that answers my question. To hear an announcement, I need sound. To compare visitor totals, I need counts.",
+        "ur": "تو مجھے اپنے سوال کے مطابق معلومات چننی چاہییں۔ اعلان سننے کے لیے آواز چاہیے۔ آنے والوں کا موازنہ کرنے کے لیے گنتی چاہیے۔"
+      }
+    },
+    {
+      "id": "bridge",
+      "speaker": "robo",
+      "visual": "four-types",
+      "chapter": 5,
+      "text": {
+        "en": "Exactly. Text, images, audio and numbers can all be data. Ask what was recorded, what it means, and whether it helps with your task. Next, we will organise examples and give them labels.",
+        "ur": "بالکل۔ متن، تصاویر، آواز اور اعداد سب ڈیٹا ہو سکتے ہیں۔ پوچھو کہ کیا درج ہوا، اس کا مطلب کیا ہے اور کیا وہ کام میں مدد دیتا ہے۔ اگلے سبق میں مثالیں ترتیب دیں گے اور ان کے لیبل لگائیں گے۔"
+      }
+    }
+  ]
+}

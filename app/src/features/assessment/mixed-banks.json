@@ -1,0 +1,1910 @@
+{
+  "3.1": [
+    {
+      "id": "3.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Collect ball measurements with checked group names",
+            "ur": "گیندوں کی پیمائش اور جانچے گروپ لیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Train the rule using these examples",
+            "ur": "ان مثالوں سے طریقہ سکھائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Use the trained rule for a new ball",
+            "ur": "نئی گیند پر سکھایا طریقہ چلائیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "3.1.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Separate information used to teach Robo from a prediction request.",
+        "ur": "روبو کو سکھانے کی معلومات اور اندازے کی درخواست الگ کریں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Teaching example",
+            "ur": "سکھانے کی مثال"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "New prediction request",
+            "ur": "نئے اندازے کی درخواست"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Ball width and mass with its checked group",
+          "ur": "گیند کی چوڑائی، وزن اور جانچا گروپ"
+        },
+        {
+          "en": "A new ball with no group supplied",
+          "ur": "نئی گیند جس کا گروپ نہیں دیا"
+        },
+        {
+          "en": "Another measured ball with a verified group",
+          "ur": "ایک اور ناپی گیند اور تصدیق شدہ گروپ"
+        },
+        {
+          "en": "A ball whose group Robo must suggest",
+          "ur": "گیند جس کا گروپ روبو بتائے گا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "3.1.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "A training pass checks 6 examples. Two predictions disagree with their labels. How many agree?",
+        "ur": "سکھانے کے چکر میں ۶ مثالیں ہیں۔ ۲ اندازے لیبل سے مختلف ہیں۔ کتنے ملتے ہیں؟"
+      },
+      "answer": [
+        "4"
+      ],
+      "explanation": {
+        "en": "Six checked examples minus two errors leaves four agreements.",
+        "ur": "۶ جانچی مثالوں میں سے ۲ غلطیاں نکالیں تو ۴ ملتے ہیں۔"
+      }
+    },
+    {
+      "id": "3.1.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "What do we call changing model settings using checked teaching examples?",
+        "ur": "جانچی مثالوں سے ماڈل کی ترتیب بدلنے کو کیا کہتے ہیں؟"
+      },
+      "answer": [
+        "training"
+      ],
+      "explanation": {
+        "en": "Training changes the model using example feedback.",
+        "ur": "تربیت میں مثالوں کے جواب سے ماڈل بدلتا ہے۔"
+      },
+      "accepted": [
+        "ٹریننگ",
+        "تربیت",
+        "سکھانا"
+      ]
+    }
+  ],
+  "3.2": [
+    {
+      "id": "3.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Keep a final-test tray separate",
+            "ur": "آخری جانچ الگ رکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Fit the model on training records",
+            "ur": "تربیتی ریکارڈ سے ماڈل سکھائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Check the selected model on the reserved tray",
+            "ur": "چنا ماڈل الگ ٹرے پر جانچیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "3.2.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Place each action in training or final testing.",
+        "ur": "ہر کام کو تربیت یا آخری جانچ میں رکھیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Training",
+            "ur": "تربیت"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Final testing",
+            "ur": "آخری جانچ"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Use known answers to adjust model weights",
+          "ur": "معلوم جواب سے ماڈل کے وزن بدلنا"
+        },
+        {
+          "en": "Evaluate the selected model on untouched records",
+          "ur": "چنے ماڈل کو الگ محفوظ ریکارڈ پر جانچنا"
+        },
+        {
+          "en": "Fit the nearest-example rule using the teaching tray",
+          "ur": "سکھانے کی ٹرے سے قریب مثال کا طریقہ بنانا"
+        },
+        {
+          "en": "Report errors without changing the selected model",
+          "ur": "چنا ماڈل بدلے بغیر غلطیاں بتانا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "3.2.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "There are 10 examples. Keep 3 for testing. How many remain for training?",
+        "ur": "۱۰ مثالوں میں سے ۳ جانچ کے لیے الگ رکھیں۔ تربیت کے لیے کتنی بچیں؟"
+      },
+      "answer": [
+        "7"
+      ],
+      "explanation": {
+        "en": "Testing examples are kept separate from the seven teaching examples.",
+        "ur": "جانچ کی مثالیں سات سکھانے والی مثالوں سے الگ ہیں۔"
+      }
+    },
+    {
+      "id": "3.2.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "Name the separate set used to check a trained model on unseen examples.",
+        "ur": "نئی مثالوں سے سیکھے ماڈل کو جانچنے والے الگ مجموعے کا نام لکھیں۔"
+      },
+      "answer": [
+        "test"
+      ],
+      "explanation": {
+        "en": "Unseen testing data checks learning without teaching those examples.",
+        "ur": "نیا ٹیسٹ ڈیٹا اپنی مثالیں سکھائے بغیر سیکھنے کو جانچتا ہے۔"
+      },
+      "accepted": [
+        "testing",
+        "test data",
+        "testing data",
+        "ٹیسٹ",
+        "جانچ",
+        "ٹیسٹ ڈیٹا"
+      ]
+    }
+  ],
+  "3.3": [
+    {
+      "id": "3.3.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Measure books without subject labels",
+            "ur": "مضمون کے نام کے بغیر کتاب ناپیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Assign each book to a nearby centre",
+            "ur": "ہر کتاب قریب مرکز کو دیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Move centres to their group averages",
+            "ur": "مراکز گروپ کی اوسط پر لائیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "3.3.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Separate supported observations from claims the groups do not prove.",
+        "ur": "گروپ سے ملنے والی بات اور بغیر ثبوت دعویٰ الگ کریں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Supported by these measurements",
+            "ur": "ان پیمائشوں سے معلوم"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Not established by grouping",
+            "ur": "گروپ سے ثابت نہیں"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "These books have similar page counts",
+          "ur": "ان کتابوں کے صفحات ملتے ہیں"
+        },
+        {
+          "en": "Every book in this group is history",
+          "ur": "اس گروپ کی ہر کتاب تاریخ ہے"
+        },
+        {
+          "en": "This group has a high illustration share",
+          "ur": "اس گروپ میں تصویروں کا حصہ زیادہ ہے"
+        },
+        {
+          "en": "All students will enjoy this group",
+          "ur": "تمام طلبہ کو یہ گروپ پسند آئے گا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "3.3.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "A grouping result has groups of 3, 4 and 2 books. How many books were grouped?",
+        "ur": "گروہوں میں ۳، ۴ اور ۲ کتابیں ہیں۔ کل کتنی کتابیں بانٹی گئیں؟"
+      },
+      "answer": [
+        "9"
+      ],
+      "explanation": {
+        "en": "Add the group sizes once: 3 plus 4 plus 2.",
+        "ur": "گروہ ایک بار جمع کریں: ۳ جمع ۴ جمع ۲۔"
+      }
+    },
+    {
+      "id": "3.3.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "Grouping similar examples without supplied labels is called what? One word.",
+        "ur": "دیے گئے لیبل کے بغیر ملتی مثالوں کو گروہ بنانے کا نام کیا ہے؟ ایک لفظ دیں۔"
+      },
+      "answer": [
+        "clustering"
+      ],
+      "explanation": {
+        "en": "Clustering groups by similarity; people interpret the resulting groups.",
+        "ur": "گروہ بندی مماثلت سے گروہ بناتی ہے؛ انسان ان کا مطلب دیکھتا ہے۔"
+      },
+      "accepted": [
+        "گروہ بندی",
+        "کلسٹرنگ"
+      ]
+    }
+  ],
+  "4.1": [
+    {
+      "id": "4.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Record each reference condition",
+            "ur": "ہر اصل حالت لکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Compare each prediction with its reference",
+            "ur": "ہر اندازہ اصل سے ملائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Divide correct predictions by all tested records",
+            "ur": "درست اندازے تمام جانچ پر تقسیم کریں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "4.1.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Decide which records count as correct predictions.",
+        "ur": "فیصلہ کریں کون سے ریکارڈ درست اندازے ہیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Correct prediction",
+            "ur": "درست اندازہ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Incorrect prediction",
+            "ur": "غلط اندازہ"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Reference: sound. Prediction: sound.",
+          "ur": "اصل: ٹھیک۔ اندازہ: ٹھیک۔"
+        },
+        {
+          "en": "Reference: damaged. Prediction: sound.",
+          "ur": "اصل: خراب۔ اندازہ: ٹھیک۔"
+        },
+        {
+          "en": "Reference: damaged. Prediction: damaged.",
+          "ur": "اصل: خراب۔ اندازہ: خراب۔"
+        },
+        {
+          "en": "Reference: sound. Prediction: damaged.",
+          "ur": "اصل: ٹھیک۔ اندازہ: خراب۔"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "4.1.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "Eight predictions are correct out of 10. Write accuracy as a percentage number, without the percent sign.",
+        "ur": "۱۰ میں سے ۸ اندازے درست ہیں۔ درستگی کا فیصد عدد لکھیں، فیصد کی علامت کے بغیر۔"
+      },
+      "answer": [
+        "80"
+      ],
+      "explanation": {
+        "en": "Accuracy equals 8 divided by 10 times 100.",
+        "ur": "درستگی ۸ تقسیم ۱۰ ضرب ۱۰۰ ہے۔"
+      }
+    },
+    {
+      "id": "4.1.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "What metric counts the share of predictions that match the checked answers?",
+        "ur": "جانچے جوابوں سے ملنے والے اندازوں کا حصہ کس پیمانے سے ناپتے ہیں؟"
+      },
+      "answer": [
+        "accuracy"
+      ],
+      "explanation": {
+        "en": "Accuracy is the correct count divided by the tested count.",
+        "ur": "درستگی درست جواب تقسیم جانچی مثالیں ہے۔"
+      },
+      "accepted": [
+        "درستگی"
+      ]
+    }
+  ],
+  "4.2": [
+    {
+      "id": "4.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Read the reference and prediction together",
+            "ur": "اصل اور اندازہ ساتھ پڑھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Place the case in its table cell",
+            "ur": "کیس جدول کے درست خانے میں رکھیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Compare the two kinds of mistake",
+            "ur": "دونوں قسم کی غلطی ملائیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "4.2.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Sort the inspection mistakes by what actually happened.",
+        "ur": "جانچ کی غلطیاں اصل صورت حال کے مطابق بانٹیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "False alarm",
+            "ur": "غلط خطرہ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Missed damage",
+            "ur": "چھوٹا نقصان"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Sound fruit is sent to the damage tray",
+          "ur": "ٹھیک پھل خراب کی ٹرے میں گیا"
+        },
+        {
+          "en": "Damaged fruit is allowed through as sound",
+          "ur": "خراب پھل ٹھیک کہہ کر نکل گیا"
+        },
+        {
+          "en": "A checked sound fruit is flagged damaged",
+          "ur": "جانچا ٹھیک پھل خراب بتایا گیا"
+        },
+        {
+          "en": "A damaged fruit receives no damage flag",
+          "ur": "خراب پھل پر نشان نہیں لگا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "4.2.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "Of 4 actually damaged items, the model misses 1. How many damaged items did it detect?",
+        "ur": "۴ اصل خراب چیزوں میں سے ماڈل ۱ چھوڑ دیتا ہے۔ کتنی خراب چیزیں پہچانیں؟"
+      },
+      "answer": [
+        "3"
+      ],
+      "explanation": {
+        "en": "Four actual positives minus one missed case leaves three detections.",
+        "ur": "چار اصل خراب میں سے ایک رہ جائے تو تین پہچانی گئیں۔"
+      }
+    },
+    {
+      "id": "4.2.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "The item is actually damaged, but predicted healthy. Write the error name.",
+        "ur": "چیز اصل میں خراب ہے، مگر ماڈل صحت مند کہتا ہے۔ غلطی کا نام لکھیں۔"
+      },
+      "answer": [
+        "false negative"
+      ],
+      "explanation": {
+        "en": "A positive case was missed: it is a false negative.",
+        "ur": "اصل خراب چیز رہ گئی: یہ غلط منفی ہے۔"
+      },
+      "accepted": [
+        "false-negative",
+        "miss",
+        "missed positive",
+        "غلط منفی",
+        "خراب چیز رہ جانا"
+      ]
+    }
+  ],
+  "4.3": [
+    {
+      "id": "4.3.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Fit candidate models on training records",
+            "ur": "تربیت پر مختلف ماڈل سکھائیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Choose a setting using validation error",
+            "ur": "تصدیقی غلطی سے ترتیب چنیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Inspect the final test after choosing",
+            "ur": "انتخاب کے بعد آخری جانچ دیکھیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "4.3.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Sort the evidence for too little learning or learning training details too closely.",
+        "ur": "کم سیکھنے اور تربیت کی تفصیل زیادہ یاد کرنے کے ثبوت الگ کریں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Underfitting concern",
+            "ur": "کم سیکھنے کا خدشہ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Overfitting concern",
+            "ur": "حد سے زیادہ یاد کرنے کا خدشہ"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "A flat rule misses the main trend in both sets",
+          "ur": "سیدھا طریقہ دونوں حصوں کا اہم رجحان چھوڑتا ہے"
+        },
+        {
+          "en": "Very low training error, much higher validation error",
+          "ur": "تربیتی غلطی بہت کم، تصدیقی بہت زیادہ"
+        },
+        {
+          "en": "Both training and validation errors stay high",
+          "ur": "تربیت اور تصدیق دونوں غلطیاں زیادہ"
+        },
+        {
+          "en": "The line follows every noisy training bump",
+          "ur": "لکیر تربیت کے ہر بے قاعدہ اتار چڑھاؤ کو لیتی ہے"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "4.3.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "A model has training error 1 and validation error 6. How much larger is validation error?",
+        "ur": "ماڈل کی تربیتی غلطی ۱ اور توثیق کی غلطی ۶ ہے۔ توثیق کی غلطی کتنی زیادہ ہے؟"
+      },
+      "answer": [
+        "5"
+      ],
+      "explanation": {
+        "en": "Compare the same error measure: 6 minus 1.",
+        "ur": "ایک ہی پیمانہ ملائیں: ۶ میں سے ۱۔"
+      }
+    },
+    {
+      "id": "4.3.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "A model fits teaching examples closely but performs poorly on fresh examples. Name the problem.",
+        "ur": "ماڈل سکھانے کی مثالوں پر بہت اچھا اور نئی مثالوں پر کمزور ہے۔ مسئلے کا نام لکھیں۔"
+      },
+      "answer": [
+        "overfitting"
+      ],
+      "explanation": {
+        "en": "Overfitting captures teaching detail that does not generalise.",
+        "ur": "اوورفٹنگ سکھانے کی ایسی تفصیل پکڑتی ہے جو نئی مثالوں پر نہیں چلتی۔"
+      },
+      "accepted": [
+        "over-fitting",
+        "اوورفٹنگ",
+        "حد سے زیادہ مطابقت"
+      ]
+    }
+  ],
+  "2.1": [
+    {
+      "id": "2.1-q3",
+      "lesson": "2.1",
+      "difficulty": "easy",
+      "concept": "data-types",
+      "kind": "sort",
+      "stem": {
+        "en": "Match each event input to its represented information.",
+        "ur": "تقریب کی ہر معلومات کو درست قسم سے ملائیں۔"
+      },
+      "items": [
+        {
+          "en": "Invitation sentence",
+          "ur": "دعوت کا جملہ"
+        },
+        {
+          "en": "Poster picture",
+          "ur": "پوسٹر کی تصویر"
+        },
+        {
+          "en": "Spoken announcement",
+          "ur": "بولا ہوا اعلان"
+        }
+      ],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Text",
+            "ur": "متن"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Image",
+            "ur": "تصویر"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Audio",
+            "ur": "آواز"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Match what is represented, not whether the file is stored on a computer.",
+        "ur": "محفوظ معلومات کی نوعیت دیکھیں۔"
+      }
+    },
+    {
+      "id": "2.1-q8",
+      "lesson": "2.1",
+      "difficulty": "medium",
+      "concept": "task-evidence",
+      "kind": "order",
+      "stem": {
+        "en": "Arrange a sensible evidence-selection process.",
+        "ur": "معلومات چننے کی درست ترتیب بنائیں۔"
+      },
+      "items": [],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Define the question",
+            "ur": "سوال طے کریں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Inspect available sources",
+            "ur": "ذرائع دیکھیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Choose relevant information",
+            "ur": "متعلقہ معلومات چنیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check meaning and units",
+            "ur": "مطلب اور اکائی جانچیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Start from the task, then choose evidence that can answer it.",
+        "ur": "پہلے کام سمجھیں پھر مناسب معلومات چنیں۔"
+      }
+    },
+    {
+      "id": "2.1-q11",
+      "lesson": "2.1",
+      "difficulty": "hard",
+      "concept": "task-evidence",
+      "kind": "sort",
+      "stem": {
+        "en": "Choose evidence for each task at the event desk.",
+        "ur": "ہر کام کے لیے مناسب معلومات چنیں۔"
+      },
+      "items": [
+        {
+          "en": "Count visitors",
+          "ur": "افراد گنیں"
+        },
+        {
+          "en": "Inspect visual layout",
+          "ur": "پوسٹر کی ترتیب دیکھیں"
+        },
+        {
+          "en": "Hear the speaker tone",
+          "ur": "بولنے کا لہجہ سنیں"
+        }
+      ],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Attendance table",
+            "ur": "حاضری کی جدول"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Poster image",
+            "ur": "پوسٹر کی تصویر"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Audio recording",
+            "ur": "آواز کی ریکارڈنگ"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Tasks need the information their source actually preserves.",
+        "ur": "کام کے لیے وہ ذریعہ چنیں جو مطلوبہ معلومات رکھتا ہے۔"
+      }
+    },
+    {
+      "id": "2.1.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "A tiny image is 4 pixels wide and 3 pixels tall. How many pixels?",
+        "ur": "تصویر کی چوڑائی ۴ اور اونچائی ۳ پکسل ہے۔ کل پکسل کتنے؟"
+      },
+      "answer": [
+        "12"
+      ],
+      "explanation": {
+        "en": "Width times height is 4 times 3.",
+        "ur": "چوڑائی ضرب اونچائی: ۴ ضرب ۳۔"
+      }
+    },
+    {
+      "id": "2.1.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "To preserve the sound of an announcement, which data type is needed? One word.",
+        "ur": "اعلان کی آواز محفوظ رکھنے کے لیے ڈیٹا کی کون سی قسم چاہیے؟ ایک لفظ دیں۔"
+      },
+      "answer": [
+        "audio"
+      ],
+      "explanation": {
+        "en": "Audio records sound over time.",
+        "ur": "صوتی ڈیٹا وقت کے ساتھ آواز محفوظ کرتا ہے۔"
+      },
+      "accepted": [
+        "sound",
+        "آواز",
+        "صوتی",
+        "صوتی ڈیٹا"
+      ]
+    }
+  ],
+  "2.2": [
+    {
+      "id": "2.2-q4",
+      "lesson": "2.2",
+      "difficulty": "easy",
+      "concept": "roles",
+      "kind": "sort",
+      "stem": {
+        "en": "Match the table fields to their roles.",
+        "ur": "جدول کے خانوں کو کام سے ملائیں۔"
+      },
+      "items": [
+        {
+          "en": "Example code b1",
+          "ur": "مثال کا کوڈ b1"
+        },
+        {
+          "en": "Measured height",
+          "ur": "ناپی ہوئی اونچائی"
+        },
+        {
+          "en": "Bottle",
+          "ur": "بوتل"
+        }
+      ],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Identifier",
+            "ur": "شناخت"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Feature",
+            "ur": "خصوصیت"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Label",
+            "ur": "لیبل"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Identifiers refer to rows, features describe items and labels name targets.",
+        "ur": "شناخت قطار کا نام، خصوصیت تفصیل اور لیبل جواب ہے۔"
+      }
+    },
+    {
+      "id": "2.2-q7",
+      "lesson": "2.2",
+      "difficulty": "medium",
+      "concept": "dataset",
+      "kind": "order",
+      "stem": {
+        "en": "Arrange the dataset workflow.",
+        "ur": "ڈیٹا سیٹ بنانے کی ترتیب بنائیں۔"
+      },
+      "items": [],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Define the task",
+            "ur": "کام طے کریں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Collect relevant examples",
+            "ur": "متعلقہ مثالیں لیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Measure features and verify labels",
+            "ur": "خصوصیات ناپیں اور لیبل جانچیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check on separate examples",
+            "ur": "الگ مثالوں پر جانچیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Checking uses new examples rather than claiming the training rows prove reliability.",
+        "ur": "جانچ نئی مثالوں سے ہونی چاہیے۔"
+      }
+    },
+    {
+      "id": "2.2-q11",
+      "lesson": "2.2",
+      "difficulty": "hard",
+      "concept": "test",
+      "kind": "sort",
+      "stem": {
+        "en": "Assign the correct purpose to each set.",
+        "ur": "ہر مجموعے کا مقصد چنیں۔"
+      },
+      "items": [
+        {
+          "en": "Labelled examples used by the model",
+          "ur": "ماڈل کو سکھائی مثالیں"
+        },
+        {
+          "en": "New items held for checking",
+          "ur": "جانچ کے لیے نئی چیزیں"
+        }
+      ],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Teaching evidence",
+            "ur": "سکھانے کی معلومات"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Held-out checks",
+            "ur": "الگ جانچ"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Keep checking examples separate to assess behaviour on new evidence.",
+        "ur": "نئی معلومات پر جانچ کے لیے جانچ کی مثالیں الگ رکھیں۔"
+      }
+    },
+    {
+      "id": "2.2.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "We checked 2 bottles and 2 cans. How many examples are in this dataset?",
+        "ur": "ہم نے ۲ بوتلیں اور ۲ کین جانچے۔ ڈیٹا سیٹ میں کتنی مثالیں ہیں؟"
+      },
+      "answer": [
+        "4"
+      ],
+      "explanation": {
+        "en": "Each checked item is one example.",
+        "ur": "ہر جانچی ہوئی چیز ایک مثال ہے۔"
+      }
+    },
+    {
+      "id": "2.2.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "Width and height describe an example. What is the name of the teaching answer, such as bottle?",
+        "ur": "چوڑائی اور اونچائی مثال بیان کرتی ہیں۔ بوتل جیسے سکھانے والے جواب کا نام کیا ہے؟"
+      },
+      "answer": [
+        "label"
+      ],
+      "explanation": {
+        "en": "A feature describes the item; a label gives the answer for the task.",
+        "ur": "خصوصیت چیز بیان کرتی ہے؛ لیبل کام کا جواب دیتا ہے۔"
+      },
+      "accepted": [
+        "لیبل"
+      ]
+    }
+  ],
+  "2.3": [
+    {
+      "id": "2.3-q4",
+      "lesson": "2.3",
+      "difficulty": "easy",
+      "concept": "quality",
+      "kind": "sort",
+      "stem": {
+        "en": "Match each fault to its first appropriate action.",
+        "ur": "ہر خرابی کو مناسب پہلے قدم سے ملائیں۔"
+      },
+      "items": [
+        {
+          "en": "Blank measurement",
+          "ur": "خالی پیمائش"
+        },
+        {
+          "en": "Copied record",
+          "ur": "نقل شدہ قطار"
+        },
+        {
+          "en": "Incorrect answer label",
+          "ur": "غلط جواب کا لیبل"
+        }
+      ],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Remeasure or document missing data",
+            "ur": "دوبارہ ناپیں یا کمی درج کریں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Check duplicate identity",
+            "ur": "نقل کی شناخت جانچیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Verify against source",
+            "ur": "اصل معلومات سے تصدیق کریں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Different quality faults need different repairs.",
+        "ur": "الگ خرابیوں کے الگ حل ہیں۔"
+      }
+    },
+    {
+      "id": "2.3-q7",
+      "lesson": "2.3",
+      "difficulty": "medium",
+      "concept": "fair-test",
+      "kind": "order",
+      "stem": {
+        "en": "Arrange a fair comparison of improved data.",
+        "ur": "بہتر ڈیٹا کے منصفانہ موازنے کی ترتیب بنائیں۔"
+      },
+      "items": [],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Keep a fixed separate test set",
+            "ur": "الگ جانچ وہی رکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Add verified missing conditions to teaching data",
+            "ur": "کم حالتوں کی درست مثالیں سکھانے میں شامل کریں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Recompute predictions",
+            "ur": "جواب دوبارہ نکالیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Compare results by group",
+            "ur": "گروپ کے لحاظ سے موازنہ کریں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Do not move hard test examples into teaching data just to improve the score.",
+        "ur": "صرف اسکور کے لیے مشکل جانچ کو سکھانے میں شامل نہ کریں۔"
+      }
+    },
+    {
+      "id": "2.3-q11",
+      "lesson": "2.3",
+      "difficulty": "hard",
+      "concept": "quality",
+      "kind": "sort",
+      "stem": {
+        "en": "Identify which change adds evidence rather than only count.",
+        "ur": "کون سی تبدیلی نئی معلومات دیتی ہے، صرف گنتی نہیں؟"
+      },
+      "items": [
+        {
+          "en": "Copy the same sun record ten times",
+          "ur": "دھوپ کی ایک قطار دس بار نقل کریں"
+        },
+        {
+          "en": "Collect a verified new shade leaf",
+          "ur": "سائے کا نیا تصدیق شدہ پتا لیں"
+        }
+      ],
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "No new independent observation",
+            "ur": "نیا الگ مشاہدہ نہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "New relevant condition evidence",
+            "ur": "نئی متعلقہ حالت کی معلومات"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Representative collection matters more than repeating known rows.",
+        "ur": "نمائندہ مثال نقل سے زیادہ مفید ہے۔"
+      }
+    },
+    {
+      "id": "2.3.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "A group test has sun 2/2 correct and shade 0/2 correct. How many correct in total?",
+        "ur": "گروہی جانچ میں دھوپ ۲/۲ اور سایہ ۰/۲ درست ہیں۔ کل درست کتنے؟"
+      },
+      "answer": [
+        "2"
+      ],
+      "explanation": {
+        "en": "Add correct counts, not the denominators.",
+        "ur": "درست جواب جمع کریں، کل مثالوں کے اعداد نہیں۔"
+      }
+    },
+    {
+      "id": "2.3.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "A blank measurement is missing. Is its value known or unknown? Write one word.",
+        "ur": "خالی پیمائش درج نہیں ہوئی۔ اس کی قدر معلوم ہے یا نامعلوم؟ ایک لفظ دیں۔"
+      },
+      "answer": [
+        "unknown"
+      ],
+      "explanation": {
+        "en": "A blank does not establish zero; its value is unknown.",
+        "ur": "خالی خانہ صفر ثابت نہیں کرتا؛ قدر نامعلوم ہے۔"
+      },
+      "accepted": [
+        "نامعلوم",
+        "missing",
+        "نامکمل"
+      ]
+    }
+  ],
+  "1.1": [
+    {
+      "id": "1.1.mixed.sequence",
+      "kind": "order",
+      "stem": {
+        "en": "Put the steps in a useful order.",
+        "ur": "مراحل کو مفید ترتیب دیں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Examples come before a prediction, and the person checks the result.",
+        "ur": "پہلے مثالیں، پھر اندازہ، اور انسان نتیجہ جانچتا ہے۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Collect checked examples",
+            "ur": "جانچی ہوئی مثالیں لیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Let the model learn patterns",
+            "ur": "ماڈل کو پہچان سیکھنے دیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Try a new example",
+            "ur": "نئی مثال آزمائیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check its prediction",
+            "ur": "اس کا اندازہ جانچیں"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1.1.mixed.roles",
+      "kind": "sort",
+      "stem": {
+        "en": "Match each job with who can do it in this lesson.",
+        "ur": "ہر کام کو سبق کے مطابق درست کردار سے ملائیں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "0"
+      ],
+      "explanation": {
+        "en": "The small model predicts its taught task. People set goals and check meaning.",
+        "ur": "چھوٹا ماڈل سکھائے ہوئے کام کا اندازہ دیتا ہے۔ انسان مقصد طے اور مطلب جانچتا ہے۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Person",
+            "ur": "انسان"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Trained model",
+            "ur": "سیکھا ہوا ماڈل"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Choose which problem matters",
+          "ur": "اہم مسئلہ چننا"
+        },
+        {
+          "en": "Predict from learned examples",
+          "ur": "سیکھی مثالوں سے اندازہ"
+        },
+        {
+          "en": "Check whether an answer is useful",
+          "ur": "جواب کی افادیت جانچنا"
+        }
+      ]
+    },
+    {
+      "id": "1.1.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "A model gets 3 of 5 new examples right. How many predictions are wrong?",
+        "ur": "ماڈل ۵ میں سے ۳ نئی مثالوں پر درست ہے۔ کتنے اندازے غلط ہیں؟"
+      },
+      "answer": [
+        "2"
+      ],
+      "explanation": {
+        "en": "Subtract correct predictions from all five checked examples.",
+        "ur": "کل پانچ میں سے تین درست نکالیں۔"
+      }
+    },
+    {
+      "id": "1.1.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "What do we call a model's answer that still needs checking? Use one word.",
+        "ur": "ماڈل کے جواب کو کیا کہتے ہیں جسے جانچنا ضروری ہے؟ ایک لفظ لکھیں۔"
+      },
+      "answer": [
+        "prediction"
+      ],
+      "explanation": {
+        "en": "A prediction is an estimate, not a guarantee.",
+        "ur": "اندازہ ضمانت نہیں ہوتا۔"
+      },
+      "accepted": [
+        "guess",
+        "اندازہ",
+        "پیش گوئی"
+      ]
+    }
+  ],
+  "1.2": [
+    {
+      "id": "1.2.mixed.sequence",
+      "kind": "order",
+      "stem": {
+        "en": "Put the steps in a useful order.",
+        "ur": "مراحل کو مفید ترتیب دیں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Examples come before a prediction, and the person checks the result.",
+        "ur": "پہلے مثالیں، پھر اندازہ، اور انسان نتیجہ جانچتا ہے۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Collect road pictures",
+            "ur": "سڑک کی تصویریں لیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Check quiet/busy labels",
+            "ur": "کم اور زیادہ ٹریفک کے لیبل جانچیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Train the picture model",
+            "ur": "تصویری ماڈل سکھائیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Use its guess in the controller",
+            "ur": "کنٹرولر میں اس کا اندازہ استعمال کریں"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1.2.mixed.rules",
+      "kind": "sort",
+      "stem": {
+        "en": "Match each decision with its source.",
+        "ur": "ہر فیصلے کو اس کے طریقے سے ملائیں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "0"
+      ],
+      "explanation": {
+        "en": "The learned camera guess is separate from the written timing and safety rules.",
+        "ur": "کیمرے کا سیکھا اندازہ وقت اور حفاظت کے لکھے اصولوں سے الگ ہے۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Written rule",
+            "ur": "لکھا ہوا اصول"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Learned picture model",
+            "ur": "سیکھا تصویری ماڈل"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Always alternate roads",
+          "ur": "ہمیشہ سڑکیں باری باری کھولنا"
+        },
+        {
+          "en": "Guess busy from camera pixels",
+          "ur": "تصویر کے پکسل سے زیادہ ٹریفک کا اندازہ"
+        },
+        {
+          "en": "Give 20 seconds when busy",
+          "ur": "زیادہ ٹریفک پر ۲۰ سیکنڈ دینا"
+        }
+      ]
+    },
+    {
+      "id": "1.2.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "The fixed timer gives 12 seconds; the busy-road controller gives 20. How many extra seconds?",
+        "ur": "مقررہ ٹائمر ۱۲ اور زیادہ ٹریفک والا کنٹرولر ۲۰ سیکنڈ دیتا ہے۔ اضافی سیکنڈ کتنے ہیں؟"
+      },
+      "answer": [
+        "8"
+      ],
+      "explanation": {
+        "en": "20 minus 12 gives eight extra seconds.",
+        "ur": "۲۰ میں سے ۱۲ نکالیں تو ۸ سیکنڈ ہیں۔"
+      }
+    },
+    {
+      "id": "1.2.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "An ordinary PIN checker follows a written what? Use one word.",
+        "ur": "عام پِن جانچنے والا سافٹ ویئر لکھے ہوئے کس پر چلتا ہے؟ ایک لفظ دیں۔"
+      },
+      "answer": [
+        "rule"
+      ],
+      "explanation": {
+        "en": "A written rule determines the exact PIN comparison.",
+        "ur": "لکھا اصول پِن کے عین موازنے کو طے کرتا ہے۔"
+      },
+      "accepted": [
+        "rules",
+        "instruction",
+        "instructions",
+        "اصول",
+        "قاعدہ",
+        "ہدایات"
+      ]
+    }
+  ],
+  "1.3": [
+    {
+      "id": "1.3.mixed.sequence",
+      "kind": "order",
+      "stem": {
+        "en": "Put the steps in a useful order.",
+        "ur": "مراحل کو مفید ترتیب دیں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Examples come before a prediction, and the person checks the result.",
+        "ur": "پہلے مثالیں، پھر اندازہ، اور انسان نتیجہ جانچتا ہے۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Observe past views",
+            "ur": "پچھلے ویوز دیکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Estimate topic interests",
+            "ur": "موضوع کی دلچسپی کا اندازہ لگائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Rank a new suggestion",
+            "ur": "نئی تجویز ترتیب دیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Let the person check and choose",
+            "ur": "انسان کو جانچ کر چننے دیں"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1.3.mixed.inputs",
+      "kind": "sort",
+      "stem": {
+        "en": "Match each app job with the information it needs.",
+        "ur": "ایپ کے کام کو ضروری معلومات سے ملائیں۔"
+      },
+      "answer": [
+        "2",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Different tools need different information: views, pictures or sound.",
+        "ur": "الگ ٹولز کو الگ معلومات چاہیے: ویوز، تصویریں یا آواز۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Pictures",
+            "ur": "تصاویر"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Speech recording",
+            "ur": "بولنے کی ریکارڈنگ"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Past views",
+            "ur": "پچھلے ویوز"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Suggest a video",
+          "ur": "ویڈیو تجویز کرنا"
+        },
+        {
+          "en": "Find a cat photo",
+          "ur": "بلی کی تصویر ڈھونڈنا"
+        },
+        {
+          "en": "Type spoken words",
+          "ur": "بولے الفاظ لکھنا"
+        }
+      ]
+    },
+    {
+      "id": "1.3.mixed.calculate",
+      "kind": "number",
+      "stem": {
+        "en": "Example history: sport 3 views, art 1, science 2. How many views in total?",
+        "ur": "فرضی پسند: کھیل ۳، آرٹ ۱، سائنس ۲ ویوز۔ کل کتنے ویوز؟"
+      },
+      "answer": [
+        "6"
+      ],
+      "explanation": {
+        "en": "Count all three topic totals: 3 plus 1 plus 2.",
+        "ur": "تینوں موضوعات کے ویوز جمع کریں: ۳ جمع ۱ جمع ۲۔"
+      }
+    },
+    {
+      "id": "1.3.mixed.explain",
+      "kind": "short",
+      "stem": {
+        "en": "History: sport 3, art 1, science 2. Which topic gets the highest suggestion score? Write the topic.",
+        "ur": "پسند: کھیل ۳، آرٹ ۱، سائنس ۲۔ کس موضوع کا تجویز اسکور سب سے زیادہ ہے؟ موضوع لکھیں۔"
+      },
+      "answer": [
+        "sport"
+      ],
+      "explanation": {
+        "en": "Sport occurs most often; this still does not prove the person likes today's suggestion.",
+        "ur": "کھیل زیادہ بار ہے؛ اس سے آج کی تجویز پسند ہونے کی ضمانت نہیں ملتی۔"
+      },
+      "accepted": [
+        "sports",
+        "کھیل"
+      ]
+    }
+  ],
+  "2.0": [
+    {
+      "id": "2.0.mixed.sequence",
+      "kind": "order",
+      "stem": {
+        "en": "Arrange the fair investigation.",
+        "ur": "میلے کی جانچ ترتیب دیں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Record observations before using them; check a prediction against the actual count.",
+        "ur": "پہلے مشاہدے درج کریں؛ اندازہ اصل گنتی سے جانچیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Observe visitors",
+            "ur": "آنے والے دیکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Record the counts",
+            "ur": "گنتی درج کریں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Use the records to predict",
+            "ur": "درج معلومات سے اندازہ لگائیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check the actual count",
+            "ur": "اصل گنتی جانچیں"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2.0.mixed.sort",
+      "kind": "sort",
+      "stem": {
+        "en": "Separate recorded observations from a future prediction.",
+        "ur": "درج مشاہدے اور آئندہ کے اندازے الگ کریں۔"
+      },
+      "answer": [
+        "0",
+        "1",
+        "0"
+      ],
+      "explanation": {
+        "en": "A recorded count describes an observation; a prediction concerns an unchecked future result.",
+        "ur": "درج گنتی مشاہدہ ہے؛ اندازہ آئندہ کا ابھی نہ جانچا نتیجہ ہے۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Recorded observation",
+            "ur": "درج مشاہدہ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Prediction",
+            "ur": "اندازہ"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Four visitors were counted",
+          "ur": "چار آنے والے گنے گئے"
+        },
+        {
+          "en": "Eight visitors are expected next",
+          "ur": "اگلی بار آٹھ آنے کی توقع ہے"
+        },
+        {
+          "en": "The actual count was ten",
+          "ur": "اصل گنتی دس تھی"
+        }
+      ]
+    },
+    {
+      "id": "2.0.mixed.number",
+      "kind": "number",
+      "stem": {
+        "en": "The counts are 4, 8 and 12. What is their average?",
+        "ur": "گنتی ۴، ۸ اور ۱۲ ہے۔ اوسط کیا ہے؟"
+      },
+      "answer": [
+        "8"
+      ],
+      "explanation": {
+        "en": "Add to 24, then divide by three records.",
+        "ur": "کل ۲۴ کو تین مشاہدوں پر تقسیم کریں۔"
+      }
+    },
+    {
+      "id": "2.0.mixed.short",
+      "kind": "short",
+      "stem": {
+        "en": "What do we call information recorded from observations? One word.",
+        "ur": "مشاہدوں سے درج معلومات کو کیا کہتے ہیں؟ ایک لفظ دیں۔"
+      },
+      "answer": [
+        "data"
+      ],
+      "explanation": {
+        "en": "Data is recorded information that needs context.",
+        "ur": "ڈیٹا درج معلومات ہے، جس کی وضاحت ضروری ہے۔"
+      },
+      "accepted": [
+        "ڈیٹا",
+        "معلومات"
+      ]
+    }
+  ]
+}
