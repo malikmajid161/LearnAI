@@ -1,0 +1,40 @@
+name: Windows desktop preview (unsigned)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+      - run: npm ci
+      - name: Build native desktop executable
+        run: npm run desktop:build --workspace @learnai/desktop -- --no-bundle
+      - name: Upload portable desktop executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: LearnAI-Unsigned-Preview-Portable-x64-${{ github.sha }}
+          path: apps/desktop/src-tauri/target/release/learnai-desktop.exe
+          if-no-files-found: error
+          retention-days: 14
+      - name: Build desktop installer
+        working-directory: apps/desktop
+        run: npx tauri bundle --bundles nsis
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: LearnAI-Unsigned-Preview-Installer-x64-${{ github.sha }}
+          path: apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 14

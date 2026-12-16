@@ -34,3 +34,12 @@ Status meanings: **Pass** = checked with the evidence listed; **Issue** = a know
 - The existing chapter assessments retain their authored language/assessment rules.
 - Human usability testing and assistive-technology testing are not complete.
 - Production bundler reports an existing JavaScript chunk above 500 kB.
+
+## Integration update — 16 December 2026
+
+- Added persisted light/dark theme toggle, elevated shared lesson cards, revised sign-in introduction and cleaned robot artwork.
+- Contrast scans identified legacy Chapter 1–2 surfaces. Corrections were applied to text/background pairs, including traffic metrics, data activities, sorting tasks and quiz labels. Full post-integration contrast and screen-reader verification remains pending; earlier scoped passes must not be interpreted as full accessibility certification.
+- Sentence captions now follow the audio clock in Lesson 1.2 and the data introduction. Boundaries are estimated from sentence lengths, not forced-aligned word timestamps. Existing voice wording remains unchanged.
+- “What is data?” is a visible introduction card in Chapter 2.
+- Remote main integrated with history preserved. Desktop TypeScript and production build passed after conflict resolution. Production chunk-size warning remains.
+- Detailed future activity requirements: ACTIVITY_DESIGN_HANDOFF.md.

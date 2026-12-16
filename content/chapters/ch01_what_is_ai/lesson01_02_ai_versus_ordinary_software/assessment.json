@@ -1,0 +1,217 @@
+[
+  {
+    "title": "Identify the decision method",
+    "prompt": "Categorise each part of the junction system. One application can combine both methods.",
+    "type": "classify",
+    "explanation": "The schedule and safety condition are written rules. The camera classifier learns reference measurements from labelled examples.",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Trace a fixed schedule",
+    "prompt": "East starts green. The signal alternates every 12 seconds. At 18 seconds, which road has green?",
+    "type": "signal",
+    "explanation": "East has seconds 0\u201312. North has seconds 12\u201324. The written schedule determines this answer.",
+    "time": 18,
+    "options": [
+      "East",
+      "North"
+    ],
+    "correct": "North",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Read a quiet-road image",
+    "prompt": "Compare this camera thumbnail with the labelled examples from the lesson. Which class is nearer?",
+    "type": "camera",
+    "explanation": "One visible vehicle produces a measurement closer to the quiet class average.",
+    "positions": [
+      40
+    ],
+    "options": [
+      "quiet",
+      "busy"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Read a result panel",
+    "prompt": "At 18 simulated seconds, enter the camera-informed controller\u2019s Cleared count.",
+    "type": "measure",
+    "explanation": "Cleared cars have crossed the junction. They are different from arrivals and cars still waiting.",
+    "time": 18,
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Identify artificial intelligence",
+    "prompt": "Which statement correctly describes the relationship between AI and software?",
+    "type": "choice",
+    "explanation": "AI is implemented using software. Many AI methods learn patterns from data, while other software follows directly specified rules.",
+    "options": [
+      "AI is implemented through software",
+      "AI is a physical robot only",
+      "Every automated program learns"
+    ],
+    "correct": "AI is implemented through software",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Separate prediction from action",
+    "prompt": "The camera predicts busy. The controller gives that road a longer green period. Which part makes the prediction?",
+    "type": "choice",
+    "explanation": "The classifier estimates demand. The ordinary controller code uses that estimate to choose a duration.",
+    "options": [
+      "The trained camera model",
+      "The screen colour",
+      "The timer alone"
+    ],
+    "correct": "The trained camera model",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Build the training pipeline",
+    "prompt": "Arrange the stages from first to last. Drag a row or use its Up and Down buttons.",
+    "type": "order",
+    "explanation": "Collect representative images, check labels, train and evaluate, then predict on a new image.",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Predict from a new image",
+    "prompt": "This thumbnail contains five vehicle shapes. Compare its pixel measurement with the learned averages.",
+    "type": "camera",
+    "explanation": "The image has a measurement nearest the busy class mean. The answer is computed from the pixels and training examples.",
+    "positions": [
+      40,
+      33,
+      26,
+      19,
+      12
+    ],
+    "options": [
+      "quiet",
+      "busy"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Trace the next signal cycle",
+    "prompt": "The same 12-second schedule is paused at 30 seconds. Which road has green now?",
+    "type": "signal",
+    "explanation": "The cycle repeats after 24 seconds. At 30 seconds East has green.",
+    "time": 30,
+    "options": [
+      "East",
+      "North"
+    ],
+    "correct": "East",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Inspect a measured outcome",
+    "prompt": "At 42 simulated seconds, enter the camera-informed controller\u2019s Cleared count.",
+    "type": "measure",
+    "explanation": "Read the current measured result. The camera-informed controller is not guaranteed to clear more traffic.",
+    "time": 42,
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Repair incorrect training data",
+    "prompt": "Quiet images were labelled busy and busy images quiet. What addresses the cause of the error?",
+    "type": "choice",
+    "explanation": "Changing the labels changes the evidence used in training. Retrain and evaluate on separate suitable images.",
+    "options": [
+      "Correct the labels, retrain and evaluate",
+      "Change the interface colour",
+      "Assume training completion guarantees correctness"
+    ],
+    "correct": "Correct the labels, retrain and evaluate",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Change an input or retrain?",
+    "prompt": "More cars arrive, but the training images and labels stay the same. What should happen to the learned class averages?",
+    "type": "choice",
+    "explanation": "New inputs change predictions, but do not change the stored class averages. Retraining uses a changed training set.",
+    "options": [
+      "They stay the same until retraining",
+      "They automatically become correct for every road",
+      "They change because the app has a new logo"
+    ],
+    "correct": "They stay the same until retraining",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Reason about misleading evidence",
+    "prompt": "Training labels have been swapped. Inspect the same busy thumbnail. Which label does this incorrectly trained model now predict?",
+    "type": "camera",
+    "explanation": "The model follows its supplied labels. With the group names swapped, the same busy measurement is now nearest the mean labelled quiet.",
+    "positions": [
+      40,
+      33,
+      26,
+      19,
+      12
+    ],
+    "swapped": true,
+    "options": [
+      "quiet",
+      "busy"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "title": "Evaluate a longer run",
+    "prompt": "At 60 simulated seconds, enter the camera-informed controller\u2019s Cleared count.",
+    "type": "measure",
+    "explanation": "A longer observation can produce a different comparison. Report the actual result under stated conditions.",
+    "time": 60,
+    "difficulty": "Hard"
+  },
+  {
+    "title": "Interpret a different traffic pattern",
+    "prompt": "This view uses lighter arrivals at 42 seconds. Enter the camera-informed Cleared count for these conditions.",
+    "type": "measure",
+    "explanation": "The same model and controller can have a different result when input conditions change. Compare matching conditions.",
+    "time": 42,
+    "traffic": "quiet",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "Recognise a safety limit",
+    "prompt": "An ambulance appears. The model only measures vehicle-colour coverage. Which conclusion is supported?",
+    "type": "choice",
+    "explanation": "The classifier\u2019s task is quiet/busy estimation. It has no ambulance identification task or evidence for emergency priority.",
+    "options": [
+      "Its prediction is insufficient to identify an ambulance or decide priority",
+      "It understands emergencies because it is AI",
+      "Every busy road contains an ambulance"
+    ],
+    "correct": "Its prediction is insufficient to identify an ambulance or decide priority",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "Design a fair comparison",
+    "prompt": "A model clears more cars in one run. Which next step best tests whether the change helps?",
+    "type": "choice",
+    "explanation": "Keep inputs comparable, examine waiting as well as throughput, and evaluate additional conditions. One run does not prove general improvement.",
+    "options": [
+      "Compare both roads under matching arrivals and test more conditions",
+      "Hide the old results and keep the best run",
+      "Compare a quiet AI run with a busy fixed-timer run"
+    ],
+    "correct": "Compare both roads under matching arrivals and test more conditions",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "Transfer the idea to a new application",
+    "prompt": "A voice-typing app predicts words from sound. Which evidence best supports evaluating its learned behaviour?",
+    "type": "choice",
+    "explanation": "Inspect relevant training and test evidence, including varied speakers and mistakes. Appearance and a few memorised examples are insufficient.",
+    "options": [
+      "Performance on separate speech samples from varied speakers",
+      "Its robot logo and display brightness",
+      "Only its accuracy on training recordings"
+    ],
+    "correct": "Performance on separate speech samples from varied speakers",
+    "difficulty": "Hard"
+  }
+]
