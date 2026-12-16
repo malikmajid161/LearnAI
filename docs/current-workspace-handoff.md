@@ -52,8 +52,11 @@ Root-wide legacy typechecking is separate from the active desktop check above.
 Current review evidence: `docs/activity-quiz-ui-review.md` and
 `docs/player-consistency-review.md`.
 
-## Next owner request
+## Chapter practice follow-up — 17 December
 
-Five activities per available chapter, distributed across its lessons, plus continued
-quiz content work. Majid's Codex is implementing this owner-directed follow-up.
+Completed five extra activities per available chapter (Chapters 1–4, 20 total),
+distributed across lessons. New code is isolated in app/src/features/chapter-practice/.
+All 13 lesson quizzes now contain four mixed tasks each (52 total). The activity
+menus and chapter overviews expose the additions; existing activities remain.
+See docs/chapter-practice-review.md for commands, verification and visual limits.
 Coordinate actual overlapping edits before changing the same activity files.

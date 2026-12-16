@@ -13,6 +13,7 @@ try {
   const {App}=await server.ssrLoadModule('/src/App.tsx');
   const {CourseWorkspace}=await server.ssrLoadModule('/src/CourseWorkspace.tsx');
   const {InterfaceProvider}=await server.ssrLoadModule('/src/InterfaceLanguage.tsx');
+  const {practiceActivities,practiceHref}=await server.ssrLoadModule('/src/features/chapter-practice/catalog.ts');
   const routes=['1.1','1.2','1.3','2.0','2.1','2.2','2.3','3.1','3.2','3.3','4.1','4.2','4.3'];
   let count=0;
   function page(hash){window.location.hash=hash;const markup=renderToString(React.createElement(InterfaceProvider,null,React.createElement(CourseWorkspace,null,React.createElement(App))));return new JSDOM(markup).window.document;}
@@ -36,7 +37,19 @@ try {
     const doc=page('#/chapter/'+chapter);
     assert.ok(doc.querySelector('.course-chapter-layout'),chapter+' overview layout');
     assert.ok(doc.querySelector('h1').textContent.trim(),chapter+' title');
+    assert.equal(doc.querySelectorAll('.chapter-extra-practice a').length,chapter<=4?5:0,chapter+' extra practice links');
     count++;
   }
+  for(const activity of practiceActivities){
+    const doc=page(practiceHref(activity));
+    assert.ok(doc.querySelector('.practice-main-grid'),activity.id+' calculator');
+    assert.ok(doc.querySelector('.course-workspace[data-phase="activity"]'),activity.id+' active phase');
+    assert.equal(doc.querySelectorAll('.lecture-heading').length,1,activity.id+' one heading');
+    assert.equal(doc.querySelectorAll('.activity-page-footer').length,1,activity.id+' one footer');
+    assert.ok(doc.querySelector(`a[href="${practiceHref(activity)}"][aria-current="page"]`),activity.id+' selected task');
+    assert.equal(doc.querySelector('.practice-run').hasAttribute('disabled'),true,activity.id+' no automatic answer');
+    count++;
+  }
+  assert.equal(page('#/lesson/1.1/activity/traffic-demand').querySelector('.practice-main-grid'),null,'a task must not open under the wrong lesson');
   console.log(`PASS ${language}: ${count} lecture/activity/quiz/overview routes; all 13 lectures share one heading/player/footer and all lesson navigation targets render without a home fallback.`);
 } finally {await server.close();dom.window.close();}

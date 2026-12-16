@@ -14,14 +14,24 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const tasks = banks[lesson] ?? [];
+  const bankVersion = JSON.stringify(
+    tasks.map(({ id, stem, answer }) => [id, stem, answer]),
+  )
+    .split("")
+    .reduce(
+      (hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0,
+      2166136261,
+    )
+    .toString(36);
   const session = readAccessSession();
   const draftKey =
-    "learnai.mixed-quiz.v1." +
+    "learnai.mixed-quiz.v2." +
     JSON.stringify([
       session?.classId ?? "preview",
       session?.role ?? "guest",
       session?.id ?? "guest",
       lesson,
+      bankVersion,
     ]);
   const [restored] = useState<{
     started?: boolean;

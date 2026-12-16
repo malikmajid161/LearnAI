@@ -1,5 +1,7 @@
 import { LessonTwoActivity } from "../../chapters/ch01_what_is_ai/activity/LessonTwoActivity";
 import { UniformLessonStory } from "./features/narrated-learning/UniformLessonStory";
+import { ExtraActivityPage } from "./features/chapter-practice/ExtraActivityPage";
+import { practiceActivities } from "./features/chapter-practice/catalog";
 import { LessonOneActivity } from "../../chapters/ch01_what_is_ai/activity/LessonOneActivity";
 import { LessonPractice } from "../../chapters/ch01_what_is_ai/ui/quiz/LessonPractice";
 import { MixedLessonQuiz } from "./features/assessment/MixedLessonQuiz";
@@ -54,6 +56,11 @@ export function App() {
     });
   };
   const lang = interfaceLanguage;
+  const extraActivityMatch = routeHash.match(/^#\/lesson\/([1-4]\.[0-3])\/activity\/([a-z0-9-]+)$/);
+  if (extraActivityMatch) {
+    const activity = practiceActivities.find(item => item.id === extraActivityMatch[2] && item.lesson === extraActivityMatch[1]);
+    return activity ? <ExtraActivityPage key={activity.id} activity={activity}/> : <div className="app-shell"><main><h1>{lang === "ur" ? "سرگرمی دستیاب نہیں" : "Activity unavailable"}</h1><a href={`#/lesson/${extraActivityMatch[1]}/activity`}>{lang === "ur" ? "سبق کی سرگرمی پر واپس جائیں" : "Return to the lesson activity"}</a></main></div>;
+  }
   const lessonQuizId = routeHash.match(/^#\/lesson\/(2\.0|[1-4]\.[123])\/(?:quiz|practice)$/)?.[1];
   if (lessonQuizId && routeHash !== "#/lesson/1.1/practice") return <MixedLessonQuiz key={lessonQuizId} lesson={lessonQuizId}/>;
   if (page === "locked-chapter" || page === "locked-lesson") {

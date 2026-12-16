@@ -29,6 +29,7 @@ try {
   assert.equal(submits,1);
   await React.act(async()=>root.unmount());
   const lessons=['1.1','1.2','1.3','2.0','2.1','2.2','2.3','3.1','3.2','3.3','4.1','4.2','4.3'];
+  sessionStorage.setItem('learnai.mixed-quiz.v1.'+JSON.stringify(['preview','guest','guest','1.1']),JSON.stringify({started:true,submitted:true,answers:{legacy:['old-answer']}}));
   for(const lesson of lessons){
     root=createRoot(document.getElementById('test'));
     await React.act(async()=>root.render(React.createElement(MixedLessonQuiz,{lesson})));

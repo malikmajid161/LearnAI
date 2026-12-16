@@ -37,6 +37,7 @@ export function pageHash(page: Page): string {
 }
 /** Read Page at this module boundary. */
 export function readPage(hash: string): Page {
+  hash = hash.replace(/(\/activity)\/[a-z0-9-]+$/, "$1");
   if (/^#\/lesson\/1\.3(?:\/(?:activity|quiz|practice))?$/.test(hash)) return "lesson-three";
   if (/^#\/lesson\/(?:[5-9]|10)\.[123](?:\/(?:activity|quiz|practice))?$/.test(hash)) return "locked-lesson";
   if (hash === "#/lesson/1.1/quiz") return "lesson-practice";

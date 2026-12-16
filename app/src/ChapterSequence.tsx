@@ -3,6 +3,7 @@ import { CourseBack } from "./CourseBack";
 import "./chapter-sequence.css";
 import "./chapter-list-overview.css";
 import { courseProgress } from "./features/access/course-progress";
+import { ChapterPracticeLinks } from "./features/chapter-practice/PracticeLinks";
 
 interface PracticeCard {
   title: string;
@@ -159,6 +160,7 @@ export function ChapterSequence({
               </a>
             )}
           </article>
+          {!locked && <ChapterPracticeLinks chapter={chapter}/>}
         </section>
         <aside className="course-chapter-aside">
           <section className="course-chapter-progress">

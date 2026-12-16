@@ -1,0 +1,622 @@
+[
+  {
+    "id": "traffic-demand",
+    "chapter": 1,
+    "lesson": "1.2",
+    "model": "traffic",
+    "title": {
+      "en": "One road, two timers",
+      "ur": "ایک سڑک، دو ٹائمر"
+    },
+    "goal": {
+      "en": "Add cars to one road. Compare a fixed timer with a camera-based timer.",
+      "ur": "ایک سڑک پر گاڑیاں بڑھائیں۔ مقررہ ٹائمر اور کیمرے کے اندازے والا وقت ملائیں۔"
+    },
+    "input": {
+      "en": "Cars in the camera picture",
+      "ur": "کیمرے کی تصویر میں گاڑیاں"
+    },
+    "metric": {
+      "en": "Camera-based green time (seconds)",
+      "ur": "کیمرے کے اندازے سے سبز وقت (سیکنڈ)"
+    },
+    "why": {
+      "en": "The picture model estimates quiet or busy. Software chooses a green time from that guess; the fixed timer stays at 12 seconds.",
+      "ur": "تصویری ماڈل کم یا زیادہ ٹریفک کا اندازہ لگاتا ہے۔ سافٹ ویئر اس سے سبز وقت چنتا ہے؛ مقررہ ٹائمر ۱۲ سیکنڈ رہتا ہے۔"
+    },
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "initial": 1,
+    "suggested": 5
+  },
+  {
+    "id": "traffic-labels",
+    "chapter": 1,
+    "lesson": "1.2",
+    "model": "traffic-labels",
+    "title": {
+      "en": "Same road, wrong teaching labels",
+      "ur": "وہی سڑک، سکھانے کے غلط لیبل"
+    },
+    "goal": {
+      "en": "Keep the busy picture unchanged. Reverse the quiet/busy labels and test the same picture.",
+      "ur": "زیادہ ٹریفک کی تصویر وہی رکھیں۔ کم اور زیادہ کے لیبل الٹ کر وہی تصویر جانچیں۔"
+    },
+    "input": {
+      "en": "Labels used to teach the picture model",
+      "ur": "تصویری ماڈل کو سکھانے والے لیبل"
+    },
+    "metric": {
+      "en": "Chosen green time (seconds)",
+      "ur": "چنا گیا سبز وقت (سیکنڈ)"
+    },
+    "why": {
+      "en": "The model learns from the labels it receives. Wrong labels can change its guess even though the road did not change.",
+      "ur": "ماڈل دیے گئے لیبل سے سیکھتا ہے۔ غلط لیبل سے اندازہ بدل سکتا ہے، چاہے سڑک وہی ہو۔"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "initial": 0,
+    "suggested": 1
+  },
+  {
+    "id": "sport-interest",
+    "chapter": 1,
+    "lesson": "1.3",
+    "model": "sport-share",
+    "title": {
+      "en": "What do extra sports views change?",
+      "ur": "کھیلوں کے مزید ویوز سے کیا بدلتا ہے؟"
+    },
+    "goal": {
+      "en": "Start with one sports view and one art view. Add sports views and inspect the sports share.",
+      "ur": "پہلے کھیل اور آرٹ کا ایک ایک ویو ہے۔ کھیل کے ویوز بڑھا کر اس کا حصہ دیکھیں۔"
+    },
+    "input": {
+      "en": "Extra sports views",
+      "ur": "کھیلوں کے مزید ویوز"
+    },
+    "metric": {
+      "en": "Sports share in the history (%)",
+      "ur": "پچھلی پسند میں کھیلوں کا حصہ (٪)"
+    },
+    "why": {
+      "en": "The recommender counts topics in the history. A larger share raises that topic's rank; it does not prove what a person will like.",
+      "ur": "تجویزی ماڈل پچھلی پسند کے موضوع گنتا ہے۔ زیادہ حصہ موضوع کی ترتیب بڑھاتا ہے؛ یہ انسان کی پسند کا ثبوت نہیں۔"
+    },
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 0,
+    "suggested": 3
+  },
+  {
+    "id": "competing-interests",
+    "chapter": 1,
+    "lesson": "1.3",
+    "model": "art-share",
+    "title": {
+      "en": "Can a new interest change the suggestion?",
+      "ur": "کیا نئی دلچسپی تجویز بدل سکتی ہے؟"
+    },
+    "goal": {
+      "en": "The history has two sports views and one science view. Add art views and watch the top topic.",
+      "ur": "پچھلی پسند میں کھیل کے دو اور سائنس کا ایک ویو ہے۔ آرٹ کے ویوز بڑھا کر پہلا موضوع دیکھیں۔"
+    },
+    "input": {
+      "en": "New art views",
+      "ur": "آرٹ کے نئے ویوز"
+    },
+    "metric": {
+      "en": "Art share in the history (%)",
+      "ur": "پچھلی پسند میں آرٹ کا حصہ (٪)"
+    },
+    "why": {
+      "en": "The top topic follows the counted evidence. Equal top shares remain tied; the model does not invent a winner.",
+      "ur": "پہلا موضوع گنی ہوئی معلومات پر ہے۔ برابر حصے برابر رہتے ہیں؛ ماڈل اپنی طرف سے فاتح نہیں بناتا۔"
+    },
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 0,
+    "suggested": 3
+  },
+  {
+    "id": "empty-history",
+    "chapter": 1,
+    "lesson": "1.3",
+    "model": "cold-start",
+    "title": {
+      "en": "What if the phone has no history?",
+      "ur": "اگر فون کے پاس پچھلی پسند نہ ہو؟"
+    },
+    "goal": {
+      "en": "Begin with no views. Add a few science views and see whether there is evidence for a suggestion.",
+      "ur": "بغیر ویوز کے شروع کریں۔ سائنس کے کچھ ویوز شامل کر کے تجویز کی معلومات دیکھیں۔"
+    },
+    "input": {
+      "en": "Science views available",
+      "ur": "دستیاب سائنس ویوز"
+    },
+    "metric": {
+      "en": "Usable history records",
+      "ur": "قابل استعمال پچھلے ریکارڈ"
+    },
+    "why": {
+      "en": "No history means no evidence for this small recommender. Adding views gives evidence, but a person still decides whether a suggestion is useful.",
+      "ur": "بغیر پچھلی پسند اس چھوٹے ماڈل کے پاس معلومات نہیں۔ ویوز سے معلومات ملتی ہیں، مگر تجویز کی افادیت انسان طے کرتا ہے۔"
+    },
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 0,
+    "suggested": 2
+  },
+  {
+    "id": "visitor-average",
+    "chapter": 2,
+    "lesson": "2.0",
+    "model": "average",
+    "title": {
+      "en": "A new count changes the estimate",
+      "ur": "نئی گنتی اندازہ بدلتی ہے"
+    },
+    "goal": {
+      "en": "Two rounds have 4 and 8 visitors. Change the third count, then calculate the average used as an estimate.",
+      "ur": "دو راؤنڈ میں ۴ اور ۸ آنے والے ہیں۔ تیسری گنتی بدل کر اندازے کے لیے اوسط نکالیں۔"
+    },
+    "input": {
+      "en": "Third-round visitors",
+      "ur": "تیسرے راؤنڈ کے آنے والے"
+    },
+    "metric": {
+      "en": "Average visitors per round",
+      "ur": "ہر راؤنڈ کے اوسط آنے والے"
+    },
+    "why": {
+      "en": "The estimate is the sum of all three recorded counts divided by three. It is an estimate, not an observation of the next round.",
+      "ur": "اندازہ تینوں گنتیوں کا مجموعہ تقسیم تین ہے۔ یہ اندازہ ہے، اگلے راؤنڈ کا مشاہدہ نہیں۔"
+    },
+    "min": 0,
+    "max": 16,
+    "step": 1,
+    "initial": 12,
+    "suggested": 4
+  },
+  {
+    "id": "image-pixels",
+    "chapter": 2,
+    "lesson": "2.1",
+    "model": "pixels",
+    "title": {
+      "en": "Build a tiny image",
+      "ur": "چھوٹی تصویر بنائیں"
+    },
+    "goal": {
+      "en": "A square picture is made of pixels. Change its side length and count the small squares.",
+      "ur": "مربع تصویر پکسل سے بنتی ہے۔ ایک طرف کی لمبائی بدل کر چھوٹے خانے گنیں۔"
+    },
+    "input": {
+      "en": "Pixels along one side",
+      "ur": "ایک طرف پکسل کی تعداد"
+    },
+    "metric": {
+      "en": "Total pixels in the image",
+      "ur": "تصویر میں کل پکسل"
+    },
+    "why": {
+      "en": "A square with n pixels on each side has n times n pixels. An image is one type of recorded information.",
+      "ur": "ہر طرف ن پکسل والے مربع میں ن ضرب ن پکسل ہوتے ہیں۔ تصویر درج معلومات کی ایک قسم ہے۔"
+    },
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "initial": 2,
+    "suggested": 4
+  },
+  {
+    "id": "recycling-label",
+    "chapter": 2,
+    "lesson": "2.2",
+    "model": "recycling",
+    "title": {
+      "en": "One wrong answer in the dataset",
+      "ur": "ڈیٹا میں ایک غلط جواب"
+    },
+    "goal": {
+      "en": "Keep widths and heights unchanged. Give one bottle example the wrong label, then check two new containers.",
+      "ur": "چوڑائی اور اونچائی وہی رکھیں۔ بوتل کی ایک مثال کو غلط لیبل دے کر دو نئی چیزیں جانچیں۔"
+    },
+    "input": {
+      "en": "Label on one teaching example",
+      "ur": "سکھانے کی ایک مثال کا لیبل"
+    },
+    "metric": {
+      "en": "Correct checks out of 2",
+      "ur": "۲ میں درست جواب"
+    },
+    "why": {
+      "en": "Features describe an example; a label is its teaching answer. A wrong nearby label can change the prediction.",
+      "ur": "خصوصیات مثال بیان کرتی ہیں؛ لیبل سکھانے والا جواب ہے۔ قریب کی مثال کا غلط لیبل اندازہ بدل سکتا ہے۔"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "initial": 0,
+    "suggested": 1
+  },
+  {
+    "id": "repair-missing",
+    "chapter": 2,
+    "lesson": "2.3",
+    "model": "missing",
+    "title": {
+      "en": "Restore one missing measurement",
+      "ur": "ایک خالی پیمائش مکمل کریں"
+    },
+    "goal": {
+      "en": "One garden record has no width. Restore the recorded width and count usable records again.",
+      "ur": "باغ کے ایک ریکارڈ کی چوڑائی خالی ہے۔ اصل چوڑائی واپس لکھ کر مکمل ریکارڈ گنیں۔"
+    },
+    "input": {
+      "en": "Status of the missing width",
+      "ur": "خالی چوڑائی کی حالت"
+    },
+    "metric": {
+      "en": "Usable garden records",
+      "ur": "باغ کے مکمل ریکارڈ"
+    },
+    "why": {
+      "en": "A missing value is not zero. The record becomes usable when its genuine measurement is restored.",
+      "ur": "خالی قدر صفر نہیں۔ اصل پیمائش واپس آنے سے ریکارڈ قابل استعمال ہوتا ہے۔"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "initial": 0,
+    "suggested": 1
+  },
+  {
+    "id": "garden-coverage",
+    "chapter": 2,
+    "lesson": "2.3",
+    "model": "coverage",
+    "title": {
+      "en": "Remember the shaded garden",
+      "ur": "سایہ دار باغ کو بھی دیکھیں"
+    },
+    "goal": {
+      "en": "The model starts with sunny leaves only. Add shaded-leaf examples and keep the four test leaves unchanged.",
+      "ur": "ماڈل کے پاس پہلے صرف دھوپ والے پتے ہیں۔ سائے کی مثالیں بڑھائیں؛ چار ٹیسٹ پتے وہی رہیں گے۔"
+    },
+    "input": {
+      "en": "Shaded-leaf teaching records",
+      "ur": "سائے والے پتوں کی تربیتی مثالیں"
+    },
+    "metric": {
+      "en": "Correct shaded-leaf checks out of 2",
+      "ur": "سائے کے ۲ پتوں میں درست جواب"
+    },
+    "why": {
+      "en": "Adding the missing group gives the nearest-example model relevant evidence. Check both groups rather than trusting one combined score.",
+      "ur": "چھوٹا ہوا گروہ شامل کرنے سے متعلقہ معلومات ملتی ہیں۔ صرف مجموعی نمبر کے بجائے دونوں گروہ جانچیں۔"
+    },
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 0,
+    "suggested": 4
+  },
+  {
+    "id": "training-updates",
+    "chapter": 3,
+    "lesson": "3.1",
+    "model": "training",
+    "title": {
+      "en": "Teach the ball sorter a little longer",
+      "ur": "گیندوں کے ماڈل کو کچھ اور سکھائیں"
+    },
+    "goal": {
+      "en": "Use the same 24 labelled balls. Change only the number of learning updates and check its answers.",
+      "ur": "وہی ۲۴ لیبل والی گیندیں استعمال کریں۔ صرف سکھانے کے مراحل بدل کر جواب جانچیں۔"
+    },
+    "input": {
+      "en": "Learning updates",
+      "ur": "سکھانے کے مراحل"
+    },
+    "metric": {
+      "en": "Matches to checked labels out of 24",
+      "ur": "جانچے لیبل سے ملتے جواب، کل ۲۴"
+    },
+    "why": {
+      "en": "The perceptron updates its rule when an example is misclassified. Matching teaching labels does not by itself prove performance on new examples.",
+      "ur": "پرسیپٹرون غلط مثال پر اپنا طریقہ بدلتا ہے۔ سکھانے کے لیبل سے ملنا اکیلا نئی مثالوں پر کامیابی کا ثبوت نہیں۔"
+    },
+    "min": 0,
+    "max": 160,
+    "step": 10,
+    "initial": 0,
+    "suggested": 80
+  },
+  {
+    "id": "wrong-teaching",
+    "chapter": 3,
+    "lesson": "3.1",
+    "model": "wrong-labels",
+    "title": {
+      "en": "What do wrong teaching answers do?",
+      "ur": "سکھانے کے غلط جواب کیا کرتے ہیں؟"
+    },
+    "goal": {
+      "en": "Keep all ball measurements and 80 learning updates. Reverse a few teaching labels, then compare with the checked answers.",
+      "ur": "گیندوں کی پیمائش اور سکھانے کے ۸۰ مراحل وہی رکھیں۔ کچھ لیبل الٹ کر اصل جانچے جواب سے ملائیں۔"
+    },
+    "input": {
+      "en": "Teaching labels reversed",
+      "ur": "الٹے کیے گئے تربیتی لیبل"
+    },
+    "metric": {
+      "en": "Matches to checked labels out of 24",
+      "ur": "جانچے لیبل سے ملتے جواب، کل ۲۴"
+    },
+    "why": {
+      "en": "The learner follows the teaching answers it receives. Incorrect labels can produce a worse rule even with the same measurements.",
+      "ur": "سیکھنے والا دیے گئے جوابوں پر چلتا ہے۔ پیمائش وہی ہو تب بھی غلط لیبل طریقہ خراب کر سکتے ہیں۔"
+    },
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 0,
+    "suggested": 6
+  },
+  {
+    "id": "reserved-test",
+    "chapter": 3,
+    "lesson": "3.2",
+    "model": "split",
+    "title": {
+      "en": "Keep some balls for testing",
+      "ur": "کچھ گیندیں جانچ کے لیے رکھیں"
+    },
+    "goal": {
+      "en": "Split 24 balls into teaching and test trays. Increase the training share and inspect what remains for testing.",
+      "ur": "۲۴ گیندیں تربیتی اور ٹیسٹ حصے میں بانٹیں۔ تربیتی حصہ بڑھا کر دیکھیں ٹیسٹ کے لیے کتنی بچیں۔"
+    },
+    "input": {
+      "en": "Training share (%)",
+      "ur": "تربیتی حصہ (٪)"
+    },
+    "metric": {
+      "en": "Records reserved for testing",
+      "ur": "ٹیسٹ کے لیے الگ ریکارڈ"
+    },
+    "why": {
+      "en": "The two trays contain different records and always total 24. More training records leave fewer held-out test records.",
+      "ur": "دونوں حصوں کے ریکارڈ الگ ہیں اور کل ۲۴ رہتے ہیں۔ زیادہ تربیتی مثالوں سے الگ ٹیسٹ مثالیں کم رہتی ہیں۔"
+    },
+    "min": 20,
+    "max": 80,
+    "step": 10,
+    "initial": 50,
+    "suggested": 70
+  },
+  {
+    "id": "book-groups",
+    "chapter": 3,
+    "lesson": "3.3",
+    "model": "groups",
+    "title": {
+      "en": "Ask for a different number of groups",
+      "ur": "گروہوں کی دوسری تعداد آزمائیں"
+    },
+    "goal": {
+      "en": "Use the same 24 book measurements. Change the number of groups and count books in each group.",
+      "ur": "کتابوں کی وہی ۲۴ پیمائش رکھیں۔ گروہوں کی تعداد بدل کر ہر گروہ کی کتابیں گنیں۔"
+    },
+    "input": {
+      "en": "Requested groups",
+      "ur": "مطلوبہ گروہ"
+    },
+    "metric": {
+      "en": "Groups produced",
+      "ur": "بننے والے گروہ"
+    },
+    "why": {
+      "en": "Clustering organises by similarity without supplied subject labels. People inspect and name the resulting groups.",
+      "ur": "گروہ بندی دیے گئے موضوعاتی لیبل کے بغیر مماثلت دیکھتی ہے۔ انسان گروہ دیکھ کر ان کا مطلب اور نام طے کرتے ہیں۔"
+    },
+    "min": 2,
+    "max": 5,
+    "step": 1,
+    "initial": 3,
+    "suggested": 4
+  },
+  {
+    "id": "settle-groups",
+    "chapter": 3,
+    "lesson": "3.3",
+    "model": "iterations",
+    "title": {
+      "en": "Let group centres settle",
+      "ur": "گروہوں کے مرکز بہتر کریں"
+    },
+    "goal": {
+      "en": "Keep three groups and the same books. Repeat assign-and-average steps and measure how spread out the groups are.",
+      "ur": "تین گروہ اور کتابیں وہی رکھیں۔ بانٹنے اور اوسط کے مراحل دہرا کر گروہوں کا پھیلاؤ ناپیں۔"
+    },
+    "input": {
+      "en": "Grouping iterations",
+      "ur": "گروہ بندی کے مراحل"
+    },
+    "metric": {
+      "en": "Total squared distance to group centres",
+      "ur": "گروہی مرکزوں تک مربع فاصلوں کا مجموعہ"
+    },
+    "why": {
+      "en": "Each iteration assigns books to nearby centres and averages their positions. A smaller within-group distance means tighter groups, not automatically meaningful subject names.",
+      "ur": "ہر مرحلہ کتابیں قریبی مرکز سے ملاتا اور اوسط نکالتا ہے۔ کم فاصلہ قریب گروہ دکھاتا ہے، خود بخود درست موضوعاتی نام نہیں۔"
+    },
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "initial": 0,
+    "suggested": 5
+  },
+  {
+    "id": "test-more-fruit",
+    "chapter": 4,
+    "lesson": "4.1",
+    "model": "test-size",
+    "title": {
+      "en": "Check more fruit before judging accuracy",
+      "ur": "درستگی سے پہلے زیادہ پھل جانچیں"
+    },
+    "goal": {
+      "en": "Keep the same model and decision threshold. Increase the number of checked test fruit and compare accuracy.",
+      "ur": "ماڈل اور فیصلے کی حد وہی رکھیں۔ جانچے گئے ٹیسٹ پھل بڑھا کر درستگی ملائیں۔"
+    },
+    "input": {
+      "en": "Test fruit included",
+      "ur": "شامل ٹیسٹ پھل"
+    },
+    "metric": {
+      "en": "Accuracy on the selected test fruit (%)",
+      "ur": "چنے گئے ٹیسٹ پھل پر درستگی (٪)"
+    },
+    "why": {
+      "en": "Accuracy is correct predictions divided by tested cases. Changing the test sample can change the percentage without retraining the model.",
+      "ur": "درستگی درست اندازے تقسیم جانچی مثالیں ہے۔ ٹیسٹ کی مثالیں بدلنے سے ماڈل دوبارہ سکھائے بغیر فیصد بدل سکتا ہے۔"
+    },
+    "min": 4,
+    "max": 24,
+    "step": 4,
+    "initial": 4,
+    "suggested": 24
+  },
+  {
+    "id": "test-representation",
+    "chapter": 4,
+    "lesson": "4.1",
+    "model": "balanced",
+    "title": {
+      "en": "Does the test include damaged fruit?",
+      "ur": "کیا ٹیسٹ میں خراب پھل بھی ہیں؟"
+    },
+    "goal": {
+      "en": "Compare a test selection with fewer damaged cases against all 24 cases. Keep the model unchanged.",
+      "ur": "کم خراب پھل والے انتخاب اور تمام ۲۴ مثالوں کا ٹیسٹ ملائیں۔ ماڈل وہی رہے گا۔"
+    },
+    "input": {
+      "en": "Test selection",
+      "ur": "ٹیسٹ کا انتخاب"
+    },
+    "metric": {
+      "en": "Accuracy on the selected test (%)",
+      "ur": "چنے گئے ٹیسٹ پر درستگی (٪)"
+    },
+    "why": {
+      "en": "A headline accuracy depends on which cases are tested. Compare the error counts as well as the percentage.",
+      "ur": "مجموعی درستگی اس پر ہے کہ کون سی مثالیں جانچی گئیں۔ فیصد کے ساتھ غلطیوں کی تعداد بھی ملائیں۔"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "initial": 0,
+    "suggested": 1
+  },
+  {
+    "id": "false-alarms",
+    "chapter": 4,
+    "lesson": "4.2",
+    "model": "false-alarms",
+    "title": {
+      "en": "How many sound fruit are flagged?",
+      "ur": "کتنے ٹھیک پھل غلط پکڑے گئے؟"
+    },
+    "goal": {
+      "en": "Lower the damage threshold. Count sound fruit that the model flags as damaged.",
+      "ur": "خرابی کی حد کم کریں۔ ٹھیک پھل گنیں جنہیں ماڈل خراب کہتا ہے۔"
+    },
+    "input": {
+      "en": "Damage decision threshold",
+      "ur": "خرابی کہنے کی حد"
+    },
+    "metric": {
+      "en": "False positives: sound fruit flagged",
+      "ur": "غلط مثبت: ٹھیک پھل کو خراب کہنا"
+    },
+    "why": {
+      "en": "A lower threshold flags more cases. Some additional flags may be false alarms on sound fruit.",
+      "ur": "کم حد پر زیادہ چیزیں پکڑی جاتی ہیں۔ ان میں کچھ ٹھیک پھل پر غلط خطرے ہو سکتے ہیں۔"
+    },
+    "min": 0.2,
+    "max": 1,
+    "step": 0.2,
+    "initial": 0.6,
+    "suggested": 0.2
+  },
+  {
+    "id": "missed-damage",
+    "chapter": 4,
+    "lesson": "4.2",
+    "model": "misses",
+    "title": {
+      "en": "How many damaged fruit are missed?",
+      "ur": "کتنے خراب پھل رہ گئے؟"
+    },
+    "goal": {
+      "en": "Raise the damage threshold. Count damaged fruit that the model lets through.",
+      "ur": "خرابی کی حد بڑھائیں۔ خراب پھل گنیں جنہیں ماڈل جانے دیتا ہے۔"
+    },
+    "input": {
+      "en": "Damage decision threshold",
+      "ur": "خرابی کہنے کی حد"
+    },
+    "metric": {
+      "en": "False negatives: damaged fruit missed",
+      "ur": "غلط منفی: خراب پھل نہ پکڑنا"
+    },
+    "why": {
+      "en": "A higher threshold requires stronger evidence before flagging a case. This can miss some genuinely damaged fruit.",
+      "ur": "زیادہ حد پر پکڑنے کے لیے زیادہ ثبوت چاہیے۔ اس سے کچھ اصل خراب پھل رہ سکتے ہیں۔"
+    },
+    "min": 0.2,
+    "max": 1,
+    "step": 0.2,
+    "initial": 0.6,
+    "suggested": 1
+  },
+  {
+    "id": "watering-fit",
+    "chapter": 4,
+    "lesson": "4.3",
+    "model": "fit",
+    "title": {
+      "en": "Check a watering rule on fresh records",
+      "ur": "پانی دینے کا طریقہ نئی مثالوں پر جانچیں"
+    },
+    "goal": {
+      "en": "Change how many nearby teaching readings are averaged. Compare training and validation error.",
+      "ur": "قریب کی کتنی تربیتی پیمائشوں کی اوسط لینی ہے، یہ بدلیں۔ تربیتی اور توثیق کی غلطی ملائیں۔"
+    },
+    "input": {
+      "en": "Neighbours used for each estimate",
+      "ur": "ہر اندازے میں قریبی مثالیں"
+    },
+    "metric": {
+      "en": "Validation mean squared error",
+      "ur": "توثیق کی اوسط مربع غلطی"
+    },
+    "why": {
+      "en": "A rule that copies teaching detail can have low training error but worse validation error. Choose using validation; the separate final test stays untouched.",
+      "ur": "تربیتی تفصیل کی نقل سے تربیتی غلطی کم مگر توثیق کی غلطی زیادہ ہو سکتی ہے۔ توثیق سے چنیں؛ الگ آخری ٹیسٹ نہ چھیڑیں۔"
+    },
+    "min": 1,
+    "max": 17,
+    "step": 2,
+    "initial": 1,
+    "suggested": 3
+  }
+]

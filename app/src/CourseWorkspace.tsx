@@ -6,6 +6,7 @@ import { HeaderAccount } from "./features/access/HeaderAccount";
 import { chapterLessons, courseProgress } from "./features/access/course-progress";
 import "./workspace.css";
 import { ActivityFooter } from "./features/narrated-learning/ActivityFooter";
+import { LessonPracticeLinks } from "./features/chapter-practice/PracticeLinks";
 
 export function CourseWorkspace({ children }: { children: ReactNode }) {
   const { language } = useInterfaceLanguage();
@@ -29,7 +30,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(frame);
   }, [hash]);
   const chapterFromRoute = hash.match(/^#\/(?:chapter|lesson)\/(10|[1-9])/);
-  const lessonMatch = hash.match(/^#\/lesson\/((?:10|[1-9])\.\d)(?:\/(activity|practice|quiz))?$/);
+  const lessonMatch = hash.match(/^#\/lesson\/((?:10|[1-9])\.\d)(?:\/(activity|practice|quiz)(?:\/[a-z0-9-]+)?)?$/);
   const activityOne = hash === "#/chapter/1/activity" || hash === "#/lesson/1.1/practice";
   const lessonId = lessonMatch?.[1] ?? (activityOne ? "1.1" : undefined);
   const lessonAvailable = lessonId ? chapterLessons.flat().includes(lessonId) : false;
@@ -87,7 +88,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
             })}
           </nav>}
         </div>}
-        <div id="workspace-main" ref={contentRef} className={hasFlow ? "has-route-flow" : undefined} tabIndex={-1}>{children}{phase === 1 && lessonAvailable && lessonId && <ActivityFooter lesson={lessonId}/>}</div>
+        <div id="workspace-main" ref={contentRef} className={hasFlow ? "has-route-flow" : undefined} tabIndex={-1}>{phase === 1 && lessonAvailable && lessonId && <LessonPracticeLinks lesson={lessonId} hash={hash} />}{children}{phase === 1 && lessonAvailable && lessonId && <ActivityFooter lesson={lessonId}/>}</div>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { chapterOneQuizKey, readPreviewResults } from "../../../../chapters/ch01
 import { progressKey, readProgress } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/progress/store";
 import { lessons } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/content";
 import { guidedLessons } from "../guided-learning/catalog";
+import { practiceActivities } from "../chapter-practice/catalog";
 
 export const chapterLessons = [
   ["1.1", "1.2", "1.3"],
@@ -72,7 +73,8 @@ export function courseProgress(session = readAccessSession()) {
     + Number(Boolean(entry("activity.1")))
     + Number(Boolean(entry("activity.1.3")))
     + guidedLessons.filter(({ id }) => completedActivities.has(id) || entry("practice." + id)).length;
-  return { completed, quizzes, latestQuiz, activities, completedActivities };
+  const completedExtraActivities = new Set(practiceActivities.filter(activity => entry("extra-activity." + activity.id)).map(activity => activity.id));
+  return { completed, quizzes, latestQuiz, activities: activities + completedExtraActivities.size, completedActivities, completedExtraActivities };
 }
 
 export function resetCourseProgress(session = readAccessSession()) {

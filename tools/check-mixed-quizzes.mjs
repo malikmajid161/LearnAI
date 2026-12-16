@@ -24,7 +24,7 @@ for (const [lesson,tasks] of Object.entries(banks)) {
   }
 }
 const number=banks["2.1"].find(task=>task.kind==="number");
-assert.equal(taskScore(number,["۱۲"]),1); assert.equal(taskScore(number,["١٢"]),1); assert.equal(taskScore(number,["12.5"]),0);
+assert.equal(taskScore(number,["۹"]),1); assert.equal(taskScore(number,["٩"]),1); assert.equal(taskScore(number,["9.5"]),0);
 let state={warnings:0,away:false,submitted:false};
 for(let n=1;n<=3;n++) { state=focusTransition(state,"leave"); assert.equal(state.warnings,n); const duplicate=focusTransition(state,"leave"); assert.deepEqual(duplicate,state); assert.equal(state.submitted,n===3); state=focusTransition(state,"return"); }
 assert.equal(focusTransition(state,"leave").warnings,3);

@@ -80,7 +80,7 @@ export function AppEntry() {
     setSession(null);
     setCourseOpen(false);
   }
-  if (preview) return <App />;
+  if (preview) return <CourseWorkspace><App /></CourseWorkspace>;
   if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
   if (!session) return <AccessEntry onEnter={enter} />;
   if (session.role === "teacher" && !courseOpen)
