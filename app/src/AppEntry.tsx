@@ -14,6 +14,7 @@ import {
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { useEffect, useState } from "react";
 import { App } from "./App";
+import { CourseWorkspace } from "./CourseWorkspace";
 import symbol from "./assets/brand/learnai-symbol.png";
 import strings from "./shell-strings.json";
 import "./startup.css";
@@ -102,7 +103,7 @@ export function AppEntry() {
         />
       }
     >
-      <App />
+      <CourseWorkspace><App /></CourseWorkspace>
       <GuidancePanel />
     </HeaderAccountContext.Provider>
   );

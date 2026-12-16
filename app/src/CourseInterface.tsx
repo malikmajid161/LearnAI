@@ -10,9 +10,11 @@ import "./course-interface.css";
 export function CourseHeader({
   chapter,
   lesson,
+  showModelLab = true,
 }: {
   chapter?: number;
   lesson?: string;
+  showModelLab?: boolean;
 }) {
   const { language } = useInterfaceLanguage();
   const ur = language === "ur";
@@ -22,7 +24,8 @@ export function CourseHeader({
         <BrandLogo />
       </a>
       <nav aria-label={ur ? "صفحے کی ترتیب" : "Course navigation"}>
-        <a href="#/home">{ur ? "مرکزی صفحہ" : "Home"}</a>
+        <a href="#/home">{ur ? "کورس" : "Course"}</a>
+        {showModelLab && <a href="#/model-lab">{ur ? "ٹیوٹوریل" : "Tutorial"}</a>}
         {chapter && (
           <a href={`#/chapter/${chapter}`}>
             {ur ? "باب" : "Chapter"} {chapter}
@@ -109,7 +112,7 @@ export function TopicOpening({
       </h2>
       <TopicCopy lesson={lesson} />
       <button type="button" className="primary" onClick={() => setReady(true)}>
-        {language === "ur" ? "سبق شروع کریں" : "Start the lesson"}
+        {language === "ur" ? "آواز کے ساتھ سبق چلائیں" : "Play lesson with narration"}
       </button>
     </section>
   );

@@ -1,3 +1,5 @@
+import { ConceptArt } from "../../../app/src/ConceptArt";
+import { FairScene } from "../../../app/src/FairScene";
 import { CourseHeader } from "../../../app/src/CourseInterface";
 import { CourseBack } from "../../../app/src/CourseBack";
 import { ChapterSequence } from "../../../app/src/ChapterSequence";
@@ -10,13 +12,10 @@ import { LessonPlayer } from "./visual-learning/LessonPlayer";
 import { Assessment } from "./quiz/Assessment";
 import { Activity } from "./activity/Activity";
 import { readProgress } from "./progress/store";
-import typesOfData from "./assets/types-of-data.webp";
-import labelsAndDatasets from "./assets/labels-and-datasets.webp";
-import dataQuality from "./assets/data-quality-and-bias.webp";
 import "./chapter.css";
 import "./chapter-layout.css";
 
-const lessonIllustrations = [typesOfData, labelsAndDatasets, dataQuality];
+const lessonIllustrations = ["data", "labels", "bias"] as const;
 const lessonOpenings = [
   {
     title: {
@@ -106,21 +105,18 @@ export function ChapterTwo() {
             language={lang}
             title={ui("title", lang)}
             description={ui("overview", lang)}
-            banner={<img src={typesOfData} alt="" width="1536" height="1024" />}
+            banner={<FairScene />}
             lessons={[dataIntroduction, ...lessons].map((entry, i) => ({
               id: entry.id,
               title: entry.title[lang],
               description: entry.scenario[lang],
               art: (
-                <img
-                  src={lessonIllustrations[Math.max(0, i - 1)]}
-                  alt=""
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                />
+                i === 0 ? <FairScene /> : <ConceptArt kind={lessonIllustrations[i - 1]} />
               ),
-              progress: `${progress.sections[entry.id]?.length ?? 0}/${entry.sections.length} · ${lang === "ur" ? "حصے مکمل" : "sections completed"}`,
+              progress: progress.sections[entry.id]?.length
+                ? `${progress.sections[entry.id].length}/${entry.sections.length} · ${lang === "ur" ? "حصے مکمل" : "sections completed"}`
+                : undefined,
+              completed: entry.sections.every((_, index) => progress.sections[entry.id]?.includes(index)),
             }))}
             activity={{
               title:
@@ -131,13 +127,7 @@ export function ChapterTwo() {
                   : "Decide which evidence answers each question at the school fair.",
               href: "#/lesson/2.1/activity",
               art: (
-                <img
-                  src={typesOfData}
-                  alt=""
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                />
+                <ConceptArt kind="data" />
               ),
             }}
             quiz={{
@@ -151,13 +141,7 @@ export function ChapterTwo() {
                   : "24 tasks on data types, labels, and data quality.",
               href: "#/chapter/2/quiz",
               art: (
-                <img
-                  src={dataQuality}
-                  alt=""
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                />
+                <ConceptArt kind="bias" />
               ),
               result: progress.attempts
                 .filter((attempt) => attempt.scope === "chapter")
@@ -287,15 +271,10 @@ function ChapterTwoOpening({
           className="primary"
           onClick={() => setStarted(true)}
         >
-          {lang === "ur" ? "سبق شروع کریں" : "Start the lesson"}
+          {lang === "ur" ? "آواز کے ساتھ سبق چلائیں" : "Play lesson with narration"}
         </button>
       </div>
-      <img
-        src={lessonIllustrations[index]}
-        alt={opening.imageDescription[lang]}
-        width="1536"
-        height="1024"
-      />
+      <ConceptArt kind={lessonIllustrations[index]} />
     </section>
   );
 }

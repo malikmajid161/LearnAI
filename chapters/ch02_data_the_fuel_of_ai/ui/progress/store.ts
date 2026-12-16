@@ -25,14 +25,13 @@ const blank = (): ChapterProgress => ({
   activities: {},
 });
 /** Progress Key at this module boundary. */
-export function progressKey() {
-  const s = readAccessSession();
+export function progressKey(s = readAccessSession()) {
   return `learnai.chapter2.${s?.classId ?? "local"}.${s?.id ?? "guest"}.v1`;
 }
 /** Read Progress at this module boundary. */
-export function readProgress(): ChapterProgress {
+export function readProgress(session = readAccessSession()): ChapterProgress {
   try {
-    const p = JSON.parse(localStorage.getItem(progressKey()) ?? "null");
+    const p = JSON.parse(localStorage.getItem(progressKey(session)) ?? "null");
     return p && Array.isArray(p.attempts) && p.sections && p.activities
       ? p
       : blank();

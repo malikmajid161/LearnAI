@@ -11,6 +11,7 @@ async function openWindow() {
     height: 800,
     show: false,
     webPreferences: {
+      zoomFactor: 0.8,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

@@ -97,7 +97,7 @@ export function LessonPractice({
     >
       <CourseHeader chapter={1} lesson="1.1" />
       <main className="lesson-practice-main">
-        <button type="button" onClick={onBack}>
+        <button className="lesson-local-back" type="button" onClick={onBack}>
           {ui("back")}
         </button>
         {beforeQuestions}

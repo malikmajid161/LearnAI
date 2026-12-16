@@ -11,6 +11,7 @@ import {
   markChapterOneLessonComplete,
   pendingChapterOneLessons,
 } from "../learning-progress";
+import { captionAt } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/visual-learning/media";
 import { TrafficVisual } from "./visual-learning/TrafficVisual";
 import { LessonQuiz } from "./quiz/LessonQuiz";
 import "./lesson.css";
@@ -54,7 +55,7 @@ export function LessonTwo() {
   const { clips, total } = playback[language];
   const [index, setIndex] = useState(0),
     [playing, setPlaying] = useState(false),
-    [showDifference, setShowDifference] = useState(true),
+    [showDifference, setShowDifference] = useState(false),
     [speed, setSpeed] = useState(1),
     [muted, setMuted] = useState(false),
     [elapsed, setElapsed] = useState(0),
@@ -105,7 +106,7 @@ export function LessonTwo() {
     } else {
       player.pause();
     }
-  }, [clip.url, playing, speed, muted, quiz, classTime]);
+  }, [clip.url, playing, speed, muted, quiz, classTime, showDifference]);
   useEffect(() => {
     const stop = () => {
       setPlaying(false);
@@ -252,6 +253,7 @@ export function LessonTwo() {
             )}
           </p>
         </header>
+        <div className="lesson-learning-workspace">
         <nav
           className="ai-intro-sections"
           aria-label={u("In this lesson", "اس سبق میں")}
@@ -268,6 +270,7 @@ export function LessonTwo() {
             </button>
           ))}
         </nav>
+        <div className="lesson-stage-stack">
         {showDifference ? (
           <DifferenceSimulation />
         ) : (
@@ -322,7 +325,7 @@ export function LessonTwo() {
                       ? u("Student", "طالب علم")
                       : u("Teacher", "استاد")}
                   </span>
-                  <p>{clip.prompt}</p>
+                  <p>{captionAt(clip.prompt, Math.min(elapsed, clip.duration_ms), clip.duration_ms)}</p>
                 </div>
               </div>
               {!clip.url && !classTime && (
@@ -368,7 +371,7 @@ export function LessonTwo() {
                     {clock(clip.start + elapsed)} / {clock(total)}
                   </span>
                 </label>
-                <div className="transport-controls">
+                <div className="transport-controls course-video-transport">
                   <button
                     onClick={() => select(index - 1)}
                     disabled={index === 0}
@@ -498,13 +501,13 @@ export function LessonTwo() {
               <summary>
                 {u("Read the complete lesson transcript", "مکمل بیان پڑھیں")}
               </summary>
-              {clips.map((s, i) => (
-                <section key={s.title}>
+              {Array.from(new Set(clips.map(({ scene }) => scene))).map((scene) => (
+                <section key={scene}>
                   <h3>
-                    {i + 1}. {s.title}
+                    {scene}. {clips.find((clip) => clip.scene === scene)?.title}
                   </h3>
                   {clips
-                    .filter((c) => c.scene === i + 1)
+                    .filter((c) => c.scene === scene)
                     .map((c) => (
                       <p key={c.id}>
                         <button
@@ -540,6 +543,8 @@ export function LessonTwo() {
             {u("Next section", "اگلا حصہ")}
           </button>
         </nav>
+        </div>
+        </div>
       </main>
       <footer>
         <a href={pageHash("lesson-two-activity")}>

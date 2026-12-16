@@ -1,4 +1,5 @@
 // Plays canonical narrated sections and calculated Chapter 3–4 visual scenes. Owner: Majid.
+import { courseProgress, recordCourseProgress } from "../access/course-progress";
 import { useEffect, useRef, useState } from "react";
 import { guideText, type GuidedLesson, type Language } from "./catalog";
 import {
@@ -31,24 +32,29 @@ export function GuidedPlayer({
   lesson,
   language,
   autoPlay = false,
+  activityOnly = false,
 }: {
   lesson: GuidedLesson;
   language: Language;
   autoPlay?: boolean;
+  activityOnly?: boolean;
 }) {
+  const [activitySaveError, setActivitySaveError] = useState(false);
+  const [activityChanged, setActivityChanged] = useState(false);
+  const [activitySaved, setActivitySaved] = useState(() => courseProgress().completedActivities.has(lesson.id));
   const [index, setIndex] = useState(0),
     [clock, setClock] = useState(0),
-    [playing, setPlaying] = useState(autoPlay);
+    [playing, setPlaying] = useState(autoPlay && !activityOnly);
   const [transportRevision, setTransportRevision] = useState(0);
   const [simulationClock, setSimulationClock] = useState(0);
   const [simulationPlaying, setSimulationPlaying] = useState(true);
   const [speed, setSpeed] = useState(1),
     [muted, setMuted] = useState(false),
-    [open, setOpen] = useState(false);
+    [open, setOpen] = useState(activityOnly);
   const [captionLanguage, setCaptionLanguage] = useState<Language>(language),
     [voiceLanguage, setVoiceLanguage] = useState<Language>("en");
   const [settings, setSettings] = useState<SceneSettings>({
-      ...initialSettings,
+      ...(activityOnly ? guidedSettings(lesson.kind, 0) : initialSettings),
     }),
     [audioError, setAudioError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null),
@@ -95,7 +101,8 @@ export function GuidedPlayer({
   /** Navigation resets the local clock but never fabricates section completion. */
   function select(next: number, offset = 0) {
     audio.current?.pause();
-    setOpen(false);
+    setOpen(activityOnly);
+    if (activityOnly) { setSettings(guidedSettings(lesson.kind, next)); setSimulationClock(0); }
     setIndex(Math.max(0, Math.min(lesson.sections.length - 1, next)));
     setClock(offset);
     setTransportRevision((value) => value + 1);
@@ -104,6 +111,7 @@ export function GuidedPlayer({
     if (audio.current) audio.current.currentTime = offset / 1000;
   }
   function ended() {
+    recordCourseProgress("section." + part.id);
     if (index < lesson.sections.length - 1) select(index + 1);
     else {
       setPlaying(false);
@@ -177,6 +185,7 @@ export function GuidedPlayer({
     key: K,
     value: SceneSettings[K],
   ) => {
+    setActivityChanged(true);
     setSimulationClock(0);
     setSimulationPlaying(true);
     setSettings((old) => ({
@@ -216,7 +225,7 @@ export function GuidedPlayer({
     select(next, offset);
   };
   return (
-    <>
+    <div className={activityOnly ? "gl-activity-mode" : "gl-learning-mode"}>
       <div className="gl-learning-layout">
         <aside className="gl-section-nav" aria-label={text("sections")}>
           <h2>{text("sections")}</h2>
@@ -311,7 +320,7 @@ export function GuidedPlayer({
                 onChange={(event) => seek(+event.target.value)}
               />
             </label>
-            <div className="gl-button-row">
+            <div className="gl-button-row course-video-transport">
               <button
                 type="button"
                 disabled={index === 0}
@@ -414,6 +423,17 @@ export function GuidedPlayer({
               setPlaying(false);
             }}
           />
+          <details className="course-transcript">
+            <summary>{language === "ur" ? "مکمل بیان پڑھیں" : "Read the transcript"}</summary>
+            <ol lang={captionLanguage} dir={captionLanguage === "ur" ? "rtl" : "ltr"}>
+              {lesson.sections.map((section) => (
+                <li key={section.id}>
+                  <strong>{lesson.strings[section.title][captionLanguage]}</strong>
+                  <p>{lesson.strings[section.narration][captionLanguage]}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
         </section>
       </div>
       <section className="gl-card gl-explanation">
@@ -424,8 +444,8 @@ export function GuidedPlayer({
         <h2 ref={experimentHeading} tabIndex={-1}>
           {text("tryChange")}
         </h2>
-        <p>{text("changeHelp")}</p>
-        <button
+        <p>{activityOnly ? language === "ur" ? "ایک چیز بدلیں، نتیجے کا موازنہ کریں، پھر سرگرمی مکمل ہونے کی تصدیق کریں۔" : "Change one input, compare the result, then mark your activity complete." : text("changeHelp")}</p>
+        {!activityOnly && <button
           type="button"
           aria-expanded={open}
           onClick={() => {
@@ -443,7 +463,7 @@ export function GuidedPlayer({
           }}
         >
           {text("tryChange")}
-        </button>
+        </button>}
         {open && (
           <div className="gl-button-row gl-simulation-transport">
             <button
@@ -564,7 +584,8 @@ export function GuidedPlayer({
           </div>
         )}
         <p className="gl-caption-note">{text("sceneNote")}</p>
+        {activityOnly && <div className="activity-completion"><p role="status">{activitySaveError ? language === "ur" ? "پیش رفت محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔" : "Progress could not be saved. Please try again." : activitySaved ? language === "ur" ? "سرگرمی کی تکمیل اس ڈیوائس پر محفوظ ہے۔" : "Activity completion saved on this device." : activityChanged ? language === "ur" ? "نتیجہ بدل گیا۔ موازنہ کرنے کے بعد تکمیل محفوظ کریں۔" : "The result has updated. Compare it before saving completion." : language === "ur" ? "پہلے ایک ترتیب بدل کر دیکھیں۔" : "Try changing a setting first."}</p><button className="primary" disabled={!activityChanged || activitySaved} onClick={() => { const saved = recordCourseProgress("activity." + lesson.id); setActivitySaved(saved); setActivitySaveError(!saved); }}>{activitySaved ? language === "ur" ? "سرگرمی مکمل" : "Activity complete" : language === "ur" ? "سرگرمی مکمل کریں" : "Mark activity complete"}</button></div>}
       </section>
-    </>
+    </div>
   );
 }

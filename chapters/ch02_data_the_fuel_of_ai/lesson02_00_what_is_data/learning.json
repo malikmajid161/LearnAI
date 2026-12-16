@@ -1,7 +1,7 @@
 {
   "id": "2.0",
   "title": { "en": "What is data?", "ur": "ڈیٹا کیا ہے؟" },
-  "scenario": { "en": "Count visitors at the school fair", "ur": "اسکول کے میلے میں آنے والوں کو گنیں" },
+  "scenario": { "en": "Record school-fair visitors and use the counts to make a prediction", "ur": "اسکول کے میلے میں آنے والوں کی گنتی درج کریں اور اس سے اندازہ لگائیں" },
   "sections": [
     {
       "text": {

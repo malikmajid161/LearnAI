@@ -5,6 +5,7 @@ import { useInterfaceLanguage } from "../../../app/src/InterfaceLanguage";
 import { pageHash } from "../../../app/src/navigation";
 import { compareDemoFace, demoFaces } from "../ui/visual-learning/DemoFace";
 import studentPortrait from "./assets/scanner-student.webp";
+import { recordCourseProgress } from "../../../app/src/features/access/course-progress";
 import visitorPortrait from "./assets/scanner-visitor.webp";
 import "./lesson-one-activity.css";
 
@@ -126,6 +127,9 @@ export function LessonOneActivity() {
   const finished = tried.length === pictures.length;
 
   function scan(picture: Picture) {
+    if (!tried.includes(picture) && tried.length + 1 === pictures.length) {
+      recordCourseProgress("activity.1");
+    }
     setScanned((previous) => ({
       picture,
       attempt: (previous?.attempt ?? 0) + 1,

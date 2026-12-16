@@ -46,13 +46,15 @@ export function ModelLab() {
       <CourseHeader />
       <main className="course-main model-lab">
         <CourseBack href="#/home" />
-        <h1>{t("Compare two classifiers", "دو درجہ بندی ماڈلز کا موازنہ")}</h1>
+        <h1>{t("Tutorial", "ٹیوٹوریل")}</h1>
+        <h2>{t("Compare two classifiers", "دو درجہ بندی ماڈلز کا موازنہ")}</h2>
         <p>
           {t(
             "Use the same labelled fruit measurements to compare 1-nearest neighbour and a perceptron. Both are evaluated on the same 24 held-out examples.",
             "ایک ہی لیبل شدہ ڈیٹا سے 1-nearest neighbour اور perceptron کا موازنہ کریں۔ دونوں کو انہی 24 الگ ٹیسٹ مثالوں پر جانچا جاتا ہے۔",
           )}
         </p>
+        <div className="model-lab-workbench">
         <form
           className="model-lab-controls"
           onSubmit={(event) => {
@@ -60,6 +62,7 @@ export function ModelLab() {
             setApplied({ passes, labelError });
           }}
         >
+          <h2>{t("Training controls", "تربیت کے اختیارات")}</h2>
           <label>
             {t("Perceptron training passes", "پرسپٹرون کی تربیتی باریاں")}
             <input
@@ -82,10 +85,24 @@ export function ModelLab() {
               "ہر چوتھا تربیتی لیبل الٹ دیں",
             )}
           </label>
-          <button type="submit" className="primary">
-            {t("Run comparison", "موازنہ چلائیں")}
-          </button>
+          <div className="model-lab-actions">
+            <button type="submit" className="primary">{t("Run comparison", "موازنہ چلائیں")}</button>
+            <button type="button" onClick={() => {
+              setPasses(5);
+              setLabelError(false);
+              setApplied({ passes: 5, labelError: false });
+              setSampleIndex(0);
+            }}>{t("Reset", "دوبارہ شروع کریں")}</button>
+          </div>
         </form>
+        <section className="model-lab-overview" aria-live="polite">
+          <h2>{t("Test results", "ٹیسٹ کے نتائج")}</h2>
+          <p>{fruitReference.length} {t("held-out examples", "الگ ٹیسٹ مثالیں")}</p>
+          <dl>{comparisons.map(({ title, predictions }) => (
+            <div key={title}><dt>{title}</dt><dd>{Math.round(classificationMetrics(testLabels, predictions).accuracy * 100)}%</dd></div>
+          ))}</dl>
+        </section>
+        </div>
         <section aria-label={t("Evaluation", "جانچ")}>
           <p role="status">
             {t("Last run", "آخری تجربہ")}

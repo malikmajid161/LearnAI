@@ -43,8 +43,25 @@
 .model-lab-sample select {
   min-height: 44px;
 }
+.model-lab-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-block: 18px;
+}
+.model-lab-workbench .model-lab-controls { grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; gap: 8px; }
+.model-lab-workbench h2 { margin: 0; font-size: 1rem; }
+.model-lab-overview { border-radius: 16px; background: #173b58; color: #fff; padding: clamp(16px, 3vw, 24px); }
+.model-lab-overview h2 { color: inherit; }
+.model-lab-overview p { margin: 4px 0 12px; color: #d8e7f3; font-size: .87rem; }
+.model-lab-overview dl { margin: 0; display: grid; gap: 6px; }
+.model-lab-overview dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 10px; border: 1px solid #5c829e; border-radius: 8px; }
+.model-lab-overview dd { margin: 0; font-size: 1.35rem; font-weight: 700; color: #a7edcd; }
+.model-lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.model-lab-actions button { min-height: 44px; padding-inline: 12px; }
 @media (max-width: 720px) {
   .model-lab-controls,
+  .model-lab-workbench,
   .model-lab-results {
     grid-template-columns: minmax(0, 1fr);
   }

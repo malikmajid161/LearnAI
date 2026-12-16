@@ -35,17 +35,19 @@ export function captionChunks(text: string) {
       .filter(Boolean) ?? [text]
   );
 }
-/** Caption At at this module boundary. */
+/** Estimate sentence boundaries from text length on the actual audio clock.
+ * Authored word timestamps can replace these weights without changing callers.
+ */
 export function captionAt(text: string, elapsed: number, duration: number) {
   const chunks = captionChunks(text);
-  return (
-    chunks[
-      Math.min(
-        chunks.length - 1,
-        Math.floor(
-          (Math.max(0, elapsed) / Math.max(1, duration)) * chunks.length,
-        ),
-      )
-    ] ?? text
-  );
+  if (!chunks.length) return text;
+  const weights = chunks.map((chunk) => Math.max(1, chunk.replace(/\s/g, "").length));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const position = Math.min(1, Math.max(0, elapsed) / Math.max(1, duration)) * total;
+  let boundary = 0;
+  for (let index = 0; index < chunks.length; index++) {
+    boundary += weights[index];
+    if (position < boundary) return chunks[index];
+  }
+  return chunks[chunks.length - 1];
 }

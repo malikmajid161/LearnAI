@@ -57,7 +57,7 @@ export function LessonStage({
           : "ball";
   return (
     <svg
-      className="guided-stage"
+      className="guided-stage course-stage"
       viewBox="0 0 1000 600"
       role="img"
       aria-label={text("learningObjects")}

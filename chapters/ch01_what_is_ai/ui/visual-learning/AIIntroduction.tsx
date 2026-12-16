@@ -281,6 +281,8 @@ export function AIIntroduction() {
   const reduceMotion =
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   const hasNarration = clipDuration !== null;
+  const narrationNeedsRetry = hasNarration &&
+    ["blocked", "error"].includes(runtime.audio.getStatus());
   const labels = Object.fromEntries(
     PLAYER_LABEL_IDS.map((id) => [
       id,
@@ -321,6 +323,7 @@ export function AIIntroduction() {
           <h1>{ui("title")}</h1>
           <p>{ui("subtitle")}</p>
         </header>
+        <div className="lesson-learning-workspace">
         <nav className="ai-intro-sections" aria-label={ui("sections")}>
           {content.sections.map((part, i) => (
             <button
@@ -333,6 +336,8 @@ export function AIIntroduction() {
             </button>
           ))}
         </nav>
+        <div className="lesson-stage-stack">
+        <div className="lesson-section-status"><strong>{content.sections[sectionIndex].title[language]}</strong><span>{language === "ur" ? "حصہ" : "Section"} {sectionIndex + 1} / {content.sections.length}</span></div>
         <div className="ai-intro-player course-player">
           {started ? (
             <PlayerView
@@ -344,11 +349,19 @@ export function AIIntroduction() {
               captionInStage
               onLanguageChange={setLanguage}
               reduceMotion={reduceMotion}
-              status={
-                hasNarration ? undefined : (
-                  <p className="ai-voice-gap">{ui("voiceGap")}</p>
-                )
-              }
+              status={narrationNeedsRetry ? (
+                <div className="ai-voice-gap">
+                  <p role="status">{language === "ur"
+                    ? "آواز شروع نہیں ہو سکی۔"
+                    : "Narration could not start."}</p>
+                  <button type="button" onClick={() => {
+                    if (state.paused) runtime.player.resume();
+                    runtime.audio.retry();
+                  }}>{language === "ur" ? "آواز دوبارہ چلائیں" : "Retry narration"}</button>
+                </div>
+              ) : hasNarration ? undefined : (
+                <p className="ai-voice-gap">{ui("voiceGap")}</p>
+              )}
               activity={
                 state.finished ? (
                   <section className="ai-class-prompt">
@@ -523,7 +536,9 @@ export function AIIntroduction() {
                     setStarted(true);
                   }}
                 >
-                  {ui("start")} <span aria-hidden="true">▶</span>
+                  {languagesWithCompleteNarration.has(language)
+                    ? language === "ur" ? "آواز کے ساتھ سبق چلائیں" : "Play lesson with narration"
+                    : ui("start")} <span aria-hidden="true">▶</span>
                 </button>
                 {!languagesWithCompleteNarration.has(language) && (
                   <p className="ai-voice-gap">{ui("voiceGap")}</p>
@@ -554,12 +569,13 @@ export function AIIntroduction() {
             {ui("next")}
           </button>
         </nav>
+        </div>
+        </div>
         <LearningWhatIf onOpen={() => runtime.player.pause()} />
         <LessonTranscript lang={language} onSelect={selectLine} />
+        <section className="lesson-next-card"><div><p>{language === "ur" ? "اگلا مرحلہ · سرگرمی" : "NEXT STEP · ACTIVITY"}</p><h2>{language === "ur" ? "اب خود آزما کر دیکھیں۔" : "Your turn to try it."}</h2><span>{language === "ur" ? "اسکینر کے ساتھ وہی بات آزمائیں جو ابھی سیکھی ہے۔" : "Put what you learned into practice with the school scanner."}</span></div><a className="dashboard-action" href={pageHash("activity")}>{ui("practice")} <span aria-hidden="true">{language === "ur" ? "←" : "→"}</span></a></section>
       </main>
-      <footer>
-        <a href={pageHash("activity")}>{ui("practice")}</a>
-      </footer>
+
     </div>
   );
 }

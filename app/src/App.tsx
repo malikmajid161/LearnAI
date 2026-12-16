@@ -1,5 +1,8 @@
 import { LessonTwoActivity } from "../../chapters/ch01_what_is_ai/activity/LessonTwoActivity";
 import { LessonOneActivity } from "../../chapters/ch01_what_is_ai/activity/LessonOneActivity";
+import { LessonPractice } from "../../chapters/ch01_what_is_ai/ui/quiz/LessonPractice";
+import { ChapterSequence } from "./ChapterSequence";
+import { CourseBack } from "./CourseBack";
 import { CourseHeader } from "./CourseInterface";
 import strings from "./shell-strings.json";
 import { useEffect, useState } from "react";
@@ -11,6 +14,7 @@ import { ChapterTwo } from "../../chapters/ch02_data_the_fuel_of_ai/ui/ChapterTw
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { LessonTwo } from "../../chapters/ch01_what_is_ai/ui/lesson-01-02/LessonTwo";
 import { CourseHome } from "./CourseHome";
+import { LearningDashboard } from "./LearningDashboard";
 import {
   ChapterQuiz,
   type QuizSession,
@@ -25,11 +29,13 @@ import {
 import { readPage, pageHash, type Page } from "./navigation";
 export function App() {
   const { language: interfaceLanguage } = useInterfaceLanguage();
+  const [routeHash, setRouteHash] = useState(window.location.hash);
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [quizSummary, setQuizSummary] = useState(readPreviewResults);
   const [quizSession, setQuizSession] = useState<QuizSession | null>(null);
   useEffect(() => {
     const change = () => {
+      setRouteHash(window.location.hash);
       setPage(readPage(window.location.hash));
     };
     window.addEventListener("hashchange", change);
@@ -47,6 +53,16 @@ export function App() {
     });
   };
   const lang = interfaceLanguage;
+  if (page === "locked-chapter" || page === "locked-lesson") {
+    const chapter = Number(routeHash.match(/(?:chapter|lesson)\/(\d+)/)?.[1] ?? 5);
+    const title = [strings.c1, strings.c2, strings.c3, strings.c4, strings.c5, strings.c6, strings.c7, strings.c8, strings.c9, strings.c10][chapter - 1];
+    const t = (en: string, ur: string) => lang === "ur" ? ur : en;
+    const lessonId = routeHash.match(/lesson\/((?:10|[1-9])\.[123])/)?.[1];
+    return <div className="app-shell locked-chapter" dir={lang === "ur" ? "rtl" : "ltr"}><main>
+      {lessonId ? <><CourseBack href={`#/chapter/${chapter}`} /><header className="ai-intro-heading"><p className="eyebrow">{strings.chapter[lang]} {chapter} · {t("Lesson", "سبق")} {lessonId}</p><h1>{t(`Lesson ${lessonId}`, `سبق ${lessonId}`)}</h1><p>{title[lang]}</p></header><section className="locked-chapter-message"><span aria-hidden="true">◇</span><h2>{t("This lesson is being prepared.", "یہ سبق تیار ہو رہا ہے۔")}</h2><p>{t("Learning, activity and quiz content will appear here when ready. Your saved progress in available lessons is unaffected.", "سبق، سرگرمی اور کوئز تیار ہونے پر یہاں دستیاب ہوں گے۔ دستیاب اسباق کی محفوظ پیش رفت برقرار ہے۔")}</p><a className="dashboard-action" href={`#/chapter/${chapter}`}>{t("Back to chapter", "باب پر واپس جائیں")}</a></section></> : <ChapterSequence chapter={chapter} language={lang} title={title[lang]} description={t("Three discoveries to explore when this chapter is ready.", "باب تیار ہونے پر تین نئے اسباق یہاں دستیاب ہوں گے۔")} banner={null} locked lessons={[1,2,3].map((number) => ({ id: `${chapter}.${number}`, title: t(`Lesson ${chapter}.${number}`, `سبق ${chapter}.${number}`), description: t("Content is being prepared. Learning, activity and quiz will appear when ready.", "مواد تیار ہو رہا ہے۔ مکمل ہونے پر سبق، سرگرمی اور کوئز دستیاب ہوں گے۔"), art: null, locked: true }))} activity={{ title: t("Chapter activity", "باب کی سرگرمی"), description: t("Apply the chapter's ideas when the content is ready.", "مواد تیار ہونے پر سیکھی ہوئی باتوں کو آزمائیں۔"), href: `#/lesson/${chapter}.1/activity`, art: null }} quiz={{ title: t("Chapter quiz", "باب کا کوئز"), description: t("Check your understanding when this chapter is available.", "باب دستیاب ہونے پر اپنی سمجھ جانچیں۔"), href: `#/chapter/${chapter}/quiz`, art: null }} />}
+    </main></div>;
+  }
+  if (page === "lesson-practice") return <LessonPractice onBack={() => navigate("lesson")} onContinue={() => navigate("lesson-two")} onOutcomes={(events) => window.dispatchEvent(new CustomEvent("learnai:quiz-outcomes", { detail: events }))} />;
   if (page === "model-lab") return <ModelLab />;
   if (page === "lesson") return <AIIntroduction />;
   if (page === "guided-course") return <GuidedCourse />;
@@ -64,26 +80,29 @@ export function App() {
         >
           <CourseHeader chapter={1} />
           <ChapterNavigation active="quiz" navigate={navigate} lang={lang} />
-          <main>
-            <section
-              className="course-topic-opening"
-              aria-labelledby="chapter-quiz-locked"
-            >
-              <h1 id="chapter-quiz-locked">
-                {strings.chapter_quiz_locked[lang]}
-              </h1>
-              <p className="course-topic-copy">
-                {strings.chapter_quiz_locked_explanation[lang]}
-              </p>
-              {pending.map((lesson) => (
-                <a
-                  key={lesson}
-                  href={pageHash(lesson === "1.1" ? "lesson" : "lesson-two")}
-                >
-                  {strings.lesson[lang]} {lesson}
-                </a>
-              ))}
+          <main className="quiz-unlock-main">
+            <header className="quiz-unlock-heading">
+              <div className="quiz-unlock-kicker"><span>{lang === "ur" ? "باب ۰۱ · جانچ" : "CHAPTER 01 · ASSESSMENT"}</span><span className="quiz-unlock-badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>{lang === "ur" ? "ابھی مقفل" : "Not unlocked yet"}</span></div>
+              <h1 id="chapter-quiz-locked">{lang === "ur" ? "باب ۱ کا کوئز" : "Chapter 1 quiz"}</h1>
+              <p>{strings.chapter_quiz_locked_explanation[lang]}</p>
+              <div className="quiz-unlock-progress"><div><strong>{2 - pending.length} / 2</strong><span>{lang === "ur" ? "ضروری اسباق مکمل" : "required lessons complete"}</span></div><progress value={2 - pending.length} max={2} aria-label={lang === "ur" ? "کوئز کھولنے کی پیش رفت" : "Quiz unlock progress"} /></div>
+            </header>
+            <section className="quiz-unlock-requirements" aria-labelledby="quiz-unlock-next">
+              <div className="chapter-cards-heading"><h2 id="quiz-unlock-next">{lang === "ur" ? "اگلا مرحلہ" : "Your next step"}</h2><p>{lang === "ur" ? "ہر سبق کے تمام تعلیمی حصے مکمل کریں۔ پھر کوئز کھل جائے گا۔" : "Work through every learning section. The quiz opens when both lessons are complete."}</p></div>
+              <div className="quiz-required-lessons">
+                {(["1.1", "1.2"] as const).map((lesson) => {
+                  const complete = !pending.includes(lesson);
+                  const next = pending[0] === lesson;
+                  return <article className="quiz-required-lesson" data-complete={complete} key={lesson}>
+                    <div className="quiz-required-top"><span className="chapter-card-number">{lesson}</span><span className="quiz-required-status">{complete ? lang === "ur" ? "✓ مکمل" : "✓ Complete" : lang === "ur" ? "سبق باقی ہے" : "Learning remaining"}</span></div>
+                    <h3>{(lesson === "1.1" ? strings.lesson_one : strings.lesson_two)[lang]}</h3>
+                    <p>{complete ? lang === "ur" ? "یہ سبق مکمل ہے۔ آپ اسے دوبارہ دیکھ سکتے ہیں۔" : "This lesson is complete. You can review it anytime." : lang === "ur" ? "کوئز کھولنے کے لیے اس سبق کے تمام حصے مکمل کریں۔" : "Complete this lesson's learning sections to unlock the chapter quiz."}</p>
+                    <a className={next ? "quiz-required-action primary" : "quiz-required-action"} href={pageHash(lesson === "1.1" ? "lesson" : "lesson-two")}>{complete ? lang === "ur" ? "سبق دہرائیں" : "Review lesson" : next ? lang === "ur" ? "سیکھنا جاری رکھیں" : "Continue learning" : lang === "ur" ? "سبق کھولیں" : "Open lesson"}<span aria-hidden="true">{lang === "ur" ? "←" : "→"}</span></a>
+                  </article>;
+                })}
+              </div>
             </section>
+            <p className="quiz-unlock-note">{lang === "ur" ? "آپ کی پیش رفت محفوظ رہتی ہے۔ جب تیار ہوں، واپس آ کر کوئز دیں۔" : "Your learning progress stays saved. Come back for the quiz when you are ready."}</p>
           </main>
         </div>
       );
@@ -110,9 +129,10 @@ export function App() {
       />
     );
   }
-  if (page === "home" || page === "chapter")
+  if (page === "home") return <LearningDashboard />;
+  if (page === "chapter")
     return (
-      <CourseHome page={page} navigate={navigate} quizSummary={quizSummary} />
+      <CourseHome quizSummary={quizSummary} />
     );
   return <AIIntroduction />;
 }

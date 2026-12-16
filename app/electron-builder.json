@@ -16,6 +16,10 @@
     "target": ["nsis"],
     "signAndEditExecutable": false
   },
+  "portable": {
+    "artifactName": "LearnAI.exe",
+    "unpackDirName": true
+  },
   "nsis": {
     "artifactName": "LearnAI-Electron-Setup-${version}-${arch}.${ext}"
   }

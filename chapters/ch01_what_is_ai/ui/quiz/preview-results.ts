@@ -1,4 +1,4 @@
-// Preview results implementation. Owner: Majid.
+import { readAccessSession, type AccessSession } from "../../../../app/src/features/access/preview-access";
 /** Anonymous browser-preview summary; the Progress module owns student records. */
 export interface PreviewResult {
   correct: number;
@@ -11,10 +11,13 @@ export interface PreviewSummary {
   attempts: number;
 }
 const key = "learnai.preview.chapter-1.quiz.v2";
+export function chapterOneQuizKey(session: AccessSession | null) {
+  return session ? key + "." + JSON.stringify([session.classId, session.role, session.id]) : key;
+}
 /** Read Preview Results at this module boundary. */
-export function readPreviewResults(): PreviewSummary | null {
+export function readPreviewResults(session = readAccessSession()): PreviewSummary | null {
   try {
-    const value = JSON.parse(localStorage.getItem(key) ?? "null");
+    const value = JSON.parse(localStorage.getItem(chapterOneQuizKey(session)) ?? "null");
     if (!value || !Number.isInteger(value.attempts) || value.attempts < 1)
       return null;
     for (const item of [value.last, value.best]) {
@@ -55,7 +58,7 @@ export function recordPreviewResult(
 /** Save Preview Results at this module boundary. */
 export function savePreviewResults(summary: PreviewSummary) {
   try {
-    localStorage.setItem(key, JSON.stringify(summary));
+    localStorage.setItem(chapterOneQuizKey(readAccessSession()), JSON.stringify(summary));
   } catch {
     /* Keep the in-memory result when browser storage is unavailable. */
   }
