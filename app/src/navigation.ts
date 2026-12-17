@@ -8,6 +8,7 @@ export type Page =
   | "model-lab"
   | "training-lab"
   | "tools-guide"
+  | "my-marks"
   | "guided-course"
   | "chapter-two"
   | "lesson-two"
@@ -27,6 +28,7 @@ export function pageHash(page: Page): string {
     "model-lab": "#/model-lab",
     "training-lab": "#/training-lab",
     "tools-guide": "#/ai-tools",
+    "my-marks": "#/my-marks",
     "guided-course": "#/chapter/3",
     "lesson-two": "#/lesson/1.2",
     "lesson-three": "#/lesson/1.3",
@@ -49,6 +51,7 @@ export function readPage(hash: string): Page {
   if (hash === pageHash("model-lab")) return "model-lab";
   if (hash === pageHash("training-lab")) return "training-lab";
   if (hash === pageHash("tools-guide")) return "tools-guide";
+  if (hash === pageHash("my-marks")) return "my-marks";
   if (
     /^#\/(?:chapter\/[34](?:\/quiz)?|lesson\/[34]\.[123](?:\/(?:practice|activity|quiz))?)$/.test(
       hash,

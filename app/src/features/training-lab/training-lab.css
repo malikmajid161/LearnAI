@@ -30,3 +30,9 @@
   stroke: #276ac8;
   stroke-width: 2;
 }
+.training-lab-notice summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}

@@ -1,6 +1,6 @@
 import { GuidedTask, type Task } from "./GuidedTask";
 import { QuizFocusNotice, useQuizFocus } from "../assessment/useQuizFocus";
-import { recordCourseProgress } from "../access/course-progress";
+import { recordCourseAttempt, recordCourseProgress } from "../access/course-progress";
 // Provides whole-attempt lesson practice with ordering and decision explanations. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import constants from "../../../../contracts/constants.json";
@@ -91,6 +91,7 @@ export function GuidedPractice({
     setSubmitted(true);
     const score = earned / available;
     if (available > 0) recordCourseProgress(chapter ? "quiz." + chapter : "practice." + lessonId, score);
+    if (available > 0 && chapter) recordCourseAttempt(chapter, score);
     const awarded = chapter ? score : 0;
     setHistory((previous) => [
       ...previous,
