@@ -1,26 +1,29 @@
-name: Publish Windows installer to Releases
+name: Publish update
 on:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency: publish-update
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
+      - name: Check that publishing is set up
+        shell: pwsh
+        env:
+          TOKEN: ${{ secrets.UPDATES_TOKEN }}
+        run: |
+          if (-not $env:TOKEN) { throw "Add a repository secret named UPDATES_TOKEN with write access to LearnAI-updates." }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - run: npm run electron:build --workspace @learnai/desktop -- --publish never
-      - name: Attach the setup file to a release
-        shell: pwsh
+      - run: npm test
+      - name: Build and publish
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $setup = Get-ChildItem app/dist-electron/LearnAI-Electron-Setup-*.exe | Select-Object -First 1
-          if (-not $setup) { throw "No installer was produced" }
-          $tag = "installer-${{ github.run_number }}"
-          gh release create $tag $setup.FullName --target ${{ github.sha }} --prerelease --title "LearnAI for Windows ($tag)" --notes "Unsigned preview. Download the .exe, double-click it. If Windows warns, choose More info, then Run anyway."
+          GH_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+        run: npm run electron:build --workspace @learnai/desktop -- --publish always -c.extraMetadata.version=1.0.${{ github.run_number }}

@@ -6,11 +6,18 @@
   },
   "files": [
     "main.cjs",
+    "updater.cjs",
     {
       "from": "../dist",
       "to": "dist"
     }
   ],
+  "publish": {
+    "provider": "github",
+    "owner": "malikmajid161",
+    "repo": "LearnAI-updates",
+    "releaseType": "release"
+  },
   "win": {
     "icon": "src/assets/brand/learnai.ico",
     "target": ["nsis"],

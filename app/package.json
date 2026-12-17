@@ -18,6 +18,7 @@
     "@learnai/stage": "0.1.0",
     "@learnai/tools-guide": "0.1.0",
     "@learnai/widgets-sim": "0.1.0",
+    "electron-updater": "6.8.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "^0.187.0"

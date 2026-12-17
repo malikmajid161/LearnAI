@@ -22,6 +22,14 @@ async function openWindow() {
   window.webContents.on("will-navigate", (event) => event.preventDefault());
   window.once("ready-to-show", () => window.show());
   await window.loadFile(rendererPath);
+  if (app.isPackaged) {
+    try {
+      require("./updater.cjs").startUpdater(window);
+    } catch (error) {
+      console.error("update:", error);
+      if (process.env.LEARNAI_UPDATE_LOG) require("node:fs").appendFileSync(process.env.LEARNAI_UPDATE_LOG, String(error?.stack || error));
+    }
+  }
 }
 
 app.whenReady().then(async () => {
