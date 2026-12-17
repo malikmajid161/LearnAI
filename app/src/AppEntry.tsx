@@ -14,13 +14,27 @@ import {
 import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
 import { schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
-import { useCallback, useEffect, useState } from "react";
-import { App } from "./App";
-import { CourseWorkspace } from "./CourseWorkspace";
-import symbol from "./assets/brand/learnai-symbol.png";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import symbol from "./assets/brand/learnai-symbol.webp";
 import strings from "./shell-strings.json";
 import "./startup.css";
 import { GuidancePanel } from "./features/guidance/GuidancePanel";
+
+// The course is most of the code. It loads while the intro and sign-in screens
+// are showing, so those screens do not wait for it.
+const loadCourse = () => import("./CourseApp");
+const Course = lazy(loadCourse);
+const course = (
+  <Suspense
+    fallback={
+      <p role="status" className="course-loading">
+        Loading… / لوڈ ہو رہا ہے…
+      </p>
+    }
+  >
+    <Course />
+  </Suspense>
+);
 
 /** Startup Intro at this module boundary. */
 export function StartupIntro({ onComplete }: { onComplete: () => void }) {
@@ -68,6 +82,10 @@ export function AppEntry() {
   );
   const [courseOpen, setCourseOpen] = useState(false);
   useInterfaceLanguage();
+  useEffect(() => {
+    const timer = window.setTimeout(() => void loadCourse().catch(() => {}), 400);
+    return () => window.clearTimeout(timer);
+  }, []);
   const endSession = useCallback(() => {
     clearAccessSession();
     setSession(null);
@@ -92,7 +110,7 @@ export function AppEntry() {
     if (session?.remote) void schoolLogout(session);
     endSession();
   }
-  if (preview) return <CourseWorkspace><App /></CourseWorkspace>;
+  if (preview) return course;
   if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
   if (!session) return <AccessEntry onEnter={enter} />;
   if (session.role === "teacher" && !courseOpen && session.remote)
@@ -123,7 +141,7 @@ export function AppEntry() {
         />
       }
     >
-      <CourseWorkspace><App /></CourseWorkspace>
+      {course}
       <GuidancePanel />
     </HeaderAccountContext.Provider>
   );

@@ -3,7 +3,7 @@ import { captionAt } from "./media";
 import { ConceptArt } from "../../../../app/src/ConceptArt";
 import { FairScene } from "../../../../app/src/FairScene";
 import { focusLessonArea } from "../../../../app/src/lesson-focus";
-import recording from "../../lesson02_00_what_is_data/walkthrough-en.wav";
+import recording from "../../lesson02_00_what_is_data/walkthrough-en.mp3";
 import offsets from "../../lesson02_00_what_is_data/walkthrough-timing.json";
 import beats from "../../lesson02_00_what_is_data/walkthrough.json";
 

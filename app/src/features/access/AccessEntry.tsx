@@ -1,6 +1,6 @@
 // Access entry implementation. Owner: Majid.
 import { useState } from "react";
-import studioRobot from "../../assets/learnai-robot-studio-clean.png";
+import studioRobot from "../../assets/learnai-robot-studio-clean.webp";
 import "./studio-sign-in.css";
 import { BrandLogo } from "../../BrandLogo";
 import {

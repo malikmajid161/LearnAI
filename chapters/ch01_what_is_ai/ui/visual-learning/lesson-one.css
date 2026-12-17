@@ -768,7 +768,7 @@
 /* Illustrated room; only the actors and handled props use WebGL depth. */
 .learning-room-3d {
   background: #d5eee5
-    url("../../lesson01_01_what_is_ai/assets/classroom-vivid.png")
+    url("../../lesson01_01_what_is_ai/assets/classroom-vivid.webp")
     center top / 100% 100% no-repeat;
 }
 .learning-room-canvas {
