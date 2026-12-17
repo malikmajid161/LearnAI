@@ -32,6 +32,8 @@ jobs:
           if ($app.HasExited) { throw "The installed app closed within 15 seconds" }
           Stop-Process -Id $app.Id -Force
       - name: Upload installer
+        # Optional: a full artifact quota must not fail a build that compiled, installed and started.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: LearnAI-Windows-Installer
