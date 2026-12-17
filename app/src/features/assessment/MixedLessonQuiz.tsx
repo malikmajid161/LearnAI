@@ -2,7 +2,7 @@ import { LectureHeading } from "../narrated-learning/LectureHeading";
 import { QuizOverview } from "./QuizOverview";
 import { useEffect, useRef, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import { recordCourseProgress } from "../access/course-progress";
+import { quizResultKey, recordCourseProgress } from "../access/course-progress";
 import { QuizFocusNotice, useQuizFocus } from "./useQuizFocus";
 import { taskScore, type MixedTask } from "./types";
 import rawBanks from "./mixed-banks.json";
@@ -34,6 +34,8 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
       lesson,
       bankVersion,
     ]);
+  // The draft lives for one app session. A submitted result must outlive a restart.
+  const resultKey = quizResultKey(session, lesson, bankVersion);
   const [restored] = useState<{
     started?: boolean;
     submitted?: boolean;
@@ -45,7 +47,13 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
     saveError?: boolean;
   }>(() => {
     try {
-      return JSON.parse(sessionStorage.getItem(draftKey) ?? "null") ?? {};
+      return (
+        JSON.parse(
+          sessionStorage.getItem(draftKey) ??
+            localStorage.getItem(resultKey) ??
+            "null",
+        ) ?? {}
+      );
     } catch {
       return {};
     }
@@ -67,25 +75,30 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   const heading = useRef<HTMLHeadingElement>(null),
     sent = useRef(restored.submitted ?? false);
   useEffect(() => {
+    const value = JSON.stringify({
+      started,
+      submitted,
+      answers,
+      index,
+      attempt,
+      run,
+      reason,
+      saveError,
+    });
     try {
-      sessionStorage.setItem(
-        draftKey,
-        JSON.stringify({
-          started,
-          submitted,
-          answers,
-          index,
-          attempt,
-          run,
-          reason,
-          saveError,
-        }),
-      );
+      if (submitted) localStorage.setItem(resultKey, value);
+      else localStorage.removeItem(resultKey);
+    } catch {
+      /* The result stays available until the app closes. */
+    }
+    try {
+      sessionStorage.setItem(draftKey, value);
     } catch {
       /* Answers stay available in this mounted attempt. */
     }
   }, [
     draftKey,
+    resultKey,
     started,
     submitted,
     answers,
