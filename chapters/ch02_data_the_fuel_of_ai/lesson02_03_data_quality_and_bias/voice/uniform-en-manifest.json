@@ -922,8 +922,8 @@
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
       "start": 13.29,
-      "end": 27.967499999999998,
-      "text": "No. Missing means we did not record the value. Zero is a real value. Measure it again if you can. Our check reports the incomplete row and leaves it out of this model, instead of inventing a measurement.",
+      "end": 26.4425,
+      "text": "No. If you did not measure a leaf, that does not mean its size is zero. It is like being absent on exam day: absent is not the same as scoring zero. Measure it again, or leave that row out.",
       "words": [
         {
           "text": "No.",
@@ -931,189 +931,199 @@
           "end": 13.9375
         },
         {
-          "text": "Missing",
+          "text": "If",
           "start": 14.8125,
-          "end": 15.2
-        },
-        {
-          "text": "means",
-          "start": 15.2125,
-          "end": 15.4625
-        },
-        {
-          "text": "we",
-          "start": 15.4875,
-          "end": 15.625
-        },
-        {
-          "text": "did",
-          "start": 15.65,
-          "end": 15.85
-        },
-        {
-          "text": "not",
-          "start": 15.875,
-          "end": 16.0875
-        },
-        {
-          "text": "record",
-          "start": 16.1,
-          "end": 16.4875
-        },
-        {
-          "text": "the",
-          "start": 16.5125,
-          "end": 16.5875
-        },
-        {
-          "text": "value",
-          "start": 16.6125,
-          "end": 17.075
-        },
-        {
-          "text": "Zero",
-          "start": 17.95,
-          "end": 18.45
-        },
-        {
-          "text": "is",
-          "start": 18.475,
-          "end": 18.6125
-        },
-        {
-          "text": "a",
-          "start": 18.6375,
-          "end": 18.7
-        },
-        {
-          "text": "real",
-          "start": 18.725,
-          "end": 19.0
-        },
-        {
-          "text": "value",
-          "start": 19.0125,
-          "end": 19.475
-        },
-        {
-          "text": "Measure",
-          "start": 20.3375,
-          "end": 20.7375
-        },
-        {
-          "text": "it",
-          "start": 20.7625,
-          "end": 20.8375
-        },
-        {
-          "text": "again",
-          "start": 20.8625,
-          "end": 21.2
-        },
-        {
-          "text": "if",
-          "start": 21.225,
-          "end": 21.35
+          "end": 14.9875
         },
         {
           "text": "you",
-          "start": 21.375,
-          "end": 21.5
+          "start": 15.0125,
+          "end": 15.1125
         },
         {
-          "text": "can",
-          "start": 21.525,
-          "end": 21.925
+          "text": "did",
+          "start": 15.125,
+          "end": 15.2875
         },
         {
-          "text": "Our",
-          "start": 22.8,
-          "end": 22.9875
+          "text": "not",
+          "start": 15.3125,
+          "end": 15.5125
         },
         {
-          "text": "check",
-          "start": 23.0,
-          "end": 23.2625
-        },
-        {
-          "text": "reports",
-          "start": 23.2875,
-          "end": 23.725
-        },
-        {
-          "text": "the",
-          "start": 23.75,
-          "end": 23.8625
-        },
-        {
-          "text": "incomplete",
-          "start": 23.8875,
-          "end": 24.4625
-        },
-        {
-          "text": "row",
-          "start": 24.475,
-          "end": 24.7375
-        },
-        {
-          "text": "and",
-          "start": 24.75,
-          "end": 24.85
-        },
-        {
-          "text": "leaves",
-          "start": 24.875,
-          "end": 25.125
-        },
-        {
-          "text": "it",
-          "start": 25.15,
-          "end": 25.2375
-        },
-        {
-          "text": "out",
-          "start": 25.2625,
-          "end": 25.4125
-        },
-        {
-          "text": "of",
-          "start": 25.425,
-          "end": 25.4875
-        },
-        {
-          "text": "this",
-          "start": 25.5125,
-          "end": 25.6875
-        },
-        {
-          "text": "model",
-          "start": 25.7125,
-          "end": 26.0375
-        },
-        {
-          "text": "instead",
-          "start": 26.3125,
-          "end": 26.6625
-        },
-        {
-          "text": "of",
-          "start": 26.675,
-          "end": 26.7625
-        },
-        {
-          "text": "inventing",
-          "start": 26.775,
-          "end": 27.225
+          "text": "measure",
+          "start": 15.525,
+          "end": 15.825
         },
         {
           "text": "a",
-          "start": 27.25,
-          "end": 27.3
+          "start": 15.85,
+          "end": 15.9
         },
         {
-          "text": "measurement",
-          "start": 27.3125,
-          "end": 27.8875
+          "text": "leaf",
+          "start": 15.9125,
+          "end": 16.225
+        },
+        {
+          "text": "that",
+          "start": 16.4125,
+          "end": 16.55
+        },
+        {
+          "text": "does",
+          "start": 16.575,
+          "end": 16.75
+        },
+        {
+          "text": "not",
+          "start": 16.775,
+          "end": 16.975
+        },
+        {
+          "text": "mean",
+          "start": 17.0,
+          "end": 17.1625
+        },
+        {
+          "text": "its",
+          "start": 17.175,
+          "end": 17.3125
+        },
+        {
+          "text": "size",
+          "start": 17.325,
+          "end": 17.6125
+        },
+        {
+          "text": "is",
+          "start": 17.6375,
+          "end": 17.7625
+        },
+        {
+          "text": "zero",
+          "start": 17.7875,
+          "end": 18.1875
+        },
+        {
+          "text": "It",
+          "start": 19.075,
+          "end": 19.225
+        },
+        {
+          "text": "is",
+          "start": 19.25,
+          "end": 19.3625
+        },
+        {
+          "text": "like",
+          "start": 19.375,
+          "end": 19.5375
+        },
+        {
+          "text": "being",
+          "start": 19.55,
+          "end": 19.7875
+        },
+        {
+          "text": "absent",
+          "start": 19.8125,
+          "end": 20.175
+        },
+        {
+          "text": "on",
+          "start": 20.2,
+          "end": 20.3125
+        },
+        {
+          "text": "exam",
+          "start": 20.3375,
+          "end": 20.7
+        },
+        {
+          "text": "day",
+          "start": 20.725,
+          "end": 20.95
+        },
+        {
+          "text": "absent",
+          "start": 21.15,
+          "end": 21.525
+        },
+        {
+          "text": "is",
+          "start": 21.5375,
+          "end": 21.6625
+        },
+        {
+          "text": "not",
+          "start": 21.6875,
+          "end": 21.875
+        },
+        {
+          "text": "the",
+          "start": 21.9,
+          "end": 22.0
+        },
+        {
+          "text": "same",
+          "start": 22.0125,
+          "end": 22.2875
+        },
+        {
+          "text": "as",
+          "start": 22.3125,
+          "end": 22.4125
+        },
+        {
+          "text": "scoring",
+          "start": 22.4375,
+          "end": 22.8375
+        },
+        {
+          "text": "zero",
+          "start": 22.85,
+          "end": 23.2625
+        },
+        {
+          "text": "Measure",
+          "start": 24.15,
+          "end": 24.5625
+        },
+        {
+          "text": "it",
+          "start": 24.5875,
+          "end": 24.6625
+        },
+        {
+          "text": "again",
+          "start": 24.6875,
+          "end": 25.0375
+        },
+        {
+          "text": "or",
+          "start": 25.2375,
+          "end": 25.3625
+        },
+        {
+          "text": "leave",
+          "start": 25.3875,
+          "end": 25.6125
+        },
+        {
+          "text": "that",
+          "start": 25.6375,
+          "end": 25.825
+        },
+        {
+          "text": "row",
+          "start": 25.85,
+          "end": 26.05
+        },
+        {
+          "text": "out",
+          "start": 26.0625,
+          "end": 26.3625
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1125,154 +1135,154 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 28.7025,
-      "end": 41.955,
+      "start": 27.177500000000002,
+      "end": 40.43,
       "text": "No. It repeats the same observation. Our check counts the duplicate and keeps one copy. A genuinely new leaf can add information. A copied row does not add variety.",
       "words": [
         {
           "text": "No.",
-          "start": 28.7625,
-          "end": 29.35
+          "start": 27.2375,
+          "end": 27.825
         },
         {
           "text": "It",
-          "start": 30.225,
-          "end": 30.4125
+          "start": 28.7,
+          "end": 28.8875
         },
         {
           "text": "repeats",
-          "start": 30.4375,
-          "end": 30.8625
+          "start": 28.9125,
+          "end": 29.3375
         },
         {
           "text": "the",
-          "start": 30.8875,
-          "end": 31.0125
+          "start": 29.3625,
+          "end": 29.4875
         },
         {
           "text": "same",
-          "start": 31.025,
-          "end": 31.325
+          "start": 29.5,
+          "end": 29.8
         },
         {
           "text": "observation",
-          "start": 31.35,
-          "end": 32.1375
+          "start": 29.825,
+          "end": 30.6125
         },
         {
           "text": "Our",
-          "start": 33.0125,
-          "end": 33.2
+          "start": 31.4875,
+          "end": 31.675
         },
         {
           "text": "check",
-          "start": 33.2125,
-          "end": 33.4625
+          "start": 31.6875,
+          "end": 31.9375
         },
         {
           "text": "counts",
-          "start": 33.4875,
-          "end": 33.7875
+          "start": 31.9625,
+          "end": 32.2625
         },
         {
           "text": "the",
-          "start": 33.8125,
-          "end": 33.9375
+          "start": 32.2875,
+          "end": 32.4125
         },
         {
           "text": "duplicate",
-          "start": 33.9625,
-          "end": 34.525
+          "start": 32.4375,
+          "end": 33.0
         },
         {
           "text": "and",
-          "start": 34.55,
-          "end": 34.6625
+          "start": 33.025,
+          "end": 33.1375
         },
         {
           "text": "keeps",
-          "start": 34.6875,
-          "end": 34.9375
+          "start": 33.1625,
+          "end": 33.4125
         },
         {
           "text": "one",
-          "start": 34.9625,
-          "end": 35.1625
+          "start": 33.4375,
+          "end": 33.6375
         },
         {
           "text": "copy",
-          "start": 35.1875,
-          "end": 35.6625
+          "start": 33.6625,
+          "end": 34.1375
         },
         {
           "text": "A",
-          "start": 36.55,
-          "end": 36.7
+          "start": 35.025,
+          "end": 35.175
         },
         {
           "text": "genuinely",
-          "start": 36.7125,
-          "end": 37.2625
+          "start": 35.1875,
+          "end": 35.7375
         },
         {
           "text": "new",
-          "start": 37.2875,
-          "end": 37.4875
+          "start": 35.7625,
+          "end": 35.9625
         },
         {
           "text": "leaf",
-          "start": 37.5125,
-          "end": 37.8125
+          "start": 35.9875,
+          "end": 36.2875
         },
         {
           "text": "can",
-          "start": 37.8375,
-          "end": 38.0
+          "start": 36.3125,
+          "end": 36.475
         },
         {
           "text": "add",
-          "start": 38.025,
-          "end": 38.2125
+          "start": 36.5,
+          "end": 36.6875
         },
         {
           "text": "information",
-          "start": 38.225,
-          "end": 38.95
+          "start": 36.7,
+          "end": 37.425
         },
         {
           "text": "A",
-          "start": 39.825,
-          "end": 39.95
+          "start": 38.3,
+          "end": 38.425
         },
         {
           "text": "copied",
-          "start": 39.9625,
-          "end": 40.35
+          "start": 38.4375,
+          "end": 38.825
         },
         {
           "text": "row",
-          "start": 40.375,
-          "end": 40.6125
+          "start": 38.85,
+          "end": 39.0875
         },
         {
           "text": "does",
-          "start": 40.625,
-          "end": 40.8125
+          "start": 39.1,
+          "end": 39.2875
         },
         {
           "text": "not",
-          "start": 40.8375,
-          "end": 41.0625
+          "start": 39.3125,
+          "end": 39.5375
         },
         {
           "text": "add",
-          "start": 41.0875,
-          "end": 41.25
+          "start": 39.5625,
+          "end": 39.725
         },
         {
           "text": "variety",
-          "start": 41.275,
-          "end": 41.875
+          "start": 39.75,
+          "end": 40.35
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1284,149 +1294,149 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 42.7025,
-      "end": 53.379999999999995,
+      "start": 41.177499999999995,
+      "end": 51.855,
       "text": "Right. Good data needs useful measurements, checked labels and examples that fit the task. Cleaning the rows matters, but a clean dataset can still miss an important group.",
       "words": [
         {
           "text": "Right",
-          "start": 42.7625,
-          "end": 43.325
+          "start": 41.2375,
+          "end": 41.8
         },
         {
           "text": "Good",
-          "start": 44.1875,
-          "end": 44.425
+          "start": 42.6625,
+          "end": 42.9
         },
         {
           "text": "data",
-          "start": 44.45,
-          "end": 44.7125
+          "start": 42.925,
+          "end": 43.1875
         },
         {
           "text": "needs",
-          "start": 44.7375,
-          "end": 44.9875
+          "start": 43.2125,
+          "end": 43.4625
         },
         {
           "text": "useful",
-          "start": 45.0125,
-          "end": 45.3625
+          "start": 43.4875,
+          "end": 43.8375
         },
         {
           "text": "measurements",
-          "start": 45.375,
-          "end": 45.9
+          "start": 43.85,
+          "end": 44.375
         },
         {
           "text": "checked",
-          "start": 46.0625,
-          "end": 46.325
+          "start": 44.5375,
+          "end": 44.8
         },
         {
           "text": "labels",
-          "start": 46.35,
-          "end": 46.7125
+          "start": 44.825,
+          "end": 45.1875
         },
         {
           "text": "and",
-          "start": 46.7375,
-          "end": 46.8125
+          "start": 45.2125,
+          "end": 45.2875
         },
         {
           "text": "examples",
-          "start": 46.825,
-          "end": 47.375
+          "start": 45.3,
+          "end": 45.85
         },
         {
           "text": "that",
-          "start": 47.4,
-          "end": 47.5375
+          "start": 45.875,
+          "end": 46.0125
         },
         {
           "text": "fit",
-          "start": 47.5625,
-          "end": 47.7625
+          "start": 46.0375,
+          "end": 46.2375
         },
         {
           "text": "the",
-          "start": 47.7875,
-          "end": 47.8875
+          "start": 46.2625,
+          "end": 46.3625
         },
         {
           "text": "task",
-          "start": 47.9,
-          "end": 48.3625
+          "start": 46.375,
+          "end": 46.8375
         },
         {
           "text": "Cleaning",
-          "start": 49.25,
-          "end": 49.625
+          "start": 47.725,
+          "end": 48.1
         },
         {
           "text": "the",
-          "start": 49.65,
-          "end": 49.75
+          "start": 48.125,
+          "end": 48.225
         },
         {
           "text": "rows",
-          "start": 49.775,
-          "end": 50.025
+          "start": 48.25,
+          "end": 48.5
         },
         {
           "text": "matters",
-          "start": 50.05,
-          "end": 50.475
+          "start": 48.525,
+          "end": 48.95
         },
         {
           "text": "but",
-          "start": 50.6875,
-          "end": 50.825
+          "start": 49.1625,
+          "end": 49.3
         },
         {
           "text": "a",
-          "start": 50.8375,
-          "end": 50.9
+          "start": 49.3125,
+          "end": 49.375
         },
         {
           "text": "clean",
-          "start": 50.9125,
-          "end": 51.1625
+          "start": 49.3875,
+          "end": 49.6375
         },
         {
           "text": "dataset",
-          "start": 51.1875,
-          "end": 51.6875
+          "start": 49.6625,
+          "end": 50.1625
         },
         {
           "text": "can",
-          "start": 51.7125,
-          "end": 51.8625
+          "start": 50.1875,
+          "end": 50.3375
         },
         {
           "text": "still",
-          "start": 51.875,
-          "end": 52.1375
+          "start": 50.35,
+          "end": 50.6125
         },
         {
           "text": "miss",
-          "start": 52.15,
-          "end": 52.35
+          "start": 50.625,
+          "end": 50.825
         },
         {
           "text": "an",
-          "start": 52.375,
-          "end": 52.4625
+          "start": 50.85,
+          "end": 50.9375
         },
         {
           "text": "important",
-          "start": 52.475,
-          "end": 52.925
+          "start": 50.95,
+          "end": 51.4
         },
         {
           "text": "group",
-          "start": 52.9375,
-          "end": 53.3
+          "start": 51.4125,
+          "end": 51.775
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1438,149 +1448,149 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 54.1025,
-      "end": 64.5425,
+      "start": 52.5775,
+      "end": 63.0175,
       "text": "Now test our sun-only model on separate sunny and shaded examples. Compare the results for each group. One overall score can hide a group that gets poor answers.",
       "words": [
         {
           "text": "Now",
-          "start": 54.1625,
-          "end": 54.4
+          "start": 52.6375,
+          "end": 52.875
         },
         {
           "text": "test",
-          "start": 54.4125,
-          "end": 54.7125
+          "start": 52.8875,
+          "end": 53.1875
         },
         {
           "text": "our",
-          "start": 54.7375,
-          "end": 54.85
+          "start": 53.2125,
+          "end": 53.325
         },
         {
           "text": "sun-only",
-          "start": 54.875,
-          "end": 55.325
+          "start": 53.35,
+          "end": 53.8
         },
         {
           "text": "model",
-          "start": 55.3375,
-          "end": 55.7125
+          "start": 53.8125,
+          "end": 54.1875
         },
         {
           "text": "on",
-          "start": 55.7375,
-          "end": 55.8625
+          "start": 54.2125,
+          "end": 54.3375
         },
         {
           "text": "separate",
-          "start": 55.8875,
-          "end": 56.275
+          "start": 54.3625,
+          "end": 54.75
         },
         {
           "text": "sunny",
-          "start": 56.3,
-          "end": 56.625
+          "start": 54.775,
+          "end": 55.1
         },
         {
           "text": "and",
-          "start": 56.65,
-          "end": 56.75
+          "start": 55.125,
+          "end": 55.225
         },
         {
           "text": "shaded",
-          "start": 56.775,
-          "end": 57.1375
+          "start": 55.25,
+          "end": 55.6125
         },
         {
           "text": "examples",
-          "start": 57.1625,
-          "end": 57.8125
+          "start": 55.6375,
+          "end": 56.2875
         },
         {
           "text": "Compare",
-          "start": 58.675,
-          "end": 59.075
+          "start": 57.15,
+          "end": 57.55
         },
         {
           "text": "the",
-          "start": 59.1,
-          "end": 59.2125
+          "start": 57.575,
+          "end": 57.6875
         },
         {
           "text": "results",
-          "start": 59.225,
-          "end": 59.7125
+          "start": 57.7,
+          "end": 58.1875
         },
         {
           "text": "for",
-          "start": 59.7375,
-          "end": 59.9125
+          "start": 58.2125,
+          "end": 58.3875
         },
         {
           "text": "each",
-          "start": 59.9375,
-          "end": 60.125
+          "start": 58.4125,
+          "end": 58.6
         },
         {
           "text": "group",
-          "start": 60.1375,
-          "end": 60.55
+          "start": 58.6125,
+          "end": 59.025
         },
         {
           "text": "One",
-          "start": 61.425,
-          "end": 61.7
+          "start": 59.9,
+          "end": 60.175
         },
         {
           "text": "overall",
-          "start": 61.725,
-          "end": 62.1625
+          "start": 60.2,
+          "end": 60.6375
         },
         {
           "text": "score",
-          "start": 62.1875,
-          "end": 62.5
+          "start": 60.6625,
+          "end": 60.975
         },
         {
           "text": "can",
-          "start": 62.5125,
-          "end": 62.6625
+          "start": 60.9875,
+          "end": 61.1375
         },
         {
           "text": "hide",
-          "start": 62.6875,
-          "end": 62.9125
+          "start": 61.1625,
+          "end": 61.3875
         },
         {
           "text": "a",
-          "start": 62.9375,
-          "end": 63.0
+          "start": 61.4125,
+          "end": 61.475
         },
         {
           "text": "group",
-          "start": 63.025,
-          "end": 63.275
+          "start": 61.5,
+          "end": 61.75
         },
         {
           "text": "that",
-          "start": 63.3,
-          "end": 63.4375
+          "start": 61.775,
+          "end": 61.9125
         },
         {
           "text": "gets",
-          "start": 63.4625,
-          "end": 63.675
+          "start": 61.9375,
+          "end": 62.15
         },
         {
           "text": "poor",
-          "start": 63.6875,
-          "end": 63.975
+          "start": 62.1625,
+          "end": 62.45
         },
         {
           "text": "answers",
-          "start": 64.0,
-          "end": 64.4625
+          "start": 62.475,
+          "end": 62.9375
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1592,184 +1602,229 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 65.2775,
-      "end": 78.455,
-      "text": "Add checked examples from both conditions, then test on the same held-out leaves again. The screen shows our calculated group results. Improvement here is evidence about these examples, not a promise about every real leaf.",
+      "start": 63.7525,
+      "end": 78.61749999999999,
+      "text": "So we fix the data. Add checked leaves from the shade as well as the sun. Then give the model the same test again and compare. It gets better on these leaves. That still does not promise it will be right on every leaf.",
       "words": [
         {
-          "text": "Add",
-          "start": 65.3375,
-          "end": 65.5875
+          "text": "So",
+          "start": 63.8125,
+          "end": 64.0875
         },
         {
-          "text": "checked",
-          "start": 65.6,
-          "end": 65.8625
+          "text": "we",
+          "start": 64.1,
+          "end": 64.2375
         },
         {
-          "text": "examples",
-          "start": 65.8875,
-          "end": 66.4
-        },
-        {
-          "text": "from",
-          "start": 66.425,
-          "end": 66.5875
-        },
-        {
-          "text": "both",
-          "start": 66.6125,
-          "end": 66.825
-        },
-        {
-          "text": "conditions",
-          "start": 66.8375,
-          "end": 67.4
-        },
-        {
-          "text": "then",
-          "start": 67.625,
-          "end": 67.8125
-        },
-        {
-          "text": "test",
-          "start": 67.8375,
-          "end": 68.125
-        },
-        {
-          "text": "on",
-          "start": 68.15,
-          "end": 68.2375
+          "text": "fix",
+          "start": 64.2625,
+          "end": 64.5625
         },
         {
           "text": "the",
-          "start": 68.2625,
-          "end": 68.3625
+          "start": 64.5875,
+          "end": 64.7
         },
         {
-          "text": "same",
-          "start": 68.375,
-          "end": 68.65
+          "text": "data",
+          "start": 64.7125,
+          "end": 65.1375
         },
         {
-          "text": "held-out",
-          "start": 68.675,
-          "end": 69.075
+          "text": "Add",
+          "start": 66.0,
+          "end": 66.275
+        },
+        {
+          "text": "checked",
+          "start": 66.3,
+          "end": 66.6
         },
         {
           "text": "leaves",
-          "start": 69.0875,
-          "end": 69.325
+          "start": 66.6125,
+          "end": 66.8875
         },
         {
-          "text": "again",
-          "start": 69.35,
-          "end": 69.725
+          "text": "from",
+          "start": 66.9125,
+          "end": 67.0625
         },
         {
-          "text": "The",
-          "start": 70.6125,
-          "end": 70.75
+          "text": "the",
+          "start": 67.0875,
+          "end": 67.1625
         },
         {
-          "text": "screen",
-          "start": 70.7625,
+          "text": "shade",
+          "start": 67.175,
+          "end": 67.525
+        },
+        {
+          "text": "as",
+          "start": 67.55,
+          "end": 67.675
+        },
+        {
+          "text": "well",
+          "start": 67.7,
+          "end": 67.9
+        },
+        {
+          "text": "as",
+          "start": 67.925,
+          "end": 68.0375
+        },
+        {
+          "text": "the",
+          "start": 68.0625,
+          "end": 68.175
+        },
+        {
+          "text": "sun",
+          "start": 68.2,
+          "end": 68.5875
+        },
+        {
+          "text": "Then",
+          "start": 69.475,
+          "end": 69.7125
+        },
+        {
+          "text": "give",
+          "start": 69.7375,
+          "end": 69.9
+        },
+        {
+          "text": "the",
+          "start": 69.925,
+          "end": 70.0
+        },
+        {
+          "text": "model",
+          "start": 70.025,
+          "end": 70.35
+        },
+        {
+          "text": "the",
+          "start": 70.375,
+          "end": 70.5
+        },
+        {
+          "text": "same",
+          "start": 70.5125,
+          "end": 70.8
+        },
+        {
+          "text": "test",
+          "start": 70.8125,
           "end": 71.0875
         },
         {
-          "text": "shows",
+          "text": "again",
           "start": 71.1125,
-          "end": 71.4125
+          "end": 71.45
         },
         {
-          "text": "our",
-          "start": 71.4375,
-          "end": 71.5625
+          "text": "and",
+          "start": 71.4625,
+          "end": 71.575
         },
         {
-          "text": "calculated",
-          "start": 71.5875,
-          "end": 72.25
+          "text": "compare",
+          "start": 71.6,
+          "end": 72.1875
         },
         {
-          "text": "group",
-          "start": 72.2625,
-          "end": 72.5
+          "text": "It",
+          "start": 73.075,
+          "end": 73.2625
         },
         {
-          "text": "results",
-          "start": 72.525,
-          "end": 73.075
+          "text": "gets",
+          "start": 73.2875,
+          "end": 73.5125
         },
         {
-          "text": "Improvement",
-          "start": 73.9375,
-          "end": 74.4875
+          "text": "better",
+          "start": 73.5375,
+          "end": 73.8875
         },
         {
-          "text": "here",
-          "start": 74.5125,
-          "end": 74.7
-        },
-        {
-          "text": "is",
-          "start": 74.7125,
-          "end": 74.85
-        },
-        {
-          "text": "evidence",
-          "start": 74.875,
-          "end": 75.25
-        },
-        {
-          "text": "about",
-          "start": 75.275,
-          "end": 75.5125
+          "text": "on",
+          "start": 73.9125,
+          "end": 74.025
         },
         {
           "text": "these",
-          "start": 75.5375,
-          "end": 75.725
+          "start": 74.05,
+          "end": 74.25
         },
         {
-          "text": "examples",
-          "start": 75.75,
-          "end": 76.325
+          "text": "leaves",
+          "start": 74.275,
+          "end": 74.775
+        },
+        {
+          "text": "That",
+          "start": 75.6375,
+          "end": 75.85
+        },
+        {
+          "text": "still",
+          "start": 75.8625,
+          "end": 76.125
+        },
+        {
+          "text": "does",
+          "start": 76.1375,
+          "end": 76.3125
         },
         {
           "text": "not",
-          "start": 76.5,
-          "end": 76.7125
-        },
-        {
-          "text": "a",
-          "start": 76.725,
-          "end": 76.7875
+          "start": 76.3375,
+          "end": 76.55
         },
         {
           "text": "promise",
-          "start": 76.8,
-          "end": 77.1875
+          "start": 76.575,
+          "end": 76.975
         },
         {
-          "text": "about",
-          "start": 77.2125,
-          "end": 77.5
+          "text": "it",
+          "start": 77.0,
+          "end": 77.0875
+        },
+        {
+          "text": "will",
+          "start": 77.1125,
+          "end": 77.2375
+        },
+        {
+          "text": "be",
+          "start": 77.2625,
+          "end": 77.4125
+        },
+        {
+          "text": "right",
+          "start": 77.425,
+          "end": 77.675
+        },
+        {
+          "text": "on",
+          "start": 77.7,
+          "end": 77.825
         },
         {
           "text": "every",
-          "start": 77.5125,
-          "end": 77.7625
-        },
-        {
-          "text": "real",
-          "start": 77.775,
-          "end": 77.975
+          "start": 77.85,
+          "end": 78.0875
         },
         {
           "text": "leaf",
-          "start": 78.0,
-          "end": 78.375
+          "start": 78.1125,
+          "end": 78.5375
         }
       ],
       "voice": "en-US-GuyNeural",

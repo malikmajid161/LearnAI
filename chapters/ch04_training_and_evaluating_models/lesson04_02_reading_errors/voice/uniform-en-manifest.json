@@ -9,283 +9,138 @@
       "profile": "uniform-v1",
       "path": "en/uniform-sana-master.mp3",
       "start": 0.04000000000000001,
-      "end": 20.854999999999997,
-      "text": "At the fruit desk, a sound fruit can be wrongly flagged as damaged. A damaged fruit can also be wrongly allowed through as sound. Both reduce accuracy, but their effects differ. Before choosing an improvement, identify which error occurred and inspect the examples that caused it. One overall percentage does not tell this whole story.",
+      "end": 11.555,
+      "text": "Robo, two machines both got ninety percent. One keeps throwing away good mangoes. The other keeps selling rotten ones to people. Are they really equally good?",
       "words": [
         {
-          "text": "At",
+          "text": "Robo",
           "start": 0.1,
-          "end": 0.2875
+          "end": 0.6
         },
         {
-          "text": "the",
-          "start": 0.3125,
-          "end": 0.425
+          "text": "two",
+          "start": 0.7875,
+          "end": 0.9375
         },
         {
-          "text": "fruit",
-          "start": 0.45,
-          "end": 0.675
+          "text": "machines",
+          "start": 0.95,
+          "end": 1.4375
         },
         {
-          "text": "desk",
-          "start": 0.7,
-          "end": 1.0375
+          "text": "both",
+          "start": 1.4625,
+          "end": 1.7125
         },
         {
-          "text": "a",
-          "start": 1.25,
-          "end": 1.3125
-        },
-        {
-          "text": "sound",
-          "start": 1.3375,
-          "end": 1.6375
-        },
-        {
-          "text": "fruit",
-          "start": 1.6625,
+          "text": "got",
+          "start": 1.725,
           "end": 1.925
         },
         {
-          "text": "can",
+          "text": "ninety",
           "start": 1.95,
-          "end": 2.0875
+          "end": 2.2625
         },
         {
-          "text": "be",
-          "start": 2.1125,
-          "end": 2.2375
-        },
-        {
-          "text": "wrongly",
-          "start": 2.25,
-          "end": 2.6
-        },
-        {
-          "text": "flagged",
-          "start": 2.625,
-          "end": 3.0
-        },
-        {
-          "text": "as",
-          "start": 3.025,
-          "end": 3.15
-        },
-        {
-          "text": "damaged",
-          "start": 3.175,
-          "end": 3.675
-        },
-        {
-          "text": "A",
-          "start": 4.55,
-          "end": 4.675
-        },
-        {
-          "text": "damaged",
-          "start": 4.6875,
-          "end": 5.0875
-        },
-        {
-          "text": "fruit",
-          "start": 5.1125,
-          "end": 5.375
-        },
-        {
-          "text": "can",
-          "start": 5.4,
-          "end": 5.5625
-        },
-        {
-          "text": "also",
-          "start": 5.5875,
-          "end": 5.8375
-        },
-        {
-          "text": "be",
-          "start": 5.8625,
-          "end": 6.0125
-        },
-        {
-          "text": "wrongly",
-          "start": 6.0375,
-          "end": 6.375
-        },
-        {
-          "text": "allowed",
-          "start": 6.4,
-          "end": 6.75
-        },
-        {
-          "text": "through",
-          "start": 6.775,
-          "end": 7.0
-        },
-        {
-          "text": "as",
-          "start": 7.025,
-          "end": 7.1375
-        },
-        {
-          "text": "sound",
-          "start": 7.1625,
-          "end": 7.625
-        },
-        {
-          "text": "Both",
-          "start": 8.5125,
-          "end": 8.7875
-        },
-        {
-          "text": "reduce",
-          "start": 8.8125,
-          "end": 9.1875
-        },
-        {
-          "text": "accuracy",
-          "start": 9.2,
-          "end": 9.825
-        },
-        {
-          "text": "but",
-          "start": 10.0375,
-          "end": 10.1875
-        },
-        {
-          "text": "their",
-          "start": 10.2125,
-          "end": 10.3875
-        },
-        {
-          "text": "effects",
-          "start": 10.4,
-          "end": 10.8
-        },
-        {
-          "text": "differ",
-          "start": 10.825,
-          "end": 11.3
-        },
-        {
-          "text": "Before",
-          "start": 12.175,
-          "end": 12.5125
-        },
-        {
-          "text": "choosing",
-          "start": 12.525,
-          "end": 12.8875
-        },
-        {
-          "text": "an",
-          "start": 12.9125,
-          "end": 12.975
-        },
-        {
-          "text": "improvement",
-          "start": 12.9875,
-          "end": 13.5
-        },
-        {
-          "text": "identify",
-          "start": 13.7375,
-          "end": 14.2875
-        },
-        {
-          "text": "which",
-          "start": 14.3125,
-          "end": 14.5375
-        },
-        {
-          "text": "error",
-          "start": 14.55,
-          "end": 14.8125
-        },
-        {
-          "text": "occurred",
-          "start": 14.8375,
-          "end": 15.175
-        },
-        {
-          "text": "and",
-          "start": 15.2,
-          "end": 15.3
-        },
-        {
-          "text": "inspect",
-          "start": 15.325,
-          "end": 15.7
-        },
-        {
-          "text": "the",
-          "start": 15.725,
-          "end": 15.8
-        },
-        {
-          "text": "examples",
-          "start": 15.8125,
-          "end": 16.4
-        },
-        {
-          "text": "that",
-          "start": 16.425,
-          "end": 16.5625
-        },
-        {
-          "text": "caused",
-          "start": 16.5875,
-          "end": 16.9125
-        },
-        {
-          "text": "it",
-          "start": 16.925,
-          "end": 17.1
+          "text": "percent",
+          "start": 2.275,
+          "end": 2.8375
         },
         {
           "text": "One",
-          "start": 17.9875,
-          "end": 18.2375
+          "start": 3.7125,
+          "end": 3.975
         },
         {
-          "text": "overall",
-          "start": 18.2625,
-          "end": 18.675
+          "text": "keeps",
+          "start": 4.0,
+          "end": 4.2625
         },
         {
-          "text": "percentage",
-          "start": 18.7,
-          "end": 19.2125
+          "text": "throwing",
+          "start": 4.275,
+          "end": 4.5875
         },
         {
-          "text": "does",
-          "start": 19.2375,
-          "end": 19.425
+          "text": "away",
+          "start": 4.6125,
+          "end": 4.875
         },
         {
-          "text": "not",
-          "start": 19.4375,
-          "end": 19.65
+          "text": "good",
+          "start": 4.8875,
+          "end": 5.0875
         },
         {
-          "text": "tell",
-          "start": 19.675,
-          "end": 19.85
+          "text": "mangoes",
+          "start": 5.1125,
+          "end": 5.75
         },
         {
-          "text": "this",
-          "start": 19.8625,
-          "end": 20.05
+          "text": "The",
+          "start": 6.625,
+          "end": 6.7875
         },
         {
-          "text": "whole",
-          "start": 20.075,
-          "end": 20.2875
+          "text": "other",
+          "start": 6.8125,
+          "end": 7.1
         },
         {
-          "text": "story",
-          "start": 20.3125,
-          "end": 20.775
+          "text": "keeps",
+          "start": 7.125,
+          "end": 7.3875
+        },
+        {
+          "text": "selling",
+          "start": 7.4125,
+          "end": 7.75
+        },
+        {
+          "text": "rotten",
+          "start": 7.775,
+          "end": 8.1
+        },
+        {
+          "text": "ones",
+          "start": 8.125,
+          "end": 8.375
+        },
+        {
+          "text": "to",
+          "start": 8.4,
+          "end": 8.5125
+        },
+        {
+          "text": "people",
+          "start": 8.5375,
+          "end": 9.0
+        },
+        {
+          "text": "Are",
+          "start": 9.875,
+          "end": 10.05
+        },
+        {
+          "text": "they",
+          "start": 10.0625,
+          "end": 10.2
+        },
+        {
+          "text": "really",
+          "start": 10.225,
+          "end": 10.6375
+        },
+        {
+          "text": "equally",
+          "start": 10.65,
+          "end": 11.075
+        },
+        {
+          "text": "good",
+          "start": 11.1,
+          "end": 11.475
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -297,314 +152,199 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-sana-master.mp3",
-      "start": 21.59,
-      "end": 46.2175,
-      "text": "There are four inspection baskets. First read the checked condition: sound or damaged. Then read what Robo predicted. A sound fruit correctly allowed through belongs in one basket; a damaged fruit correctly flagged belongs in another. The other two baskets collect mistakes. These four destinations are the concrete version of a confusion matrix, a table that separates the kinds of result.",
+      "start": 12.3025,
+      "end": 27.717499999999998,
+      "text": "So there are only four things that can happen. A good mango passes. A bad mango gets caught. A good mango gets caught by mistake. Or a bad mango slips through. Let's give each one its own basket.",
       "words": [
         {
-          "text": "There",
-          "start": 21.65,
-          "end": 21.8625
+          "text": "So",
+          "start": 12.3625,
+          "end": 12.5875
+        },
+        {
+          "text": "there",
+          "start": 12.6,
+          "end": 12.7875
         },
         {
           "text": "are",
-          "start": 21.875,
-          "end": 22.0
+          "start": 12.8125,
+          "end": 12.9375
+        },
+        {
+          "text": "only",
+          "start": 12.9625,
+          "end": 13.1625
         },
         {
           "text": "four",
-          "start": 22.025,
-          "end": 22.275
+          "start": 13.175,
+          "end": 13.425
         },
         {
-          "text": "inspection",
-          "start": 22.3,
-          "end": 22.8625
-        },
-        {
-          "text": "baskets",
-          "start": 22.875,
-          "end": 23.5125
-        },
-        {
-          "text": "First",
-          "start": 24.3875,
-          "end": 24.7625
-        },
-        {
-          "text": "read",
-          "start": 24.7875,
-          "end": 24.975
-        },
-        {
-          "text": "the",
-          "start": 25.0,
-          "end": 25.075
-        },
-        {
-          "text": "checked",
-          "start": 25.0875,
-          "end": 25.35
-        },
-        {
-          "text": "condition",
-          "start": 25.375,
-          "end": 25.8875
-        },
-        {
-          "text": "sound",
-          "start": 26.0625,
-          "end": 26.3625
-        },
-        {
-          "text": "or",
-          "start": 26.375,
-          "end": 26.4625
-        },
-        {
-          "text": "damaged",
-          "start": 26.475,
-          "end": 27.0125
-        },
-        {
-          "text": "Then",
-          "start": 27.8875,
-          "end": 28.2125
-        },
-        {
-          "text": "read",
-          "start": 28.2375,
-          "end": 28.5
-        },
-        {
-          "text": "what",
-          "start": 28.525,
-          "end": 28.7375
-        },
-        {
-          "text": "Robo",
-          "start": 28.75,
-          "end": 29.075
-        },
-        {
-          "text": "predicted",
-          "start": 29.1,
-          "end": 29.7375
-        },
-        {
-          "text": "A",
-          "start": 30.6,
-          "end": 30.7
-        },
-        {
-          "text": "sound",
-          "start": 30.725,
-          "end": 31.0
-        },
-        {
-          "text": "fruit",
-          "start": 31.025,
-          "end": 31.25
-        },
-        {
-          "text": "correctly",
-          "start": 31.275,
-          "end": 31.7125
-        },
-        {
-          "text": "allowed",
-          "start": 31.7375,
-          "end": 32.0625
-        },
-        {
-          "text": "through",
-          "start": 32.0875,
-          "end": 32.2625
-        },
-        {
-          "text": "belongs",
-          "start": 32.275,
-          "end": 32.7
-        },
-        {
-          "text": "in",
-          "start": 32.7125,
-          "end": 32.8125
-        },
-        {
-          "text": "one",
-          "start": 32.8375,
-          "end": 33.025
-        },
-        {
-          "text": "basket",
-          "start": 33.05,
-          "end": 33.5
-        },
-        {
-          "text": "a",
-          "start": 33.775,
-          "end": 33.85
-        },
-        {
-          "text": "damaged",
-          "start": 33.875,
-          "end": 34.2625
-        },
-        {
-          "text": "fruit",
-          "start": 34.2875,
-          "end": 34.525
-        },
-        {
-          "text": "correctly",
-          "start": 34.55,
-          "end": 35.0
-        },
-        {
-          "text": "flagged",
-          "start": 35.025,
-          "end": 35.375
-        },
-        {
-          "text": "belongs",
-          "start": 35.4,
-          "end": 35.8
-        },
-        {
-          "text": "in",
-          "start": 35.8125,
-          "end": 35.9
-        },
-        {
-          "text": "another",
-          "start": 35.925,
-          "end": 36.3375
-        },
-        {
-          "text": "The",
-          "start": 37.225,
-          "end": 37.375
-        },
-        {
-          "text": "other",
-          "start": 37.4,
-          "end": 37.65
-        },
-        {
-          "text": "two",
-          "start": 37.675,
-          "end": 37.8375
-        },
-        {
-          "text": "baskets",
-          "start": 37.85,
-          "end": 38.35
-        },
-        {
-          "text": "collect",
-          "start": 38.375,
-          "end": 38.75
-        },
-        {
-          "text": "mistakes",
-          "start": 38.7625,
-          "end": 39.4
-        },
-        {
-          "text": "These",
-          "start": 40.275,
-          "end": 40.55
-        },
-        {
-          "text": "four",
-          "start": 40.575,
-          "end": 40.775
-        },
-        {
-          "text": "destinations",
-          "start": 40.7875,
-          "end": 41.4875
-        },
-        {
-          "text": "are",
-          "start": 41.5125,
-          "end": 41.5875
-        },
-        {
-          "text": "the",
-          "start": 41.6,
-          "end": 41.7
-        },
-        {
-          "text": "concrete",
-          "start": 41.7125,
-          "end": 42.175
-        },
-        {
-          "text": "version",
-          "start": 42.2,
-          "end": 42.55
-        },
-        {
-          "text": "of",
-          "start": 42.5625,
-          "end": 42.625
-        },
-        {
-          "text": "a",
-          "start": 42.6375,
-          "end": 42.7
-        },
-        {
-          "text": "confusion",
-          "start": 42.7125,
-          "end": 43.2375
-        },
-        {
-          "text": "matrix",
-          "start": 43.2625,
-          "end": 43.7
-        },
-        {
-          "text": "a",
-          "start": 43.9875,
-          "end": 44.075
-        },
-        {
-          "text": "table",
-          "start": 44.0875,
-          "end": 44.4
+          "text": "things",
+          "start": 13.45,
+          "end": 13.8
         },
         {
           "text": "that",
-          "start": 44.425,
-          "end": 44.575
+          "start": 13.825,
+          "end": 13.95
         },
         {
-          "text": "separates",
-          "start": 44.6,
-          "end": 45.075
+          "text": "can",
+          "start": 13.975,
+          "end": 14.1125
         },
         {
-          "text": "the",
-          "start": 45.1,
-          "end": 45.2125
+          "text": "happen",
+          "start": 14.1375,
+          "end": 14.55
         },
         {
-          "text": "kinds",
-          "start": 45.2375,
-          "end": 45.525
+          "text": "A",
+          "start": 15.4375,
+          "end": 15.575
         },
         {
-          "text": "of",
-          "start": 45.55,
-          "end": 45.6125
+          "text": "good",
+          "start": 15.5875,
+          "end": 15.8125
         },
         {
-          "text": "result",
-          "start": 45.6375,
-          "end": 46.1375
+          "text": "mango",
+          "start": 15.8375,
+          "end": 16.2125
+        },
+        {
+          "text": "passes",
+          "start": 16.2375,
+          "end": 16.825
+        },
+        {
+          "text": "A",
+          "start": 17.7125,
+          "end": 17.85
+        },
+        {
+          "text": "bad",
+          "start": 17.875,
+          "end": 18.1625
+        },
+        {
+          "text": "mango",
+          "start": 18.1875,
+          "end": 18.5875
+        },
+        {
+          "text": "gets",
+          "start": 18.6125,
+          "end": 18.8375
+        },
+        {
+          "text": "caught",
+          "start": 18.8625,
+          "end": 19.2625
+        },
+        {
+          "text": "A",
+          "start": 20.1375,
+          "end": 20.2875
+        },
+        {
+          "text": "good",
+          "start": 20.3,
+          "end": 20.5
+        },
+        {
+          "text": "mango",
+          "start": 20.525,
+          "end": 20.9375
+        },
+        {
+          "text": "gets",
+          "start": 20.9625,
+          "end": 21.175
+        },
+        {
+          "text": "caught",
+          "start": 21.2,
+          "end": 21.45
+        },
+        {
+          "text": "by",
+          "start": 21.475,
+          "end": 21.5875
+        },
+        {
+          "text": "mistake",
+          "start": 21.6125,
+          "end": 22.175
+        },
+        {
+          "text": "Or",
+          "start": 23.05,
+          "end": 23.25
+        },
+        {
+          "text": "a",
+          "start": 23.275,
+          "end": 23.3375
+        },
+        {
+          "text": "bad",
+          "start": 23.3625,
+          "end": 23.65
+        },
+        {
+          "text": "mango",
+          "start": 23.675,
+          "end": 24.0625
+        },
+        {
+          "text": "slips",
+          "start": 24.075,
+          "end": 24.4375
+        },
+        {
+          "text": "through",
+          "start": 24.4625,
+          "end": 24.8625
+        },
+        {
+          "text": "Let's",
+          "start": 25.75,
+          "end": 26.0375
+        },
+        {
+          "text": "give",
+          "start": 26.0625,
+          "end": 26.2375
+        },
+        {
+          "text": "each",
+          "start": 26.2625,
+          "end": 26.45
+        },
+        {
+          "text": "one",
+          "start": 26.475,
+          "end": 26.6625
+        },
+        {
+          "text": "its",
+          "start": 26.6875,
+          "end": 26.85
+        },
+        {
+          "text": "own",
+          "start": 26.8625,
+          "end": 27.0625
+        },
+        {
+          "text": "basket",
+          "start": 27.0875,
+          "end": 27.6375
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -616,314 +356,204 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-sana-master.mp3",
-      "start": 46.9525,
-      "end": 69.61749999999999,
-      "text": "Now follow a damaged fruit that Robo wrongly allows through. This is a false negative, or missed damage. It reaches a different mistake basket because its consequence differs from a false alarm. The damaged appearance represents the checked condition; it is not copied into the model as an answer. Every destination still comes from a real prediction and its separate reference.",
+      "start": 28.44,
+      "end": 42.93,
+      "text": "And this one is rotten inside, but you let it pass. You missed it. That is a false negative. This time someone buys it, takes it home and cuts it open for their children. Same machine, very different mistake.",
       "words": [
         {
-          "text": "Now",
-          "start": 47.0125,
-          "end": 47.25
+          "text": "And",
+          "start": 28.5,
+          "end": 28.675
         },
         {
-          "text": "follow",
-          "start": 47.275,
-          "end": 47.5875
+          "text": "this",
+          "start": 28.7,
+          "end": 28.8875
         },
         {
-          "text": "a",
-          "start": 47.6125,
-          "end": 47.675
-        },
-        {
-          "text": "damaged",
-          "start": 47.6875,
-          "end": 48.075
-        },
-        {
-          "text": "fruit",
-          "start": 48.1,
-          "end": 48.35
-        },
-        {
-          "text": "that",
-          "start": 48.375,
-          "end": 48.55
-        },
-        {
-          "text": "Robo",
-          "start": 48.5625,
-          "end": 48.9125
-        },
-        {
-          "text": "wrongly",
-          "start": 48.9375,
-          "end": 49.2875
-        },
-        {
-          "text": "allows",
-          "start": 49.3125,
-          "end": 49.6875
-        },
-        {
-          "text": "through",
-          "start": 49.7125,
-          "end": 50.1
-        },
-        {
-          "text": "This",
-          "start": 50.9875,
-          "end": 51.2375
+          "text": "one",
+          "start": 28.9,
+          "end": 29.05
         },
         {
           "text": "is",
-          "start": 51.2625,
-          "end": 51.375
+          "start": 29.075,
+          "end": 29.2
         },
         {
-          "text": "a",
-          "start": 51.4,
-          "end": 51.4625
+          "text": "rotten",
+          "start": 29.225,
+          "end": 29.55
         },
         {
-          "text": "false",
-          "start": 51.475,
-          "end": 51.7875
+          "text": "inside",
+          "start": 29.5625,
+          "end": 30.025
         },
         {
-          "text": "negative",
-          "start": 51.8,
-          "end": 52.25
+          "text": "but",
+          "start": 30.2125,
+          "end": 30.3625
         },
         {
-          "text": "or",
-          "start": 52.4375,
-          "end": 52.5625
+          "text": "you",
+          "start": 30.3875,
+          "end": 30.5125
         },
         {
-          "text": "missed",
-          "start": 52.5875,
-          "end": 52.875
-        },
-        {
-          "text": "damage",
-          "start": 52.9,
-          "end": 53.425
-        },
-        {
-          "text": "It",
-          "start": 54.2875,
-          "end": 54.475
-        },
-        {
-          "text": "reaches",
-          "start": 54.4875,
-          "end": 54.8
-        },
-        {
-          "text": "a",
-          "start": 54.825,
-          "end": 54.9125
-        },
-        {
-          "text": "different",
-          "start": 54.9375,
-          "end": 55.2875
-        },
-        {
-          "text": "mistake",
-          "start": 55.3125,
-          "end": 55.7
-        },
-        {
-          "text": "basket",
-          "start": 55.725,
-          "end": 56.15
-        },
-        {
-          "text": "because",
-          "start": 56.175,
-          "end": 56.475
-        },
-        {
-          "text": "its",
-          "start": 56.5,
-          "end": 56.6375
-        },
-        {
-          "text": "consequence",
-          "start": 56.6625,
-          "end": 57.3125
-        },
-        {
-          "text": "differs",
-          "start": 57.325,
-          "end": 57.7
-        },
-        {
-          "text": "from",
-          "start": 57.725,
-          "end": 57.8875
-        },
-        {
-          "text": "a",
-          "start": 57.9,
-          "end": 57.9625
-        },
-        {
-          "text": "false",
-          "start": 57.975,
-          "end": 58.25
-        },
-        {
-          "text": "alarm",
-          "start": 58.275,
-          "end": 58.7125
-        },
-        {
-          "text": "The",
-          "start": 59.6,
-          "end": 59.7375
-        },
-        {
-          "text": "damaged",
-          "start": 59.7625,
-          "end": 60.1375
-        },
-        {
-          "text": "appearance",
-          "start": 60.1625,
-          "end": 60.6
-        },
-        {
-          "text": "represents",
-          "start": 60.625,
-          "end": 61.1875
-        },
-        {
-          "text": "the",
-          "start": 61.2,
-          "end": 61.3
-        },
-        {
-          "text": "checked",
-          "start": 61.3125,
-          "end": 61.575
-        },
-        {
-          "text": "condition",
-          "start": 61.6,
-          "end": 62.1125
+          "text": "let",
+          "start": 30.5375,
+          "end": 30.6875
         },
         {
           "text": "it",
-          "start": 62.4,
-          "end": 62.475
+          "start": 30.7125,
+          "end": 30.8
+        },
+        {
+          "text": "pass",
+          "start": 30.825,
+          "end": 31.3125
+        },
+        {
+          "text": "You",
+          "start": 32.2,
+          "end": 32.4125
+        },
+        {
+          "text": "missed",
+          "start": 32.425,
+          "end": 32.7375
+        },
+        {
+          "text": "it",
+          "start": 32.7625,
+          "end": 33.0
+        },
+        {
+          "text": "That",
+          "start": 33.8625,
+          "end": 34.15
         },
         {
           "text": "is",
-          "start": 62.5,
-          "end": 62.625
-        },
-        {
-          "text": "not",
-          "start": 62.65,
-          "end": 62.85
-        },
-        {
-          "text": "copied",
-          "start": 62.875,
-          "end": 63.2625
-        },
-        {
-          "text": "into",
-          "start": 63.2875,
-          "end": 63.4375
-        },
-        {
-          "text": "the",
-          "start": 63.4625,
-          "end": 63.5625
-        },
-        {
-          "text": "model",
-          "start": 63.5875,
-          "end": 63.925
-        },
-        {
-          "text": "as",
-          "start": 63.9375,
-          "end": 64.0625
-        },
-        {
-          "text": "an",
-          "start": 64.0875,
-          "end": 64.175
-        },
-        {
-          "text": "answer",
-          "start": 64.2,
-          "end": 64.65
-        },
-        {
-          "text": "Every",
-          "start": 65.5375,
-          "end": 65.8375
-        },
-        {
-          "text": "destination",
-          "start": 65.8625,
-          "end": 66.5125
-        },
-        {
-          "text": "still",
-          "start": 66.5375,
-          "end": 66.825
-        },
-        {
-          "text": "comes",
-          "start": 66.85,
-          "end": 67.1375
-        },
-        {
-          "text": "from",
-          "start": 67.1625,
-          "end": 67.325
+          "start": 34.1625,
+          "end": 34.2875
         },
         {
           "text": "a",
-          "start": 67.35,
-          "end": 67.4
+          "start": 34.3125,
+          "end": 34.375
         },
         {
-          "text": "real",
-          "start": 67.4125,
-          "end": 67.6875
+          "text": "false",
+          "start": 34.3875,
+          "end": 34.7375
         },
         {
-          "text": "prediction",
-          "start": 67.7,
-          "end": 68.2625
+          "text": "negative",
+          "start": 34.75,
+          "end": 35.3
+        },
+        {
+          "text": "This",
+          "start": 36.1625,
+          "end": 36.3875
+        },
+        {
+          "text": "time",
+          "start": 36.4,
+          "end": 36.625
+        },
+        {
+          "text": "someone",
+          "start": 36.65,
+          "end": 36.9875
+        },
+        {
+          "text": "buys",
+          "start": 37.0125,
+          "end": 37.2875
+        },
+        {
+          "text": "it",
+          "start": 37.3,
+          "end": 37.4
+        },
+        {
+          "text": "takes",
+          "start": 37.6125,
+          "end": 37.8375
+        },
+        {
+          "text": "it",
+          "start": 37.85,
+          "end": 37.925
+        },
+        {
+          "text": "home",
+          "start": 37.95,
+          "end": 38.1625
         },
         {
           "text": "and",
-          "start": 68.2875,
-          "end": 68.4
+          "start": 38.175,
+          "end": 38.275
         },
         {
-          "text": "its",
-          "start": 68.425,
-          "end": 68.575
+          "text": "cuts",
+          "start": 38.3,
+          "end": 38.525
         },
         {
-          "text": "separate",
-          "start": 68.6,
-          "end": 68.975
+          "text": "it",
+          "start": 38.55,
+          "end": 38.6375
         },
         {
-          "text": "reference",
-          "start": 69.0,
-          "end": 69.5375
+          "text": "open",
+          "start": 38.6625,
+          "end": 38.95
+        },
+        {
+          "text": "for",
+          "start": 38.9625,
+          "end": 39.075
+        },
+        {
+          "text": "their",
+          "start": 39.0875,
+          "end": 39.2125
+        },
+        {
+          "text": "children",
+          "start": 39.225,
+          "end": 39.7125
+        },
+        {
+          "text": "Same",
+          "start": 40.6,
+          "end": 40.9625
+        },
+        {
+          "text": "machine",
+          "start": 40.975,
+          "end": 41.4125
+        },
+        {
+          "text": "very",
+          "start": 41.625,
+          "end": 41.9
+        },
+        {
+          "text": "different",
+          "start": 41.925,
+          "end": 42.2875
+        },
+        {
+          "text": "mistake",
+          "start": 42.3125,
+          "end": 42.85
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -935,284 +565,219 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-sana-master.mp3",
-      "start": 70.35249999999999,
-      "end": 90.3425,
-      "text": "Every tested fruit belongs in exactly one cell. All four cells must add to the tested total. The two matching cells add to the correct count used for accuracy. This table is called a confusion matrix: it shows which classes were confused. It does not explain every cause; inspect the data and model as well.",
+      "start": 43.652499999999996,
+      "end": 56.8675,
+      "text": "Put the four baskets together as a table of two rows and two columns, and it has a name: the confusion matrix. It shows what the model confused with what. And all four boxes must add up to every mango we tested.",
       "words": [
         {
-          "text": "Every",
-          "start": 70.4125,
-          "end": 70.7125
+          "text": "Put",
+          "start": 43.7125,
+          "end": 43.9125
         },
         {
-          "text": "tested",
-          "start": 70.7375,
-          "end": 71.1125
-        },
-        {
-          "text": "fruit",
-          "start": 71.1375,
-          "end": 71.3875
-        },
-        {
-          "text": "belongs",
-          "start": 71.4,
-          "end": 71.8125
-        },
-        {
-          "text": "in",
-          "start": 71.825,
-          "end": 71.925
-        },
-        {
-          "text": "exactly",
-          "start": 71.95,
-          "end": 72.4375
-        },
-        {
-          "text": "one",
-          "start": 72.4625,
-          "end": 72.6875
-        },
-        {
-          "text": "cell",
-          "start": 72.7125,
-          "end": 73.1125
-        },
-        {
-          "text": "All",
-          "start": 74.0,
-          "end": 74.2375
+          "text": "the",
+          "start": 43.9375,
+          "end": 44.0375
         },
         {
           "text": "four",
-          "start": 74.2625,
-          "end": 74.5125
+          "start": 44.0625,
+          "end": 44.2875
         },
         {
-          "text": "cells",
-          "start": 74.5375,
-          "end": 74.9
+          "text": "baskets",
+          "start": 44.3125,
+          "end": 44.775
         },
         {
-          "text": "must",
-          "start": 74.925,
-          "end": 75.1875
-        },
-        {
-          "text": "add",
-          "start": 75.2125,
-          "end": 75.425
-        },
-        {
-          "text": "to",
-          "start": 75.4375,
-          "end": 75.5125
-        },
-        {
-          "text": "the",
-          "start": 75.525,
-          "end": 75.65
-        },
-        {
-          "text": "tested",
-          "start": 75.675,
-          "end": 76.05
-        },
-        {
-          "text": "total",
-          "start": 76.075,
-          "end": 76.5125
-        },
-        {
-          "text": "The",
-          "start": 77.3875,
-          "end": 77.525
-        },
-        {
-          "text": "two",
-          "start": 77.55,
-          "end": 77.7125
-        },
-        {
-          "text": "matching",
-          "start": 77.7375,
-          "end": 78.1125
-        },
-        {
-          "text": "cells",
-          "start": 78.1375,
-          "end": 78.5125
-        },
-        {
-          "text": "add",
-          "start": 78.5375,
-          "end": 78.7125
-        },
-        {
-          "text": "to",
-          "start": 78.7375,
-          "end": 78.825
-        },
-        {
-          "text": "the",
-          "start": 78.8375,
-          "end": 78.9375
-        },
-        {
-          "text": "correct",
-          "start": 78.9625,
-          "end": 79.3125
-        },
-        {
-          "text": "count",
-          "start": 79.3375,
-          "end": 79.5875
-        },
-        {
-          "text": "used",
-          "start": 79.6,
-          "end": 79.8375
-        },
-        {
-          "text": "for",
-          "start": 79.8625,
-          "end": 80.025
-        },
-        {
-          "text": "accuracy",
-          "start": 80.05,
-          "end": 80.6875
-        },
-        {
-          "text": "This",
-          "start": 81.575,
-          "end": 81.8
-        },
-        {
-          "text": "table",
-          "start": 81.8125,
-          "end": 82.125
-        },
-        {
-          "text": "is",
-          "start": 82.15,
-          "end": 82.2625
-        },
-        {
-          "text": "called",
-          "start": 82.2875,
-          "end": 82.525
-        },
-        {
-          "text": "a",
-          "start": 82.55,
-          "end": 82.6
-        },
-        {
-          "text": "confusion",
-          "start": 82.625,
-          "end": 83.1625
-        },
-        {
-          "text": "matrix",
-          "start": 83.1875,
-          "end": 83.65
-        },
-        {
-          "text": "it",
-          "start": 83.9,
-          "end": 84.0
-        },
-        {
-          "text": "shows",
-          "start": 84.0125,
-          "end": 84.3
-        },
-        {
-          "text": "which",
-          "start": 84.325,
-          "end": 84.5125
-        },
-        {
-          "text": "classes",
-          "start": 84.525,
-          "end": 84.9625
-        },
-        {
-          "text": "were",
-          "start": 84.975,
-          "end": 85.1125
-        },
-        {
-          "text": "confused",
-          "start": 85.1375,
-          "end": 85.7875
-        },
-        {
-          "text": "It",
-          "start": 86.675,
-          "end": 86.8125
-        },
-        {
-          "text": "does",
-          "start": 86.825,
-          "end": 87.0
-        },
-        {
-          "text": "not",
-          "start": 87.025,
-          "end": 87.2
-        },
-        {
-          "text": "explain",
-          "start": 87.2125,
-          "end": 87.6
-        },
-        {
-          "text": "every",
-          "start": 87.625,
-          "end": 87.8375
-        },
-        {
-          "text": "cause",
-          "start": 87.8625,
-          "end": 88.2375
-        },
-        {
-          "text": "inspect",
-          "start": 88.4125,
-          "end": 88.825
-        },
-        {
-          "text": "the",
-          "start": 88.85,
-          "end": 88.95
-        },
-        {
-          "text": "data",
-          "start": 88.975,
-          "end": 89.275
-        },
-        {
-          "text": "and",
-          "start": 89.2875,
-          "end": 89.4
-        },
-        {
-          "text": "model",
-          "start": 89.425,
-          "end": 89.75
+          "text": "together",
+          "start": 44.8,
+          "end": 45.2375
         },
         {
           "text": "as",
-          "start": 89.775,
-          "end": 89.875
+          "start": 45.25,
+          "end": 45.3625
         },
         {
-          "text": "well",
-          "start": 89.9,
-          "end": 90.2625
+          "text": "a",
+          "start": 45.3875,
+          "end": 45.45
+        },
+        {
+          "text": "table",
+          "start": 45.475,
+          "end": 45.8
+        },
+        {
+          "text": "of",
+          "start": 45.825,
+          "end": 45.9125
+        },
+        {
+          "text": "two",
+          "start": 45.9375,
+          "end": 46.125
+        },
+        {
+          "text": "rows",
+          "start": 46.15,
+          "end": 46.425
+        },
+        {
+          "text": "and",
+          "start": 46.45,
+          "end": 46.525
+        },
+        {
+          "text": "two",
+          "start": 46.55,
+          "end": 46.7
+        },
+        {
+          "text": "columns",
+          "start": 46.725,
+          "end": 47.1625
+        },
+        {
+          "text": "and",
+          "start": 47.325,
+          "end": 47.4375
+        },
+        {
+          "text": "it",
+          "start": 47.4625,
+          "end": 47.5375
+        },
+        {
+          "text": "has",
+          "start": 47.5625,
+          "end": 47.7375
+        },
+        {
+          "text": "a",
+          "start": 47.7625,
+          "end": 47.8125
+        },
+        {
+          "text": "name",
+          "start": 47.8375,
+          "end": 48.1375
+        },
+        {
+          "text": "the",
+          "start": 48.2625,
+          "end": 48.375
+        },
+        {
+          "text": "confusion",
+          "start": 48.4,
+          "end": 48.9375
+        },
+        {
+          "text": "matrix",
+          "start": 48.9625,
+          "end": 49.5
+        },
+        {
+          "text": "It",
+          "start": 50.3875,
+          "end": 50.5625
+        },
+        {
+          "text": "shows",
+          "start": 50.575,
+          "end": 50.9
+        },
+        {
+          "text": "what",
+          "start": 50.925,
+          "end": 51.0875
+        },
+        {
+          "text": "the",
+          "start": 51.1125,
+          "end": 51.2125
+        },
+        {
+          "text": "model",
+          "start": 51.2375,
+          "end": 51.5875
+        },
+        {
+          "text": "confused",
+          "start": 51.6125,
+          "end": 52.1625
+        },
+        {
+          "text": "with",
+          "start": 52.1875,
+          "end": 52.325
+        },
+        {
+          "text": "what",
+          "start": 52.35,
+          "end": 52.725
+        },
+        {
+          "text": "And",
+          "start": 53.6,
+          "end": 53.8
+        },
+        {
+          "text": "all",
+          "start": 53.825,
+          "end": 53.975
+        },
+        {
+          "text": "four",
+          "start": 54.0,
+          "end": 54.275
+        },
+        {
+          "text": "boxes",
+          "start": 54.2875,
+          "end": 54.7125
+        },
+        {
+          "text": "must",
+          "start": 54.725,
+          "end": 54.975
+        },
+        {
+          "text": "add",
+          "start": 55.0,
+          "end": 55.15
+        },
+        {
+          "text": "up",
+          "start": 55.175,
+          "end": 55.2875
+        },
+        {
+          "text": "to",
+          "start": 55.3125,
+          "end": 55.45
+        },
+        {
+          "text": "every",
+          "start": 55.4625,
+          "end": 55.7375
+        },
+        {
+          "text": "mango",
+          "start": 55.7625,
+          "end": 56.1625
+        },
+        {
+          "text": "we",
+          "start": 56.1875,
+          "end": 56.3125
+        },
+        {
+          "text": "tested",
+          "start": 56.3375,
+          "end": 56.7875
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1225,253 +790,228 @@
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
       "start": 0.04000000000000001,
-      "end": 21.3675,
-      "text": "In this lesson, Positive means flagging damage. Negative means not flagging damage. These words do not mean good and bad. They name the decisions being counted. Define the positive condition before using false positive or false negative. If the positive condition changes, those error names refer to different cases.",
+      "end": 15.0675,
+      "text": "No, and to talk about it we need two words. The thing I am searching for is damage. So when I raise the flag, we call that positive. When I let the fruit pass, we call it negative. Positive does not mean good here.",
       "words": [
         {
-          "text": "In",
+          "text": "No",
           "start": 0.1,
-          "end": 0.2875
-        },
-        {
-          "text": "this",
-          "start": 0.3125,
-          "end": 0.4875
-        },
-        {
-          "text": "lesson",
-          "start": 0.5125,
-          "end": 0.8875
-        },
-        {
-          "text": "Positive",
-          "start": 1.075,
-          "end": 1.5625
-        },
-        {
-          "text": "means",
-          "start": 1.5875,
-          "end": 1.825
-        },
-        {
-          "text": "flagging",
-          "start": 1.8375,
-          "end": 2.275
-        },
-        {
-          "text": "damage",
-          "start": 2.2875,
-          "end": 2.8
-        },
-        {
-          "text": "Negative",
-          "start": 3.675,
-          "end": 4.1625
-        },
-        {
-          "text": "means",
-          "start": 4.1875,
-          "end": 4.4375
-        },
-        {
-          "text": "not",
-          "start": 4.4625,
-          "end": 4.6875
-        },
-        {
-          "text": "flagging",
-          "start": 4.7125,
-          "end": 5.15
-        },
-        {
-          "text": "damage",
-          "start": 5.1625,
-          "end": 5.6625
-        },
-        {
-          "text": "These",
-          "start": 6.5375,
-          "end": 6.7875
-        },
-        {
-          "text": "words",
-          "start": 6.8125,
-          "end": 7.1125
-        },
-        {
-          "text": "do",
-          "start": 7.125,
-          "end": 7.2375
-        },
-        {
-          "text": "not",
-          "start": 7.2625,
-          "end": 7.475
-        },
-        {
-          "text": "mean",
-          "start": 7.4875,
-          "end": 7.7
-        },
-        {
-          "text": "good",
-          "start": 7.725,
-          "end": 7.95
+          "end": 0.4375
         },
         {
           "text": "and",
-          "start": 7.975,
-          "end": 8.075
-        },
-        {
-          "text": "bad",
-          "start": 8.1,
-          "end": 8.5
-        },
-        {
-          "text": "They",
-          "start": 9.375,
-          "end": 9.525
-        },
-        {
-          "text": "name",
-          "start": 9.55,
-          "end": 9.7875
-        },
-        {
-          "text": "the",
-          "start": 9.8125,
-          "end": 9.9125
-        },
-        {
-          "text": "decisions",
-          "start": 9.9375,
-          "end": 10.525
-        },
-        {
-          "text": "being",
-          "start": 10.55,
-          "end": 10.85
-        },
-        {
-          "text": "counted",
-          "start": 10.875,
-          "end": 11.35
-        },
-        {
-          "text": "Define",
-          "start": 12.225,
-          "end": 12.625
-        },
-        {
-          "text": "the",
-          "start": 12.65,
-          "end": 12.7625
-        },
-        {
-          "text": "positive",
-          "start": 12.775,
-          "end": 13.2125
-        },
-        {
-          "text": "condition",
-          "start": 13.2375,
-          "end": 13.725
-        },
-        {
-          "text": "before",
-          "start": 13.75,
-          "end": 14.05
-        },
-        {
-          "text": "using",
-          "start": 14.075,
-          "end": 14.375
-        },
-        {
-          "text": "false",
-          "start": 14.4,
-          "end": 14.7
-        },
-        {
-          "text": "positive",
-          "start": 14.7125,
-          "end": 15.225
-        },
-        {
-          "text": "or",
-          "start": 15.25,
-          "end": 15.375
-        },
-        {
-          "text": "false",
-          "start": 15.4,
-          "end": 15.7
-        },
-        {
-          "text": "negative",
-          "start": 15.7125,
-          "end": 16.2125
-        },
-        {
-          "text": "If",
-          "start": 17.1,
-          "end": 17.2625
-        },
-        {
-          "text": "the",
-          "start": 17.275,
-          "end": 17.3875
-        },
-        {
-          "text": "positive",
-          "start": 17.4125,
-          "end": 17.85
-        },
-        {
-          "text": "condition",
-          "start": 17.875,
-          "end": 18.35
-        },
-        {
-          "text": "changes",
-          "start": 18.3625,
-          "end": 18.8375
-        },
-        {
-          "text": "those",
-          "start": 19.05,
-          "end": 19.325
-        },
-        {
-          "text": "error",
-          "start": 19.3375,
-          "end": 19.5625
-        },
-        {
-          "text": "names",
-          "start": 19.575,
-          "end": 19.875
-        },
-        {
-          "text": "refer",
-          "start": 19.8875,
-          "end": 20.25
+          "start": 0.7125,
+          "end": 0.8125
         },
         {
           "text": "to",
-          "start": 20.275,
-          "end": 20.375
+          "start": 0.8375,
+          "end": 0.9125
         },
         {
-          "text": "different",
-          "start": 20.4,
-          "end": 20.75
+          "text": "talk",
+          "start": 0.9375,
+          "end": 1.1875
         },
         {
-          "text": "cases",
-          "start": 20.7625,
-          "end": 21.2875
+          "text": "about",
+          "start": 1.2,
+          "end": 1.475
+        },
+        {
+          "text": "it",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "text": "we",
+          "start": 1.625,
+          "end": 1.725
+        },
+        {
+          "text": "need",
+          "start": 1.7375,
+          "end": 1.95
+        },
+        {
+          "text": "two",
+          "start": 1.9625,
+          "end": 2.125
+        },
+        {
+          "text": "words",
+          "start": 2.15,
+          "end": 2.6125
+        },
+        {
+          "text": "The",
+          "start": 3.475,
+          "end": 3.625
+        },
+        {
+          "text": "thing",
+          "start": 3.65,
+          "end": 3.9
+        },
+        {
+          "text": "I",
+          "start": 3.9125,
+          "end": 3.9875
+        },
+        {
+          "text": "am",
+          "start": 4.0,
+          "end": 4.1125
+        },
+        {
+          "text": "searching",
+          "start": 4.1375,
+          "end": 4.55
+        },
+        {
+          "text": "for",
+          "start": 4.575,
+          "end": 4.7625
+        },
+        {
+          "text": "is",
+          "start": 4.775,
+          "end": 4.9
+        },
+        {
+          "text": "damage",
+          "start": 4.925,
+          "end": 5.45
+        },
+        {
+          "text": "So",
+          "start": 6.3375,
+          "end": 6.55
+        },
+        {
+          "text": "when",
+          "start": 6.575,
+          "end": 6.725
+        },
+        {
+          "text": "I",
+          "start": 6.75,
+          "end": 6.8125
+        },
+        {
+          "text": "raise",
+          "start": 6.8375,
+          "end": 7.0875
+        },
+        {
+          "text": "the",
+          "start": 7.1125,
+          "end": 7.225
+        },
+        {
+          "text": "flag",
+          "start": 7.2375,
+          "end": 7.625
+        },
+        {
+          "text": "we",
+          "start": 7.8125,
+          "end": 7.925
+        },
+        {
+          "text": "call",
+          "start": 7.95,
+          "end": 8.1375
+        },
+        {
+          "text": "that",
+          "start": 8.1625,
+          "end": 8.35
+        },
+        {
+          "text": "positive",
+          "start": 8.375,
+          "end": 9.0
+        },
+        {
+          "text": "When",
+          "start": 9.875,
+          "end": 10.0375
+        },
+        {
+          "text": "I",
+          "start": 10.0625,
+          "end": 10.1125
+        },
+        {
+          "text": "let",
+          "start": 10.1375,
+          "end": 10.3125
+        },
+        {
+          "text": "the",
+          "start": 10.3375,
+          "end": 10.4375
+        },
+        {
+          "text": "fruit",
+          "start": 10.4625,
+          "end": 10.7
+        },
+        {
+          "text": "pass",
+          "start": 10.7125,
+          "end": 11.1
+        },
+        {
+          "text": "we",
+          "start": 11.2875,
+          "end": 11.4125
+        },
+        {
+          "text": "call",
+          "start": 11.4375,
+          "end": 11.6625
+        },
+        {
+          "text": "it",
+          "start": 11.6875,
+          "end": 11.7875
+        },
+        {
+          "text": "negative",
+          "start": 11.8,
+          "end": 12.3
+        },
+        {
+          "text": "Positive",
+          "start": 13.175,
+          "end": 13.7125
+        },
+        {
+          "text": "does",
+          "start": 13.7375,
+          "end": 13.925
+        },
+        {
+          "text": "not",
+          "start": 13.9375,
+          "end": 14.1625
+        },
+        {
+          "text": "mean",
+          "start": 14.175,
+          "end": 14.4125
+        },
+        {
+          "text": "good",
+          "start": 14.4375,
+          "end": 14.6125
+        },
+        {
+          "text": "here",
+          "start": 14.6375,
+          "end": 14.9875
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1483,309 +1023,199 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 22.115000000000002,
-      "end": 45.692499999999995,
-      "text": "Follow a sound fruit into the unnecessary-inspection basket. Robo predicted damage, but the checked condition is sound. This is a false positive, or false alarm. It can cause extra checking of a fruit that did not need it. Read both conditions on the basket. Its position on the screen does not define the mistake; the actual and predicted conditions do.",
+      "start": 15.8025,
+      "end": 30.005,
+      "text": "Watch this one. The mango is fine, but I flagged it. I raised the alarm for nothing. This is a false positive, or simply a false alarm. The cost is wasted time and a good mango pulled aside.",
       "words": [
         {
-          "text": "Follow",
-          "start": 22.175,
-          "end": 22.5625
+          "text": "Watch",
+          "start": 15.8625,
+          "end": 16.2625
         },
         {
-          "text": "a",
-          "start": 22.5875,
-          "end": 22.65
+          "text": "this",
+          "start": 16.275,
+          "end": 16.4625
         },
         {
-          "text": "sound",
-          "start": 22.675,
-          "end": 23.0125
+          "text": "one",
+          "start": 16.4875,
+          "end": 16.8375
         },
         {
-          "text": "fruit",
-          "start": 23.0375,
-          "end": 23.325
+          "text": "The",
+          "start": 17.7125,
+          "end": 17.8375
         },
         {
-          "text": "into",
-          "start": 23.35,
-          "end": 23.525
+          "text": "mango",
+          "start": 17.85,
+          "end": 18.2375
         },
         {
-          "text": "the",
-          "start": 23.55,
-          "end": 23.6625
+          "text": "is",
+          "start": 18.2625,
+          "end": 18.375
         },
         {
-          "text": "unnecessary-inspection",
-          "start": 23.6875,
-          "end": 24.975
-        },
-        {
-          "text": "basket",
-          "start": 25.0,
-          "end": 25.5
-        },
-        {
-          "text": "Robo",
-          "start": 26.3875,
-          "end": 26.825
-        },
-        {
-          "text": "predicted",
-          "start": 26.85,
-          "end": 27.3375
-        },
-        {
-          "text": "damage",
-          "start": 27.3625,
-          "end": 27.775
+          "text": "fine",
+          "start": 18.4,
+          "end": 18.7375
         },
         {
           "text": "but",
-          "start": 27.975,
-          "end": 28.125
+          "start": 18.9625,
+          "end": 19.1
         },
         {
-          "text": "the",
-          "start": 28.15,
-          "end": 28.25
+          "text": "I",
+          "start": 19.125,
+          "end": 19.1875
         },
         {
-          "text": "checked",
-          "start": 28.2625,
-          "end": 28.55
-        },
-        {
-          "text": "condition",
-          "start": 28.575,
-          "end": 29.05
-        },
-        {
-          "text": "is",
-          "start": 29.075,
-          "end": 29.1875
-        },
-        {
-          "text": "sound",
-          "start": 29.2125,
-          "end": 29.6875
-        },
-        {
-          "text": "This",
-          "start": 30.55,
-          "end": 30.8
-        },
-        {
-          "text": "is",
-          "start": 30.825,
-          "end": 30.9375
-        },
-        {
-          "text": "a",
-          "start": 30.9625,
-          "end": 31.025
-        },
-        {
-          "text": "false",
-          "start": 31.0375,
-          "end": 31.3125
-        },
-        {
-          "text": "positive",
-          "start": 31.3375,
-          "end": 31.8875
-        },
-        {
-          "text": "or",
-          "start": 32.1125,
-          "end": 32.2375
-        },
-        {
-          "text": "false",
-          "start": 32.25,
-          "end": 32.5625
-        },
-        {
-          "text": "alarm",
-          "start": 32.5875,
-          "end": 33.0875
-        },
-        {
-          "text": "It",
-          "start": 33.975,
-          "end": 34.15
-        },
-        {
-          "text": "can",
-          "start": 34.175,
-          "end": 34.3375
-        },
-        {
-          "text": "cause",
-          "start": 34.3625,
-          "end": 34.6875
-        },
-        {
-          "text": "extra",
-          "start": 34.7125,
-          "end": 35.05
-        },
-        {
-          "text": "checking",
-          "start": 35.0625,
-          "end": 35.4625
-        },
-        {
-          "text": "of",
-          "start": 35.4875,
-          "end": 35.55
-        },
-        {
-          "text": "a",
-          "start": 35.5625,
-          "end": 35.625
-        },
-        {
-          "text": "fruit",
-          "start": 35.6375,
-          "end": 35.925
-        },
-        {
-          "text": "that",
-          "start": 35.95,
-          "end": 36.075
-        },
-        {
-          "text": "did",
-          "start": 36.1,
-          "end": 36.25
-        },
-        {
-          "text": "not",
-          "start": 36.275,
-          "end": 36.5
-        },
-        {
-          "text": "need",
-          "start": 36.5125,
-          "end": 36.7125
+          "text": "flagged",
+          "start": 19.2,
+          "end": 19.55
         },
         {
           "text": "it",
-          "start": 36.725,
-          "end": 36.9125
+          "start": 19.5625,
+          "end": 19.75
         },
         {
-          "text": "Read",
-          "start": 37.7875,
-          "end": 38.1
+          "text": "I",
+          "start": 20.625,
+          "end": 20.7875
         },
         {
-          "text": "both",
-          "start": 38.125,
-          "end": 38.3625
-        },
-        {
-          "text": "conditions",
-          "start": 38.375,
-          "end": 38.95
-        },
-        {
-          "text": "on",
-          "start": 38.975,
-          "end": 39.075
+          "text": "raised",
+          "start": 20.8125,
+          "end": 21.175
         },
         {
           "text": "the",
-          "start": 39.1,
-          "end": 39.2
+          "start": 21.2,
+          "end": 21.2875
         },
         {
-          "text": "basket",
-          "start": 39.2125,
-          "end": 39.775
+          "text": "alarm",
+          "start": 21.3125,
+          "end": 21.6875
         },
         {
-          "text": "Its",
-          "start": 40.6375,
-          "end": 40.8125
+          "text": "for",
+          "start": 21.7125,
+          "end": 21.8625
         },
         {
-          "text": "position",
-          "start": 40.825,
-          "end": 41.3
+          "text": "nothing",
+          "start": 21.8875,
+          "end": 22.3
         },
         {
-          "text": "on",
-          "start": 41.325,
-          "end": 41.4375
+          "text": "This",
+          "start": 23.1875,
+          "end": 23.4
         },
         {
-          "text": "the",
-          "start": 41.4625,
-          "end": 41.5625
+          "text": "is",
+          "start": 23.425,
+          "end": 23.5375
         },
         {
-          "text": "screen",
-          "start": 41.575,
-          "end": 41.8875
+          "text": "a",
+          "start": 23.5625,
+          "end": 23.625
         },
         {
-          "text": "does",
-          "start": 41.9125,
-          "end": 42.0875
+          "text": "false",
+          "start": 23.6375,
+          "end": 23.9125
         },
         {
-          "text": "not",
-          "start": 42.1,
-          "end": 42.275
+          "text": "positive",
+          "start": 23.925,
+          "end": 24.4375
         },
         {
-          "text": "define",
-          "start": 42.2875,
-          "end": 42.65
+          "text": "or",
+          "start": 24.7,
+          "end": 24.825
         },
         {
-          "text": "the",
-          "start": 42.675,
-          "end": 42.75
+          "text": "simply",
+          "start": 24.85,
+          "end": 25.225
         },
         {
-          "text": "mistake",
-          "start": 42.7625,
-          "end": 43.2625
+          "text": "a",
+          "start": 25.25,
+          "end": 25.3125
         },
         {
-          "text": "the",
-          "start": 43.525,
-          "end": 43.6375
+          "text": "false",
+          "start": 25.325,
+          "end": 25.625
         },
         {
-          "text": "actual",
-          "start": 43.6625,
-          "end": 44.1
+          "text": "alarm",
+          "start": 25.65,
+          "end": 26.125
+        },
+        {
+          "text": "The",
+          "start": 27.0125,
+          "end": 27.15
+        },
+        {
+          "text": "cost",
+          "start": 27.175,
+          "end": 27.4875
+        },
+        {
+          "text": "is",
+          "start": 27.5125,
+          "end": 27.625
+        },
+        {
+          "text": "wasted",
+          "start": 27.65,
+          "end": 28.05
+        },
+        {
+          "text": "time",
+          "start": 28.075,
+          "end": 28.375
         },
         {
           "text": "and",
-          "start": 44.125,
-          "end": 44.2125
+          "start": 28.4,
+          "end": 28.5
         },
         {
-          "text": "predicted",
-          "start": 44.2375,
-          "end": 44.75
+          "text": "a",
+          "start": 28.525,
+          "end": 28.5875
         },
         {
-          "text": "conditions",
-          "start": 44.7625,
-          "end": 45.3125
+          "text": "good",
+          "start": 28.6,
+          "end": 28.7875
         },
         {
-          "text": "do",
-          "start": 45.3375,
-          "end": 45.6125
+          "text": "mango",
+          "start": 28.8125,
+          "end": 29.15
+        },
+        {
+          "text": "pulled",
+          "start": 29.1625,
+          "end": 29.4125
+        },
+        {
+          "text": "aside",
+          "start": 29.4375,
+          "end": 29.925
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -1797,249 +1227,214 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 46.427499999999995,
-      "end": 66.0175,
-      "text": "Move the decision control and recompute all predictions. Inspect both mistake counts. A setting may reduce one error while increasing the other. Do not assume one value is best everywhere. The useful trade-off depends on the task, the consequences of each mistake and results from a fair evaluation.",
+      "start": 30.740000000000002,
+      "end": 44.555,
+      "text": "You can make me stricter or more relaxed. Make me strict and I catch more bad mangoes, but I raise more false alarms. Make me relaxed and the alarms go quiet, but more bad ones slip through. You have to choose.",
       "words": [
         {
-          "text": "Move",
-          "start": 46.4875,
-          "end": 46.7625
+          "text": "You",
+          "start": 30.8,
+          "end": 30.9875
         },
         {
-          "text": "the",
-          "start": 46.7875,
-          "end": 46.8875
+          "text": "can",
+          "start": 31.0125,
+          "end": 31.1625
         },
         {
-          "text": "decision",
-          "start": 46.9125,
-          "end": 47.4
+          "text": "make",
+          "start": 31.1875,
+          "end": 31.375
         },
         {
-          "text": "control",
-          "start": 47.425,
-          "end": 47.9875
+          "text": "me",
+          "start": 31.3875,
+          "end": 31.5125
         },
         {
-          "text": "and",
-          "start": 48.0,
-          "end": 48.1125
+          "text": "stricter",
+          "start": 31.5375,
+          "end": 32.075
         },
         {
-          "text": "recompute",
-          "start": 48.1375,
-          "end": 48.7
+          "text": "or",
+          "start": 32.1,
+          "end": 32.225
         },
         {
-          "text": "all",
-          "start": 48.725,
-          "end": 48.925
+          "text": "more",
+          "start": 32.2375,
+          "end": 32.4375
         },
         {
-          "text": "predictions",
-          "start": 48.95,
-          "end": 49.6625
+          "text": "relaxed",
+          "start": 32.45,
+          "end": 33.1
         },
         {
-          "text": "Inspect",
-          "start": 50.55,
-          "end": 51.075
+          "text": "Make",
+          "start": 33.975,
+          "end": 34.1875
         },
         {
-          "text": "both",
-          "start": 51.1,
-          "end": 51.3625
+          "text": "me",
+          "start": 34.2,
+          "end": 34.3125
         },
         {
-          "text": "mistake",
-          "start": 51.3875,
-          "end": 51.8
-        },
-        {
-          "text": "counts",
-          "start": 51.825,
-          "end": 52.325
-        },
-        {
-          "text": "A",
-          "start": 53.1875,
-          "end": 53.3125
-        },
-        {
-          "text": "setting",
-          "start": 53.3375,
-          "end": 53.6875
-        },
-        {
-          "text": "may",
-          "start": 53.7,
-          "end": 53.8375
-        },
-        {
-          "text": "reduce",
-          "start": 53.8625,
-          "end": 54.25
-        },
-        {
-          "text": "one",
-          "start": 54.275,
-          "end": 54.4875
-        },
-        {
-          "text": "error",
-          "start": 54.5125,
-          "end": 54.8125
-        },
-        {
-          "text": "while",
-          "start": 54.8375,
-          "end": 55.0125
-        },
-        {
-          "text": "increasing",
-          "start": 55.025,
-          "end": 55.5125
-        },
-        {
-          "text": "the",
-          "start": 55.5375,
-          "end": 55.65
-        },
-        {
-          "text": "other",
-          "start": 55.6625,
-          "end": 56.0125
-        },
-        {
-          "text": "Do",
-          "start": 56.875,
-          "end": 57.025
-        },
-        {
-          "text": "not",
-          "start": 57.0375,
-          "end": 57.225
-        },
-        {
-          "text": "assume",
-          "start": 57.25,
-          "end": 57.575
-        },
-        {
-          "text": "one",
-          "start": 57.6,
-          "end": 57.8
-        },
-        {
-          "text": "value",
-          "start": 57.825,
-          "end": 58.2125
-        },
-        {
-          "text": "is",
-          "start": 58.225,
-          "end": 58.3625
-        },
-        {
-          "text": "best",
-          "start": 58.3875,
-          "end": 58.6625
-        },
-        {
-          "text": "everywhere",
-          "start": 58.6875,
-          "end": 59.2375
-        },
-        {
-          "text": "The",
-          "start": 60.125,
-          "end": 60.2375
-        },
-        {
-          "text": "useful",
-          "start": 60.2625,
-          "end": 60.6125
-        },
-        {
-          "text": "trade-off",
-          "start": 60.6375,
-          "end": 61.075
-        },
-        {
-          "text": "depends",
-          "start": 61.1,
-          "end": 61.4875
-        },
-        {
-          "text": "on",
-          "start": 61.5125,
-          "end": 61.6
-        },
-        {
-          "text": "the",
-          "start": 61.625,
-          "end": 61.7125
-        },
-        {
-          "text": "task",
-          "start": 61.7375,
-          "end": 62.1375
-        },
-        {
-          "text": "the",
-          "start": 62.3125,
-          "end": 62.425
-        },
-        {
-          "text": "consequences",
-          "start": 62.45,
-          "end": 63.2125
-        },
-        {
-          "text": "of",
-          "start": 63.2375,
-          "end": 63.3375
-        },
-        {
-          "text": "each",
-          "start": 63.3625,
-          "end": 63.525
-        },
-        {
-          "text": "mistake",
-          "start": 63.5375,
-          "end": 63.9875
+          "text": "strict",
+          "start": 34.3375,
+          "end": 34.6875
         },
         {
           "text": "and",
-          "start": 64.0,
-          "end": 64.1
+          "start": 34.7125,
+          "end": 34.7875
         },
         {
-          "text": "results",
-          "start": 64.125,
-          "end": 64.575
+          "text": "I",
+          "start": 34.8125,
+          "end": 34.875
         },
         {
-          "text": "from",
-          "start": 64.6,
-          "end": 64.7625
+          "text": "catch",
+          "start": 34.9,
+          "end": 35.125
         },
         {
-          "text": "a",
-          "start": 64.775,
-          "end": 64.8375
+          "text": "more",
+          "start": 35.15,
+          "end": 35.3375
         },
         {
-          "text": "fair",
-          "start": 64.8625,
-          "end": 65.1125
+          "text": "bad",
+          "start": 35.35,
+          "end": 35.5875
         },
         {
-          "text": "evaluation",
-          "start": 65.1375,
-          "end": 65.9375
+          "text": "mangoes",
+          "start": 35.6125,
+          "end": 36.1125
+        },
+        {
+          "text": "but",
+          "start": 36.3375,
+          "end": 36.475
+        },
+        {
+          "text": "I",
+          "start": 36.5,
+          "end": 36.5625
+        },
+        {
+          "text": "raise",
+          "start": 36.5875,
+          "end": 36.8125
+        },
+        {
+          "text": "more",
+          "start": 36.8375,
+          "end": 37.025
+        },
+        {
+          "text": "false",
+          "start": 37.0375,
+          "end": 37.2875
+        },
+        {
+          "text": "alarms",
+          "start": 37.3125,
+          "end": 37.85
+        },
+        {
+          "text": "Make",
+          "start": 38.7125,
+          "end": 38.975
+        },
+        {
+          "text": "me",
+          "start": 38.9875,
+          "end": 39.1125
+        },
+        {
+          "text": "relaxed",
+          "start": 39.1375,
+          "end": 39.6375
+        },
+        {
+          "text": "and",
+          "start": 39.6625,
+          "end": 39.7375
+        },
+        {
+          "text": "the",
+          "start": 39.7625,
+          "end": 39.85
+        },
+        {
+          "text": "alarms",
+          "start": 39.875,
+          "end": 40.2875
+        },
+        {
+          "text": "go",
+          "start": 40.3,
+          "end": 40.425
+        },
+        {
+          "text": "quiet",
+          "start": 40.4375,
+          "end": 40.7875
+        },
+        {
+          "text": "but",
+          "start": 41.0125,
+          "end": 41.175
+        },
+        {
+          "text": "more",
+          "start": 41.2,
+          "end": 41.3875
+        },
+        {
+          "text": "bad",
+          "start": 41.4,
+          "end": 41.625
+        },
+        {
+          "text": "ones",
+          "start": 41.65,
+          "end": 41.875
+        },
+        {
+          "text": "slip",
+          "start": 41.9,
+          "end": 42.1375
+        },
+        {
+          "text": "through",
+          "start": 42.15,
+          "end": 42.5
+        },
+        {
+          "text": "You",
+          "start": 43.375,
+          "end": 43.5625
+        },
+        {
+          "text": "have",
+          "start": 43.575,
+          "end": 43.7625
+        },
+        {
+          "text": "to",
+          "start": 43.7875,
+          "end": 43.8875
+        },
+        {
+          "text": "choose",
+          "start": 43.9,
+          "end": 44.475
         }
       ],
       "voice": "en-US-GuyNeural",
@@ -2051,274 +1446,204 @@
       "language": "en",
       "profile": "uniform-v1",
       "path": "en/uniform-robo-master.mp3",
-      "start": 66.765,
-      "end": 87.63,
-      "text": "Use the practical quiz to place inspection cards and explain which mistake matters in a stated situation. Compare both classes, not accuracy alone. Lesson 4.3 introduces a different problem: a model may follow training details too closely or be too limited to capture a useful pattern. Separate data helps us notice both problems.",
+      "start": 45.302499999999995,
+      "end": 59.254999999999995,
+      "text": "So remember: do not just ask how many mistakes. Ask which mistakes. False alarm, or a miss? Next lesson has a funny problem: a student who memorised the book, and a student who did not read it at all.",
       "words": [
         {
-          "text": "Use",
-          "start": 66.825,
-          "end": 67.125
+          "text": "So",
+          "start": 45.3625,
+          "end": 45.6
         },
         {
-          "text": "the",
-          "start": 67.15,
-          "end": 67.275
+          "text": "remember",
+          "start": 45.6125,
+          "end": 46.075
         },
         {
-          "text": "practical",
-          "start": 67.3,
-          "end": 67.8375
-        },
-        {
-          "text": "quiz",
-          "start": 67.8625,
-          "end": 68.15
-        },
-        {
-          "text": "to",
-          "start": 68.175,
-          "end": 68.275
-        },
-        {
-          "text": "place",
-          "start": 68.2875,
-          "end": 68.5375
-        },
-        {
-          "text": "inspection",
-          "start": 68.55,
-          "end": 69.1125
-        },
-        {
-          "text": "cards",
-          "start": 69.1375,
-          "end": 69.45
-        },
-        {
-          "text": "and",
-          "start": 69.475,
-          "end": 69.575
-        },
-        {
-          "text": "explain",
-          "start": 69.6,
-          "end": 70.0375
-        },
-        {
-          "text": "which",
-          "start": 70.0625,
-          "end": 70.2375
-        },
-        {
-          "text": "mistake",
-          "start": 70.2625,
-          "end": 70.675
-        },
-        {
-          "text": "matters",
-          "start": 70.6875,
-          "end": 71.075
-        },
-        {
-          "text": "in",
-          "start": 71.1,
-          "end": 71.2
-        },
-        {
-          "text": "a",
-          "start": 71.2125,
-          "end": 71.2625
-        },
-        {
-          "text": "stated",
-          "start": 71.275,
-          "end": 71.6125
-        },
-        {
-          "text": "situation",
-          "start": 71.625,
-          "end": 72.3125
-        },
-        {
-          "text": "Compare",
-          "start": 73.2,
-          "end": 73.6
-        },
-        {
-          "text": "both",
-          "start": 73.625,
-          "end": 73.85
-        },
-        {
-          "text": "classes",
-          "start": 73.8625,
-          "end": 74.3375
+          "text": "do",
+          "start": 46.2875,
+          "end": 46.4
         },
         {
           "text": "not",
-          "start": 74.4625,
-          "end": 74.7125
+          "start": 46.4125,
+          "end": 46.6
         },
         {
-          "text": "accuracy",
-          "start": 74.725,
-          "end": 75.2875
+          "text": "just",
+          "start": 46.6125,
+          "end": 46.8625
         },
         {
-          "text": "alone",
-          "start": 75.3125,
-          "end": 75.7625
+          "text": "ask",
+          "start": 46.8875,
+          "end": 47.1125
         },
         {
-          "text": "Lesson",
-          "start": 76.6375,
-          "end": 77.0
+          "text": "how",
+          "start": 47.1375,
+          "end": 47.275
         },
         {
-          "text": "4.3",
-          "start": 77.025,
-          "end": 77.7375
+          "text": "many",
+          "start": 47.2875,
+          "end": 47.5
         },
         {
-          "text": "introduces",
-          "start": 77.7625,
-          "end": 78.2875
+          "text": "mistakes",
+          "start": 47.525,
+          "end": 48.15
         },
         {
-          "text": "a",
-          "start": 78.3125,
-          "end": 78.375
+          "text": "Ask",
+          "start": 49.025,
+          "end": 49.375
         },
         {
-          "text": "different",
-          "start": 78.3875,
-          "end": 78.7125
+          "text": "which",
+          "start": 49.3875,
+          "end": 49.5875
         },
         {
-          "text": "problem",
-          "start": 78.725,
-          "end": 79.1125
+          "text": "mistakes",
+          "start": 49.6,
+          "end": 50.2625
         },
         {
-          "text": "a",
-          "start": 79.425,
-          "end": 79.4875
+          "text": "False",
+          "start": 51.125,
+          "end": 51.475
         },
         {
-          "text": "model",
-          "start": 79.5,
-          "end": 79.7875
-        },
-        {
-          "text": "may",
-          "start": 79.8125,
-          "end": 79.925
-        },
-        {
-          "text": "follow",
-          "start": 79.95,
-          "end": 80.2375
-        },
-        {
-          "text": "training",
-          "start": 80.25,
-          "end": 80.65
-        },
-        {
-          "text": "details",
-          "start": 80.6625,
-          "end": 81.1375
-        },
-        {
-          "text": "too",
-          "start": 81.1625,
-          "end": 81.3125
-        },
-        {
-          "text": "closely",
-          "start": 81.325,
-          "end": 81.75
+          "text": "alarm",
+          "start": 51.5,
+          "end": 51.875
         },
         {
           "text": "or",
-          "start": 81.7625,
-          "end": 81.875
-        },
-        {
-          "text": "be",
-          "start": 81.8875,
-          "end": 82.0
-        },
-        {
-          "text": "too",
-          "start": 82.025,
-          "end": 82.2125
-        },
-        {
-          "text": "limited",
-          "start": 82.2375,
-          "end": 82.625
-        },
-        {
-          "text": "to",
-          "start": 82.65,
-          "end": 82.75
-        },
-        {
-          "text": "capture",
-          "start": 82.775,
-          "end": 83.1875
+          "start": 52.075,
+          "end": 52.2
         },
         {
           "text": "a",
-          "start": 83.2125,
-          "end": 83.2375
+          "start": 52.225,
+          "end": 52.275
         },
         {
-          "text": "useful",
-          "start": 83.2625,
-          "end": 83.6375
+          "text": "miss",
+          "start": 52.2875,
+          "end": 52.7375
         },
         {
-          "text": "pattern",
-          "start": 83.6625,
-          "end": 84.0875
+          "text": "Next",
+          "start": 53.6,
+          "end": 53.9375
         },
         {
-          "text": "Separate",
-          "start": 84.9625,
-          "end": 85.475
+          "text": "lesson",
+          "start": 53.9625,
+          "end": 54.275
         },
         {
-          "text": "data",
-          "start": 85.5,
-          "end": 85.8
+          "text": "has",
+          "start": 54.3,
+          "end": 54.475
         },
         {
-          "text": "helps",
-          "start": 85.825,
-          "end": 86.1
+          "text": "a",
+          "start": 54.5,
+          "end": 54.5625
         },
         {
-          "text": "us",
-          "start": 86.125,
-          "end": 86.25
+          "text": "funny",
+          "start": 54.5875,
+          "end": 54.85
         },
         {
-          "text": "notice",
-          "start": 86.275,
-          "end": 86.6375
+          "text": "problem",
+          "start": 54.875,
+          "end": 55.2625
         },
         {
-          "text": "both",
-          "start": 86.65,
-          "end": 86.925
+          "text": "a",
+          "start": 55.55,
+          "end": 55.6125
         },
         {
-          "text": "problems",
-          "start": 86.9375,
-          "end": 87.55
+          "text": "student",
+          "start": 55.6375,
+          "end": 56.0
+        },
+        {
+          "text": "who",
+          "start": 56.025,
+          "end": 56.1125
+        },
+        {
+          "text": "memorised",
+          "start": 56.125,
+          "end": 56.65
+        },
+        {
+          "text": "the",
+          "start": 56.675,
+          "end": 56.7625
+        },
+        {
+          "text": "book",
+          "start": 56.7875,
+          "end": 57.075
+        },
+        {
+          "text": "and",
+          "start": 57.3,
+          "end": 57.3875
+        },
+        {
+          "text": "a",
+          "start": 57.4125,
+          "end": 57.4625
+        },
+        {
+          "text": "student",
+          "start": 57.4875,
+          "end": 57.85
+        },
+        {
+          "text": "who",
+          "start": 57.875,
+          "end": 57.975
+        },
+        {
+          "text": "did",
+          "start": 57.9875,
+          "end": 58.15
+        },
+        {
+          "text": "not",
+          "start": 58.175,
+          "end": 58.4
+        },
+        {
+          "text": "read",
+          "start": 58.4125,
+          "end": 58.575
+        },
+        {
+          "text": "it",
+          "start": 58.6,
+          "end": 58.6875
+        },
+        {
+          "text": "at",
+          "start": 58.7125,
+          "end": 58.8
+        },
+        {
+          "text": "all",
+          "start": 58.825,
+          "end": 59.175
         }
       ],
       "voice": "en-US-GuyNeural",
