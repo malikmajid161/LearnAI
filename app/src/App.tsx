@@ -12,6 +12,8 @@ import strings from "./shell-strings.json";
 import { useEffect, useState } from "react";
 import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
 import { ModelLab } from "./features/guided-learning/ModelLab";
+import { TrainingLab } from "./features/training-lab/TrainingLab";
+import { ToolsGuide } from "./features/tools-guide/ToolsGuide";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "../../chapters/ch02_data_the_fuel_of_ai/ui/ChapterTwo";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
@@ -30,6 +32,8 @@ import {
   savePreviewResults,
 } from "../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
 import { readPage, pageHash, type Page } from "./navigation";
+import { chapterBlocker, watchChapterPasses } from "./features/access/chapter-access";
+import { ChapterLocked } from "./features/access/ChapterLocked";
 export function App() {
   const { language: interfaceLanguage } = useInterfaceLanguage();
   const [routeHash, setRouteHash] = useState(window.location.hash);
@@ -44,6 +48,7 @@ export function App() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
+  useEffect(watchChapterPasses, []);
   const navigate = (next: Page) => {
     if (window.location.hash !== pageHash(next))
       window.location.hash = pageHash(next);
@@ -56,6 +61,9 @@ export function App() {
     });
   };
   const lang = interfaceLanguage;
+  const gatedChapter = Number(routeHash.match(/^#\/(?:chapter\/(\d+)(?:\/|$)|lesson\/(\d+)\.)/)?.slice(1).find(Boolean) ?? 0);
+  const blocker = gatedChapter ? chapterBlocker(gatedChapter) : null;
+  if (blocker !== null) return <ChapterLocked chapter={gatedChapter} blocker={blocker} />;
   const extraActivityMatch = routeHash.match(/^#\/lesson\/([1-4]\.[0-3])\/activity\/([a-z0-9-]+)$/);
   if (extraActivityMatch) {
     const activity = practiceActivities.find(item => item.id === extraActivityMatch[2] && item.lesson === extraActivityMatch[1]);
@@ -75,6 +83,8 @@ export function App() {
   if (page === "lesson-three") return <LessonThree key={routeHash} mode={routeHash.endsWith("/activity") ? "activity" : /\/(quiz|practice)$/.test(routeHash) ? "quiz" : "learning"}/>;
   if (page === "lesson-practice") return <LessonPractice onBack={() => navigate("lesson")} onContinue={() => navigate("lesson-two")} onOutcomes={(events) => window.dispatchEvent(new CustomEvent("learnai:quiz-outcomes", { detail: events }))} />;
   if (page === "model-lab") return <ModelLab />;
+  if (page === "training-lab") return <TrainingLab />;
+  if (page === "tools-guide") return <ToolsGuide />;
   if (page === "lesson") return <UniformLessonStory lesson="1.1" />;
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;

@@ -1,0 +1,31 @@
+.tools-guide-list {
+  display: grid;
+  gap: 12px;
+  margin-block: 20px 28px;
+}
+.tools-guide-list details {
+  padding: 14px 18px;
+  border: 1px solid var(--course-line);
+  border-radius: 12px;
+  background: var(--course-surface);
+}
+.tools-guide-list summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tools-guide-list h3 {
+  margin-block: 16px 6px;
+  font-size: 1rem;
+}
+.tools-guide-question {
+  display: grid;
+  gap: 10px;
+}
+.tools-guide-question select {
+  min-height: 44px;
+  max-width: 100%;
+}

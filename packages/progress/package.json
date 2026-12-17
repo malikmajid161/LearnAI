@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "exports": {
-    "./guidance": "./src/guidance.ts"
+    "./guidance": "./src/guidance.ts",
+    "./unlocks": "./src/unlocks.ts"
   }
 }

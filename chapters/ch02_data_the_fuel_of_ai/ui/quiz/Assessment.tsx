@@ -36,7 +36,6 @@ export function Assessment({
     [result, setResult] = useState<Attempt | null>(null),
     [error, setError] = useState("");
   const number = history.length + 1,
-    completion = scope === "chapter" && number >= 4,
     selected = selectTasks(scope, number),
     began = useRef(restored?.began ?? Date.now()),
     submitted = useRef(false),
@@ -91,8 +90,8 @@ export function Assessment({
           limit,
           Math.round((Date.now() - began.current) / 1000),
         ),
-        awarded: completion && ready ? Math.max(0.7, score.raw) : score.raw,
-        completion: completion && ready,
+        awarded: score.raw,
+        completion: false,
         answers,
       };
     if (!recordAttempt(a)) setError(ui("storageError", lang));
@@ -111,10 +110,10 @@ export function Assessment({
         limit - Math.floor((Date.now() - began.current) / 1000),
       );
       setRemaining(left);
-      if (left === 0 && !completion) finishRef.current(true);
+      if (left === 0) finishRef.current(true);
     }, 500);
     return () => window.clearInterval(timer);
-  }, [started, result, completion]);
+  }, [started, result]);
   function start() {
     submitted.current = false;
     id.current = crypto.randomUUID();
@@ -226,7 +225,6 @@ export function Assessment({
           {ui("attempt", lang)} {number}
           {scope === "chapter" && number <= 3 ? " / 3" : ""}
         </p>
-        {completion && <p className="c2-insight">{ui("fourth", lang)}</p>}
         <button className="primary" onClick={start}>
           {ui("start", lang)} →
         </button>
