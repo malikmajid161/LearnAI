@@ -54,9 +54,9 @@ export function MyMarks() {
     number: index + 1,
     title: chapterTitles[index][lang],
     mark: readMark(index + 1, session),
-    weak: lessons.flatMap((id) => {
+    lessonScores: lessons.flatMap((id) => {
       const score = courseProgressScore("practice." + id, session);
-      return score !== undefined && score < passMark ? [{ id, score }] : [];
+      return score !== undefined ? [{ id, score }] : [];
     }),
   }));
   return (
@@ -66,11 +66,14 @@ export function MyMarks() {
         <CourseBack href="#/home" />
         <h1>{t("My marks", "میرے نمبر")}</h1>
         <p>{t(
-          `Your best score in every chapter quiz. You need ${percent(passMark)} to pass.`,
-          `ہر باب کے کوئز میں آپ کا سب سے اچھا نتیجہ۔ پاس ہونے کے لیے ${percent(passMark)} چاہئیں۔`,
+          `Your best score in every chapter quiz, and your last score in every lesson quiz. You need ${percent(passMark)} to pass.`,
+          `ہر باب کے کوئز میں آپ کا سب سے اچھا نتیجہ، اور ہر سبق کے کوئز کا آخری نتیجہ۔ پاس ہونے کے لیے ${percent(passMark)} چاہئیں۔`,
         )}</p>
         <div className="model-lab-results">
-          {chapters.map(({ number, title, mark, weak }) => (
+          {chapters.map(({ number, title, mark, lessonScores }) => {
+            const weak = lessonScores.filter(({ score }) => score < passMark);
+            const good = lessonScores.filter(({ score }) => score >= passMark);
+            return (
             <article key={number} data-chapter={number}>
               <small>{strings.chapter[lang]} <bdi>{String(number).padStart(2, "0")}</bdi></small>
               <h2>{title}</h2>
@@ -95,6 +98,14 @@ export function MyMarks() {
                   </table>
                 </details>
               )}
+              {good.length > 0 && (
+                <>
+                  <h3>{t("Lesson quizzes", "سبق کے کوئز")}</h3>
+                  <ul>{good.map(({ id, score }) => (
+                    <li key={id}><a href={`#/lesson/${id}/quiz`}>{t("Lesson", "سبق")} <bdi>{id}</bdi></a> · <bdi>{percent(score)}</bdi></li>
+                  ))}</ul>
+                </>
+              )}
               {weak.length > 0 && (
                 <>
                   <h3>{t("Practise these again", "یہ دوبارہ پڑھیں")}</h3>
@@ -105,7 +116,8 @@ export function MyMarks() {
               )}
               <p><a className="my-marks-action" href={`#/chapter/${number}/quiz`}>{mark.status === "not-tried" ? t("Take the quiz", "کوئز دیں") : t("Take the quiz again", "کوئز دوبارہ دیں")}</a></p>
             </article>
-          ))}
+            );
+          })}
         </div>
       </main>
     </div>

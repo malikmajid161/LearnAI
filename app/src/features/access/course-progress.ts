@@ -21,6 +21,17 @@ function entryPrefix(session: AccessSession | null) {
   ) + ".";
 }
 
+const quizResultPrefix = "learnai.mixed-quiz.result.v1.";
+function quizResultOwner(session: AccessSession | null) {
+  return quizResultPrefix + JSON.stringify(
+    session ? [session.classId, session.role, session.id] : ["preview"],
+  ) + ".";
+}
+/** Where one student's last submitted lesson quiz is kept for review. */
+export function quizResultKey(session: AccessSession | null, lesson: string, bankVersion: string) {
+  return quizResultOwner(session) + lesson + "." + bankVersion;
+}
+
 export function recordCourseProgress(scope: string, score?: number) {
   try {
     const key = entryPrefix(readAccessSession()) + scope;
@@ -129,7 +140,7 @@ export function resetCourseProgress(session = readAccessSession()) {
   const prefix = entryPrefix(session);
   const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index));
   for (const key of keys) {
-    if (key && (key === dataKey || key.startsWith(dataKey + ".draft.") || key.startsWith(prefix))) {
+    if (key && (key === dataKey || key.startsWith(dataKey + ".draft.") || key.startsWith(prefix) || key.startsWith(quizResultOwner(session)))) {
       localStorage.removeItem(key);
     }
   }
