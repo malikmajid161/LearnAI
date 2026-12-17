@@ -11,8 +11,10 @@ import {
   saveAccessSession,
   type AccessSession,
 } from "./features/access/preview-access";
+import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
+import { schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { App } from "./App";
 import { CourseWorkspace } from "./CourseWorkspace";
 import symbol from "./assets/brand/learnai-symbol.png";
@@ -66,6 +68,15 @@ export function AppEntry() {
   );
   const [courseOpen, setCourseOpen] = useState(false);
   useInterfaceLanguage();
+  const endSession = useCallback(() => {
+    clearAccessSession();
+    setSession(null);
+    setCourseOpen(false);
+  }, []);
+  useEffect(() => {
+    if (session?.remote && session.role === "student")
+      return watchProgress(session, endSession);
+  }, [session, endSession]);
   function enter(next: AccessSession) {
     try {
       saveAccessSession(next);
@@ -76,13 +87,22 @@ export function AppEntry() {
     setCourseOpen(false);
   }
   function leave() {
-    clearAccessSession();
-    setSession(null);
-    setCourseOpen(false);
+    // A last upload before a shared lab PC is handed on. If offline, the work
+    // stays saved under this student and uploads at their next sign-in here.
+    if (session?.remote) void schoolLogout(session);
+    endSession();
   }
   if (preview) return <CourseWorkspace><App /></CourseWorkspace>;
   if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
   if (!session) return <AccessEntry onEnter={enter} />;
+  if (session.role === "teacher" && !courseOpen && session.remote)
+    return (
+      <SchoolTeacherHome
+        session={session}
+        onCourse={() => setCourseOpen(true)}
+        onLeave={leave}
+      />
+    );
   if (session.role === "teacher" && !courseOpen)
     return (
       <TeacherHome

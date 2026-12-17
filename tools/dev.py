@@ -11,7 +11,7 @@ MODULES = (
     "desktop", "player", "stage", "quiz", "tools-guide", "progress",
     "final-project", "widgets-sim", "widgets-dataset-builder",
 )
-JOBS = ("help", "lint", "typecheck", "test", "test-contracts", "slice", "test-training", "preview", "preview-build", "lesson", "lesson-build", "run-desktop", "build-desktop") + tuple(
+JOBS = ("help", "lint", "typecheck", "test", "test-contracts", "slice", "test-training", "test-access", "preview", "preview-build", "lesson", "lesson-build", "run-desktop", "build-desktop") + tuple(
     f"test-{name}" for name in MODULES
 )
 
@@ -53,6 +53,8 @@ def job(name: str) -> int:
         return run("npm", "run", script, "--workspace", "@learnai/desktop")
     if name == "test-training":
         return run(sys.executable, "-m", "pytest", "services/training/tests", "-q")
+    if name == "test-access":
+        return run(sys.executable, "-m", "pytest", "services/access/tests", "-q")
     if name.startswith("test-"):
         module = name[5:]
         if module == "desktop":
@@ -62,7 +64,7 @@ def job(name: str) -> int:
         return run("npm", "run", "test", "--workspace", f"@learnai/{module}")
     if name == "test":
         # All TypeScript package suites in one run, then the Python training service.
-        return run("npm", "test") or job("test-training")
+        return run("npm", "test") or job("test-training") or job("test-access")
     if name == "typecheck":
         return run("npm", "run", "typecheck")
     commands = (

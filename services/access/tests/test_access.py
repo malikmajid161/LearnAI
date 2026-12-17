@@ -1,0 +1,170 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import admin, db as store  # noqa: E402
+from app.main import app  # noqa: E402
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("LEARNAI_DB", str(tmp_path / "test.sqlite3"))
+    with TestClient(app) as value:
+        yield value
+
+
+def teacher(school="School A"):
+    with store.connect() as db:
+        return store.create_user(db, store.create_school(db, school), "teacher", "T")
+
+
+def login(client, user):
+    response = client.post("/login", json={"code": user["code"], "pin": user["pin"]})
+    assert response.status_code == 200, response.text
+    return {"Authorization": "Bearer " + response.json()["token"]}
+
+
+def classroom(client, school="School A"):
+    auth = login(client, teacher(school))
+    group = client.post("/teacher/classes", json={"name": "Class 9"}, headers=auth).json()
+    students = client.post(f"/teacher/classes/{group['id']}/students",
+                           json={"names": ["Ali", "Sara"]}, headers=auth).json()
+    return auth, group, students
+
+
+def test_teacher_creates_class_and_student_logs_in(client):
+    _, group, students = classroom(client)
+    body = client.post("/login", json={"code": students[0]["code"], "pin": students[0]["pin"]}).json()
+    assert (body["role"], body["name"], body["classId"]) == ("student", "Ali", group["id"])
+
+
+def test_code_is_case_and_dash_insensitive(client):
+    user = teacher()
+    typed = user["code"].lower().replace("-", "")
+    assert client.post("/login", json={"code": typed, "pin": user["pin"]}).status_code == 200
+
+
+def test_wrong_pin_is_refused_and_locks_after_five(client):
+    user = teacher()
+    for _ in range(5):
+        assert client.post("/login", json={"code": user["code"], "pin": "bad"}).status_code == 401
+    assert client.post("/login", json={"code": user["code"], "pin": user["pin"]}).status_code == 429
+
+
+def test_codes_and_pins_are_not_stored_in_plain_text(client):
+    user = teacher()
+    with store.connect() as db:
+        stored = "|".join(str(v) for v in db.execute("SELECT * FROM users").fetchone())
+    assert user["code"] not in stored
+    assert store.normalise_code(user["code"]) not in stored
+
+
+def test_progress_follows_the_student_to_a_second_device(client):
+    _, _, students = classroom(client)
+    lab = login(client, students[0])
+    saved = client.put("/me/progress", headers=lab,
+                       json={"version": 0, "data": {"ch1": "done"}, "summary": {}})
+    assert saved.json() == {"version": 1}
+    home = login(client, students[0])
+    assert client.get("/me/progress", headers=home).json() == {"version": 1, "data": {"ch1": "done"}}
+
+
+def test_stale_write_is_rejected(client):
+    _, _, students = classroom(client)
+    auth = login(client, students[0])
+    body = {"version": 0, "data": {}, "summary": {}}
+    assert client.put("/me/progress", headers=auth, json=body).status_code == 200
+    assert client.put("/me/progress", headers=auth, json=body).status_code == 409
+
+
+def test_students_cannot_see_each_other(client):
+    _, _, students = classroom(client)
+    client.put("/me/progress", headers=login(client, students[0]),
+               json={"version": 0, "data": {"secret": "1"}, "summary": {}})
+    assert client.get("/me/progress", headers=login(client, students[1])).json()["data"] == {}
+
+
+def test_student_cannot_call_teacher_endpoints(client):
+    _, _, students = classroom(client)
+    assert client.get("/teacher/classes", headers=login(client, students[0])).status_code == 403
+
+
+def test_no_token_no_access(client):
+    assert client.get("/teacher/classes").status_code == 401
+    assert client.get("/me/progress").status_code == 401
+
+
+def test_another_school_cannot_see_or_touch_the_class(client):
+    _, group, students = classroom(client, "School A")
+    other = login(client, teacher("School B"))
+    assert client.get("/teacher/classes", headers=other).json() == []
+    assert client.post(f"/teacher/classes/{group['id']}/students",
+                       json={"names": ["x"]}, headers=other).status_code == 404
+    assert client.post(f"/teacher/students/{students[0]['id']}/reset", headers=other).status_code == 404
+
+
+def test_teacher_sees_student_summary(client):
+    auth, _, students = classroom(client)
+    client.put("/me/progress", headers=login(client, students[0]),
+               json={"version": 0, "data": {}, "summary": {"lessons": 3}})
+    roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
+    assert [s["summary"] for s in roster] == [{"lessons": 3, "lessonCount": 0, "activities": 0, "quiz": None}, None]
+
+
+def test_reset_invalidates_old_code_and_sessions_but_keeps_progress(client):
+    auth, _, students = classroom(client)
+    old = login(client, students[0])
+    client.put("/me/progress", headers=old, json={"version": 0, "data": {"k": "1"}, "summary": {}})
+    fresh = client.post(f"/teacher/students/{students[0]['id']}/reset", headers=auth).json()
+    assert client.get("/me/progress", headers=old).status_code == 401
+    assert client.post("/login", json={"code": students[0]["code"], "pin": students[0]["pin"]}).status_code == 401
+    assert client.get("/me/progress", headers=login(client, fresh)).json()["data"] == {"k": "1"}
+
+
+def test_expired_token_is_refused(client):
+    auth = login(client, teacher())
+    with store.connect() as db:
+        db.execute("UPDATE tokens SET expires = 0")
+    assert client.get("/teacher/classes", headers=auth).status_code == 401
+
+
+def test_admin_command_creates_a_working_teacher(client, capsys):
+    admin.main(["add-school", "GHS Wah", "Sir Ahmed"])
+    out = dict(line.split(":", 1) for line in capsys.readouterr().out.splitlines() if ":" in line)
+    user = {"code": out["Teacher code"].strip(), "pin": out["Teacher PIN"].strip()}
+    login(client, user)
+
+
+def test_parallel_guesses_cannot_get_past_the_lock(client):
+    from concurrent.futures import ThreadPoolExecutor
+
+    user = teacher()
+    wrong = "999999" if user["pin"] != "999999" else "888888"
+    with ThreadPoolExecutor(max_workers=40) as pool:
+        codes = list(pool.map(
+            lambda _: client.post("/login", json={"code": user["code"], "pin": wrong}).status_code,
+            range(120),
+        ))
+    assert codes.count(401) == 5
+    assert codes.count(429) == 115
+
+
+@pytest.mark.parametrize("summary", [
+    {"lessons": {"x": 1}}, {"activities": []}, {"quiz": "100"}, {"quiz": 7},
+    {"lessons": -1}, {"surprise": 1},
+])
+def test_malformed_summary_is_rejected(client, summary):
+    _, _, students = classroom(client)
+    response = client.put("/me/progress", headers=login(client, students[0]),
+                          json={"version": 0, "data": {}, "summary": summary})
+    assert response.status_code == 422
+
+
+def test_sign_out_revokes_the_token(client):
+    auth = login(client, teacher())
+    assert client.post("/logout", headers=auth).status_code == 200
+    assert client.get("/teacher/classes", headers=auth).status_code == 401

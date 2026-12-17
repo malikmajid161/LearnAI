@@ -1,0 +1,186 @@
+// Talks to the LearnAI school server and keeps a student's progress in sync. Owner: Majid.
+import { mergeProgress, type ProgressData } from "@learnai/progress/merge";
+import { chapterOneQuizKey } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
+import { progressKey } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/progress/store";
+import { courseProgress, lessonCount } from "./course-progress";
+import type { AccessSession } from "./preview-access";
+
+const serverKey = "learnai.school-server.v1";
+const fixedServer: string = import.meta.env?.VITE_LEARNAI_SERVER ?? "";
+
+export function serverIsFixed() {
+  return Boolean(fixedServer);
+}
+export function readServer(): string {
+  if (fixedServer) return fixedServer.replace(/\/+$/, "");
+  try {
+    return localStorage.getItem(serverKey) ?? "";
+  } catch {
+    return "";
+  }
+}
+export function saveServer(url: string) {
+  if (url) localStorage.setItem(serverKey, url);
+  else localStorage.removeItem(serverKey);
+}
+
+export class ServerError extends Error {
+  constructor(public status: number) {
+    super("server-" + status);
+  }
+}
+
+async function request<T>(path: string, token?: string, method = "GET", body?: unknown, server = readServer()): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(server + path, {
+      method,
+      headers: {
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(token ? { Authorization: "Bearer " + token } : {}),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    throw new ServerError(0);
+  }
+  if (!response.ok) throw new ServerError(response.status);
+  return response.json() as Promise<T>;
+}
+
+export async function connectServer(input: string) {
+  const url = input.trim().replace(/\/+$/, "");
+  if (!/^https?:\/\/[^\s/]+/i.test(url)) throw new ServerError(0);
+  const health = await request<{ service?: string }>("/health", undefined, "GET", undefined, url);
+  if (health.service !== "learnai-access") throw new ServerError(0);
+  saveServer(url);
+}
+
+export async function schoolLogin(code: string, pin: string): Promise<AccessSession> {
+  const server = readServer();
+  const user = await request<{ token: string; role: "teacher" | "student"; id: string; name: string; classId: string }>(
+    "/login", undefined, "POST", { code, pin },
+  );
+  const session: AccessSession = {
+    role: user.role, id: user.id, name: user.name, classId: user.classId,
+    remote: { token: user.token, server },
+  };
+  if (session.role === "student") await syncProgress(session);
+  return session;
+}
+
+/** Revoke the session on the server. Offline, the token simply expires. */
+export async function schoolLogout(session: AccessSession) {
+  const remote = session.remote;
+  if (!remote) return;
+  await syncProgress(session).catch(() => undefined);
+  await request("/logout", remote.token, "POST", undefined, remote.server).catch(() => undefined);
+}
+
+function storageKeys(session: AccessSession) {
+  const owner = [session.classId, session.role, session.id];
+  return {
+    dashboard: "learnai.dashboard.v1." + JSON.stringify(owner) + ".",
+    fixed: {
+      "ch1.quiz": chapterOneQuizKey(session),
+      ch2: progressKey(session),
+      ...Object.fromEntries(["1.1", "1.2", "1.3"].map((lesson) => [
+        "ch1.lesson." + lesson,
+        "learnai.chapter-one.learning.v1." + JSON.stringify([...owner, lesson]),
+      ])),
+    } as Record<string, string>,
+  };
+}
+
+function collect(session: AccessSession): ProgressData {
+  const { dashboard, fixed } = storageKeys(session);
+  const data: ProgressData = {};
+  for (const [name, key] of Object.entries(fixed)) {
+    const value = localStorage.getItem(key);
+    if (value !== null) data[name] = value;
+  }
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key?.startsWith(dashboard)) data["dash." + key.slice(dashboard.length)] = localStorage.getItem(key)!;
+  }
+  return data;
+}
+
+function apply(session: AccessSession, data: ProgressData) {
+  const { dashboard, fixed } = storageKeys(session);
+  for (const [name, value] of Object.entries(data)) {
+    const key = name.startsWith("dash.") ? dashboard + name.slice(5) : fixed[name];
+    if (key) localStorage.setItem(key, value);
+  }
+}
+
+const lastSent = new Map<string, string>();
+let queue: Promise<void> = Promise.resolve();
+
+/** Pull, merge and push this student's progress. Calls run one at a time. */
+export function syncProgress(session: AccessSession): Promise<void> {
+  const run = async () => {
+    const remote = session.remote;
+    if (!remote || session.role !== "student") return;
+    for (let attempt = 0; ; attempt++) {
+      const saved = await request<{ version: number; data: ProgressData }>("/me/progress", remote.token, "GET", undefined, remote.server);
+      const merged = mergeProgress(collect(session), saved.data);
+      apply(session, merged);
+      const snapshot = JSON.stringify(merged);
+      if (snapshot === JSON.stringify(saved.data) || (saved.version === 0 && snapshot === "{}")) return;
+      const progress = courseProgress(session);
+      try {
+        await request("/me/progress", remote.token, "PUT", {
+          version: saved.version,
+          data: merged,
+          summary: {
+            lessons: progress.completed.size,
+            lessonCount,
+            activities: progress.activities,
+            quiz: progress.latestQuiz?.score ?? null,
+          },
+        }, remote.server);
+        lastSent.set(session.id, JSON.stringify(collect(session)));
+        return;
+      } catch (error) {
+        if (!(error instanceof ServerError && error.status === 409 && attempt < 3)) throw error;
+      }
+    }
+  };
+  const result = queue.then(run);
+  queue = result.catch(() => undefined);
+  return result;
+}
+
+/** Sync when something changed locally. Returns a stop function. */
+export function watchProgress(session: AccessSession, onSignedOut: () => void) {
+  const tick = () => {
+    if (lastSent.get(session.id) === JSON.stringify(collect(session))) return;
+    syncProgress(session).catch((error) => {
+      if (error instanceof ServerError && error.status === 401) onSignedOut();
+      // Any other failure means offline: progress stays on this device and is retried.
+    });
+  };
+  tick();
+  const timer = window.setInterval(tick, 5_000);
+  window.addEventListener("online", tick);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("online", tick);
+  };
+}
+
+export type Credentials = { id: string; name: string; code: string; pin: string };
+export type ServerClass = {
+  id: string;
+  name: string;
+  students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null } }[];
+};
+const token = (session: AccessSession) => session.remote!.token;
+export const teacherApi = {
+  classes: (s: AccessSession) => request<ServerClass[]>("/teacher/classes", token(s), "GET", undefined, s.remote!.server),
+  addClass: (s: AccessSession, name: string) => request<ServerClass>("/teacher/classes", token(s), "POST", { name }, s.remote!.server),
+  addStudents: (s: AccessSession, classId: string, names: string[]) => request<Credentials[]>(`/teacher/classes/${classId}/students`, token(s), "POST", { names }, s.remote!.server),
+  resetStudent: (s: AccessSession, studentId: string) => request<Credentials>(`/teacher/students/${studentId}/reset`, token(s), "POST", undefined, s.remote!.server),
+};
