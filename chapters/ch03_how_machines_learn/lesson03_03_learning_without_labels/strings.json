@@ -2,64 +2,64 @@
   "schema_version": 1,
   "strings": {
     "3.3.1.n": {
-      "en": "A school library receives books without subject labels. We have page counts and the proportion of illustrations. Can a computer find similar groups from those measurements? It has not been given Science or History answers. The task is to discover groups, not to guess subject names from information it never received.",
-      "ur": "کتب خانے میں موضوع کے نام کے بغیر کتابیں آئی ہیں۔ ہمارے پاس صفحات اور تصویروں والے حصے کی پیمائش ہے۔ کیا کمپیوٹر ان سے ملتے گروپ بنا سکتا ہے؟ اسے سائنس یا تاریخ کے جواب نہیں ملے۔ کام گروپ ڈھونڈنا ہے، بغیر معلومات موضوع کا نام بتانا نہیں۔"
+      "en": "Robo, our library got a pile of books and nobody wrote the subjects on them. I cannot tell you which is Science and which is History. Can you still arrange them?",
+      "ur": "روبو، ہماری لائبریری میں کتابوں کا ڈھیر آیا ہے اور کسی نے ان پر مضمون نہیں لکھا۔ میں تمہیں نہیں بتا سکتی کون سی سائنس ہے اور کون سی تاریخ۔ کیا تم پھر بھی انہیں ترتیب دے سکتے ہو؟"
     },
     "3.3.1.title": {
       "en": "Books without subject names",
       "ur": "موضوع کے نام کے بغیر کتابیں"
     },
     "3.3.2.n": {
-      "en": "Each numbered book keeps two measurements: its page measurement and its picture share. The drawing gives a visual reminder, while the grouping calculation uses the actual numbers. Books with similar measurements can go together even when their subjects differ. No Science or History names are supplied. The shelves will show numbered groups, not invented subject answers.",
-      "ur": "ہر نمبر والی کتاب کی دو پیمائشیں ہیں: صفحات کی پیمائش اور تصویروں کا حصہ۔ تصویر یاد رکھنے میں مدد دیتی ہے جبکہ گروپ کا حساب اصل نمبر استعمال کرتا ہے۔ ملتی پیمائش والی کتابیں ساتھ جا سکتی ہیں چاہے مضمون الگ ہو۔ سائنس یا تاریخ کے نام نہیں دیے گئے۔ شیلف نمبر والے گروپ دکھائیں گے، بنائے ہوئے مضمون کے جواب نہیں۔"
+      "en": "I can put similar ones together. I know two things about each book: how many pages it has, and how much of it is pictures. Thin books full of pictures will end up near each other.",
+      "ur": "میں ملتی جلتی کتابیں اکٹھی کر سکتا ہوں۔ مجھے ہر کتاب کی دو باتیں پتا ہیں: اس میں کتنے صفحے ہیں، اور کتنی تصویریں۔ تصویروں سے بھری پتلی کتابیں ایک دوسرے کے پاس آ جائیں گی۔"
     },
     "3.3.2.title": {
       "en": "Read the book map",
       "ur": "کتابوں کا نقشہ پڑھیں"
     },
     "3.3.3.n": {
-      "en": "Learning patterns without supplied answer labels is called unsupervised learning. Clustering is one example: similar measurements are placed together. A cluster number only identifies a group. Group One does not automatically mean Science. Someone must inspect the books and decide whether that grouping serves the library’s purpose.",
-      "ur": "بغیر معلوم جواب کے انداز تلاش کرنے کو اَن سپروائزڈ لرننگ کہتے ہیں۔ کلسٹرنگ میں ملتی پیمائشیں ساتھ آتی ہیں۔ گروپ نمبر صرف شناخت ہے۔ گروپ ایک خودبخود سائنس نہیں بنتا۔ اصل کتابیں دیکھ کر فیصلہ کریں کہ تقسیم کتب خانے کے کام آتی ہے یا نہیں۔"
+      "en": "Like sorting clothes at home without anyone naming the piles. This is called unsupervised learning, and making the groups is called clustering. But Group One does not mean Science. It is only group one.",
+      "ur": "جیسے گھر میں کپڑے الگ کرنا، بغیر کسی کے بتائے کہ ڈھیروں کے نام کیا ہیں۔ اسے ان سپروائزڈ لرننگ کہتے ہیں، اور گروہ بنانے کو کلسٹرنگ۔ لیکن گروہ ایک کا مطلب سائنس نہیں۔ وہ بس گروہ ایک ہے۔"
     },
     "3.3.3.title": {
       "en": "No known answer labels",
       "ur": "معلوم جواب کے نام نہیں"
     },
     "3.3.4.n": {
-      "en": "Watch the books move to shelves. The method is called k-means. The letter k is how many groups we request. Each group has a representative average called its centre. A book joins the group with the nearest centre in its two measurements. Then the centre is recalculated from that group. Shelf destinations come from those calculations, not from the colour of a cover.",
-      "ur": "کتابوں کو شیلف پر جاتے دیکھیں۔ طریقے کا نام کے مینز ہے۔ کے وہ تعداد ہے جتنے گروپ مانگے گئے ہیں۔ ہر گروپ کی نمائندہ اوسط ہوتی ہے جسے مرکز کہتے ہیں۔ کتاب اپنی دو پیمائشوں میں قریب مرکز کے گروپ کو ملتی ہے۔ پھر گروپ سے مرکز کا نیا حساب ہوتا ہے۔ شیلف کی منزل حساب سے آتی ہے، سرورق کے رنگ سے نہیں۔"
+      "en": "Watch how I do it. You tell me how many groups, say three. That number is called k. I pick a centre for each group, send every book to its nearest centre, then move each centre to the middle of its books. This is k-means.",
+      "ur": "دیکھو میں کیسے کرتا ہوں۔ تم بتاؤ کتنے گروہ، چلو تین۔ اس نمبر کو کے کہتے ہیں۔ میں ہر گروہ کا ایک مرکز چنتا ہوں، ہر کتاب کو سب سے قریبی مرکز کے پاس بھیجتا ہوں، پھر ہر مرکز کو اس کی کتابوں کے بیچ لے آتا ہوں۔ یہ ہے کے مینز۔"
     },
     "3.3.4.title": {
       "en": "Begin with centres",
       "ur": "مرکز سے شروع کریں"
     },
     "3.3.5.n": {
-      "en": "One round of placing books and recalculating the group averages is an iteration. Further rounds may send some books to a different shelf. Change the rounds control and inspect the membership and shelf counts. A shelf with no books keeps its previous representative in this small model. It does not pretend that an empty group has an observed average.",
-      "ur": "کتابیں رکھنے اور گروپ کی اوسط دوبارہ نکالنے کے ایک چکر کو اٹریشن کہتے ہیں۔ مزید چکروں میں کچھ کتابیں دوسری شیلف پر جا سکتی ہیں۔ چکروں کی ترتیب بدل کر ممبر اور گنتی دیکھیں۔ اس چھوٹے ماڈل میں خالی شیلف اپنی پچھلی نمائندہ پیمائش رکھتی ہے۔ وہ خالی گروپ کی دیکھی گئی اوسط کا دعویٰ نہیں کرتی۔"
+      "en": "And when the centre moves, a book might now be closer to a different shelf, so it changes shelves. Each round like that is called an iteration. After a few rounds, the books stop moving.",
+      "ur": "اور جب مرکز ہلتا ہے تو ہو سکتا ہے کوئی کتاب اب دوسرے شیلف کے زیادہ قریب ہو، تو وہ شیلف بدل لیتی ہے۔ ایسے ہر چکر کو اٹریشن کہتے ہیں۔ کچھ چکروں کے بعد کتابیں ہلنا بند کر دیتی ہیں۔"
     },
     "3.3.5.title": {
       "en": "Assign, average, repeat",
       "ur": "ملائیں، اوسط لیں، دہرائیں"
     },
     "3.3.6.n": {
-      "en": "Changing k changes the question asked of the same books. More groups are not always more useful. Too many can split similar neighbours; too few can combine very different books. Compare the members and the intended purpose. Page counts cannot tell the computer what the librarian hopes to achieve.",
-      "ur": "کے بدلنے سے انہی کتابوں سے پوچھا سوال بدلتا ہے۔ زیادہ گروپ ہمیشہ مفید نہیں۔ بہت زیادہ ملتی کتابیں بانٹ سکتے ہیں، بہت کم الگ کتابیں ملا سکتے ہیں۔ ممبر اور مقصد ملائیں۔ صفحات کی تعداد کمپیوٹر کو کتب دار کا مقصد نہیں بتاتی۔"
+      "en": "Choosing k is your job. Ask for two groups and very different books get squeezed together. Ask for ten and books that belong together get split up. Pick the number that helps the librarian.",
+      "ur": "کے چننا تمہارا کام ہے۔ دو گروہ مانگو تو بہت مختلف کتابیں ایک ساتھ ٹھنس جائیں گی۔ دس مانگو تو ساتھ والی کتابیں بکھر جائیں گی۔ وہ نمبر چنو جس سے لائبریرین کا کام آسان ہو۔"
     },
     "3.3.6.title": {
       "en": "Try another group count",
       "ur": "گروپوں کی تعداد بدلیں"
     },
     "3.3.7.n": {
-      "en": "We have no reference subject labels in this task, so a subject-classification accuracy would be meaningless. Inspect distances, group sizes and whether the chosen features are useful instead. A group may reveal a pattern, but it does not prove every member shares every property. Names and interpretation require separate evidence.",
-      "ur": "یہاں اصل موضوع کے نام نہیں، اس لیے موضوع پہچاننے کی درستگی بے معنی ہوگی۔ فاصلے، تعداد اور چنی خصوصیات دیکھیں۔ گروپ کوئی انداز دکھا سکتا ہے، مگر ہر ممبر ہر بات میں ایک نہیں۔ نام اور مطلب کے لیے الگ ثبوت چاہیے۔"
+      "en": "Then I cannot give you marks out of a hundred, because there is no answer key. I have to open a shelf, look at the books and ask: do these really belong together?",
+      "ur": "پھر تو میں تمہیں سو میں سے نمبر نہیں دے سکتی، کیونکہ جواب ہی نہیں ہیں۔ مجھے شیلف کھول کر کتابیں دیکھنی ہوں گی اور پوچھنا ہو گا: کیا یہ واقعی ایک ساتھ کی ہیں؟"
     },
     "3.3.7.title": {
       "en": "Do not invent subject accuracy",
       "ur": "موضوع کی فرضی درستگی نہ بتائیں"
     },
     "3.3.8.n": {
-      "en": "Known answers guided supervised learning. Here measurements are grouped without those answers. Both methods use data and depend on its features. In the practical quiz choose the method that fits the task. Chapter 4 next asks how to measure mistakes when separate reference answers are available.",
-      "ur": "سپروائزڈ طریقے میں معلوم جواب رہنمائی کرتے تھے۔ یہاں ان کے بغیر پیمائشیں گروپ ہوتی ہیں۔ دونوں ڈیٹا اور اس کی خصوصیات استعمال کرتے ہیں۔ عملی کوئز میں کام کے مطابق طریقہ چنیں۔ باب ۴ میں الگ اصل جواب سے غلطیاں ناپیں گے۔"
+      "en": "Exactly. So remember the difference. With answers, I learn to name things: that is supervised. Without answers, I learn to group things: that is unsupervised. In Chapter Four, we will measure how good a model really is.",
+      "ur": "بالکل۔ تو فرق یاد رکھو۔ جواب ہوں تو میں چیزوں کے نام بتانا سیکھتا ہوں: یہ سپروائزڈ ہے۔ جواب نہ ہوں تو میں چیزوں کے گروہ بنانا سیکھتا ہوں: یہ ان سپروائزڈ ہے۔ چوتھے باب میں ہم ناپیں گے کہ ماڈل واقعی کتنا اچھا ہے۔"
     },
     "3.3.8.title": {
       "en": "Choose the learning method",

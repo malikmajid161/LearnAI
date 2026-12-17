@@ -41,8 +41,8 @@
       "chapter": 0,
       "visual": "perceptron",
       "text": {
-        "en": "A school sports store receives two kinds of practice balls. Robo must help sort them. Colour alone is not reliable because both kinds can have many colours. We will use diameter and mass: how wide and how heavy a ball is. First inspect balls whose kind is already known. Keep a new ball separate for a later prediction.",
-        "ur": "اسکول میں دو طرح کی مشق کی گیندیں آئی ہیں۔ روبو انہیں الگ کرے گا۔ صرف رنگ کافی نہیں، کیونکہ دونوں طرح کی گیندوں کے کئی رنگ ہو سکتے ہیں۔ ہم چوڑائی اور وزن استعمال کریں گے۔ پہلے معلوم قسم کی گیندیں دیکھیں۔ نئی گیند بعد میں جواب آزمانے کے لیے الگ رکھیں۔"
+        "en": "Robo, the school sports room got a box of balls, two different kinds. You have never seen them before. How will you learn to sort them?",
+        "ur": "روبو، اسکول کے کھیلوں کے کمرے میں گیندوں کا ڈبہ آیا ہے، دو الگ قسم کی۔ تم نے انہیں پہلے کبھی نہیں دیکھا۔ تم انہیں الگ کرنا کیسے سیکھو گے؟"
       }
     },
     {
@@ -51,8 +51,8 @@
       "chapter": 1,
       "visual": "perceptron",
       "text": {
-        "en": "Each card is a measured ball with a checked group name. Width means how wide it is; mass means how heavy it is. Both measurements use a shared scale from zero to one so we can compare them. The new ball has measurements but no supplied group answer. Its drawing is only an illustration; Robo uses the measurements, not its colour.",
-        "ur": "ہر کارڈ ایک ناپی ہوئی گیند ہے جس کا گروپ جانچا گیا ہے۔ چوڑائی بتاتی ہے گیند کتنی پھیلی ہے اور وزن بتاتا ہے کتنی بھاری ہے۔ دونوں کے لیے صفر سے ایک تک مشترک پیمانہ ہے۔ نئی گیند کی پیمائش ہے مگر گروپ کا جواب نہیں دیا گیا۔ تصویر صرف سمجھانے کے لیے ہے؛ روبو پیمائش استعمال کرتا ہے، رنگ نہیں۔"
+        "en": "The same way you would. Show me some balls and tell me which kind each one is. I will look at two things: how wide it is, and how heavy it is. Colour can fool me.",
+        "ur": "بالکل ویسے جیسے تم سیکھتی۔ مجھے کچھ گیندیں دکھاؤ اور بتاؤ کون سی کس قسم کی ہے۔ میں دو چیزیں دیکھوں گا: گیند کتنی چوڑی ہے، اور کتنی بھاری ہے۔ رنگ مجھے دھوکا دے سکتا ہے۔"
       }
     },
     {
@@ -61,8 +61,8 @@
       "chapter": 2,
       "visual": "perceptron",
       "text": {
-        "en": "A model is a mathematical method that turns information into an answer. Imagine the sorting desk: the two measurements go to Robo, and its current rule chooses a tray. The first rule has not yet learned the useful differences. Training means changing its settings by comparing predictions with the checked names on the teaching cards.",
-        "ur": "ماڈل ایک حسابی طریقہ ہے جو معلومات سے جواب نکالتا ہے۔ بانٹنے کی میز دیکھیں: دو پیمائشیں روبو کو ملتی ہیں اور موجودہ طریقہ ٹرے چنتا ہے۔ شروع کے طریقے نے ابھی مفید فرق نہیں سیکھا۔ تربیت میں اندازے کو سکھانے والے کارڈ کے جانچے نام سے ملا کر ترتیب بدلی جاتی ہے۔"
+        "en": "So width and weight go in, and a tray name comes out. That thing in the middle is called a model. But on day one, how does it know the right tray?",
+        "ur": "تو چوڑائی اور وزن اندر جاتے ہیں، اور ٹرے کا نام باہر آتا ہے۔ بیچ والی اس چیز کو ماڈل کہتے ہیں۔ لیکن پہلے دن اسے صحیح ٹرے کیسے پتا ہو گی؟"
       }
     },
     {
@@ -71,8 +71,8 @@
       "chapter": 3,
       "visual": "perceptron",
       "text": {
-        "en": "Follow one teaching card. Robo predicts a group and checks the known answer. If they differ, it changes a little how strongly width and mass influence the decision. These strengths are called weights. This small learning method is a perceptron. The next prediction uses the updated weights. Training does not mean an animation simply moves every ball to the right tray.",
-        "ur": "سکھانے والے ایک کارڈ کو دیکھیں۔ روبو گروپ کا اندازہ معلوم جواب سے ملاتا ہے۔ فرق ہو تو چوڑائی اور وزن کا اثر تھوڑا بدلتا ہے۔ ان اثرات کو ویٹس کہتے ہیں۔ اس چھوٹے سیکھنے کے طریقے کا نام پرسیپٹرون ہے۔ اگلا اندازہ بدلے ہوئے ویٹس استعمال کرتا ہے۔ تربیت کا مطلب یہ نہیں کہ حرکت دکھا کر ہر گیند درست ٹرے میں ڈال دیں۔"
+        "en": "It doesn't. It guesses, then checks the answer. If it is wrong, it changes a little how much width matters and how much weight matters. These two amounts are called weights. This small model is called a perceptron.",
+        "ur": "اسے نہیں پتا ہوتی۔ یہ اندازہ لگاتا ہے، پھر جواب دیکھتا ہے۔ غلط ہو تو تھوڑا سا بدلتا ہے کہ چوڑائی کو کتنی اہمیت دے اور وزن کو کتنی۔ ان دو مقداروں کو ویٹس کہتے ہیں۔ اس چھوٹے ماڈل کا نام پرسیپٹرون ہے۔"
       }
     },
     {
@@ -81,8 +81,8 @@
       "chapter": 4,
       "visual": "perceptron",
       "text": {
-        "en": "Now watch the separate new ball. During prediction, its measurements enter the current model and it travels to the tray that model chooses. Change its width or mass and inspect the destination. Changing training steps may also change the decision. A wrong destination is evidence to examine, not something the animation hides. Your controls and the guided demonstration use the same calculation.",
-        "ur": "اب الگ نئی گیند دیکھیں۔ اندازے کے وقت اس کی پیمائش موجودہ ماڈل میں جاتی ہے اور گیند اس کی چنی ٹرے میں پہنچتی ہے۔ چوڑائی یا وزن بدل کر منزل دیکھیں۔ تربیتی مراحل بدلنے سے بھی فیصلہ بدل سکتا ہے۔ غلط منزل جانچنے کی معلومات ہے، حرکت اسے چھپاتی نہیں۔ آپ کے کنٹرول اور رہنمائی میں ایک ہی حساب چلتا ہے۔"
+        "en": "Now here is a ball it has never seen. Watch. Its width and weight go in, the model decides, and the ball rolls to a tray. If it picks the wrong tray, it may need more practice.",
+        "ur": "اب ایک ایسی گیند جو اس نے کبھی نہیں دیکھی۔ دیکھو۔ اس کی چوڑائی اور وزن اندر گئے، ماڈل نے فیصلہ کیا، اور گیند ایک ٹرے میں چلی گئی۔ اگر ٹرے غلط ہے تو شاید اسے اور مشق چاہیے۔"
       }
     },
     {
@@ -91,8 +91,8 @@
       "chapter": 5,
       "visual": "perceptron",
       "text": {
-        "en": "Learning from examples with known answers is called supervised learning. Those answers guide the adjustments. A person does not have to click each training step; the computer can repeat them. But wrong teaching names or missing ball designs can still cause errors. Repeating poor examples many times does not make their information correct.",
-        "ur": "معلوم جواب والی مثالوں سے سیکھنے کو سپروائزڈ لرننگ کہتے ہیں۔ جواب تبدیلی کی رہنمائی کرتے ہیں۔ انسان ہر تربیتی مرحلے پر کلک نہیں کرتا؛ کمپیوٹر خود دہرا سکتا ہے۔ غلط نام یا اہم شکلوں کی کمی پھر بھی غلطی پیدا کر سکتی ہے۔ ناقص مثالیں بار بار دہرانے سے درست نہیں ہوتیں۔"
+        "en": "Learning from examples that already have the answer is called supervised learning, like studying with an answer key. But remember: if the answer key is wrong, I will learn the wrong thing very nicely.",
+        "ur": "جن مثالوں کا جواب پہلے سے معلوم ہو، ان سے سیکھنے کو سپروائزڈ لرننگ کہتے ہیں، جیسے جوابوں والی کتاب سے پڑھنا۔ لیکن یاد رکھو: اگر جواب ہی غلط ہوں تو میں غلط بات بہت اچھی طرح سیکھ لوں گا۔"
       }
     },
     {
@@ -101,8 +101,8 @@
       "chapter": 6,
       "visual": "perceptron",
       "text": {
-        "en": "The current counters describe the records being inspected. Good answers on the teaching balls do not prove that every new ball will work. A fair check uses examples kept out of training. In the next lesson we will reserve a separate test tray first. Then we can check whether the pattern works beyond the examples used to adjust it.",
-        "ur": "موجودہ اعداد انہی ریکارڈوں کے ہیں جنہیں دیکھ رہے ہیں۔ تربیتی گیندوں پر اچھا جواب ہر نئی گیند کی کامیابی ثابت نہیں کرتا۔ مناسب جانچ میں تربیت سے الگ مثالیں استعمال ہوتی ہیں۔ اگلے سبق میں پہلے الگ جانچ ٹرے رکھیں گے، پھر دیکھیں گے کہ انداز نئی مثالوں پر بھی کام کرتا ہے یا نہیں۔"
+        "en": "But Robo, if you get all the practice balls right, how do I know you learned? Maybe you just remember those balls. I should test you with balls you have never seen.",
+        "ur": "لیکن روبو، اگر تم مشق والی ساری گیندیں صحیح بتا دو تو مجھے کیسے پتا کہ تم نے سیکھا؟ ہو سکتا ہے تمہیں بس وہی گیندیں یاد ہوں۔ مجھے تمہارا امتحان نئی گیندوں سے لینا چاہیے۔"
       }
     },
     {
@@ -111,8 +111,8 @@
       "chapter": 7,
       "visual": "perceptron",
       "text": {
-        "en": "Explain the difference in your own words. During training, known answers adjust the model. During prediction, the current model answers an input. The practical quiz asks you to organise that workflow and interpret a changed result. Independent activities have a separate provider. This guided scene must not invent that provider’s result or pretend it was completed.",
-        "ur": "فرق اپنے الفاظ میں بتائیں۔ تربیت میں معلوم جواب ماڈل بدلتے ہیں۔ پیش گوئی میں موجودہ ماڈل معلومات کا جواب دیتا ہے۔ عملی کوئز میں مراحل ترتیب دیں اور بدلے نتیجے کو سمجھیں۔ الگ سرگرمی کا اپنا حصہ ہے۔ یہ رہنمائی والا منظر اس کا فرضی نتیجہ یا مکمل ہونے کا دعویٰ نہیں کرتا۔"
+        "en": "Exactly. So remember two words. Training is when I see the answers and fix my mistakes. Prediction is when I see something new and give my own answer. In the next lesson, you will test me.",
+        "ur": "بالکل۔ تو دو لفظ یاد رکھو۔ ٹریننگ وہ ہے جب میں جواب دیکھ کر اپنی غلطیاں ٹھیک کرتا ہوں۔ پریڈکشن وہ ہے جب میں نئی چیز دیکھ کر اپنا جواب دیتا ہوں۔ اگلے سبق میں تم میرا امتحان لو گی۔"
       }
     }
   ]

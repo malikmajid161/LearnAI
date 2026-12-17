@@ -15,6 +15,7 @@ export type StoryBeat = {
   text: StoryText;
 };
 export type VoiceClip = {
+  text?: string;
   profile?: string;
   id: string;
   language?: string;
@@ -86,7 +87,9 @@ export function StoryPlayer({
     );
     return scenes.map((scene) =>
       ordered.find(
-        (clip) => clip.id === scene.id && (clip.language ?? "en") === language,
+        // A recording of older wording is never played over new text; the line falls back to timed captions.
+        (clip) => clip.id === scene.id && (clip.language ?? "en") === language &&
+          (!clip.text || clip.text === scene.text[language]),
       ),
     );
   }, [scenes, clips, language]);
