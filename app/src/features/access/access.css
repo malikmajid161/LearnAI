@@ -600,3 +600,7 @@ html[dir="rtl"] .course-hero {
   text-decoration: underline;
   cursor: pointer;
 }
+.access-server-link.access-pin-toggle {
+  margin: 0;
+  align-self: start;
+}

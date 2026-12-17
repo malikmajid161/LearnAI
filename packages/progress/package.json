@@ -10,6 +10,7 @@
   "exports": {
     "./guidance": "./src/guidance.ts",
     "./unlocks": "./src/unlocks.ts",
-    "./merge": "./src/merge.ts"
+    "./merge": "./src/merge.ts",
+    "./validate": "./src/validate.ts"
   }
 }

@@ -1,5 +1,6 @@
 // Teacher workspace backed by the school server: classes, student slips, live progress. Owner: Majid.
 import { useCallback, useEffect, useState } from "react";
+import { checkClassName, checkStudentNames } from "@learnai/progress/validate";
 import { BrandLogo } from "../../BrandLogo";
 import { InterfaceLanguageSwitch, useInterfaceLanguage } from "../../InterfaceLanguage";
 import constants from "../../../../contracts/constants.json";
@@ -46,6 +47,19 @@ export function SchoolTeacherHome({
 
   const group = classes.find((c) => c.id === selected) ?? classes[0];
 
+  // Login slips exist only on this screen, so warn before a refresh or close loses them.
+  const unsavedSlips = slips.length > 0;
+  useEffect(() => {
+    if (!unsavedSlips) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsavedSlips]);
+  function signOut() {
+    if (unsavedSlips && !window.confirm(t("The new codes and PINs on this screen will be lost. Sign out anyway?", "اس اسکرین کے نئے کوڈ اور PIN ضائع ہو جائیں گے۔ پھر بھی سائن آؤٹ کریں؟"))) return;
+    onLeave();
+  }
+
   async function act(work: () => Promise<void>) {
     setBusy(true);
     setMessage("");
@@ -57,18 +71,44 @@ export function SchoolTeacherHome({
     }
     setBusy(false);
   }
-  const addClass = () => act(async () => {
-    const created = await teacherApi.addClass(session, className.trim());
-    setClassName("");
-    setSelected(created.id);
-  });
-  const addStudents = () => act(async () => {
-    const list = names.split("\n").map((n) => n.trim()).filter(Boolean);
-    if (!list.length || !group) return;
-    const created = await teacherApi.addStudents(session, group.id, list);
-    setSlips((previous) => [...previous, ...created]);
-    setNames("");
-  });
+  const addClass = () => {
+    if (busy) return;
+    const checked = checkClassName(className, classes.map((c) => c.name));
+    if (!checked.ok) {
+      setMessage({
+        empty: t("Type a name for the class.", "کلاس کا نام لکھیں۔"),
+        long: t("That class name is too long.", "کلاس کا نام بہت لمبا ہے۔"),
+        duplicate: t("You already have a class with that name.", "اس نام کی کلاس پہلے سے موجود ہے۔"),
+      }[checked.error]);
+      return;
+    }
+    void act(async () => {
+      const created = await teacherApi.addClass(session, checked.value);
+      setClassName("");
+      setSelected(created.id);
+    });
+  };
+  const addStudents = () => {
+    if (busy || !group) return;
+    const checked = checkStudentNames(names, group.students.map((s) => s.name));
+    if (!checked.ok) {
+      setMessage(checked.error === "empty"
+        ? t("Type at least one student name.", "کم از کم ایک طالب علم کا نام لکھیں۔")
+        : !("name" in checked)
+          ? t("Add up to 200 students at a time.", "ایک بار میں زیادہ سے زیادہ ۲۰۰ طلبہ شامل کریں۔")
+          : t(`"${checked.name}" does not look like a name. Check that line.`, `"${checked.name}" نام نہیں لگتا۔ وہ سطر دیکھیں۔`));
+      return;
+    }
+    if (checked.duplicates.length && !window.confirm(t(
+      `These names are repeated or already in this class: ${checked.duplicates.join(", ")}. Each one gets a separate account. Continue?`,
+      `یہ نام دو بار ہیں یا کلاس میں پہلے سے ہیں: ${checked.duplicates.join("، ")}۔ ہر ایک کا الگ اکاؤنٹ بنے گا۔ جاری رکھیں؟`,
+    ))) return;
+    void act(async () => {
+      const created = await teacherApi.addStudents(session, group.id, checked.names);
+      setSlips((previous) => [...previous, ...created]);
+      setNames("");
+    });
+  };
   const reset = (id: string, name: string) => {
     if (!window.confirm(t(`Give ${name} a new code and PIN? The old ones will stop working. Progress is kept.`, `${name} کو نیا کوڈ اور PIN دیں؟ پرانے کام نہیں کریں گے۔ پیش رفت محفوظ رہے گی۔`))) return;
     void act(async () => {
@@ -99,7 +139,7 @@ export function SchoolTeacherHome({
         <div className="teacher-workspace-profile">
           <span className="teacher-workspace-avatar" aria-hidden="true">{Array.from(session.name)[0]}</span>
           <div><strong>{session.name}</strong><small>{t("Teacher", "استاد")}</small></div>
-          <button type="button" onClick={onLeave}>{t("Sign out", "سائن آؤٹ")}</button>
+          <button type="button" onClick={signOut}>{t("Sign out", "سائن آؤٹ")}</button>
         </div>
       </aside>
       <div className="teacher-workspace-content">
@@ -177,14 +217,14 @@ export function SchoolTeacherHome({
             </section>
           )}
           {group && (
-            <form className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addStudents(); }}>
+            <form noValidate className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addStudents(); }}>
               <label>{t("Add students (one name per line)", "طلبہ شامل کریں (ہر سطر میں ایک نام)")}
                 <textarea required rows={5} value={names} onChange={(e) => setNames(e.target.value)} />
               </label>
               <button className="teacher-workspace-primary" type="submit" disabled={busy}>{t("Create login codes", "لاگ اِن کوڈ بنائیں")}</button>
             </form>
           )}
-          <form className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addClass(); }}>
+          <form noValidate className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addClass(); }}>
             <label>{t("New class name", "نئی کلاس کا نام")}
               <input required value={className} maxLength={80} placeholder={t("e.g. Class 9 A", "مثلاً کلاس ۹ الف")} onChange={(e) => setClassName(e.target.value)} />
             </label>
