@@ -16,6 +16,7 @@
     "@learnai/progress": "0.1.0",
     "@learnai/quiz": "0.1.0",
     "@learnai/stage": "0.1.0",
+    "@learnai/tools-guide": "0.1.0",
     "@learnai/widgets-sim": "0.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

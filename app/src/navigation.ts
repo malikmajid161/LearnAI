@@ -6,6 +6,8 @@ export type Page =
   | "locked-lesson"
   | "locked-chapter"
   | "model-lab"
+  | "training-lab"
+  | "tools-guide"
   | "guided-course"
   | "chapter-two"
   | "lesson-two"
@@ -23,6 +25,8 @@ export function pageHash(page: Page): string {
     "locked-lesson": "#/lesson/5.1",
     "locked-chapter": "#/chapter/5",
     "model-lab": "#/model-lab",
+    "training-lab": "#/training-lab",
+    "tools-guide": "#/ai-tools",
     "guided-course": "#/chapter/3",
     "lesson-two": "#/lesson/1.2",
     "lesson-three": "#/lesson/1.3",
@@ -43,6 +47,8 @@ export function readPage(hash: string): Page {
   if (hash === "#/lesson/1.1/quiz") return "lesson-practice";
   if (/^#\/(?:chapter\/(?:[5-9]|10)(?:\/.*)?|lesson\/(?:[5-9]|10)\..*)$/.test(hash)) return "locked-chapter";
   if (hash === pageHash("model-lab")) return "model-lab";
+  if (hash === pageHash("training-lab")) return "training-lab";
+  if (hash === pageHash("tools-guide")) return "tools-guide";
   if (
     /^#\/(?:chapter\/[34](?:\/quiz)?|lesson\/[34]\.[123](?:\/(?:practice|activity|quiz))?)$/.test(
       hash,

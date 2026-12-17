@@ -91,13 +91,7 @@ export function GuidedPractice({
     setSubmitted(true);
     const score = earned / available;
     if (available > 0) recordCourseProgress(chapter ? "quiz." + chapter : "practice." + lessonId, score);
-    const awarded = chapter
-      ? attempt <= 3
-        ? score
-        : complete
-          ? constants.PASS_THRESHOLD
-          : 0
-      : 0;
+    const awarded = chapter ? score : 0;
     setHistory((previous) => [
       ...previous,
       { attempt, earned, available, awarded },
@@ -193,11 +187,7 @@ export function GuidedPractice({
         <h2>{text("practiceTitle")}</h2>
         <p>
           {text(
-            chapter
-              ? attempt <= 3
-                ? "assessmentIntro"
-                : "completionNote"
-              : "practiceNote",
+            chapter ? "assessmentIntro" : "practiceNote",
           )}
         </p>
         {chapter && !submitted && (
@@ -235,9 +225,7 @@ export function GuidedPractice({
                 submittedRef.current = false;
                 setSubmitted(false);
                 setResponses({});
-                setAttempt((value) =>
-                  Math.min(chapter ? 4 : Infinity, value + 1),
-                );
+                setAttempt((value) => value + 1);
                 changes.current = [];
                 setDeadline(chapter ? Date.now() + 20 * 60 * 1000 : null);
               }}
