@@ -4,11 +4,10 @@ import json
 import secrets
 import time
 from contextlib import asynccontextmanager
-from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import db as store
 
@@ -57,10 +56,20 @@ class NewStudents(BaseModel):
         return [clean_name(v) for v in values]
 
 
+class Summary(BaseModel):
+    """What a teacher's dashboard renders. Validated, because students send it."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    lessons: int = Field(default=0, ge=0, le=10_000)
+    lessonCount: int = Field(default=0, ge=0, le=10_000)
+    activities: int = Field(default=0, ge=0, le=100_000)
+    quiz: float | None = Field(default=None, ge=0, le=1)
+
+
 class ProgressUpdate(BaseModel):
     version: int = Field(ge=0)
-    data: dict[str, Any]
-    summary: dict[str, Any]
+    data: dict[str, str]
+    summary: Summary
 
 
 def current_user(authorization: str, role: str):
@@ -96,34 +105,34 @@ def health():
 def login(body: Login):
     code_hash = store.digest(store.normalise_code(body.code))
     now = time.time()
+    # Count the attempt under a write lock *before* checking the PIN. Counting
+    # afterwards would let parallel requests all pass the limit check together.
     with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
         user = db.execute("SELECT * FROM users WHERE code_hash = ?", (code_hash,)).fetchone()
         if user is None:
             raise HTTPException(401, "wrong-code-or-pin")
         if user["locked_until"] > now:
             raise HTTPException(429, "locked")
-        ok = store.pin_matches(body.pin, user["pin_salt"], user["pin_hash"])
-        if not ok:
-            failures = user["failures"] + 1
-            locked = failures >= MAX_FAILURES
-            db.execute(
-                "UPDATE users SET failures = ?, locked_until = ? WHERE id = ?",
-                (0 if locked else failures, now + LOCK_SECONDS if locked else 0, user["id"]),
-            )
-        else:
-            token = secrets.token_urlsafe(32)
-            db.execute("UPDATE users SET failures = 0 WHERE id = ?", (user["id"],))
-            db.execute("DELETE FROM tokens WHERE expires <= ?", (now,))
-            db.execute(
-                "INSERT INTO tokens VALUES (?, ?, ?)",
-                (store.digest(token), user["id"], now + TOKEN_SECONDS),
-            )
-            school = db.execute(
-                "SELECT name FROM schools WHERE id = ?", (user["school_id"],)
-            ).fetchone()
-    # Raised outside the transaction so the failure count is committed.
-    if not ok:
+        attempts = user["failures"] + 1
+        locked = attempts >= MAX_FAILURES
+        db.execute(
+            "UPDATE users SET failures = ?, locked_until = ? WHERE id = ?",
+            (0 if locked else attempts, now + LOCK_SECONDS if locked else 0, user["id"]),
+        )
+    if not store.pin_matches(body.pin, user["pin_salt"], user["pin_hash"]):
         raise HTTPException(401, "wrong-code-or-pin")
+    token = secrets.token_urlsafe(32)
+    with store.connect() as db:
+        db.execute("UPDATE users SET failures = 0, locked_until = 0 WHERE id = ?", (user["id"],))
+        db.execute("DELETE FROM tokens WHERE expires <= ?", (now,))
+        db.execute(
+            "INSERT INTO tokens VALUES (?, ?, ?)",
+            (store.digest(token), user["id"], now + TOKEN_SECONDS),
+        )
+        school = db.execute(
+            "SELECT name FROM schools WHERE id = ?", (user["school_id"],)
+        ).fetchone()
     return {
         "token": token,
         "role": user["role"],
@@ -132,6 +141,14 @@ def login(body: Login):
         "classId": user["class_id"] or user["school_id"],
         "school": school["name"],
     }
+
+
+@app.post("/logout")
+def logout(authorization: str = Header(default="")):
+    token = authorization.removeprefix("Bearer ").strip()
+    with store.connect() as db:
+        db.execute("DELETE FROM tokens WHERE token_hash = ?", (store.digest(token),))
+    return {"status": "signed-out"}
 
 
 @app.get("/me/progress")
@@ -147,7 +164,7 @@ def read_progress(authorization: str = Header(default="")):
 @app.put("/me/progress")
 def write_progress(body: ProgressUpdate, authorization: str = Header(default="")):
     user = current_user(authorization, "student")
-    data, summary = json.dumps(body.data), json.dumps(body.summary)
+    data, summary = json.dumps(body.data), body.summary.model_dump_json()
     if len(data) + len(summary) > MAX_PROGRESS_BYTES:
         raise HTTPException(413, "too-large")
     with store.connect() as db:

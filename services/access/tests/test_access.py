@@ -84,7 +84,7 @@ def test_stale_write_is_rejected(client):
 def test_students_cannot_see_each_other(client):
     _, _, students = classroom(client)
     client.put("/me/progress", headers=login(client, students[0]),
-               json={"version": 0, "data": {"secret": 1}, "summary": {}})
+               json={"version": 0, "data": {"secret": "1"}, "summary": {}})
     assert client.get("/me/progress", headers=login(client, students[1])).json()["data"] == {}
 
 
@@ -112,17 +112,17 @@ def test_teacher_sees_student_summary(client):
     client.put("/me/progress", headers=login(client, students[0]),
                json={"version": 0, "data": {}, "summary": {"lessons": 3}})
     roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
-    assert [s["summary"] for s in roster] == [{"lessons": 3}, None]
+    assert [s["summary"] for s in roster] == [{"lessons": 3, "lessonCount": 0, "activities": 0, "quiz": None}, None]
 
 
 def test_reset_invalidates_old_code_and_sessions_but_keeps_progress(client):
     auth, _, students = classroom(client)
     old = login(client, students[0])
-    client.put("/me/progress", headers=old, json={"version": 0, "data": {"k": 1}, "summary": {}})
+    client.put("/me/progress", headers=old, json={"version": 0, "data": {"k": "1"}, "summary": {}})
     fresh = client.post(f"/teacher/students/{students[0]['id']}/reset", headers=auth).json()
     assert client.get("/me/progress", headers=old).status_code == 401
     assert client.post("/login", json={"code": students[0]["code"], "pin": students[0]["pin"]}).status_code == 401
-    assert client.get("/me/progress", headers=login(client, fresh)).json()["data"] == {"k": 1}
+    assert client.get("/me/progress", headers=login(client, fresh)).json()["data"] == {"k": "1"}
 
 
 def test_expired_token_is_refused(client):
@@ -137,3 +137,34 @@ def test_admin_command_creates_a_working_teacher(client, capsys):
     out = dict(line.split(":", 1) for line in capsys.readouterr().out.splitlines() if ":" in line)
     user = {"code": out["Teacher code"].strip(), "pin": out["Teacher PIN"].strip()}
     login(client, user)
+
+
+def test_parallel_guesses_cannot_get_past_the_lock(client):
+    from concurrent.futures import ThreadPoolExecutor
+
+    user = teacher()
+    wrong = "999999" if user["pin"] != "999999" else "888888"
+    with ThreadPoolExecutor(max_workers=40) as pool:
+        codes = list(pool.map(
+            lambda _: client.post("/login", json={"code": user["code"], "pin": wrong}).status_code,
+            range(120),
+        ))
+    assert codes.count(401) == 5
+    assert codes.count(429) == 115
+
+
+@pytest.mark.parametrize("summary", [
+    {"lessons": {"x": 1}}, {"activities": []}, {"quiz": "100"}, {"quiz": 7},
+    {"lessons": -1}, {"surprise": 1},
+])
+def test_malformed_summary_is_rejected(client, summary):
+    _, _, students = classroom(client)
+    response = client.put("/me/progress", headers=login(client, students[0]),
+                          json={"version": 0, "data": {}, "summary": summary})
+    assert response.status_code == 422
+
+
+def test_sign_out_revokes_the_token(client):
+    auth = login(client, teacher())
+    assert client.post("/logout", headers=auth).status_code == 200
+    assert client.get("/teacher/classes", headers=auth).status_code == 401

@@ -70,6 +70,14 @@ export async function schoolLogin(code: string, pin: string): Promise<AccessSess
   return session;
 }
 
+/** Revoke the session on the server. Offline, the token simply expires. */
+export async function schoolLogout(session: AccessSession) {
+  const remote = session.remote;
+  if (!remote) return;
+  await syncProgress(session).catch(() => undefined);
+  await request("/logout", remote.token, "POST", undefined, remote.server).catch(() => undefined);
+}
+
 function storageKeys(session: AccessSession) {
   const owner = [session.classId, session.role, session.id];
   return {

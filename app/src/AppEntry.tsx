@@ -12,7 +12,7 @@ import {
   type AccessSession,
 } from "./features/access/preview-access";
 import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
-import { syncProgress, watchProgress } from "./features/access/school-server";
+import { schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { useCallback, useEffect, useState } from "react";
 import { App } from "./App";
@@ -89,8 +89,7 @@ export function AppEntry() {
   function leave() {
     // A last upload before a shared lab PC is handed on. If offline, the work
     // stays saved under this student and uploads at their next sign-in here.
-    if (session?.remote && session.role === "student")
-      void syncProgress(session).catch(() => undefined);
+    if (session?.remote) void schoolLogout(session);
     endSession();
   }
   if (preview) return <CourseWorkspace><App /></CourseWorkspace>;
@@ -101,7 +100,7 @@ export function AppEntry() {
       <SchoolTeacherHome
         session={session}
         onCourse={() => setCourseOpen(true)}
-        onLeave={endSession}
+        onLeave={leave}
       />
     );
   if (session.role === "teacher" && !courseOpen)
