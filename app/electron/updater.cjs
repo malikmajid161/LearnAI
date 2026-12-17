@@ -12,6 +12,10 @@ function startUpdater(window) {
   let available = null;
   let busy = false;
   let postponed = false;
+  if (unattended && process.env.LEARNAI_UPDATE_LOG) {
+    const write = (...parts) => require("node:fs").appendFileSync(process.env.LEARNAI_UPDATE_LOG, parts.map(String).join(" ") + "\n");
+    autoUpdater.logger = { info: write, warn: write, error: write, debug: write };
+  }
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = false;
   // Offline is normal for a school lab; a failed check must stay silent.
