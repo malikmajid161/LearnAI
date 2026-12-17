@@ -15,28 +15,35 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - name: Build the Windows installer
-        run: npm run electron:build --workspace @learnai/desktop -- --publish never
-      - name: Install it and check that the app is there
+      - name: Build an old and a new version that update from a local server
         shell: pwsh
         run: |
-          $setup = Get-ChildItem app/dist-electron/LearnAI-Electron-Setup-*.exe | Select-Object -First 1
-          if (-not $setup) { throw "No installer was produced" }
+          $feed = "-c.publish.provider=generic", "-c.publish.url=http://127.0.0.1:8765"
+          npm run electron:build --workspace @learnai/desktop -- --publish never @feed "-c.extraMetadata.version=0.9.1"
+          if ($LASTEXITCODE) { throw "Old build failed" }
+          New-Item -ItemType Directory "$env:RUNNER_TEMP\old" | Out-Null
+          Move-Item app/dist-electron/LearnAI-Electron-Setup-0.9.1-x64.exe "$env:RUNNER_TEMP\old\setup.exe"
+          Remove-Item app/dist-electron -Recurse -Force
+          npm run electron:build --workspace @learnai/desktop -- --publish never @feed "-c.extraMetadata.version=0.9.2"
+          if ($LASTEXITCODE) { throw "New build failed" }
+      - name: Install the old version and check that it updates itself
+        shell: pwsh
+        run: |
+          function Installed {
+            (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue |
+              Where-Object DisplayName -like "LearnAI*" | Select-Object -First 1).DisplayVersion
+          }
           $dir = "$env:RUNNER_TEMP\LearnAI-test"
-          $p = Start-Process $setup.FullName -ArgumentList "/S", "/D=$dir" -Wait -PassThru
+          $p = Start-Process "$env:RUNNER_TEMP\old\setup.exe" -ArgumentList "/S", "/D=$dir" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Installer exited with $($p.ExitCode)" }
-          $exe = Get-ChildItem $dir -Filter *.exe | Where-Object Name -notlike "Uninstall*" | Select-Object -First 1
-          if (-not $exe) { throw "The app was not installed" }
-          $app = Start-Process $exe.FullName -PassThru
-          Start-Sleep -Seconds 15
-          if ($app.HasExited) { throw "The installed app closed within 15 seconds" }
-          Stop-Process -Id $app.Id -Force
-      - name: Upload installer
-        # Optional: a full artifact quota must not fail a build that compiled, installed and started.
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: LearnAI-Windows-Installer
-          path: app/dist-electron/LearnAI-Electron-Setup-*.exe
-          if-no-files-found: error
-          retention-days: 90
+          if ((Installed) -ne "0.9.1") { throw "Old version is not installed: $(Installed)" }
+          Write-Host "Installed 0.9.1"
+          $server = Start-Process python -ArgumentList "-m", "http.server", "8765", "-b", "127.0.0.1", "-d", "app/dist-electron" -PassThru
+          $env:LEARNAI_UPDATE_TEST = "1"
+          $app = Start-Process "$dir\LearnAI.exe" -PassThru
+          $deadline = (Get-Date).AddMinutes(8)
+          while ((Installed) -ne "0.9.2" -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 5 }
+          $final = Installed
+          Stop-Process -Id $server.Id -Force
+          if ($final -ne "0.9.2") { throw "The app did not update itself. Installed: $final" }
+          Write-Host "PASS: 0.9.1 downloaded 0.9.2 and updated itself"

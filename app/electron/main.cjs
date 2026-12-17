@@ -22,6 +22,13 @@ async function openWindow() {
   window.webContents.on("will-navigate", (event) => event.preventDefault());
   window.once("ready-to-show", () => window.show());
   await window.loadFile(rendererPath);
+  if (app.isPackaged) {
+    try {
+      require("./updater.cjs").startUpdater(window);
+    } catch (error) {
+      console.error("update:", error);
+    }
+  }
 }
 
 app.whenReady().then(async () => {
