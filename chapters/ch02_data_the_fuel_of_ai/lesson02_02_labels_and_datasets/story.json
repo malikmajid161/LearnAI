@@ -81,8 +81,8 @@
       "visual": "nearest",
       "chapter": 3,
       "text": {
-        "en": "It compares those two measurements with the teaching examples. Our model finds the nearest example and uses that example's label. The highlighted row is chosen by the calculation, not by the animation.",
-        "ur": "وہ ان دو پیمائشوں کو سکھانے کی مثالوں سے ملاتا ہے۔ ہمارا ماڈل قریب ترین مثال کا لیبل لیتا ہے۔ نمایاں قطار حساب سے چنی جاتی ہے، اینیمیشن سے نہیں۔"
+        "en": "It asks: which drawing that I already know is most like this one? It compares width and height with each row, finds the closest, and borrows its label. If the closest one is a bottle, my answer is bottle.",
+        "ur": "یہ پوچھتا ہے: جو تصویریں مجھے پہلے سے پتا ہیں، ان میں اس جیسی سب سے زیادہ کون سی ہے؟ یہ ہر قطار سے چوڑائی اور اونچائی ملاتا ہے، سب سے قریبی ڈھونڈتا ہے، اور اس کا نام لے لیتا ہے۔ قریبی بوتل ہے تو میرا جواب بوتل۔"
       }
     },
     {

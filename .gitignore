@@ -17,3 +17,4 @@ playwright-report/
 dist-electron/
 /LearnAI.exe
 /LearnAI.exe.blockmap
+.venv-voice/

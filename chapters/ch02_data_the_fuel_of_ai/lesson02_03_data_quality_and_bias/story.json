@@ -41,8 +41,8 @@
       "visual": "missing-check",
       "chapter": 1,
       "text": {
-        "en": "No. Missing means we did not record the value. Zero is a real value. Measure it again if you can. Our check reports the incomplete row and leaves it out of this model, instead of inventing a measurement.",
-        "ur": "نہیں۔ خالی ہونے کا مطلب ہے قدر درج نہیں ہوئی۔ صفر ایک اصل قدر ہے۔ ممکن ہو تو دوبارہ ناپو۔ ہماری جانچ نامکمل قطار بتا کر اس ماڈل سے الگ رکھتی ہے، پیمائش خود نہیں بناتی۔"
+        "en": "No. If you did not measure a leaf, that does not mean its size is zero. It is like being absent on exam day: absent is not the same as scoring zero. Measure it again, or leave that row out.",
+        "ur": "نہیں۔ اگر تم نے پتا ناپا ہی نہیں، تو اس کا مطلب یہ نہیں کہ اس کا سائز صفر ہے۔ جیسے امتحان کے دن غیر حاضر ہونا: غیر حاضر ہونا اور صفر نمبر لینا ایک بات نہیں۔ دوبارہ ناپو، یا وہ قطار چھوڑ دو۔"
       }
     },
     {
@@ -111,8 +111,8 @@
       "visual": "improved-test",
       "chapter": 5,
       "text": {
-        "en": "Add checked examples from both conditions, then test on the same held-out leaves again. The screen shows our calculated group results. Improvement here is evidence about these examples, not a promise about every real leaf.",
-        "ur": "دونوں حالتوں کی جانچی ہوئی مثالیں شامل کرو، پھر وہی الگ رکھے پتے دوبارہ آزماؤ۔ سکرین ہر گروہ کا حساب سے نکلا نتیجہ دکھاتی ہے۔ یہاں بہتری ان مثالوں کا ثبوت ہے، ہر اصل پتے کی ضمانت نہیں۔"
+        "en": "So we fix the data. Add checked leaves from the shade as well as the sun. Then give the model the same test again and compare. It gets better on these leaves. That still does not promise it will be right on every leaf.",
+        "ur": "تو ہم ڈیٹا ٹھیک کرتے ہیں۔ دھوپ کے ساتھ سائے والے جانچے ہوئے پتے بھی شامل کرو۔ پھر ماڈل کا وہی امتحان دوبارہ لو اور ملاؤ۔ ان پتوں پر یہ بہتر ہو گیا۔ پھر بھی یہ وعدہ نہیں کہ ہر پتے پر صحیح ہو گا۔"
       }
     },
     {

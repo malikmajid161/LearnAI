@@ -133,7 +133,7 @@ export function ChapterTwoStory({ index }: { index: number }) {
               <strong>
                 {outcome.correct} / {outcome.total}
               </strong>
-              <p>{t("correct on held-out leaves", "الگ رکھے پتوں پر درست")}</p>
+              <p>{t("correct on new leaves", "نئے پتوں پر درست")}</p>
             </article>
           ))}
         </div>
