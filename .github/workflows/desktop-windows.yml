@@ -38,7 +38,12 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "Installer exited with $($p.ExitCode)" }
           if ((Installed) -ne "0.9.1") { throw "Old version is not installed: $(Installed)" }
           Write-Host "Installed 0.9.1"
-          $server = Start-Process python -ArgumentList "-m", "http.server", "8765", "-b", "127.0.0.1", "-d", "app/dist-electron" -PassThru -RedirectStandardError "$env:RUNNER_TEMP\server.log"
+          $server = Start-Process python -ArgumentList "-m", "http.server", "8765", "-b", "127.0.0.1", "-d", "$PWD\app\dist-electron" -PassThru -RedirectStandardError "$env:RUNNER_TEMP\server.log"
+          $ready = $false
+          foreach ($try in 1..30) {
+            try { Invoke-WebRequest http://127.0.0.1:8765/latest.yml -UseBasicParsing | Out-Null; $ready = $true; break } catch { Start-Sleep -Seconds 2 }
+          }
+          if (-not $ready) { Get-Content "$env:RUNNER_TEMP\server.log" -ErrorAction SilentlyContinue; throw "Test update server did not start" }
           $env:LEARNAI_UPDATE_TEST = "1"
           $env:LEARNAI_UPDATE_LOG = "$env:RUNNER_TEMP\updater.log"
           $app = Start-Process "$dir\LearnAI.exe" -PassThru
