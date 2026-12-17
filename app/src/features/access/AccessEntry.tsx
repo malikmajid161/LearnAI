@@ -13,6 +13,8 @@ import {
   type AccessRole,
   type AccessSession,
 } from "./preview-access";
+import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
+import { readServer } from "./school-server";
 import "./access.css";
 /** Access Entry at this module boundary. */
 export function AccessEntry({
@@ -28,6 +30,7 @@ export function AccessEntry({
     [code, setCode] = useState(""),
     [error, setError] = useState("");
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
+  const [server, setServer] = useState(readServer);
   const group = readClass();
   function enter() {
     setError("");
@@ -64,6 +67,7 @@ export function AccessEntry({
       </header>
       <main className="studio-sign-in-layout">
         <section className="access-card">
+          {server ? <SchoolSignIn onEnter={onEnter} onDisconnect={() => setServer("")} /> : <>
           <h1>{role === "student"
             ? (ur ? "اپنی کلاس میں شامل ہوں" : "Join your class")
             : (ur ? "استاد کا ورک اسپیس کھولیں" : "Teacher sign in")}</h1>
@@ -169,6 +173,8 @@ export function AccessEntry({
               <span aria-hidden="true">→</span>
             </button>
           </form>
+          <ConnectSchool onConnected={() => setServer(readServer())} />
+          </>}
         </section>
         <section className="studio-sign-in-art">
           <img src={studioRobot} alt="" width="1280" height="720" />
@@ -232,7 +238,7 @@ export function AccessMenu({
             </button>
           )}
           <button onClick={onLeave}>
-            {ur ? "کردار تبدیل کریں" : "Switch role"}
+            {session.remote ? (ur ? "سائن آؤٹ" : "Sign out") : ur ? "کردار تبدیل کریں" : "Switch role"}
           </button>
         </section>
       )}

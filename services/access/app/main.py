@@ -1,0 +1,231 @@
+"""LearnAI school server: code + PIN login, class rosters and cross-device progress."""
+
+import json
+import secrets
+import time
+from contextlib import asynccontextmanager
+from typing import Any
+
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field, field_validator
+
+from . import db as store
+
+TOKEN_SECONDS = 12 * 60 * 60
+MAX_FAILURES = 5
+LOCK_SECONDS = 15 * 60
+MAX_PROGRESS_BYTES = 1_000_000
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    store.initialise()
+    yield
+
+
+app = FastAPI(title="LearnAI school server", lifespan=lifespan)
+# Auth is a bearer header, never a cookie, so any origin (including Electron's file://) may call.
+app.add_middleware(
+    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
+)
+
+
+class Login(BaseModel):
+    code: str = Field(max_length=40)
+    pin: str = Field(max_length=12)
+
+
+def clean_name(value: str) -> str:
+    value = " ".join(value.split())
+    if not 1 <= len(value) <= 80:
+        raise ValueError("name must be 1-80 characters")
+    return value
+
+
+class NewClass(BaseModel):
+    name: str
+    _clean = field_validator("name")(clean_name)
+
+
+class NewStudents(BaseModel):
+    names: list[str] = Field(min_length=1, max_length=200)
+
+    @field_validator("names")
+    @classmethod
+    def clean(cls, values):
+        return [clean_name(v) for v in values]
+
+
+class ProgressUpdate(BaseModel):
+    version: int = Field(ge=0)
+    data: dict[str, Any]
+    summary: dict[str, Any]
+
+
+def current_user(authorization: str, role: str):
+    token = authorization.removeprefix("Bearer ").strip()
+    with store.connect() as db:
+        row = db.execute(
+            "SELECT u.* FROM tokens t JOIN users u ON u.id = t.user_id"
+            " WHERE t.token_hash = ? AND t.expires > ?",
+            (store.digest(token), time.time()),
+        ).fetchone()
+    if row is None:
+        raise HTTPException(401, "sign-in-required")
+    if row["role"] != role:
+        raise HTTPException(403, "wrong-role")
+    return row
+
+
+def owned_class(db, teacher, class_id: str):
+    row = db.execute(
+        "SELECT * FROM classes WHERE id = ? AND teacher_id = ?", (class_id, teacher["id"])
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, "not-found")
+    return row
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "learnai-access"}
+
+
+@app.post("/login")
+def login(body: Login):
+    code_hash = store.digest(store.normalise_code(body.code))
+    now = time.time()
+    with store.connect() as db:
+        user = db.execute("SELECT * FROM users WHERE code_hash = ?", (code_hash,)).fetchone()
+        if user is None:
+            raise HTTPException(401, "wrong-code-or-pin")
+        if user["locked_until"] > now:
+            raise HTTPException(429, "locked")
+        ok = store.pin_matches(body.pin, user["pin_salt"], user["pin_hash"])
+        if not ok:
+            failures = user["failures"] + 1
+            locked = failures >= MAX_FAILURES
+            db.execute(
+                "UPDATE users SET failures = ?, locked_until = ? WHERE id = ?",
+                (0 if locked else failures, now + LOCK_SECONDS if locked else 0, user["id"]),
+            )
+        else:
+            token = secrets.token_urlsafe(32)
+            db.execute("UPDATE users SET failures = 0 WHERE id = ?", (user["id"],))
+            db.execute("DELETE FROM tokens WHERE expires <= ?", (now,))
+            db.execute(
+                "INSERT INTO tokens VALUES (?, ?, ?)",
+                (store.digest(token), user["id"], now + TOKEN_SECONDS),
+            )
+            school = db.execute(
+                "SELECT name FROM schools WHERE id = ?", (user["school_id"],)
+            ).fetchone()
+    # Raised outside the transaction so the failure count is committed.
+    if not ok:
+        raise HTTPException(401, "wrong-code-or-pin")
+    return {
+        "token": token,
+        "role": user["role"],
+        "id": user["id"],
+        "name": user["name"],
+        "classId": user["class_id"] or user["school_id"],
+        "school": school["name"],
+    }
+
+
+@app.get("/me/progress")
+def read_progress(authorization: str = Header(default="")):
+    user = current_user(authorization, "student")
+    with store.connect() as db:
+        row = db.execute("SELECT * FROM progress WHERE user_id = ?", (user["id"],)).fetchone()
+    if row is None:
+        return {"version": 0, "data": {}}
+    return {"version": row["version"], "data": store.read_json(row["data"])}
+
+
+@app.put("/me/progress")
+def write_progress(body: ProgressUpdate, authorization: str = Header(default="")):
+    user = current_user(authorization, "student")
+    data, summary = json.dumps(body.data), json.dumps(body.summary)
+    if len(data) + len(summary) > MAX_PROGRESS_BYTES:
+        raise HTTPException(413, "too-large")
+    with store.connect() as db:
+        if body.version == 0:
+            changed = db.execute(
+                "INSERT OR IGNORE INTO progress VALUES (?, 1, ?, ?, ?)",
+                (user["id"], data, summary, time.time()),
+            ).rowcount
+        else:
+            changed = db.execute(
+                "UPDATE progress SET version = version + 1, data = ?, summary = ?, updated = ?"
+                " WHERE user_id = ? AND version = ?",
+                (data, summary, time.time(), user["id"], body.version),
+            ).rowcount
+    if not changed:
+        raise HTTPException(409, "stale")
+    return {"version": body.version + 1}
+
+
+@app.get("/teacher/classes")
+def list_classes(authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        classes = db.execute(
+            "SELECT id, name FROM classes WHERE teacher_id = ? ORDER BY name", (teacher["id"],)
+        ).fetchall()
+        result = []
+        for group in classes:
+            students = db.execute(
+                "SELECT u.id, u.name, p.summary FROM users u"
+                " LEFT JOIN progress p ON p.user_id = u.id"
+                " WHERE u.class_id = ? AND u.role = 'student' ORDER BY u.name",
+                (group["id"],),
+            ).fetchall()
+            result.append({
+                "id": group["id"],
+                "name": group["name"],
+                "students": [
+                    {"id": s["id"], "name": s["name"],
+                     "summary": store.read_json(s["summary"]) if s["summary"] else None}
+                    for s in students
+                ],
+            })
+    return result
+
+
+@app.post("/teacher/classes", status_code=201)
+def add_class(body: NewClass, authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    class_id = store.new_id()
+    with store.connect() as db:
+        db.execute(
+            "INSERT INTO classes VALUES (?, ?, ?, ?)",
+            (class_id, teacher["school_id"], teacher["id"], body.name),
+        )
+    return {"id": class_id, "name": body.name, "students": []}
+
+
+@app.post("/teacher/classes/{class_id}/students", status_code=201)
+def add_students(class_id: str, body: NewStudents, authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        owned_class(db, teacher, class_id)
+        return [
+            store.create_user(db, teacher["school_id"], "student", name, class_id)
+            for name in body.names
+        ]
+
+
+@app.post("/teacher/students/{student_id}/reset")
+def reset_student(student_id: str, authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        row = db.execute(
+            "SELECT u.name FROM users u JOIN classes c ON c.id = u.class_id"
+            " WHERE u.id = ? AND u.role = 'student' AND c.teacher_id = ?",
+            (student_id, teacher["id"]),
+        ).fetchone()
+        if row is None:
+            raise HTTPException(404, "not-found")
+        return {**store.reissue(db, student_id, "student"), "name": row["name"]}

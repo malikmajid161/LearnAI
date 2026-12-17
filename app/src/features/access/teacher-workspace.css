@@ -163,3 +163,18 @@
   .teacher-workspace-metrics { grid-template-columns: minmax(0, 1fr); }
   .teacher-workspace table :is(th, td) { padding: 8px; }
 }
+
+.teacher-workspace-settings textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid currentcolor;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.teacher-workspace form.teacher-workspace-settings + form.teacher-workspace-settings {
+  margin-top: 16px;
+}

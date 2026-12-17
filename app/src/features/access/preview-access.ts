@@ -11,6 +11,8 @@ export interface AccessSession {
   id: string;
   name: string;
   classId: string;
+  /** Present when signed in through a school server. */
+  remote?: { token: string; server: string };
 }
 export interface LocalStudent {
   id: string;
@@ -106,7 +108,9 @@ export function readAccessSession(): AccessSession | null {
       (s.role === "teacher" || s.role === "student") &&
       typeof s.id === "string" &&
       typeof s.name === "string" &&
-      s.classId === readClass().id
+      (s.remote
+        ? typeof s.classId === "string" && typeof s.remote.token === "string" && typeof s.remote.server === "string"
+        : s.classId === readClass().id)
     )
       return s;
   } catch {

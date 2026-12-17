@@ -29,3 +29,5 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r services/training/requirements.txt
       - run: python -m pytest services/training/tests -q
+      - run: pip install -r services/access/requirements.txt
+      - run: python -m pytest services/access/tests -q

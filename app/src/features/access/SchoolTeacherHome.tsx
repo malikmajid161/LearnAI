@@ -1,0 +1,197 @@
+// Teacher workspace backed by the school server: classes, student slips, live progress. Owner: Majid.
+import { useCallback, useEffect, useState } from "react";
+import { BrandLogo } from "../../BrandLogo";
+import { InterfaceLanguageSwitch, useInterfaceLanguage } from "../../InterfaceLanguage";
+import constants from "../../../../contracts/constants.json";
+import type { AccessSession } from "./preview-access";
+import { ServerError, teacherApi, type Credentials, type ServerClass } from "./school-server";
+import "./teacher-workspace.css";
+
+export function SchoolTeacherHome({
+  session,
+  onCourse,
+  onLeave,
+}: {
+  session: AccessSession;
+  onCourse: () => void;
+  onLeave: () => void;
+}) {
+  const { language } = useInterfaceLanguage();
+  const t = (en: string, ur: string) => (language === "ur" ? ur : en);
+  const percent = new Intl.NumberFormat(language, { style: "percent" });
+  const [classes, setClasses] = useState<ServerClass[]>([]);
+  const [selected, setSelected] = useState("");
+  const [className, setClassName] = useState("");
+  const [names, setNames] = useState("");
+  const [slips, setSlips] = useState<Credentials[]>([]);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const fail = useCallback((error: unknown) => {
+    if (error instanceof ServerError && error.status === 401) return onLeave();
+    setMessage(language === "ur" ? "اسکول server سے رابطہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔" : "Could not reach the school server. Try again.");
+  }, [language, onLeave]);
+  const refresh = useCallback(async () => {
+    try {
+      setClasses(await teacherApi.classes(session));
+    } catch (error) {
+      fail(error);
+    }
+  }, [session, fail]);
+  useEffect(() => {
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 15_000);
+    return () => window.clearInterval(timer);
+  }, [refresh]);
+
+  const group = classes.find((c) => c.id === selected) ?? classes[0];
+
+  async function act(work: () => Promise<void>) {
+    setBusy(true);
+    setMessage("");
+    try {
+      await work();
+      await refresh();
+    } catch (error) {
+      fail(error);
+    }
+    setBusy(false);
+  }
+  const addClass = () => act(async () => {
+    const created = await teacherApi.addClass(session, className.trim());
+    setClassName("");
+    setSelected(created.id);
+  });
+  const addStudents = () => act(async () => {
+    const list = names.split("\n").map((n) => n.trim()).filter(Boolean);
+    if (!list.length || !group) return;
+    const created = await teacherApi.addStudents(session, group.id, list);
+    setSlips((previous) => [...previous, ...created]);
+    setNames("");
+  });
+  const reset = (id: string, name: string) => {
+    if (!window.confirm(t(`Give ${name} a new code and PIN? The old ones will stop working. Progress is kept.`, `${name} کو نیا کوڈ اور PIN دیں؟ پرانے کام نہیں کریں گے۔ پیش رفت محفوظ رہے گی۔`))) return;
+    void act(async () => {
+      const created = await teacherApi.resetStudent(session, id);
+      setSlips((previous) => [...previous.filter((s) => s.id !== id), created]);
+    });
+  };
+  async function copySlips() {
+    try {
+      await navigator.clipboard.writeText(slips.map((s) => `${s.name}\t${s.code}\t${s.pin}`).join("\n"));
+      setMessage(t("Codes copied.", "کوڈ کاپی ہو گئے۔"));
+    } catch {
+      setMessage(t("Select the codes and copy them manually.", "کوڈ منتخب کر کے کاپی کریں۔"));
+    }
+  }
+
+  return (
+    <div className="teacher-workspace" dir={language === "ur" ? "rtl" : "ltr"}>
+      <aside className="teacher-workspace-sidebar">
+        <div className="teacher-workspace-brand"><BrandLogo /></div>
+        <nav aria-label={t("My classes", "میری کلاسیں")}>
+          {classes.map((item) => (
+            <button key={item.id} type="button" aria-current={item.id === group?.id ? "page" : undefined} onClick={() => setSelected(item.id)}>
+              <span aria-hidden="true">▦</span>{item.name}
+            </button>
+          ))}
+        </nav>
+        <div className="teacher-workspace-profile">
+          <span className="teacher-workspace-avatar" aria-hidden="true">{Array.from(session.name)[0]}</span>
+          <div><strong>{session.name}</strong><small>{t("Teacher", "استاد")}</small></div>
+          <button type="button" onClick={onLeave}>{t("Sign out", "سائن آؤٹ")}</button>
+        </div>
+      </aside>
+      <div className="teacher-workspace-content">
+        <header className="teacher-workspace-top">
+          <span>{t("My classroom", "میری کلاس")}{group && <> <span aria-hidden="true">/</span> <strong>{group.name}</strong></>}</span>
+          <div><InterfaceLanguageSwitch /><button type="button" onClick={onCourse}>{t("Open course", "کورس کھولیں")}</button></div>
+        </header>
+        <main>
+          <header className="teacher-workspace-heading">
+            <div><h1>{group?.name ?? t("Create your first class", "اپنی پہلی کلاس بنائیں")}</h1></div>
+          </header>
+          <p className="teacher-workspace-status" role="status">{message}</p>
+          {slips.length > 0 && (
+            <section className="teacher-workspace-roster" aria-labelledby="teacher-slips-title">
+              <header>
+                <div>
+                  <h2 id="teacher-slips-title">{t("New login slips", "نئی لاگ اِن پرچیاں")}</h2>
+                  <p>{t("Give each student their code and PIN now. They cannot be shown again.", "ہر طالب علم کو اس کا کوڈ اور PIN ابھی دیں۔ یہ دوبارہ نہیں دکھائے جا سکتے۔")}</p>
+                </div>
+                <div className="teacher-workspace-filters">
+                  <button type="button" onClick={copySlips}>{t("Copy all", "سب کاپی کریں")}</button>
+                  <button type="button" onClick={() => setSlips([])}>{t("I have saved them", "میں نے محفوظ کر لیے")}</button>
+                </div>
+              </header>
+              <div className="teacher-workspace-table-wrap">
+                <table>
+                  <thead><tr>
+                    <th scope="col">{t("Student", "طالب علم")}</th>
+                    <th scope="col">{t("Login code", "لاگ اِن کوڈ")}</th>
+                    <th scope="col">PIN</th>
+                  </tr></thead>
+                  <tbody>{slips.map((s) => (
+                    <tr key={s.id}><th scope="row">{s.name}</th><td><bdi data-testid="slip-code">{s.code}</bdi></td><td><bdi data-testid="slip-pin">{s.pin}</bdi></td></tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            </section>
+          )}
+          {group && (
+            <section className="teacher-workspace-roster" aria-labelledby="teacher-roster-title">
+              <header><div>
+                <h2 id="teacher-roster-title">{t("Student roster", "طلبہ کی فہرست")}</h2>
+                <p>{t("Results from every device your students use", "طلبہ کے ہر ڈیوائس سے آنے والے نتائج")}</p>
+              </div></header>
+              {group.students.length ? (
+                <div className="teacher-workspace-table-wrap">
+                  <table>
+                    <thead><tr>
+                      <th scope="col">{t("Student", "طالب علم")}</th>
+                      <th scope="col">{t("Lessons", "اسباق")}</th>
+                      <th scope="col">{t("Activities", "سرگرمیاں")}</th>
+                      <th scope="col">{t("Latest quiz", "تازہ کوئز")}</th>
+                      <th scope="col">{t("Status", "حالت")}</th>
+                      <th scope="col">{t("Login", "لاگ اِن")}</th>
+                    </tr></thead>
+                    <tbody>{group.students.map(({ id, name, summary }) => {
+                      const quiz = summary?.quiz ?? null;
+                      const status = quiz === null ? "pending" : quiz >= constants.PASS_THRESHOLD ? "on-track" : "attention";
+                      return (
+                        <tr key={id}>
+                          <th scope="row">{name}</th>
+                          <td>{summary ? <bdi>{summary.lessons}/{summary.lessonCount}</bdi> : "—"}</td>
+                          <td>{summary?.activities ?? "—"}</td>
+                          <td>{quiz === null ? "—" : percent.format(quiz)}</td>
+                          <td><span className="teacher-workspace-badge" data-status={status}>{status === "pending" ? t("Quiz pending", "کوئز باقی ہے") : status === "on-track" ? t("On track", "مناسب پیش رفت") : t("Needs attention", "توجہ درکار")}</span></td>
+                          <td><button type="button" disabled={busy} onClick={() => reset(id, name)}>{t("New code", "نیا کوڈ")}</button></td>
+                        </tr>
+                      );
+                    })}</tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="teacher-workspace-empty">{t("No students yet. Add them below.", "ابھی کوئی طالب علم نہیں۔ نیچے شامل کریں۔")}</p>
+              )}
+            </section>
+          )}
+          {group && (
+            <form className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addStudents(); }}>
+              <label>{t("Add students (one name per line)", "طلبہ شامل کریں (ہر سطر میں ایک نام)")}
+                <textarea required rows={5} value={names} onChange={(e) => setNames(e.target.value)} />
+              </label>
+              <button className="teacher-workspace-primary" type="submit" disabled={busy}>{t("Create login codes", "لاگ اِن کوڈ بنائیں")}</button>
+            </form>
+          )}
+          <form className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addClass(); }}>
+            <label>{t("New class name", "نئی کلاس کا نام")}
+              <input required value={className} maxLength={80} placeholder={t("e.g. Class 9 A", "مثلاً کلاس ۹ الف")} onChange={(e) => setClassName(e.target.value)} />
+            </label>
+            <button className="teacher-workspace-primary" type="submit" disabled={busy}>{t("Create class", "کلاس بنائیں")}</button>
+          </form>
+        </main>
+      </div>
+    </div>
+  );
+}

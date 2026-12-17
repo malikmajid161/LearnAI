@@ -204,7 +204,7 @@ export function LearningDashboard() {
               <button ref={cancelReset} type="button" className="dashboard-reset" onClick={() => setConfirmReset(false)}>{t("Cancel", "منسوخ کریں")}</button>
               <button type="button" className="dashboard-reset" onClick={reset}>{t("Yes, reset my progress", "ہاں، میری پیش رفت صاف کریں")}</button>
             </>
-          ) : (
+          ) : session?.remote ? null : (
             <button ref={resetTrigger} type="button" className="dashboard-reset" onClick={() => {
               resetOpened.current = true;
               setConfirmReset(true);
