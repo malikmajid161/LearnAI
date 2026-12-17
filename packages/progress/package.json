@@ -11,6 +11,7 @@
     "./guidance": "./src/guidance.ts",
     "./unlocks": "./src/unlocks.ts",
     "./merge": "./src/merge.ts",
-    "./validate": "./src/validate.ts"
+    "./validate": "./src/validate.ts",
+    "./marks": "./src/marks.ts"
   }
 }

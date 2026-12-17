@@ -1,0 +1,47 @@
+.my-marks .model-lab-results {
+  margin-block-start: 20px;
+}
+.my-marks-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.my-marks-score strong {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.my-marks-score span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--course-line);
+  font-size: 0.875rem;
+}
+.my-marks-score span[data-status="passed"] { background: #dff3e6; color: #17603a; border-color: transparent; }
+.my-marks-score span[data-status="not-passed"] { background: #fde8e4; color: #8e2c1c; border-color: transparent; }
+.my-marks summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.my-marks-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--course-line);
+  border-radius: 10px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.my-marks-action:hover,
+.my-marks-action:focus-visible {
+  border-color: currentcolor;
+}
+.my-marks li a {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

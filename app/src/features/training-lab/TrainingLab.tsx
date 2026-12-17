@@ -157,7 +157,10 @@ export function TrainingLab() {
           <div className="training-lab-notice" role="alert">
             <strong>{t("The training service is not running.", "ٹریننگ سروس نہیں چل رہی۔")}</strong>
             <p>{t("Ask your teacher to start it on this computer, then try again. All other lessons keep working.", "اپنے استاد سے کہیں کہ اسے اس کمپیوٹر پر چلائیں، پھر دوبارہ کوشش کریں۔ باقی تمام اسباق چلتے رہیں گے۔")}</p>
-            <code dir="ltr">cd services/training && python -m uvicorn app.main:app --port 8000</code>
+            <details>
+              <summary>{t("For the teacher", "استاد کے لیے")}</summary>
+              <code dir="ltr">cd services/training && python -m uvicorn app.main:app --port 8000</code>
+            </details>
           </div>
         )}
         {status === "failed" && (

@@ -33,6 +33,35 @@ export function recordCourseProgress(scope: string, score?: number) {
   }
 }
 
+/** Keep each chapter-quiz attempt as its own entry, so history survives retakes and device merges. */
+export function recordCourseAttempt(chapter: number, score: number) {
+  return recordCourseProgress(`attempt.${chapter}.${crypto.randomUUID()}`, score);
+}
+
+export function courseAttempts(chapter: number, session = readAccessSession()) {
+  const prefix = entryPrefix(session) + `attempt.${chapter}.`;
+  const attempts: { score: number; at: number }[] = [];
+  const add = (raw: string | null) => {
+    try {
+      const value: Entry | null = JSON.parse(raw ?? "null");
+      if (typeof value?.score === "number") attempts.push({ score: value.score, at: value.at });
+    } catch {
+      /* Skip a damaged entry. */
+    }
+  };
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(prefix)) add(localStorage.getItem(key));
+    }
+    // Older builds kept only the latest score for chapters 3 and 4.
+    if (!attempts.length && chapter > 2) add(localStorage.getItem(entryPrefix(session) + "quiz." + chapter));
+  } catch {
+    // Storage can be unavailable in restricted browser sessions.
+  }
+  return attempts;
+}
+
 export function courseProgressScore(scope: string, session = readAccessSession()): number | undefined {
   try {
     const value: Entry | null = JSON.parse(localStorage.getItem(entryPrefix(session) + scope) ?? "null");

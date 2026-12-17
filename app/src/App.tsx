@@ -34,6 +34,8 @@ import {
 import { readPage, pageHash, type Page } from "./navigation";
 import { chapterBlocker, watchChapterPasses } from "./features/access/chapter-access";
 import { ChapterLocked } from "./features/access/ChapterLocked";
+import { recordCourseAttempt } from "./features/access/course-progress";
+import { MyMarks } from "./features/marks/MyMarks";
 export function App() {
   const { language: interfaceLanguage } = useInterfaceLanguage();
   const [routeHash, setRouteHash] = useState(window.location.hash);
@@ -85,6 +87,7 @@ export function App() {
   if (page === "model-lab") return <ModelLab />;
   if (page === "training-lab") return <TrainingLab />;
   if (page === "tools-guide") return <ToolsGuide />;
+  if (page === "my-marks") return <MyMarks />;
   if (page === "lesson") return <UniformLessonStory lesson="1.1" />;
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;
@@ -138,6 +141,7 @@ export function App() {
           const next = recordPreviewResult(quizSummary, score);
           setQuizSummary(next);
           savePreviewResults(next);
+          recordCourseAttempt(1, score.correct / score.total);
         }}
         onBack={() => navigate("chapter")}
         onLesson={() => navigate("lesson")}
