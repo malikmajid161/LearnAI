@@ -1,6 +1,9 @@
 import { GuidedTask, type Task } from "./GuidedTask";
 import { QuizFocusNotice, useQuizFocus } from "../assessment/useQuizFocus";
-import { recordCourseAttempt, recordCourseProgress } from "../access/course-progress";
+import { courseAttempts, recordCourseAttempt, recordCourseProgress } from "../access/course-progress";
+import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
+import { RetakeNotice } from "../assessment/RetakeNotice";
+import { chapterRetake } from "../assessment/retake";
 // Provides whole-attempt lesson practice with ordering and decision explanations. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import constants from "../../../../contracts/constants.json";
@@ -24,7 +27,13 @@ export function GuidedPractice({
   const scopeBanks = Object.values(banks).filter((item) =>
     chapter ? Number(item.lesson[0]) === chapter : item.lesson === lessonId,
   );
-  const bank = { tasks: scopeBanks.flatMap((item) => item.tasks) };
+  // A chapter attempt takes one task per lesson and difficulty, and a retake takes the next one.
+  const [round, setRound] = useState(() => (chapter ? courseAttempts(chapter).length + 1 : 1));
+  const bank = {
+    tasks: scopeBanks.flatMap((item) =>
+      chapter ? rotateByGroup(item.tasks, round, (task) => task.difficulty, () => 1) : item.tasks,
+    ),
+  };
   const [responses, setResponses] = useState<Record<string, string[]>>({});
   const [submitted, setSubmitted] = useState(false);
   const [attempt, setAttempt] = useState(1);
@@ -211,6 +220,7 @@ export function GuidedPractice({
           language={language}
           onChange={respond}
           earned={points(task)}
+          reveal={!(submitted && chapter && chapterRetake(chapter).blocked)}
         />
       ))}
       <footer className="gl-card">
@@ -220,9 +230,11 @@ export function GuidedPractice({
               {text("result")}: {earned} / {available} (
               {Math.round((earned / available) * 100)}%)
             </h2>
-            <button
+            {chapter && <RetakeNotice chapter={chapter} />}
+            {!(chapter && chapterRetake(chapter).blocked) && <button
               type="button"
               onClick={() => {
+                if (chapter) setRound(courseAttempts(chapter).length + 1);
                 submittedRef.current = false;
                 setSubmitted(false);
                 setResponses({});
@@ -232,7 +244,7 @@ export function GuidedPractice({
               }}
             >
               {text("retry")}
-            </button>
+            </button>}
           </>
         ) : (
           <>

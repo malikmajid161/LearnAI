@@ -110,9 +110,9 @@ def test_another_school_cannot_see_or_touch_the_class(client):
 def test_teacher_sees_student_summary(client):
     auth, _, students = classroom(client)
     client.put("/me/progress", headers=login(client, students[0]),
-               json={"version": 0, "data": {}, "summary": {"lessons": 3}})
+               json={"version": 0, "data": {}, "summary": {"lessons": 3, "help": [2]}})
     roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
-    assert [s["summary"] for s in roster] == [{"lessons": 3, "lessonCount": 0, "activities": 0, "quiz": None}, None]
+    assert [s["summary"] for s in roster] == [{"lessons": 3, "lessonCount": 0, "activities": 0, "quiz": None, "help": [2]}, None]
 
 
 def test_reset_invalidates_old_code_and_sessions_but_keeps_progress(client):

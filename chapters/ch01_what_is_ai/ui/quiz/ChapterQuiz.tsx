@@ -1,3 +1,11 @@
+import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
+import { RetakeNotice } from "../../../../app/src/features/assessment/RetakeNotice";
+import { chapterRetake } from "../../../../app/src/features/assessment/retake";
+/** Three quarters of each lesson's questions per attempt; a retake brings in the rest. */
+const bankFor = (attempt: number) => ({
+  ...bank,
+  questions: rotateByGroup(bank.questions, attempt, (q) => q.lesson, (size) => Math.ceil(size * 0.75)),
+});
 import { HeaderAccount } from "../../../../app/src/features/access/HeaderAccount";
 // Chapter quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
@@ -61,7 +69,7 @@ export function ChapterQuiz({
     () =>
       initialSession?.attempt ??
       createAttempt(
-        bank,
+        bankFor(initialAttempt),
         crypto.getRandomValues(new Uint32Array(1))[0],
         initialAttempt,
       ),
@@ -98,7 +106,7 @@ export function ChapterQuiz({
   const retry = () => {
     setAttempt(
       createAttempt(
-        bank,
+        bankFor(attempt.number + 1),
         crypto.getRandomValues(new Uint32Array(1))[0],
         attempt.number + 1,
       ),
@@ -167,7 +175,7 @@ export function ChapterQuiz({
             <p>{t("subtitle")}</p>
           </div>
           <span className="quiz-count">
-            {bank.questions.length} {t("questions")}
+            {attempt.questions.length} {t("questions")}
           </span>
         </div>
         {mode === "welcome" ? (
@@ -208,13 +216,14 @@ export function ChapterQuiz({
                 </p>
                 <p>{t("result_intro")}</p>
                 <div className="quiz-actions">
-                  <button className="primary" onClick={retry}>
+                  {!chapterRetake(1).blocked && <button className="primary" onClick={retry}>
                     {t("retry")} →
-                  </button>
+                  </button>}
                   <button onClick={onLesson}>{t("lesson")}</button>
                 </div>
               </div>
             </section>
+            <RetakeNotice chapter={1} />
             <p className="quiz-local">{t("local")}</p>
             <details className="quiz-history">
               <summary>
@@ -249,7 +258,7 @@ export function ChapterQuiz({
                           .text,
                       )}
                     </p>
-                    {!correct && (
+                    {!correct && !chapterRetake(1).blocked && (
                       <p>
                         <strong>{t("right_answer")}: </strong>
                         {text(
@@ -258,7 +267,7 @@ export function ChapterQuiz({
                         )}
                       </p>
                     )}
-                    <p className="quiz-explanation">{text(q.explanation)}</p>
+                    {!chapterRetake(1).blocked && <p className="quiz-explanation">{text(q.explanation)}</p>}
                   </article>
                 );
               })}

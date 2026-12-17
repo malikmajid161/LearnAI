@@ -1,3 +1,4 @@
+import { chaptersNeedingHelp } from "../assessment/retake";
 // Talks to the LearnAI school server and keeps a student's progress in sync. Owner: Majid.
 import { mergeProgress, type ProgressData } from "@learnai/progress/merge";
 import { chapterOneQuizKey } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
@@ -115,6 +116,12 @@ function apply(session: AccessSession, data: ProgressData) {
   }
 }
 
+/** Sent only when there is something to flag. */
+function helpField(session: AccessSession) {
+  const help = chaptersNeedingHelp(session);
+  return help.length ? { help } : {};
+}
+
 const lastSent = new Map<string, string>();
 let queue: Promise<void> = Promise.resolve();
 
@@ -143,6 +150,7 @@ export function syncProgress(session: AccessSession): Promise<void> {
             lessonCount,
             activities: progress.activities,
             quiz: progress.latestQuiz?.score ?? null,
+            ...helpField(session),
           },
         }, remote.server);
         lastSent.set(session.id, JSON.stringify(collect(session)));
@@ -179,7 +187,7 @@ export type Credentials = { id: string; name: string; code: string; pin: string 
 export type ServerClass = {
   id: string;
   name: string;
-  students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null } }[];
+  students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null; help?: number[] } }[];
 };
 const token = (session: AccessSession) => session.remote!.token;
 export const teacherApi = {

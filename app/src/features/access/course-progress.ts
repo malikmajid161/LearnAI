@@ -71,6 +71,15 @@ export function courseProgressScore(scope: string, session = readAccessSession()
   }
 }
 
+export function courseProgressEntry(scope: string, session = readAccessSession()) {
+  try {
+    const value: Entry | null = JSON.parse(localStorage.getItem(entryPrefix(session) + scope) ?? "null");
+    return typeof value?.score === "number" && typeof value.at === "number" ? { score: value.score, at: value.at } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function courseProgress(session = readAccessSession()) {
   const prefix = entryPrefix(session);
   function entry(scope: string): Entry | null {

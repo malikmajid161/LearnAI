@@ -1,5 +1,6 @@
 // Tasks implementation. Owner: Majid.
 import bank from "../../quiz/tasks.json";
+import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
 export type Task = (typeof bank)[number];
 export const tasks = bank;
 /** Hash at this module boundary. */
@@ -16,9 +17,13 @@ export function selectTasks(scope: string, attempt: number) {
   const ordered = [...pool].sort(
     (a, b) => hash(`${attempt}:${a.id}`) - hash(`${attempt}:${b.id}`),
   );
-  const count = scope === "chapter" ? 8 : 4;
+  // Chapter attempts take 3 of the 4 tasks per lesson and difficulty; a retake swaps them.
+  const chosen =
+    scope === "chapter"
+      ? new Set(rotateByGroup(pool, attempt, (q) => `${q.lesson}:${q.difficulty}`, () => 3))
+      : new Set(pool);
   return ["easy", "medium", "hard"].flatMap((d) =>
-    ordered.filter((q) => q.difficulty === d).slice(0, count),
+    ordered.filter((q) => q.difficulty === d && chosen.has(q)),
   );
 }
 /** Task Points at this module boundary. */
