@@ -292,3 +292,6 @@
     min-height: 540px;
   }
 }
+
+/* The stage has a minimum height; without this its aspect ratio makes it wider than a phone screen. */
+#root .gl-activity-mode .chapter-stage { width: 100%; max-width: 100%; }
