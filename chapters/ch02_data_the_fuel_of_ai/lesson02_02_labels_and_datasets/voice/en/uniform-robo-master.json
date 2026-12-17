@@ -1,5 +1,5 @@
 {
-  "text": "Start with examples we have checked. Here are drawings of two bottles and two cans. This organised collection is our dataset. One drawing is one example. For this simple drawing model, we measure width and height. These measurements are features: information about the example. The row code is only an identifier. It does not tell us the shape. A label depends on the job. For sorting containers, the label might be bottle or can. For checking recycling rules, the same item might be labelled recyclable. Decide the task before naming the answers. It compares those two measurements with the teaching examples. Our model finds the nearest example and uses that example's label. The highlighted row is chosen by the calculation, not by the animation. Watch the same new drawing again. A wrong label on its nearest example can change the model's answer. More rows do not fix a wrong name automatically. Check the labels against the actual items. That is the useful chain: examples form a dataset; features describe each example; labels give the answers for a task. The quality of this information matters. Let us investigate that in the school garden.",
+  "text": "Start with examples we have checked. Here are drawings of two bottles and two cans. This organised collection is our dataset. One drawing is one example. For this simple drawing model, we measure width and height. These measurements are features: information about the example. The row code is only an identifier. It does not tell us the shape. A label depends on the job. For sorting containers, the label might be bottle or can. For checking recycling rules, the same item might be labelled recyclable. Decide the task before naming the answers. It asks: which drawing that I already know is most like this one? It compares width and height with each row, finds the closest, and borrows its label. If the closest one is a bottle, my answer is bottle. Watch the same new drawing again. A wrong label on its nearest example can change the model's answer. More rows do not fix a wrong name automatically. Check the labels against the actual items. That is the useful chain: examples form a dataset; features describe each example; labels give the answers for a task. The quality of this information matters. Let us investigate that in the school garden.",
   "voice": "en-US-GuyNeural",
   "pitch": "+0Hz",
   "words": [
@@ -469,499 +469,534 @@
       "end": 40.1625
     },
     {
-      "text": "compares",
+      "text": "asks",
       "start": 40.1875,
-      "end": 40.625
+      "end": 40.55
     },
     {
-      "text": "those",
-      "start": 40.65,
-      "end": 40.85
-    },
-    {
-      "text": "two",
-      "start": 40.875,
-      "end": 41.0375
-    },
-    {
-      "text": "measurements",
-      "start": 41.05,
-      "end": 41.6
-    },
-    {
-      "text": "with",
-      "start": 41.625,
-      "end": 41.7625
-    },
-    {
-      "text": "the",
-      "start": 41.775,
-      "end": 41.8875
-    },
-    {
-      "text": "teaching",
-      "start": 41.9,
-      "end": 42.2875
-    },
-    {
-      "text": "examples",
-      "start": 42.3,
-      "end": 42.975
-    },
-    {
-      "text": "Our",
-      "start": 43.8625,
-      "end": 44.075
-    },
-    {
-      "text": "model",
-      "start": 44.1,
-      "end": 44.45
-    },
-    {
-      "text": "finds",
-      "start": 44.475,
-      "end": 44.775
-    },
-    {
-      "text": "the",
-      "start": 44.8,
-      "end": 44.8875
-    },
-    {
-      "text": "nearest",
-      "start": 44.9,
-      "end": 45.2875
-    },
-    {
-      "text": "example",
-      "start": 45.3125,
-      "end": 45.825
-    },
-    {
-      "text": "and",
-      "start": 45.8375,
-      "end": 45.925
-    },
-    {
-      "text": "uses",
-      "start": 45.95,
-      "end": 46.2875
-    },
-    {
-      "text": "that",
-      "start": 46.3125,
-      "end": 46.4375
-    },
-    {
-      "text": "example's",
-      "start": 46.45,
-      "end": 46.975
-    },
-    {
-      "text": "label",
-      "start": 46.9875,
-      "end": 47.425
-    },
-    {
-      "text": "The",
-      "start": 48.3125,
-      "end": 48.4375
-    },
-    {
-      "text": "highlighted",
-      "start": 48.4625,
-      "end": 48.9875
-    },
-    {
-      "text": "row",
-      "start": 49.0125,
-      "end": 49.2375
-    },
-    {
-      "text": "is",
-      "start": 49.25,
-      "end": 49.3625
-    },
-    {
-      "text": "chosen",
-      "start": 49.375,
-      "end": 49.775
-    },
-    {
-      "text": "by",
-      "start": 49.8,
-      "end": 49.9125
-    },
-    {
-      "text": "the",
-      "start": 49.925,
-      "end": 50.025
-    },
-    {
-      "text": "calculation",
-      "start": 50.0375,
-      "end": 50.7625
-    },
-    {
-      "text": "not",
-      "start": 50.9875,
-      "end": 51.1875
-    },
-    {
-      "text": "by",
-      "start": 51.2,
-      "end": 51.3375
-    },
-    {
-      "text": "the",
-      "start": 51.35,
-      "end": 51.45
-    },
-    {
-      "text": "animation",
-      "start": 51.475,
-      "end": 52.1625
-    },
-    {
-      "text": "Watch",
-      "start": 53.05,
-      "end": 53.4125
-    },
-    {
-      "text": "the",
-      "start": 53.4375,
-      "end": 53.5625
-    },
-    {
-      "text": "same",
-      "start": 53.575,
-      "end": 53.8875
-    },
-    {
-      "text": "new",
-      "start": 53.9125,
-      "end": 54.0875
+      "text": "which",
+      "start": 40.7375,
+      "end": 40.9375
     },
     {
       "text": "drawing",
-      "start": 54.1125,
-      "end": 54.5
-    },
-    {
-      "text": "again",
-      "start": 54.5125,
-      "end": 54.8875
-    },
-    {
-      "text": "A",
-      "start": 55.7625,
-      "end": 55.8875
-    },
-    {
-      "text": "wrong",
-      "start": 55.9125,
-      "end": 56.175
-    },
-    {
-      "text": "label",
-      "start": 56.2,
-      "end": 56.5375
-    },
-    {
-      "text": "on",
-      "start": 56.5625,
-      "end": 56.6625
-    },
-    {
-      "text": "its",
-      "start": 56.6875,
-      "end": 56.8375
-    },
-    {
-      "text": "nearest",
-      "start": 56.85,
-      "end": 57.2375
-    },
-    {
-      "text": "example",
-      "start": 57.2625,
-      "end": 57.7625
-    },
-    {
-      "text": "can",
-      "start": 57.7875,
-      "end": 57.95
-    },
-    {
-      "text": "change",
-      "start": 57.975,
-      "end": 58.2875
-    },
-    {
-      "text": "the",
-      "start": 58.3125,
-      "end": 58.4
-    },
-    {
-      "text": "model's",
-      "start": 58.4125,
-      "end": 58.8
-    },
-    {
-      "text": "answer",
-      "start": 58.825,
-      "end": 59.275
-    },
-    {
-      "text": "More",
-      "start": 60.1625,
-      "end": 60.45
-    },
-    {
-      "text": "rows",
-      "start": 60.475,
-      "end": 60.7625
-    },
-    {
-      "text": "do",
-      "start": 60.7875,
-      "end": 60.9125
-    },
-    {
-      "text": "not",
-      "start": 60.925,
-      "end": 61.125
-    },
-    {
-      "text": "fix",
-      "start": 61.15,
-      "end": 61.4125
-    },
-    {
-      "text": "a",
-      "start": 61.4375,
-      "end": 61.5
-    },
-    {
-      "text": "wrong",
-      "start": 61.525,
-      "end": 61.8125
-    },
-    {
-      "text": "name",
-      "start": 61.8375,
-      "end": 62.0625
-    },
-    {
-      "text": "automatically",
-      "start": 62.0875,
-      "end": 62.925
-    },
-    {
-      "text": "Check",
-      "start": 63.8125,
-      "end": 64.075
-    },
-    {
-      "text": "the",
-      "start": 64.1,
-      "end": 64.2125
-    },
-    {
-      "text": "labels",
-      "start": 64.225,
-      "end": 64.6125
-    },
-    {
-      "text": "against",
-      "start": 64.6375,
-      "end": 64.975
-    },
-    {
-      "text": "the",
-      "start": 65.0,
-      "end": 65.1
-    },
-    {
-      "text": "actual",
-      "start": 65.1125,
-      "end": 65.5875
-    },
-    {
-      "text": "items",
-      "start": 65.6125,
-      "end": 66.1
-    },
-    {
-      "text": "That",
-      "start": 66.9875,
-      "end": 67.2
-    },
-    {
-      "text": "is",
-      "start": 67.2125,
-      "end": 67.3375
-    },
-    {
-      "text": "the",
-      "start": 67.3625,
-      "end": 67.4375
-    },
-    {
-      "text": "useful",
-      "start": 67.45,
-      "end": 67.8125
-    },
-    {
-      "text": "chain",
-      "start": 67.8375,
-      "end": 68.175
-    },
-    {
-      "text": "examples",
-      "start": 68.35,
-      "end": 68.8625
-    },
-    {
-      "text": "form",
-      "start": 68.8875,
-      "end": 69.1
-    },
-    {
-      "text": "a",
-      "start": 69.1125,
-      "end": 69.175
-    },
-    {
-      "text": "dataset",
-      "start": 69.1875,
-      "end": 69.7
-    },
-    {
-      "text": "features",
-      "start": 69.95,
-      "end": 70.3
-    },
-    {
-      "text": "describe",
-      "start": 70.3125,
-      "end": 70.725
-    },
-    {
-      "text": "each",
-      "start": 70.75,
-      "end": 70.9
-    },
-    {
-      "text": "example",
-      "start": 70.925,
-      "end": 71.4
-    },
-    {
-      "text": "labels",
-      "start": 71.625,
-      "end": 71.975
-    },
-    {
-      "text": "give",
-      "start": 72.0,
-      "end": 72.15
-    },
-    {
-      "text": "the",
-      "start": 72.175,
-      "end": 72.2625
-    },
-    {
-      "text": "answers",
-      "start": 72.2875,
-      "end": 72.6375
-    },
-    {
-      "text": "for",
-      "start": 72.6625,
-      "end": 72.8125
-    },
-    {
-      "text": "a",
-      "start": 72.825,
-      "end": 72.875
-    },
-    {
-      "text": "task",
-      "start": 72.8875,
-      "end": 73.3625
-    },
-    {
-      "text": "The",
-      "start": 74.25,
-      "end": 74.4
-    },
-    {
-      "text": "quality",
-      "start": 74.425,
-      "end": 74.9
-    },
-    {
-      "text": "of",
-      "start": 74.925,
-      "end": 75.0
-    },
-    {
-      "text": "this",
-      "start": 75.025,
-      "end": 75.2
-    },
-    {
-      "text": "information",
-      "start": 75.2125,
-      "end": 75.8875
-    },
-    {
-      "text": "matters",
-      "start": 75.9125,
-      "end": 76.4
-    },
-    {
-      "text": "Let",
-      "start": 77.2875,
-      "end": 77.525
-    },
-    {
-      "text": "us",
-      "start": 77.5375,
-      "end": 77.6625
-    },
-    {
-      "text": "investigate",
-      "start": 77.6875,
-      "end": 78.4125
+      "start": 40.95,
+      "end": 41.2625
     },
     {
       "text": "that",
-      "start": 78.4375,
-      "end": 78.6
+      "start": 41.2875,
+      "end": 41.425
     },
     {
-      "text": "in",
-      "start": 78.625,
-      "end": 78.7125
+      "text": "I",
+      "start": 41.45,
+      "end": 41.525
+    },
+    {
+      "text": "already",
+      "start": 41.55,
+      "end": 41.95
+    },
+    {
+      "text": "know",
+      "start": 41.975,
+      "end": 42.1625
+    },
+    {
+      "text": "is",
+      "start": 42.175,
+      "end": 42.2875
+    },
+    {
+      "text": "most",
+      "start": 42.3125,
+      "end": 42.5625
+    },
+    {
+      "text": "like",
+      "start": 42.575,
+      "end": 42.7125
+    },
+    {
+      "text": "this",
+      "start": 42.7375,
+      "end": 42.925
+    },
+    {
+      "text": "one",
+      "start": 42.9375,
+      "end": 43.1875
+    },
+    {
+      "text": "It",
+      "start": 44.075,
+      "end": 44.225
+    },
+    {
+      "text": "compares",
+      "start": 44.25,
+      "end": 44.6625
+    },
+    {
+      "text": "width",
+      "start": 44.6875,
+      "end": 44.925
+    },
+    {
+      "text": "and",
+      "start": 44.9375,
+      "end": 45.0
+    },
+    {
+      "text": "height",
+      "start": 45.025,
+      "end": 45.2375
+    },
+    {
+      "text": "with",
+      "start": 45.2625,
+      "end": 45.4125
+    },
+    {
+      "text": "each",
+      "start": 45.4375,
+      "end": 45.5875
+    },
+    {
+      "text": "row",
+      "start": 45.6125,
+      "end": 45.9
+    },
+    {
+      "text": "finds",
+      "start": 46.15,
+      "end": 46.425
     },
     {
       "text": "the",
-      "start": 78.7375,
-      "end": 78.8375
+      "start": 46.45,
+      "end": 46.55
+    },
+    {
+      "text": "closest",
+      "start": 46.575,
+      "end": 47.05
+    },
+    {
+      "text": "and",
+      "start": 47.225,
+      "end": 47.3375
+    },
+    {
+      "text": "borrows",
+      "start": 47.3625,
+      "end": 47.6875
+    },
+    {
+      "text": "its",
+      "start": 47.7125,
+      "end": 47.85
+    },
+    {
+      "text": "label",
+      "start": 47.875,
+      "end": 48.275
+    },
+    {
+      "text": "If",
+      "start": 49.15,
+      "end": 49.325
+    },
+    {
+      "text": "the",
+      "start": 49.3375,
+      "end": 49.4375
+    },
+    {
+      "text": "closest",
+      "start": 49.4625,
+      "end": 49.9
+    },
+    {
+      "text": "one",
+      "start": 49.925,
+      "end": 50.1
+    },
+    {
+      "text": "is",
+      "start": 50.125,
+      "end": 50.25
+    },
+    {
+      "text": "a",
+      "start": 50.275,
+      "end": 50.3375
+    },
+    {
+      "text": "bottle",
+      "start": 50.35,
+      "end": 50.7125
+    },
+    {
+      "text": "my",
+      "start": 50.9,
+      "end": 51.0375
+    },
+    {
+      "text": "answer",
+      "start": 51.0625,
+      "end": 51.4125
+    },
+    {
+      "text": "is",
+      "start": 51.4375,
+      "end": 51.5625
+    },
+    {
+      "text": "bottle",
+      "start": 51.5875,
+      "end": 52.05
+    },
+    {
+      "text": "Watch",
+      "start": 52.925,
+      "end": 53.2875
+    },
+    {
+      "text": "the",
+      "start": 53.3125,
+      "end": 53.4375
+    },
+    {
+      "text": "same",
+      "start": 53.45,
+      "end": 53.7625
+    },
+    {
+      "text": "new",
+      "start": 53.7875,
+      "end": 53.9625
+    },
+    {
+      "text": "drawing",
+      "start": 53.9875,
+      "end": 54.375
+    },
+    {
+      "text": "again",
+      "start": 54.3875,
+      "end": 54.7625
+    },
+    {
+      "text": "A",
+      "start": 55.6375,
+      "end": 55.7625
+    },
+    {
+      "text": "wrong",
+      "start": 55.7875,
+      "end": 56.05
+    },
+    {
+      "text": "label",
+      "start": 56.075,
+      "end": 56.4125
+    },
+    {
+      "text": "on",
+      "start": 56.4375,
+      "end": 56.5375
+    },
+    {
+      "text": "its",
+      "start": 56.5625,
+      "end": 56.7125
+    },
+    {
+      "text": "nearest",
+      "start": 56.725,
+      "end": 57.1125
+    },
+    {
+      "text": "example",
+      "start": 57.1375,
+      "end": 57.6375
+    },
+    {
+      "text": "can",
+      "start": 57.6625,
+      "end": 57.825
+    },
+    {
+      "text": "change",
+      "start": 57.85,
+      "end": 58.1625
+    },
+    {
+      "text": "the",
+      "start": 58.1875,
+      "end": 58.275
+    },
+    {
+      "text": "model's",
+      "start": 58.2875,
+      "end": 58.675
+    },
+    {
+      "text": "answer",
+      "start": 58.7,
+      "end": 59.15
+    },
+    {
+      "text": "More",
+      "start": 60.0375,
+      "end": 60.325
+    },
+    {
+      "text": "rows",
+      "start": 60.35,
+      "end": 60.6375
+    },
+    {
+      "text": "do",
+      "start": 60.6625,
+      "end": 60.7875
+    },
+    {
+      "text": "not",
+      "start": 60.8,
+      "end": 61.0
+    },
+    {
+      "text": "fix",
+      "start": 61.025,
+      "end": 61.2875
+    },
+    {
+      "text": "a",
+      "start": 61.3125,
+      "end": 61.375
+    },
+    {
+      "text": "wrong",
+      "start": 61.4,
+      "end": 61.6875
+    },
+    {
+      "text": "name",
+      "start": 61.7125,
+      "end": 61.9375
+    },
+    {
+      "text": "automatically",
+      "start": 61.9625,
+      "end": 62.8
+    },
+    {
+      "text": "Check",
+      "start": 63.6875,
+      "end": 63.95
+    },
+    {
+      "text": "the",
+      "start": 63.975,
+      "end": 64.0875
+    },
+    {
+      "text": "labels",
+      "start": 64.1,
+      "end": 64.4875
+    },
+    {
+      "text": "against",
+      "start": 64.5125,
+      "end": 64.85
+    },
+    {
+      "text": "the",
+      "start": 64.875,
+      "end": 64.975
+    },
+    {
+      "text": "actual",
+      "start": 64.9875,
+      "end": 65.4625
+    },
+    {
+      "text": "items",
+      "start": 65.4875,
+      "end": 65.975
+    },
+    {
+      "text": "That",
+      "start": 66.8625,
+      "end": 67.075
+    },
+    {
+      "text": "is",
+      "start": 67.0875,
+      "end": 67.2125
+    },
+    {
+      "text": "the",
+      "start": 67.2375,
+      "end": 67.3125
+    },
+    {
+      "text": "useful",
+      "start": 67.325,
+      "end": 67.6875
+    },
+    {
+      "text": "chain",
+      "start": 67.7125,
+      "end": 68.05
+    },
+    {
+      "text": "examples",
+      "start": 68.225,
+      "end": 68.7375
+    },
+    {
+      "text": "form",
+      "start": 68.7625,
+      "end": 68.975
+    },
+    {
+      "text": "a",
+      "start": 68.9875,
+      "end": 69.05
+    },
+    {
+      "text": "dataset",
+      "start": 69.0625,
+      "end": 69.575
+    },
+    {
+      "text": "features",
+      "start": 69.825,
+      "end": 70.175
+    },
+    {
+      "text": "describe",
+      "start": 70.1875,
+      "end": 70.6
+    },
+    {
+      "text": "each",
+      "start": 70.625,
+      "end": 70.775
+    },
+    {
+      "text": "example",
+      "start": 70.8,
+      "end": 71.275
+    },
+    {
+      "text": "labels",
+      "start": 71.5,
+      "end": 71.85
+    },
+    {
+      "text": "give",
+      "start": 71.875,
+      "end": 72.025
+    },
+    {
+      "text": "the",
+      "start": 72.05,
+      "end": 72.1375
+    },
+    {
+      "text": "answers",
+      "start": 72.1625,
+      "end": 72.5125
+    },
+    {
+      "text": "for",
+      "start": 72.5375,
+      "end": 72.6875
+    },
+    {
+      "text": "a",
+      "start": 72.7,
+      "end": 72.75
+    },
+    {
+      "text": "task",
+      "start": 72.7625,
+      "end": 73.2375
+    },
+    {
+      "text": "The",
+      "start": 74.125,
+      "end": 74.275
+    },
+    {
+      "text": "quality",
+      "start": 74.3,
+      "end": 74.775
+    },
+    {
+      "text": "of",
+      "start": 74.8,
+      "end": 74.875
+    },
+    {
+      "text": "this",
+      "start": 74.9,
+      "end": 75.075
+    },
+    {
+      "text": "information",
+      "start": 75.0875,
+      "end": 75.7625
+    },
+    {
+      "text": "matters",
+      "start": 75.7875,
+      "end": 76.275
+    },
+    {
+      "text": "Let",
+      "start": 77.1625,
+      "end": 77.4
+    },
+    {
+      "text": "us",
+      "start": 77.4125,
+      "end": 77.5375
+    },
+    {
+      "text": "investigate",
+      "start": 77.5625,
+      "end": 78.2875
+    },
+    {
+      "text": "that",
+      "start": 78.3125,
+      "end": 78.475
+    },
+    {
+      "text": "in",
+      "start": 78.5,
+      "end": 78.5875
+    },
+    {
+      "text": "the",
+      "start": 78.6125,
+      "end": 78.7125
     },
     {
       "text": "school",
-      "start": 78.85,
-      "end": 79.175
+      "start": 78.725,
+      "end": 79.05
     },
     {
       "text": "garden",
-      "start": 79.1875,
-      "end": 79.6375
+      "start": 79.0625,
+      "end": 79.5125
     }
   ]
 }
