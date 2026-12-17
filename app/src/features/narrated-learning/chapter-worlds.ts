@@ -1,7 +1,7 @@
-import dataRoom from "./assets/chapter-2-room.png?url";
-import workshop from "./assets/chapter-3-room.png?url";
-import studio from "./assets/chapter-4-room.png?url";
-import classroom from "../../../../chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-modern.png?url";
+import dataRoom from "./assets/chapter-2-room.webp?url";
+import workshop from "./assets/chapter-3-room.webp?url";
+import studio from "./assets/chapter-4-room.webp?url";
+import classroom from "../../../../chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-modern.webp?url";
 export const chapterWorlds = {
   1: {
     room: classroom,

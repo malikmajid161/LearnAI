@@ -365,6 +365,8 @@ export default function ThreeCharacterScene(input: SceneInput) {
   } | null>(null);
   const latest = useRef(input);
   latest.current = input;
+  // Next time a frame may be drawn, and a pending draw of the newest state.
+  const pacing = useRef({ gap: 38, last: 0, timer: 0 });
   const [failed, setFailed] = useState(false);
   const { language } = useInterfaceLanguage();
   useEffect(() => {
@@ -381,7 +383,17 @@ export default function ThreeCharacterScene(input: SceneInput) {
       setFailed(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.3));
+    // Without a working graphics driver the browser draws 3D on the CPU, so
+    // those computers get fewer, smaller frames.
+    const gl = renderer.getContext();
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const software = /swiftshader|llvmpipe|software|basic render/i.test(
+      info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "",
+    );
+    pacing.current.gap = software ? 160 : 38;
+    renderer.setPixelRatio(
+      software ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.3),
+    );
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
     element.appendChild(renderer.domElement);
@@ -547,12 +559,27 @@ export default function ThreeCharacterScene(input: SceneInput) {
     };
     resize();
     return () => {
+      window.clearTimeout(pacing.current.timer);
+      pacing.current.timer = 0;
       sceneState.current?.dispose();
       sceneState.current = null;
     };
   }, [input.chapter]);
   useEffect(() => {
-    sceneState.current?.paint(input);
+    // Drawing the characters is the most expensive part of a lesson. A fast
+    // computer draws about 24 times a second; a slow one draws less often, so
+    // narration, captions and buttons stay responsive.
+    const pace = pacing.current;
+    if (pace.timer) return;
+    const draw = () => {
+      pace.timer = 0;
+      const started = performance.now();
+      sceneState.current?.paint(latest.current);
+      pace.last = started;
+    };
+    const wait = pace.last + pace.gap - performance.now();
+    if (wait <= 0) draw();
+    else pace.timer = window.setTimeout(draw, wait);
   }, [
     input.clock,
     input.duration,

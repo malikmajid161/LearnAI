@@ -128,7 +128,11 @@ export function syncProgress(session: AccessSession): Promise<void> {
       const merged = mergeProgress(collect(session), saved.data);
       apply(session, merged);
       const snapshot = JSON.stringify(merged);
-      if (snapshot === JSON.stringify(saved.data) || (saved.version === 0 && snapshot === "{}")) return;
+      if (snapshot === JSON.stringify(saved.data) || (saved.version === 0 && snapshot === "{}")) {
+        // Already up to date: remember that, so an idle student stops polling the server.
+        lastSent.set(session.id, JSON.stringify(collect(session)));
+        return;
+      }
       const progress = courseProgress(session);
       try {
         await request("/me/progress", remote.token, "PUT", {

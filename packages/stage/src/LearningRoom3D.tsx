@@ -1,7 +1,7 @@
 // Original lightweight 3D classroom, rigs and props. All movement reads the Stage world clock. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import computerObjects from "./assets/computer-objects.png";
+import computerObjects from "./assets/computer-objects.webp";
 import { Classroom, type ClassroomProps } from "./Classroom";
 import { actorHand } from "./world";
 import { mouthShape } from "./speech-motion";

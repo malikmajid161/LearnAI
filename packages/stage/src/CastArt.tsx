@@ -1,5 +1,5 @@
 // Original 3D-style character artwork. This is an image, not an animated 3D mesh. Owner: Majid.
-import cast from "./assets/discovery-cast.png";
+import cast from "./assets/discovery-cast.webp";
 export function CastArt({
   character = "all",
   portrait = false,

@@ -5,7 +5,7 @@
     {
       "id": "question",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 0.21899999999999997,
       "end": 5.781,
       "text": "Robo, I watched cricket videos yesterday. Today my phone suggests football. How did it choose that?",
@@ -95,7 +95,7 @@
     {
       "id": "pattern",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 6.021,
       "end": 8.875,
       "text": "So it notices that sport appears more often in my history?",
@@ -160,7 +160,7 @@
     {
       "id": "not-mind",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 9.221,
       "end": 13.541,
       "text": "The app does not read my thoughts. It only sees the choices it has information about.",
@@ -250,7 +250,7 @@
     {
       "id": "change",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 13.781,
       "end": 16.079,
       "text": "What if I start watching drawing videos instead?",
@@ -300,7 +300,7 @@
     {
       "id": "more-jobs",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 16.383000000000003,
       "end": 19.109,
       "text": "Are recommendations the only way I use AI?",
@@ -350,7 +350,7 @@
     {
       "id": "narrow-question",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 19.37,
       "end": 23.319,
       "text": "If a tool is good at finding photos, can it do every other AI job too?",
@@ -440,7 +440,7 @@
     {
       "id": "limit",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 23.481,
       "end": 29.151,
       "text": "And my cricket history might be misleading. I watched those videos for my brother. Today I want to paint!",
@@ -545,7 +545,7 @@
     {
       "id": "recap",
       "speaker": "sana",
-      "path": "en/sana.wav",
+      "path": "en/sana.mp3",
       "start": 29.284000000000002,
       "end": 37.68791383219955,
       "text": "Now I can follow the idea. An app gets information, uses learned patterns, and makes a suggestion or a guess. I still need to check the result.",
@@ -690,7 +690,7 @@
     {
       "id": "guess",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 0.21899999999999997,
       "end": 9.301,
       "text": "It used your past choices to make a guess. AI is often hidden inside ordinary apps, helping with one small job. Let's follow this suggestion from the start.",
@@ -840,7 +840,7 @@
     {
       "id": "history",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 9.477,
       "end": 16.459,
       "text": "Here are three example views. Two cricket videos and one video about the Moon. The app has more examples of sport than science.",
@@ -965,7 +965,7 @@
     {
       "id": "recommend",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 16.635,
       "end": 27.68,
       "text": "Exactly. Our tiny recommendation model counts those topics. It ranks a new sports video first. A real app uses many more clues, but it is still estimating what might interest you.",
@@ -1130,7 +1130,7 @@
     {
       "id": "changed-result",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 27.877000000000002,
       "end": 37.263,
       "text": "Look at this new example history. Art now appears most often. The same model puts a drawing video first. The information changed, so the suggestion changed too.",
@@ -1275,7 +1275,7 @@
     {
       "id": "photo",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 37.461,
       "end": 47.597,
       "text": "Think of photo search. You type cat. A model looks for visual patterns learned from pictures, then finds photos that may contain a cat. A blurry picture can lead to a mistake.",
@@ -1445,7 +1445,7 @@
     {
       "id": "voice",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 47.803000000000004,
       "end": 56.885,
       "text": "Voice typing has a different input. It uses a recording of speech and guesses the words. Background noise can make the guessed words wrong. Always check what it writes.",
@@ -1600,7 +1600,7 @@
     {
       "id": "narrow-answer",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 57.104,
       "end": 68.829,
       "text": "No. These tools are designed for particular kinds of jobs. Photo search, speech recognition and recommendations use different information and learned patterns. One skill does not mean every skill.",
@@ -1755,7 +1755,7 @@
     {
       "id": "choice",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 68.984,
       "end": 77.183,
       "text": "That is why a suggestion is a guess, not an instruction. The app has only part of the story. You can ignore its suggestion and choose for yourself.",
@@ -1905,7 +1905,7 @@
     {
       "id": "bridge",
       "speaker": "robo",
-      "path": "en/robo.wav",
+      "path": "en/robo.mp3",
       "start": 77.572,
       "end": 91.505,
       "text": "Exactly. Pictures, speech, words and past choices are all information. We call that data. In Chapter Two, we will discover what kinds of data help a model learn. For now, try the separate activity when you are ready.",

@@ -1,15 +1,8 @@
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode, useMemo } from "react";
 import { chapterWorlds } from "./chapter-worlds";
 import { storyProp, type ChapterWorld } from "./chapter-motion";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import cast from "../../../../chapters/ch01_what_is_ai/lesson01_03_ai_in_everyday_life/assets/sana-robo.png?url";
+import cast from "../../../../chapters/ch01_what_is_ai/lesson01_03_ai_in_everyday_life/assets/sana-robo.webp?url";
 import "./story-player.css";
 const ThreeCharacterScene = lazy(() => import("./ThreeCharacterScene"));
 
@@ -34,6 +27,8 @@ const stamp = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
 /** Live character scene, whose visual time follows the bundled recording clock. */
+const FRAME_MS = 1000 / 24 - 2;
+
 export function StoryPlayer({
   scenes,
   chapters,
@@ -83,17 +78,19 @@ export function StoryPlayer({
   completionCallback.current = onComplete;
   beatCallback.current = onBeatComplete;
   const beat = scenes[index];
-  const voiceFor = (i: number) =>
-    [...clips]
-      .sort(
-        (a, b) =>
-          Number(b.profile === "uniform-v1") -
-          Number(a.profile === "uniform-v1"),
-      )
-      .find(
-        (clip) =>
-          clip.id === scenes[i].id && (clip.language ?? "en") === language,
-      );
+  // Looked up once per lesson and language, not on every animation frame.
+  const voices = useMemo(() => {
+    const ordered = [...clips].sort(
+      (a, b) =>
+        Number(b.profile === "uniform-v1") - Number(a.profile === "uniform-v1"),
+    );
+    return scenes.map((scene) =>
+      ordered.find(
+        (clip) => clip.id === scene.id && (clip.language ?? "en") === language,
+      ),
+    );
+  }, [scenes, clips, language]);
+  const voiceFor = (i: number) => voices[i];
   const durationFor = (i: number) => {
     const clip = voiceFor(i);
     return clip
@@ -151,6 +148,7 @@ export function StoryPlayer({
     if (!playing) return;
     let frame = 0,
       previous = 0,
+      painted = -Infinity,
       lastAudioTime = elapsed;
     const tick = (now: number) => {
       const delta = previous
@@ -172,7 +170,12 @@ export function StoryPlayer({
       );
       viewed.current.set(index, (viewed.current.get(index) ?? 0) + played);
       lastAudioTime = current;
-      setElapsed(Math.min(duration, current));
+      // Audio is tracked on every frame; the stage is redrawn at most ~24 times
+      // a second, which looks the same and halves the work on a slow laptop.
+      if (now - painted >= FRAME_MS || current >= duration - 0.025) {
+        painted = now;
+        setElapsed(Math.min(duration, current));
+      }
       if (current >= duration - 0.025) {
         audio.current?.pause();
         if (
