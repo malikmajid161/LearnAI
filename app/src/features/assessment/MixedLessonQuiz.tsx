@@ -7,6 +7,7 @@ import { QuizFocusNotice, useQuizFocus } from "./useQuizFocus";
 import { taskScore, type MixedTask } from "./types";
 import rawBanks from "./mixed-banks.json";
 import { readAccessSession } from "../access/preview-access";
+import { shortChoices } from "./short-choices";
 import "./mixed-quiz.css";
 
 const banks = rawBanks as Record<string, MixedTask[]>;
@@ -61,7 +62,8 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   );
   const [saveError, setSaveError] = useState(restored.saveError ?? false),
     [confirm, setConfirm] = useState(false),
-    [reason, setReason] = useState(restored.reason ?? "student");
+    [reason, setReason] = useState(restored.reason ?? "student"),
+    [helpFor, setHelpFor] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null),
     sent = useRef(restored.submitted ?? false);
   useEffect(() => {
@@ -336,6 +338,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
       </main>
     );
   const response = answers[task.id] ?? [];
+  const other = language === "ur" ? "en" : "ur";
   const order = response.length
     ? response
     : [...(task.options ?? [])].reverse().map((option) => option.id);
@@ -404,6 +407,27 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
         <h2 id="mixed-task-heading" ref={heading} tabIndex={-1}>
           {task.stem[language]}
         </h2>
+        <button
+          type="button"
+          className="mixed-help"
+          aria-expanded={helpFor === task.id}
+          onClick={() => setHelpFor(helpFor === task.id ? null : task.id)}
+        >
+          {helpFor === task.id
+            ? t("Hide Urdu", "انگریزی چھپائیں")
+            : t("Not clear? Read it in Urdu · اردو میں پڑھیں", "سمجھ نہیں آیا؟ انگریزی میں پڑھیں · Read in English")}
+        </button>
+        {helpFor === task.id && (
+          <div className="mixed-help-box" lang={other} dir={other === "ur" ? "rtl" : "ltr"}>
+            <strong>{task.stem[other]}</strong>
+            {(task.items || task.options) && (
+              <ul>
+                {task.items?.map((item, i) => <li key={"i" + i}>{item[other]}</li>)}
+                {task.options?.map((option) => <li key={option.id}>{option.text[other]}</li>)}
+              </ul>
+            )}
+          </div>
+        )}
         {task.kind === "order" ? (
           <>
             <p>
@@ -446,30 +470,48 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
         ) : task.kind === "sort" ? (
           <div className="mixed-match">
             {task.items?.map((item, i) => (
-              <label key={i}>
-                <span>{item[language]}</span>
-                <select
-                  value={response[i] ?? ""}
-                  onChange={(event) => {
-                    const next = Array.from(
-                      { length: task.answer.length },
-                      (_, j) => response[j] ?? "",
-                    );
-                    next[i] = event.target.value;
-                    respond(next);
-                  }}
-                >
-                  <option value="">{t("Choose a match", "جوڑ چنیں")}</option>
+              <fieldset key={task.id + i}>
+                <legend>{item[language]}</legend>
+                <div className="mixed-taps">
                   {task.options?.map((option) => (
-                    <option key={option.id} value={option.id}>
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={response[i] === option.id}
+                      onClick={() => {
+                        const next = Array.from(
+                          { length: task.answer.length },
+                          (_, j) => response[j] ?? "",
+                        );
+                        next[i] = option.id;
+                        respond(next);
+                      }}
+                    >
+                      {response[i] === option.id && <span aria-hidden="true">✓ </span>}
                       {option.text[language]}
-                    </option>
+                    </button>
                   ))}
-                </select>
-              </label>
+                </div>
+              </fieldset>
             ))}
           </div>
         ) : (
+          <>
+          {task.kind === "short" && shortChoices[lesson] && (
+            <div className="mixed-taps" role="group" aria-label={t("Tap an answer", "جواب پر دبائیں")}>
+              {shortChoices[lesson].map((choice) => (
+                <button
+                  key={choice.en}
+                  type="button"
+                  aria-pressed={response[0] === choice[language]}
+                  onClick={() => respond([choice[language]])}
+                >
+                  {response[0] === choice[language] && <span aria-hidden="true">✓ </span>}
+                  {choice[language]}
+                </button>
+              ))}
+            </div>
+          )}
           <label className="mixed-entry">
             <span>
               {task.kind === "number"
@@ -486,8 +528,8 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
             <small>
               {task.kind === "short"
                 ? t(
-                    "Use one word or the short term asked for. English and Urdu terms are accepted.",
-                    "پوچھا گیا ایک لفظ یا مختصر اصطلاح لکھیں۔ انگریزی اور اردو اصطلاحیں قبول ہیں۔",
+                    "Tap an answer above, or write it yourself in English or Urdu.",
+                    "اوپر کسی جواب پر دبائیں، یا خود انگریزی یا اردو میں لکھیں۔",
                   )
                 : t(
                     "Enter a number. Urdu digits also work.",
@@ -495,6 +537,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
                   )}
             </small>
           </label>
+          </>
         )}
       </section>
       <div className="mixed-actions">

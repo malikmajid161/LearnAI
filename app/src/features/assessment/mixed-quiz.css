@@ -159,3 +159,12 @@
     flex-basis: 100%;
   }
 }
+
+.mixed-taps { display: flex; flex-wrap: wrap; gap: 10px; }
+.mixed-quiz .mixed-taps button { min-height: 56px; flex: 1 1 140px; border-width: 2px; }
+.mixed-quiz .mixed-taps button[aria-pressed="true"] { border-color: var(--learn-action); background: color-mix(in srgb, var(--learn-action) 12%, var(--learn-surface)); font-weight: 700; }
+.mixed-match fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+.mixed-match legend { padding: 0 0 8px; font-weight: 650; }
+.mixed-quiz .mixed-help { justify-self: start; min-height: 56px; border-style: dashed; color: var(--learn-action); }
+.mixed-help-box { display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--learn-action) 7%, var(--learn-surface)); line-height: 2; }
+.mixed-help-box ul { margin: 0; padding-inline-start: 22px; }
