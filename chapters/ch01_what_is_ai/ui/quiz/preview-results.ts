@@ -23,7 +23,9 @@ export function readPreviewResults(session = readAccessSession()): PreviewSummar
     for (const item of [value.last, value.best]) {
       if (
         !item ||
-        item.total !== 20 ||
+        !Number.isInteger(item.total) ||
+        item.total < 1 ||
+        item.total > 20 ||
         !Number.isInteger(item.correct) ||
         item.correct < 0 ||
         item.correct > item.total ||
@@ -32,7 +34,7 @@ export function readPreviewResults(session = readAccessSession()): PreviewSummar
       )
         return null;
     }
-    if (value.best.correct < value.last.correct) return null;
+    if (value.best.correct / value.best.total < value.last.correct / value.last.total) return null;
     return value as PreviewSummary;
   } catch {
     return null;

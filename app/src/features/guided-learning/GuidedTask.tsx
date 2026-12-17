@@ -19,6 +19,7 @@ export function GuidedTask({
   language,
   onChange,
   earned,
+  reveal = true,
 }: {
   task: Task;
   index: number;
@@ -27,6 +28,8 @@ export function GuidedTask({
   language: Language;
   onChange: (id: string, value: string[]) => void;
   earned: number;
+  /** False after a failed chapter attempt: marks are shown, answers are not. */
+  reveal?: boolean;
 }) {
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
@@ -190,7 +193,7 @@ export function GuidedTask({
               {text("points")}: {earned} / {task.answer.length}
             </strong>
           </p>
-          <p>
+          {reveal && <><p>
             {text("correctChoice")}:{" "}
             {task.answer
               .map(
@@ -201,7 +204,7 @@ export function GuidedTask({
               )
               .join(" → ")}
           </p>
-          <p>{task.explanation[language]}</p>
+          <p>{task.explanation[language]}</p></>}
         </div>
       )}
     </article>

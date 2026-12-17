@@ -204,7 +204,7 @@ export function SchoolTeacherHome({
                           <td>{summary ? <bdi>{summary.lessons}/{summary.lessonCount}</bdi> : "—"}</td>
                           <td>{summary?.activities ?? "—"}</td>
                           <td>{quiz === null ? "—" : percent.format(quiz)}</td>
-                          <td><span className="teacher-workspace-badge" data-status={status}>{status === "pending" ? t("Quiz pending", "کوئز باقی ہے") : status === "on-track" ? t("On track", "مناسب پیش رفت") : t("Needs attention", "توجہ درکار")}</span></td>
+                          <td><span className="teacher-workspace-badge" data-status={status}>{status === "pending" ? t("Quiz pending", "کوئز باقی ہے") : status === "on-track" ? t("On track", "مناسب پیش رفت") : t("Needs attention", "توجہ درکار")}</span>{summary?.help?.length ? <span className="teacher-workspace-badge" data-status="attention">{t("Needs help: chapter", "مدد چاہیے: باب")} <bdi>{summary.help.join(", ")}</bdi></span> : null}</td>
                           <td><button type="button" disabled={busy} onClick={() => reset(id, name)}>{t("New code", "نیا کوڈ")}</button></td>
                         </tr>
                       );

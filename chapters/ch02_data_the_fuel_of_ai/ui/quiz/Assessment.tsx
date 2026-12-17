@@ -1,3 +1,5 @@
+import { RetakeNotice } from "../../../../app/src/features/assessment/RetakeNotice";
+import { chapterRetake } from "../../../../app/src/features/assessment/retake";
 // Assessment implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import { QuizFocusNotice, useQuizFocus } from "../../../../app/src/features/assessment/useQuizFocus";
@@ -131,6 +133,7 @@ export function Assessment({
     setResult(null);
   }
   const quizFocus = useQuizFocus(started && !result, id.current, () => finish(true));
+  const hideAnswers = scope === "chapter" && Boolean(result) && chapterRetake(2).blocked;
   if (result)
     return (
       <section className="c2-card c2-assessment">
@@ -165,7 +168,8 @@ export function Assessment({
               </a>
             </p>
           ))}
-        <details>
+        {scope === "chapter" && <RetakeNotice chapter={2} />}
+        {!hideAnswers && <details>
           <summary>
             {lang === "ur"
               ? "جوابات اور وضاحتیں"
@@ -185,26 +189,15 @@ export function Assessment({
               </p>
             </article>
           ))}
-        </details>
+        </details>}
         <div className="c2-toolbar">
           <button onClick={onBack}>{ui("continue", lang)}</button>
-          {(scope !== "chapter" || number < 4) && (
+          {!hideAnswers && (
             <button className="primary" onClick={retry}>
               {lang === "ur" ? "پوری جانچ دوبارہ" : "New full attempt"}
             </button>
           )}
         </div>
-      </section>
-    );
-  if (!started && scope === "chapter" && history.length >= 4)
-    return (
-      <section className="c2-card">
-        <h2>{ui("result", lang)}</h2>
-        <p>
-          {ui("awarded", lang)}:{" "}
-          {Math.round(Math.max(...history.map((a) => a.awarded)) * 100)}%
-        </p>
-        <button onClick={onBack}>{ui("continue", lang)}</button>
       </section>
     );
   if (!started)

@@ -12,8 +12,7 @@ import { readAccessSession } from "./preview-access";
 import { courseProgressScore } from "./course-progress";
 
 /** Earned marks only: completion credit saved by older builds does not count as a pass. */
-function chapterPassed(chapter: number) {
-  const session = readAccessSession();
+export function chapterPassed(chapter: number, session = readAccessSession()) {
   if (hasRecordedPass(localStorage, session, chapter)) return true;
   const pass = constants.PASS_THRESHOLD;
   if (chapter === 1) {

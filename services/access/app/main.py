@@ -7,6 +7,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from typing import Annotated
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import db as store
@@ -64,6 +66,7 @@ class Summary(BaseModel):
     lessonCount: int = Field(default=0, ge=0, le=10_000)
     activities: int = Field(default=0, ge=0, le=100_000)
     quiz: float | None = Field(default=None, ge=0, le=1)
+    help: list[Annotated[int, Field(ge=1, le=100)]] = Field(default=[], max_length=20)
 
 
 class ProgressUpdate(BaseModel):
