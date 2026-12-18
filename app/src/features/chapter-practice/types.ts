@@ -14,6 +14,7 @@ export type PracticeActivity = {
   initial: number;
   suggested: number;
   model:
+    | "examples"
     | "traffic"
     | "traffic-labels"
     | "sport-share"

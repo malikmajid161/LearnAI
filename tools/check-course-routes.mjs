@@ -41,7 +41,7 @@ try {
     const doc=page('#/chapter/'+chapter);
     assert.ok(doc.querySelector('.course-chapter-layout'),chapter+' overview layout');
     assert.ok(doc.querySelector('h1').textContent.trim(),chapter+' title');
-    assert.equal(doc.querySelectorAll('.chapter-extra-practice a').length,chapter<=4?5:0,chapter+' extra practice links');
+    assert.equal(doc.querySelectorAll('.chapter-extra-practice a').length,practiceActivities.filter(a=>a.chapter===chapter).length,chapter+' extra practice links');
     count++;
   }
   for(const activity of practiceActivities){

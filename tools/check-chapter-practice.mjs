@@ -23,5 +23,5 @@ try {
   if(activity.model==='groups'||activity.model==='iterations')assert.equal(changed.bars.reduce((sum,b)=>sum+b.value,0),24);
   console.log(`PASS ${activity.id}: ${initial.value.toFixed(4)} -> ${changed.value.toFixed(4)}; all valid inputs, invalid boundaries and replay.`);
  }
- if(process.argv.includes('--complete')){assert.equal(practiceActivities.length,20);for(let chapter=1;chapter<=4;chapter++)assert.equal(practiceActivities.filter(a=>a.chapter===chapter).length,5);}
+ if(process.argv.includes('--complete')){assert.equal(practiceActivities.length,21);for(let chapter=1;chapter<=4;chapter++)assert.ok(practiceActivities.filter(a=>a.chapter===chapter).length>=5);}
 } finally {await server.close();}
