@@ -9,6 +9,7 @@ import {
 } from "../../InterfaceLanguage";
 import {
   joinClass,
+  joinLockedSeconds,
   readClass,
   type AccessRole,
   type AccessSession,
@@ -32,6 +33,7 @@ export function AccessEntry({
   const { language } = useInterfaceLanguage(),
     ur = language === "ur";
   const [role, setRole] = useState<AccessRole>("student"),
+    [showPin, setShowPin] = useState(false),
     [id, setId] = useState(""),
     [name, setName] = useState(""),
     [code, setCode] = useState(""),
@@ -97,6 +99,14 @@ export function AccessEntry({
       setErrorField(
         e instanceof Error && e.message === "student-id" ? "id" : "code",
       );
+      if (e instanceof Error && e.message === "locked") {
+        const s = joinLockedSeconds();
+        return setError(
+          ur
+            ? `بہت زیادہ غلط کوڈ۔ ${s} سیکنڈ بعد دوبارہ کوشش کریں۔`
+            : `Too many wrong codes. Try again in ${s} seconds.`,
+        );
+      }
       setError(
         e instanceof Error && e.message === "student-id"
           ? ur
@@ -215,7 +225,7 @@ export function AccessEntry({
                         onChange={(e) => setCode(e.target.value.toUpperCase())}
                         autoComplete="off"
                         dir="ltr"
-                        placeholder={`e.g. ${group.code}`}
+                        placeholder="e.g. K7M2-Q9XB"
                       />
                       <small>
                         {ur
@@ -237,7 +247,7 @@ export function AccessEntry({
                           : "Create a teacher PIN (6 digits)"}
                       <input
                         required
-                        type="password"
+                        type={showPin ? "text" : "password"}
                         inputMode="numeric"
                         maxLength={6}
                         dir="ltr"
@@ -252,7 +262,7 @@ export function AccessEntry({
                         {ur ? "PIN دوبارہ لکھیں" : "Repeat the PIN"}
                         <input
                           required
-                          type="password"
+                          type={showPin ? "text" : "password"}
                           inputMode="numeric"
                           maxLength={6}
                           dir="ltr"
@@ -263,6 +273,14 @@ export function AccessEntry({
                         />
                       </label>
                     )}
+                    <label className="access-show-pin">
+                      <input
+                        type="checkbox"
+                        checked={showPin}
+                        onChange={(e) => setShowPin(e.target.checked)}
+                      />
+                      {ur ? "PIN دکھائیں" : "Show PIN"}
+                    </label>
                     <div className="access-teacher-note">
                       {hasTeacherPin()
                         ? ur

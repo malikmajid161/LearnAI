@@ -12,6 +12,7 @@ import {
   readClass,
   readStudents,
   saveClass,
+  randomClassCode,
   type AccessSession,
   type LocalStudent,
 } from "./preview-access";
@@ -35,6 +36,7 @@ export function TeacherHome({
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [group, setGroup] = useState(readClass);
   const [code, setCode] = useState(group.code);
+  const [showPin, setShowPin] = useState(false);
   const [name, setName] = useState(group.name);
   const [message, setMessage] = useState("");
   const [view, setView] = useState<View>("overview");
@@ -367,15 +369,11 @@ export function TeacherHome({
               </label>
               <label>
                 {t("Class code", "کلاس کوڈ")}
-                <input
-                  value={code}
-                  dir="ltr"
-                  maxLength={12}
-                  onChange={(event) =>
-                    setCode(event.target.value.toUpperCase())
-                  }
-                />
+                <input value={code} dir="ltr" readOnly aria-readonly="true" />
               </label>
+              <button type="button" onClick={() => setCode(randomClassCode())}>
+                {t("Make a new random code", "نیا بے ترتیب کوڈ بنائیں")}
+              </button>
               <button className="teacher-workspace-primary" type="submit">
                 {t("Save changes", "تبدیلیاں محفوظ کریں")}
               </button>
@@ -390,7 +388,7 @@ export function TeacherHome({
               <label>
                 {t("Current teacher PIN", "موجودہ استاد PIN")}
                 <input
-                  type="password"
+                  type={showPin ? "text" : "password"}
                   inputMode="numeric"
                   maxLength={6}
                   dir="ltr"
@@ -402,7 +400,7 @@ export function TeacherHome({
               <label>
                 {t("New teacher PIN (6 digits)", "نیا استاد PIN (۶ ہندسے)")}
                 <input
-                  type="password"
+                  type={showPin ? "text" : "password"}
                   inputMode="numeric"
                   maxLength={6}
                   dir="ltr"
@@ -410,6 +408,14 @@ export function TeacherHome({
                   value={newPin}
                   onChange={(event) => setNewPin(event.target.value)}
                 />
+              </label>
+              <label className="teacher-workspace-check">
+                <input
+                  type="checkbox"
+                  checked={showPin}
+                  onChange={(event) => setShowPin(event.target.checked)}
+                />
+                {t("Show PIN", "PIN دکھائیں")}
               </label>
               <button className="teacher-workspace-primary" type="submit">
                 {t("Change PIN", "PIN بدلیں")}
