@@ -2,6 +2,8 @@
 import type { Line, Text, Theatre } from "./engine";
 import { lesson11 } from "./scripts-1-1";
 import { lesson12 } from "./scripts-1-2";
+import { lesson13 } from "./scripts-1-3";
+import lines13 from "../../../../chapters/ch01_what_is_ai/lesson01_03_ai_in_everyday_life/theatre/lines.json";
 import lines12 from "../../../../chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/theatre/lines.json";
 import lines11 from "../../../../chapters/ch01_what_is_ai/lesson01_01_what_is_ai/theatre/lines.json";
 
@@ -26,5 +28,10 @@ export const theatreLessons: Record<string, TheatreLesson> = {
     prefix: "l12",
     chapters: lesson12.chapters,
     lines: lines12 as Line[],
+  },
+  "1.3": {
+    prefix: "l13",
+    chapters: lesson13.chapters,
+    lines: lines13 as Line[],
   },
 };
