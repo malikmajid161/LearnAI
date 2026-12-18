@@ -135,6 +135,18 @@ export function StoryTheatre({
     [chapters, finish],
   );
 
+  // The story begins by itself as soon as the lesson opens.
+  useEffect(() => {
+    const stage = theatre.current;
+    if (!stage) return;
+    stage.setLang(language);
+    stage.setPaused(false);
+    setStarted(true);
+    setPlaying(true);
+    void play(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lines, audioUrls]);
+
   // Language, speed and sound reach the stage; a language change restarts the chapter.
   useEffect(() => {
     const stage = theatre.current;
@@ -244,11 +256,6 @@ export function StoryTheatre({
               </li>
             ))}
           </ol>
-        )}
-        {!started && (
-          <button type="button" className="theatre-start" onClick={toggle}>
-            ▶ {t("Start the story", "کہانی شروع کریں")}
-          </button>
         )}
       </div>
       <div

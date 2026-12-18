@@ -22,7 +22,8 @@ try {
     assert.equal(doc.querySelectorAll('.story-player').length,1,lesson+' shared player');
     if(doc.querySelector('.story-theatre')){
       assert.equal(doc.querySelectorAll('.story-theatre .story-chapters button').length,5,lesson+' story chapters');
-      assert.ok(doc.querySelector('.story-theatre .theatre-start'),lesson+' start button');
+      assert.ok(doc.querySelector('.story-theatre .theatre-screen'),lesson+' stage');
+      assert.ok(!doc.querySelector('.story-theatre .theatre-start'),lesson+' no start button');
     }else assert.ok(doc.querySelector('.story-player audio')?.getAttribute('src'),lesson+' bundled narration source');
     assert.equal(doc.querySelectorAll('.lecture-heading').length,1,lesson+' shared heading');
     assert.equal(doc.querySelectorAll('.lecture-footer').length,1,lesson+' shared navigation');
