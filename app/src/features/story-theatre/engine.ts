@@ -3,6 +3,7 @@
 // A lesson is an async script that calls these actions in order. Owner: Majid.
 import { el, gradient } from "./svg";
 import { drawIcon, type IconName } from "./icons";
+import { drawPlace, type PlaceKind } from "./scenes";
 import {
   buildCharacter,
   type Arm,
@@ -27,6 +28,7 @@ export interface Hooks {
   audioFor(lineId: string, lang: Lang): string | undefined;
   names: Record<string, Text>;
 }
+export type SceneKind = "class" | "road" | PlaceKind;
 export class Cancelled extends Error {}
 
 const PI = Math.PI;
@@ -322,13 +324,14 @@ export class Theatre {
     return this.wait(ms, fn, linear ? ease.lin : ease.io);
   }
   /** Swaps the backdrop: the classroom or the crossroad model. */
-  scene(kind: "class" | "road") {
+  scene(kind: SceneKind) {
     this.layer.bg.replaceChildren();
     if (kind === "road") this.drawRoad();
-    else this.drawBackground();
+    else if (kind === "class") this.drawBackground();
+    else drawPlace(kind, this.layer.bg, this.svg);
     this.sceneKind = kind;
   }
-  sceneKind: "class" | "road" = "class";
+  sceneKind: SceneKind = "class";
   private drawRoad() {
     const g = this.layer.bg,
       svg = this.svg;

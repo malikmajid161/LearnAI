@@ -1,7 +1,7 @@
 // Shared drawing helpers for the Chapter 3 and Chapter 4 stories. Owner: Majid.
 import { el } from "./svg";
 import type { Theatre, Text } from "./engine";
-import { CARD_Y } from "./cast";
+import { CARD_Y, looks } from "./cast";
 
 export const T = (en: string, ur: string): Text => ({ en, ur });
 
@@ -336,4 +336,9 @@ export async function fly(
     },
     false,
   );
+}
+
+/** A quiet extra character who belongs to the place, such as a visitor or a librarian. */
+export function extra(t: Theatre, who: "ali" | "rabia", x = 885) {
+  return t.cast(who, looks[who], x, who === "rabia" ? 1.6 : 1.45, -1);
 }

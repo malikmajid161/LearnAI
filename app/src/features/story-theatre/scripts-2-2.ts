@@ -2,8 +2,10 @@
 import { el } from "./svg";
 import type { Theatre, Text } from "./engine";
 import { looks, CARD_Y } from "./cast";
+import { extra } from "./scripts-common";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
+const SANA = { ...looks.sana, top: "#f0b43c", topShade: "#c98f1c" };
 const L = (id: string) => "l22." + id;
 const BOTTLE = T("bottle", "بوتل");
 const CAN = T("can", "کین");
@@ -304,7 +306,8 @@ function links(t: Theatre, from: number, near: number) {
 
 /** 1. A pile of checked examples becomes a dataset. */
 async function chapter1(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   t.bin("binB", 820, BOTTLE);
   t.bin("binC", 900, CAN);
@@ -347,7 +350,9 @@ async function chapter1(t: Theatre) {
 
 /** 2. One example sits in one row; width and height are the features. */
 async function chapter2(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const row = rowCard(t, "row", "B-01", 4, 12, 640);
   row.show = false;
@@ -376,7 +381,9 @@ async function chapter2(t: Theatre) {
 
 /** 3. The label is the answer we want the model to learn. */
 async function chapter3(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const row = rowCard(t, "row", "B-01", 4, 12, 640);
   const first = t.say(sana, L("c3.1"));
@@ -417,7 +424,9 @@ async function chapter3(t: Theatre) {
 
 /** 4. A tiny model guesses by borrowing the label of the nearest known example. */
 async function chapter4(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const { items } = examples(t);
   void items;
@@ -451,7 +460,9 @@ async function chapter4(t: Theatre) {
 
 /** 5. One wrong label can change the answer. */
 async function chapter5(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   examples(t);
   unknown(t, "fresh", 780);
@@ -488,7 +499,9 @@ async function chapter5(t: Theatre) {
 
 /** 6. Repair the label, test a new example, and see the whole chain. */
 async function chapter6(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   examples(t);
   t.remove("tag3");

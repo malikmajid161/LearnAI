@@ -2,9 +2,11 @@
 import { el } from "./svg";
 import type { Theatre, Text } from "./engine";
 import { looks, CARD_Y } from "./cast";
+import { extra } from "./scripts-common";
 import { numCard } from "./scripts-2-0";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
+const SANA = { ...looks.sana, top: "#f0b43c", topShade: "#c98f1c" };
 const L = (id: string) => "l21." + id;
 
 /** A poster with a few lines of text. */
@@ -241,7 +243,9 @@ async function pop(t: Theatre, p: { sc: number }) {
 
 /** 1. Four things, four kinds of information. */
 async function chapter1(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const items = [
     poster(t, "poster", 530),
@@ -275,7 +279,9 @@ async function chapter1(t: Theatre) {
 
 /** 2. Text data. */
 async function chapter2(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const post = poster(t, "poster", 640);
   const line = T("The fair opens at 9", "میلہ نو بجے کھلے گا");
@@ -306,7 +312,9 @@ async function chapter2(t: Theatre) {
 
 /** 3. Image data and pixels. */
 async function chapter3(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const ph = photo(t, "photo", 600);
   const first = t.say(sana, L("c3.1"));
@@ -333,7 +341,9 @@ async function chapter3(t: Theatre) {
 
 /** 4. Audio data. */
 async function chapter4(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const w = wave(t, "wave", 620);
   const first = t.say(sana, L("c4.1"));
@@ -360,7 +370,9 @@ async function chapter4(t: Theatre) {
 
 /** 5. Numbers need a unit. */
 async function chapter5(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const first = t.say(sana, L("c5.1"));
   const stalls = [
@@ -398,7 +410,9 @@ async function chapter5(t: Theatre) {
 
 /** 6. Choose the data that answers the question. */
 async function chapter6(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const items = [
     poster(t, "poster", 520),

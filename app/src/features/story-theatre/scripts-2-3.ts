@@ -2,8 +2,10 @@
 import { el } from "./svg";
 import type { Theatre, Text } from "./engine";
 import { looks, CARD_Y } from "./cast";
+import { extra } from "./scripts-common";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
+const SANA = { ...looks.sana, top: "#5fa86a", topShade: "#3f8450" };
 const L = (id: string) => "l23." + id;
 const HEALTHY = T("healthy", "صحت مند");
 const DAMAGED = T("damaged", "خراب");
@@ -245,7 +247,9 @@ const SUN_X = [520, 580, 640, 700];
 
 /** 1. A model trained only on sunny leaves meets a shaded leaf. */
 async function chapter1(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("garden");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const leaves = SUN_X.map((x, i) => leaf(t, "s" + i, x, CARD_Y, "sun"));
   leaves.forEach((p) => (p.show = false));
@@ -279,7 +283,9 @@ async function chapter1(t: Theatre) {
 
 /** 2. A blank is not zero. */
 async function chapter2(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("garden");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   dataRow(t, "r1", ["L1", "12", "sun"], 650, CARD_Y - 56);
   let blank = dataRow(t, "r2", ["L2", "", "sun"], 650, CARD_Y - 14);
@@ -324,7 +330,9 @@ async function chapter2(t: Theatre) {
 
 /** 3. A copied row is not a new example. */
 async function chapter3(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("garden");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   dataRow(t, "r1", ["L1", "12", "sun"], 650, CARD_Y - 56);
   dataRow(t, "r2", ["L2", "14", "sun"], 650, CARD_Y - 14);
@@ -365,7 +373,9 @@ async function chapter3(t: Theatre) {
 
 /** 4. A wrong label, and what good data needs. */
 async function chapter4(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("garden");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   leaf(t, "a", 560);
   leaf(t, "b", 640);
@@ -430,7 +440,9 @@ function testRows(t: Theatre, shadeOk: boolean[]) {
 
 /** 5. One overall score hides the shaded group. */
 async function chapter5(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("garden");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const first = t.say(robo, L("c5.1"));
   testRows(t, [true, false, false, false]);
@@ -455,7 +467,9 @@ async function chapter5(t: Theatre) {
 
 /** 6. Fix the data, test again, then remember the checks. */
 async function chapter6(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("garden");
+  extra(t, "ali");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const first = t.say(robo, L("c6.1"));
   testRows(t, [true, false, false, false]);

@@ -4,6 +4,7 @@ import type { Theatre, Text } from "./engine";
 import { looks, CARD_Y } from "./cast";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
+const SANA = { ...looks.sana, top: "#f0b43c", topShade: "#c98f1c" };
 const L = (id: string) => "l20." + id;
 const SHIRTS = ["#679fa5", "#e1b866", "#7993c5", "#a995bb", "#d98b73"];
 
@@ -75,7 +76,8 @@ export function numCard(
 
 /** 1. Count one round and write the number down. */
 async function chapter1(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   await t.sleep(500);
   await t.say(sana, L("c1.1"));
@@ -83,7 +85,7 @@ async function chapter1(t: Theatre) {
     { ...looks.ali, top: "#679fa5", topShade: "#4d7f85" },
     { ...looks.rabia, top: "#e1b866", topShade: "#c19a4d" },
     {
-      ...looks.sana,
+      ...SANA,
       top: "#7993c5",
       topShade: "#5d77a9",
       hairColor: "#3a2a24",
@@ -107,7 +109,8 @@ async function chapter1(t: Theatre) {
 
 /** 2. Records, and the meaning that goes with a number. */
 async function chapter2(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const rabia = t.cast("rabia", looks.rabia, 895, 1.6, -1);
   const speech = t.say(sana, L("c2.1"));
@@ -149,7 +152,8 @@ async function chapter2(t: Theatre) {
 
 /** 3. A model uses the records to guess the next round. */
 async function chapter3(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const cards = ["4", "8", "12"].map((v, i) =>
     numCard(t, "m" + i, v, 520 + i * 70),
@@ -178,7 +182,8 @@ async function chapter3(t: Theatre) {
 
 /** 4. The real count differs; record what was observed. */
 async function chapter4(t: Theatre) {
-  const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
+  t.scene("fair");
+  const sana = t.cast("sana", SANA, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const rabia = t.cast("rabia", looks.rabia, 895, 1.6, -1);
   const guess = numCard(t, "g8", "8", 600, CARD_Y - 6, "#fff4cf");

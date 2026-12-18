@@ -15,13 +15,14 @@ import {
   fly,
 } from "./scripts-common";
 
+const SANA = { ...looks.sana, top: "#e45b4e", topShade: "#b8402f" };
 const L = (id: string) => "l31." + id;
 const TRAY_A = T("Tray A", "ٹرے الف");
 const TRAY_B = T("Tray B", "ٹرے ب");
 
 function cast(t: Theatre) {
   return {
-    sana: t.cast("sana", looks.sana, 330, 1.55, 1),
+    sana: t.cast("sana", SANA, 330, 1.55, 1),
     robo: t.cast("robo", looks.robo, 150, 1.5, 1),
   };
 }
@@ -32,6 +33,7 @@ function trays(t: Theatre) {
 
 /** 1. A box of balls nobody has seen. */
 async function c1(t: Theatre) {
+  t.scene("sports");
   const { sana } = cast(t);
   trays(t);
   const kinds = ["small", "big", "small", "big", "small", "big"] as const;
@@ -56,6 +58,7 @@ async function c1(t: Theatre) {
 
 /** 2. Measure width and weight; colour can fool the model. */
 async function c2(t: Theatre) {
+  t.scene("sports");
   const { robo } = cast(t);
   const a = ball(t, "a", 540, CARD_Y - 8, "small");
   const b = ball(t, "b", 620, CARD_Y - 8, "big");
@@ -85,6 +88,7 @@ async function c2(t: Theatre) {
 
 /** 3. Width and weight go in, a tray name comes out. */
 async function c3(t: Theatre) {
+  t.scene("sports");
   const { sana } = cast(t);
   const say = t.say(sana, L("c3.1"));
   await t.sleep(900);
@@ -108,6 +112,7 @@ async function c3(t: Theatre) {
 
 /** 4. Guess, check, adjust the weights a little. */
 async function c4(t: Theatre) {
+  t.scene("sports");
   const { robo } = cast(t);
   const w = slider(
     t,
@@ -158,6 +163,7 @@ async function c4(t: Theatre) {
 
 /** 5. A new ball rolls to a tray. */
 async function c5(t: Theatre) {
+  t.scene("sports");
   const { sana } = cast(t);
   trays(t);
   const m = t.icon("model", "gear", 640, CARD_Y - 30, T("Model", "ماڈل"));
@@ -181,6 +187,7 @@ async function c5(t: Theatre) {
 
 /** 6. Learning from examples that have answers. */
 async function c6(t: Theatre) {
+  t.scene("sports");
   const { robo } = cast(t);
   [0, 1, 2, 3].forEach((i) =>
     ball(t, "p" + i, 540 + i * 50, CARD_Y - 8, i % 2 ? "big" : "small"),
@@ -205,6 +212,7 @@ async function c6(t: Theatre) {
 
 /** 7. A perfect score on practice balls proves little. */
 async function c7(t: Theatre) {
+  t.scene("sports");
   const { sana } = cast(t);
   [0, 1, 2, 3].forEach((i) => {
     ball(t, "p" + i, 520 + i * 52, CARD_Y - 8, i % 2 ? "big" : "small");
@@ -236,6 +244,7 @@ async function c7(t: Theatre) {
 
 /** 8. Training and prediction. */
 async function c8(t: Theatre) {
+  t.scene("sports");
   const { robo } = cast(t);
   const say = t.say(robo, L("c8.1"));
   await t.sleep(1000);
