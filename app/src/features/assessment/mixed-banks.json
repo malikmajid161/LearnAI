@@ -136,8 +136,8 @@
       "id": "1.2.core-v2.order",
       "kind": "order",
       "stem": {
-        "en": "Put the camera-based traffic decision in order.",
-        "ur": "کیمرے سے ٹریفک کے فیصلے کی ترتیب دیں۔"
+        "en": "A traffic light uses a camera. Put what happens in the right order, first to last.",
+        "ur": "ٹریفک لائٹ کیمرے سے فیصلہ کرتی ہے۔ ہونے والے مراحل کو پہلے سے آخر تک درست ترتیب میں لگائیں۔"
       },
       "answer": [
         "0",
