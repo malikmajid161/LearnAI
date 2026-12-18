@@ -24,6 +24,8 @@ import { lessons } from "../content";
 import one from "../../lesson02_01_types_of_data/story.json";
 import two from "../../lesson02_02_labels_and_datasets/story.json";
 import three from "../../lesson02_03_data_quality_and_bias/story.json";
+import { StoryTheatre } from "../../../../app/src/features/story-theatre/StoryTheatre";
+import { theatreLessons } from "../../../../app/src/features/story-theatre/registry";
 import "./chapter-two-story.css";
 
 // Resolve the shared voice profile together with the original offline recordings.
@@ -67,6 +69,7 @@ export function ChapterTwoStory({ index }: { index: number }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const story = [one, two, three][index];
+  const theatre = theatreLessons["2." + (index + 1)];
   const folder = [
     "lesson02_01_types_of_data",
     "lesson02_02_labels_and_datasets",
@@ -524,6 +527,20 @@ export function ChapterTwoStory({ index }: { index: number }) {
       </>
     );
   }
+  if (theatre)
+    return (
+      <StoryTheatre
+        key={story.id}
+        prefix={theatre.prefix}
+        chapters={theatre.chapters}
+        lines={theatre.lines}
+        onComplete={() =>
+          lessons[index].sections
+            .map((_, i) => markSection(story.id, i))
+            .every(Boolean)
+        }
+      />
+    );
   return (
     <StoryPlayer
       world={2}

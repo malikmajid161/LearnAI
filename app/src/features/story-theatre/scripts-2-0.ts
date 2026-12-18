@@ -29,7 +29,7 @@ function visitor(t: Theatre, id: string, i: number, x: number, sc = 1.7) {
 }
 
 /** A paper card with a big number on it. */
-function numCard(
+export function numCard(
   t: Theatre,
   id: string,
   value: string,

@@ -768,7 +768,13 @@ export class Theatre {
   ribbon(n: number) {
     this.hooks.ribbon(n);
   }
-  async say(actor: Actor, lineId: string) {
+  say(actor: Actor, lineId: string) {
+    // A line may be started and awaited later; a cancelled line must not surface as an unhandled rejection.
+    const run = this.speak(actor, lineId);
+    run.catch(() => undefined);
+    return run;
+  }
+  private async speak(actor: Actor, lineId: string) {
     const line = this.lines[lineId];
     if (!line) throw new Error("Missing story line " + lineId);
     this.hooks.caption(line);
