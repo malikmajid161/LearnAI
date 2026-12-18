@@ -45,3 +45,66 @@
   align-items: center;
   min-height: 44px;
 }
+.tracker {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  margin-block: 16px;
+  border-radius: 18px;
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+}
+.tracker-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tracker-top strong {
+  font-size: 2rem;
+  color: #1d4ed8;
+}
+.tracker meter {
+  width: 100%;
+  height: 16px;
+}
+.tracker-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tracker-dots a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #fff;
+}
+.tracker-dots a[data-state="pass"] { background: #15803d; }
+.tracker-dots a[data-state="retry"] { background: #c2410c; }
+.tracker-dots a[data-state="todo"] { background: #475569; }
+.tracker-legend span[data-state="pass"] { color: #15803d; }
+.tracker-legend span[data-state="retry"] { color: #c2410c; }
+.tracker-legend span[data-state="todo"] { color: #475569; }
+.tracker-next {
+  justify-self: start;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tracker blockquote {
+  margin: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid #86efac;
+  font-style: italic;
+  color: #334155;
+}
