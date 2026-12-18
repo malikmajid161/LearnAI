@@ -589,6 +589,13 @@ export class Theatre {
       g,
     );
   }
+  /** Writes text on a prop that follows the language switch. */
+  write(parent: Element, text: Text, attrs: Record<string, string | number>) {
+    const node = el("text", attrs, parent);
+    node.textContent = text[this.lang];
+    this.labels.push({ node, text });
+    return node;
+  }
   /** Replaces what is written on the board. */
   setBoard(items: Text[]) {
     this.board.replaceChildren();
