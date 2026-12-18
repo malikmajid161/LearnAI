@@ -217,3 +217,13 @@ export function addLocalStudents(names: string[]): LocalStudent[] {
   localStorage.setItem(studentsKey, JSON.stringify([...all, ...made]));
   return made;
 }
+
+/** Remove one student from the local class list. Their saved results are cleared by the caller. */
+export function removeLocalStudent(classId: string, id: string) {
+  localStorage.setItem(
+    studentsKey,
+    JSON.stringify(
+      readStudents().filter((s) => !(s.classId === classId && s.id === id)),
+    ),
+  );
+}

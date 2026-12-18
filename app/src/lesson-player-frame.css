@@ -30,6 +30,14 @@
   color: white;
   font-weight: 700;
 }
+/* Hover must keep white text on the blue buttons; the light hover tint above made it vanish. */
+#root .workspace-content .story-player .story-chapters button[aria-current]:hover:not(:disabled),
+#root .workspace-content .story-player .story-play:hover:not(:disabled),
+#root .workspace-content .story-player .story-play:focus-visible {
+  background: var(--learn-hover);
+  border-color: var(--learn-hover);
+  color: #fff;
+}
 #root .workspace-content .lecture-heading {
   margin: 0 0 24px;
   padding: 0;

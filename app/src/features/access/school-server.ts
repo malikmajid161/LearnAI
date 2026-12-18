@@ -4,7 +4,7 @@ import { timeSummary } from "./learning-time";
 import { mergeProgress, type ProgressData } from "@learnai/progress/merge";
 import { chapterOneQuizKey } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
 import { progressKey } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/progress/store";
-import { courseProgress, lessonCount } from "./course-progress";
+import { courseProgress, lessonCount, resetCourseProgress } from "./course-progress";
 import type { AccessSession } from "./preview-access";
 
 const serverKey = "learnai.school-server.v1";
@@ -133,7 +133,15 @@ export function syncProgress(session: AccessSession): Promise<void> {
     if (!remote || session.role !== "student") return;
     for (let attempt = 0; ; attempt++) {
       const saved = await request<{ version: number; data: ProgressData }>("/me/progress", remote.token, "GET", undefined, remote.server);
-      const merged = mergeProgress(collect(session), saved.data);
+      // A teacher cleared this student's results: every device drops its own copy once.
+      const { __cleared: clearedAt, ...savedData } = saved.data;
+      const clearKey = "learnai.cleared." + JSON.stringify([session.classId, session.id]);
+      if (clearedAt && Number(clearedAt) > Number(localStorage.getItem(clearKey) ?? 0)) {
+        resetCourseProgress(session);
+        localStorage.setItem(clearKey, clearedAt);
+      }
+      const merged: ProgressData = mergeProgress(collect(session), savedData);
+      if (clearedAt) merged.__cleared = clearedAt;
       apply(session, merged);
       const snapshot = JSON.stringify(merged);
       if (snapshot === JSON.stringify(saved.data) || (saved.version === 0 && snapshot === "{}")) {
@@ -196,5 +204,7 @@ export const teacherApi = {
   classes: (s: AccessSession) => request<ServerClass[]>("/teacher/classes", token(s), "GET", undefined, s.remote!.server),
   addClass: (s: AccessSession, name: string) => request<ServerClass>("/teacher/classes", token(s), "POST", { name }, s.remote!.server),
   addStudents: (s: AccessSession, classId: string, names: string[]) => request<Credentials[]>(`/teacher/classes/${classId}/students`, token(s), "POST", { names }, s.remote!.server),
+  clearProgress: (s: AccessSession, studentId: string) => request<{ ok: true }>(`/teacher/students/${studentId}/clear-progress`, token(s), "POST", undefined, s.remote!.server),
+  removeStudent: (s: AccessSession, studentId: string) => request<{ ok: true }>(`/teacher/students/${studentId}`, token(s), "DELETE", undefined, s.remote!.server),
   resetStudent: (s: AccessSession, studentId: string) => request<Credentials>(`/teacher/students/${studentId}/reset`, token(s), "POST", undefined, s.remote!.server),
 };
