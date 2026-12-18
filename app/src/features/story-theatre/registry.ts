@@ -6,6 +6,8 @@ import { lesson13 } from "./scripts-1-3";
 import { lesson20 } from "./scripts-2-0";
 import { lesson21 } from "./scripts-2-1";
 import { lesson22 } from "./scripts-2-2";
+import { lesson23 } from "./scripts-2-3";
+import lines23 from "../../../../chapters/ch02_data_the_fuel_of_ai/lesson02_03_data_quality_and_bias/theatre/lines.json";
 import lines22 from "../../../../chapters/ch02_data_the_fuel_of_ai/lesson02_02_labels_and_datasets/theatre/lines.json";
 import lines21 from "../../../../chapters/ch02_data_the_fuel_of_ai/lesson02_01_types_of_data/theatre/lines.json";
 import lines20 from "../../../../chapters/ch02_data_the_fuel_of_ai/lesson02_00_what_is_data/theatre/lines.json";
@@ -44,6 +46,11 @@ export const theatreLessons: Record<string, TheatreLesson> = {
     prefix: "l20",
     chapters: lesson20.chapters,
     lines: lines20 as Line[],
+  },
+  "2.3": {
+    prefix: "l23",
+    chapters: lesson23.chapters,
+    lines: lines23 as Line[],
   },
   "2.2": {
     prefix: "l22",
