@@ -17,6 +17,7 @@ import {
   type LocalStudent,
 } from "./preview-access";
 import { setTeacherPin, verifyTeacherPin } from "./teacher-pin";
+import { downloadCsv, monthRange, namesFromText } from "./class-export";
 import "./teacher-workspace.css";
 
 type View = "overview" | "students" | "quizzes" | "settings";
@@ -44,6 +45,7 @@ export function TeacherHome({
   const [, refreshRoster] = useState(0);
   const [names, setNames] = useState("");
   const [created, setCreated] = useState<LocalStudent[]>([]);
+  const [month, setMonth] = useState("");
   const [oldPin, setOldPin] = useState("");
   const [newPin, setNewPin] = useState("");
   useEffect(() => {
@@ -134,6 +136,78 @@ export function TeacherHome({
         ),
       );
     }
+  }
+
+  const stamp = new Date().toISOString().slice(0, 10);
+  function exportLogins(list: LocalStudent[]) {
+    downloadCsv(`${group.name}-logins-${stamp}.csv`, [
+      ["Name", "Student ID", "Class code"],
+      ...list.map((s) => [s.name, s.id, group.code]),
+    ]);
+  }
+  function exportResults() {
+    const range = monthRange(month);
+    const inRange = (at: number) => !range || (at >= range[0] && at < range[1]);
+    downloadCsv(`${group.name}-results-${month || "all-time"}.csv`, [
+      [
+        "Name",
+        "Student ID",
+        "Lessons completed",
+        "Total lessons",
+        "Activities",
+        "Quizzes taken",
+        "Best quiz %",
+        "Latest quiz %",
+        "Latest quiz date",
+        "Status",
+      ],
+      ...students.map(({ id, name: studentName, progress }) => {
+        const taken = progress.quizzes
+          .filter((q) => inRange(q.at))
+          .sort((a, b) => a.at - b.at);
+        const last = taken.at(-1);
+        const best = taken.length
+          ? Math.max(...taken.map((q) => q.score))
+          : undefined;
+        const status = !last
+          ? "No quiz"
+          : last.score >= constants.PASS_THRESHOLD
+            ? "On track"
+            : "Needs attention";
+        return [
+          studentName,
+          id,
+          progress.completed.size,
+          lessonCount,
+          progress.activities,
+          taken.length,
+          best === undefined ? "" : Math.round(best * 100),
+          last ? Math.round(last.score * 100) : "",
+          last ? new Date(last.at).toISOString().slice(0, 10) : "",
+          status,
+        ];
+      }),
+    ]);
+  }
+  async function loadFile(file: File | undefined) {
+    if (!file) return;
+    if (file.size > 500_000 || !/\.(csv|txt)$/i.test(file.name)) {
+      setMessage(
+        t(
+          "Choose a .csv or .txt file under 500 KB.",
+          "۵۰۰ KB سے چھوٹی .csv یا .txt فائل چنیں۔",
+        ),
+      );
+      return;
+    }
+    const list = namesFromText(await file.text());
+    setNames(list.join("\n"));
+    setMessage(
+      t(
+        `${list.length} names loaded. Check them, then press Add students.`,
+        `${list.length} نام لوڈ ہوئے۔ دیکھ لیں، پھر "طلبہ شامل کریں" دبائیں۔`,
+      ),
+    );
   }
 
   function addStudents() {
@@ -595,13 +669,103 @@ export function TeacherHome({
               <button className="teacher-workspace-primary" type="submit">
                 {t("Add students", "طلبہ شامل کریں")}
               </button>
-              {created.length > 0 && (
-                <p dir="ltr">
-                  {created.map((s) => `${s.name}: ${s.id}`).join("  ·  ")} —{" "}
-                  {t("class code", "کلاس کوڈ")} {group.code}
-                </p>
-              )}
+              <label className="teacher-workspace-file">
+                {t(
+                  "Or upload a list (.csv or .txt, one name per line)",
+                  "یا فہرست اپ لوڈ کریں (.csv یا .txt، ہر سطر میں ایک نام)",
+                )}
+                <input
+                  type="file"
+                  accept=".csv,.txt,text/csv,text/plain"
+                  onChange={(event) => {
+                    void loadFile(event.target.files?.[0]);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
             </form>
+          )}
+
+          {(view === "students" || view === "overview") && (
+            <section
+              className="teacher-workspace-export"
+              aria-label={t("Logins and results", "لاگ اِن اور نتائج")}
+            >
+              {created.length > 0 && (
+                <div className="teacher-workspace-roster-scroll">
+                  <h3>{t("New student logins", "نئے طلبہ کے لاگ اِن")}</h3>
+                  <table data-testid="new-logins">
+                    <thead>
+                      <tr>
+                        <th scope="col">{t("Name", "نام")}</th>
+                        <th scope="col">{t("Student ID", "شناخت")}</th>
+                        <th scope="col">{t("Class code", "کلاس کوڈ")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {created.map((s) => (
+                        <tr key={s.id}>
+                          <th scope="row">{s.name}</th>
+                          <td dir="ltr">
+                            <bdi>{s.id}</bdi>
+                          </td>
+                          <td dir="ltr">
+                            <bdi>{group.code}</bdi>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="teacher-workspace-actions">
+                    <button type="button" onClick={() => exportLogins(created)}>
+                      {t(
+                        "Download these logins (CSV)",
+                        "یہ لاگ اِن ڈاؤن لوڈ کریں (CSV)",
+                      )}
+                    </button>
+                    <button type="button" onClick={() => window.print()}>
+                      {t("Print", "پرنٹ")}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <div className="teacher-workspace-actions">
+                <button
+                  type="button"
+                  onClick={() =>
+                    exportLogins(
+                      readStudents().filter((s) => s.classId === group.id),
+                    )
+                  }
+                  disabled={!students.length}
+                >
+                  {t(
+                    "Export all student IDs (CSV)",
+                    "تمام طلبہ کی شناخت (CSV)",
+                  )}
+                </button>
+                <label>
+                  {t("Month", "مہینہ")}
+                  <input
+                    type="month"
+                    value={month}
+                    onChange={(event) => setMonth(event.target.value)}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={exportResults}
+                  disabled={!students.length}
+                >
+                  {month
+                    ? t(
+                        "Export this month's results (CSV)",
+                        "اس مہینے کے نتائج (CSV)",
+                      )
+                    : t("Export all results (CSV)", "تمام نتائج (CSV)")}
+                </button>
+              </div>
+            </section>
           )}
         </main>
       </div>
