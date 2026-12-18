@@ -38,13 +38,28 @@ export function readClass(): LocalClass {
   } catch {
     /* Use the initial classroom. */
   }
-  return {
+  const first = {
     id: "local-class-1",
     name: "Class 9",
-    code: "LEARN01",
+    code: randomClassCode(),
     teacher: "Teacher",
   };
+  try {
+    saveClass(first);
+  } catch {
+    /* The code stays random for this visit only. */
+  }
+  return first;
 }
+const codeAlphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+/** A class code like K7M2-Q9XB: random, no look-alike letters, never taken from a name. */
+export function randomClassCode() {
+  const bytes = new Uint32Array(8);
+  crypto.getRandomValues(bytes);
+  const chars = Array.from(bytes, (b) => codeAlphabet[b % codeAlphabet.length]);
+  return chars.slice(0, 4).join("") + "-" + chars.slice(4).join("");
+}
+const plainCode = (value: string) => value.toUpperCase().replace(/[\s-]/g, "");
 /** Save Class at this module boundary. */
 export function saveClass(value: LocalClass) {
   localStorage.setItem(classKey, JSON.stringify(value));
@@ -68,6 +83,32 @@ export function readStudents(): LocalStudent[] {
     return [];
   }
 }
+const joinLockKey = "learnai.preview.join-lock.v1";
+/** Seconds a student must wait after too many wrong class codes, or 0. */
+export function joinLockedSeconds() {
+  try {
+    const v = JSON.parse(localStorage.getItem(joinLockKey) ?? "null");
+    const left = v && typeof v.until === "number" ? v.until - Date.now() : 0;
+    return left > 0 ? Math.ceil(left / 1000) : 0;
+  } catch {
+    return 0;
+  }
+}
+/** Five wrong codes lock sign-in for a minute, then two, four, up to fifteen minutes. */
+function noteJoinFailure() {
+  try {
+    const v = JSON.parse(localStorage.getItem(joinLockKey) ?? "null") ?? {};
+    const fails = (typeof v.fails === "number" ? v.fails : 0) + 1;
+    const rounds = Math.floor(fails / 5);
+    const until =
+      fails % 5 === 0
+        ? Date.now() + Math.min(15, 2 ** (rounds - 1)) * 60_000
+        : 0;
+    localStorage.setItem(joinLockKey, JSON.stringify({ fails, until }));
+  } catch {
+    /* Without storage the check still fails closed on the code itself. */
+  }
+}
 /** Join Class at this module boundary. */
 export function joinClass(
   id: string,
@@ -76,13 +117,19 @@ export function joinClass(
 ): AccessSession {
   const group = readClass(),
     clean = id.trim();
-  if (!/^[a-z0-9_-]{2,24}$/i.test(clean)) throw new Error("student-id");
-  if (code.trim().toUpperCase() !== group.code.toUpperCase())
+  if (!/^[a-z0-9_ -]{2,24}$/i.test(clean)) throw new Error("student-id");
+  const wait = joinLockedSeconds();
+  if (wait) throw new Error("locked");
+  if (plainCode(code) !== plainCode(group.code)) {
+    noteJoinFailure();
     throw new Error("class-code");
+  }
+  localStorage.removeItem(joinLockKey);
   const students = readStudents(),
     existing = students.find(
       (s) =>
-        s.id.toLowerCase() === clean.toLowerCase() && s.classId === group.id,
+        s.id.toLowerCase().replace(/[\s-]/g, "") ===
+          clean.toLowerCase().replace(/[\s-]/g, "") && s.classId === group.id,
     );
   const student = existing ?? {
     id: clean,
@@ -132,6 +179,14 @@ export function clearAccessSession() {
     /* The active in-memory session can still end. */
   }
 }
+/** Four random digits that never start with zero, so an ID is easy to read out and type. */
+function randomDigits(n: number) {
+  const bytes = new Uint32Array(n);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b, i) =>
+    String((b % (i ? 10 : 9)) + (i ? 0 : 1)),
+  ).join("");
+}
 /** Add students to the local class. Each one gets a unique ID to sign in with the class code. */
 export function addLocalStudents(names: string[]): LocalStudent[] {
   const group = readClass(),
@@ -146,13 +201,12 @@ export function addLocalStudents(names: string[]): LocalStudent[] {
       name
         .normalize("NFKD")
         .replace(/[^a-zA-Z]/g, "")
-        .toLowerCase()
-        .slice(0, 14) || "student";
-    let n = 1,
-      id = "";
-    do id = base + String(n++).padStart(2, "0");
-    while (taken.has(id));
-    taken.add(id);
+        .toUpperCase()
+        .slice(0, 5) || "STD";
+    let id = "";
+    do id = base + "-" + randomDigits(4);
+    while (taken.has(id.toLowerCase()));
+    taken.add(id.toLowerCase());
     made.push({
       id,
       name,
