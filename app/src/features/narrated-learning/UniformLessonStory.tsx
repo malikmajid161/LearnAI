@@ -12,6 +12,8 @@ import { calculateScene, guidedSettings } from "../guided-learning/scene-state";
 import { LessonStage } from "../guided-learning/LessonStage";
 import { recordCourseProgress } from "../access/course-progress";
 import { markChapterOneLessonComplete } from "../../../../chapters/ch01_what_is_ai/ui/learning-progress";
+import { StoryTheatre } from "../story-theatre/StoryTheatre";
+import { theatreLessons } from "../story-theatre/registry";
 import intro from "../../../../chapters/ch01_what_is_ai/lesson01_01_what_is_ai/introduction.json";
 import {
   DemoFace,
@@ -254,23 +256,37 @@ export function UniformLessonStory({
             }
           />
         )}
-        <StoryPlayer
-          key={lesson}
-          scenes={story.scenes}
-          chapters={story.chapters}
-          clips={clips}
-          urls={urls}
-          world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : 1}
-          renderBoard={board}
-          onBeatComplete={(i) => {
-            if (guided) recordCourseProgress("section." + story.scenes[i].id);
-          }}
-          onComplete={() =>
-            guided
-              ? recordCourseProgress("section." + story.scenes.at(-1)!.id)
-              : markChapterOneLessonComplete(lesson as "1.1" | "1.2")
-          }
-        />
+        {theatreLessons[lesson] ? (
+          <StoryTheatre
+            key={lesson}
+            lesson={lesson}
+            chapters={theatreLessons[lesson].chapters}
+            lines={theatreLessons[lesson].lines}
+            onComplete={() =>
+              guided
+                ? recordCourseProgress("section." + story.scenes.at(-1)!.id)
+                : markChapterOneLessonComplete(lesson as "1.1" | "1.2")
+            }
+          />
+        ) : (
+          <StoryPlayer
+            key={lesson}
+            scenes={story.scenes}
+            chapters={story.chapters}
+            clips={clips}
+            urls={urls}
+            world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : 1}
+            renderBoard={board}
+            onBeatComplete={(i) => {
+              if (guided) recordCourseProgress("section." + story.scenes[i].id);
+            }}
+            onComplete={() =>
+              guided
+                ? recordCourseProgress("section." + story.scenes.at(-1)!.id)
+                : markChapterOneLessonComplete(lesson as "1.1" | "1.2")
+            }
+          />
+        )}
         <LectureFooter lesson={lesson} />
       </Content>
     </div>
