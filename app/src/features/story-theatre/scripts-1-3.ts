@@ -2,6 +2,7 @@
 import { el } from "./svg";
 import { drawIcon, type IconName } from "./icons";
 import type { Theatre, Text } from "./engine";
+import { extra } from "./scripts-common";
 import { looks, CARD_Y } from "./cast";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
@@ -155,6 +156,8 @@ const counts = (t: Theatre, sport: number, other: number, otherName: Text) =>
 
 /** 1. Why did the phone choose football? */
 async function chapter1(t: Theatre) {
+  t.scene("home");
+  extra(t, "ali");
   const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const phone = t.icon("phone", "phone", 560, CARD_Y, T("Phone", "فون"));
@@ -185,6 +188,8 @@ async function chapter1(t: Theatre) {
 
 /** 2. The app counts topics, then ranks a new video first. */
 async function chapter2(t: Theatre) {
+  t.scene("home");
+  extra(t, "ali");
   const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   t.bin("sport", 405, T("Sport", "کھیل"));
@@ -235,6 +240,8 @@ async function chapter2(t: Theatre) {
 
 /** 3. New choices, new suggestion. */
 async function chapter3(t: Theatre) {
+  t.scene("home");
+  extra(t, "ali");
   const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   t.bin("sport", 405, T("Sport", "کھیل"));
@@ -281,6 +288,8 @@ async function chapter3(t: Theatre) {
 
 /** 4. Other AI jobs: picture search and voice typing. */
 async function chapter4(t: Theatre) {
+  t.scene("home");
+  extra(t, "ali");
   const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const rabia = t.cast("rabia", looks.rabia, 895, 1.6, -1);
@@ -333,6 +342,8 @@ async function chapter4(t: Theatre) {
 
 /** 5. A suggestion is a guess, not an order. */
 async function chapter5(t: Theatre) {
+  t.scene("home");
+  extra(t, "ali");
   const sana = t.cast("sana", looks.sana, 330, 1.55, 1);
   const robo = t.cast("robo", looks.robo, 150, 1.5, 1);
   const rabia = t.cast("rabia", looks.rabia, 895, 1.6, -1);

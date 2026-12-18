@@ -1,7 +1,8 @@
 // Extra backdrops so each lesson happens where its topic belongs. Owner: Majid.
 import { el, gradient } from "./svg";
 
-export type PlaceKind = "fair" | "garden" | "sports" | "library" | "market";
+export type PlaceKind =
+  "fair" | "garden" | "sports" | "library" | "market" | "home";
 
 type Pair = [string, string];
 
@@ -506,12 +507,132 @@ function market(g: Element, svg: SVGSVGElement) {
   table(g, "#f4ead2", "#c94a3e", "#a93b30");
 }
 
+/** Living room: wallpaper, window, framed pictures, lamp and a rug. */
+function home(g: Element, svg: SVGSVGElement) {
+  el(
+    "rect",
+    { width: 960, height: 470, fill: gradient(svg, "#f7e3d4", "#f1d3bd") },
+    g,
+  );
+  for (let i = 0; i < 24; i++)
+    el(
+      "rect",
+      {
+        x: i * 40 + 18,
+        y: 0,
+        width: 4,
+        height: 452,
+        fill: "#ffffff",
+        opacity: 0.35,
+      },
+      g,
+    );
+  // window with evening sky
+  el(
+    "rect",
+    { x: 60, y: 70, width: 170, height: 190, rx: 8, fill: "#8a5a3a" },
+    g,
+  );
+  el(
+    "rect",
+    {
+      x: 70,
+      y: 80,
+      width: 150,
+      height: 170,
+      fill: gradient(svg, "#9fd0f0", "#f7d9a6"),
+    },
+    g,
+  );
+  el(
+    "path",
+    { d: "M145 80 V250 M70 165 H220", stroke: "#8a5a3a", "stroke-width": 6 },
+    g,
+  );
+  // framed pictures
+  [
+    [740, 70, "#3f8fd2"],
+    [820, 110, "#e8833a"],
+    [880, 60, "#3c9a5f"],
+  ].forEach(([x, y, c]) => {
+    el(
+      "rect",
+      {
+        x: x as number,
+        y: y as number,
+        width: 54,
+        height: 44,
+        rx: 4,
+        fill: "#fff",
+        stroke: "#8a5a3a",
+        "stroke-width": 5,
+      },
+      g,
+    );
+    el(
+      "circle",
+      {
+        cx: (x as number) + 27,
+        cy: (y as number) + 22,
+        r: 12,
+        fill: c as string,
+        opacity: 0.8,
+      },
+      g,
+    );
+  });
+  // lamp and plant
+  el("path", { d: "M900 452 V300", stroke: "#6b5b4b", "stroke-width": 5 }, g);
+  el(
+    "path",
+    { d: "M870 300 L930 300 L915 260 L885 260 Z", fill: "#f6d77a" },
+    g,
+  );
+  el("ellipse", { cx: 40, cy: 440, rx: 22, ry: 10, fill: "#b4764a" }, g);
+  for (const a of [-30, 0, 30])
+    el(
+      "ellipse",
+      {
+        cx: 40 + a * 0.6,
+        cy: 395 - Math.abs(a) * 0.3,
+        rx: 10,
+        ry: 30,
+        fill: "#4f9d5a",
+        transform: `rotate(${a} ${40 + a * 0.6} 410)`,
+      },
+      g,
+    );
+  floor(g, svg, "#c9996a", "#b4845a", "#a87a52");
+  el(
+    "ellipse",
+    { cx: 480, cy: 510, rx: 260, ry: 24, fill: "#e8b4a0", opacity: 0.8 },
+    g,
+  );
+  el(
+    "ellipse",
+    {
+      cx: 480,
+      cy: 510,
+      rx: 200,
+      ry: 16,
+      fill: "none",
+      stroke: "#fff",
+      "stroke-width": 3,
+      opacity: 0.6,
+    },
+    g,
+  );
+  panel(g, svg, "#8a5a3a", ["#2f4a5c", "#263e4e"]);
+  table(g, "#d9b37a", "#8a5a3a", "#73482c");
+}
+
 const drawers: Record<PlaceKind, (g: Element, svg: SVGSVGElement) => void> = {
   fair,
   garden,
   sports,
   library,
   market,
+  home,
 };
 export function drawPlace(kind: PlaceKind, g: Element, svg: SVGSVGElement) {
   drawers[kind](g, svg);
