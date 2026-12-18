@@ -180,3 +180,7 @@ def test_teacher_sees_time_spent(client):
                       json={"version": 0, "data": {}, "summary": summary}).status_code == 200
     roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
     assert roster[0]["summary"]["time"] == {"1.1": [60, 20, 5, 10, 7]}
+
+
+def test_health_answers_without_login(client):
+    assert client.get("/health").json() == {"ok": True}

@@ -33,6 +33,12 @@ app.add_middleware(
 )
 
 
+@app.get("/health")
+def health():
+    """Lets a host or a tunnel check that the server is up. Reveals nothing about the data."""
+    return {"ok": True}
+
+
 class Login(BaseModel):
     code: str = Field(max_length=40)
     pin: str = Field(max_length=12)
