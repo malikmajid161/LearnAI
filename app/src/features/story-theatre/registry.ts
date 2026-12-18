@@ -1,6 +1,8 @@
 // Lessons that play as automatic stories. Add one entry per lesson as it is built. Owner: Majid.
 import type { Line, Text, Theatre } from "./engine";
 import { lesson11 } from "./scripts-1-1";
+import { lesson12 } from "./scripts-1-2";
+import lines12 from "../../../../chapters/ch01_what_is_ai/lesson01_02_ai_versus_ordinary_software/theatre/lines.json";
 import lines11 from "../../../../chapters/ch01_what_is_ai/lesson01_01_what_is_ai/theatre/lines.json";
 
 export type Chapter = {
@@ -8,8 +10,21 @@ export type Chapter = {
   title: Text;
   run: (t: Theatre) => Promise<void>;
 };
-export type TheatreLesson = { chapters: Chapter[]; lines: Line[] };
+export type TheatreLesson = {
+  prefix: string;
+  chapters: Chapter[];
+  lines: Line[];
+};
 
 export const theatreLessons: Record<string, TheatreLesson> = {
-  "1.1": { chapters: lesson11.chapters, lines: lines11 as Line[] },
+  "1.1": {
+    prefix: "l11",
+    chapters: lesson11.chapters,
+    lines: lines11 as Line[],
+  },
+  "1.2": {
+    prefix: "l12",
+    chapters: lesson12.chapters,
+    lines: lines12 as Line[],
+  },
 };

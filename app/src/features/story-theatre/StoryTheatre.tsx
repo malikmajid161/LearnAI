@@ -39,12 +39,12 @@ const audioFiles = import.meta.glob<string>(
 );
 
 export function StoryTheatre({
-  lesson,
+  prefix,
   chapters,
   lines,
   onComplete,
 }: {
-  lesson: string;
+  prefix: string;
   chapters: Chapter[];
   lines: Line[];
   onComplete: () => boolean | void;
@@ -364,11 +364,7 @@ export function StoryTheatre({
           <div key={chapter.id}>
             <h3>{chapter.title[language]}</h3>
             {lines
-              .filter((line) =>
-                line.id.startsWith(
-                  `${lesson === "1.1" ? "l11" : lesson}.c${i + 1}.`,
-                ),
-              )
+              .filter((line) => line.id.startsWith(`${prefix}.c${i + 1}.`))
               .map((line) => (
                 <p key={line.id}>
                   <strong>{names[line.who]?.[language]}:</strong>{" "}

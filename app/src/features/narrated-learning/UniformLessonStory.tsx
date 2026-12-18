@@ -259,7 +259,7 @@ export function UniformLessonStory({
         {theatreLessons[lesson] ? (
           <StoryTheatre
             key={lesson}
-            lesson={lesson}
+            prefix={theatreLessons[lesson].prefix}
             chapters={theatreLessons[lesson].chapters}
             lines={theatreLessons[lesson].lines}
             onComplete={() =>

@@ -317,6 +317,120 @@ export class Theatre {
       this.tasks.add({ t0: this.vt, ms, fn, ease: e, res, rej }),
     );
   }
+  /** Runs fn(k) every frame for ms of story time (k goes 0 to 1). */
+  tween(ms: number, fn?: (k: number) => void, linear = true) {
+    return this.wait(ms, fn, linear ? ease.lin : ease.io);
+  }
+  /** Swaps the backdrop: the classroom or the crossroad model. */
+  scene(kind: "class" | "road") {
+    this.layer.bg.replaceChildren();
+    if (kind === "road") this.drawRoad();
+    else this.drawBackground();
+    this.sceneKind = kind;
+  }
+  sceneKind: "class" | "road" = "class";
+  private drawRoad() {
+    const g = this.layer.bg,
+      svg = this.svg;
+    el(
+      "rect",
+      { width: 960, height: 470, fill: gradient(svg, "#cfe8f6", "#eaf5df") },
+      g,
+    );
+    el(
+      "rect",
+      {
+        y: 470,
+        width: 960,
+        height: 70,
+        fill: gradient(svg, "#bccfae", "#9db28d"),
+      },
+      g,
+    );
+    el("rect", { y: 452, width: 960, height: 18, fill: "#d3d0c8" }, g);
+    el("rect", { y: 466, width: 960, height: 4, fill: "#aaa69c" }, g);
+    // school building and tree behind the characters
+    el(
+      "rect",
+      { x: 30, y: 250, width: 330, height: 202, rx: 6, fill: "#e9c9a3" },
+      g,
+    );
+    el(
+      "rect",
+      { x: 20, y: 236, width: 350, height: 22, rx: 5, fill: "#c0624d" },
+      g,
+    );
+    for (let i = 0; i < 4; i++)
+      el(
+        "rect",
+        {
+          x: 56 + i * 76,
+          y: 288,
+          width: 46,
+          height: 52,
+          rx: 4,
+          fill: "#bfe3f5",
+          stroke: "#8fb3c7",
+          "stroke-width": 3,
+        },
+        g,
+      );
+    el(
+      "rect",
+      { x: 178, y: 376, width: 44, height: 76, rx: 4, fill: "#8d6a4a" },
+      g,
+    );
+    el("rect", { x: 408, y: 330, width: 14, height: 124, fill: "#8a6a4d" }, g);
+    el("circle", { cx: 415, cy: 300, r: 52, fill: "#5aa05b" }, g);
+    el("circle", { cx: 388, cy: 330, r: 34, fill: "#6bb26a" }, g);
+    // crossroad model: grass square, two roads, dashed lane lines, zebra crossings
+    el(
+      "rect",
+      {
+        x: 470,
+        y: 6,
+        width: 440,
+        height: 432,
+        rx: 16,
+        fill: "#a7d08b",
+        stroke: "#86ad6c",
+        "stroke-width": 4,
+      },
+      g,
+    );
+    el("rect", { x: 470, y: 195, width: 440, height: 90, fill: "#5e6872" }, g);
+    el("rect", { x: 640, y: 6, width: 90, height: 432, fill: "#5e6872" }, g);
+    el("rect", { x: 640, y: 195, width: 90, height: 90, fill: "#69737d" }, g);
+    const dash = {
+      stroke: "#f4f1e1",
+      "stroke-width": 3,
+      "stroke-dasharray": "14 12",
+    };
+    el("path", { d: "M470 240 H632 M738 240 H910", fill: "none", ...dash }, g);
+    el("path", { d: "M685 6 V187 M685 293 V438", fill: "none", ...dash }, g);
+    for (let i = 0; i < 6; i++) {
+      el(
+        "rect",
+        { x: 618, y: 199 + i * 14, width: 16, height: 8, fill: "#f4f1e1" },
+        g,
+      );
+      el(
+        "rect",
+        { x: 644 + i * 14, y: 171, width: 8, height: 16, fill: "#f4f1e1" },
+        g,
+      );
+    }
+    el(
+      "text",
+      { x: 478, y: 190, "font-size": 15, "font-weight": 800, fill: "#27425a" },
+      g,
+    ).textContent = "A";
+    el(
+      "text",
+      { x: 748, y: 52, "font-size": 15, "font-weight": 800, fill: "#27425a" },
+      g,
+    ).textContent = "B";
+  }
   sleep(ms: number) {
     return this.wait(ms, undefined, ease.lin);
   }
@@ -628,6 +742,7 @@ export class Theatre {
   }
   clearWorld() {
     this.abort();
+    if (this.sceneKind !== "class") this.scene("class");
     for (const id of Object.keys(this.props)) this.remove(id);
     for (const a of Object.values(this.actors)) a.rig.root.remove();
     this.actors = {};
