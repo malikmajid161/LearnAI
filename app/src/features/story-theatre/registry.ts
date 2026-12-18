@@ -7,6 +7,8 @@ import { lesson20 } from "./scripts-2-0";
 import { lesson21 } from "./scripts-2-1";
 import { lesson22 } from "./scripts-2-2";
 import { lesson23 } from "./scripts-2-3";
+import { lesson43 } from "./scripts-4-3";
+import lines43 from "../../../../chapters/ch04_training_and_evaluating_models/lesson04_03_overfitting_and_underfitting/theatre/lines.json";
 import { lesson42 } from "./scripts-4-2";
 import lines42 from "../../../../chapters/ch04_training_and_evaluating_models/lesson04_02_reading_errors/theatre/lines.json";
 import { lesson41 } from "./scripts-4-1";
@@ -81,6 +83,11 @@ export const theatreLessons: Record<string, TheatreLesson> = {
     prefix: "l42",
     chapters: lesson42.chapters,
     lines: lines42 as Line[],
+  },
+  "4.3": {
+    prefix: "l43",
+    chapters: lesson43.chapters,
+    lines: lines43 as Line[],
   },
   "2.3": {
     prefix: "l23",
