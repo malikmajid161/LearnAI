@@ -1,4 +1,5 @@
 // Plays a lesson as short automatic stories inside the same learning frame as the other lessons. Owner: Majid.
+import { markMedia } from "../access/learning-time";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import {
@@ -66,6 +67,11 @@ export function StoryTheatre({
   const [ended, setEnded] = useState(false);
   const [saved, setSaved] = useState<boolean | null>(null);
   const [audioMissing, setAudioMissing] = useState(false);
+
+  useEffect(() => {
+    markMedia(playing);
+    return () => markMedia(false);
+  }, [playing]);
 
   const audioUrls = useMemo(() => {
     const out: Record<string, string> = {};

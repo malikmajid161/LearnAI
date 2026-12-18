@@ -17,6 +17,9 @@ import {
   type LocalStudent,
 } from "./preview-access";
 import { setTeacherPin, verifyTeacherPin } from "./teacher-pin";
+import { StudentDetail, type DetailRow } from "./StudentDetail";
+import { lessonTimes, onLesson } from "./learning-time";
+import { chapterLessons } from "./course-progress";
 import { downloadCsv, monthRange, namesFromText } from "./class-export";
 import "./teacher-workspace.css";
 
@@ -46,6 +49,7 @@ export function TeacherHome({
   const [names, setNames] = useState("");
   const [created, setCreated] = useState<LocalStudent[]>([]);
   const [month, setMonth] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
   const [oldPin, setOldPin] = useState("");
   const [newPin, setNewPin] = useState("");
   useEffect(() => {
@@ -160,6 +164,8 @@ export function TeacherHome({
         "Latest quiz %",
         "Latest quiz date",
         "Status",
+        "Minutes on lessons",
+        "Engagement %",
       ],
       ...students.map(({ id, name: studentName, progress }) => {
         const taken = progress.quizzes
@@ -169,6 +175,13 @@ export function TeacherHome({
         const best = taken.length
           ? Math.max(...taken.map((q) => q.score))
           : undefined;
+        const all = Object.values(
+          lessonTimes({ classId: group.id, role: "student", id }),
+        );
+        const spent = all.reduce((n, x) => n + onLesson(x), 0);
+        const share = spent
+          ? all.reduce((n, x) => n + x.watched + x.active, 0) / spent
+          : 0;
         const status = !last
           ? "No quiz"
           : last.score >= constants.PASS_THRESHOLD
@@ -185,6 +198,8 @@ export function TeacherHome({
           last ? Math.round(last.score * 100) : "",
           last ? new Date(last.at).toISOString().slice(0, 10) : "",
           status,
+          Math.round(spent / 60),
+          spent ? Math.round(share * 100) : "",
         ];
       }),
     ]);
@@ -582,10 +597,18 @@ export function TeacherHome({
                                   >
                                     {initials(studentName)}
                                   </span>
-                                  <div>
+                                  <button
+                                    type="button"
+                                    className="teacher-workspace-person-button"
+                                    aria-label={t(
+                                      `Open details for ${studentName}`,
+                                      `${studentName} کی تفصیل کھولیں`,
+                                    )}
+                                    onClick={() => setOpenId(id)}
+                                  >
                                     {studentName}
                                     <small>{id}</small>
-                                  </div>
+                                  </button>
                                 </div>
                               </th>
                               <td>
@@ -686,6 +709,38 @@ export function TeacherHome({
             </form>
           )}
 
+          {openId &&
+            (() => {
+              const s = students.find((x) => x.id === openId);
+              if (!s) return null;
+              const times = lessonTimes({
+                classId: group.id,
+                role: "student",
+                id: s.id,
+              });
+              const rows: DetailRow[] = chapterLessons.flat().map((lesson) => ({
+                lesson,
+                done: s.progress.completed.has(lesson),
+                time: times[lesson],
+              }));
+              const last = Math.max(
+                0,
+                ...Object.values(times).map((x) => x.last),
+                s.progress.latestQuiz?.at ?? 0,
+              );
+              return (
+                <StudentDetail
+                  name={s.name}
+                  id={s.id}
+                  rows={rows}
+                  activities={s.progress.activities}
+                  quiz={s.quiz ?? null}
+                  lastActive={last}
+                  onClose={() => setOpenId(null)}
+                  t={t}
+                />
+              );
+            })()}
           {(view === "students" || view === "overview") && (
             <section
               className="teacher-workspace-export"

@@ -112,7 +112,7 @@ def test_teacher_sees_student_summary(client):
     client.put("/me/progress", headers=login(client, students[0]),
                json={"version": 0, "data": {}, "summary": {"lessons": 3, "help": [2]}})
     roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
-    assert [s["summary"] for s in roster] == [{"lessons": 3, "lessonCount": 0, "activities": 0, "quiz": None, "help": [2]}, None]
+    assert [s["summary"] for s in roster] == [{"lessons": 3, "lessonCount": 0, "activities": 0, "quiz": None, "help": [2], "time": {}, "lastActive": 0}, None]
 
 
 def test_reset_invalidates_old_code_and_sessions_but_keeps_progress(client):
@@ -156,6 +156,9 @@ def test_parallel_guesses_cannot_get_past_the_lock(client):
 @pytest.mark.parametrize("summary", [
     {"lessons": {"x": 1}}, {"activities": []}, {"quiz": "100"}, {"quiz": 7},
     {"lessons": -1}, {"surprise": 1},
+    {"time": {"1.1": [1, 2, 3]}}, {"time": {"x": [1, 2, 3, 4, 5]}},
+    {"time": {"1.1": [1, 2, 3, 4, -5]}}, {"time": {"1.1": [1, 2, 3, 4, 9999999]}},
+    {"lastActive": -1},
 ])
 def test_malformed_summary_is_rejected(client, summary):
     _, _, students = classroom(client)
@@ -168,3 +171,12 @@ def test_sign_out_revokes_the_token(client):
     auth = login(client, teacher())
     assert client.post("/logout", headers=auth).status_code == 200
     assert client.get("/teacher/classes", headers=auth).status_code == 401
+
+
+def test_teacher_sees_time_spent(client):
+    auth, _, students = classroom(client)
+    summary = {"lessons": 1, "time": {"1.1": [60, 20, 5, 10, 7]}, "lastActive": 1_800_000_000}
+    assert client.put("/me/progress", headers=login(client, students[0]),
+                      json={"version": 0, "data": {}, "summary": summary}).status_code == 200
+    roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
+    assert roster[0]["summary"]["time"] == {"1.1": [60, 20, 5, 10, 7]}

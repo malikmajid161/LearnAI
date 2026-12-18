@@ -1,5 +1,8 @@
 // Teacher workspace backed by the school server: classes, student slips, live progress. Owner: Majid.
 import { useCallback, useEffect, useState } from "react";
+import { StudentDetail, type DetailRow } from "./StudentDetail";
+import { chapterLessons } from "./course-progress";
+import type { LessonTime } from "./learning-time";
 import { checkClassName, checkStudentNames } from "@learnai/progress/validate";
 import { BrandLogo } from "../../BrandLogo";
 import { InterfaceLanguageSwitch, useInterfaceLanguage } from "../../InterfaceLanguage";
@@ -27,6 +30,7 @@ export function SchoolTeacherHome({
   const [slips, setSlips] = useState<Credentials[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const fail = useCallback((error: unknown) => {
     if (error instanceof ServerError && error.status === 401) return onLeave();
@@ -200,7 +204,7 @@ export function SchoolTeacherHome({
                       const status = quiz === null ? "pending" : quiz >= constants.PASS_THRESHOLD ? "on-track" : "attention";
                       return (
                         <tr key={id}>
-                          <th scope="row">{name}</th>
+                          <th scope="row"><button type="button" className="teacher-workspace-person-button" aria-label={t(`Open details for ${name}`, `${name} کی تفصیل کھولیں`)} onClick={() => setOpenId(id)}>{name}</button></th>
                           <td>{summary ? <bdi>{summary.lessons}/{summary.lessonCount}</bdi> : "—"}</td>
                           <td>{summary?.activities ?? "—"}</td>
                           <td>{quiz === null ? "—" : percent.format(quiz)}</td>
@@ -216,6 +220,14 @@ export function SchoolTeacherHome({
               )}
             </section>
           )}
+          {group && openId && (() => {
+            const st = group.students.find((x) => x.id === openId);
+            if (!st) return null;
+            const times = st.summary?.time ?? {};
+            const asTime = (v?: number[]): LessonTime | undefined => v ? { watched: v[0], active: v[1], idle: v[2], away: v[3], touches: v[4], last: 0 } : undefined;
+            const rows: DetailRow[] = chapterLessons.flat().map((lesson) => ({ lesson, done: null, time: asTime(times[lesson]) }));
+            return <StudentDetail name={st.name} id={st.id} rows={rows} activities={st.summary?.activities ?? 0} quiz={st.summary?.quiz ?? null} lastActive={(st.summary?.lastActive ?? 0) * 1000} doneCount={st.summary?.lessons ?? 0} onClose={() => setOpenId(null)} t={t} />;
+          })()}
           {group && (
             <form noValidate className="teacher-workspace-settings" onSubmit={(e) => { e.preventDefault(); void addStudents(); }}>
               <label>{t("Add students (one name per line)", "طلبہ شامل کریں (ہر سطر میں ایک نام)")}
