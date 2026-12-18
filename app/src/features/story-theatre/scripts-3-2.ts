@@ -3,15 +3,16 @@ import { el } from "./svg";
 import type { Theatre, Text } from "./engine";
 import { looks, CARD_Y } from "./cast";
 import story from "../../../../chapters/ch03_how_machines_learn/lesson03_02_training_versus_testing_data/story.json";
-import { T, ball, card, mark, arrow, pop, fly } from "./scripts-common";
+import { T, ball, card, mark, arrow, pop, fly, extra } from "./scripts-common";
 
+const SANA = { ...looks.sana, top: "#e45b4e", topShade: "#b8402f" };
 const L = (id: string) => "l32." + id;
 const TRAIN = T("Training tray", "تربیتی ٹرے");
 const TEST = T("Test tray", "آزمائشی ٹرے");
 
 function cast(t: Theatre) {
   return {
-    sana: t.cast("sana", looks.sana, 330, 1.55, 1),
+    sana: t.cast("sana", SANA, 330, 1.55, 1),
     robo: t.cast("robo", looks.robo, 150, 1.5, 1),
   };
 }
@@ -81,6 +82,8 @@ const kinds = [
 
 /** 1. An exam paper shown early. */
 async function c1(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { sana } = cast(t);
   const say = t.say(sana, L("c1.1"));
   await t.sleep(900);
@@ -145,6 +148,8 @@ async function c1(t: Theatre) {
 
 /** 2. Two trays: training and test. */
 async function c2(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { robo } = cast(t);
   const say = t.say(robo, L("c2.1"));
   await t.sleep(900);
@@ -167,6 +172,8 @@ async function c2(t: Theatre) {
 
 /** 3. The split, and the seed that shuffles the same way every time. */
 async function c3(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { sana } = cast(t);
   const say = t.say(sana, L("c3.1"));
   const bs = kinds.map((k, i) =>
@@ -202,6 +209,8 @@ async function c3(t: Theatre) {
 
 /** 4. Nearest-example classifier. */
 async function c4(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { robo } = cast(t);
   const xs = [520, 570, 620, 670];
   const ks = ["small", "small", "big", "big"] as const;
@@ -238,6 +247,8 @@ async function c4(t: Theatre) {
 
 /** 5. Predict first, then open the real answer. */
 async function c5(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { sana } = cast(t);
   const say = t.say(sana, L("c5.1"));
   const rows = [true, true, false, true, true];
@@ -274,6 +285,8 @@ async function c5(t: Theatre) {
 
 /** 6. Generalisation, and a test that is too easy. */
 async function c6(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { robo } = cast(t);
   const say = t.say(robo, L("c6.1"));
   const fresh = ball(t, "n", 520, CARD_Y - 6, "big");
@@ -307,6 +320,8 @@ async function c6(t: Theatre) {
 
 /** 7. Testing again and again teaches the test. */
 async function c7(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { sana } = cast(t);
   const say = t.say(sana, L("c7.1"));
   tray(t, "te", TEST, 740, CARD_Y - 6, 120, true);
@@ -339,6 +354,8 @@ async function c7(t: Theatre) {
 
 /** 8. Four steps to remember. */
 async function c8(t: Theatre) {
+  t.scene("sports");
+  extra(t, "ali");
   const { robo } = cast(t);
   const say = t.say(robo, L("c8.1"));
   const steps: Text[] = [
