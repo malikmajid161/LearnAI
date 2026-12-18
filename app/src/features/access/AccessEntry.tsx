@@ -13,6 +13,13 @@ import {
   type AccessRole,
   type AccessSession,
 } from "./preview-access";
+import {
+  hasTeacherPin,
+  lockedSeconds,
+  setTeacherPin,
+  verifyTeacherPin,
+} from "./teacher-pin";
+import { checkPin } from "@learnai/progress/validate";
 import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
 import { readServer } from "./school-server";
 import "./access.css";
@@ -28,26 +35,68 @@ export function AccessEntry({
     [id, setId] = useState(""),
     [name, setName] = useState(""),
     [code, setCode] = useState(""),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [pin, setPin] = useState(""),
+    [pin2, setPin2] = useState("");
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
   const [server, setServer] = useState(readServer);
   const group = readClass();
-  function enter() {
+  async function enterTeacher() {
+    const fail = (en: string, urdu: string) => setError(ur ? urdu : en);
+    const checked = checkPin(pin);
+    if (!checked.ok)
+      return fail(
+        checked.error === "empty"
+          ? "Enter your teacher PIN."
+          : checked.error === "digits"
+            ? "The PIN uses digits only."
+            : "The PIN has exactly 6 digits.",
+        checked.error === "empty"
+          ? "اپنا استاد PIN درج کریں۔"
+          : checked.error === "digits"
+            ? "PIN میں صرف ہندسے ہوتے ہیں۔"
+            : "PIN میں بالکل ۶ ہندسے ہوتے ہیں۔",
+      );
+    if (!hasTeacherPin()) {
+      if (pin2.trim() !== pin.trim())
+        return fail(
+          "The two PINs do not match.",
+          "دونوں PIN ایک جیسے نہیں ہیں۔",
+        );
+      await setTeacherPin(checked.value);
+    } else {
+      const wait = lockedSeconds();
+      if (wait)
+        return fail(
+          `Too many wrong PINs. Try again in ${wait} seconds.`,
+          `بہت زیادہ غلط PIN۔ ${wait} سیکنڈ بعد کوشش کریں۔`,
+        );
+      const result = await verifyTeacherPin(checked.value);
+      if (result === "locked")
+        return fail(
+          "Too many wrong PINs. Wait one minute, then try again.",
+          "بہت زیادہ غلط PIN۔ ایک منٹ انتظار کریں۔",
+        );
+      if (result !== "ok")
+        return fail("That PIN is not correct.", "PIN درست نہیں ہے۔");
+    }
+    onEnter({
+      role: "teacher",
+      id: "local-teacher",
+      name: name.trim() || group.teacher,
+      classId: group.id,
+    });
+  }
+  async function enter() {
     setError("");
     setErrorField(null);
     try {
-      onEnter(
-        role === "student"
-          ? joinClass(id, name, code)
-          : {
-              role: "teacher",
-              id: "local-teacher",
-              name: name.trim() || group.teacher,
-              classId: group.id,
-            },
-      );
+      if (role === "teacher") return await enterTeacher();
+      onEnter(joinClass(id, name, code));
     } catch (e) {
-      setErrorField(e instanceof Error && e.message === "student-id" ? "id" : "code");
+      setErrorField(
+        e instanceof Error && e.message === "student-id" ? "id" : "code",
+      );
       setError(
         e instanceof Error && e.message === "student-id"
           ? ur
@@ -67,123 +116,226 @@ export function AccessEntry({
       </header>
       <main className="studio-sign-in-layout">
         <section className="access-card">
-          {server ? <SchoolSignIn onEnter={onEnter} onDisconnect={() => setServer("")} /> : <>
-          <h1>{role === "student"
-            ? (ur ? "اپنی کلاس میں شامل ہوں" : "Join your class")
-            : (ur ? "استاد کا ورک اسپیس کھولیں" : "Teacher sign in")}</h1>
-          <p>{role === "student"
-            ? (ur ? "اپنے استاد کی دی ہوئی تفصیلات درج کریں۔" : "Enter the details your teacher gave you.")
-            : (ur ? "اپنی کلاس اور طلبہ کی پیش رفت دیکھیں۔" : "Manage your classroom and view student progress.")}</p>
-          <div
-            className="access-roles"
-            role="group"
-            aria-label={ur ? "کردار" : "Role"}
-          >
-            {(["student", "teacher"] as const).map((value) => (
-              <button
-                key={value}
-                aria-pressed={role === value}
-                onClick={() => {
-                  setRole(value);
-                  setError("");
-                  setErrorField(null);
+          {server ? (
+            <SchoolSignIn
+              onEnter={onEnter}
+              onDisconnect={() => setServer("")}
+            />
+          ) : (
+            <>
+              <h1>
+                {role === "student"
+                  ? ur
+                    ? "اپنی کلاس میں شامل ہوں"
+                    : "Join your class"
+                  : ur
+                    ? "استاد کا ورک اسپیس کھولیں"
+                    : "Teacher sign in"}
+              </h1>
+              <p>
+                {role === "student"
+                  ? ur
+                    ? "اپنے استاد کی دی ہوئی تفصیلات درج کریں۔"
+                    : "Enter the details your teacher gave you."
+                  : ur
+                    ? "اپنی کلاس اور طلبہ کی پیش رفت دیکھیں۔"
+                    : "Manage your classroom and view student progress."}
+              </p>
+              <div
+                className="access-roles"
+                role="group"
+                aria-label={ur ? "کردار" : "Role"}
+              >
+                {(["student", "teacher"] as const).map((value) => (
+                  <button
+                    key={value}
+                    aria-pressed={role === value}
+                    onClick={() => {
+                      setRole(value);
+                      setError("");
+                      setErrorField(null);
+                    }}
+                  >
+                    {value === "student"
+                      ? ur
+                        ? "طالب علم"
+                        : "Student"
+                      : ur
+                        ? "استاد"
+                        : "Teacher"}
+                  </button>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void enter();
                 }}
               >
-                {value === "student"
-                  ? ur
-                    ? "طالب علم"
-                    : "Student"
-                  : ur
-                    ? "استاد"
-                    : "Teacher"}
-              </button>
-            ))}
-          </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              enter();
-            }}
-          >
-            <label>
-              {ur ? "نام" : "Name"}
-              <input
-                value={name}
-                placeholder={ur ? "اپنا نام درج کریں" : "Enter your name"}
-                maxLength={50}
-                onChange={(e) => setName(e.target.value)}
-                autoComplete="off"
-              />
-            </label>
-            {role === "student" && (
-              <>
                 <label>
-                  {ur ? "طالب علم کی شناخت" : "Student ID"}
+                  {ur ? "نام" : "Name"}
                   <input
-                    required
-                    aria-invalid={errorField === "id" || undefined}
-                    aria-describedby={errorField === "id" ? "access-form-error" : undefined}
-                    value={id}
-                    maxLength={24}
-                    onChange={(e) => setId(e.target.value)}
+                    value={name}
+                    placeholder={ur ? "اپنا نام درج کریں" : "Enter your name"}
+                    maxLength={50}
+                    onChange={(e) => setName(e.target.value)}
                     autoComplete="off"
-                    dir="ltr"
-                    placeholder="e.g. student01"
                   />
                 </label>
-                <label>
-                  {ur ? "کلاس کوڈ" : "Class code"}
-                  <input
-                    required
-                    aria-invalid={errorField === "code" || undefined}
-                    aria-describedby={errorField === "code" ? "access-form-error" : undefined}
-                    value={code}
-                    maxLength={12}
-                    onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    autoComplete="off"
-                    dir="ltr"
-                    placeholder={`e.g. ${group.code}`}
-                  />
-                  <small>
-                    {ur
-                      ? "اپنے استاد کا دیا ہوا کوڈ درج کریں۔"
-                      : "Your teacher will share your class code."}
-                  </small>
-                </label>
-              </>
-            )}
-            {role === "teacher" && (
-              <div className="access-teacher-note">
-                {ur
-                  ? "اپنی کلاس کا کوڈ سیٹ کریں اور سیکھنے کے مواد تک رسائی حاصل کریں۔"
-                  : "Set your classroom code and open the learning materials."}
-              </div>
-            )}
-            {error && (
-              <p id="access-form-error" className="access-error" role="alert">
-                {error}
-              </p>
-            )}
-            <button className="access-primary" type="submit">
-              {ur
-                ? role === "student"
-                  ? "طالب علم کے طور پر جاری رکھیں"
-                  : "استاد کے طور پر جاری رکھیں"
-                : role === "student" ? "Join class" : "Open Teacher Workspace"}
-              <span aria-hidden="true">→</span>
-            </button>
-          </form>
-          <ConnectSchool onConnected={() => setServer(readServer())} />
-          </>}
+                {role === "student" && (
+                  <>
+                    <label>
+                      {ur ? "طالب علم کی شناخت" : "Student ID"}
+                      <input
+                        required
+                        aria-invalid={errorField === "id" || undefined}
+                        aria-describedby={
+                          errorField === "id" ? "access-form-error" : undefined
+                        }
+                        value={id}
+                        maxLength={24}
+                        onChange={(e) => setId(e.target.value)}
+                        autoComplete="off"
+                        dir="ltr"
+                        placeholder="e.g. student01"
+                      />
+                    </label>
+                    <label>
+                      {ur ? "کلاس کوڈ" : "Class code"}
+                      <input
+                        required
+                        aria-invalid={errorField === "code" || undefined}
+                        aria-describedby={
+                          errorField === "code"
+                            ? "access-form-error"
+                            : undefined
+                        }
+                        value={code}
+                        maxLength={12}
+                        onChange={(e) => setCode(e.target.value.toUpperCase())}
+                        autoComplete="off"
+                        dir="ltr"
+                        placeholder={`e.g. ${group.code}`}
+                      />
+                      <small>
+                        {ur
+                          ? "اپنے استاد کا دیا ہوا کوڈ درج کریں۔"
+                          : "Your teacher will share your class code."}
+                      </small>
+                    </label>
+                  </>
+                )}
+                {role === "teacher" && (
+                  <>
+                    <label>
+                      {hasTeacherPin()
+                        ? ur
+                          ? "استاد PIN"
+                          : "Teacher PIN"
+                        : ur
+                          ? "نیا استاد PIN بنائیں (۶ ہندسے)"
+                          : "Create a teacher PIN (6 digits)"}
+                      <input
+                        required
+                        type="password"
+                        inputMode="numeric"
+                        maxLength={6}
+                        dir="ltr"
+                        autoComplete="off"
+                        placeholder="••••••"
+                        value={pin}
+                        onChange={(e) => setPin(e.target.value)}
+                      />
+                    </label>
+                    {!hasTeacherPin() && (
+                      <label>
+                        {ur ? "PIN دوبارہ لکھیں" : "Repeat the PIN"}
+                        <input
+                          required
+                          type="password"
+                          inputMode="numeric"
+                          maxLength={6}
+                          dir="ltr"
+                          autoComplete="off"
+                          placeholder="••••••"
+                          value={pin2}
+                          onChange={(e) => setPin2(e.target.value)}
+                        />
+                      </label>
+                    )}
+                    <div className="access-teacher-note">
+                      {hasTeacherPin()
+                        ? ur
+                          ? "طلبہ استاد کے ورک اسپیس میں نہیں جا سکتے۔ PIN صرف اس کمپیوٹر پر محفوظ ہے۔"
+                          : "Students cannot open the teacher workspace without the PIN. It is saved on this computer only."
+                        : ur
+                          ? "یہ PIN یاد رکھیں۔ اسی سے آپ کا ورک اسپیس اور طلبہ کا ریکارڈ محفوظ رہے گا۔"
+                          : "Remember this PIN. It protects your workspace and your students' records."}
+                    </div>
+                  </>
+                )}
+                {error && (
+                  <p
+                    id="access-form-error"
+                    className="access-error"
+                    role="alert"
+                  >
+                    {error}
+                  </p>
+                )}
+                <button className="access-primary" type="submit">
+                  {ur
+                    ? role === "student"
+                      ? "طالب علم کے طور پر جاری رکھیں"
+                      : "استاد کے طور پر جاری رکھیں"
+                    : role === "student"
+                      ? "Join class"
+                      : "Open Teacher Workspace"}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </form>
+              <ConnectSchool onConnected={() => setServer(readServer())} />
+            </>
+          )}
         </section>
         <section className="studio-sign-in-art">
           <img src={studioRobot} alt="" width="1280" height="720" />
           <div>
-            <p>{ur ? "اے آئی سیکھنے کی آپ کی جگہ" : "YOUR AI LEARNING SPACE"}</p>
-            <h2>{ur ? "آسان قدموں سے اے آئی سیکھیں۔" : "Discover AI, one step at a time."}</h2>
-            <p>{ur ? "آسان اسباق دیکھیں۔ خود سرگرمیاں کریں۔ مختصر کوئز سے اپنی سمجھ جانچیں اور اپنی پیش رفت دیکھیں۔" : "Watch simple lessons. Try hands-on activities. Take a short quiz, and see your progress grow."}</p>
-            <ol className="studio-learning-steps" aria-label={ur ? "سیکھنے کا طریقہ" : "How you will learn"}><li><span>1</span>{ur ? "سمجھیں" : "Learn"}</li><li><span>2</span>{ur ? "آزمائیں" : "Try"}</li><li><span>3</span>{ur ? "جانچیں" : "Check"}</li></ol>
-            <small className="studio-role-summary">{ur ? "طلبہ خود آزما کر سیکھتے ہیں۔ اساتذہ ان کی پیش رفت دیکھتے ہیں۔" : "Students learn by doing. Teachers follow their progress."}</small>
+            <p>
+              {ur ? "اے آئی سیکھنے کی آپ کی جگہ" : "YOUR AI LEARNING SPACE"}
+            </p>
+            <h2>
+              {ur
+                ? "آسان قدموں سے اے آئی سیکھیں۔"
+                : "Discover AI, one step at a time."}
+            </h2>
+            <p>
+              {ur
+                ? "آسان اسباق دیکھیں۔ خود سرگرمیاں کریں۔ مختصر کوئز سے اپنی سمجھ جانچیں اور اپنی پیش رفت دیکھیں۔"
+                : "Watch simple lessons. Try hands-on activities. Take a short quiz, and see your progress grow."}
+            </p>
+            <ol
+              className="studio-learning-steps"
+              aria-label={ur ? "سیکھنے کا طریقہ" : "How you will learn"}
+            >
+              <li>
+                <span>1</span>
+                {ur ? "سمجھیں" : "Learn"}
+              </li>
+              <li>
+                <span>2</span>
+                {ur ? "آزمائیں" : "Try"}
+              </li>
+              <li>
+                <span>3</span>
+                {ur ? "جانچیں" : "Check"}
+              </li>
+            </ol>
+            <small className="studio-role-summary">
+              {ur
+                ? "طلبہ خود آزما کر سیکھتے ہیں۔ اساتذہ ان کی پیش رفت دیکھتے ہیں۔"
+                : "Students learn by doing. Teachers follow their progress."}
+            </small>
           </div>
         </section>
       </main>
@@ -238,7 +390,13 @@ export function AccessMenu({
             </button>
           )}
           <button onClick={onLeave}>
-            {session.remote ? (ur ? "سائن آؤٹ" : "Sign out") : ur ? "کردار تبدیل کریں" : "Switch role"}
+            {session.remote
+              ? ur
+                ? "سائن آؤٹ"
+                : "Sign out"
+              : ur
+                ? "کردار تبدیل کریں"
+                : "Switch role"}
           </button>
         </section>
       )}

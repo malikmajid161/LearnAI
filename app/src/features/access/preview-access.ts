@@ -109,7 +109,9 @@ export function readAccessSession(): AccessSession | null {
       typeof s.id === "string" &&
       typeof s.name === "string" &&
       (s.remote
-        ? typeof s.classId === "string" && typeof s.remote.token === "string" && typeof s.remote.server === "string"
+        ? typeof s.classId === "string" &&
+          typeof s.remote.token === "string" &&
+          typeof s.remote.server === "string"
         : s.classId === readClass().id)
     )
       return s;
@@ -129,4 +131,35 @@ export function clearAccessSession() {
   } catch {
     /* The active in-memory session can still end. */
   }
+}
+/** Add students to the local class. Each one gets a unique ID to sign in with the class code. */
+export function addLocalStudents(names: string[]): LocalStudent[] {
+  const group = readClass(),
+    all = readStudents(),
+    taken = new Set(
+      all.filter((s) => s.classId === group.id).map((s) => s.id.toLowerCase()),
+    ),
+    made: LocalStudent[] = [];
+  for (const raw of names) {
+    const name = raw.trim().replace(/\s+/g, " ").slice(0, 50);
+    const base =
+      name
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z]/g, "")
+        .toLowerCase()
+        .slice(0, 14) || "student";
+    let n = 1,
+      id = "";
+    do id = base + String(n++).padStart(2, "0");
+    while (taken.has(id));
+    taken.add(id);
+    made.push({
+      id,
+      name,
+      classId: group.id,
+      joinedAt: new Date().toISOString(),
+    });
+  }
+  localStorage.setItem(studentsKey, JSON.stringify([...all, ...made]));
+  return made;
 }
