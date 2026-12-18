@@ -1,9 +1,21 @@
 import { useEffect, useState } from "react";
 import { BrandLogo } from "../../BrandLogo";
-import { InterfaceLanguageSwitch, useInterfaceLanguage } from "../../InterfaceLanguage";
+import {
+  InterfaceLanguageSwitch,
+  useInterfaceLanguage,
+} from "../../InterfaceLanguage";
 import constants from "../../../../contracts/constants.json";
 import { courseProgress, lessonCount } from "./course-progress";
-import { readClass, readStudents, saveClass, type AccessSession } from "./preview-access";
+import { checkPin, checkStudentNames } from "@learnai/progress/validate";
+import {
+  addLocalStudents,
+  readClass,
+  readStudents,
+  saveClass,
+  type AccessSession,
+  type LocalStudent,
+} from "./preview-access";
+import { setTeacherPin, verifyTeacherPin } from "./teacher-pin";
 import "./teacher-workspace.css";
 
 type View = "overview" | "students" | "quizzes" | "settings";
@@ -20,7 +32,7 @@ export function TeacherHome({
   onLeave: () => void;
 }) {
   const { language } = useInterfaceLanguage();
-  const t = (en: string, ur: string) => language === "ur" ? ur : en;
+  const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [group, setGroup] = useState(readClass);
   const [code, setCode] = useState(group.code);
   const [name, setName] = useState(group.name);
@@ -28,6 +40,10 @@ export function TeacherHome({
   const [view, setView] = useState<View>("overview");
   const [filter, setFilter] = useState<Filter>("all");
   const [, refreshRoster] = useState(0);
+  const [names, setNames] = useState("");
+  const [created, setCreated] = useState<LocalStudent[]>([]);
+  const [oldPin, setOldPin] = useState("");
+  const [newPin, setNewPin] = useState("");
   useEffect(() => {
     const refresh = () => refreshRoster((version) => version + 1);
     window.addEventListener("storage", refresh);
@@ -56,16 +72,25 @@ export function TeacherHome({
     });
   const quizzes = students.filter(({ quiz }) => quiz !== undefined);
   const averageProgress = students.length
-    ? students.reduce((sum, student) => sum + student.progress.completed.size, 0) / (students.length * lessonCount)
+    ? students.reduce(
+        (sum, student) => sum + student.progress.completed.size,
+        0,
+      ) /
+      (students.length * lessonCount)
     : 0;
   const averageQuiz = quizzes.length
-    ? quizzes.reduce((sum, student) => sum + (student.quiz ?? 0), 0) / quizzes.length
+    ? quizzes.reduce((sum, student) => sum + (student.quiz ?? 0), 0) /
+      quizzes.length
     : undefined;
-  const roster = (view === "quizzes" ? quizzes : students).filter(({ quiz }) => {
-    if (filter === "all") return true;
-    if (quiz === undefined) return false;
-    return filter === "on-track" ? quiz >= constants.PASS_THRESHOLD : quiz < constants.PASS_THRESHOLD;
-  });
+  const roster = (view === "quizzes" ? quizzes : students).filter(
+    ({ quiz }) => {
+      if (filter === "all") return true;
+      if (quiz === undefined) return false;
+      return filter === "on-track"
+        ? quiz >= constants.PASS_THRESHOLD
+        : quiz < constants.PASS_THRESHOLD;
+    },
+  );
   const visible = view === "overview" ? roster.slice(0, previewLimit) : roster;
 
   function selectView(next: View, keepFilter = false) {
@@ -77,19 +102,120 @@ export function TeacherHome({
   function save() {
     const normalized = code.trim();
     if (!/^[A-Z0-9-]{4,12}$/.test(normalized)) {
-      setMessage(t("Use 4–12 capital letters, numbers or hyphens.", "کوڈ میں ۴ سے ۱۲ انگریزی حروف یا اعداد استعمال کریں۔"));
+      setMessage(
+        t(
+          "Use 4–12 capital letters, numbers or hyphens.",
+          "کوڈ میں ۴ سے ۱۲ انگریزی حروف یا اعداد استعمال کریں۔",
+        ),
+      );
       return;
     }
     try {
-      const next = { ...group, code: normalized, name: name.trim() || group.name, teacher: session.name };
+      const next = {
+        ...group,
+        code: normalized,
+        name: name.trim() || group.name,
+        teacher: session.name,
+      };
       saveClass(next);
       setGroup(next);
       setName(next.name);
       setCode(next.code);
-      setMessage(t("Classroom settings saved.", "کلاس کی ترتیبات محفوظ ہو گئیں۔"));
+      setMessage(
+        t("Classroom settings saved.", "کلاس کی ترتیبات محفوظ ہو گئیں۔"),
+      );
     } catch {
-      setMessage(t("Could not save right now. Try again.", "اس وقت محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"));
+      setMessage(
+        t(
+          "Could not save right now. Try again.",
+          "اس وقت محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+        ),
+      );
     }
+  }
+
+  function addStudents() {
+    const checked = checkStudentNames(
+      names,
+      readStudents()
+        .filter((s) => s.classId === group.id)
+        .map((s) => s.name),
+    );
+    if (!checked.ok) {
+      setMessage(
+        checked.error === "empty"
+          ? t(
+              "Type at least one student name.",
+              "کم از کم ایک طالب علم کا نام لکھیں۔",
+            )
+          : checked.error !== "invalid"
+            ? t(
+                "Add up to 200 students at a time.",
+                "ایک بار میں زیادہ سے زیادہ ۲۰۰ طلبہ شامل کریں۔",
+              )
+            : t(
+                `"${checked.name}" does not look like a name. Check that line.`,
+                `"${checked.name}" نام نہیں لگتا۔ وہ سطر دیکھیں۔`,
+              ),
+      );
+      return;
+    }
+    if (
+      checked.duplicates.length &&
+      !window.confirm(
+        t(
+          `These names are repeated or already in this class: ${checked.duplicates.join(", ")}. Each one gets a separate ID. Continue?`,
+          `یہ نام دو بار ہیں یا کلاس میں پہلے سے ہیں: ${checked.duplicates.join("، ")}۔ ہر ایک کی الگ شناخت بنے گی۔ جاری رکھیں؟`,
+        ),
+      )
+    )
+      return;
+    try {
+      setCreated((previous) => [
+        ...previous,
+        ...addLocalStudents(checked.names),
+      ]);
+      setNames("");
+      refreshRoster((version) => version + 1);
+      setMessage(
+        t(
+          "Students added. Give each student the ID and the class code.",
+          "طلبہ شامل ہو گئے۔ ہر طالب علم کو شناخت اور کلاس کوڈ دیں۔",
+        ),
+      );
+    } catch {
+      setMessage(
+        t(
+          "Could not save right now. Try again.",
+          "اس وقت محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+        ),
+      );
+    }
+  }
+
+  async function changePin(event: { preventDefault(): void }) {
+    event.preventDefault();
+    const a = checkPin(oldPin),
+      b = checkPin(newPin);
+    if (!a.ok || !b.ok) {
+      setMessage(
+        t(
+          "Both PINs must be exactly 6 digits.",
+          "دونوں PIN میں بالکل ۶ ہندسے ہونے چاہئیں۔",
+        ),
+      );
+      return;
+    }
+    if ((await verifyTeacherPin(a.value)) !== "ok") {
+      setMessage(
+        t("The current PIN is not correct.", "موجودہ PIN درست نہیں ہے۔"),
+      );
+      return;
+    }
+    await setTeacherPin(b.value);
+    setOldPin("");
+    setNewPin("");
+    setMessage(t("New PIN saved.", "نیا PIN محفوظ ہو گیا۔"));
   }
 
   async function copyCode() {
@@ -97,119 +223,379 @@ export function TeacherHome({
       await navigator.clipboard.writeText(group.code);
       setMessage(t("Class code copied.", "کلاس کوڈ کاپی ہو گیا۔"));
     } catch {
-      setMessage(t("Select the saved code and copy it manually.", "کوڈ منتخب کر کے کاپی کریں۔"));
+      setMessage(
+        t(
+          "Select the saved code and copy it manually.",
+          "کوڈ منتخب کر کے کاپی کریں۔",
+        ),
+      );
     }
   }
 
   function initials(fullName: string) {
-    return fullName.trim().split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join("").toLocaleUpperCase();
+    return fullName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => Array.from(word)[0])
+      .join("")
+      .toLocaleUpperCase();
   }
 
   return (
     <div className="teacher-workspace" dir={language === "ur" ? "rtl" : "ltr"}>
       <aside className="teacher-workspace-sidebar">
-        <div className="teacher-workspace-brand"><BrandLogo /></div>
+        <div className="teacher-workspace-brand">
+          <BrandLogo />
+        </div>
         <nav aria-label={t("Teacher workspace", "استاد کی جگہ")}>
           {(Object.keys(labels) as View[]).map((item) => (
-            <button key={item} type="button" aria-current={item === view ? "page" : undefined} onClick={() => selectView(item)}>
-              <span aria-hidden="true">{({ overview: "▦", students: "◉", quizzes: "✓", settings: "⚙" })[item]}</span>
+            <button
+              key={item}
+              type="button"
+              aria-current={item === view ? "page" : undefined}
+              onClick={() => selectView(item)}
+            >
+              <span aria-hidden="true">
+                {
+                  { overview: "▦", students: "◉", quizzes: "✓", settings: "⚙" }[
+                    item
+                  ]
+                }
+              </span>
               {labels[item]}
             </button>
           ))}
         </nav>
         <div className="teacher-workspace-profile">
-          <span className="teacher-workspace-avatar" aria-hidden="true">{initials(session.name)}</span>
-          <div><strong>{session.name}</strong><small>{t("Teacher", "استاد")}</small></div>
-          <button type="button" onClick={onLeave}>{t("Switch role", "کردار تبدیل کریں")}</button>
+          <span className="teacher-workspace-avatar" aria-hidden="true">
+            {initials(session.name)}
+          </span>
+          <div>
+            <strong>{session.name}</strong>
+            <small>{t("Teacher", "استاد")}</small>
+          </div>
+          <button type="button" onClick={onLeave}>
+            {t("Switch role", "کردار تبدیل کریں")}
+          </button>
         </div>
       </aside>
       <div className="teacher-workspace-content">
         <header className="teacher-workspace-top">
-          <span>{t("My classroom", "میری کلاس")} <span aria-hidden="true">/</span> <strong>{labels[view]}</strong></span>
-          <div><InterfaceLanguageSwitch /><button type="button" onClick={onCourse}>{t("Open course", "کورس کھولیں")}</button></div>
+          <span>
+            {t("My classroom", "میری کلاس")} <span aria-hidden="true">/</span>{" "}
+            <strong>{labels[view]}</strong>
+          </span>
+          <div>
+            <InterfaceLanguageSwitch />
+            <button type="button" onClick={onCourse}>
+              {t("Open course", "کورس کھولیں")}
+            </button>
+          </div>
         </header>
         <main>
-          {view !== "overview" && <button className="teacher-back" type="button" onClick={() => selectView("overview")}><span aria-hidden="true">{language === "ur" ? "→" : "←"}</span> {t("Back to dashboard", "ڈیش بورڈ پر واپس")}</button>}
+          {view !== "overview" && (
+            <button
+              className="teacher-back"
+              type="button"
+              onClick={() => selectView("overview")}
+            >
+              <span aria-hidden="true">{language === "ur" ? "→" : "←"}</span>{" "}
+              {t("Back to dashboard", "ڈیش بورڈ پر واپس")}
+            </button>
+          )}
           <header className="teacher-workspace-heading">
-            <div><h1>{labels[view]}</h1><p>{group.name}</p></div>
+            <div>
+              <h1>{labels[view]}</h1>
+              <p>{group.name}</p>
+            </div>
             <div className="teacher-workspace-code">
-              <div><span>{t("Class join code", "کلاس میں شمولیت کا کوڈ")}</span><strong dir="ltr">{group.code}</strong></div>
-              <button type="button" onClick={copyCode}>{t("Copy code", "کوڈ کاپی کریں")}</button>
+              <div>
+                <span>{t("Class join code", "کلاس میں شمولیت کا کوڈ")}</span>
+                <strong dir="ltr">{group.code}</strong>
+              </div>
+              <button type="button" onClick={copyCode}>
+                {t("Copy code", "کوڈ کاپی کریں")}
+              </button>
             </div>
           </header>
-          <p className="teacher-workspace-status" role="status">{message}</p>
+          <p className="teacher-workspace-status" role="status">
+            {message}
+          </p>
           {view === "overview" && (
             <dl className="teacher-workspace-metrics">
-              <div><dt>{t("Students enrolled", "درج شدہ طلبہ")}</dt><dd>{number.format(students.length)}</dd></div>
               <div>
-                <dt id="teacher-average-progress">{t("Average lesson progress", "اوسط سبق پیش رفت")}</dt>
-                <dd>{percent.format(averageProgress)}</dd>
-                <progress aria-labelledby="teacher-average-progress" value={averageProgress} max={1} />
+                <dt>{t("Students enrolled", "درج شدہ طلبہ")}</dt>
+                <dd>{number.format(students.length)}</dd>
               </div>
-              <div><dt>{t("Average latest quiz", "اوسط تازہ کوئز")}</dt><dd>{averageQuiz === undefined ? "—" : percent.format(averageQuiz)}</dd></div>
+              <div>
+                <dt id="teacher-average-progress">
+                  {t("Average lesson progress", "اوسط سبق پیش رفت")}
+                </dt>
+                <dd>{percent.format(averageProgress)}</dd>
+                <progress
+                  aria-labelledby="teacher-average-progress"
+                  value={averageProgress}
+                  max={1}
+                />
+              </div>
+              <div>
+                <dt>{t("Average latest quiz", "اوسط تازہ کوئز")}</dt>
+                <dd>
+                  {averageQuiz === undefined
+                    ? "—"
+                    : percent.format(averageQuiz)}
+                </dd>
+              </div>
             </dl>
           )}
           {view === "settings" ? (
-            <form className="teacher-workspace-settings" onSubmit={(event) => { event.preventDefault(); save(); }}>
-              <label>{t("Class name", "کلاس کا نام")}<input value={name} maxLength={50} onChange={(event) => setName(event.target.value)} /></label>
-              <label>{t("Class code", "کلاس کوڈ")}<input value={code} dir="ltr" maxLength={12} onChange={(event) => setCode(event.target.value.toUpperCase())} /></label>
-              <button className="teacher-workspace-primary" type="submit">{t("Save changes", "تبدیلیاں محفوظ کریں")}</button>
+            <form
+              className="teacher-workspace-settings"
+              onSubmit={(event) => {
+                event.preventDefault();
+                save();
+              }}
+            >
+              <label>
+                {t("Class name", "کلاس کا نام")}
+                <input
+                  value={name}
+                  maxLength={50}
+                  onChange={(event) => setName(event.target.value)}
+                />
+              </label>
+              <label>
+                {t("Class code", "کلاس کوڈ")}
+                <input
+                  value={code}
+                  dir="ltr"
+                  maxLength={12}
+                  onChange={(event) =>
+                    setCode(event.target.value.toUpperCase())
+                  }
+                />
+              </label>
+              <button className="teacher-workspace-primary" type="submit">
+                {t("Save changes", "تبدیلیاں محفوظ کریں")}
+              </button>
+            </form>
+          ) : null}
+          {view === "settings" ? (
+            <form
+              noValidate
+              className="teacher-workspace-settings"
+              onSubmit={(event) => void changePin(event)}
+            >
+              <label>
+                {t("Current teacher PIN", "موجودہ استاد PIN")}
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={6}
+                  dir="ltr"
+                  autoComplete="off"
+                  value={oldPin}
+                  onChange={(event) => setOldPin(event.target.value)}
+                />
+              </label>
+              <label>
+                {t("New teacher PIN (6 digits)", "نیا استاد PIN (۶ ہندسے)")}
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={6}
+                  dir="ltr"
+                  autoComplete="off"
+                  value={newPin}
+                  onChange={(event) => setNewPin(event.target.value)}
+                />
+              </label>
+              <button className="teacher-workspace-primary" type="submit">
+                {t("Change PIN", "PIN بدلیں")}
+              </button>
             </form>
           ) : (
-            <section className="teacher-workspace-roster" aria-labelledby="teacher-roster-title">
+            <section
+              className="teacher-workspace-roster"
+              aria-labelledby="teacher-roster-title"
+            >
               <header>
                 <div>
-                  <h2 id="teacher-roster-title">{view === "quizzes" ? labels.quizzes : t("Student roster", "طلبہ کی فہرست")}</h2>
-                  <p>{t("Results saved on this device", "اس ڈیوائس پر محفوظ نتائج")}</p>
+                  <h2 id="teacher-roster-title">
+                    {view === "quizzes"
+                      ? labels.quizzes
+                      : t("Student roster", "طلبہ کی فہرست")}
+                  </h2>
+                  <p>
+                    {t(
+                      "Results saved on this device",
+                      "اس ڈیوائس پر محفوظ نتائج",
+                    )}
+                  </p>
                 </div>
                 {students.length > 0 && (
-                  <div className="teacher-workspace-filters" role="group" aria-label={t("Filter students by quiz result", "کوئز کے نتیجے کے لحاظ سے طلبہ چھانٹیں")}>
+                  <div
+                    className="teacher-workspace-filters"
+                    role="group"
+                    aria-label={t(
+                      "Filter students by quiz result",
+                      "کوئز کے نتیجے کے لحاظ سے طلبہ چھانٹیں",
+                    )}
+                  >
                     {(Object.keys(filters) as Filter[]).map((item) => (
-                      <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{filters[item]}</button>
+                      <button
+                        key={item}
+                        type="button"
+                        aria-pressed={filter === item}
+                        onClick={() => setFilter(item)}
+                      >
+                        {filters[item]}
+                      </button>
                     ))}
                     {view === "overview" && roster.length > previewLimit && (
-                      <button type="button" onClick={() => selectView("students", true)}>{t("View all", "سب دیکھیں")}</button>
+                      <button
+                        type="button"
+                        onClick={() => selectView("students", true)}
+                      >
+                        {t("View all", "سب دیکھیں")}
+                      </button>
                     )}
                   </div>
                 )}
               </header>
               {visible.length ? (
-                <div className="teacher-workspace-table-wrap" role="region" aria-labelledby="teacher-roster-title" tabIndex={0}>
+                <div
+                  className="teacher-workspace-table-wrap"
+                  role="region"
+                  aria-labelledby="teacher-roster-title"
+                  tabIndex={0}
+                >
                   <table>
-                    <thead><tr>
-                      <th scope="col">{t("Student", "طالب علم")}</th>
-                      <th scope="col">{t("Lesson progress", "سبق کی پیش رفت")}</th>
-                      <th scope="col">{t("Activities", "سرگرمیاں")}</th>
-                      <th scope="col">{t("Latest quiz", "تازہ کوئز")}</th>
-                      <th scope="col">{t("Status", "حالت")}</th>
-                    </tr></thead>
-                    <tbody>{visible.map(({ id, name: studentName, progress, quiz }) => {
-                      const status = quiz === undefined ? "pending" : quiz >= constants.PASS_THRESHOLD ? "on-track" : "attention";
-                      return (
-                        <tr key={id}>
-                          <th scope="row"><div className="teacher-workspace-person">
-                            <span className="teacher-workspace-avatar" aria-hidden="true">{initials(studentName)}</span>
-                            <div>{studentName}<small>{id}</small></div>
-                          </div></th>
-                          <td><progress aria-label={t("Lessons complete", "مکمل اسباق")} value={progress.completed.size} max={lessonCount} /> <span>{number.format(progress.completed.size)}/{number.format(lessonCount)}</span></td>
-                          <td>{number.format(progress.activities)}</td>
-                          <td>{quiz === undefined ? "—" : percent.format(quiz)}</td>
-                          <td><span className="teacher-workspace-badge" data-status={status}>{status === "pending" ? t("Quiz pending", "کوئز باقی ہے") : filters[status]}</span></td>
-                        </tr>
-                      );
-                    })}</tbody>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t("Student", "طالب علم")}</th>
+                        <th scope="col">
+                          {t("Lesson progress", "سبق کی پیش رفت")}
+                        </th>
+                        <th scope="col">{t("Activities", "سرگرمیاں")}</th>
+                        <th scope="col">{t("Latest quiz", "تازہ کوئز")}</th>
+                        <th scope="col">{t("Status", "حالت")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {visible.map(
+                        ({ id, name: studentName, progress, quiz }) => {
+                          const status =
+                            quiz === undefined
+                              ? "pending"
+                              : quiz >= constants.PASS_THRESHOLD
+                                ? "on-track"
+                                : "attention";
+                          return (
+                            <tr key={id}>
+                              <th scope="row">
+                                <div className="teacher-workspace-person">
+                                  <span
+                                    className="teacher-workspace-avatar"
+                                    aria-hidden="true"
+                                  >
+                                    {initials(studentName)}
+                                  </span>
+                                  <div>
+                                    {studentName}
+                                    <small>{id}</small>
+                                  </div>
+                                </div>
+                              </th>
+                              <td>
+                                <progress
+                                  aria-label={t(
+                                    "Lessons complete",
+                                    "مکمل اسباق",
+                                  )}
+                                  value={progress.completed.size}
+                                  max={lessonCount}
+                                />{" "}
+                                <span>
+                                  {number.format(progress.completed.size)}/
+                                  {number.format(lessonCount)}
+                                </span>
+                              </td>
+                              <td>{number.format(progress.activities)}</td>
+                              <td>
+                                {quiz === undefined
+                                  ? "—"
+                                  : percent.format(quiz)}
+                              </td>
+                              <td>
+                                <span
+                                  className="teacher-workspace-badge"
+                                  data-status={status}
+                                >
+                                  {status === "pending"
+                                    ? t("Quiz pending", "کوئز باقی ہے")
+                                    : filters[status]}
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        },
+                      )}
+                    </tbody>
                   </table>
                 </div>
               ) : (
                 <p className="teacher-workspace-empty">
                   {students.length === 0
-                    ? t("Share the class code so students can join.", "طلبہ کو کلاس کوڈ دیں تاکہ وہ شامل ہو سکیں۔")
+                    ? t(
+                        "Share the class code so students can join.",
+                        "طلبہ کو کلاس کوڈ دیں تاکہ وہ شامل ہو سکیں۔",
+                      )
                     : view === "quizzes" && quizzes.length === 0
-                      ? t("Quiz results will appear after students submit a chapter quiz.", "طلبہ کے باب کوئز جمع کرنے کے بعد نتائج ظاہر ہوں گے۔")
-                      : t("No students match this filter.", "اس انتخاب سے کوئی طالب علم نہیں ملا۔")}
+                      ? t(
+                          "Quiz results will appear after students submit a chapter quiz.",
+                          "طلبہ کے باب کوئز جمع کرنے کے بعد نتائج ظاہر ہوں گے۔",
+                        )
+                      : t(
+                          "No students match this filter.",
+                          "اس انتخاب سے کوئی طالب علم نہیں ملا۔",
+                        )}
                 </p>
               )}
             </section>
+          )}
+
+          {(view === "students" || view === "overview") && (
+            <form
+              noValidate
+              className="teacher-workspace-settings"
+              onSubmit={(event) => {
+                event.preventDefault();
+                addStudents();
+              }}
+            >
+              <label>
+                {t(
+                  "Add students (one name per line)",
+                  "طلبہ شامل کریں (ہر سطر میں ایک نام)",
+                )}
+                <textarea
+                  rows={4}
+                  value={names}
+                  onChange={(event) => setNames(event.target.value)}
+                />
+              </label>
+              <button className="teacher-workspace-primary" type="submit">
+                {t("Add students", "طلبہ شامل کریں")}
+              </button>
+              {created.length > 0 && (
+                <p dir="ltr">
+                  {created.map((s) => `${s.name}: ${s.id}`).join("  ·  ")} —{" "}
+                  {t("class code", "کلاس کوڈ")} {group.code}
+                </p>
+              )}
+            </form>
           )}
         </main>
       </div>
