@@ -161,4 +161,9 @@
     min-height: 0;
   }
 }
-#root .workspace-content .story-theatre .story-screen.theatre-screen { aspect-ratio: 16 / 9; min-height: 0; height: auto; width: 100%; }
+#root .workspace-content .story-theatre .story-screen.theatre-screen {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+}
