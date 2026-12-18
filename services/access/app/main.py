@@ -8,6 +8,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+import os
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -31,6 +34,12 @@ app = FastAPI(title="LearnAI school server", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
 )
+
+
+@app.get("/health")
+def health():
+    """Lets a host or a tunnel check that the server is up. Reveals nothing about the data."""
+    return {"ok": True}
 
 
 class Login(BaseModel):
@@ -263,3 +272,10 @@ def reset_student(student_id: str, authorization: str = Header(default="")):
         if row is None:
             raise HTTPException(404, "not-found")
         return {**store.reissue(db, student_id, "student"), "name": row["name"]}
+
+
+# Serve the built LearnAI web app from the same address, so a browser opens one link and the app
+# finds its server by itself. Mounted last so every API route above wins.
+_web = Path(os.environ.get("LEARNAI_WEB_DIR", Path(__file__).resolve().parents[3] / "app" / "dist"))
+if _web.is_dir():
+    app.mount("/", StaticFiles(directory=_web, html=True), name="web")

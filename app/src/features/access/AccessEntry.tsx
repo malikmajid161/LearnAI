@@ -1,5 +1,5 @@
 // Access entry implementation. Owner: Majid.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import studioRobot from "../../assets/learnai-robot-studio-clean.webp";
 import "./studio-sign-in.css";
 import { BrandLogo } from "../../BrandLogo";
@@ -22,7 +22,7 @@ import {
 } from "./teacher-pin";
 import { checkPin } from "@learnai/progress/validate";
 import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
-import { readServer } from "./school-server";
+import { readServer, saveServer } from "./school-server";
 import "./access.css";
 /** Access Entry at this module boundary. */
 export function AccessEntry({
@@ -42,6 +42,20 @@ export function AccessEntry({
     [pin2, setPin2] = useState("");
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
   const [server, setServer] = useState(readServer);
+  // Opened from the school server's own web address: connect to it without asking.
+  useEffect(() => {
+    if (server || !/^https?:$/.test(window.location.protocol)) return;
+    const origin = window.location.origin;
+    fetch(`${origin}/health`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => {
+        if (body?.ok === true) {
+          saveServer(origin);
+          setServer(origin);
+        }
+      })
+      .catch(() => {});
+  }, [server]);
   const group = readClass();
   async function enterTeacher() {
     const fail = (en: string, urdu: string) => setError(ur ? urdu : en);

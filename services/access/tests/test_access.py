@@ -180,3 +180,20 @@ def test_teacher_sees_time_spent(client):
                       json={"version": 0, "data": {}, "summary": summary}).status_code == 200
     roster = client.get("/teacher/classes", headers=auth).json()[0]["students"]
     assert roster[0]["summary"]["time"] == {"1.1": [60, 20, 5, 10, 7]}
+
+
+def test_health_answers_without_login(client):
+    assert client.get("/health").json() == {"ok": True}
+
+
+def test_web_app_is_served_from_the_same_address(tmp_path, monkeypatch):
+    (tmp_path / "index.html").write_text("<title>LearnAI</title>")
+    monkeypatch.setenv("LEARNAI_WEB_DIR", str(tmp_path))
+    import importlib
+    from app import main
+    importlib.reload(main)
+    from fastapi.testclient import TestClient
+    with TestClient(main.app) as c:
+        assert "LearnAI" in c.get("/").text
+        assert c.get("/health").json() == {"ok": True}
+        assert c.post("/login", json={"code": "S-AAAA-AAAA", "pin": "000000"}).status_code == 401
