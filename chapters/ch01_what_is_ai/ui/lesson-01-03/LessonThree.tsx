@@ -6,7 +6,10 @@ import { recordCourseProgress } from "../../../../app/src/features/access/course
 import { copy, questions } from "./content";
 import { RecommendationLab } from "./RecommendationLab";
 import "./everyday-life.css";
-import { EverydayStory } from "./EverydayStory";
+import { StoryTheatre } from "../../../../app/src/features/story-theatre/StoryTheatre";
+import { theatreLessons } from "../../../../app/src/features/story-theatre/registry";
+import { LectureFooter } from "../../../../app/src/features/narrated-learning/LectureFooter";
+import { markChapterOneLessonComplete } from "../learning-progress";
 
 const base = "#/lesson/1.3";
 type Mode = "learning" | "activity" | "quiz";
@@ -31,12 +34,51 @@ export function LessonThree({ mode = "learning" }: { mode?: Mode }) {
     >
       <CourseHeader chapter={1} lesson="1.3" />
       <main>
-        {mode === "learning" ? <LectureHeading lesson="1.3" title={copy.title[language]} description={copy.intro[language]}/> : (
-        <LectureHeading lesson="1.3" phase={mode} title={mode === "activity" ? t("Be the recommendation detective", "تجاویز کے سراغ رساں بنیں") : t("Check your everyday AI knowledge", "روزمرہ اے آئی کی سمجھ جانچیں")} description={mode === "activity" ? t("Choose the examples, predict a suggestion and check the result.", "مثالیں چنیں، تجویز کا اندازہ لگائیں اور نتیجہ جانچیں۔") : t("Review your answers before you submit.", "جمع کرنے سے پہلے جواب دوبارہ دیکھیں۔")}/>
-
+        {mode === "learning" ? (
+          <LectureHeading
+            lesson="1.3"
+            title={copy.title[language]}
+            description={copy.intro[language]}
+          />
+        ) : (
+          <LectureHeading
+            lesson="1.3"
+            phase={mode}
+            title={
+              mode === "activity"
+                ? t(
+                    "Be the recommendation detective",
+                    "تجاویز کے سراغ رساں بنیں",
+                  )
+                : t(
+                    "Check your everyday AI knowledge",
+                    "روزمرہ اے آئی کی سمجھ جانچیں",
+                  )
+            }
+            description={
+              mode === "activity"
+                ? t(
+                    "Choose the examples, predict a suggestion and check the result.",
+                    "مثالیں چنیں، تجویز کا اندازہ لگائیں اور نتیجہ جانچیں۔",
+                  )
+                : t(
+                    "Review your answers before you submit.",
+                    "جمع کرنے سے پہلے جواب دوبارہ دیکھیں۔",
+                  )
+            }
+          />
         )}
         {mode === "learning" ? (
-          <EverydayStory />
+          <>
+            <StoryTheatre
+              key="1.3"
+              prefix={theatreLessons["1.3"].prefix}
+              chapters={theatreLessons["1.3"].chapters}
+              lines={theatreLessons["1.3"].lines}
+              onComplete={() => markChapterOneLessonComplete("1.3")}
+            />
+            <LectureFooter lesson="1.3" />
+          </>
         ) : mode === "activity" ? (
           <Activity />
         ) : (
