@@ -218,3 +218,54 @@
     inset: 0 auto auto 0;
   }
 }
+
+.student-detail {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  margin-top: 1rem;
+  border: 1px solid #d5dfeb;
+  border-radius: 1rem;
+  background: #fff;
+}
+.student-detail header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+.student-detail-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+.student-detail-totals div {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #f2f6fb;
+}
+.student-detail-totals dt {
+  font-size: 0.85rem;
+  color: #4a5d73;
+}
+.student-detail-totals dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.student-detail-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4a5d73;
+}
+.teacher-workspace-person-button {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  text-align: start;
+}
+.teacher-workspace-person-button:focus-visible {
+  outline: 3px solid #1560bd;
+  outline-offset: 2px;
+}

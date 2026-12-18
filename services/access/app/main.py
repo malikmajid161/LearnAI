@@ -1,6 +1,7 @@
 """LearnAI school server: code + PIN login, class rosters and cross-device progress."""
 
 import json
+import re
 import secrets
 import time
 from contextlib import asynccontextmanager
@@ -67,6 +68,19 @@ class Summary(BaseModel):
     activities: int = Field(default=0, ge=0, le=100_000)
     quiz: float | None = Field(default=None, ge=0, le=1)
     help: list[Annotated[int, Field(ge=1, le=100)]] = Field(default=[], max_length=20)
+    # lesson id -> seconds [watched, active, idle, away] and a touch count
+    time: dict[str, Annotated[list[Annotated[int, Field(ge=0, le=1_000_000)]], Field(min_length=5, max_length=5)]] = Field(
+        default={}, max_length=60
+    )
+    lastActive: int = Field(default=0, ge=0, le=4_102_444_800)
+
+    @field_validator("time")
+    @classmethod
+    def lesson_ids(cls, value):
+        for key in value:
+            if not re.fullmatch(r"\d{1,2}\.\d{1,2}", key):
+                raise ValueError("bad lesson id")
+        return value
 
 
 class ProgressUpdate(BaseModel):

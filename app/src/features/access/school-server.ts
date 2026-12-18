@@ -1,5 +1,6 @@
 import { chaptersNeedingHelp } from "../assessment/retake";
 // Talks to the LearnAI school server and keeps a student's progress in sync. Owner: Majid.
+import { timeSummary } from "./learning-time";
 import { mergeProgress, type ProgressData } from "@learnai/progress/merge";
 import { chapterOneQuizKey } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
 import { progressKey } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/progress/store";
@@ -151,6 +152,7 @@ export function syncProgress(session: AccessSession): Promise<void> {
             activities: progress.activities,
             quiz: progress.latestQuiz?.score ?? null,
             ...helpField(session),
+            ...timeSummary(session),
           },
         }, remote.server);
         lastSent.set(session.id, JSON.stringify(collect(session)));
@@ -187,7 +189,7 @@ export type Credentials = { id: string; name: string; code: string; pin: string 
 export type ServerClass = {
   id: string;
   name: string;
-  students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null; help?: number[] } }[];
+  students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null; help?: number[]; time?: Record<string, number[]>; lastActive?: number } }[];
 };
 const token = (session: AccessSession) => session.remote!.token;
 export const teacherApi = {

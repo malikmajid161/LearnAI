@@ -12,6 +12,7 @@ import {
   type AccessSession,
 } from "./features/access/preview-access";
 import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
+import { startLearningTimer } from "./features/access/learning-time";
 import { schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
@@ -95,6 +96,9 @@ export function AppEntry() {
     if (session?.remote && session.role === "student")
       return watchProgress(session, endSession);
   }, [session, endSession]);
+  useEffect(() => {
+    if (session?.role === "student") return startLearningTimer(session);
+  }, [session]);
   function enter(next: AccessSession) {
     try {
       saveAccessSession(next);
