@@ -70,6 +70,10 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   );
   const [saveError, setSaveError] = useState(restored.saveError ?? false),
     [confirm, setConfirm] = useState(false),
+    [savedFlash, setSavedFlash] = useState(false),
+    [warnOpen, setWarnOpen] = useState(false),
+    timer = useRef<number | undefined>(undefined),
+    indexRef = useRef(0),
     [reason, setReason] = useState(restored.reason ?? "student"),
     [helpFor, setHelpFor] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null),
@@ -185,6 +189,35 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
       );
     };
   }, [started, submitted]);
+  indexRef.current = index;
+  useEffect(() => {
+    window.clearTimeout(timer.current);
+    setSavedFlash(false);
+  }, [index]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // After a saved answer the quiz moves on by itself, so nobody is left wondering where to go.
+  function advanceSoon() {
+    const at = indexRef.current;
+    window.clearTimeout(timer.current);
+    setSavedFlash(true);
+    timer.current = window.setTimeout(() => {
+      if (indexRef.current !== at) return;
+      setSavedFlash(false);
+      if (at < tasks.length - 1) setIndex(at + 1);
+      else setConfirm(true);
+    }, 1000);
+  }
+  const lastWarnings = useRef(focus.warnings);
+  useEffect(() => {
+    if (
+      focus.warnings > lastWarnings.current &&
+      focus.warnings < 3 &&
+      started &&
+      !submitted
+    )
+      setWarnOpen(true);
+    lastWarnings.current = focus.warnings;
+  }, [focus.warnings, started, submitted]);
   function respond(value: string[]) {
     if (!sent.current) {
       setAnswers((previous) => ({ ...previous, [task.id]: value }));
@@ -428,15 +461,26 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
         >
           {helpFor === task.id
             ? t("Hide Urdu", "انگریزی چھپائیں")
-            : t("Not clear? Read it in Urdu · اردو میں پڑھیں", "سمجھ نہیں آیا؟ انگریزی میں پڑھیں · Read in English")}
+            : t(
+                "Not clear? Read it in Urdu · اردو میں پڑھیں",
+                "سمجھ نہیں آیا؟ انگریزی میں پڑھیں · Read in English",
+              )}
         </button>
         {helpFor === task.id && (
-          <div className="mixed-help-box" lang={other} dir={other === "ur" ? "rtl" : "ltr"}>
+          <div
+            className="mixed-help-box"
+            lang={other}
+            dir={other === "ur" ? "rtl" : "ltr"}
+          >
             <strong>{task.stem[other]}</strong>
             {(task.items || task.options) && (
               <ul>
-                {task.items?.map((item, i) => <li key={"i" + i}>{item[other]}</li>)}
-                {task.options?.map((option) => <li key={option.id}>{option.text[other]}</li>)}
+                {task.items?.map((item, i) => (
+                  <li key={"i" + i}>{item[other]}</li>
+                ))}
+                {task.options?.map((option) => (
+                  <li key={option.id}>{option.text[other]}</li>
+                ))}
               </ul>
             )}
           </div>
@@ -445,13 +489,16 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           <>
             <p>
               {t(
-                "Use Move up and Move down. Then confirm this order, even if you keep it as shown.",
-                "اوپر اور نیچے کرنے کے بٹن استعمال کریں۔ پھر ترتیب کی تصدیق کریں، چاہے موجودہ ترتیب رکھیں۔",
+                "Put the steps in the order they happen: the first step goes at the top. Use the arrows to move a step, then press Confirm this order, even if you keep it as shown.",
+                "مراحل کو اس ترتیب میں رکھیں جس میں وہ ہوتے ہیں: پہلا مرحلہ سب سے اوپر۔ تیر والے بٹن سے مرحلہ ہلائیں، پھر ترتیب کی تصدیق کریں، چاہے موجودہ ترتیب رکھیں۔",
               )}
             </p>
             <ol className="mixed-order">
               {order.map((id, i) => (
                 <li key={id}>
+                  <b className="mixed-step" aria-hidden="true">
+                    {i + 1}
+                  </b>
                   <span>
                     {
                       task.options?.find((option) => option.id === id)?.text[
@@ -476,7 +523,13 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
                 </li>
               ))}
             </ol>
-            <button onClick={() => respond([...order])}>
+            <button
+              className="mixed-primary"
+              onClick={() => {
+                respond([...order]);
+                advanceSoon();
+              }}
+            >
               {t("Confirm this order", "ترتیب کی تصدیق کریں")}
             </button>
           </>
@@ -498,9 +551,12 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
                         );
                         next[i] = option.id;
                         respond(next);
+                        if (next.every((value) => value !== "")) advanceSoon();
                       }}
                     >
-                      {response[i] === option.id && <span aria-hidden="true">✓ </span>}
+                      {response[i] === option.id && (
+                        <span aria-hidden="true">✓ </span>
+                      )}
                       {option.text[language]}
                     </button>
                   ))}
@@ -510,47 +566,74 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           </div>
         ) : (
           <>
-          {task.kind === "short" && shortChoices[lesson] && (
-            <div className="mixed-taps" role="group" aria-label={t("Tap an answer", "جواب پر دبائیں")}>
-              {shortChoices[lesson].map((choice) => (
-                <button
-                  key={choice.en}
-                  type="button"
-                  aria-pressed={response[0] === choice[language]}
-                  onClick={() => respond([choice[language]])}
-                >
-                  {response[0] === choice[language] && <span aria-hidden="true">✓ </span>}
-                  {choice[language]}
-                </button>
-              ))}
-            </div>
-          )}
-          <label className="mixed-entry">
-            <span>
-              {task.kind === "number"
-                ? t("Your number", "آپ کا عدد")
-                : t("Your short answer", "آپ کا مختصر جواب")}
-            </span>
-            <input
-              autoComplete="off"
-              inputMode={task.kind === "number" ? "decimal" : "text"}
-              maxLength={160}
-              value={response[0] ?? ""}
-              onChange={(event) => respond([event.target.value])}
-            />
-            <small>
-              {task.kind === "short"
-                ? t(
-                    "Tap an answer above, or write it yourself in English or Urdu.",
-                    "اوپر کسی جواب پر دبائیں، یا خود انگریزی یا اردو میں لکھیں۔",
-                  )
-                : t(
-                    "Enter a number. Urdu digits also work.",
-                    "عدد لکھیں۔ اردو ہندسے بھی چلتے ہیں۔",
-                  )}
-            </small>
-          </label>
+            {task.kind === "short" && shortChoices[lesson] && (
+              <div
+                className="mixed-taps"
+                role="group"
+                aria-label={t("Tap an answer", "جواب پر دبائیں")}
+              >
+                {shortChoices[lesson].map((choice) => (
+                  <button
+                    key={choice.en}
+                    type="button"
+                    aria-pressed={response[0] === choice[language]}
+                    onClick={() => {
+                      respond([choice[language]]);
+                      advanceSoon();
+                    }}
+                  >
+                    {response[0] === choice[language] && (
+                      <span aria-hidden="true">✓ </span>
+                    )}
+                    {choice[language]}
+                  </button>
+                ))}
+              </div>
+            )}
+            <label className="mixed-entry">
+              <span>
+                {task.kind === "number"
+                  ? t("Your number", "آپ کا عدد")
+                  : t("Your short answer", "آپ کا مختصر جواب")}
+              </span>
+              <input
+                autoComplete="off"
+                inputMode={task.kind === "number" ? "decimal" : "text"}
+                maxLength={160}
+                value={response[0] ?? ""}
+                onChange={(event) => respond([event.target.value])}
+              />
+              <small>
+                {task.kind === "short"
+                  ? t(
+                      "Tap an answer above, or write it yourself in English or Urdu.",
+                      "اوپر کسی جواب پر دبائیں، یا خود انگریزی یا اردو میں لکھیں۔",
+                    )
+                  : t(
+                      "Enter a number. Urdu digits also work.",
+                      "عدد لکھیں۔ اردو ہندسے بھی چلتے ہیں۔",
+                    )}
+              </small>
+            </label>
+            <button
+              className="mixed-primary"
+              disabled={!(response[0] ?? "").trim()}
+              onClick={advanceSoon}
+            >
+              {index === tasks.length - 1
+                ? t("Save and finish", "محفوظ کریں اور مکمل کریں")
+                : t("Save and next", "محفوظ کریں اور اگلا")}
+            </button>
           </>
+        )}
+        {savedFlash && (
+          <p className="mixed-saved" role="status">
+            ✓{" "}
+            {t(
+              "Answer saved. Moving on…",
+              "جواب محفوظ ہو گیا۔ اگلے سوال پر جا رہے ہیں…",
+            )}
+          </p>
         )}
       </section>
       <div className="mixed-actions">
@@ -568,34 +651,70 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
         </button>
       </div>
       {confirm && (
-        <section
-          className="mixed-confirm"
-          role="region"
-          aria-label={t("Confirm submission", "جمع کرنے کی تصدیق")}
-        >
-          <h2>{t("Ready to submit?", "جمع کرنے کے لیے تیار؟")}</h2>
-          <p>
-            {tasks.length - done}{" "}
-            {t(
-              "tasks still have unanswered parts. Empty parts receive zero marks. You can return and finish them.",
-              "کاموں کے حصے ابھی خالی ہیں۔ خالی حصوں کے صفر نمبر ہیں۔ واپس جا کر مکمل کر سکتے ہیں۔",
-            )}
-          </p>
-          <div className="mixed-actions">
+        <div className="mixed-modal">
+          <section
+            className="mixed-confirm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Confirm submission", "جمع کرنے کی تصدیق")}
+          >
+            <h2>{t("Ready to submit?", "جمع کرنے کے لیے تیار؟")}</h2>
+            <p>
+              {done} / {tasks.length} {t("tasks answered.", "کام مکمل۔")}{" "}
+              {tasks.length - done > 0
+                ? t(
+                    "Empty parts receive zero marks. You can go back and finish them. After submitting you cannot change answers.",
+                    "خالی حصوں کے صفر نمبر ہیں۔ واپس جا کر مکمل کر سکتے ہیں۔ جمع کرنے کے بعد جواب بدلے نہیں جا سکتے۔",
+                  )
+                : t(
+                    "After submitting you cannot change answers.",
+                    "جمع کرنے کے بعد جواب بدلے نہیں جا سکتے۔",
+                  )}
+            </p>
+            <div className="mixed-actions">
+              <button
+                autoFocus
+                onClick={() => {
+                  const first = tasks.findIndex((entry) => !answered(entry));
+                  if (first >= 0) setIndex(first);
+                  setConfirm(false);
+                }}
+              >
+                {t("Keep working", "کام جاری رکھیں")}
+              </button>
+              <button className="mixed-primary" onClick={() => finish()}>
+                {t("Submit these answers", "یہ جوابات جمع کریں")}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+      {warnOpen && !submitted && (
+        <div className="mixed-modal">
+          <section
+            className="mixed-confirm mixed-warning"
+            role="alertdialog"
+            aria-modal="true"
+            aria-label={t("Warning", "وارننگ")}
+          >
+            <h2>
+              {t("Warning", "وارننگ")} {focus.warnings} / 3
+            </h2>
+            <p>
+              {t(
+                "You left the quiz. Stay on this tab and window. After warning 3, your answers are submitted automatically and empty parts get zero.",
+                "آپ نے کوئز چھوڑ دیا۔ اسی ٹیب اور ونڈو پر رہیں۔ تیسری وارننگ پر جوابات خود جمع ہو جائیں گے اور خالی حصوں کے صفر نمبر ہوں گے۔",
+              )}
+            </p>
             <button
-              onClick={() => {
-                const first = tasks.findIndex((entry) => !answered(entry));
-                if (first >= 0) setIndex(first);
-                setConfirm(false);
-              }}
+              autoFocus
+              className="mixed-primary"
+              onClick={() => setWarnOpen(false)}
             >
-              {t("Keep working", "کام جاری رکھیں")}
+              {t("I understand, continue", "سمجھ گیا، جاری رکھیں")}
             </button>
-            <button className="mixed-primary" onClick={() => finish()}>
-              {t("Submit these answers", "یہ جوابات جمع کریں")}
-            </button>
-          </div>
-        </section>
+          </section>
+        </div>
       )}
     </main>
   );
