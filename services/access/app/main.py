@@ -39,7 +39,7 @@ app.add_middleware(
 @app.get("/health")
 def health():
     """Lets a host or a tunnel check that the server is up. Reveals nothing about the data."""
-    return {"ok": True}
+    return {"ok": True, "status": "ok", "service": "learnai-access"}
 
 
 class Login(BaseModel):
@@ -120,11 +120,6 @@ def owned_class(db, teacher, class_id: str):
     if row is None:
         raise HTTPException(404, "not-found")
     return row
-
-
-@app.get("/health")
-def health():
-    return {"status": "ok", "service": "learnai-access"}
 
 
 @app.post("/login")
@@ -272,6 +267,49 @@ def reset_student(student_id: str, authorization: str = Header(default="")):
         if row is None:
             raise HTTPException(404, "not-found")
         return {**store.reissue(db, student_id, "student"), "name": row["name"]}
+
+
+def owned_student(db, teacher, student_id: str):
+    row = db.execute(
+        "SELECT u.id, u.name FROM users u JOIN classes c ON c.id = u.class_id"
+        " WHERE u.id = ? AND u.role = 'student' AND c.teacher_id = ?",
+        (student_id, teacher["id"]),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, "not-found")
+    return row
+
+
+@app.post("/teacher/students/{student_id}/clear-progress")
+def clear_progress(student_id: str, authorization: str = Header(default="")):
+    """Wipe one student's saved results. The marker tells every device they used to drop its copy."""
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        owned_student(db, teacher, student_id)
+        marker = json.dumps({"__cleared": str(int(time.time() * 1000))})
+        summary = Summary().model_dump_json()
+        changed = db.execute(
+            "UPDATE progress SET version = version + 1, data = ?, summary = ?, updated = ? WHERE user_id = ?",
+            (marker, summary, time.time(), student_id),
+        ).rowcount
+        if not changed:
+            db.execute(
+                "INSERT INTO progress VALUES (?, 1, ?, ?, ?)",
+                (student_id, marker, summary, time.time()),
+            )
+    return {"ok": True}
+
+
+@app.delete("/teacher/students/{student_id}")
+def remove_student(student_id: str, authorization: str = Header(default="")):
+    """Remove a student and everything saved for them."""
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        owned_student(db, teacher, student_id)
+        db.execute("DELETE FROM tokens WHERE user_id = ?", (student_id,))
+        db.execute("DELETE FROM progress WHERE user_id = ?", (student_id,))
+        db.execute("DELETE FROM users WHERE id = ?", (student_id,))
+    return {"ok": True}
 
 
 # Serve the built LearnAI web app from the same address, so a browser opens one link and the app

@@ -5,12 +5,16 @@ import {
   useInterfaceLanguage,
 } from "../../InterfaceLanguage";
 import constants from "../../../../contracts/constants.json";
-import { courseProgress, lessonCount } from "./course-progress";
+import { courseProgress, lessonCount, resetCourseProgress } from "./course-progress";
+import { ConfirmDialog } from "./ConfirmDialog";
+import { ClassReport } from "./ClassReport";
+import { studentStatus, statusLabel } from "./student-status";
 import { checkPin, checkStudentNames } from "@learnai/progress/validate";
 import {
   addLocalStudents,
   readClass,
   readStudents,
+  removeLocalStudent,
   saveClass,
   randomClassCode,
   type AccessSession,
@@ -50,6 +54,8 @@ export function TeacherHome({
   const [created, setCreated] = useState<LocalStudent[]>([]);
   const [month, setMonth] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [ask, setAsk] = useState<null | { kind: "clear" | "remove" | "all"; id?: string }>(null);
   const [oldPin, setOldPin] = useState("");
   const [newPin, setNewPin] = useState("");
   useEffect(() => {
@@ -225,6 +231,27 @@ export function TeacherHome({
     );
   }
 
+  function runAsk() {
+    if (!ask) return;
+    const mine = readStudents().filter((s) => s.classId === group.id);
+    const wipe = (id: string) =>
+      resetCourseProgress({ classId: group.id, role: "student", id, name: "" });
+    if (ask.kind === "all") {
+      mine.forEach((s) => wipe(s.id));
+      setMessage(t("All results for this class were cleared.", "اس کلاس کے تمام نتائج صاف کر دیے گئے۔"));
+    } else if (ask.id) {
+      wipe(ask.id);
+      if (ask.kind === "remove") removeLocalStudent(group.id, ask.id);
+      setMessage(
+        ask.kind === "remove"
+          ? t("Student removed.", "طالب علم ہٹا دیا گیا۔")
+          : t("Results cleared for this student.", "اس طالب علم کے نتائج صاف کر دیے گئے۔"),
+      );
+      setOpenId(null);
+    }
+    setAsk(null);
+    refreshRoster((version) => version + 1);
+  }
   function addStudents() {
     const checked = checkStudentNames(
       names,
@@ -408,6 +435,9 @@ export function TeacherHome({
               <button type="button" onClick={copyCode}>
                 {t("Copy code", "کوڈ کاپی کریں")}
               </button>
+              <button type="button" onClick={() => setReportOpen(true)}>
+                {t("Class report", "کلاس رپورٹ")}
+              </button>
             </div>
           </header>
           <p className="teacher-workspace-status" role="status">
@@ -468,6 +498,25 @@ export function TeacherHome({
               </button>
             </form>
           ) : null}
+          {view === "settings" && (
+            <section className="teacher-workspace-settings teacher-danger-zone">
+              <h2>{t("Records", "ریکارڈ")}</h2>
+              <p>
+                {t(
+                  "Clear every student's results in this class. The students stay in the class and can start again.",
+                  "کلاس کے ہر طالب علم کے نتائج صاف کریں۔ طلبہ کلاس میں رہتے ہیں اور دوبارہ شروع کر سکتے ہیں۔",
+                )}
+              </p>
+              <button
+                type="button"
+                className="teacher-danger-outline"
+                disabled={students.length === 0}
+                onClick={() => setAsk({ kind: "all" })}
+              >
+                {t("Clear all results for this class", "اس کلاس کے تمام نتائج صاف کریں")}
+              </button>
+            </section>
+          )}
           {view === "settings" ? (
             <form
               noValidate
@@ -581,12 +630,12 @@ export function TeacherHome({
                     <tbody>
                       {visible.map(
                         ({ id, name: studentName, progress, quiz }) => {
-                          const status =
-                            quiz === undefined
-                              ? "pending"
-                              : quiz >= constants.PASS_THRESHOLD
-                                ? "on-track"
-                                : "attention";
+                          const status = studentStatus(
+                            progress.completed.size,
+                            progress.activities,
+                            quiz,
+                            constants.PASS_THRESHOLD,
+                          );
                           return (
                             <tr key={id}>
                               <th scope="row">
@@ -636,9 +685,7 @@ export function TeacherHome({
                                   className="teacher-workspace-badge"
                                   data-status={status}
                                 >
-                                  {status === "pending"
-                                    ? t("Quiz pending", "کوئز باقی ہے")
-                                    : filters[status]}
+                                  {statusLabel(status, t)}
                                 </span>
                               </td>
                             </tr>
@@ -709,6 +756,48 @@ export function TeacherHome({
             </form>
           )}
 
+          {reportOpen && (
+            <ClassReport
+              className={group.name}
+              language={language}
+              t={t}
+              onClose={() => setReportOpen(false)}
+              rows={students.map((x) => ({
+                name: x.name,
+                lessons: x.progress.completed.size,
+                lessonCount,
+                activities: x.progress.activities,
+                quiz: x.quiz ?? null,
+              }))}
+            />
+          )}
+          {ask && (
+            <ConfirmDialog
+              danger
+              title={
+                ask.kind === "all"
+                  ? t("Clear all results?", "تمام نتائج صاف کریں؟")
+                  : ask.kind === "remove"
+                    ? t("Remove this student?", "اس طالب علم کو ہٹائیں؟")
+                    : t("Clear this student's results?", "اس طالب علم کے نتائج صاف کریں؟")
+              }
+              body={
+                ask.kind === "remove"
+                  ? t(
+                      "The student and all their results are deleted from this device. This cannot be undone.",
+                      "طالب علم اور اس کے تمام نتائج اس ڈیوائس سے مٹ جائیں گے۔ یہ واپس نہیں ہو سکتا۔",
+                    )
+                  : t(
+                      "Lessons, activities, quiz results and time spent are erased. This cannot be undone.",
+                      "سبق، سرگرمیاں، کوئز کے نتائج اور وقت مٹ جائے گا۔ یہ واپس نہیں ہو سکتا۔",
+                    )
+              }
+              confirmLabel={t("Yes, delete", "ہاں، مٹا دیں")}
+              cancelLabel={t("Cancel", "منسوخ کریں")}
+              onConfirm={runAsk}
+              onCancel={() => setAsk(null)}
+            />
+          )}
           {openId &&
             (() => {
               const s = students.find((x) => x.id === openId);
@@ -737,6 +826,24 @@ export function TeacherHome({
                   quiz={s.quiz ?? null}
                   lastActive={last}
                   onClose={() => setOpenId(null)}
+                  actions={
+                    <>
+                      <button
+                        type="button"
+                        className="teacher-danger-outline"
+                        onClick={() => setAsk({ kind: "clear", id: s.id })}
+                      >
+                        {t("Clear this student's results", "اس طالب علم کے نتائج صاف کریں")}
+                      </button>
+                      <button
+                        type="button"
+                        className="teacher-danger-outline"
+                        onClick={() => setAsk({ kind: "remove", id: s.id })}
+                      >
+                        {t("Remove student", "طالب علم ہٹائیں")}
+                      </button>
+                    </>
+                  }
                   t={t}
                 />
               );

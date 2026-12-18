@@ -125,6 +125,36 @@ def test_reset_invalidates_old_code_and_sessions_but_keeps_progress(client):
     assert client.get("/me/progress", headers=login(client, fresh)).json()["data"] == {"k": "1"}
 
 
+def test_teacher_clears_one_students_results(client):
+    auth, _, students = classroom(client)
+    ali = login(client, students[0])
+    client.put("/me/progress", headers=ali, json={"version": 0, "data": {"k": "1"},
+                                                  "summary": {"lessons": 3, "lessonCount": 13}})
+    assert client.post(f"/teacher/students/{students[0]['id']}/clear-progress", headers=auth).status_code == 200
+    data = client.get("/me/progress", headers=ali).json()["data"]
+    assert list(data) == ["__cleared"]
+    row = client.get("/teacher/classes", headers=auth).json()[0]["students"][0]
+    assert row["summary"]["lessons"] == 0
+    # A student cannot clear anyone's results, and a teacher cannot clear another school's student.
+    assert client.post(f"/teacher/students/{students[1]['id']}/clear-progress", headers=ali).status_code == 403
+    other, _, theirs = classroom(client, "School B")
+    assert client.post(f"/teacher/students/{theirs[0]['id']}/clear-progress", headers=auth).status_code == 404
+
+
+def test_teacher_removes_a_student_completely(client):
+    auth, _, students = classroom(client)
+    ali = login(client, students[0])
+    client.put("/me/progress", headers=ali, json={"version": 0, "data": {"k": "1"}, "summary": {}})
+    assert client.delete(f"/teacher/students/{students[0]['id']}", headers=auth).status_code == 200
+    assert client.get("/me/progress", headers=ali).status_code == 401
+    assert client.post("/login", json={"code": students[0]["code"], "pin": students[0]["pin"]}).status_code == 401
+    names = [x["name"] for x in client.get("/teacher/classes", headers=auth).json()[0]["students"]]
+    assert names == ["Sara"]
+    assert client.delete(f"/teacher/students/{students[0]['id']}", headers=auth).status_code == 404
+    _, _, theirs = classroom(client, "School B")
+    assert client.delete(f"/teacher/students/{theirs[0]['id']}", headers=auth).status_code == 404
+
+
 def test_expired_token_is_refused(client):
     auth = login(client, teacher())
     with store.connect() as db:
@@ -183,7 +213,9 @@ def test_teacher_sees_time_spent(client):
 
 
 def test_health_answers_without_login(client):
-    assert client.get("/health").json() == {"ok": True}
+    body = client.get("/health").json()
+    # The app checks "service" before it trusts an address; the one-click link checks "ok".
+    assert body["ok"] is True and body["service"] == "learnai-access"
 
 
 def test_web_app_is_served_from_the_same_address(tmp_path, monkeypatch):
@@ -195,5 +227,5 @@ def test_web_app_is_served_from_the_same_address(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
     with TestClient(main.app) as c:
         assert "LearnAI" in c.get("/").text
-        assert c.get("/health").json() == {"ok": True}
+        assert c.get("/health").json()["service"] == "learnai-access"
         assert c.post("/login", json={"code": "S-AAAA-AAAA", "pin": "000000"}).status_code == 401
