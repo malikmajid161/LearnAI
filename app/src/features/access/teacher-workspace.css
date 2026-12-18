@@ -178,3 +178,43 @@
 .teacher-workspace form.teacher-workspace-settings + form.teacher-workspace-settings {
   margin-top: 16px;
 }
+
+.teacher-workspace-export {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.teacher-workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.teacher-workspace-file input[type="file"] {
+  display: block;
+  margin-top: 0.4rem;
+}
+.teacher-workspace-export table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.teacher-workspace-export th,
+.teacher-workspace-export td {
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  border-bottom: 1px solid #d5dfeb;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .teacher-workspace-export [data-testid="new-logins"],
+  .teacher-workspace-export [data-testid="new-logins"] * {
+    visibility: visible;
+  }
+  .teacher-workspace-export [data-testid="new-logins"] {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
+}
