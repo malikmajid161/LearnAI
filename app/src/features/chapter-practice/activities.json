@@ -1,5 +1,36 @@
 [
   {
+    "id": "learn-from-examples",
+    "chapter": 1,
+    "lesson": "1.1",
+    "model": "examples",
+    "title": {
+      "en": "Teach a tiny AI with examples",
+      "ur": "چھوٹے اے آئی کو مثالوں سے سکھائیں"
+    },
+    "goal": {
+      "en": "A mystery pet weighs 7 kg. Show the AI more labelled pets and watch its answer change. Then check it yourself.",
+      "ur": "ایک نامعلوم پالتو جانور کا وزن ۷ کلو ہے۔ اے آئی کو زیادہ لیبل والی مثالیں دکھائیں اور اس کا جواب بدلتا دیکھیں۔ پھر خود جانچیں۔"
+    },
+    "input": {
+      "en": "Examples shown for each pet",
+      "ur": "ہر جانور کی کتنی مثالیں دکھائیں"
+    },
+    "metric": {
+      "en": "AI says: 1 = dog, 0 = cat or no answer",
+      "ur": "اے آئی کا جواب: ۱ = کتا، ۰ = بلی یا جواب نہیں"
+    },
+    "why": {
+      "en": "The AI answers by finding the closest example it has seen. With no examples it cannot answer. With few examples it can be wrong. A person must still check the answer.",
+      "ur": "اے آئی سب سے قریب دیکھی ہوئی مثال ڈھونڈ کر جواب دیتا ہے۔ مثالیں نہ ہوں تو جواب نہیں دے سکتا۔ کم مثالوں پر غلط ہو سکتا ہے۔ انسان کو پھر بھی جواب جانچنا ہوگا۔"
+    },
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 0,
+    "suggested": 4
+  },
+  {
     "id": "traffic-demand",
     "chapter": 1,
     "lesson": "1.2",

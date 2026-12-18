@@ -55,6 +55,44 @@ export function calculatePractice(
   )
     throw new RangeError("invalid_practice_input");
   switch (activity.model) {
+    case "examples": {
+      const cats = [3, 4, 4.5, 5, 3.5].slice(0, value);
+      const dogs = [20, 25, 10, 8, 6].slice(0, value);
+      const query = 7;
+      const near = (xs: number[]) =>
+        xs.length ? Math.min(...xs.map((x) => Math.abs(x - query))) : 0;
+      if (value === 0)
+        return {
+          value: 0,
+          bars: [
+            bar("Distance to nearest cat", "قریب ترین بلی سے فاصلہ", 0),
+            bar("Distance to nearest dog", "قریب ترین کتے سے فاصلہ", 0),
+          ],
+          note: copy(
+            "No examples yet, so the AI cannot answer.",
+            "ابھی کوئی مثال نہیں، اس لیے اے آئی جواب نہیں دے سکتا۔",
+          ),
+        };
+      const dc = near(cats),
+        dd = near(dogs);
+      const dog = dd < dc;
+      return {
+        value: dog ? 1 : 0,
+        bars: [
+          bar("Distance to nearest cat", "قریب ترین بلی سے فاصلہ", dc),
+          bar("Distance to nearest dog", "قریب ترین کتے سے فاصلہ", dd),
+        ],
+        note: dog
+          ? copy(
+              "The closest example is a dog, so the AI says dog. Now check: is a 7 kg pet really a dog?",
+              "سب سے قریب مثال کتے کی ہے، اس لیے اے آئی کہتا ہے کتا۔ اب جانچیں: کیا ۷ کلو کا جانور واقعی کتا ہے؟",
+            )
+          : copy(
+              "The closest example is a cat, so the AI says cat. It may be wrong: show more examples.",
+              "سب سے قریب مثال بلی کی ہے، اس لیے اے آئی کہتا ہے بلی۔ یہ غلط ہو سکتا ہے: مزید مثالیں دکھائیں۔",
+            ),
+      };
+    }
     case "traffic":
     case "traffic-labels": {
       const positions =
