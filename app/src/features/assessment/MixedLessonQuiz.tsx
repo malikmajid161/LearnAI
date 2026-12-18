@@ -328,6 +328,123 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           }
         />
 
+        {(() => {
+          const ratio = available ? earned / available : 0;
+          const band =
+            ratio >= 0.8
+              ? {
+                  c: "#16a34a",
+                  stars: 3,
+                  en: "Excellent work!",
+                  ur: "شاباش! بہت اچھا",
+                  tip: t(
+                    "You understand this lesson well. Move on to the next one.",
+                    "آپ نے یہ سبق اچھی طرح سمجھ لیا۔ اگلے سبق پر جائیں۔",
+                  ),
+                }
+              : ratio >= 0.6
+                ? {
+                    c: "#2563eb",
+                    stars: 2,
+                    en: "Good job!",
+                    ur: "اچھی کوشش",
+                    tip: t(
+                      "You are nearly there. Read the notes under the missed tasks, then try again.",
+                      "آپ تقریباً پہنچ گئے۔ غلط کاموں کی وضاحت پڑھیں، پھر دوبارہ کوشش کریں۔",
+                    ),
+                  }
+                : ratio >= 0.4
+                  ? {
+                      c: "#ea580c",
+                      stars: 1,
+                      en: "Keep going",
+                      ur: "ہمت نہ ہاریں",
+                      tip: t(
+                        "Watch the lesson once more, then take a new attempt.",
+                        "سبق ایک بار پھر دیکھیں، پھر نئی کوشش کریں۔",
+                      ),
+                    }
+                  : {
+                      c: "#dc2626",
+                      stars: 0,
+                      en: "Let's practise",
+                      ur: "آئیں مشق کریں",
+                      tip: t(
+                        "Go back to the lesson story. Mistakes are how we learn.",
+                        "سبق کی کہانی دوبارہ دیکھیں۔ غلطیوں سے ہی سیکھتے ہیں۔",
+                      ),
+                    };
+          const skills = {
+            order: t("Sequencing", "ترتیب"),
+            sort: t("Classifying", "گروہ بندی"),
+            number: t("Calculating", "حساب"),
+            short: t("Vocabulary", "اصطلاحات"),
+          };
+          const circle = 2 * Math.PI * 52;
+          return (
+            <section
+              className="mixed-hero"
+              style={{ ["--band" as string]: band.c }}
+              aria-label={t("Score summary", "نمبروں کا خلاصہ")}
+            >
+              <div
+                className="mixed-ring"
+                role="img"
+                aria-label={`${Math.round(ratio * 100)}%`}
+              >
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" className="mixed-ring-track" />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    className="mixed-ring-fill"
+                    strokeDasharray={`${circle * ratio} ${circle}`}
+                  />
+                </svg>
+                <strong>{Math.round(ratio * 100)}%</strong>
+              </div>
+              <div className="mixed-hero-text">
+                <h2>
+                  {language === "ur" ? band.ur : band.en}{" "}
+                  <span aria-hidden="true">
+                    {"★".repeat(band.stars)}
+                    {"☆".repeat(3 - band.stars)}
+                  </span>
+                </h2>
+                <p>{band.tip}</p>
+                <ul className="mixed-skills">
+                  {tasks.map((entry) => {
+                    const r = entry.answer.length
+                      ? taskScore(entry, answers[entry.id]) /
+                        entry.answer.length
+                      : 0;
+                    return (
+                      <li key={entry.id}>
+                        <span>{skills[entry.kind]}</span>
+                        <meter
+                          min={0}
+                          max={1}
+                          value={r}
+                          aria-label={`${skills[entry.kind]} ${Math.round(r * 100)}%`}
+                          style={{
+                            ["--bar" as string]:
+                              r >= 0.8
+                                ? "#16a34a"
+                                : r >= 0.5
+                                  ? "#ea580c"
+                                  : "#dc2626",
+                          }}
+                        />
+                        <b>{Math.round(r * 100)}%</b>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </section>
+          );
+        })()}
         <QuizFocusNotice warnings={focus.warnings} submitted />
         {saveError ? (
           <div role="alert">
@@ -345,32 +462,44 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           </p>
         )}
         <ol className="mixed-review">
-          {tasks.map((entry) => (
-            <li key={entry.id}>
-              <h2>{entry.stem[language]}</h2>
-              <p>
-                {t("Marks", "نمبر")}: {taskScore(entry, answers[entry.id])} /{" "}
-                {entry.answer.length}
-              </p>
-              <p>
-                {t("Your answer", "آپ کا جواب")}:{" "}
-                {answers[entry.id]?.some(Boolean)
-                  ? answers[entry.id]
-                      .map(
-                        (value) =>
-                          entry.options?.find((option) => option.id === value)
-                            ?.text[language] ??
-                          (value || t("Unanswered", "جواب نہیں دیا")),
-                      )
-                      .join(" · ")
-                  : t("Unanswered", "جواب نہیں دیا")}
-              </p>
-              <p>
-                {t("Expected", "متوقع جواب")}: {expected(entry)}
-              </p>
-              <p>{entry.explanation[language]}</p>
-            </li>
-          ))}
+          {tasks.map((entry) => {
+            const got = taskScore(entry, answers[entry.id]);
+            const result =
+              got >= entry.answer.length ? "ok" : got > 0 ? "partial" : "miss";
+            return (
+              <li key={entry.id} data-result={result}>
+                <span className="mixed-verdict">
+                  {result === "ok"
+                    ? "✓ " + t("Correct", "درست")
+                    : result === "partial"
+                      ? "◐ " + t("Partly correct", "جزوی درست")
+                      : "✕ " + t("Not yet", "ابھی نہیں")}
+                </span>
+                <h2>{entry.stem[language]}</h2>
+                <p>
+                  {t("Marks", "نمبر")}: {taskScore(entry, answers[entry.id])} /{" "}
+                  {entry.answer.length}
+                </p>
+                <p>
+                  {t("Your answer", "آپ کا جواب")}:{" "}
+                  {answers[entry.id]?.some(Boolean)
+                    ? answers[entry.id]
+                        .map(
+                          (value) =>
+                            entry.options?.find((option) => option.id === value)
+                              ?.text[language] ??
+                            (value || t("Unanswered", "جواب نہیں دیا")),
+                        )
+                        .join(" · ")
+                    : t("Unanswered", "جواب نہیں دیا")}
+                </p>
+                <p>
+                  {t("Expected", "متوقع جواب")}: {expected(entry)}
+                </p>
+                <p className="mixed-why">💡 {entry.explanation[language]}</p>
+              </li>
+            );
+          })}
         </ol>
         <div className="mixed-actions">
           <button onClick={retry}>
@@ -440,6 +569,9 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
         ))}
       </nav>
       <section className="mixed-task" aria-labelledby="mixed-task-heading">
+        <p className="mixed-stage" aria-hidden="true">
+          {t("Stage", "مرحلہ")} {index + 1} / {tasks.length}
+        </p>
         <p className="mixed-type">
           {
             {
