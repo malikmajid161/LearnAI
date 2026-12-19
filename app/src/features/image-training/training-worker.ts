@@ -1,0 +1,95 @@
+import {
+  trainAndReport,
+  type MlSettings,
+  type Trained,
+} from "../../../../packages/widgets/dataset-builder/src/ml";
+import {
+  collectionIssues,
+  type Collection,
+  type Example,
+} from "../dataset-builder/collection";
+import { fitEncoder, type Encoder } from "../dataset-builder/encoding";
+const scope = self as unknown as {
+  onmessage: ((event: MessageEvent) => void) | null;
+  postMessage: (value: unknown) => void;
+};
+let model: Trained | null = null,
+  encoder: Encoder | null = null,
+  labels: string[] = [];
+scope.onmessage = async (event) => {
+  try {
+    if (event.data.type === "predict") {
+      if (!model || !encoder) throw Error("not-trained");
+      const scores = model.predict(
+        encoder.encode(event.data.example as Example),
+      );
+      if (scores.some((value) => !Number.isFinite(value)))
+        throw Error("numerical");
+      scope.postMessage({
+        type: "prediction",
+        scores: Object.fromEntries(
+          labels.map((label, index) => [label, scores[index]]),
+        ),
+      });
+      return;
+    }
+    const collection = event.data.collection as Collection,
+      settings = event.data.settings as MlSettings;
+    model = null;
+    encoder = null;
+    if (collectionIssues(collection).length) throw Error("not-ready");
+    if (
+      (settings.model === "knn" && collection.examples.length > 1500) ||
+      (settings.model === "neural_network" && collection.examples.length > 5000)
+    )
+      throw Error("model-size");
+    const started = performance.now();
+    encoder = fitEncoder(collection);
+    labels = collection.categories;
+    const parts = { train: [], validation: [], test: [] } as Parameters<
+      typeof trainAndReport
+    >[0];
+    for (const example of collection.examples)
+      parts[example.split!].push({
+        id: example.id,
+        label: labels.indexOf(example.label),
+        x: encoder.encode(example),
+      });
+    const trained = await trainAndReport(
+      parts,
+      labels.length,
+      settings,
+      (epoch, total) => scope.postMessage({ type: "progress", epoch, total }),
+    );
+    if (trained.report.loss.some((value) => !Number.isFinite(value)))
+      throw Error("numerical");
+    if (
+      trained.model
+        .predict(parts.train[0].x)
+        .some((value) => !Number.isFinite(value))
+    )
+      throw Error("numerical");
+    model = trained.model;
+    scope.postMessage({
+      type: "done",
+      result: {
+        ...trained.report,
+        mistakes: trained.report.mistakes.slice(0, 30),
+        mistakeCount: trained.report.mistakes.length,
+        labels,
+        dimensions: encoder.dimensions,
+        seconds: (performance.now() - started) / 1000,
+        sizes: {
+          train: parts.train.length,
+          validation: parts.validation.length,
+          test: parts.test.length,
+        },
+      },
+    });
+  } catch (error) {
+    scope.postMessage({
+      type: "error",
+      reason: error instanceof Error ? error.message : "failed",
+    });
+  }
+};
