@@ -1,5 +1,5 @@
 // Code + PIN sign-in used when the app is connected to a school server. Owner: Majid.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { checkLoginCode, checkPin, checkServerAddress } from "@learnai/progress/validate";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import type { AccessSession } from "./preview-access";
@@ -86,13 +86,46 @@ export function SchoolSignIn({
   );
 }
 
+declare global {
+  interface Window {
+    learnaiDesktop?: { findSchoolServer: () => Promise<string | null> };
+  }
+}
+
 export function ConnectSchool({ onConnected }: { onConnected: () => void }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [open, setOpen] = useState(false),
     [url, setUrl] = useState(""),
     [error, setError] = useState(""),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [looking, setLooking] = useState(Boolean(window.learnaiDesktop)),
+    [found, setFound] = useState("");
+  // The desktop app looks for the school server on this Wi-Fi by itself.
+  useEffect(() => {
+    const finder = window.learnaiDesktop?.findSchoolServer;
+    if (!finder) return;
+    let live = true;
+    finder()
+      .then((address) => live && setFound(address ?? ""))
+      .catch(() => {})
+      .finally(() => live && setLooking(false));
+    return () => {
+      live = false;
+    };
+  }, []);
+  async function joinFound() {
+    if (busy || !found) return;
+    setBusy(true);
+    setError("");
+    try {
+      await connectServer(found);
+      onConnected();
+    } catch {
+      setBusy(false);
+      setError(t("No LearnAI school server answered at that address.", "اس پتے پر LearnAI کا اسکول server نہیں ملا۔"));
+    }
+  }
   async function connect() {
     if (busy) return;
     setError("");
@@ -114,9 +147,22 @@ export function ConnectSchool({ onConnected }: { onConnected: () => void }) {
   }
   if (!open)
     return (
-      <button type="button" className="access-server-link" onClick={() => setOpen(true)}>
-        {t("Connect to a school server", "اسکول server سے جڑیں")}
-      </button>
+      <>
+        {looking && (
+          <p role="status" className="access-hint">
+            {t("Looking for your school server…", "آپ کا اسکول server ڈھونڈ رہے ہیں…")}
+          </p>
+        )}
+        {found && (
+          <button type="button" className="access-primary" disabled={busy} onClick={() => void joinFound()}>
+            {t("Connect to my school", "میرے اسکول سے جڑیں")}
+          </button>
+        )}
+        {error && <p className="access-error" role="alert">{error}</p>}
+        <button type="button" className="access-server-link" onClick={() => setOpen(true)}>
+          {found ? t("Type an address instead", "پتہ خود لکھیں") : t("Connect to a school server", "اسکول server سے جڑیں")}
+        </button>
+      </>
     );
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); void connect(); }}>

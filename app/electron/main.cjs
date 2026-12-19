@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, dialog } = require("electron");
+const { app, BrowserWindow, Menu, dialog, ipcMain } = require("electron");
 const path = require("node:path");
 
 const rendererPath = app.isPackaged
@@ -11,6 +11,7 @@ async function openWindow() {
     height: 800,
     show: false,
     webPreferences: {
+      preload: path.join(__dirname, "preload.cjs"),
       zoomFactor: 0.8,
       contextIsolation: true,
       nodeIntegration: false,
@@ -33,6 +34,7 @@ async function openWindow() {
 }
 
 app.whenReady().then(async () => {
+  ipcMain.handle("learnai:find-school-server", () => require("./find-server.cjs").findSchoolServer());
   Menu.setApplicationMenu(null);
   try {
     await openWindow();
