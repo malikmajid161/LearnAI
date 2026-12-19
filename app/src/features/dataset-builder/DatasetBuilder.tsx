@@ -10,7 +10,7 @@ import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import "../guided-learning/model-lab.css";
 import "./dataset-builder.css";
-import { deleteDataset, listDatasets, saveDataset, shrink } from "./store";
+import { deleteDataset, listDatasets, saveDataset, selectTrainingDataset, shrink } from "./store";
 
 export function DatasetBuilder() {
   const { language } = useInterfaceLanguage();
@@ -29,8 +29,11 @@ export function DatasetBuilder() {
   const current = all?.find((d) => d.id === openId) ?? null;
 
   async function commit(next: Dataset) {
-    setAll((list) => (list ?? []).map((d) => (d.id === next.id ? next : d)));
-    await saveDataset(next);
+    try {
+      await saveDataset(next);
+      setAll(list => (list ?? []).map(d => d.id === next.id ? next : d));
+      return true;
+    } catch { setMessage(t("Could not save these changes. Try again; your saved dataset is unchanged.", "تبدیلیاں محفوظ نہیں ہو سکیں۔ دوبارہ آزمائیں؛ محفوظ ڈیٹا سیٹ برقرار ہے۔")); return false; }
   }
   async function create(event: React.FormEvent) {
     event.preventDefault();
@@ -38,7 +41,7 @@ export function DatasetBuilder() {
     if (!clean) return setMessage(t("Use 1 to 40 letters or digits for the name.", "نام میں 1 سے 40 حروف یا ہندسے رکھیں۔"));
     if (all?.some((d) => d.name.toLowerCase() === clean.toLowerCase())) return setMessage(t("You already have a dataset with that name.", "اس نام کا ڈیٹا سیٹ پہلے سے موجود ہے۔"));
     const dataset = newDataset(clean, crypto.randomUUID());
-    await saveDataset(dataset);
+    try { await saveDataset(dataset); } catch { setMessage(t("Could not save the dataset. Please try again.", "ڈیٹا سیٹ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔")); return; }
     setAll([...(all ?? []), dataset]);
     setOpenId(dataset.id);
     setName("");
@@ -50,7 +53,7 @@ export function DatasetBuilder() {
     const clean = cleanName(category);
     if (!clean) return setMessage(t("Use 1 to 40 letters or digits for the category.", "زمرے کے نام میں 1 سے 40 حروف یا ہندسے رکھیں۔"));
     if (current.categories.some((c) => c.toLowerCase() === clean.toLowerCase())) return setMessage(t("That category already exists.", "یہ زمرہ پہلے سے موجود ہے۔"));
-    await commit(edited(current, { categories: [...current.categories, clean] }));
+    if (!await commit(edited(current, { categories: [...current.categories, clean] }))) return;
     setCategory("");
     setMessage("");
   }
@@ -67,7 +70,7 @@ export function DatasetBuilder() {
     }
     const added = images.length - current.images.length;
     // New images change the data, so the old split is cleared and must be made again.
-    if (added) await commit(edited(current, { images: images.map(({ split: _s, ...rest }) => rest) }));
+    if (added && !await commit(edited(current, { images: images.map(({ split: _s, ...rest }) => rest) }))) { setBusy(false); return; }
     setBusy(false);
     setMessage(
       [added && t(`${added} added.`, `${added} تصاویر شامل ہوئیں۔`),
@@ -100,7 +103,8 @@ export function DatasetBuilder() {
       <main className="course-main model-lab dataset-builder">
         <CourseBack href="#/home" />
         <h1>{t("Dataset Builder", "ڈیٹا سیٹ بلڈر")}</h1>
-        <p>{t("Collect pictures, sort them into categories, check them, then split them for training. Your pictures stay on this computer.", "تصاویر جمع کریں، زمروں میں رکھیں، جانچیں، پھر ٹریننگ کے لیے تقسیم کریں۔ آپ کی تصاویر اسی کمپیوٹر پر رہتی ہیں۔")}</p>
+        <p>{t("Collect pictures, sort them into categories, check them, then split them for training. Datasets are saved on this device; training uses your school server.", "تصاویر جمع کریں، زمروں میں رکھیں، جانچیں، پھر ٹریننگ کے لیے تقسیم کریں۔ ڈیٹا سیٹ اسی ڈیوائس پر محفوظ ہے؛ ٹریننگ آپ کے اسکول سرور پر ہوتی ہے۔")}</p>
+        <ol className="dataset-builder-steps"><li>{t("Name your dataset", "ڈیٹا سیٹ کا نام دیں")}</li><li>{t("Add categories & pictures", "زمرے اور تصاویر دیں")}</li><li>{t("Check & split", "جانچیں اور تقسیم کریں")}</li><li>{t("Train your model", "اپنا ماڈل ٹرین کریں")}</li></ol>
         {message && <p className="dataset-builder-message" role="status">{message}</p>}
 
         <section className="dataset-builder-list" aria-label={t("Your datasets", "آپ کے ڈیٹا سیٹ")}>
@@ -178,10 +182,10 @@ export function DatasetBuilder() {
             {sizes && sizes.train > 0 && <p>{t(`Train ${sizes.train} · Validation ${sizes.validation} · Test ${sizes.test}`, `ٹرین ${sizes.train} · ویلیڈیشن ${sizes.validation} · ٹیسٹ ${sizes.test}`)}</p>}
             <p>{t(`Saved as version ${current.version}.`, `ورژن ${current.version} کے طور پر محفوظ۔`)}</p>
             <div className="dataset-builder-actions">
-              {ready && <a className="dashboard-action" href="#/image-training">{t("Train a model on this dataset", "اس ڈیٹا سیٹ پر ماڈل ٹرین کریں")}</a>}
+              {ready && <a className="dashboard-action" href="#/image-training" onClick={() => selectTrainingDataset(current.id)}>{t("Train a model on this dataset", "اس ڈیٹا سیٹ پر ماڈل ٹرین کریں")}</a>}
               <button type="button" onClick={() => {
                 if (!window.confirm(t(`Delete “${current.name}” and all its pictures? This cannot be undone.`, `“${current.name}” اور اس کی تمام تصاویر حذف کریں؟ یہ واپس نہیں ہو سکتا۔`))) return;
-                void deleteDataset(current.id).then(() => { setAll((all ?? []).filter((d) => d.id !== current.id)); setOpenId(null); });
+                void deleteDataset(current.id).then(() => { setAll((all ?? []).filter((d) => d.id !== current.id)); setOpenId(null); }).catch(() => setMessage(t("Could not delete this dataset. Try again.", "ڈیٹا سیٹ حذف نہیں ہو سکا۔ دوبارہ آزمائیں۔")));
               }}>{t("Delete dataset", "ڈیٹا سیٹ حذف کریں")}</button>
             </div>
           </section>

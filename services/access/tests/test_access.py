@@ -346,3 +346,47 @@ def test_lockout_remaining_seconds_and_exact_expiry(client, monkeypatch):
     for _ in range(4):
         assert student_login(client, code, password="wrong-pw").status_code == 401
     assert student_login(client, code).status_code == 200
+
+
+def test_teacher_selects_grade_and_it_is_saved_on_dashboard(client):
+    auth, _, _ = classroom(client)
+    for grade, name in [("9", "9-A"), ("10", "10-B"), ("Foundation", "Foundation A")]:
+        response = client.post("/teacher/classes", json={"name": name, "grade": grade}, headers=auth)
+        assert response.status_code == 201
+        assert response.json()["grade"] == grade
+        saved = next(c for c in client.get("/teacher/classes", headers=auth).json() if c["id"] == response.json()["id"])
+        assert saved["grade"] == grade
+    assert client.post("/teacher/classes", json={"name": "Bad", "grade": "x" * 41}, headers=auth).status_code == 422
+
+
+def test_hosted_image_training_is_real_authenticated_and_owned(client):
+    import base64
+    import io
+    import time
+    from PIL import Image
+    auth = login(client, teacher("Training A"))
+    other = login(client, teacher("Training B"))
+    items = []
+    for label, colour in [("red", (240, 20, 20)), ("blue", (20, 20, 240))]:
+        for i in range(10):
+            stream = io.BytesIO()
+            Image.new("RGB", (24, 24), colour).save(stream, "PNG")
+            items.append({"id": f"{label}{i}", "label": label,
+                          "split": "test" if i < 2 else "validation" if i < 4 else "train",
+                          "data": "data:image/png;base64," + base64.b64encode(stream.getvalue()).decode()})
+    payload = {"settings": {"model": "knn", "neighbours": 1}, "items": items}
+    assert client.post("/training/image-train", json=payload).status_code == 401
+    created = client.post("/training/image-train", json=payload, headers=auth)
+    assert created.status_code == 202, created.text
+    job_id = created.json()["id"]
+    assert client.get(f"/training/image-train/{job_id}", headers=other).status_code == 404
+    for _ in range(100):
+        state = client.get(f"/training/image-train/{job_id}", headers=auth).json()
+        if state["state"] != "running": break
+        time.sleep(.05)
+    assert state["state"] == "done", state
+    assert state["result"]["sizes"]["test"] == 4
+    assert state["result"]["accuracy"]["test"] == 1
+    prediction = client.post(f"/training/image-train/{job_id}/predict", json={"images": [items[0]["data"]]}, headers=auth)
+    assert prediction.status_code == 200
+    assert prediction.json()[0]["label"] == "red"

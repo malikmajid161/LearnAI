@@ -17,3 +17,5 @@
 .dataset-builder-thumbs img { border-radius: 6px; inline-size: 64px; block-size: 64px; object-fit: cover; }
 .dataset-builder-thumbs select { max-inline-size: 92px; min-height: 36px; }
 .dataset-builder-thumbs button { min-height: 36px; }
+
+.dataset-builder-steps { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px 36px; background: var(--learn-tint); border: 1px solid var(--learn-rule); border-radius: 14px; color: var(--learn-ink); font-size: .9rem; }

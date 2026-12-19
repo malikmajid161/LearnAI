@@ -1,0 +1,11 @@
+.school-host-panel { color: var(--learn-ink); }
+.school-host-panel form, .school-host-credentials, .school-host-links { display: grid; gap: 12px; }
+.school-host-panel label { display: grid; gap: 6px; }
+.school-host-panel p { color: var(--learn-muted); line-height: 1.65; }
+.school-host-steps { display: grid; gap: 8px; padding-inline-start: 22px; font-size: .85rem; line-height: 1.6; }
+.school-host-running { padding: 12px; border: 1px solid #258675; border-radius: 12px; color: var(--learn-ink); background: var(--learn-tint); font-weight: 700; }
+.school-host-credentials, .school-host-links { margin-block: 16px; border: 1px solid var(--learn-rule); padding: 16px; border-radius: 12px; background: var(--learn-canvas); }
+.school-host-links code, .school-host-banner code { overflow-wrap: anywhere; user-select: all; }
+.school-host-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block-end: 18px; padding: 14px; border: 1px solid var(--learn-rule); border-radius: 12px; background: var(--learn-tint); color: var(--learn-ink); }
+.school-host-banner span { flex: 1 1 240px; font-size: .85rem; }
+.school-host-panel input, .school-host-panel button { min-height: 44px; }

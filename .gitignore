@@ -18,3 +18,6 @@ dist-electron/
 /LearnAI.exe
 /LearnAI.exe.blockmap
 .venv-voice/
+
+app/server-dist/
+app/server-build/

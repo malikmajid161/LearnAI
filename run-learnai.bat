@@ -6,6 +6,9 @@ if not "%~1"=="" (
     echo Usage: %~nx0 [--source]
     exit /b 2
 )
+rem A source checkout must run its current code, not an older portable build.
+if exist "%~dp0app\src\main.tsx" goto source
+
 if exist "%~dp0LearnAI.exe" (
     start "" "%~dp0LearnAI.exe"
     exit /b

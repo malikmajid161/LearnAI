@@ -1,3 +1,4 @@
+import { readAccessSession } from "../access/preview-access";
 // Training workspace for image datasets (SRS FR-TRN-001..008). It sends the saved Dataset Builder
 // pictures to the local training service and shows the numbers that service measured. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
@@ -5,12 +6,12 @@ import { blocking, problems, type Dataset } from "../../../../packages/widgets/d
 import { CourseBack } from "../../CourseBack";
 import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import { listDatasets, shrink } from "../dataset-builder/store";
+import { datasetOwnerKey, listDatasets, selectedTrainingDataset, shrink } from "../dataset-builder/store";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
 import "./image-training.css";
 
-const SERVICE = "http://127.0.0.1:8000";
+
 type Model = "logistic_regression" | "neural_network" | "knn";
 type Settings = { model: Model; epochs: number; hidden_units: number; neighbours: number; seed: number };
 type Result = {
@@ -24,11 +25,14 @@ type Run = {
   id: string; jobId: string; when: number; dataset: string; datasetName: string; version: number;
   settings: Settings; accuracy: Result["accuracy"]; seconds: number;
 };
-const RUNS = "learnai-image-runs";
-const loadRuns = (): Run[] => { try { return JSON.parse(localStorage.getItem(RUNS) ?? "[]"); } catch { return []; } };
+const runsKey = () => "learnai-image-runs." + datasetOwnerKey();
+const loadRuns = (): Run[] => { try { return JSON.parse(localStorage.getItem(runsKey()) ?? "[]"); } catch { return []; } };
 const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
 
 export function ImageTraining() {
+  const connection = readAccessSession()?.remote;
+  const SERVICE = connection ? connection.server.replace(/\/$/, "") + "/training" : "http://127.0.0.1:8000";
+  const authHeaders: Record<string, string> = connection ? { Authorization: `Bearer ${connection.token}` } : {};
   const { language } = useInterfaceLanguage();
   const ur = language === "ur";
   const t = (en: string, urdu: string) => (ur ? urdu : en);
@@ -43,7 +47,7 @@ export function ImageTraining() {
   const running = useRef(false);
   const used = useRef<Dataset | null>(null);
 
-  useEffect(() => { void listDatasets().then((list) => { setDatasets(list); setDatasetId(list.find((d) => blocking(problems(d)).length === 0)?.id ?? list[0]?.id ?? ""); }).catch(() => setDatasets([])); }, []);
+  useEffect(() => { void listDatasets().then((list) => { setDatasets(list); setDatasetId(list.find(d => d.id === selectedTrainingDataset())?.id ?? list.find((d) => blocking(problems(d)).length === 0)?.id ?? list[0]?.id ?? ""); }).catch(() => setDatasets([])); }, []);
   const dataset = datasets?.find((d) => d.id === datasetId) ?? null;
   const blockers = dataset ? blocking(problems(dataset)) : [];
 
@@ -53,7 +57,7 @@ export function ImageTraining() {
     setState("running"); setStatus(null); setPick(null); setRejected("");
     try {
       const response = await fetch(SERVICE + "/image-train", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { ...authHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({ settings, items: dataset.images.map((i) => ({ id: i.id, label: i.label, split: i.split, data: i.data })) }),
         signal: AbortSignal.timeout(30_000),
       });
@@ -63,13 +67,13 @@ export function ImageTraining() {
       while (current.state === "running") {
         setStatus(current);
         await new Promise((r) => setTimeout(r, 400));
-        current = await (await fetch(`${SERVICE}/image-train/${current.id}`, { signal: AbortSignal.timeout(10_000) })).json();
+        current = await (await fetch(`${SERVICE}/image-train/${current.id}`, { signal: AbortSignal.timeout(10_000), headers: authHeaders })).json();
       }
       setStatus(current);
       if (current.state !== "done" || !current.result) { setState("failed"); return; }
       const run: Run = { id: crypto.randomUUID(), jobId: current.id, when: Date.now(), dataset: dataset.id, datasetName: dataset.name, version: dataset.version, settings, accuracy: current.result.accuracy, seconds: current.result.seconds };
       const next = [run, ...loadRuns()].slice(0, 20);
-      try { localStorage.setItem(RUNS, JSON.stringify(next)); } catch { /* a full store only loses history */ }
+      try { localStorage.setItem(runsKey(), JSON.stringify(next)); } catch { /* a full store only loses history */ }
       setRuns(next); setState("idle");
     } catch (error) {
       setState(error instanceof TypeError || (error as Error).name === "TimeoutError" ? "offline" : "failed");
@@ -81,7 +85,7 @@ export function ImageTraining() {
     const data = await shrink(file);
     if (!data) { setRejected("unsupported-image"); setState("rejected"); return; }
     try {
-      const reply = await fetch(`${SERVICE}/image-train/${status.id}/predict`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images: [data] }) });
+      const reply = await fetch(`${SERVICE}/image-train/${status.id}/predict`, { method: "POST", headers: { ...authHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ images: [data] }) });
       if (!reply.ok) { setState("failed"); return; }
       const [one] = await reply.json();
       setPick({ ...one, src: data });
@@ -173,8 +177,8 @@ export function ImageTraining() {
 
         {state === "offline" && (
           <div className="training-lab-notice" role="alert">
-            <strong>{t("The training service is not running.", "ٹریننگ سروس نہیں چل رہی۔")}</strong>
-            <p>{t("Ask your teacher to start it on this computer (start-training-service.bat), then try again. Your datasets are safe.", "اپنے استاد سے کہیں کہ اسے اس کمپیوٹر پر چلائیں (start-training-service)، پھر دوبارہ کوشش کریں۔ آپ کے ڈیٹا سیٹ محفوظ ہیں۔")}</p>
+            <strong>{t("Could not reach your school server.", "اسکول سرور سے رابطہ نہیں ہو رہا۔")}</strong>
+            <p>{t("Ask your teacher to open LearnAI and press Start school server. Stay on the same Wi-Fi, then try Train again. Your datasets are safe.", "استاد سے کہیں LearnAI میں اسکول سرور شروع کریں۔ اسی وائی فائی سے جڑیں اور ٹرین کا بٹن دوبارہ دبائیں۔ آپ کے ڈیٹا سیٹ محفوظ ہیں۔")}</p>
           </div>
         )}
         {state === "rejected" && <div className="training-lab-notice" role="alert"><strong>{reason(rejected)}</strong></div>}
@@ -191,7 +195,7 @@ export function ImageTraining() {
                 <td>{pct(r.accuracy.train)}</td><td>{pct(r.accuracy.validation)}</td><td><strong>{pct(r.accuracy.test)}</strong></td>
               </tr>)}</tbody>
             </table>
-            <button type="button" onClick={() => { localStorage.removeItem(RUNS); setRuns([]); }}>{t("Clear history", "تاریخ صاف کریں")}</button>
+            <button type="button" onClick={() => { localStorage.removeItem(runsKey()); setRuns([]); }}>{t("Clear history", "تاریخ صاف کریں")}</button>
           </section>
         )}
       </main>

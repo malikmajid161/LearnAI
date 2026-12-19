@@ -2,5 +2,11 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 // Lets the app ask the desktop shell to look for a LearnAI school server on this network.
 contextBridge.exposeInMainWorld("learnaiDesktop", {
+  schoolHost: {
+    status: () => ipcRenderer.invoke("learnai:school-host:status"),
+    setup: input => ipcRenderer.invoke("learnai:school-host:setup", input),
+    start: () => ipcRenderer.invoke("learnai:school-host:start"),
+    stop: () => ipcRenderer.invoke("learnai:school-host:stop"),
+  },
   findSchoolServer: () => ipcRenderer.invoke("learnai:find-school-server"),
 });

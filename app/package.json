@@ -1,6 +1,6 @@
 {
   "name": "@learnai/desktop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,8 +8,8 @@
     "dev": "vite --host 127.0.0.1 --port 4330 --strictPort",
     "build": "vite build",
     "electron:start": "npm run build && electron ./electron",
-    "electron:build": "npm run build && electron-builder --win nsis --x64",
-    "electron:portable": "npm run build && electron-builder --win portable --x64"
+    "electron:build": "npm run build && python ../tools/build_school_server.py && electron-builder --win nsis --x64",
+    "electron:portable": "npm run build && python ../tools/build_school_server.py && electron-builder --win portable --x64"
   },
   "dependencies": {
     "@learnai/player": "0.1.0",

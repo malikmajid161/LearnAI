@@ -78,6 +78,7 @@ def initialise() -> None:
         db.executescript(SCHEMA)
         # Older databases are upgraded in place; each column is added once.
         for table, column, ddl in (
+            ("classes", "grade", "TEXT NOT NULL DEFAULT ''"),
             ("classes", "reg_code", "TEXT"),
             ("classes", "reg_open", "INTEGER NOT NULL DEFAULT 1"),
             ("users", "must_change", "INTEGER NOT NULL DEFAULT 0"),
