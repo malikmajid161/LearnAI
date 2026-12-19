@@ -104,7 +104,7 @@ export function DatasetBuilder() {
       <main className="course-main model-lab dataset-builder">
         <CourseBack href="#/home" />
         <h1>{t("Dataset Builder", "ڈیٹا سیٹ بلڈر")}</h1>
-        <p>{t("Collect pictures, sort them into categories, check them, then split them for training. Datasets are saved on this device; training uses your school server.", "تصاویر جمع کریں، زمروں میں رکھیں، جانچیں، پھر ٹریننگ کے لیے تقسیم کریں۔ ڈیٹا سیٹ اسی ڈیوائس پر محفوظ ہے؛ ٹریننگ آپ کے اسکول سرور پر ہوتی ہے۔")}</p>
+        <p>{t("Collect pictures, sort them into categories, check them, then split them for training. Datasets and model training stay on this device.", "تصاویر جمع کریں، زمروں میں رکھیں، جانچیں، پھر ٹریننگ کے لیے تقسیم کریں۔ ڈیٹا سیٹ اور ماڈل کی ٹریننگ اسی ڈیوائس پر رہتے ہیں۔")}</p>
         <ol className="dataset-builder-steps"><li>{t("Name your dataset", "ڈیٹا سیٹ کا نام دیں")}</li><li>{t("Add categories & pictures", "زمرے اور تصاویر دیں")}</li><li>{t("Check & split", "جانچیں اور تقسیم کریں")}</li><li>{t("Train your model", "اپنا ماڈل ٹرین کریں")}</li></ol>
         {message && <p className="dataset-builder-message" role="status">{message}</p>}
 

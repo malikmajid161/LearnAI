@@ -2,7 +2,7 @@ name: Publish update
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency: publish-update
 jobs:
   release:
@@ -10,12 +10,6 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - name: Check that publishing is set up
-        shell: pwsh
-        env:
-          TOKEN: ${{ secrets.UPDATES_TOKEN }}
-        run: |
-          if (-not $env:TOKEN) { throw "Add a repository secret named UPDATES_TOKEN with write access to LearnAI-updates." }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -29,5 +23,5 @@ jobs:
       - run: npm test
       - name: Build and publish
         env:
-          GH_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: npm run electron:build --workspace @learnai/desktop -- --publish always -c.extraMetadata.version=1.0.${{ github.run_number }}

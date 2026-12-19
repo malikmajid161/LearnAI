@@ -10,7 +10,7 @@ app.on("second-instance", () => {
 });
 
 const rendererPath = app.isPackaged
-  ? path.join(__dirname, "dist", "index.html")
+  ? path.join(process.resourcesPath, "web-app", "index.html")
   : path.join(__dirname, "..", "dist", "index.html");
 
 async function openWindow() {
@@ -52,7 +52,7 @@ app.whenReady().then(async () => {
       ? path.join(process.resourcesPath, "school-server", "school-server.exe")
       : path.join(__dirname, "..", "server-dist", "school-server", "school-server.exe"),
     dataDirectory: path.join(app.getPath("userData"), "school-server"),
-    webDirectory: app.isPackaged ? path.join(process.resourcesPath, "app.asar.unpacked", "dist") : path.join(__dirname, "..", "dist"),
+    webDirectory: app.isPackaged ? path.join(process.resourcesPath, "web-app") : path.join(__dirname, "..", "dist"),
   });
   for (const method of ["status", "setup", "start", "stop"]) {
     ipcMain.handle(`learnai:school-host:${method}`, (event, input) => {

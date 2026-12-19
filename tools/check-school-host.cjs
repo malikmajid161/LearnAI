@@ -7,7 +7,8 @@ const root = path.join(__dirname, "..");
 
 async function checkSchoolHost() {
   const dataDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "learnai-school-host-check-"));
-  const host = createSchoolHost({ executable: path.join(root,"app/server-dist/school-server/school-server.exe"), dataDirectory, webDirectory: path.join(root,"app/dist") });
+  const resources = process.argv[2];
+  const host = createSchoolHost({ executable: resources ? path.join(resources,"school-server/school-server.exe") : path.join(root,"app/server-dist/school-server/school-server.exe"), dataDirectory, webDirectory: resources ? path.join(resources,"web-app") : path.join(root,"app/dist") });
   const base = "http://127.0.0.1:8100";
   async function api(route, body, token) {
     const response = await fetch(base + route, { method: body ? "POST" : "GET", headers: { "Content-Type":"application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, ...(body ? {body:JSON.stringify(body)} : {}) });

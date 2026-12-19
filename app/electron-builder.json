@@ -12,10 +12,6 @@
     "school-host.cjs",
     "updater.cjs",
     {
-      "from": "../dist",
-      "to": "dist"
-    },
-    {
       "from": "../src/assets/brand/learnai.ico",
       "to": "learnai.ico"
     }
@@ -31,7 +27,7 @@
     "target": [
       "nsis"
     ],
-    "signAndEditExecutable": false
+    "signExecutable": false
   },
   "portable": {
     "artifactName": "LearnAI.exe",
@@ -44,9 +40,10 @@
     {
       "from": "server-dist/school-server",
       "to": "school-server"
+    },
+    {
+      "from": "dist",
+      "to": "web-app"
     }
-  ],
-  "asarUnpack": [
-    "dist/**/*"
   ]
 }

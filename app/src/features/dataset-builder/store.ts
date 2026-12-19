@@ -1,6 +1,6 @@
 import { readAccessSession, type AccessSession } from "../access/preview-access";
 // Saves datasets in this computer's browser storage (IndexedDB), so they survive a restart
-// and are isolated by account. Training uses the authenticated school server. Owner: Majid.
+// and are isolated by account. Training runs on this device. Owner: Majid.
 import type { Dataset } from "../../../../packages/widgets/dataset-builder/src/index";
 
 export function datasetOwnerKey(session: AccessSession | null = readAccessSession()) {
