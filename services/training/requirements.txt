@@ -2,6 +2,7 @@ fastapi>=0.110,<1
 uvicorn>=0.29,<1
 numpy>=1.26,<3
 scikit-learn>=1.4,<2
+pillow>=10,<14
 torch>=2.2,<3
 # Tests
 pytest>=8,<10
