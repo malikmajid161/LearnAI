@@ -27,8 +27,8 @@ export function LectureHeading({
                 ? "سرگرمی"
                 : "ACTIVITY"
               : language === "ur"
-                ? "کوئز"
-                : "QUIZ"}
+                ? (lesson.includes(".") ? "مشق کی جانچ" : "کوئز")
+                : (lesson.includes(".") ? "PRACTICE CHECK" : "QUIZ")}
           </>
         )}
       </p>
