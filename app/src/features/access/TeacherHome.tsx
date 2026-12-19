@@ -7,7 +7,7 @@ import {
 import constants from "../../../../contracts/constants.json";
 import { courseProgress, lessonCount, resetCourseProgress } from "./course-progress";
 import { ConfirmDialog } from "./ConfirmDialog";
-import { PinVisibilityButton } from "./PinVisibilityButton";
+import { PinInput } from "./PinInput";
 import { ClassReport } from "./ClassReport";
 import { studentStatus, statusLabel } from "./student-status";
 import { checkPin, checkStudentNames } from "@learnai/progress/validate";
@@ -524,18 +524,14 @@ export function TeacherHome({
               className="teacher-workspace-settings"
               onSubmit={(event) => void changePin(event)}
             >
-              <label>
-                {t("Current teacher PIN", "موجودہ استاد PIN")}
-                <input
-                  type={showPin ? "text" : "password"}
-                  inputMode="numeric"
-                  maxLength={6}
-                  dir="ltr"
-                  autoComplete="off"
-                  value={oldPin}
-                  onChange={(event) => setOldPin(event.target.value)}
-                />
-              </label>
+              <PinInput
+                label={t("Current teacher PIN", "موجودہ استاد PIN")}
+                maxLength={6}
+                value={oldPin}
+                onChange={(event) => setOldPin(event.target.value)}
+                visible={showPin}
+                onVisibilityChange={setShowPin}
+              />
               <label>
                 {t("New teacher PIN (6 digits)", "نیا استاد PIN (۶ ہندسے)")}
                 <input
@@ -548,10 +544,6 @@ export function TeacherHome({
                   onChange={(event) => setNewPin(event.target.value)}
                 />
               </label>
-              <PinVisibilityButton
-                visible={showPin}
-                onVisibilityChange={setShowPin}
-              />
               <button className="teacher-workspace-primary" type="submit">
                 {t("Change PIN", "PIN بدلیں")}
               </button>

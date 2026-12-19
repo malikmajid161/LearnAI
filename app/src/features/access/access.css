@@ -600,21 +600,41 @@ html[dir="rtl"] .course-hero {
   text-decoration: underline;
   cursor: pointer;
 }
-.access-pin-toggle {
+.access-pin-field {
+  display: grid;
+  gap: 5px;
+  min-inline-size: 0;
+}
+.access-pin-field > :is(input, .access-pin-toggle) {
+  grid-area: 2 / 1;
+}
+.access-pin-field > input[dir="ltr"] {
+  inline-size: 100%;
+  padding-inline-end: 52px;
+}
+.access-pin-field:dir(rtl) > input[dir="ltr"] {
+  padding-inline: 52px 12px;
+}
+.access-pin-field > input::-ms-reveal {
+  display: none;
+}
+.access-pin-field > .access-pin-toggle {
   display: inline-grid;
   place-items: center;
-  justify-self: start;
-  margin: 0;
+  align-self: center;
+  justify-self: end;
   inline-size: 44px;
   min-block-size: 44px;
   padding: 0;
-  border: 1px solid var(--learn-rule);
+  border: 0;
   border-radius: 10px;
-  background: var(--learn-surface);
+  background: transparent;
   color: var(--learn-ink);
   cursor: pointer;
 }
-.access-pin-toggle:hover {
+.access-pin-field > .access-pin-toggle:hover {
   color: var(--learn-action);
-  border-color: var(--learn-action);
+}
+.access-pin-field > .access-pin-toggle:focus-visible {
+  outline-offset: -4px;
 }

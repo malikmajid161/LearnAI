@@ -22,7 +22,7 @@ import {
 } from "./teacher-pin";
 import { checkPin } from "@learnai/progress/validate";
 import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
-import { PinVisibilityButton } from "./PinVisibilityButton";
+import { PinInput } from "./PinInput";
 import { readServer, saveServer } from "./school-server";
 import "./access.css";
 /** Access Entry at this module boundary. */
@@ -35,6 +35,7 @@ export function AccessEntry({
     ur = language === "ur";
   const [role, setRole] = useState<AccessRole>("student"),
     [showPin, setShowPin] = useState(false),
+    [showRepeatPin, setShowRepeatPin] = useState(false),
     [id, setId] = useState(""),
     [name, setName] = useState(""),
     [code, setCode] = useState(""),
@@ -252,46 +253,36 @@ export function AccessEntry({
                 )}
                 {role === "teacher" && (
                   <>
-                    <label>
-                      {hasTeacherPin()
-                        ? ur
-                          ? "استاد PIN"
-                          : "Teacher PIN"
-                        : ur
-                          ? "نیا استاد PIN بنائیں (۶ ہندسے)"
-                          : "Create a teacher PIN (6 digits)"}
-                      <input
-                        required
-                        type={showPin ? "text" : "password"}
-                        inputMode="numeric"
-                        maxLength={6}
-                        dir="ltr"
-                        autoComplete="off"
-                        placeholder="••••••"
-                        value={pin}
-                        onChange={(e) => setPin(e.target.value)}
-                      />
-                    </label>
-                    {!hasTeacherPin() && (
-                      <label>
-                        {ur ? "PIN دوبارہ لکھیں" : "Repeat the PIN"}
-                        <input
-                          required
-                          type={showPin ? "text" : "password"}
-                          inputMode="numeric"
-                          maxLength={6}
-                          dir="ltr"
-                          autoComplete="off"
-                          placeholder="••••••"
-                          value={pin2}
-                          onChange={(e) => setPin2(e.target.value)}
-                        />
-                      </label>
-                    )}
-                    <PinVisibilityButton
+                    <PinInput
+                      label={
+                        hasTeacherPin()
+                          ? ur
+                            ? "استاد PIN"
+                            : "Teacher PIN"
+                          : ur
+                            ? "نیا استاد PIN بنائیں (۶ ہندسے)"
+                            : "Create a teacher PIN (6 digits)"
+                      }
+                      required
+                      maxLength={6}
+                      placeholder="••••••"
+                      value={pin}
+                      onChange={(e) => setPin(e.target.value)}
                       visible={showPin}
                       onVisibilityChange={setShowPin}
                     />
+                    {!hasTeacherPin() && (
+                      <PinInput
+                        label={ur ? "PIN دوبارہ لکھیں" : "Repeat the PIN"}
+                        required
+                        maxLength={6}
+                        placeholder="••••••"
+                        value={pin2}
+                        onChange={(e) => setPin2(e.target.value)}
+                        visible={showRepeatPin}
+                        onVisibilityChange={setShowRepeatPin}
+                      />
+                    )}
                     <div className="access-teacher-note">
                       {hasTeacherPin()
                         ? ur

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { checkLoginCode, checkPin, checkServerAddress } from "@learnai/progress/validate";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import { PinVisibilityButton } from "./PinVisibilityButton";
+import { PinInput } from "./PinInput";
 import type { AccessSession } from "./preview-access";
 import { connectServer, saveServer, schoolLogin, serverIsFixed, ServerError } from "./school-server";
 
@@ -65,11 +65,16 @@ export function SchoolSignIn({
           {t("Login code", "لاگ اِن کوڈ")}
           <input required value={code} maxLength={30} dir="ltr" autoComplete="off" placeholder="e.g. S-K7M4-QX29" onChange={(e) => setCode(e.target.value.toUpperCase())} />
         </label>
-        <label>
-          PIN
-          <input required value={pin} type={showPin ? "text" : "password"} inputMode="numeric" maxLength={12} dir="ltr" autoComplete="off" placeholder="••••••" onChange={(e) => setPin(e.target.value)} />
-        </label>
-        <PinVisibilityButton visible={showPin} onVisibilityChange={setShowPin} />
+        <PinInput
+          label="PIN"
+          required
+          maxLength={12}
+          placeholder="••••••"
+          value={pin}
+          onChange={(e) => setPin(e.target.value)}
+          visible={showPin}
+          onVisibilityChange={setShowPin}
+        />
         {error && <p className="access-error" role="alert">{error}</p>}
         <button className="access-primary" type="submit" disabled={busy}>
           {busy ? t("Signing in…", "سائن اِن ہو رہا ہے…") : t("Sign in", "سائن اِن کریں")}
