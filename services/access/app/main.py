@@ -3,6 +3,7 @@
 import json
 import re
 import secrets
+import math
 import time
 from contextlib import asynccontextmanager
 
@@ -170,7 +171,7 @@ def login(body: Login):
         if user is None:
             raise HTTPException(401, "wrong-code-or-pin")
         if user["locked_until"] > now:
-            wait = int(user["locked_until"] - now) + 1
+            wait = max(1, math.ceil(user["locked_until"] - now))
             raise HTTPException(429, "locked", headers={"Retry-After": str(wait)})
         attempts = user["failures"] + 1
         locked = attempts >= MAX_FAILURES

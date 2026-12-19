@@ -1,3 +1,4 @@
+import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
 import { useEffect, useState } from "react";
 import studioRobot from "../../assets/learnai-robot-studio-clean.webp";
@@ -317,7 +318,7 @@ export function AccessEntry({
                           : "Your teacher will share your class code."}
                       </small>
                     </label>
-                    <label>
+                    <label className="access-secret-field">
                       {ur ? "پاس ورڈ" : "Password"}
                       <input
                         required
@@ -329,9 +330,10 @@ export function AccessEntry({
                         dir="ltr"
                         placeholder="••••••"
                       />
+<PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={false}/>
                     </label>
                     {mode === "join" && (
-                      <label>
+                      <label className="access-secret-field">
                         {ur
                           ? "پاس ورڈ دوبارہ لکھیں"
                           : "Type the password again"}
@@ -345,6 +347,7 @@ export function AccessEntry({
                           dir="ltr"
                           placeholder="••••••"
                         />
+<PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={false}/>
                         <small>
                           {ur
                             ? "کم از کم ۶ حروف یا نمبر۔ بھول جائیں تو استاد نیا پاس ورڈ دے سکتا ہے۔"
@@ -352,19 +355,12 @@ export function AccessEntry({
                         </small>
                       </label>
                     )}
-                    <label className="access-show-pin">
-                      <input
-                        type="checkbox"
-                        checked={showPin}
-                        onChange={(e) => setShowPin(e.target.checked)}
-                      />
-                      {ur ? "پاس ورڈ دکھائیں" : "Show password"}
-                    </label>
+                    
                   </>
                 )}
                 {role === "teacher" && (
                   <>
-                    <label>
+                    <label className="access-secret-field">
                       {hasTeacherPin()
                         ? ur
                           ? "استاد PIN"
@@ -383,9 +379,10 @@ export function AccessEntry({
                         value={pin}
                         onChange={(e) => setPin(e.target.value)}
                       />
+<PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={true}/>
                     </label>
                     {!hasTeacherPin() && (
-                      <label>
+                      <label className="access-secret-field">
                         {ur ? "PIN دوبارہ لکھیں" : "Repeat the PIN"}
                         <input
                           required
@@ -398,16 +395,10 @@ export function AccessEntry({
                           value={pin2}
                           onChange={(e) => setPin2(e.target.value)}
                         />
+<PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={true}/>
                       </label>
                     )}
-                    <label className="access-show-pin">
-                      <input
-                        type="checkbox"
-                        checked={showPin}
-                        onChange={(e) => setShowPin(e.target.checked)}
-                      />
-                      {ur ? "PIN دکھائیں" : "Show PIN"}
-                    </label>
+                    
                     <div className="access-teacher-note">
                       {hasTeacherPin()
                         ? ur
