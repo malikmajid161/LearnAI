@@ -128,7 +128,7 @@ export function ImageTraining() {
               {blockers.length > 0 && (
                 <div className="training-lab-notice" role="alert">
                   <strong>{t("Fix this first", "پہلے اسے ٹھیک کریں")}</strong>
-                  <p>{t("Training needs two or more categories with ten or more pictures each, and a train/validation/test split.", "ٹریننگ کے لیے دو یا زیادہ زمرے، ہر ایک میں دس یا زیادہ تصاویر، اور ٹرین/ویلیڈیشن/ٹیسٹ تقسیم چاہیے۔")}</p>
+                  <p>{t("Training needs two or more categories with ten or more pictures each, and a train/validation/test split.", "ٹریننگ کے لیے دو یا زیادہ زمرے، ہر ایک میں کم از کم پانچ تصاویر، اور ٹرین/ویلیڈیشن/ٹیسٹ تقسیم چاہیے۔")}</p>
                   <a href="#/dataset-builder">{t("Open the Dataset Builder", "ڈیٹا سیٹ بلڈر کھولیں")}</a>
                 </div>
               )}

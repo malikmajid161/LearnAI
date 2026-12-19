@@ -28,10 +28,22 @@ describe("files", () => {
 });
 
 describe("checks", () => {
-  test("needs two categories with ten images each", () => {
+  test("needs two categories", () => {
     expect(problems(make({ cat: 12 })).map((p) => p.code)).toContain("few-categories");
-    const found = problems(make({ cat: 12, dog: 4 }));
-    expect(found).toContainEqual({ code: "too-few-images", category: "dog", have: 4 });
+  });
+  test("fewer than ten pictures only warns; fewer than five blocks", () => {
+    const warn = problems(make({ cat: 12, dog: 7 }));
+    expect(warn).toContainEqual({ code: "too-few-images", category: "dog", have: 7 });
+    expect(blocking(warn).map((p) => p.code)).not.toContain("too-few-images");
+    const stop = problems(make({ cat: 12, dog: 4 }));
+    expect(stop).toContainEqual({ code: "too-small", category: "dog", have: 4 });
+    expect(blocking(stop).map((p) => p.code)).toContain("too-small");
+  });
+  test("five pictures per category can still be split and used", () => {
+    const data = make({ cat: 5, dog: 5 });
+    data.images = splitImages(data.images);
+    expect(splitSizes(data.images)).toEqual({ train: 6, validation: 2, test: 2 });
+    expect(blocking(problems(data))).toEqual([]);
   });
   test("warns, but does not block, when one category is more than twice another", () => {
     const split = { ...make({ cat: 30, dog: 12 }) };

@@ -10,7 +10,7 @@ import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import "../guided-learning/model-lab.css";
 import "./dataset-builder.css";
-import { deleteDataset, listDatasets, saveDataset, shrink } from "./store";
+import { SAMPLE_SETS, deleteDataset, listDatasets, makeSample, saveDataset, shrink, variants } from "./store";
 
 export function DatasetBuilder() {
   const { language } = useInterfaceLanguage();
@@ -81,7 +81,8 @@ export function DatasetBuilder() {
   function describe(problem: Problem): string {
     switch (problem.code) {
       case "few-categories": return t("Add at least two categories.", "کم از کم دو زمرے بنائیں۔");
-      case "too-few-images": return t(`“${problem.category}” has ${problem.have} pictures. Add at least ${MIN_PER_CATEGORY}.`, `“${problem.category}” میں ${problem.have} تصاویر ہیں۔ کم از کم ${MIN_PER_CATEGORY} شامل کریں۔`);
+      case "too-small": return t(`“${problem.category}” has ${problem.have} pictures. It needs at least 5 so the data can be split.`, `“${problem.category}” میں ${problem.have} تصاویر ہیں۔ تقسیم کے لیے کم از کم 5 چاہییں۔`);
+      case "too-few-images": return t(`⚠ “${problem.category}” has only ${problem.have} pictures (${MIN_PER_CATEGORY} or more is better). You can still train, but the result will be less reliable. Try “Make more from mine”.`, `“${problem.category}” میں صرف ${problem.have} تصاویر ہیں (${MIN_PER_CATEGORY} یا زیادہ بہتر ہے)۔ آپ ٹریننگ کر سکتے ہیں مگر نتیجہ کم قابلِ اعتماد ہوگا۔ “میری تصاویر سے مزید بنائیں” آزمائیں۔`);
       case "imbalanced": return t(`“${problem.largest}” has more than twice as many pictures as “${problem.smallest}”. The model may favour it. You can still train.`, `“${problem.largest}” میں “${problem.smallest}” سے دوگنی سے زیادہ تصاویر ہیں۔ ماڈل اسی کی طرف جھک سکتا ہے۔ آپ پھر بھی ٹرین کر سکتے ہیں۔`);
       case "not-split": return t("Split the data into train, validation and test.", "ڈیٹا کو ٹرین، ویلیڈیشن اور ٹیسٹ میں تقسیم کریں۔");
       case "too-many": return t(`Too many pictures (limit ${MAX_IMAGES}).`, `تصاویر بہت زیادہ ہیں (حد ${MAX_IMAGES})۔`);
@@ -115,6 +116,23 @@ export function DatasetBuilder() {
             ))}
             {all.length === 0 && <li>{t("No datasets yet.", "ابھی کوئی ڈیٹا سیٹ نہیں۔")}</li>}
           </ul>
+          <h3>{t("Ready-made sample sets", "تیار نمونہ مجموعے")}</h3>
+          <p>{t("No pictures to find: these are drawn by the app, 30 per category.", "تصاویر ڈھونڈنے کی ضرورت نہیں: یہ ایپ خود بناتی ہے، ہر زمرے میں 30۔")}</p>
+          <div className="dataset-builder-actions">
+            {SAMPLE_SETS.map((set) => (
+              <button key={set.id} type="button" disabled={busy} onClick={async () => {
+                setBusy(true);
+                const base = set.id === "shapes" ? "Shapes" : "Patterns";
+                const taken = new Set((all ?? []).map((d) => d.name));
+                let label = base, n = 2;
+                while (taken.has(label)) label = `${base} ${n++}`;
+                const made = makeSample(set.id);
+                const dataset = { ...newDataset(label, crypto.randomUUID()), categories: made.categories, images: made.images.map(({ id, label: l, name: nm, data }) => ({ id, label: l, name: nm, data })) };
+                await saveDataset(dataset);
+                setAll([...(all ?? []), dataset]); setOpenId(dataset.id); setBusy(false); setMessage("");
+              }}>{ur ? set.ur : set.en}</button>
+            ))}
+          </div>
           <form onSubmit={create} className="dataset-builder-row">
             <label>{t("New dataset name", "نئے ڈیٹا سیٹ کا نام")}<input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></label>
             <button type="submit" className="primary">{t("Create", "بنائیں")}</button>
@@ -140,6 +158,18 @@ export function DatasetBuilder() {
                     <button type="button" disabled={busy} onClick={() => { pickFor.current = label; picker.current?.click(); }}>
                       {t("Add pictures", "تصاویر شامل کریں")}
                     </button>
+                    <button type="button" disabled={busy || have[label] === 0 || current.images.length >= MAX_IMAGES} onClick={async () => {
+                      setBusy(true);
+                      const source = current.images.filter((i) => i.label === label).slice(0, 40);
+                      const added = [...current.images];
+                      for (const image of source) for (const [k, data] of (await variants(image.data)).entries()) {
+                        if (added.length >= MAX_IMAGES) break;
+                        added.push({ id: crypto.randomUUID(), label, name: `${image.name.slice(0, 40)}-v${k + 1}`, data });
+                      }
+                      await commit(edited(current, { images: clearSplit(added) }));
+                      setBusy(false);
+                      setMessage(t("Added mirrored and brighter or darker copies. They look different to the model, but they are not new pictures, so real test results can still be lower.", "الٹی اور ہلکی یا گہری نقلیں شامل ہوئیں۔ ماڈل کو یہ مختلف لگتی ہیں مگر یہ نئی تصاویر نہیں، اس لیے اصل ٹیسٹ نتیجہ کم رہ سکتا ہے۔"));
+                    }}>{t("Make more from mine", "میری تصاویر سے مزید بنائیں")}</button>
                     <button type="button" onClick={() => {
                       if (!window.confirm(t(`Remove “${label}” and its ${have[label]} pictures?`, `“${label}” اور اس کی ${have[label]} تصاویر ہٹائیں؟`))) return;
                       void commit(edited(current, { categories: current.categories.filter((c) => c !== label), images: clearSplit(current.images.filter((i) => i.label !== label)) }));
@@ -167,8 +197,8 @@ export function DatasetBuilder() {
           <section aria-label={t("Checks", "جانچ")} aria-live="polite">
             <h2>{t("Checks before training", "ٹریننگ سے پہلے جانچ")}</h2>
             {found.length === 0 ? <p>✓ {t("Everything looks ready.", "سب کچھ تیار ہے۔")}</p>
-              : <ul>{found.map((p, n) => <li key={n}>{p.code === "imbalanced" ? "⚠" : "✗"} {describe(p)}</li>)}</ul>}
-            <p>{t("Training can start when there are two or more categories, each with ten or more pictures, and the data is split.", "ٹریننگ تب شروع ہو سکتی ہے جب دو یا زیادہ زمرے ہوں، ہر ایک میں دس یا زیادہ تصاویر ہوں، اور ڈیٹا تقسیم ہو۔")}</p>
+              : <ul>{found.map((p, n) => <li key={n}>{p.code === "imbalanced" || p.code === "too-few-images" ? "⚠" : "✗"} {describe(p)}</li>)}</ul>}
+            <p>{t("Training can start when there are two or more categories, each with at least five pictures, and the data is split.", "ٹریننگ تب شروع ہو سکتی ہے جب دو یا زیادہ زمرے ہوں، ہر ایک میں کم از کم پانچ تصاویر ہوں، اور ڈیٹا تقسیم ہو۔")}</p>
             <h3>{t("Split the data", "ڈیٹا تقسیم کریں")}</h3>
             <p>{t("The model learns from the training part. The validation part helps you tune settings. The test part is kept hidden until the end, so the final score is honest.", "ماڈل ٹریننگ والے حصے سے سیکھتا ہے۔ ویلیڈیشن حصہ ترتیبات بہتر بنانے میں مدد دیتا ہے۔ ٹیسٹ حصہ آخر تک چھپا رہتا ہے تاکہ حتمی نتیجہ سچا ہو۔")}</p>
             <button type="button" disabled={blocking(found.filter((p) => p.code !== "not-split")).length > 0}

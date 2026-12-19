@@ -65,3 +65,58 @@ export function pixels(dataUrl: string): Promise<Float32Array> {
     image.src = dataUrl;
   });
 }
+
+// ---- Prepared collections (FR-DSB-002): drawn here, so there is nothing to download or license.
+export type Sample = { id: string; label: string; name: string; data: string };
+function random(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+}
+const PALETTE = ["#1f2d4d", "#16202d", "#2a3b66"];
+
+function drawOne(kind: string, r: () => number): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const c = canvas.getContext("2d")!;
+  c.fillStyle = r() < 0.5 ? "#ffffff" : "#f3efe4";
+  c.fillRect(0, 0, 64, 64);
+  const colour = PALETTE[Math.floor(r() * PALETTE.length)];
+  c.fillStyle = colour; c.strokeStyle = colour; c.lineWidth = 3;
+  const size = 38 + r() * 8, x = 30 + r() * 4, y = 32 + r() * 4;
+  if (kind === "Circles") { c.beginPath(); c.arc(x, y, size / 2, 0, 7); c.fill(); }
+  else if (kind === "Squares") { c.save(); c.translate(x, y); c.rotate((r() - 0.5) * 0.2); c.fillRect(-size / 2, -size / 2, size, size); c.restore(); }
+  else if (kind === "Triangles") { c.beginPath(); c.moveTo(x, y - size / 1.5); c.lineTo(x + size / 1.2, y + size / 2); c.lineTo(x - size / 1.2, y + size / 2); c.closePath(); c.fill(); }
+  else if (kind === "Stripes") { const gap = 8 + r() * 2, vertical = false; for (let i = 4; i < 64; i += gap) { c.beginPath(); vertical ? (c.moveTo(i, 4), c.lineTo(i, 60)) : (c.moveTo(4, i), c.lineTo(60, i)); c.stroke(); } }
+  else if (kind === "Dots") { const gap = 11 + r() * 2; for (let i = gap / 2; i < 64; i += gap) for (let j = gap / 2; j < 64; j += gap) { c.beginPath(); c.arc(i, j, 2.5, 0, 7); c.fill(); } }
+  else { const cell = 8 + Math.floor(r() * 2) * 4; for (let i = 0; i < 64; i += cell) for (let j = 0; j < 64; j += cell) if (((i + j) / cell) % 2 === 0) c.fillRect(i, j, cell, cell); }
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+export const SAMPLE_SETS: { id: string; en: string; ur: string; categories: string[] }[] = [
+  { id: "shapes", en: "Shapes: circles, squares, triangles", ur: "شکلیں: دائرے، چوکور، تکون", categories: ["Circles", "Squares", "Triangles"] },
+  { id: "patterns", en: "Patterns: stripes, dots, checks", ur: "نمونے: دھاریاں، نقطے، خانے", categories: ["Stripes", "Dots", "Checks"] },
+];
+
+/** 30 pictures per category, always the same ones for the same set. */
+export function makeSample(setId: string, perCategory = 30): { categories: string[]; images: Sample[] } {
+  const set = SAMPLE_SETS.find((s) => s.id === setId)!;
+  const r = random(setId === "shapes" ? 11 : 23);
+  const images = set.categories.flatMap((label) =>
+    Array.from({ length: perCategory }, (_, i) => ({ id: crypto.randomUUID(), label, name: `${label.toLowerCase()}-${i + 1}`, data: drawOne(label, r) })));
+  return { categories: set.categories, images };
+}
+
+/** Mirror and brighten/darken a picture: same thing, seen a little differently (FR-DSB-004 growth). */
+export async function variants(data: string): Promise<string[]> {
+  const image = await new Promise<HTMLImageElement>((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = data; });
+  const make = (flip: boolean, filter: string) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 64;
+    const c = canvas.getContext("2d")!;
+    c.filter = filter;
+    if (flip) { c.translate(64, 0); c.scale(-1, 1); }
+    c.drawImage(image, 0, 0, 64, 64);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  };
+  return [make(true, "none"), make(false, "brightness(1.2)"), make(false, "brightness(0.8)"), make(true, "brightness(1.15)")];
+}

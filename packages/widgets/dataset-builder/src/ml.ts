@@ -71,10 +71,13 @@ export async function train(
   const b1 = new Float64Array(hidden);
   const w2 = new Float64Array(inputs * classes).map(() => (random() - 0.5) * 2 * Math.sqrt(2 / inputs));
   const b2 = new Float64Array(classes);
-  const rate = hidden ? 0.05 : 0.2;
+  const rate = (hidden ? 0.05 : 0.2) * Math.min(1, 192 / dim);
   const passes = hidden ? settings.epochs : Math.max(settings.epochs, 40);
 
-  const forward = (x: Float32Array) => {
+  // Centre the pixels (-0.5..0.5) so a white background does not dominate the first step.
+  const centre = (x: Float32Array) => Float32Array.from(x, (v) => v - 0.5);
+  const forward = (raw: Float32Array) => {
+    const x = centre(raw);
     let h: Float64Array | Float32Array = x;
     if (hidden) {
       const a = new Float64Array(hidden);
@@ -113,7 +116,7 @@ export async function train(
         for (let j = 0; j < hidden; j++) {
           if (h[j] <= 0) continue;
           const g = dh[j] * rate;
-          for (let i = 0; i < dim; i++) w1[i * hidden + j] -= g * s.x[i];
+          for (let i = 0; i < dim; i++) w1[i * hidden + j] -= g * (s.x[i] - 0.5);
           b1[j] -= g;
         }
       }
