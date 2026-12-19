@@ -53,12 +53,14 @@ function createSchoolHost({ executable, dataDirectory, webDirectory }) {
   }
   async function status() {
     const available = fs.existsSync(executable);
-    const configured = available ? Boolean((await command("status")).configured) : false;
-    return { available, configured, running: Boolean(child && child.exitCode === null && await healthy()), urls: addresses() };
+    const info = available ? await command("status") : {};
+    return { available, configured: Boolean(info.configured), teacherAccountNeeded: Boolean(info.teacherAccountNeeded), teacherId: info.teacherId || undefined, running: Boolean(child && child.exitCode === null && await healthy()), urls: addresses() };
   }
   async function setup(input) {
-    if (!input || [input.school, input.teacher].some(s => typeof s !== "string" || !s.trim() || s.length > 80)) throw new Error("invalid-setup");
-    return command("setup", { school: input.school.trim(), teacher: input.teacher.trim() });
+    if (!input) throw new Error("invalid-setup");
+    if (input.completeTeacherAccount !== true && [input.school, input.teacher].some(s => typeof s !== "string" || !s.trim() || s.length > 80)) throw new Error("invalid-setup");
+    if (input.teacherId !== undefined && (!/^[a-z][a-z0-9_]{2,29}$/i.test(input.teacherId) || typeof input.password !== "string" || input.password.length < 6 || input.password.length > 64)) throw new Error("invalid-teacher-login");
+    return command("setup", { school: input.school?.trim(), teacher: input.teacher?.trim(), teacherId: input.teacherId, password: input.password, completeTeacherAccount: input.completeTeacherAccount === true });
   }
   async function start() {
     if (starting) return starting;

@@ -243,9 +243,17 @@ def student_login(client, code, student_id="Ali-9", password="secret1"):
     )
 
 
+def approve_registration(client, auth, name="Ali-9"):
+    student = next(s for g in client.get("/teacher/classes", headers=auth).json()
+                   for s in g["students"] if s["name"] == name)
+    assert client.post(f"/teacher/students/{student['id']}/approval", json={"accept": True}, headers=auth).status_code == 200
+
+
 def test_student_registers_with_class_code_and_logs_in(client):
-    _, group, _ = classroom(client)
+    auth, group, _ = classroom(client)
     assert join(client, group["registrationCode"]).status_code == 201
+    assert student_login(client, group["registrationCode"]).json()["detail"] == "approval-pending"
+    approve_registration(client, auth)
     body = student_login(client, group["registrationCode"].lower()).json()
     assert (body["role"], body["classId"], body["mustChange"]) == ("student", group["id"], False)
 
@@ -294,6 +302,7 @@ def test_reset_forces_a_new_password_and_is_recorded(client):
     auth, group, _ = classroom(client)
     code = group["registrationCode"]
     join(client, code)
+    approve_registration(client, auth)
     listing = client.get("/teacher/classes", headers=auth).json()
     student = next(s for g in listing for s in g["students"] if s["name"] == "Ali-9")
     temp = client.post(f"/teacher/students/{student['id']}/reset", headers=auth).json()
@@ -330,9 +339,10 @@ def test_passwords_of_registered_students_are_hashed(client):
 
 def test_lockout_remaining_seconds_and_exact_expiry(client, monkeypatch):
     import app.main as main
-    _, group, _ = classroom(client)
+    auth, group, _ = classroom(client)
     code = group["registrationCode"]
     join(client, code)
+    approve_registration(client, auth)
     clock = [2000000000.0]
     monkeypatch.setattr(main.time, "time", lambda: clock[0])
     for _ in range(5):

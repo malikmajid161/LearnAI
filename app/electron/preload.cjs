@@ -9,4 +9,5 @@ contextBridge.exposeInMainWorld("learnaiDesktop", {
     stop: () => ipcRenderer.invoke("learnai:school-host:stop"),
   },
   findSchoolServer: () => ipcRenderer.invoke("learnai:find-school-server"),
+  findSchoolServers: () => ipcRenderer.invoke("learnai:find-school-servers"),
 });

@@ -1,0 +1,98 @@
+import { useState } from "react";
+import { useInterfaceLanguage } from "../../InterfaceLanguage";
+
+export function ClassJoinGuide({
+  code,
+  open,
+  className,
+}: {
+  code: string;
+  open: boolean;
+  className: string;
+}) {
+  const { language } = useInterfaceLanguage();
+  const t = (en: string, ur: string) => (language === "ur" ? ur : en);
+  const [copied, setCopied] = useState("");
+  return (
+    <div className="class-join-guide">
+      <p>
+        {t("Give students this class code", "طلبہ کو یہ کلاس کوڈ دیں")} ·{" "}
+        <strong>{className}</strong>
+      </p>
+      <div className="class-join-code-row">
+        <output
+          dir="ltr"
+          data-testid="class-code"
+          aria-label={t("Class code", "کلاس کوڈ")}
+        >
+          {code}
+        </output>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(code);
+              setCopied(t("Class code copied.", "کلاس کوڈ کاپی ہو گیا۔"));
+            } catch {
+              setCopied(
+                t(
+                  "Select the code above and copy it, or read it to the class.",
+                  "اوپر کوڈ منتخب کرکے کاپی کریں یا کلاس کو پڑھ کر بتائیں۔",
+                ),
+              );
+            }
+          }}
+        >
+          {t("Copy class code", "کلاس کوڈ کاپی کریں")}
+        </button>
+      </div>
+      {copied && <p role="status">{copied}</p>}
+      <p role="status">
+        {open
+          ? t(
+              "Joining is open. Students can join now.",
+              "شمولیت کھلی ہے۔ طلبہ اب شامل ہو سکتے ہیں۔",
+            )
+          : t(
+              "Joining is closed. Press Open joining below before inviting new students.",
+              "شمولیت بند ہے۔ نئے طلبہ کو بلانے سے پہلے نیچے شمولیت کھولیں دبائیں۔",
+            )}
+      </p>
+      <h3>
+        {t("What students do on their laptop", "طلبہ اپنے لیپ ٹاپ پر کیا کریں")}
+      </h3>
+      <ol>
+        <li>
+          {t(
+            "Connect to the same Wi-Fi as the teacher. Keep the teacher's LearnAI app open.",
+            "استاد والے وائی فائی سے جڑیں۔ استاد کی LearnAI ایپ کھلی رہنی چاہیے۔",
+          )}
+        </li>
+        <li>
+          {t(
+            "Open LearnAI, choose Student and select your teacher's name from the teachers found on this Wi-Fi.",
+            "LearnAI میں طالب علم منتخب کریں اور اس وائی فائی پر ملنے والے اساتذہ میں اپنے استاد کا نام چنیں۔",
+          )}
+        </li>
+        <li>
+          {t(
+            "Choose New here? Join your class. Enter this class code, choose a Student ID and enter a password twice.",
+            "نئے ہیں؟ اپنی کلاس میں شامل ہوں منتخب کریں۔ یہ کلاس کوڈ لکھیں، اسٹوڈنٹ آئی ڈی چنیں اور پاس ورڈ دو بار لکھیں۔",
+          )}
+        </li>
+        <li>
+          {t(
+            "Press Join class and wait. The teacher accepts your request on their dashboard; your class then opens automatically.",
+            "کلاس میں شامل ہوں دباکر انتظار کریں۔ استاد اپنے ڈیش بورڈ پر آپ کی درخواست قبول کریں گے؛ پھر آپ کی کلاس خود کھل جائے گی۔",
+          )}
+        </li>
+      </ol>
+      <p className="class-join-note">
+        {t(
+          "Students do not need the teacher code or teacher PIN. If the school is not found, check the Wi-Fi and press Find my school again on the student's app.",
+          "طلبہ کو استاد کا کوڈ یا PIN نہیں چاہیے۔ اسکول نہ ملے تو وائی فائی دیکھیں اور طالب علم کی ایپ میں میرا اسکول دوبارہ تلاش کریں دبائیں۔",
+        )}
+      </p>
+    </div>
+  );
+}

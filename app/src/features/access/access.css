@@ -629,3 +629,10 @@ html[dir="rtl"] .course-hero {
 #root .access-secret-field > input::-ms-reveal { display: none; }
 
 #root .access-secret-field:dir(rtl) > input { padding-left: 52px; padding-right: 12px; }
+.teacher-picker-list { display: grid; gap: 12px; margin-block: 16px; }
+.teacher-picker-list button { display: grid; gap: 8px; padding: 16px; text-align: start; min-inline-size: 0; border: 1px solid #93bdd6; border-radius: 12px; background: #edf6ff; color: #14324b; }
+.teacher-picker-list strong { font-size: 1.2rem; }
+.teacher-picker-list span { overflow-wrap: anywhere; }
+.teacher-picker > button, .teacher-picker details button, .student-approval-wait button { min-block-size: 44px; margin-block: 10px; }
+.teacher-picker p, .student-approval-wait p { line-height: 1.8; }
+.student-approval-wait { padding-block: 12px; }

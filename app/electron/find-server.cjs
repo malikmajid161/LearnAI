@@ -4,9 +4,9 @@ const dgram = require("node:dgram");
 
 const PORT = 8100;
 
-function probe(host) {
+function probe(host, { port = PORT } = {}) {
   return new Promise((resolve) => {
-    const request = http.get({ host, port: PORT, path: "/health", timeout: 900 }, (response) => {
+    const request = http.get({ host, port, path: "/health", timeout: 900 }, (response) => {
       let body = "";
       response.setEncoding("utf8");
       response.on("error", () => resolve(null));
@@ -18,7 +18,7 @@ function probe(host) {
       response.on("end", () => {
         try {
           const health = JSON.parse(body);
-          resolve(response.statusCode === 200 && health.ok === true && health.service === "learnai-access" ? `http://${host}:${PORT}` : null);
+          resolve(response.statusCode === 200 && health.ok === true && health.service === "learnai-access" ? `http://${host}:${port}` : null);
         } catch {
           resolve(null);
         }
@@ -64,30 +64,31 @@ function broadcastTargets() {
 
 // Broadcast works across the Wi-Fi subnet even when its mask is wider than /24.
 // The responder shares only a service marker; verify HTTP health before using it.
-function discoverBroadcast({ targets = broadcastTargets(), waitMs = 1200 } = {}) {
+function discoverBroadcast({ targets = broadcastTargets(), waitMs = 1200, collect = false, port = PORT, discoveryPort = 8101 } = {}) {
   return new Promise(resolve => {
     const socket = dgram.createSocket("udp4");
     const checked = new Set();
+    const found = new Set();
     let done = false;
     const finish = address => {
       if (done) return;
       done = true; clearTimeout(timer);
       try { socket.close(); } catch {}
-      resolve(address);
+      resolve(collect ? [...found] : address);
     };
     const timer = setTimeout(() => finish(null), waitMs);
     socket.on("error", () => finish(null));
     socket.on("message", (message, remote) => {
-      if (message.toString() !== "learnai-school-v1:8100" || checked.has(remote.address)) return;
+      if (message.toString() !== `learnai-school-v1:${port}` || checked.has(remote.address)) return;
       if (!/^(127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(remote.address)) return;
       checked.add(remote.address);
-      void probe(remote.address).then(address => { if (address) finish(address); });
+      void probe(remote.address, { port }).then(address => { if (address) { found.add(address); if (!collect) finish(address); } });
     });
     socket.bind(0, () => {
       if (done) return;
       try {
         socket.setBroadcast(true);
-        for (const target of targets) socket.send("learnai-discover-v1", 8101, target, () => {});
+        for (const target of targets) socket.send("learnai-discover-v1", discoveryPort, target, () => {});
       } catch { finish(null); }
     });
   });
@@ -107,3 +108,13 @@ async function findSchoolServer() {
 }
 
 module.exports = { findSchoolServer, discoverBroadcast, probe };
+
+/** Collect all available classrooms instead of silently selecting the first teacher. */
+async function findSchoolServers({ hosts = candidates(), targets = broadcastTargets(), port = PORT, discoveryPort = 8101, waitMs = 1800 } = {}) {
+  const found = new Set(await discoverBroadcast({ collect: true, waitMs, targets, port, discoveryPort }));
+  for (let start = 0; start < hosts.length; start += 64) {
+    for (const address of await Promise.all(hosts.slice(start, start + 64).map(host => probe(host, { port })))) if (address) found.add(address);
+  }
+  return [...found];
+}
+module.exports.findSchoolServers = findSchoolServers;

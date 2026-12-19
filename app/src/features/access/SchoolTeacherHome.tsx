@@ -1,4 +1,5 @@
 import { SchoolHostStatus } from "./SchoolHostPanel";
+import { ClassJoinGuide } from "./ClassJoinGuide";
 // Teacher workspace backed by the school server: classes, student slips, live progress. Owner: Majid.
 import { useCallback, useEffect, useState } from "react";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -74,11 +75,22 @@ export function SchoolTeacherHome({
   }, [session, fail]);
   useEffect(() => {
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 15_000);
+    const timer = window.setInterval(() => void refresh(), 5_000);
     return () => window.clearInterval(timer);
   }, [refresh]);
 
   const group = classes.find((c) => c.id === selected) ?? classes[0];
+  const students =
+    group?.students.filter(
+      (student) =>
+        !student.approvalState || student.approvalState === "approved",
+    ) ?? [];
+  const requests =
+    group?.students.filter(
+      (student) =>
+        student.approvalState === "pending" ||
+        student.approvalState === "rejected",
+    ) ?? [];
 
   // Login slips exist only on this screen, so warn before a refresh or close loses them.
   const unsavedSlips = slips.length > 0;
@@ -116,7 +128,10 @@ export function SchoolTeacherHome({
   const addClass = () => {
     if (busy) return;
     const selectedGrade = (grade === "other" ? otherGrade : grade).trim();
-    if (!selectedGrade) { setMessage(t("Enter your class or grade.", "اپنی کلاس یا درجہ لکھیں۔")); return; }
+    if (!selectedGrade) {
+      setMessage(t("Enter your class or grade.", "اپنی کلاس یا درجہ لکھیں۔"));
+      return;
+    }
     const checked = checkClassName(
       className.trim() || `Class ${selectedGrade}`,
       classes.map((c) => c.name),
@@ -135,7 +150,11 @@ export function SchoolTeacherHome({
       return;
     }
     void act(async () => {
-      const created = await teacherApi.addClass(session, checked.value, selectedGrade);
+      const created = await teacherApi.addClass(
+        session,
+        checked.value,
+        selectedGrade,
+      );
       setClassName("");
       setShowClassForm(false);
       setSelected(created.id);
@@ -244,7 +263,9 @@ export function SchoolTeacherHome({
           <BrandLogo />
         </div>
         <nav aria-label={t("My classes", "میری کلاسیں")}>
-          <button type="button" onClick={() => setShowClassForm(true)}>＋ {t("Create class", "کلاس بنائیں")}</button>
+          <button type="button" onClick={() => setShowClassForm(true)}>
+            ＋ {t("Create class", "کلاس بنائیں")}
+          </button>
           {classes.map((item) => (
             <button
               key={item.id}
@@ -253,7 +274,13 @@ export function SchoolTeacherHome({
               onClick={() => setSelected(item.id)}
             >
               <span aria-hidden="true">▦</span>
-              {item.name}{item.grade && <small> · {t("Class", "کلاس")} {item.grade}</small>}
+              {item.name}
+              {item.grade && (
+                <small>
+                  {" "}
+                  · {t("Class", "کلاس")} {item.grade}
+                </small>
+              )}
             </button>
           ))}
         </nav>
@@ -289,36 +316,69 @@ export function SchoolTeacherHome({
           </div>
         </header>
         <main>
-          <SchoolHostStatus/>
+          <SchoolHostStatus />
           {(!group || showClassForm) && (
-          <form
-            noValidate
-            className="teacher-workspace-settings"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void addClass();
-            }}
-          >
-            <h2>{group ? t("Add another class", "ایک اور کلاس بنائیں") : t("Create your first class", "اپنی پہلی کلاس بنائیں")}</h2>
-            <label>{t("Class / grade", "کلاس / درجہ")}<select value={grade} onChange={e => setGrade(e.target.value)}><option value="9">{t("Class 9", "کلاس ۹")}</option><option value="10">{t("Class 10", "کلاس ۱۰")}</option><option value="other">{t("Other", "دوسری")}</option></select></label>
-            {grade === "other" && <label>{t("Enter class / grade", "کلاس یا درجہ لکھیں")}<input value={otherGrade} maxLength={40} onChange={e => setOtherGrade(e.target.value)} placeholder={t("e.g. Class 8", "مثلاً کلاس ۸")}/></label>}
-            <label>
-              {t("Section / class name (optional)", "سیکشن / کلاس کا نام (اختیاری)")}
-              <input
-                value={className}
-                maxLength={80}
-                placeholder={t("e.g. Class 9 A", "مثلاً کلاس ۹ الف")}
-                onChange={(e) => setClassName(e.target.value)}
-              />
-            </label>
-            <button
-              className="teacher-workspace-primary"
-              type="submit"
-              disabled={busy}
+            <form
+              noValidate
+              className="teacher-workspace-settings"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void addClass();
+              }}
             >
-              {t("Create class", "کلاس بنائیں")}
-            </button>
-          </form>
+              <h2>
+                {group
+                  ? t("Add another class", "ایک اور کلاس بنائیں")
+                  : t("Create your first class", "اپنی پہلی کلاس بنائیں")}
+              </h2>
+              <p>
+                {t(
+                  "Choose the grade and create the class. Its student joining code will appear here immediately afterwards.",
+                  "درجہ منتخب کرکے کلاس بنائیں۔ اس کے فوراً بعد طلبہ کی شمولیت کا کلاس کوڈ یہیں نظر آئے گا۔",
+                )}
+              </p>
+              <label>
+                {t("Class / grade", "کلاس / درجہ")}
+                <select
+                  value={grade}
+                  onChange={(e) => setGrade(e.target.value)}
+                >
+                  <option value="9">{t("Class 9", "کلاس ۹")}</option>
+                  <option value="10">{t("Class 10", "کلاس ۱۰")}</option>
+                  <option value="other">{t("Other", "دوسری")}</option>
+                </select>
+              </label>
+              {grade === "other" && (
+                <label>
+                  {t("Enter class / grade", "کلاس یا درجہ لکھیں")}
+                  <input
+                    value={otherGrade}
+                    maxLength={40}
+                    onChange={(e) => setOtherGrade(e.target.value)}
+                    placeholder={t("e.g. Class 8", "مثلاً کلاس ۸")}
+                  />
+                </label>
+              )}
+              <label>
+                {t(
+                  "Section / class name (optional)",
+                  "سیکشن / کلاس کا نام (اختیاری)",
+                )}
+                <input
+                  value={className}
+                  maxLength={80}
+                  placeholder={t("e.g. Class 9 A", "مثلاً کلاس ۹ الف")}
+                  onChange={(e) => setClassName(e.target.value)}
+                />
+              </label>
+              <button
+                className="teacher-workspace-primary"
+                type="submit"
+                disabled={busy}
+              >
+                {t("Create class", "کلاس بنائیں")}
+              </button>
+            </form>
           )}
           <header className="teacher-workspace-heading">
             <div>
@@ -327,7 +387,7 @@ export function SchoolTeacherHome({
                   t("Create your first class", "اپنی پہلی کلاس بنائیں")}
               </h1>
             </div>
-            {group && group.students.length > 0 && (
+            {group && students.length > 0 && (
               <button type="button" onClick={() => setReportOpen(true)}>
                 {t("Class report", "کلاس رپورٹ")}
               </button>
@@ -336,45 +396,129 @@ export function SchoolTeacherHome({
           <p className="teacher-workspace-status" role="status">
             {message}
           </p>
-          {group?.grade && <p className="teacher-class-grade">{t("Class / grade", "کلاس / درجہ")}: <strong>{group.grade}</strong></p>}
+          {group?.grade && (
+            <p className="teacher-class-grade">
+              {t("Class / grade", "کلاس / درجہ")}:{" "}
+              <strong>{group.grade}</strong>
+            </p>
+          )}
           {group && (
-            <section className="teacher-workspace-roster" aria-labelledby="teacher-reg-title">
+            <section
+              className="teacher-workspace-roster teacher-join-requests"
+              aria-labelledby="join-requests-title"
+            >
+              <h2 id="join-requests-title">
+                {t("Class join requests", "کلاس میں شمولیت کی درخواستیں")} (
+                {requests.length})
+              </h2>
+              <p>
+                {t(
+                  "Check the Student ID, then accept the student into this class. They cannot open the course before acceptance.",
+                  "اسٹوڈنٹ آئی ڈی دیکھ کر طالب علم کو اس کلاس میں قبول کریں۔ منظوری سے پہلے وہ کورس نہیں کھول سکتا۔",
+                )}
+              </p>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void refresh()}
+              >
+                {t("Refresh requests", "درخواستیں تازہ کریں")}
+              </button>
+              {requests.map((student) => (
+                <div className="teacher-join-request" key={student.id}>
+                  <strong>
+                    {student.name}{" "}
+                    {student.approvalState === "rejected"
+                      ? t("· Declined", "· مسترد شدہ")
+                      : t("· Waiting", "· منتظر")}
+                  </strong>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      void act(() =>
+                        teacherApi
+                          .approve(session, student.id, true)
+                          .then(() => {}),
+                      )
+                    }
+                  >
+                    {t("Accept", "قبول کریں")}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy || student.approvalState === "rejected"}
+                    onClick={() =>
+                      void act(() =>
+                        teacherApi
+                          .approve(session, student.id, false)
+                          .then(() => {}),
+                      )
+                    }
+                  >
+                    {t("Decline", "مسترد کریں")}
+                  </button>
+                </div>
+              ))}
+            </section>
+          )}
+          {group && (
+            <section
+              className="teacher-workspace-roster"
+              aria-labelledby="teacher-reg-title"
+            >
               <header>
                 <div>
-                  <h2 id="teacher-reg-title">{t("Class code for joining", "شمولیت کا کلاس کوڈ")}</h2>
+                  <h2 id="teacher-reg-title">
+                    {t("Class code for joining", "شمولیت کا کلاس کوڈ")}
+                  </h2>
                   <p>
                     {t(
-                      "Students open the app, choose “Join your class”, and type this code, a Student ID and a password.",
-                      "طلبہ ایپ کھول کر “اپنی کلاس میں شامل ہوں” چنیں اور یہ کوڈ، اسٹوڈنٹ آئی ڈی اور پاس ورڈ لکھیں۔",
+                      "Your class is created. Share its code and follow these steps to connect students.",
+                      "آپ کی کلاس بن گئی ہے۔ اس کا کوڈ دیں اور طلبہ کو جوڑنے کے لیے یہ مراحل اپنائیں۔",
                     )}
                   </p>
                 </div>
               </header>
-              <p style={{ fontSize: "1.6rem", fontWeight: 700, letterSpacing: ".08em" }} dir="ltr" data-testid="class-code">
-                {group.registrationCode}
-              </p>
-              <p role="status">
-                {group.registrationOpen
-                  ? t("Joining is open.", "شمولیت کھلی ہے۔")
-                  : t("Joining is closed. New students cannot register.", "شمولیت بند ہے۔ نئے طلبہ رجسٹر نہیں ہو سکتے۔")}
-              </p>
+              <ClassJoinGuide
+                key={group.id}
+                code={group.registrationCode}
+                open={group.registrationOpen}
+                className={group.name}
+              />
               <div className="teacher-workspace-filters">
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => void act(async () => {
-                    await teacherApi.registration(session, group.id, { open: !group.registrationOpen });
-                  })}
+                  onClick={() =>
+                    void act(async () => {
+                      await teacherApi.registration(session, group.id, {
+                        open: !group.registrationOpen,
+                      });
+                    })
+                  }
                 >
-                  {group.registrationOpen ? t("Close joining", "شمولیت بند کریں") : t("Open joining", "شمولیت کھولیں")}
+                  {group.registrationOpen
+                    ? t("Close joining", "شمولیت بند کریں")
+                    : t("Open joining", "شمولیت کھولیں")}
                 </button>
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => {
-                    if (!window.confirm(t("Make a new class code? The old code will stop working. Students already in the class are not affected.", "نیا کلاس کوڈ بنائیں؟ پرانا کوڈ کام نہیں کرے گا۔ کلاس کے موجودہ طلبہ پر اثر نہیں پڑے گا۔"))) return;
+                    if (
+                      !window.confirm(
+                        t(
+                          "Make a new class code? The old code will stop working. Students already in the class are not affected.",
+                          "نیا کلاس کوڈ بنائیں؟ پرانا کوڈ کام نہیں کرے گا۔ کلاس کے موجودہ طلبہ پر اثر نہیں پڑے گا۔",
+                        ),
+                      )
+                    )
+                      return;
                     void act(async () => {
-                      await teacherApi.registration(session, group.id, { regenerate: true });
+                      await teacherApi.registration(session, group.id, {
+                        regenerate: true,
+                      });
                     });
                   }}
                 >
@@ -453,7 +597,7 @@ export function SchoolTeacherHome({
                   </p>
                 </div>
               </header>
-              {group.students.length ? (
+              {students.length ? (
                 <div className="teacher-workspace-table-wrap">
                   <table>
                     <thead>
@@ -467,7 +611,7 @@ export function SchoolTeacherHome({
                       </tr>
                     </thead>
                     <tbody>
-                      {group.students.map(({ id, name, summary }) => {
+                      {students.map(({ id, name, summary }) => {
                         const quiz = summary?.quiz ?? null;
                         const status = studentStatus(
                           summary?.lessons ?? 0,
@@ -538,8 +682,8 @@ export function SchoolTeacherHome({
               ) : (
                 <p className="teacher-workspace-empty">
                   {t(
-                    "No students yet. Add them below.",
-                    "ابھی کوئی طالب علم نہیں۔ نیچے شامل کریں۔",
+                    "No accepted students yet. Share the class code, then accept their requests above.",
+                    "ابھی کوئی منظور شدہ طالب علم نہیں۔ کلاس کوڈ دیں، پھر اوپر ان کی درخواستیں قبول کریں۔",
                   )}
                 </p>
               )}
@@ -562,13 +706,11 @@ export function SchoolTeacherHome({
                       last: 0,
                     }
                   : undefined;
-              const rows: DetailRow[] = chapterLessons
-                .flat()
-                .map((lesson) => ({
-                  lesson,
-                  done: null,
-                  time: asTime(times[lesson]),
-                }));
+              const rows: DetailRow[] = chapterLessons.flat().map((lesson) => ({
+                lesson,
+                done: null,
+                time: asTime(times[lesson]),
+              }));
               return (
                 <StudentDetail
                   name={st.name}
@@ -616,7 +758,7 @@ export function SchoolTeacherHome({
               language={language}
               t={t}
               onClose={() => setReportOpen(false)}
-              rows={group.students.map((x) => ({
+              rows={students.map((x) => ({
                 name: x.name,
                 lessons: x.summary?.lessons ?? 0,
                 lessonCount: x.summary?.lessonCount ?? 0,
@@ -654,36 +796,43 @@ export function SchoolTeacherHome({
             />
           )}
           {group && (
-            <form
-              noValidate
-              className="teacher-workspace-settings"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void addStudents();
-              }}
-            >
-              <label>
+            <details className="teacher-optional-enrolment">
+              <summary>
                 {t(
-                  "Add students (one name per line)",
-                  "طلبہ شامل کریں (ہر سطر میں ایک نام)",
+                  "Optional: create student accounts yourself",
+                  "اختیاری: طلبہ کے اکاؤنٹ خود بنائیں",
                 )}
-                <textarea
-                  required
-                  rows={5}
-                  value={names}
-                  onChange={(e) => setNames(e.target.value)}
-                />
-              </label>
-              <button
-                className="teacher-workspace-primary"
-                type="submit"
-                disabled={busy}
+              </summary>
+              <form
+                noValidate
+                className="teacher-workspace-settings"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void addStudents();
+                }}
               >
-                {t("Create login codes", "لاگ اِن کوڈ بنائیں")}
-              </button>
-            </form>
+                <label>
+                  {t(
+                    "Add students (one name per line)",
+                    "طلبہ شامل کریں (ہر سطر میں ایک نام)",
+                  )}
+                  <textarea
+                    required
+                    rows={5}
+                    value={names}
+                    onChange={(e) => setNames(e.target.value)}
+                  />
+                </label>
+                <button
+                  className="teacher-workspace-primary"
+                  type="submit"
+                  disabled={busy}
+                >
+                  {t("Create login codes", "لاگ اِن کوڈ بنائیں")}
+                </button>
+              </form>
+            </details>
           )}
-
         </main>
       </div>
     </div>

@@ -43,6 +43,16 @@ def health():
     return {"ok": True, "status": "ok", "service": "learnai-access"}
 
 
+@app.get("/public/teachers")
+def public_teachers():
+    """Teacher display names for the explicitly requested classroom picker; no credentials or student data."""
+    with store.connect() as db:
+        return [dict(row) for row in db.execute(
+            "SELECT u.id, u.name, s.name AS school FROM users u JOIN schools s ON s.id = u.school_id "
+            "WHERE u.role = 'teacher' ORDER BY u.name LIMIT 100"
+        )]
+
+
 MIN_PASSWORD = 6  # FR-ACC-009
 
 
@@ -53,6 +63,7 @@ class Login(BaseModel):
     classCode: str = Field(default="", max_length=20)
     studentId: str = Field(default="", max_length=40)
     pin: str = Field(max_length=64)
+    awaitApproval: bool = False
 
 
 class Register(BaseModel):
@@ -60,6 +71,11 @@ class Register(BaseModel):
     studentId: str = Field(max_length=40)
     password: str = Field(max_length=64)
     name: str = Field(default="", max_length=80)
+    teacherId: str = Field(default="", max_length=64)
+
+
+class ApprovalDecision(BaseModel):
+    accept: bool
 
 
 class NewPassword(BaseModel):
@@ -163,12 +179,17 @@ def login(body: Login):
     else:
         login_code = body.code
     code_hash = store.digest(store.normalise_code(login_code))
+    teacher_hash = None
+    if not body.studentId and re.fullmatch(r"[a-z][a-z0-9_]{2,29}", login_code.strip(), re.IGNORECASE):
+        teacher_hash = store.digest(store.teacher_login_key(login_code))
     now = time.time()
     # Count the attempt under a write lock *before* checking the PIN. Counting
     # afterwards would let parallel requests all pass the limit check together.
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
-        user = db.execute("SELECT * FROM users WHERE code_hash = ?", (code_hash,)).fetchone()
+        user = db.execute("SELECT * FROM users WHERE code_hash = ?", (teacher_hash or code_hash,)).fetchone()
+        if user is None and teacher_hash:
+            user = db.execute("SELECT * FROM users WHERE code_hash = ?", (code_hash,)).fetchone()
         if user is None:
             raise HTTPException(401, "wrong-code-or-pin")
         if user["locked_until"] > now:
@@ -182,6 +203,14 @@ def login(body: Login):
         )
     if not store.pin_matches(body.pin, user["pin_salt"], user["pin_hash"]):
         raise HTTPException(401, "wrong-code-or-pin")
+    if body.awaitApproval and user["role"] == "student":
+        with store.connect() as db:
+            db.execute("UPDATE users SET failures = 0, locked_until = 0 WHERE id = ?", (user["id"],))
+        return {"approvalState": user["approval_state"]}
+    if user["role"] == "student" and user["approval_state"] != "approved":
+        with store.connect() as db:
+            db.execute("UPDATE users SET failures = 0, locked_until = 0 WHERE id = ?", (user["id"],))
+        raise HTTPException(403, "approval-pending" if user["approval_state"] == "pending" else "join-declined")
     token = secrets.token_urlsafe(32)
     with store.connect() as db:
         db.execute("UPDATE users SET failures = 0, locked_until = 0 WHERE id = ?", (user["id"],))
@@ -226,6 +255,8 @@ def register(body: Register):
         if group is None:
             _bad_codes.append(now)
             raise HTTPException(404, "invalid-class-code")
+        if body.teacherId and body.teacherId != group["teacher_id"]:
+            raise HTTPException(404, "class-belongs-to-another-teacher")
         if not group["reg_open"]:
             raise HTTPException(403, "registration-closed")
         if len(body.password) < MIN_PASSWORD:
@@ -239,11 +270,12 @@ def register(body: Register):
         name = " ".join(body.name.split())[:80] or student_id
         db.execute(
             "INSERT INTO users (id, school_id, role, name, class_id, code_hash, pin_salt,"
-            " pin_hash, student_id) VALUES (?, ?, 'student', ?, ?, ?, ?, ?, ?)",
+            " pin_hash, student_id, approval_state) VALUES (?, ?, 'student', ?, ?, ?, ?, ?, ?, 'pending')",
             (store.new_id(), group["school_id"], name, group["id"], store.digest(code),
              salt, store.hash_pin(body.password, salt), student_id),
         )
-    return {"ok": True}
+        teacher = db.execute("SELECT name FROM users WHERE id = ?", (group["teacher_id"],)).fetchone()
+    return {"ok": True, "approvalPending": True, "teacherName": teacher["name"]}
 
 
 @app.post("/me/password")
@@ -322,7 +354,7 @@ def list_classes(authorization: str = Header(default="")):
         result = []
         for group in classes:
             students = db.execute(
-                "SELECT u.id, u.name, p.summary FROM users u"
+                "SELECT u.id, u.name, u.approval_state, p.summary FROM users u"
                 " LEFT JOIN progress p ON p.user_id = u.id"
                 " WHERE u.class_id = ? AND u.role = 'student' ORDER BY u.name",
                 (group["id"],),
@@ -337,7 +369,7 @@ def list_classes(authorization: str = Header(default="")):
                 "registrationCode": store.ensure_class_code(db, group["id"]),
                 "registrationOpen": bool(info["reg_open"]),
                 "students": [
-                    {"id": s["id"], "name": s["name"],
+                    {"id": s["id"], "name": s["name"], "approvalState": s["approval_state"],
                      "summary": store.read_json(s["summary"]) if s["summary"] else None}
                     for s in students
                 ],
@@ -435,6 +467,21 @@ def owned_student(db, teacher, student_id: str):
     if row is None:
         raise HTTPException(404, "not-found")
     return row
+
+
+@app.post("/teacher/students/{student_id}/approval")
+def approve_student(student_id: str, body: ApprovalDecision, authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        owned_student(db, teacher, student_id)
+        state = db.execute("SELECT approval_state FROM users WHERE id = ?", (student_id,)).fetchone()[0]
+        if state != "pending" and not (state == "rejected" and body.accept):
+            raise HTTPException(409, "request-already-reviewed")
+        next_state = "approved" if body.accept else "rejected"
+        db.execute("UPDATE users SET approval_state = ? WHERE id = ?", (next_state, student_id))
+        store.audit(db, teacher["id"], "join-accepted" if body.accept else "join-rejected", student_id)
+    return {"approvalState": next_state}
 
 
 @app.post("/teacher/students/{student_id}/clear-progress")
