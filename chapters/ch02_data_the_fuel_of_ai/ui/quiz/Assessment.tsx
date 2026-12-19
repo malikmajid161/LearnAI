@@ -179,11 +179,11 @@ export function Assessment({
           </summary>
           {selected.map((q) => (
             <article className="c2-review" key={q.id}>
-              <h3>{q.stem[lang]}</h3>
+              <h3>{q.stem[questionLanguage]}</h3>
               <p>
                 {taskPoints(q, result.answers[q.id])}/{q.answer.length}
               </p>
-              <p>{q.explanation[lang]}</p>
+              <p>{q.explanation[questionLanguage]}</p>
               <p>
                 {q.answer
                   .map((a) => q.options.find((o) => o.id === a)?.text[lang])

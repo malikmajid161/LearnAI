@@ -22,6 +22,7 @@ export function GuidedTask({
   earned,
   reveal = true,
   questionHelp = false,
+  interfaceLanguage = language,
 }: {
   task: Task;
   index: number;
@@ -33,9 +34,10 @@ export function GuidedTask({
   /** False after a failed chapter attempt: marks are shown, answers are not. */
   reveal?: boolean;
   questionHelp?: boolean;
+  interfaceLanguage?: Language;
 }) {
   const text = (key: Parameters<typeof guideText>[0]) =>
-    guideText(key, language);
+    guideText(key, interfaceLanguage);
   const respond = onChange;
 
   const order =
@@ -55,7 +57,7 @@ export function GuidedTask({
     respond(task.id, next);
   };
   return (
-    <article className="gl-card" key={task.id}>
+    <article className="gl-card" key={task.id} lang={language} dir={language === "en" ? "ltr" : "rtl"}>
       <h2>
         {index + 1}. {task.stem[language]}
       </h2>

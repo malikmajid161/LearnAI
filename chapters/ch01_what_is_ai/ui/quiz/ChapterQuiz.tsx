@@ -142,7 +142,7 @@ export function ChapterQuiz({
       </header>
       <ChapterNavigation
         active="quiz"
-        lang={lang}
+        lang={interfaceLanguage}
         navigate={(next) =>
           onNavigate
             ? onNavigate(next)
@@ -167,7 +167,7 @@ export function ChapterQuiz({
         {mode === "welcome" ? (
           <>
             <section className="quiz-welcome">
-              <h2 ref={heading} tabIndex={-1} lang="en" dir="ltr">
+              <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                 {t("card_title")}
               </h2>
               <p>{t("intro")}</p>
@@ -194,7 +194,7 @@ export function ChapterQuiz({
                 <small> / {score.total}</small>
               </span>
               <div>
-                <h2 ref={heading} tabIndex={-1} lang="en" dir="ltr">
+                <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                   {t(score.passed ? "passed" : "retry_title")}
                 </h2>
                 <p>
@@ -334,7 +334,7 @@ export function ChapterQuiz({
                 </>
               ) : (
                 <>
-                  <h2 ref={heading} tabIndex={-1} lang="en" dir="ltr">
+                  <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                     {t("review_title")}
                   </h2>
                   <p>{t("review_body")}</p>
