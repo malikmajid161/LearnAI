@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { checkLoginCode, checkPin, checkServerAddress } from "@learnai/progress/validate";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
+import { PinVisibilityButton } from "./PinVisibilityButton";
 import type { AccessSession } from "./preview-access";
 import { connectServer, saveServer, schoolLogin, serverIsFixed, ServerError } from "./school-server";
 
@@ -68,9 +69,7 @@ export function SchoolSignIn({
           PIN
           <input required value={pin} type={showPin ? "text" : "password"} inputMode="numeric" maxLength={12} dir="ltr" autoComplete="off" placeholder="••••••" onChange={(e) => setPin(e.target.value)} />
         </label>
-        <button type="button" className="access-server-link access-pin-toggle" aria-pressed={showPin} onClick={() => setShowPin(!showPin)}>
-          {showPin ? t("Hide PIN", "PIN چھپائیں") : t("Show PIN", "PIN دیکھیں")}
-        </button>
+        <PinVisibilityButton visible={showPin} onVisibilityChange={setShowPin} />
         {error && <p className="access-error" role="alert">{error}</p>}
         <button className="access-primary" type="submit" disabled={busy}>
           {busy ? t("Signing in…", "سائن اِن ہو رہا ہے…") : t("Sign in", "سائن اِن کریں")}

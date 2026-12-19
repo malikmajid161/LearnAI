@@ -22,6 +22,7 @@ import {
 } from "./teacher-pin";
 import { checkPin } from "@learnai/progress/validate";
 import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
+import { PinVisibilityButton } from "./PinVisibilityButton";
 import { readServer, saveServer } from "./school-server";
 import "./access.css";
 /** Access Entry at this module boundary. */
@@ -287,14 +288,10 @@ export function AccessEntry({
                         />
                       </label>
                     )}
-                    <label className="access-show-pin">
-                      <input
-                        type="checkbox"
-                        checked={showPin}
-                        onChange={(e) => setShowPin(e.target.checked)}
-                      />
-                      {ur ? "PIN دکھائیں" : "Show PIN"}
-                    </label>
+                    <PinVisibilityButton
+                      visible={showPin}
+                      onVisibilityChange={setShowPin}
+                    />
                     <div className="access-teacher-note">
                       {hasTeacherPin()
                         ? ur

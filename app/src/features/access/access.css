@@ -600,21 +600,21 @@ html[dir="rtl"] .course-hero {
   text-decoration: underline;
   cursor: pointer;
 }
-.access-server-link.access-pin-toggle {
+.access-pin-toggle {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
   margin: 0;
-  align-self: start;
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--learn-rule);
+  border-radius: 10px;
+  background: var(--learn-surface);
+  color: var(--learn-ink);
+  cursor: pointer;
 }
-
-.access-show-pin,
-.teacher-workspace-check {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-.access-show-pin input,
-.teacher-workspace-check input {
-  width: 1.25rem;
-  height: 1.25rem;
-  min-height: 0;
+.access-pin-toggle:hover {
+  color: var(--learn-action);
+  border-color: var(--learn-action);
 }

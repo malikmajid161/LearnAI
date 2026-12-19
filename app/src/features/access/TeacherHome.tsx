@@ -7,6 +7,7 @@ import {
 import constants from "../../../../contracts/constants.json";
 import { courseProgress, lessonCount, resetCourseProgress } from "./course-progress";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { PinVisibilityButton } from "./PinVisibilityButton";
 import { ClassReport } from "./ClassReport";
 import { studentStatus, statusLabel } from "./student-status";
 import { checkPin, checkStudentNames } from "@learnai/progress/validate";
@@ -547,14 +548,10 @@ export function TeacherHome({
                   onChange={(event) => setNewPin(event.target.value)}
                 />
               </label>
-              <label className="teacher-workspace-check">
-                <input
-                  type="checkbox"
-                  checked={showPin}
-                  onChange={(event) => setShowPin(event.target.checked)}
-                />
-                {t("Show PIN", "PIN دکھائیں")}
-              </label>
+              <PinVisibilityButton
+                visible={showPin}
+                onVisibilityChange={setShowPin}
+              />
               <button className="teacher-workspace-primary" type="submit">
                 {t("Change PIN", "PIN بدلیں")}
               </button>
