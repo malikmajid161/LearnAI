@@ -103,6 +103,8 @@ export function ClassReport({
     >
       <article
         className="teacher-modal-card class-report"
+        lang={language}
+        dir={language === "ur" ? "rtl" : "ltr"}
         role="dialog"
         aria-modal="true"
         aria-label={t("Class report", "کلاس رپورٹ")}
@@ -238,8 +240,8 @@ export function ClassReport({
                         r.quiz === null
                           ? undefined
                           : r.quiz >= constants.PASS_THRESHOLD
-                            ? "#166534"
-                            : "#b45309",
+                            ? "var(--report-pass, #166534)"
+                            : "var(--report-attention, #b45309)",
                       fontWeight: 700,
                     }}
                   >
@@ -250,8 +252,8 @@ export function ClassReport({
                       className="teacher-workspace-badge"
                       style={{
                         background: colour[r.status] + "22",
-                        color: "#12263a",
-                        borderLeft: "4px solid " + colour[r.status],
+                        color: "inherit",
+                        borderInlineStart: "4px solid " + colour[r.status],
                       }}
                     >
                       {statusLabel(r.status, t)}

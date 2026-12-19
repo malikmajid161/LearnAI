@@ -595,6 +595,7 @@ declare global {
     learnaiDesktop?: {
       findSchoolServer: () => Promise<string | null>;
       findSchoolServers?: () => Promise<string[]>;
+      checkForUpdates?: () => Promise<{ status: string; version?: string }>;
       schoolHost?: SchoolHostAPI;
     };
   }

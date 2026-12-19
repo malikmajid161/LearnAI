@@ -6,11 +6,15 @@
   },
   "files": [
     "main.cjs",
+    "confirm-close.cjs",
     "preload.cjs",
     "find-server.cjs",
     "external-links.cjs",
     "school-host.cjs",
     "updater.cjs",
+    "portable-updater.cjs",
+    "portable-update-core.cjs",
+    "apply-portable-update.ps1",
     {
       "from": "../src/assets/brand/learnai.ico",
       "to": "learnai.ico"

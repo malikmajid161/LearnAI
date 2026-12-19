@@ -492,12 +492,12 @@ export function SchoolHostStatus() {
   return (
     <aside className="school-host-banner">
       <strong>
-        ● {t("This laptop: server running", "یہ لیپ ٹاپ: سرور چل رہا ہے")}
+        <i className="teacher-server-dot" aria-hidden="true"/>{t("Ready for students", "طلبہ کے لیے تیار")}
       </strong>
       <span>
         {t(
-          "Keep this app open. Students open LearnAI on the same Wi-Fi; share your class code with them.",
-          "ایپ کھلی رکھیں۔ طلبہ اسی وائی فائی پر LearnAI کھولیں؛ انہیں اپنی کلاس کا کوڈ دیں۔",
+          "Server running · Keep this app open on the same Wi-Fi.",
+          "سرور چل رہا ہے · ایپ کھلی اور وائی فائی وہی رکھیں۔",
         )}
       </span>
       <details>

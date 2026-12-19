@@ -3,6 +3,7 @@ const { isAllowedHelpLink } = require("./external-links.cjs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 let schoolHost;
+let updater;
 if (!app.requestSingleInstanceLock()) app.exit(0);
 app.on("second-instance", () => {
   const window = BrowserWindow.getAllWindows()[0];
@@ -28,6 +29,8 @@ async function openWindow() {
     },
   });
 
+  require("./confirm-close.cjs").protectWindowClose(window, dialog);
+
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (isAllowedHelpLink(url)) shell.openExternal(url).catch(error => console.error("help link:", error));
     return { action: "deny" };
@@ -37,7 +40,7 @@ async function openWindow() {
   await window.loadFile(rendererPath);
   if (app.isPackaged) {
     try {
-      require("./updater.cjs").startUpdater(window, () => !schoolHost?.isRunning());
+      updater = require("./updater.cjs").startUpdater(window, () => !schoolHost?.isRunning());
     } catch (error) {
       console.error("update:", error);
       if (process.env.LEARNAI_UPDATE_LOG) require("node:fs").appendFileSync(process.env.LEARNAI_UPDATE_LOG, String(error?.stack || error));
@@ -46,6 +49,10 @@ async function openWindow() {
 }
 
 app.whenReady().then(async () => {
+  ipcMain.handle("learnai:check-for-updates", event => {
+    if (event.senderFrame?.url.split("#")[0] !== pathToFileURL(rendererPath).href) throw new Error("untrusted-window");
+    return updater?.checkNow() || { status: "unavailable" };
+  });
   ipcMain.handle("learnai:find-school-server", () => require("./find-server.cjs").findSchoolServer());
   ipcMain.handle("learnai:find-school-servers", () => require("./find-server.cjs").findSchoolServers());
   schoolHost = require("./school-host.cjs").createSchoolHost({

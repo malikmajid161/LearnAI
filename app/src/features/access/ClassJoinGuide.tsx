@@ -58,9 +58,9 @@ export function ClassJoinGuide({
               "شمولیت بند ہے۔ نئے طلبہ کو بلانے سے پہلے نیچے شمولیت کھولیں دبائیں۔",
             )}
       </p>
-      <h3>
+      <details className="class-join-instructions"><summary>
         {t("What students do on their laptop", "طلبہ اپنے لیپ ٹاپ پر کیا کریں")}
-      </h3>
+      </summary>
       <ol>
         <li>
           {t(
@@ -92,7 +92,7 @@ export function ClassJoinGuide({
           "Students do not need the teacher code or teacher PIN. If the school is not found, check the Wi-Fi and press Find my school again on the student's app.",
           "طلبہ کو استاد کا کوڈ یا PIN نہیں چاہیے۔ اسکول نہ ملے تو وائی فائی دیکھیں اور طالب علم کی ایپ میں میرا اسکول دوبارہ تلاش کریں دبائیں۔",
         )}
-      </p>
+      </p></details>
     </div>
   );
 }

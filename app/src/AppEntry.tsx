@@ -121,6 +121,7 @@ export function AppEntry() {
     return (
       <SchoolTeacherHome
         session={session}
+        onSessionChange={next => { saveAccessSession(next); setSession(next); }}
         onCourse={() => setCourseOpen(true)}
         onLeave={leave}
       />

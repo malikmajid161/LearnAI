@@ -368,3 +368,27 @@ def test_teacher_selects_grade_and_it_is_saved_on_dashboard(client):
         assert saved["grade"] == grade
     assert client.post("/teacher/classes", json={"name": "Bad", "grade": "x" * 41}, headers=auth).status_code == 422
 
+
+def test_teacher_settings_change_name_and_login_preserves_class(client):
+    user = teacher()
+    auth = login(client, user)
+    group = client.post('/teacher/classes', json={'name': 'Settings class'}, headers=auth).json()
+    account = client.get('/teacher/account', headers=auth)
+    assert account.status_code == 200
+    assert account.json()['name'] == 'T'
+    body = {'name': 'Teacher Updated', 'teacherId': 'teacher_updated', 'currentPassword': user['pin'], 'newPassword': 'new-password-123'}
+    assert client.patch('/teacher/account', headers=auth, json={**body, 'currentPassword': 'incorrect'}).status_code == 403
+    assert client.get('/teacher/account', headers=auth).json()['name'] == 'T'
+    result = client.patch('/teacher/account', headers=auth, json=body)
+    assert result.status_code == 200, result.text
+    new_auth = {'Authorization': 'Bearer ' + result.json()['token']}
+    assert client.get('/teacher/account', headers=new_auth).json()['teacherId'] == 'teacher_updated'
+    assert client.get('/teacher/classes', headers=new_auth).json()[0]['id'] == group['id']
+    assert client.get('/teacher/account', headers=auth).status_code == 401
+
+
+def test_student_cannot_read_or_change_teacher_settings(client):
+    _, _, students = classroom(client)
+    auth = login(client, students[0])
+    assert client.get('/teacher/account', headers=auth).status_code == 403
+    assert client.patch('/teacher/account', headers=auth, json={'name':'Other', 'currentPassword':students[0]['pin']}).status_code == 403

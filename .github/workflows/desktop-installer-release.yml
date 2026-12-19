@@ -24,4 +24,23 @@ jobs:
       - name: Build and publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: npm run electron:build --workspace @learnai/desktop -- --publish always -c.extraMetadata.version=1.0.${{ github.run_number }}
+        shell: pwsh
+        run: |
+          npm run build --workspace @learnai/desktop
+          if ($LASTEXITCODE) { throw "Web build failed" }
+          python tools/build_school_server.py
+          if ($LASTEXITCODE) { throw "Server build failed" }
+          Push-Location app
+          npx electron-builder --win nsis portable --x64 --publish always -c.extraMetadata.version=1.0.${{ github.run_number }}
+          if ($LASTEXITCODE) { throw "Desktop build failed" }
+          Pop-Location
+          $portableVersion = '1.0.${{ github.run_number }}'
+          $portableFile = Get-Item app/dist-electron/LearnAI.exe
+          @{
+            version = $portableVersion
+            size = $portableFile.Length
+            sha256 = (Get-FileHash -LiteralPath $portableFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            url = "https://github.com/malikmajid161/LearnAI/releases/download/v$portableVersion/LearnAI.exe"
+          } | ConvertTo-Json | Set-Content -Encoding utf8 app/dist-electron/portable-update.json
+          gh release upload "v$portableVersion" app/dist-electron/portable-update.json --clobber
+          if ($LASTEXITCODE) { throw "Portable update feed upload failed" }
