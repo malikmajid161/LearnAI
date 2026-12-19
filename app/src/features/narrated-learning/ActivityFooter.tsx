@@ -1,4 +1,5 @@
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
+import "./next-step.css";
 export function ActivityFooter({ lesson }: { lesson: string }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);

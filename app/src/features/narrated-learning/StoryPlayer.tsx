@@ -1,6 +1,15 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode, useMemo } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  useMemo,
+} from "react";
 import { chapterWorlds } from "./chapter-worlds";
 import { storyProp, type ChapterWorld } from "./chapter-motion";
+import { NextStepDialog } from "./NextStepDialog";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import cast from "../../../../chapters/ch01_what_is_ai/lesson01_03_ai_in_everyday_life/assets/sana-robo.webp?url";
 import "./story-player.css";
@@ -64,7 +73,9 @@ export function StoryPlayer({
   const [expanded, setExpanded] = useState(false);
   const diagram = useRef<HTMLDialogElement>(null);
   const zoomButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (expanded) diagram.current?.showModal(); }, [expanded]);
+  useEffect(() => {
+    if (expanded) diagram.current?.showModal();
+  }, [expanded]);
   function closeDiagram() {
     diagram.current?.close();
     setExpanded(false);
@@ -88,7 +99,9 @@ export function StoryPlayer({
     return scenes.map((scene) =>
       ordered.find(
         // A recording of older wording is never played over new text; the line falls back to timed captions.
-        (clip) => clip.id === scene.id && (clip.language ?? "en") === language &&
+        (clip) =>
+          clip.id === scene.id &&
+          (clip.language ?? "en") === language &&
           (!clip.text || clip.text === scene.text[language]),
       ),
     );
@@ -268,8 +281,27 @@ export function StoryPlayer({
         data-playing={playing}
         data-world={world}
       >
-        <button ref={zoomButton} className="story-diagram-zoom" type="button" aria-label={t("Enlarge lesson diagram", "سبق کا خاکہ بڑا کریں")} title={t("Enlarge lesson diagram", "سبق کا خاکہ بڑا کریں")} onClick={() => { setPlaying(false); setExpanded(true); }}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg>
+        <button
+          ref={zoomButton}
+          className="story-diagram-zoom"
+          type="button"
+          aria-label={t("Enlarge lesson diagram", "سبق کا خاکہ بڑا کریں")}
+          title={t("Enlarge lesson diagram", "سبق کا خاکہ بڑا کریں")}
+          onClick={() => {
+            setPlaying(false);
+            setExpanded(true);
+          }}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 6 6M10 7v6M7 10h6" />
+          </svg>
         </button>
         <div
           className="story-room"
@@ -447,6 +479,7 @@ export function StoryPlayer({
           </button>
         </div>
       </div>
+      <NextStepDialog show={ended && saved} />
       {ended && (
         <p role="status" className="story-status">
           {saved
@@ -482,16 +515,40 @@ export function StoryPlayer({
           <p key={scene.id}>
             <button type="button" onClick={() => select(i)}>
               {i + 1} ·{" "}
-              {scene.speaker === "sana" ? world ? chapterWorlds[world].human[language] : t("Sana", "ثنا") : t("Robo", "روبو")}
+              {scene.speaker === "sana"
+                ? world
+                  ? chapterWorlds[world].human[language]
+                  : t("Sana", "ثنا")
+                : t("Robo", "روبو")}
             </button>{" "}
             {scene.text[language]}
           </p>
         ))}
       </details>
-      {expanded && <dialog ref={diagram} className="story-expanded-diagram" aria-label={t("Lesson diagram", "سبق کا خاکہ")} onCancel={(event) => { event.preventDefault(); closeDiagram(); }}>
-        <header><h2>{chapters[beat.chapter][language]}</h2><button type="button" autoFocus onClick={closeDiagram}>{t("Close diagram", "خاکہ بند کریں")} ×</button></header>
-        <div className="story-expanded-board" dir={language === "ur" ? "rtl" : "ltr"}>{renderBoard(beat, elapsed)}</div>
-      </dialog>}
+      {expanded && (
+        <dialog
+          ref={diagram}
+          className="story-expanded-diagram"
+          aria-label={t("Lesson diagram", "سبق کا خاکہ")}
+          onCancel={(event) => {
+            event.preventDefault();
+            closeDiagram();
+          }}
+        >
+          <header>
+            <h2>{chapters[beat.chapter][language]}</h2>
+            <button type="button" autoFocus onClick={closeDiagram}>
+              {t("Close diagram", "خاکہ بند کریں")} ×
+            </button>
+          </header>
+          <div
+            className="story-expanded-board"
+            dir={language === "ur" ? "rtl" : "ltr"}
+          >
+            {renderBoard(beat, elapsed)}
+          </div>
+        </dialog>
+      )}
       <audio
         ref={audio}
         src={src}
