@@ -1,10 +1,8 @@
 name: Windows installer download
 on:
   workflow_dispatch:
-  push:
-    branches: [build-installer-artifact]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -18,8 +16,11 @@ jobs:
       - run: npm ci
       - run: npm run build --workspace app
       - run: npm run electron:build --workspace @learnai/desktop -- --publish never
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LearnAI-Setup
-          path: app/dist-electron/*Setup*.exe
-          retention-days: 7
+      - name: Publish installer as a release file
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "installer-$(Get-Date -Format 'yyyyMMdd-HHmm')"
+          $f = (Get-ChildItem app/dist-electron/*Setup*.exe | Select-Object -First 1).FullName
+          gh release create $tag $f --title "LearnAI installer $tag" --notes "Windows installer build" --prerelease
