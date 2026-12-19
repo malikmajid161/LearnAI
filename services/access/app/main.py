@@ -1,4 +1,4 @@
-"""LearnAI school server: code + PIN login, class rosters and cross-device progress."""
+"""LearnAI school server: class code, Student ID and password login, class rosters and cross-device progress."""
 
 import json
 import re
@@ -19,7 +19,7 @@ from . import db as store
 
 TOKEN_SECONDS = 12 * 60 * 60
 MAX_FAILURES = 5
-LOCK_SECONDS = 15 * 60
+LOCK_SECONDS = 30  # FR-ACC-009
 MAX_PROGRESS_BYTES = 1_000_000
 
 
@@ -42,9 +42,32 @@ def health():
     return {"ok": True, "status": "ok", "service": "learnai-access"}
 
 
+MIN_PASSWORD = 6  # FR-ACC-009
+
+
 class Login(BaseModel):
-    code: str = Field(max_length=40)
-    pin: str = Field(max_length=12)
+    """A teacher signs in with a login ID; a student with a class code and a Student ID."""
+
+    code: str = Field(default="", max_length=40)
+    classCode: str = Field(default="", max_length=20)
+    studentId: str = Field(default="", max_length=40)
+    pin: str = Field(max_length=64)
+
+
+class Register(BaseModel):
+    classCode: str = Field(max_length=20)
+    studentId: str = Field(max_length=40)
+    password: str = Field(max_length=64)
+    name: str = Field(default="", max_length=80)
+
+
+class NewPassword(BaseModel):
+    password: str = Field(max_length=64)
+
+
+class RegistrationChange(BaseModel):
+    open: bool | None = None
+    regenerate: bool = False
 
 
 def clean_name(value: str) -> str:
@@ -124,7 +147,20 @@ def owned_class(db, teacher, class_id: str):
 
 @app.post("/login")
 def login(body: Login):
-    code_hash = store.digest(store.normalise_code(body.code))
+    if body.studentId:
+        # Unknown class gets the same answer as a wrong password, so codes cannot be probed.
+        with store.connect() as db:
+            group = db.execute(
+                "SELECT 1 FROM classes WHERE reg_code = ?",
+                (body.classCode.strip().upper(),),
+            ).fetchone()
+        if group is None:
+            time.sleep(0.2)
+            raise HTTPException(401, "wrong-code-or-pin")
+        login_code = store.student_login_code(body.classCode, body.studentId)
+    else:
+        login_code = body.code
+    code_hash = store.digest(store.normalise_code(login_code))
     now = time.time()
     # Count the attempt under a write lock *before* checking the PIN. Counting
     # afterwards would let parallel requests all pass the limit check together.
@@ -134,7 +170,8 @@ def login(body: Login):
         if user is None:
             raise HTTPException(401, "wrong-code-or-pin")
         if user["locked_until"] > now:
-            raise HTTPException(429, "locked")
+            wait = int(user["locked_until"] - now) + 1
+            raise HTTPException(429, "locked", headers={"Retry-After": str(wait)})
         attempts = user["failures"] + 1
         locked = attempts >= MAX_FAILURES
         db.execute(
@@ -161,7 +198,75 @@ def login(body: Login):
         "name": user["name"],
         "classId": user["class_id"] or user["school_id"],
         "school": school["name"],
+        "mustChange": bool(user["must_change"]),
     }
+
+
+# Wrong class codes are counted together, so the code itself cannot be guessed at speed.
+_bad_codes: list[float] = []
+
+
+@app.post("/register", status_code=201)
+def register(body: Register):
+    """FR-ACC-002/004: a student joins a class with its code, a Student ID and a password."""
+    now = time.time()
+    _bad_codes[:] = [t for t in _bad_codes if t > now - 60]
+    if len(_bad_codes) >= 20:
+        raise HTTPException(429, "locked", headers={"Retry-After": "30"})
+    student_id = " ".join(body.studentId.split())
+    if not re.fullmatch(r"[A-Za-z0-9_. -]{2,30}", student_id):
+        raise HTTPException(422, "student-id")
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        group = db.execute(
+            "SELECT * FROM classes WHERE reg_code = ?", (body.classCode.strip().upper(),)
+        ).fetchone()
+        if group is None:
+            _bad_codes.append(now)
+            raise HTTPException(404, "invalid-class-code")
+        if not group["reg_open"]:
+            raise HTTPException(403, "registration-closed")
+        if len(body.password) < MIN_PASSWORD:
+            raise HTTPException(422, "password-too-short")
+        code = store.student_login_code(group["reg_code"], student_id)
+        if db.execute(
+            "SELECT 1 FROM users WHERE code_hash = ?", (store.digest(code),)
+        ).fetchone():
+            raise HTTPException(409, "student-id-taken")
+        salt = secrets.token_hex(16)
+        name = " ".join(body.name.split())[:80] or student_id
+        db.execute(
+            "INSERT INTO users (id, school_id, role, name, class_id, code_hash, pin_salt,"
+            " pin_hash, student_id) VALUES (?, ?, 'student', ?, ?, ?, ?, ?, ?)",
+            (store.new_id(), group["school_id"], name, group["id"], store.digest(code),
+             salt, store.hash_pin(body.password, salt), student_id),
+        )
+    return {"ok": True}
+
+
+@app.post("/me/password")
+def change_password(body: NewPassword, authorization: str = Header(default="")):
+    token = authorization.removeprefix("Bearer ").strip()
+    with store.connect() as db:
+        row = db.execute(
+            "SELECT t.user_id FROM tokens t WHERE t.token_hash = ? AND t.expires > ?",
+            (store.digest(token), time.time()),
+        ).fetchone()
+        if row is None:
+            raise HTTPException(401, "sign-in-required")
+        if len(body.password) < MIN_PASSWORD:
+            raise HTTPException(422, "password-too-short")
+        salt = secrets.token_hex(16)
+        db.execute(
+            "UPDATE users SET pin_salt = ?, pin_hash = ?, must_change = 0, failures = 0,"
+            " locked_until = 0 WHERE id = ?",
+            (salt, store.hash_pin(body.password, salt), row["user_id"]),
+        )
+        db.execute(
+            "DELETE FROM tokens WHERE user_id = ? AND token_hash != ?",
+            (row["user_id"], store.digest(token)),
+        )
+    return {"ok": True}
 
 
 @app.post("/logout")
@@ -220,9 +325,14 @@ def list_classes(authorization: str = Header(default="")):
                 " WHERE u.class_id = ? AND u.role = 'student' ORDER BY u.name",
                 (group["id"],),
             ).fetchall()
+            info = db.execute(
+                "SELECT reg_open FROM classes WHERE id = ?", (group["id"],)
+            ).fetchone()
             result.append({
                 "id": group["id"],
                 "name": group["name"],
+                "registrationCode": store.ensure_class_code(db, group["id"]),
+                "registrationOpen": bool(info["reg_open"]),
                 "students": [
                     {"id": s["id"], "name": s["name"],
                      "summary": store.read_json(s["summary"]) if s["summary"] else None}
@@ -238,10 +348,41 @@ def add_class(body: NewClass, authorization: str = Header(default="")):
     class_id = store.new_id()
     with store.connect() as db:
         db.execute(
-            "INSERT INTO classes VALUES (?, ?, ?, ?)",
+            "INSERT INTO classes (id, school_id, teacher_id, name) VALUES (?, ?, ?, ?)",
             (class_id, teacher["school_id"], teacher["id"], body.name),
         )
-    return {"id": class_id, "name": body.name, "students": []}
+        code = store.new_class_code(db, class_id)
+    return {"id": class_id, "name": body.name, "students": [],
+            "registrationCode": code, "registrationOpen": True}
+
+
+@app.post("/teacher/classes/{class_id}/registration")
+def change_registration(
+    class_id: str, body: RegistrationChange, authorization: str = Header(default="")
+):
+    """FR-ACC-001: open or close registration, or replace the single active class code."""
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        group = owned_class(db, teacher, class_id)
+        if body.open is not None:
+            db.execute("UPDATE classes SET reg_open = ? WHERE id = ?", (int(body.open), class_id))
+            store.audit(db, teacher["id"], "registration-open" if body.open else "registration-closed", group["name"])
+        if body.regenerate:
+            store.new_class_code(db, class_id)
+            store.audit(db, teacher["id"], "class-code-replaced", group["name"])
+        row = db.execute("SELECT reg_code, reg_open FROM classes WHERE id = ?", (class_id,)).fetchone()
+    return {"registrationCode": row["reg_code"], "registrationOpen": bool(row["reg_open"])}
+
+
+@app.get("/teacher/audit")
+def read_audit(authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        rows = db.execute(
+            "SELECT at, action, target FROM audit WHERE teacher_id = ? ORDER BY id DESC LIMIT 200",
+            (teacher["id"],),
+        ).fetchall()
+    return [{"at": r["at"], "action": r["action"], "target": r["target"]} for r in rows]
 
 
 @app.post("/teacher/classes/{class_id}/students", status_code=201)
@@ -260,12 +401,25 @@ def reset_student(student_id: str, authorization: str = Header(default="")):
     teacher = current_user(authorization, "teacher")
     with store.connect() as db:
         row = db.execute(
-            "SELECT u.name FROM users u JOIN classes c ON c.id = u.class_id"
+            "SELECT u.name, u.student_id FROM users u JOIN classes c ON c.id = u.class_id"
             " WHERE u.id = ? AND u.role = 'student' AND c.teacher_id = ?",
             (student_id, teacher["id"]),
         ).fetchone()
         if row is None:
             raise HTTPException(404, "not-found")
+        store.audit(db, teacher["id"], "password-reset", row["name"])
+        if row["student_id"]:
+            # FR-ACC-007 / Algorithm 5.6.2: same Student ID, a temporary password, and a new one
+            # must be chosen at the next login.
+            temp = f"{secrets.randbelow(10**6):06d}"
+            salt = secrets.token_hex(16)
+            db.execute(
+                "UPDATE users SET pin_salt = ?, pin_hash = ?, must_change = 1, failures = 0,"
+                " locked_until = 0 WHERE id = ?",
+                (salt, store.hash_pin(temp, salt), student_id),
+            )
+            db.execute("DELETE FROM tokens WHERE user_id = ?", (student_id,))
+            return {"id": student_id, "name": row["name"], "code": row["student_id"], "pin": temp}
         return {**store.reissue(db, student_id, "student"), "name": row["name"]}
 
 
@@ -305,7 +459,8 @@ def remove_student(student_id: str, authorization: str = Header(default="")):
     """Remove a student and everything saved for them."""
     teacher = current_user(authorization, "teacher")
     with store.connect() as db:
-        owned_student(db, teacher, student_id)
+        who = owned_student(db, teacher, student_id)
+        store.audit(db, teacher["id"], "student-removed", who["name"])
         db.execute("DELETE FROM tokens WHERE user_id = ?", (student_id,))
         db.execute("DELETE FROM progress WHERE user_id = ?", (student_id,))
         db.execute("DELETE FROM users WHERE id = ?", (student_id,))

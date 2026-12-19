@@ -297,6 +297,52 @@ export function SchoolTeacherHome({
           <p className="teacher-workspace-status" role="status">
             {message}
           </p>
+          {group && (
+            <section className="teacher-workspace-roster" aria-labelledby="teacher-reg-title">
+              <header>
+                <div>
+                  <h2 id="teacher-reg-title">{t("Class code for joining", "شمولیت کا کلاس کوڈ")}</h2>
+                  <p>
+                    {t(
+                      "Students open the app, choose “Join your class”, and type this code, a Student ID and a password.",
+                      "طلبہ ایپ کھول کر “اپنی کلاس میں شامل ہوں” چنیں اور یہ کوڈ، اسٹوڈنٹ آئی ڈی اور پاس ورڈ لکھیں۔",
+                    )}
+                  </p>
+                </div>
+              </header>
+              <p style={{ fontSize: "1.6rem", fontWeight: 700, letterSpacing: ".08em" }} dir="ltr" data-testid="class-code">
+                {group.registrationCode}
+              </p>
+              <p role="status">
+                {group.registrationOpen
+                  ? t("Joining is open.", "شمولیت کھلی ہے۔")
+                  : t("Joining is closed. New students cannot register.", "شمولیت بند ہے۔ نئے طلبہ رجسٹر نہیں ہو سکتے۔")}
+              </p>
+              <div className="teacher-workspace-filters">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void act(async () => {
+                    await teacherApi.registration(session, group.id, { open: !group.registrationOpen });
+                  })}
+                >
+                  {group.registrationOpen ? t("Close joining", "شمولیت بند کریں") : t("Open joining", "شمولیت کھولیں")}
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    if (!window.confirm(t("Make a new class code? The old code will stop working. Students already in the class are not affected.", "نیا کلاس کوڈ بنائیں؟ پرانا کوڈ کام نہیں کرے گا۔ کلاس کے موجودہ طلبہ پر اثر نہیں پڑے گا۔"))) return;
+                    void act(async () => {
+                      await teacherApi.registration(session, group.id, { regenerate: true });
+                    });
+                  }}
+                >
+                  {t("New class code", "نیا کلاس کوڈ")}
+                </button>
+              </div>
+            </section>
+          )}
           {slips.length > 0 && (
             <section
               className="teacher-workspace-roster"

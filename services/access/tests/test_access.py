@@ -229,3 +229,100 @@ def test_web_app_is_served_from_the_same_address(tmp_path, monkeypatch):
         assert "LearnAI" in c.get("/").text
         assert c.get("/health").json()["service"] == "learnai-access"
         assert c.post("/login", json={"code": "S-AAAA-AAAA", "pin": "000000"}).status_code == 401
+
+
+def join(client, code, student_id="Ali-9", password="secret1"):
+    return client.post(
+        "/register", json={"classCode": code, "studentId": student_id, "password": password}
+    )
+
+
+def student_login(client, code, student_id="Ali-9", password="secret1"):
+    return client.post(
+        "/login", json={"classCode": code, "studentId": student_id, "pin": password}
+    )
+
+
+def test_student_registers_with_class_code_and_logs_in(client):
+    _, group, _ = classroom(client)
+    assert join(client, group["registrationCode"]).status_code == 201
+    body = student_login(client, group["registrationCode"].lower()).json()
+    assert (body["role"], body["classId"], body["mustChange"]) == ("student", group["id"], False)
+
+
+def test_registration_refuses_bad_code_short_password_duplicate_and_closed(client):
+    auth, group, _ = classroom(client)
+    code = group["registrationCode"]
+    assert join(client, "ZZZZ-ZZZZ").json()["detail"] == "invalid-class-code"
+    assert join(client, code, password="12345").json()["detail"] == "password-too-short"
+    assert join(client, code).status_code == 201
+    assert join(client, code, "ali-9").json()["detail"] == "student-id-taken"
+    shut = client.post(f"/teacher/classes/{group['id']}/registration", json={"open": False}, headers=auth)
+    assert shut.json()["registrationOpen"] is False
+    assert join(client, code, "Sara-1").json()["detail"] == "registration-closed"
+
+
+def test_same_student_id_is_allowed_in_another_class(client):
+    _, one, _ = classroom(client, "School A")
+    _, two, _ = classroom(client, "School B")
+    assert join(client, one["registrationCode"]).status_code == 201
+    assert join(client, two["registrationCode"]).status_code == 201
+
+
+def test_five_wrong_passwords_lock_for_thirty_seconds(client):
+    _, group, _ = classroom(client)
+    code = group["registrationCode"]
+    join(client, code)
+    for _ in range(5):
+        assert student_login(client, code, password="wrong-pw").status_code == 401
+    locked = student_login(client, code)
+    assert locked.status_code == 429
+    assert 1 <= int(locked.headers["retry-after"]) <= 30
+
+
+def test_class_code_is_replaced_and_old_code_stops_working(client):
+    auth, group, _ = classroom(client)
+    old = group["registrationCode"]
+    new = client.post(f"/teacher/classes/{group['id']}/registration",
+                      json={"regenerate": True}, headers=auth).json()["registrationCode"]
+    assert new != old
+    assert join(client, old).json()["detail"] == "invalid-class-code"
+    assert join(client, new).status_code == 201
+
+
+def test_reset_forces_a_new_password_and_is_recorded(client):
+    auth, group, _ = classroom(client)
+    code = group["registrationCode"]
+    join(client, code)
+    listing = client.get("/teacher/classes", headers=auth).json()
+    student = next(s for g in listing for s in g["students"] if s["name"] == "Ali-9")
+    temp = client.post(f"/teacher/students/{student['id']}/reset", headers=auth).json()
+    assert student_login(client, code).status_code == 401
+    session = student_login(client, code, password=temp["pin"]).json()
+    assert session["mustChange"] is True
+    mine = {"Authorization": "Bearer " + session["token"]}
+    assert client.post("/me/password", json={"password": "abc"}, headers=mine).status_code == 422
+    assert client.post("/me/password", json={"password": "brand-new-1"}, headers=mine).status_code == 200
+    assert student_login(client, code, password="brand-new-1").json()["mustChange"] is False
+    actions = [a["action"] for a in client.get("/teacher/audit", headers=auth).json()]
+    assert "password-reset" in actions
+
+
+def test_removal_is_recorded_and_the_id_can_register_again(client):
+    auth, group, _ = classroom(client)
+    code = group["registrationCode"]
+    join(client, code)
+    student = next(s for g in client.get("/teacher/classes", headers=auth).json()
+                   for s in g["students"] if s["name"] == "Ali-9")
+    assert client.delete(f"/teacher/students/{student['id']}", headers=auth).status_code == 200
+    assert student_login(client, code).status_code == 401
+    assert "student-removed" in [a["action"] for a in client.get("/teacher/audit", headers=auth).json()]
+    assert join(client, code).status_code == 201
+
+
+def test_passwords_of_registered_students_are_hashed(client):
+    _, group, _ = classroom(client)
+    join(client, group["registrationCode"])
+    with store.connect() as db:
+        stored = "|".join(str(v) for r in db.execute("SELECT * FROM users") for v in r)
+    assert "secret1" not in stored
