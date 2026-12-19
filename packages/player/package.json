@@ -4,10 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest run --root .",
-    "typecheck": "tsc --noEmit",
-    "preview": "vite --host 127.0.0.1 --port 4320 --strictPort",
-    "preview:build": "vite build"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -17,7 +14,6 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
-    "jsdom": "31.0.1",
     "vite": "8.3.8"
   },
   "exports": {

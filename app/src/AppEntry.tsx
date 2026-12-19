@@ -1,0 +1,109 @@
+import { HeaderAccountContext } from "./features/access/HeaderAccount";
+// App entry implementation. Owner: Majid.
+import {
+  AccessEntry,
+  AccessMenu,
+  TeacherHome,
+} from "./features/access/AccessEntry";
+import {
+  clearAccessSession,
+  readAccessSession,
+  saveAccessSession,
+  type AccessSession,
+} from "./features/access/preview-access";
+import { useInterfaceLanguage } from "./InterfaceLanguage";
+import { useEffect, useState } from "react";
+import { App } from "./App";
+import symbol from "./assets/brand/learnai-symbol.png";
+import strings from "./shell-strings.json";
+import "./startup.css";
+import { GuidancePanel } from "./features/guidance/GuidancePanel";
+
+/** Startup Intro at this module boundary. */
+export function StartupIntro({ onComplete }: { onComplete: () => void }) {
+  useEffect(() => {
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const timer = window.setTimeout(onComplete, reduced ? 150 : 2600);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [onComplete]);
+  return (
+    <main className="startup-intro" aria-label={strings.brand.en}>
+      <div className="startup-halo" aria-hidden="true" />
+      <div className="startup-content">
+        <img
+          className="startup-symbol"
+          src={symbol}
+          alt=""
+          width="180"
+          height="180"
+        />
+        <h1 className="startup-name">
+          <span>{strings.brand.en.slice(0, -2)}</span>
+          <span>{strings.brand.en.slice(-2)}</span>
+        </h1>
+        <p className="startup-tagline">{strings.splash_tagline.en}</p>
+        <div className="startup-line" aria-hidden="true">
+          <span />
+        </div>
+      </div>
+    </main>
+  );
+}
+/** App Entry at this module boundary. */
+export function AppEntry() {
+  const [intro, setIntro] = useState(true);
+  const [preview] = useState(
+    () =>
+      import.meta.env.DEV && window.location.hash === "#/lesson/1.1/preview",
+  );
+  const [session, setSession] = useState<AccessSession | null>(
+    readAccessSession,
+  );
+  const [courseOpen, setCourseOpen] = useState(false);
+  useInterfaceLanguage();
+  function enter(next: AccessSession) {
+    try {
+      saveAccessSession(next);
+    } catch {
+      /* Continue with an in-memory preview session. */
+    }
+    setSession(next);
+    setCourseOpen(false);
+  }
+  function leave() {
+    clearAccessSession();
+    setSession(null);
+    setCourseOpen(false);
+  }
+  if (preview) return <App />;
+  if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
+  if (!session) return <AccessEntry onEnter={enter} />;
+  if (session.role === "teacher" && !courseOpen)
+    return (
+      <TeacherHome
+        session={session}
+        onCourse={() => setCourseOpen(true)}
+        onLeave={leave}
+      />
+    );
+  return (
+    <HeaderAccountContext.Provider
+      value={
+        <AccessMenu
+          session={session}
+          onLeave={leave}
+          onTeacher={
+            session.role === "teacher" ? () => setCourseOpen(false) : undefined
+          }
+        />
+      }
+    >
+      <App />
+      <GuidancePanel />
+    </HeaderAccountContext.Provider>
+  );
+}

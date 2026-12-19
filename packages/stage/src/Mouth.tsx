@@ -1,4 +1,6 @@
+// Mouth implementation. Owner: Majid.
 export type MouthPose = "rest" | "closed" | "open" | "wide" | "round" | "teeth";
+/** Mouth at this module boundary. */
 export function Mouth({
   pose = "rest",
   robot = false,

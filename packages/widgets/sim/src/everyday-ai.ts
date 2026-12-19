@@ -1,3 +1,4 @@
+// Computes the existing handwriting, word and recommendation teaching examples. Owner: Khuzaima.
 /** Small real models used to make the introductory demonstrations inspectable. */
 export function readDigit(
   prototypes: readonly (readonly number[])[],
@@ -24,6 +25,7 @@ export function readDigit(
 }
 const words = (sentence: string) =>
   sentence.toLowerCase().match(/[a-z]+/g) ?? [];
+/** Suggest Words at this module boundary. */
 export function suggestWords(sentences: readonly string[], context: string) {
   const token = words(context).at(-1),
     counts = new Map<string, number>();
@@ -42,6 +44,7 @@ export interface RecommendationItem {
   id: string;
   tags: readonly string[];
 }
+/** Recommend at this module boundary. */
 export function recommend(
   items: readonly RecommendationItem[],
   likedIds: readonly string[],

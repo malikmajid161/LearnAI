@@ -1,106 +1,24 @@
 # LearnAI
 
-An interactive visual AI learning platform for secondary school students (Class 9-10), in Urdu and English. BS Artificial Intelligence final year project, COMSATS University Islamabad, Wah Campus.
+LearnAI is an offline Windows learning app with interactive AI lessons and model experiments.
 
-- Team: Muhammad Majid Ali (FA23-BAI-045), Khuzaima Ishtiaq (FA23-BAI-029)
-- Supervisor: Dr. Jamal Hussain Shah
+## Run and demo
 
-## What it is
+Run `run-learnai.bat --source` on Windows with Node.js installed. From Home, select **Compare AI models**. Set training passes to zero, run the comparison, then increase the pass count and run again. Both classifiers use the same 24 held-out examples. You can also flip training labels and inspect a specific test example in the two confusion matrices.
 
-Beginners with no coding background learn AI through animated lessons and hands-on activities. Each lesson plays by itself first (characters, narration, a real example), then hands control to the student, who predicts, experiments and finishes an activity. Every AI result on screen is computed for real, not pre-recorded.
+The model lab uses a small, bundled dataset of illustrative measurements. All predictions and metrics are calculated locally.
 
-- 10 chapters, each ending with a quiz; 70% opens the next chapter.
-- Each lesson: real-world example, simple explanation, technical explanation, hands-on activity.
-- Students prepare a dataset, train a model from scratch, fine-tune a pre-trained model, and test it, without writing code.
-- A chatbot gives a hint first and a fuller explanation when asked.
-- Offline first: it must run in a school computer lab without internet.
-- After chapter 10, a Final Project Workspace is the students' final exam project.
+## Source map
 
-## Status
+| Find the code for | Open |
+| --- | --- |
+| Home and navigation | [React Home](app/src/CourseHome.tsx), [routes](app/src/navigation.ts) |
+| Chapter 1 activity | [Activity entry](chapters/ch01_what_is_ai/activity/LessonOneActivity.tsx), [object recognition lab](chapters/ch01_what_is_ai/activity/ObjectLab.tsx) |
+| Chapter 2 interface | [Chapter 2 React entry](chapters/ch02_data_the_fuel_of_ai/ui/ChapterTwo.tsx) |
+| Chapters 3 and 4 interface | [Shared React route](app/src/features/guided-learning/GuidedCourse.tsx), [Chapter 3 content](chapters/ch03_how_machines_learn), [Chapter 4 content](chapters/ch04_training_and_evaluating_models) |
+| Actual ML computations | [Nearest-example classifier](packages/widgets/sim/src/recognizer.ts), [training and evaluation](app/src/features/guided-learning/computation.ts) |
+| Compare classifiers | [Model Lab](app/src/features/guided-learning/ModelLab.tsx) |
+| Lesson player and character animation | [Player engine](packages/player/src/engine/index.ts), [classroom renderer](packages/stage/src/LearningRoom3D.tsx) |
+| Windows app startup | [Launcher](run-learnai.bat), [Electron entry](app/electron/main.cjs) |
 
-Foundation tooling is implemented in P0-02. The plan, rules and folder structure are in place; there is no working lesson app yet: Lesson 1.1 ("What is AI?") is the pilot, and its spec is the next thing written. The previous prototype is kept on the branch `archive/demo-v0`.
-
-Where every lesson stands: `docs/lesson-status.md`. Open decisions: `docs/open-questions.md`.
-
-## How the work is split
-
-Work is split by module, not by chapter. Both members work on every chapter, each on his own modules, and push and test side by side.
-
-| Module (from the proposal)                                                                                        | Owner    |
-| ----------------------------------------------------------------------------------------------------------------- | -------- |
-| Visual Learning Engine, Quiz and Level System, AI Training and Testing Workspace, AI Applications and Tools Guide | Majid    |
-| Activity and Simulation Engine, Dataset Builder, Progress and Guidance System, Final Project Workspace            | Khuzaima |
-
-Every lesson has a scene part (Majid) and an activity part (Khuzaima). They meet at an interface written in the lesson's spec. The full rules, one owner per path, are in `AGENTS.md`; the owner of each path is in `.github/CODEOWNERS`.
-
-## Stack (proposed, to be confirmed by both members)
-
-| Job                             | Technology                             |
-| ------------------------------- | -------------------------------------- |
-| Lessons, scenes, quiz, progress | TypeScript, React, Vite                |
-| Offline desktop app             | Tauri                                  |
-| Training and prediction API     | Python, FastAPI, PyTorch, scikit-learn |
-| Local data                      | SQLite                                 |
-| Scene, quiz and contract files  | JSON Schema, validated in CI           |
-
-## Where to start
-
-1. `AGENTS.md`: the project contract. Everyone reads it first.
-2. `docs/project.md`: what is being built and what is still undecided.
-3. `docs/ownership.md`: who builds what.
-4. `docs/chapter-plan.md`: the ten chapters.
-5. `docs/roadmap.md` and `docs/implementation-guide.md`: the phases and how to implement a lesson.
-6. `docs/open-questions.md`: decisions that block work.
-
-## Layout
-
-```
-.github/                CODEOWNERS (one owner per path), PR and issue templates, CI
-AGENTS.md  README.md  CONTRIBUTING.md  Makefile  .env.example  .gitignore  .editorconfig
-docs/  decisions/  plans/  plans/proposals/
-contracts/              schemas, concept map, constants, stubs         (both)
-apps/
-  desktop/              the app: routing, layout, language runtime     (Majid)
-packages/               one folder per module; code in src/, tests in tests/
-  player/  stage/       Visual Learning Engine                         (Majid)
-  quiz/                 Quiz and Level System                          (Majid)
-  tools-guide/          AI Applications and Tools Guide                (Majid)
-  progress/             Progress and Guidance System, chatbot          (Khuzaima)
-  final-project/        Final Project Workspace                        (Khuzaima)
-  widgets/sim/          Activity and Simulation Engine                 (Khuzaima)
-  widgets/dataset-builder/  Dataset Builder                            (Khuzaima)
-  teacher/  student/    dashboards, deferred (Phase S)                 (Khuzaima)
-services/
-  training/             AI Training and Testing Workspace (Python)     (Majid)
-  access/  sync/        accounts and sync, deferred (Phase S)          (Khuzaima)
-tools/                  repo scripts: layout check, contract checks    (both)
-tests/acceptance/       written by the Planner
-ops/errors/             error reports and diagnoses
-content/chapters/      10 chapters; each has its lessons, activity/, quiz/, chatbot/
-content/final-project/ the final exam project (brief, rubric, templates)
-```
-
-Code lives only in `apps/`, `packages/` and `services/`. `content/` holds lessons, text, audio and settings, never code. A module folder holds only a README until an approved spec names its path. A lesson folder is created when work on that lesson starts.
-
-## Commands
-
-Requires Node 22.12+ LTS (or a supported newer LTS) and Python 3.11 or newer. From the repository root:
-
-```sh
-npm ci
-python -m pip install -e "services/training[dev]"
-python tools/dev.py help
-python tools/dev.py lint
-python tools/dev.py typecheck
-python tools/dev.py test
-python tests/acceptance/P0-02/check_p0_02.py
-```
-
-`make <job>` is an optional wrapper. `python tools/dev.py test-player` runs one
-module; see `tools/README.md` for all jobs. `test-contracts` prints the number of
-schemas validated (currently zero). `slice` intentionally fails until Phase 1.
-These are development tools and module skeletons, not a working lesson app.
-
-## Contributing
-
-See `CONTRIBUTING.md`. In short: work only in your own paths, branch from the latest `main`, small pull requests, never push to `main`, no secrets in the repo.
+Chapters 5–10 are placeholders. [Project instructions](AGENTS.md) and [data contracts](contracts/) live alongside the source.

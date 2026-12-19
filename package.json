@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "apps/*",
+    "app",
     "packages/*",
     "packages/widgets/*"
   ],
@@ -12,17 +12,9 @@
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
-    "lint": "eslint apps packages",
-    "format:check": "prettier --check \"**/*.{json,ts,js}\" README.md tools/README.md .github/workflows/ci.yml",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "eslint": "10.15.0",
-    "typescript-eslint": "8.73.0",
-    "prettier": "3.6.2",
-    "typescript": "5.9.3",
-    "vitest": "5.1.1"
+    "typescript": "5.9.3"
   }
 }

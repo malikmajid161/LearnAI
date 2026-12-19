@@ -1,0 +1,717 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "quiz.title": {
+      "en": "Chapter 1 quiz",
+      "ur": "باب ۱ کی جانچ"
+    },
+    "quiz.subtitle": {
+      "en": "Review both Chapter 1 lessons. Think through each example.",
+      "ur": "باب ۱ کے دونوں سبق دہرائیں۔ ہر مثال پر غور کریں۔"
+    },
+    "quiz.intro": {
+      "en": "Use what you learned about card checks, face unlock, everyday AI and traffic lights.",
+      "ur": "کارڈ کی جانچ، چہرے سے فون کھولنے، روزمرہ اے آئی اور ٹریفک لائٹوں کے بارے میں سیکھی ہوئی باتیں استعمال کریں۔"
+    },
+    "quiz.rule": {
+      "en": "Pass with 14 out of 20 correct answers (70%). There is no timer, and you can try again.",
+      "ur": "کامیابی کے لیے ۲۰ میں سے ۱۴ درست جواب یعنی ۷۰ فیصد درکار ہیں۔ اس موجودہ جانچ میں ٹائمر شامل نہیں ہے۔"
+    },
+    "quiz.start": {
+      "en": "Start quiz",
+      "ur": "جانچ شروع کریں"
+    },
+    "quiz.back": {
+      "en": "Back to Chapter 1",
+      "ur": "باب ۱ پر واپس جائیں"
+    },
+    "quiz.english": {
+      "en": "English",
+      "ur": "English"
+    },
+    "quiz.roman": {
+      "en": "Roman Urdu",
+      "ur": "اردو"
+    },
+    "quiz.question": {
+      "en": "Question",
+      "ur": "سوال"
+    },
+    "quiz.of": {
+      "en": "of",
+      "ur": "از"
+    },
+    "quiz.answered": {
+      "en": "answered",
+      "ur": "جواب دیے گئے"
+    },
+    "quiz.previous": {
+      "en": "Previous",
+      "ur": "پیچھے"
+    },
+    "quiz.next": {
+      "en": "Next question",
+      "ur": "اگلا سوال"
+    },
+    "quiz.review": {
+      "en": "Review answers",
+      "ur": "جوابات دیکھیں"
+    },
+    "quiz.review_title": {
+      "en": "Ready to submit?",
+      "ur": "کیا آپ جمع کرنے کے لیے تیار ہیں؟"
+    },
+    "quiz.review_body": {
+      "en": "Check your answers below. Select a question number to change it.",
+      "ur": "نیچے جوابات دیکھیں۔ تبدیلی کے لیے سوال کا نمبر منتخب کریں۔"
+    },
+    "quiz.submit": {
+      "en": "Submit quiz",
+      "ur": "جانچ جمع کریں"
+    },
+    "quiz.missing": {
+      "en": "Answer every question before submitting.",
+      "ur": "جمع کرنے سے پہلے ہر سوال کا جواب دیں۔"
+    },
+    "quiz.unanswered": {
+      "en": "Not answered yet",
+      "ur": "ابھی جواب نہیں دیا"
+    },
+    "quiz.passed": {
+      "en": "Well done — you passed!",
+      "ur": "بہت خوب، آپ کامیاب ہوئے!"
+    },
+    "quiz.retry_title": {
+      "en": "Good effort. Let’s build on it.",
+      "ur": "اچھی کوشش، مزید سمجھنے کی مشق کریں۔"
+    },
+    "quiz.result_intro": {
+      "en": "Review the explanations, revisit the lesson and try again when you are ready.",
+      "ur": "وضاحتیں پڑھیں، سبق دوبارہ دیکھیں اور تیاری کے بعد نئی کوشش کریں۔"
+    },
+    "quiz.correct": {
+      "en": "Correct",
+      "ur": "درست"
+    },
+    "quiz.incorrect": {
+      "en": "Needs another look",
+      "ur": "دوبارہ سمجھنے کی ضرورت ہے"
+    },
+    "quiz.your_answer": {
+      "en": "Your answer",
+      "ur": "آپ کا جواب"
+    },
+    "quiz.right_answer": {
+      "en": "Correct answer",
+      "ur": "درست جواب"
+    },
+    "quiz.retry": {
+      "en": "Try a new attempt",
+      "ur": "نئی کوشش شروع کریں"
+    },
+    "quiz.lesson": {
+      "en": "Revisit the lesson",
+      "ur": "سبق دوبارہ دیکھیں"
+    },
+    "quiz.attempt": {
+      "en": "Attempt",
+      "ur": "کوشش"
+    },
+    "quiz.local": {
+      "en": "Your latest and best scores are stored on this browser. Persistent student-specific progress is not connected yet.",
+      "ur": "ابتدائی نتیجہ اس براؤزر پر محفوظ ہوتا ہے۔ طالب علم کی مستقل پیش رفت ابھی منسلک نہیں ہے۔"
+    },
+    "quiz.history": {
+      "en": "This session’s attempts",
+      "ur": "اس نشست کی کوششیں"
+    },
+    "quiz.map": {
+      "en": "Question navigator",
+      "ur": "سوالات کی رہنمائی"
+    },
+    "quiz.selected": {
+      "en": "Selected answer",
+      "ur": "منتخب جواب"
+    },
+    "quiz.card_title": {
+      "en": "Check your understanding",
+      "ur": "اپنی سمجھ کو جانچیں"
+    },
+    "quiz.card_body": {
+      "en": "20 real-world questions with explanations after submission.",
+      "ur": "۲۰ سوالات اور جمع کرنے کے بعد واضح وضاحتیں۔"
+    },
+    "quiz.leave": {
+      "en": "Leave this attempt? Your current answers will be cleared.",
+      "ur": "کیا آپ یہ کوشش چھوڑنا چاہتے ہیں؟"
+    },
+    "quiz.no_attempt": {
+      "ur": "ابھی کوشش نہیں کی",
+      "en": "Not attempted yet"
+    },
+    "quiz.percentage": {
+      "ur": "فیصد",
+      "en": "Percentage"
+    },
+    "quiz.status": {
+      "ur": "نتیجہ",
+      "en": "Result"
+    },
+    "quiz.best_result": {
+      "ur": "بہترین نتیجہ",
+      "en": "Best score"
+    },
+    "quiz.browser_result": {
+      "ur": "اس براؤزر کا ابتدائی نتیجہ",
+      "en": "Preview result on this browser"
+    },
+    "quiz.marks": {
+      "ur": "نمبر",
+      "en": "marks"
+    },
+    "quiz.questions": {
+      "ur": "سوالات",
+      "en": "questions"
+    },
+    "quiz.last_result": {
+      "ur": "آخری کوشش",
+      "en": "Last attempt"
+    },
+    "quiz.retry_status": {
+      "ur": "مشق جاری رکھیں",
+      "en": "Keep practising"
+    },
+    "quiz.pass_status": {
+      "ur": "کامیاب",
+      "en": "Passed"
+    },
+    "quiz.activity_card_body": {
+      "ur": "چار چیلنجز میں مثالیں بدلیں اور روبو کی اصل پیش گوئی کا موازنہ کریں۔",
+      "en": "Work through four challenges. Change the examples and compare what Robo actually predicts."
+    },
+    "quiz.nav.home": {
+      "ur": "ہوم",
+      "en": "Home"
+    },
+    "quiz.open_activity": {
+      "ur": "سرگرمی کھولیں",
+      "en": "Open activity"
+    },
+    "quiz.nav.quiz": {
+      "ur": "جانچ",
+      "en": "Quiz"
+    },
+    "quiz.nav.lesson": {
+      "ur": "سبق",
+      "en": "Learning"
+    },
+    "quiz.loading": {
+      "ur": "سرگرمی کھل رہی ہے",
+      "en": "Opening the activity…"
+    },
+    "quiz.nav.chapter": {
+      "ur": "باب ۱",
+      "en": "Chapter 1"
+    },
+    "quiz.activity_card_title": {
+      "ur": "سکھائیں، جانچیں اور بہتر بنائیں",
+      "en": "Teach, test and improve"
+    },
+    "quiz.nav.activity": {
+      "ur": "سرگرمی",
+      "en": "Activity"
+    },
+    "quiz.nav.location": {
+      "ur": "آپ کی جگہ",
+      "en": "Your location"
+    },
+    "quiz.nav.modules": {
+      "ur": "باب ۱ کے حصے",
+      "en": "Chapter 1 sections"
+    },
+    "1.Q.1.stem": {
+      "en": "What does the scanner read at the school entrance?",
+      "ur": "اسکول کے دروازے پر اسکینر کیا پڑھتا ہے؟"
+    },
+    "1.Q.1.why": {
+      "en": "The scanner reads the card number so it can be checked.",
+      "ur": "اسکینر کارڈ کا نمبر پڑھتا ہے تاکہ اسے جانچا جا سکے۔"
+    },
+    "1.Q.1.a": {
+      "en": "The number on the school ID card",
+      "ur": "شناختی کارڈ کا نمبر"
+    },
+    "1.Q.1.b": {
+      "en": "The student's next word",
+      "ur": "طالب علم کا اگلا لفظ"
+    },
+    "1.Q.1.c": {
+      "en": "The time on the classroom clock",
+      "ur": "کلاس کی گھڑی کا وقت"
+    },
+    "1.Q.1.d": {
+      "en": "The title of a video",
+      "ur": "ویڈیو کا عنوان"
+    },
+    "1.Q.2.stem": {
+      "en": "Why did the scanner show a green check?",
+      "ur": "اسکینر پر سبز نشان کیوں آیا؟"
+    },
+    "1.Q.2.why": {
+      "en": "The check appears when the number read from the card is on the school list.",
+      "ur": "تصدیق کا نشان اس وقت آتا ہے جب کارڈ سے پڑھا گیا نمبر اسکول کی فہرست میں ہوتا ہے۔"
+    },
+    "1.Q.2.a": {
+      "en": "The card is blue",
+      "ur": "کارڈ نیلا ہے"
+    },
+    "1.Q.2.b": {
+      "en": "The card number matches the school list",
+      "ur": "کارڈ کا نمبر اسکول کی فہرست میں ہے"
+    },
+    "1.Q.2.c": {
+      "en": "The student walked quickly",
+      "ur": "طالب علم تیزی سے چلا"
+    },
+    "1.Q.2.d": {
+      "en": "The school bell rang",
+      "ur": "اسکول کی گھنٹی بجی"
+    },
+    "1.Q.3.stem": {
+      "en": "How is the school card check different from face unlock?",
+      "ur": "اسکول کے کارڈ کی جانچ چہرے سے فون کھولنے سے کیسے مختلف ہے؟"
+    },
+    "1.Q.3.why": {
+      "en": "The scanner can use a simple rule to check the number. Face unlock compares features in a face.",
+      "ur": "اسکینر نمبر جانچنے کے لیے سادہ اصول استعمال کر سکتا ہے۔ چہرے سے فون کھولنے میں چہرے کی خصوصیات ملائی جاتی ہیں۔"
+    },
+    "1.Q.3.a": {
+      "en": "Both tools predict the next word",
+      "ur": "دونوں اگلے لفظ کا اندازہ لگاتے ہیں"
+    },
+    "1.Q.3.b": {
+      "en": "Both tools check traffic",
+      "ur": "دونوں ٹریفک جانچتے ہیں"
+    },
+    "1.Q.3.c": {
+      "en": "The card check looks up an exact number. Face unlock compares faces.",
+      "ur": "کارڈ کی جانچ میں نمبر ڈھونڈا جاتا ہے۔ چہرے سے فون کھولنے میں چہرے ملائے جاتے ہیں۔"
+    },
+    "1.Q.3.d": {
+      "en": "The card check reads a face",
+      "ur": "کارڈ کی جانچ چہرہ پڑھتی ہے"
+    },
+    "1.Q.4.stem": {
+      "en": "A maps app suggests a faster road. Which information could help it make that guess?",
+      "ur": "نقشے کی ایپ تیز راستہ تجویز کرتی ہے۔ اندازہ لگانے میں کون سی معلومات مدد دے سکتی ہیں؟"
+    },
+    "1.Q.4.why": {
+      "en": "Recent traffic speeds help the app estimate how long a route might take.",
+      "ur": "ٹریفک کی حالیہ رفتار سے ایپ اندازہ لگاتی ہے کہ راستے میں کتنا وقت لگ سکتا ہے۔"
+    },
+    "1.Q.4.a": {
+      "en": "The color of the driver's phone",
+      "ur": "ڈرائیور کے فون کا رنگ"
+    },
+    "1.Q.4.b": {
+      "en": "The letters in the driver's name",
+      "ur": "ڈرائیور کے نام کے حروف"
+    },
+    "1.Q.4.c": {
+      "en": "The number of videos in the app",
+      "ur": "ایپ میں ویڈیوز کی تعداد"
+    },
+    "1.Q.4.d": {
+      "en": "How fast cars have been moving on the roads",
+      "ur": "سڑکوں پر گاڑیاں کتنی تیزی سے چل رہی تھیں"
+    },
+    "1.Q.5.stem": {
+      "en": "What does a face-unlock camera receive?",
+      "ur": "چہرے سے فون کھولنے کے لیے کیمرے کو کیا ملتا ہے؟"
+    },
+    "1.Q.5.why": {
+      "en": "The camera supplies an image of the face for the phone to check.",
+      "ur": "کیمرہ چہرے کی تصویر دیتا ہے تاکہ فون اسے جانچ سکے۔"
+    },
+    "1.Q.5.a": {
+      "en": "A view of the face in front of it",
+      "ur": "سامنے موجود چہرے کی تصویر"
+    },
+    "1.Q.5.b": {
+      "en": "A library list",
+      "ur": "لائبریری کی فہرست"
+    },
+    "1.Q.5.c": {
+      "en": "The school timetable",
+      "ur": "اسکول کا ٹائم ٹیبل"
+    },
+    "1.Q.5.d": {
+      "en": "The phone battery number",
+      "ur": "فون کی بیٹری کا نمبر"
+    },
+    "1.Q.6.stem": {
+      "en": "Why did the demo phone stay locked for the visitor?",
+      "ur": "ڈیمو فون دوسرے چہرے کے لیے بند کیوں رہا؟"
+    },
+    "1.Q.6.why": {
+      "en": "The result comes from comparing the face in front of the camera with the saved face.",
+      "ur": "نتیجہ سامنے والے اور محفوظ چہرے کے موازنے سے آتا ہے۔"
+    },
+    "1.Q.6.a": {
+      "en": "The visitor arrived later",
+      "ur": "دوسرا شخص دیر سے آیا"
+    },
+    "1.Q.6.b": {
+      "en": "The faces looked too different to the demo",
+      "ur": "ڈیمو کو دونوں چہرے کافی مختلف لگے"
+    },
+    "1.Q.6.c": {
+      "en": "The classroom was quiet",
+      "ur": "کلاس میں خاموشی تھی"
+    },
+    "1.Q.6.d": {
+      "en": "The phone was blue",
+      "ur": "فون نیلا تھا"
+    },
+    "1.Q.7.stem": {
+      "en": "Why might a video app suggest another football clip after you watch several?",
+      "ur": "کئی فٹ بال ویڈیوز دیکھنے کے بعد ایپ ایک اور ویڈیو کیوں تجویز کر سکتی ہے؟"
+    },
+    "1.Q.7.why": {
+      "en": "Recommendations can use what you watched before to suggest something similar.",
+      "ur": "ایپ پہلے دیکھی ہوئی ویڈیوز سے ملتی جلتی ویڈیو تجویز کر سکتی ہے۔"
+    },
+    "1.Q.7.a": {
+      "en": "The app hears the school bell",
+      "ur": "ایپ اسکول کی گھنٹی سنتی ہے"
+    },
+    "1.Q.7.b": {
+      "en": "The app checks the time on your clock",
+      "ur": "ایپ گھڑی کا وقت دیکھتی ہے"
+    },
+    "1.Q.7.c": {
+      "en": "The app uses what you watched to guess what you might enjoy",
+      "ur": "ایپ دیکھی ہوئی ویڈیوز سے آپ کی پسند کا اندازہ لگاتی ہے"
+    },
+    "1.Q.7.d": {
+      "en": "The app looks at the order of desks",
+      "ur": "ایپ میزوں کی ترتیب دیکھتی ہے"
+    },
+    "1.Q.8.stem": {
+      "en": "Your keyboard suggests “tomorrow” after “See you.” What has it done?",
+      "ur": "کی بورڈ پھر ملتے ہیں کے بعد کل تجویز کرتا ہے۔ اس نے کیا کیا؟"
+    },
+    "1.Q.8.why": {
+      "en": "The keyboard predicts a word that often follows what you typed. You can accept it or type a different word.",
+      "ur": "کی بورڈ آپ کے لکھے ہوئے الفاظ سے اگلے لفظ کا اندازہ لگاتا ہے۔ آپ اسے قبول کر سکتے ہیں یا دوسرا لفظ لکھ سکتے ہیں۔"
+    },
+    "1.Q.8.a": {
+      "en": "Checked the traffic on your route",
+      "ur": "آپ کے راستے کی ٹریفک دیکھی"
+    },
+    "1.Q.8.b": {
+      "en": "Read an incoming email",
+      "ur": "آنے والی ای میل پڑھی"
+    },
+    "1.Q.8.c": {
+      "en": "Unlocked the phone",
+      "ur": "فون کھولا"
+    },
+    "1.Q.8.d": {
+      "en": "Guessed a likely next word",
+      "ur": "ممکنہ اگلے لفظ کا اندازہ لگایا"
+    },
+    "1.Q.9.stem": {
+      "en": "What should you do before sharing an AI-generated recycling video?",
+      "ur": "اے آئی کی بنائی ہوئی ری سائیکلنگ ویڈیو شیئر کرنے سے پہلے کیا کریں گے؟"
+    },
+    "1.Q.9.why": {
+      "en": "Watching the draft helps you check that the video shows the intended action and gives the right message.",
+      "ur": "مسودہ دیکھنے سے معلوم ہوتا ہے کہ ویڈیو میں کام اور پیغام درست ہیں۔"
+    },
+    "1.Q.9.a": {
+      "en": "Watch it and check the action and the message",
+      "ur": "ویڈیو دیکھیں اور کام اور پیغام جانچیں"
+    },
+    "1.Q.9.b": {
+      "en": "Share it as soon as it is ready",
+      "ur": "تیار ہوتے ہی شیئر کریں"
+    },
+    "1.Q.9.c": {
+      "en": "Check the file name only",
+      "ur": "صرف فائل کا نام دیکھیں"
+    },
+    "1.Q.9.d": {
+      "en": "Check only how fast it was made",
+      "ur": "صرف یہ دیکھیں کہ کتنی جلدی بنی"
+    },
+    "1.Q.10.stem": {
+      "en": "You cannot find an email you were expecting. What should you check?",
+      "ur": "جس ای میل کا انتظار تھا وہ نہیں مل رہی۔ آپ کیا دیکھیں گے؟"
+    },
+    "1.Q.10.why": {
+      "en": "A spam filter can flag a real message by mistake. The Spam folder lets you check its decision.",
+      "ur": "اسپیم فلٹر کسی صحیح پیغام کو بھی غلطی سے اسپیم سمجھ سکتا ہے۔ فولڈر دیکھ کر آپ اس کا فیصلہ جانچ سکتے ہیں۔"
+    },
+    "1.Q.10.a": {
+      "en": "The next word on the keyboard",
+      "ur": "کی بورڈ پر اگلا لفظ"
+    },
+    "1.Q.10.b": {
+      "en": "The Spam folder, in case the filter moved it there",
+      "ur": "اسپیم فولڈر، شاید فلٹر نے اسے وہاں بھیج دیا ہو"
+    },
+    "1.Q.10.c": {
+      "en": "The time left on a traffic light",
+      "ur": "ٹریفک لائٹ کا باقی وقت"
+    },
+    "1.Q.10.d": {
+      "en": "The phone's saved face picture",
+      "ur": "فون میں محفوظ چہرے کی تصویر"
+    },
+    "1.Q.11.stem": {
+      "en": "A phone accepts only the exact saved PIN. How does the app decide?",
+      "ur": "فون صرف بالکل وہی پِن قبول کرتا ہے جو محفوظ ہے۔ ایپ فیصلہ کیسے کرتی ہے؟"
+    },
+    "1.Q.11.why": {
+      "en": "An exact PIN check compares the entered digits with the saved digits.",
+      "ur": "پِن کی جانچ میں درج کیے ہوئے ہندسے محفوظ ہندسوں سے ملائے جاتے ہیں۔"
+    },
+    "1.Q.11.a": {
+      "en": "It guesses your next word",
+      "ur": "یہ اگلے لفظ کا اندازہ لگاتی ہے"
+    },
+    "1.Q.11.b": {
+      "en": "It looks at traffic pictures",
+      "ur": "یہ ٹریفک کی تصویریں دیکھتی ہے"
+    },
+    "1.Q.11.c": {
+      "en": "It compares the digits using a fixed rule",
+      "ur": "یہ مقررہ اصول سے ہندسے ملاتی ہے"
+    },
+    "1.Q.11.d": {
+      "en": "It learns from videos you watch",
+      "ur": "یہ آپ کی دیکھی ہوئی ویڈیوز سے سیکھتی ہے"
+    },
+    "1.Q.12.stem": {
+      "en": "More cars arrive on one road. What does the fixed timer do?",
+      "ur": "ایک سڑک پر زیادہ گاڑیاں آتی ہیں۔ مقررہ ٹائمر کیا کرتا ہے؟"
+    },
+    "1.Q.12.why": {
+      "en": "A fixed timer follows its written schedule even when the queue changes.",
+      "ur": "قطار بدلنے پر بھی ٹائمر لکھے ہوئے اوقات پر چلتا ہے۔"
+    },
+    "1.Q.12.a": {
+      "en": "Waits until it sees an empty road",
+      "ur": "خالی سڑک نظر آنے کا انتظار کرتا ہے"
+    },
+    "1.Q.12.b": {
+      "en": "Learns a new schedule from every car",
+      "ur": "ہر گاڑی سے نیا وقت سیکھتا ہے"
+    },
+    "1.Q.12.c": {
+      "en": "Shows green to both roads together",
+      "ur": "دونوں سڑکوں کو ایک ساتھ سبز بتی دیتا ہے"
+    },
+    "1.Q.12.d": {
+      "en": "Keeps the same schedule for both roads",
+      "ur": "دونوں سڑکوں کے لیے وہی اوقات رکھتا ہے"
+    },
+    "1.Q.13.stem": {
+      "en": "What does the traffic model use to guess whether a road is busy?",
+      "ur": "ٹریفک کا ماڈل کس چیز سے اندازہ لگاتا ہے کہ سڑک پر رش ہے؟"
+    },
+    "1.Q.13.why": {
+      "en": "It compares the new camera picture with patterns from its quiet and busy examples.",
+      "ur": "یہ نئی تصویر کو کم اور زیادہ ٹریفک کی مثالوں کے نمونوں سے ملاتا ہے۔"
+    },
+    "1.Q.13.a": {
+      "en": "A camera picture and patterns learned from examples",
+      "ur": "کیمرے کی تصویر اور مثالوں سے سیکھے ہوئے نمونے"
+    },
+    "1.Q.13.b": {
+      "en": "Only the number of seconds on a timer",
+      "ur": "صرف ٹائمر کے سیکنڈ"
+    },
+    "1.Q.13.c": {
+      "en": "The name of the school",
+      "ur": "اسکول کا نام"
+    },
+    "1.Q.13.d": {
+      "en": "The color of the traffic light only",
+      "ur": "صرف ٹریفک لائٹ کا رنگ"
+    },
+    "1.Q.14.stem": {
+      "en": "A training picture shows many cars. Which label would help teach the model?",
+      "ur": "سیکھنے کی تصویر میں بہت سی گاڑیاں ہیں۔ کون سا لیبل ماڈل کو سیکھنے میں مدد دے گا؟"
+    },
+    "1.Q.14.why": {
+      "en": "The label describes what the training picture actually shows.",
+      "ur": "لیبل کو بتانا چاہیے کہ مثال کی تصویر میں اصل میں کیا ہے۔"
+    },
+    "1.Q.14.a": {
+      "en": "Quiet road",
+      "ur": "کم ٹریفک والی سڑک"
+    },
+    "1.Q.14.b": {
+      "en": "Busy road",
+      "ur": "زیادہ ٹریفک والی سڑک"
+    },
+    "1.Q.14.c": {
+      "en": "No camera",
+      "ur": "کیمرہ موجود نہیں"
+    },
+    "1.Q.14.d": {
+      "en": "Empty school",
+      "ur": "اسکول خالی ہے"
+    },
+    "1.Q.15.stem": {
+      "en": "What can happen if busy pictures are marked quiet in the examples?",
+      "ur": "اگر زیادہ ٹریفک والی مثالوں کو کم ٹریفک لکھ دیں تو کیا ہو سکتا ہے؟"
+    },
+    "1.Q.15.why": {
+      "en": "Wrong labels can teach the model to guess quiet when the road is busy.",
+      "ur": "غلط لیبل کی وجہ سے ماڈل زیادہ ٹریفک کو کم سمجھ سکتا ہے۔"
+    },
+    "1.Q.15.a": {
+      "en": "The camera will repair the labels automatically",
+      "ur": "کیمرہ خود لیبل درست کر دے گا"
+    },
+    "1.Q.15.b": {
+      "en": "The fixed timer will learn a new rule",
+      "ur": "ٹائمر نیا اصول سیکھ لے گا"
+    },
+    "1.Q.15.c": {
+      "en": "The model can learn the wrong pattern",
+      "ur": "ماڈل غلط نمونہ سیکھ سکتا ہے"
+    },
+    "1.Q.15.d": {
+      "en": "All the answers will become correct",
+      "ur": "تمام جواب درست ہو جائیں گے"
+    },
+    "1.Q.16.stem": {
+      "en": "Which safety rule still matters when the model guesses the road is busy?",
+      "ur": "جب ماڈل رش کا اندازہ لگائے، تب بھی کون سا حفاظتی اصول ضروری ہے؟"
+    },
+    "1.Q.16.why": {
+      "en": "The model gives an estimate; a separate rule keeps the directions from going green together.",
+      "ur": "ماڈل اندازہ دیتا ہے اور الگ اصول دونوں سمتوں کو ایک ساتھ سبز ہونے سے روکتا ہے۔"
+    },
+    "1.Q.16.a": {
+      "en": "The camera must choose the road color",
+      "ur": "کیمرہ سڑک کا رنگ منتخب کرے"
+    },
+    "1.Q.16.b": {
+      "en": "Every busy prediction turns both lights green",
+      "ur": "رش کا اندازہ دونوں لائٹیں سبز کر دے"
+    },
+    "1.Q.16.c": {
+      "en": "The model should ignore the other road",
+      "ur": "ماڈل دوسری سڑک کو نظر انداز کرے"
+    },
+    "1.Q.16.d": {
+      "en": "Only one direction may have green at a time",
+      "ur": "ایک وقت میں صرف ایک سمت کو سبز بتی ملے"
+    },
+    "1.Q.17.stem": {
+      "en": "Something blocks the traffic camera. Why should a person check the result?",
+      "ur": "ٹریفک کیمرے کے سامنے رکاوٹ ہے۔ کسی شخص کو نتیجہ کیوں جانچنا چاہیے؟"
+    },
+    "1.Q.17.why": {
+      "en": "A model can only use the information it receives.",
+      "ur": "ماڈل وہی معلومات استعمال کر سکتا ہے جو اسے ملتی ہیں۔"
+    },
+    "1.Q.17.a": {
+      "en": "The camera may miss cars and give the model incomplete evidence",
+      "ur": "کیمرہ کچھ گاڑیاں نہ دیکھ سکے اور ماڈل کو نامکمل معلومات ملیں"
+    },
+    "1.Q.17.b": {
+      "en": "A blocked camera always counts more accurately",
+      "ur": "بند کیمرہ ہمیشہ زیادہ درست گنتا ہے"
+    },
+    "1.Q.17.c": {
+      "en": "The timer now knows how many cars are waiting",
+      "ur": "ٹائمر کو اب انتظار کرتی گاڑیوں کی تعداد پتا ہے"
+    },
+    "1.Q.17.d": {
+      "en": "A camera guess is always the same as a real count",
+      "ur": "کیمرے کا اندازہ ہمیشہ اصل گنتی کے برابر ہے"
+    },
+    "1.Q.18.stem": {
+      "en": "What should you compare to see which traffic light left fewer cars waiting?",
+      "ur": "یہ جاننے کے لیے کیا ملائیں گے کہ کس لائٹ کے ساتھ کم گاڑیاں انتظار میں رہیں؟"
+    },
+    "1.Q.18.why": {
+      "en": "Comparing both under the same conditions makes the counts useful.",
+      "ur": "ایک جیسی صورت میں دونوں کی گنتی ملانے سے موازنہ مفید ہوتا ہے۔"
+    },
+    "1.Q.18.a": {
+      "en": "The color of the cars in both scenes",
+      "ur": "دونوں مناظر میں گاڑیوں کے رنگ"
+    },
+    "1.Q.18.b": {
+      "en": "The waiting counts after the same arrivals and time",
+      "ur": "برابر آنے والی گاڑیوں اور برابر وقت کے بعد انتظار کی گنتی"
+    },
+    "1.Q.18.c": {
+      "en": "The titles shown above the roads",
+      "ur": "سڑکوں کے اوپر لکھے ہوئے عنوان"
+    },
+    "1.Q.18.d": {
+      "en": "The sound level of the two recordings",
+      "ur": "دونوں ریکارڈنگ کی آواز کی سطح"
+    },
+    "1.Q.19.stem": {
+      "en": "Which example uses a pattern learned from earlier examples?",
+      "ur": "کون سی مثال پرانی مثالوں سے سیکھا ہوا نمونہ استعمال کرتی ہے؟"
+    },
+    "1.Q.19.why": {
+      "en": "Word suggestions can use patterns learned from example text.",
+      "ur": "لفظ کی تجویز کے لیے متن کی مثالوں سے سیکھے ہوئے نمونے استعمال ہو سکتے ہیں۔"
+    },
+    "1.Q.19.a": {
+      "en": "A calculator follows the rules for adding",
+      "ur": "کیلکولیٹر جمع کے اصول استعمال کرتا ہے"
+    },
+    "1.Q.19.b": {
+      "en": "A timer counts twelve seconds exactly",
+      "ur": "ٹائمر پورے بارہ سیکنڈ گنتا ہے"
+    },
+    "1.Q.19.c": {
+      "en": "A keyboard suggests what word may come next",
+      "ur": "کی بورڈ ممکنہ اگلا لفظ تجویز کرتا ہے"
+    },
+    "1.Q.19.d": {
+      "en": "A scanner looks up the exact card number",
+      "ur": "اسکینر کارڈ کا بالکل وہی نمبر تلاش کرتا ہے"
+    },
+    "1.Q.20.stem": {
+      "en": "Do fast answers alone tell you whether an app uses AI?",
+      "ur": "کیا صرف تیز جواب سے پتا چلتا ہے کہ ایپ اے آئی استعمال کرتی ہے؟"
+    },
+    "1.Q.20.why": {
+      "en": "Both kinds of programs can work quickly. The important difference is how the answer is produced.",
+      "ur": "دونوں طرح کے پروگرام جلد کام کر سکتے ہیں۔ فرق جواب بنانے کے طریقے میں ہے۔"
+    },
+    "1.Q.20.a": {
+      "en": "Yes. Any fast program must have learned",
+      "ur": "ہاں۔ ہر تیز پروگرام نے ضرور سیکھا ہوگا"
+    },
+    "1.Q.20.b": {
+      "en": "Yes, if it makes a sound when it answers",
+      "ur": "ہاں اگر جواب کے وقت آواز نکالے"
+    },
+    "1.Q.20.c": {
+      "en": "No, because AI can never answer quickly",
+      "ur": "نہیں کیونکہ اے آئی کبھی جلد جواب نہیں دیتی"
+    },
+    "1.Q.20.d": {
+      "en": "No. Look at how the app makes its decision",
+      "ur": "نہیں۔ دیکھیں ایپ اپنا فیصلہ کیسے کرتی ہے"
+    },
+    "quiz.urdu": {
+      "en": "Urdu",
+      "ur": "اردو"
+    }
+  }
+}

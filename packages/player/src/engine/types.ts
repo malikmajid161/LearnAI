@@ -1,3 +1,4 @@
+// Types implementation. Owner: Majid.
 export type Language = "en" | "ur";
 export type Speed = 0.5 | 1 | 1.5 | 2;
 export type Phase = "pending" | "entering" | "playing" | "waiting" | "done";
