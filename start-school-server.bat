@@ -4,7 +4,10 @@ rem Starts the LearnAI school server on this laptop so other laptops on the same
 cd /d "%~dp0services\access"
 where python >nul 2>&1
 if errorlevel 1 (
-  echo Python is not installed. Install Python 3.10 or newer from python.org and tick "Add python.exe to PATH".
+  echo Python is needed once. Installing it now, please wait and say Yes if Windows asks.
+  winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
+  echo.
+  echo When the installation has finished, close this window and double-click start-school-server again.
   pause
   exit /b 1
 )
@@ -15,9 +18,9 @@ if errorlevel 1 (
   exit /b 1
 )
 if not exist "data\learnai.sqlite3" (
-  echo First run: creating the school. The teacher code and PIN are shown only once, so write them down.
-  set /p SCHOOL=School name: 
-  set /p TEACHER=Teacher name: 
+  echo First time setup. After this you will see your TEACHER CODE and PIN. They appear only once: write them on paper or take a photo.
+  set /p SCHOOL=Type your school name and press Enter: 
+  set /p TEACHER=Type your name and press Enter: 
   python -m app.admin add-school "%SCHOOL%" "%TEACHER%"
   echo.
   pause
@@ -33,7 +36,10 @@ if not exist "%~dp0app\dist\index.html" (
   echo The LearnAI app has not been built yet. Building it now, this takes a minute.
   where npm >nul 2>&1
   if errorlevel 1 (
-    echo Node.js is not installed, so the app cannot be built. Install Node.js 20 or newer from nodejs.org, then run this file again.
+    echo Node.js is needed once. Installing it now, please wait and say Yes if Windows asks.
+    winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
+    echo.
+    echo When the installation has finished, close this window and double-click start-school-server again.
     pause
     exit /b 1
   )
