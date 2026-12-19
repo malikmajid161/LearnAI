@@ -145,7 +145,6 @@ export function App() {
         }}
         onBack={() => navigate("chapter")}
         onLesson={() => navigate("lesson")}
-        initialLang={lang}
         onOutcomes={(events) =>
           window.dispatchEvent(
             new CustomEvent("learnai:quiz-outcomes", { detail: events }),
