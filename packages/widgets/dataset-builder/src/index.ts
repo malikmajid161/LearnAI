@@ -17,10 +17,13 @@ export const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"];
 export const MAX_FILE_BYTES = 8_000_000;
 export const MAX_IMAGES = 600;
 export const MIN_PER_CATEGORY = 10;
+/** Fewer than this and the data cannot be split into train, validation and test at all. */
+export const MIN_TO_SPLIT = 5;
 export const MAX_NAME = 40;
 
 export type Problem =
   | { code: "few-categories" }
+  | { code: "too-small"; category: string; have: number }
   | { code: "too-few-images"; category: string; have: number }
   | { code: "imbalanced"; largest: string; smallest: string }
   | { code: "not-split" }
@@ -45,14 +48,15 @@ export function counts(dataset: Dataset): Record<string, number> {
   return result;
 }
 
-/** FR-DSB-005: what must be fixed before training. Imbalance is a warning; the rest block. */
+/** FR-DSB-005: what to tell the student. Too few examples and imbalance warn; the rest block. */
 export function problems(dataset: Dataset): Problem[] {
   const found: Problem[] = [];
   const have = counts(dataset);
   const names = dataset.categories;
   if (names.length < 2) found.push({ code: "few-categories" });
   for (const category of names) {
-    if (have[category] < MIN_PER_CATEGORY) found.push({ code: "too-few-images", category, have: have[category] });
+    if (have[category] < MIN_TO_SPLIT) found.push({ code: "too-small", category, have: have[category] });
+    else if (have[category] < MIN_PER_CATEGORY) found.push({ code: "too-few-images", category, have: have[category] });
   }
   if (dataset.images.length > MAX_IMAGES) found.push({ code: "too-many" });
   const sizes = names.map((name) => have[name]).filter((n) => n > 0);
@@ -67,7 +71,8 @@ export function problems(dataset: Dataset): Problem[] {
   return found;
 }
 
-export const blocking = (found: Problem[]) => found.filter((p) => p.code !== "imbalanced");
+/** Warnings never stop training (FR-DSB-005 only asks to notify); the rest do. */
+export const blocking = (found: Problem[]) => found.filter((p) => p.code !== "imbalanced" && p.code !== "too-few-images");
 
 function seeded(seed: number) {
   let state = seed >>> 0 || 1;
@@ -116,3 +121,5 @@ export function edited(dataset: Dataset, change: Partial<Pick<Dataset, "categori
 export function newDataset(name: string, id: string): Dataset {
   return { id, name, categories: [], images: [], version: 1, updated: Date.now() };
 }
+
+export * from "./ml";
