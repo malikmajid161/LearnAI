@@ -1,3 +1,4 @@
+import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Student and teacher sign-in used when the app is connected to a school server. Owner: Majid.
 import { useEffect, useState } from "react";
 import { checkClassCode, checkLoginCode, checkPassword, checkServerAddress, checkStudentId } from "@learnai/progress/validate";
@@ -75,8 +76,17 @@ export function SchoolSignIn({
       : t("That did not work. Check what you typed.", "یہ نہیں ہو سکا۔ جو لکھا ہے اسے دیکھیں۔"));
   };
 
+  const [lockDeadline, setLockDeadline] = useState(0);
+  const [lockRemaining, setLockRemaining] = useState(0);
+  useEffect(() => {
+    const tick = () => setLockRemaining(Math.max(0, Math.ceil((lockDeadline - Date.now()) / 1000)));
+    tick();
+    const interval = window.setInterval(tick, 250);
+    return () => window.clearInterval(interval);
+  }, [lockDeadline]);
+  useEffect(() => { setLockDeadline(0); setLockRemaining(0); }, [mode, classCode, studentId, code]);
   async function submit() {
-    if (busy) return;
+    if (busy || lockDeadline > Date.now()) return;
     setError("");
     setNotice("");
     let problem = "";
@@ -115,7 +125,12 @@ export function SchoolSignIn({
         } else onEnter(result.session);
       }
     } catch (e) {
-      setError(reason(e));
+      if (e instanceof ServerError && e.status === 429) {
+        const seconds = e.retryAfter || 30;
+        setLockDeadline(Date.now() + seconds * 1000);
+        setLockRemaining(seconds);
+        setError("");
+      } else setError(reason(e));
     }
     setBusy(false);
   }
@@ -127,9 +142,10 @@ export function SchoolSignIn({
     change: ["Choose a new password", "نیا پاس ورڈ چنیں"],
   };
   const field = (label: string, value: string, set: (v: string) => void, extra: Record<string, unknown> = {}) => (
-    <label>
+    <label className={extra.maxLength === 64 ? "access-secret-field" : undefined}>
       {label}
       <input required value={value} dir="ltr" autoComplete="off" onChange={(e) => set(e.target.value)} {...extra} />
+      {extra.maxLength === 64 && <PasswordVisibilityButton visible={showPassword} onChange={setShowPassword}/>}
     </label>
   );
   return (
@@ -150,15 +166,14 @@ export function SchoolSignIn({
           field(t("Type the password again", "پاس ورڈ دوبارہ لکھیں"), again, setAgain, {
             type: showPassword ? "text" : "password", maxLength: 64, placeholder: "••••••",
           })}
-        <button type="button" className="access-server-link access-pin-toggle" aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>
-          {showPassword ? t("Hide password", "پاس ورڈ چھپائیں") : t("Show password", "پاس ورڈ دیکھیں")}
-        </button>
+
         {mode === "register" && (
           <p className="access-hint">{t("Use at least 6 letters or numbers. Remember it: your teacher can reset it if you forget.", "کم از کم ۶ حروف یا نمبر رکھیں۔ بھول جائیں تو استاد نیا پاس ورڈ دے سکتا ہے۔")}</p>
         )}
         {notice && <p className="access-hint" role="status">{notice}</p>}
+        {lockRemaining > 0 && <p className="access-error" role="status">{t(`Try again in ${lockRemaining} seconds.`, `${lockRemaining} سیکنڈ بعد دوبارہ کوشش کریں۔`)}</p>}
         {error && <p className="access-error" role="alert">{error}</p>}
-        <button className="access-primary" type="submit" disabled={busy}>
+        <button className="access-primary" type="submit" disabled={busy || lockRemaining > 0}>
           {busy
             ? t("Please wait…", "انتظار کریں…")
             : mode === "register" ? t("Join class", "کلاس میں شامل ہوں")

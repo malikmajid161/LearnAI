@@ -326,3 +326,23 @@ def test_passwords_of_registered_students_are_hashed(client):
     with store.connect() as db:
         stored = "|".join(str(v) for r in db.execute("SELECT * FROM users") for v in r)
     assert "secret1" not in stored
+
+
+def test_lockout_remaining_seconds_and_exact_expiry(client, monkeypatch):
+    import app.main as main
+    _, group, _ = classroom(client)
+    code = group["registrationCode"]
+    join(client, code)
+    clock = [2000000000.0]
+    monkeypatch.setattr(main.time, "time", lambda: clock[0])
+    for _ in range(5):
+        assert student_login(client, code, password="wrong-pw").status_code == 401
+    assert student_login(client, code).headers["retry-after"] == "30"
+    clock[0] += 29.2
+    assert student_login(client, code).headers["retry-after"] == "1"
+    clock[0] += .8
+    assert student_login(client, code).status_code == 200
+    # A success resets consecutive failures.
+    for _ in range(4):
+        assert student_login(client, code, password="wrong-pw").status_code == 401
+    assert student_login(client, code).status_code == 200
