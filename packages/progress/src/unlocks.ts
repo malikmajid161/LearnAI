@@ -38,7 +38,7 @@ export function recordChapterPass(
 export function passedChaptersIn(events: unknown): number[] {
   if (!Array.isArray(events)) return [];
   return events.flatMap((event) =>
-    event?.type === "chapter_passed" && Number.isInteger(event.data?.chapter)
+    event?.type === "chapter_passed" && event.data?.scope !== "lesson" && event.data?.scope !== "practice" && Number.isInteger(event.data?.chapter)
       ? [event.data.chapter as number]
       : [],
   );
