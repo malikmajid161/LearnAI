@@ -33,13 +33,16 @@ const readPin = (): { salt: string; hash: string } | null => {
   }
 };
 export const hasTeacherPin = () => readPin() !== null;
-export async function setTeacherPin(pin: string) {
+export async function setTeacherPin(
+  pin: string,
+  { onlyIfUnset = false }: { onlyIfUnset?: boolean } = {},
+) {
   const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
-  localStorage.setItem(
-    pinKey,
-    JSON.stringify({ salt, hash: await digest(salt, pin) }),
-  );
+  const hash = await digest(salt, pin);
+  if (onlyIfUnset && hasTeacherPin()) return false;
+  localStorage.setItem(pinKey, JSON.stringify({ salt, hash }));
   localStorage.removeItem(lockKey);
+  return true;
 }
 /** Seconds the teacher must wait after too many wrong PINs, or 0. */
 export function lockedSeconds() {

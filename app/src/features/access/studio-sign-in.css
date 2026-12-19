@@ -8,6 +8,8 @@
 .studio-sign-in .access-card > p { color: var(--learn-muted); margin: 8px 0 16px; font-size: .9rem; }
 .studio-sign-in .access-roles { margin-bottom: 18px; }
 .studio-sign-in .access-card form { gap: 12px; }
+.studio-sign-in .access-card form[hidden] { display: none; }
+.studio-sign-in .access-teacher-modes { margin-block-end: 12px; }
 .studio-sign-in .access-card label { gap: 5px; font-size: .85rem; color: var(--learn-ink); }
 .studio-sign-in .access-card label small { color: var(--learn-muted); font-weight: 400; }
 #root .studio-sign-in .access-roles button { box-shadow: none; border-radius: 9px; }

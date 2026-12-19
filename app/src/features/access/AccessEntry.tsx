@@ -31,6 +31,29 @@ const entryPlaceholders = {
   classCode: { en: "Enter unique code", ur: "منفرد کوڈ درج کریں" },
 };
 
+const teacherModes = ["create", "signIn"] as const;
+type TeacherMode = (typeof teacherModes)[number];
+
+const teacherAccessText = {
+  create: { en: "Create PIN", ur: "PIN بنائیں" },
+  signIn: { en: "Sign in", ur: "سائن اِن کریں" },
+  group: { en: "Teacher access options", ur: "استاد کی رسائی کے اختیارات" },
+  heading: { en: "Teacher access", ur: "استاد کا ورک اسپیس کھولیں" },
+  createAndContinue: { en: "Create PIN and continue", ur: "PIN بنا کر آگے بڑھیں" },
+  alreadySet: {
+    en: "A teacher PIN is already set on this device. Choose Sign in.",
+    ur: "اس ڈیوائس پر استاد کا PIN پہلے سے موجود ہے۔ سائن اِن کریں۔",
+  },
+  needsSetup: {
+    en: "Create a teacher PIN on this device first.",
+    ur: "پہلے اس ڈیوائس پر استاد کا PIN بنائیں۔",
+  },
+  error: {
+    en: "Could not open the teacher workspace. Please try again.",
+    ur: "استاد کا ورک اسپیس نہیں کھل سکا۔ دوبارہ کوشش کریں۔",
+  },
+};
+
 /** Access Entry at this module boundary. */
 export function AccessEntry({
   onEnter,
@@ -48,6 +71,10 @@ export function AccessEntry({
     [error, setError] = useState(""),
     [pin, setPin] = useState(""),
     [pin2, setPin2] = useState("");
+  const [teacherMode, setTeacherMode] = useState<TeacherMode>(
+    () => (hasTeacherPin() ? "signIn" : "create"),
+  );
+  const [teacherBusy, setTeacherBusy] = useState(false);
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
   const [server, setServer] = useState(readServer);
   // Opened from the school server's own web address: connect to it without asking.
@@ -65,7 +92,26 @@ export function AccessEntry({
       .catch(() => {});
   }, [server]);
   const group = readClass();
+  const creatingPin = teacherMode === "create";
+  const teacherPinExists = hasTeacherPin();
+  const teacherModeReady = creatingPin ? !teacherPinExists : teacherPinExists;
+  const teacherModeHint = teacherAccessText[
+    creatingPin ? "alreadySet" : "needsSetup"
+  ][language];
+
+  function selectTeacherMode(mode: TeacherMode) {
+    if (mode === teacherMode) return;
+    setTeacherMode(mode);
+    setPin("");
+    setPin2("");
+    setShowPin(false);
+    setShowRepeatPin(false);
+    setError("");
+  }
+
   async function enterTeacher() {
+    const pinExists = hasTeacherPin();
+    if (creatingPin ? pinExists : !pinExists) return setError(teacherModeHint);
     const fail = (en: string, urdu: string) => setError(ur ? urdu : en);
     const checked = checkPin(pin);
     if (!checked.ok)
@@ -81,13 +127,14 @@ export function AccessEntry({
             ? "PIN میں صرف ہندسے ہوتے ہیں۔"
             : "PIN میں بالکل ۶ ہندسے ہوتے ہیں۔",
       );
-    if (!hasTeacherPin()) {
+    if (creatingPin) {
       if (pin2.trim() !== pin.trim())
         return fail(
           "The two PINs do not match.",
           "دونوں PIN ایک جیسے نہیں ہیں۔",
         );
-      await setTeacherPin(checked.value);
+      const created = await setTeacherPin(checked.value, { onlyIfUnset: true });
+      if (!created) return setError(teacherAccessText.alreadySet[language]);
     } else {
       const wait = lockedSeconds();
       if (wait)
@@ -96,6 +143,8 @@ export function AccessEntry({
           `بہت زیادہ غلط PIN۔ ${wait} سیکنڈ بعد کوشش کریں۔`,
         );
       const result = await verifyTeacherPin(checked.value);
+      if (result === "unset")
+        return setError(teacherAccessText.needsSetup[language]);
       if (result === "locked")
         return fail(
           "Too many wrong PINs. Wait one minute, then try again.",
@@ -112,10 +161,21 @@ export function AccessEntry({
     });
   }
   async function enter() {
+    if (teacherBusy) return;
     setError("");
     setErrorField(null);
+    if (role === "teacher") {
+      setTeacherBusy(true);
+      try {
+        await enterTeacher();
+      } catch {
+        setError(teacherAccessText.error[language]);
+      } finally {
+        setTeacherBusy(false);
+      }
+      return;
+    }
     try {
-      if (role === "teacher") return await enterTeacher();
       onEnter(joinClass(id, name, code));
     } catch (e) {
       setErrorField(
@@ -160,9 +220,7 @@ export function AccessEntry({
                   ? ur
                     ? "اپنی کلاس میں شامل ہوں"
                     : "Join your class"
-                  : ur
-                    ? "استاد کا ورک اسپیس کھولیں"
-                    : "Teacher sign in"}
+                  : teacherAccessText.heading[language]}
               </h1>
               <p>
                 {role === "student"
@@ -181,7 +239,9 @@ export function AccessEntry({
                 {(["student", "teacher"] as const).map((value) => (
                   <button
                     key={value}
+                    type="button"
                     aria-pressed={role === value}
+                    disabled={teacherBusy}
                     onClick={() => {
                       setRole(value);
                       setError("");
@@ -198,7 +258,32 @@ export function AccessEntry({
                   </button>
                 ))}
               </div>
+              {role === "teacher" && (
+                <div
+                  className="access-roles access-teacher-modes"
+                  role="group"
+                  aria-label={teacherAccessText.group[language]}
+                >
+                  {teacherModes.map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={teacherMode === mode}
+                      disabled={teacherBusy}
+                      onClick={() => selectTeacherMode(mode)}
+                    >
+                      {teacherAccessText[mode][language]}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {role === "teacher" && !teacherModeReady && (
+                <p className="access-teacher-note" role="status">
+                  {teacherModeHint}
+                </p>
+              )}
               <form
+                hidden={role === "teacher" && !teacherModeReady}
                 onSubmit={(e) => {
                   e.preventDefault();
                   void enter();
@@ -261,7 +346,7 @@ export function AccessEntry({
                   <>
                     <PinInput
                       label={
-                        hasTeacherPin()
+                        !creatingPin
                           ? ur
                             ? "استاد PIN"
                             : "Teacher PIN"
@@ -277,7 +362,7 @@ export function AccessEntry({
                       visible={showPin}
                       onVisibilityChange={setShowPin}
                     />
-                    {!hasTeacherPin() && (
+                    {creatingPin && (
                       <PinInput
                         label={ur ? "PIN دوبارہ لکھیں" : "Repeat the PIN"}
                         required
@@ -290,7 +375,7 @@ export function AccessEntry({
                       />
                     )}
                     <div className="access-teacher-note">
-                      {hasTeacherPin()
+                      {!creatingPin
                         ? ur
                           ? "طلبہ استاد کے ورک اسپیس میں نہیں جا سکتے۔ PIN صرف اس کمپیوٹر پر محفوظ ہے۔"
                           : "Students cannot open the teacher workspace without the PIN. It is saved on this computer only."
@@ -309,14 +394,16 @@ export function AccessEntry({
                     {error}
                   </p>
                 )}
-                <button className="access-primary" type="submit">
-                  {ur
-                    ? role === "student"
+                <button
+                  className="access-primary"
+                  type="submit"
+                  disabled={teacherBusy}
+                >
+                  {role === "student"
+                    ? ur
                       ? "طالب علم کے طور پر جاری رکھیں"
-                      : "استاد کے طور پر جاری رکھیں"
-                    : role === "student"
-                      ? "Join class"
-                      : "Open Teacher Workspace"}
+                      : "Join class"
+                    : teacherAccessText[creatingPin ? "createAndContinue" : "signIn"][language]}
                   <span aria-hidden="true">→</span>
                 </button>
               </form>
