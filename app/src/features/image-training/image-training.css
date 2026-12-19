@@ -1,0 +1,10 @@
+.image-training progress { inline-size: 100%; block-size: 14px; }
+.image-training-table { border-collapse: collapse; inline-size: 100%; margin-block: 10px; }
+.image-training-table th, .image-training-table td { border: 1px solid var(--course-line); padding: 6px 10px; text-align: center; }
+.image-training-table td.right { background: #dff3e1; color: #14301a; font-weight: 700; }
+.image-training-table td.wrong { background: #fbdcdc; color: #4a1212; font-weight: 700; }
+.image-training-mistakes { list-style: none; padding: 0; display: grid; gap: 8px; }
+.image-training-mistakes li, .image-training-pick { display: flex; gap: 10px; align-items: center; }
+.image-training-mistakes img, .image-training-pick img { border-radius: 6px; object-fit: cover; }
+.image-training figure { margin: 10px 0; }
+.image-training figure svg { max-inline-size: 360px; }

@@ -40,12 +40,13 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   const completed = courseProgress().completed;
   const nextChapter = chapterLessons.findIndex((ids) => ids.some((id) => !completed.has(id))) + 1;
   const quizChapter = chapterFromRoute?.[1] ?? (nextChapter || 4);
-  const active = hash === "#/model-lab" ? "lab" : hash === "#/training-lab" ? "training" : hash === "#/ai-tools" ? "tools" : hash === "#/my-marks" ? "marks" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
+  const active = hash === "#/model-lab" ? "lab" : hash === "#/training-lab" || hash === "#/image-training" ? "training" : hash === "#/dataset-builder" ? "dataset" : hash === "#/ai-tools" ? "tools" : hash === "#/my-marks" ? "marks" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
     : chapterFromRoute || hash === "#dashboard-course" ? "course" : "home";
   const links = [
     { id: "home", href: "#/home", icon: "⌂", label: t("Home", "ہوم") },
     { id: "course", href: "#dashboard-course", icon: "▤", label: t("Course path", "کورس کا راستہ") },
     { id: "lab", href: "#/model-lab", icon: "◇", label: t("Tutorial", "ٹیوٹوریل") },
+    { id: "dataset", href: "#/dataset-builder", icon: "▦", label: t("Dataset Builder", "ڈیٹا سیٹ بلڈر") },
     { id: "training", href: "#/training-lab", icon: "⚙", label: t("Training Lab", "ٹریننگ لیب") },
     { id: "tools", href: "#/ai-tools", icon: "✦", label: t("AI Tools", "اے آئی ٹولز") },
     { id: "marks", href: "#/my-marks", icon: "★", label: t("My marks", "میرے نمبر") },

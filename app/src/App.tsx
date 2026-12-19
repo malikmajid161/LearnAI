@@ -13,6 +13,8 @@ import { useEffect, useState } from "react";
 import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
 import { ModelLab } from "./features/guided-learning/ModelLab";
 import { TrainingLab } from "./features/training-lab/TrainingLab";
+import { DatasetBuilder } from "./features/dataset-builder/DatasetBuilder";
+import { ImageTraining } from "./features/image-training/ImageTraining";
 import { ToolsGuide } from "./features/tools-guide/ToolsGuide";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "../../chapters/ch02_data_the_fuel_of_ai/ui/ChapterTwo";
@@ -86,6 +88,8 @@ export function App() {
   if (page === "lesson-practice") return <LessonPractice onBack={() => navigate("lesson")} onContinue={() => navigate("lesson-two")} onOutcomes={(events) => window.dispatchEvent(new CustomEvent("learnai:quiz-outcomes", { detail: events }))} />;
   if (page === "model-lab") return <ModelLab />;
   if (page === "training-lab") return <TrainingLab />;
+  if (page === "dataset-builder") return <DatasetBuilder />;
+  if (page === "image-training") return <ImageTraining />;
   if (page === "tools-guide") return <ToolsGuide />;
   if (page === "my-marks") return <MyMarks />;
   if (page === "lesson") return <UniformLessonStory lesson="1.1" />;
