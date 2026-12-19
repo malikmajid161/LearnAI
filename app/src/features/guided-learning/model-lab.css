@@ -2,6 +2,20 @@
 .model-lab section > p {
   max-width: 65ch;
 }
+.project-tour { margin-block-end: 32px; }
+.project-tour h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.project-tour-film { margin: 20px 0; }
+.project-tour-film video { display: block; inline-size: 100%; max-inline-size: 1080px; aspect-ratio: 16 / 9; background: #22243a; border-radius: 12px; }
+.project-tour-film figcaption { margin-block-start: 10px; line-height: 1.7; font-size: .9rem; }
+.project-tour-film a { display: inline-block; padding: 8px; }
+.project-tour-steps { padding-inline-start: 26px; display: grid; gap: 20px; }
+.project-tour-steps li { padding-inline-start: 8px; }
+.project-tour-steps h4 { margin: 0; font-size: 1.1rem; }
+.project-tour-steps p { margin-block: 8px; max-inline-size: 70ch; }
+.project-tour-steps a { display: inline-block; min-block-size: 44px; padding-block: 10px; }
+.project-tour-classroom { border-block: 1px solid var(--course-line); padding-block: 18px; }
+.project-tour-classroom summary { cursor: pointer; font-weight: 700; min-block-size: 44px; }
+.project-tour-classroom p { max-inline-size: 70ch; line-height: 1.8; }
 .model-lab-controls,
 .model-lab-results {
   display: grid;
