@@ -12,7 +12,7 @@ def test_desktop_setup_is_private_idempotent_and_survives_restart(tmp_path, monk
     monkeypatch.setenv("LEARNAI_DB", str(tmp_path / "learnai.sqlite3"))
     args = ["--data-dir", str(tmp_path)]
     assert run(args + ["--command", "status"]) == 0
-    assert json.loads(capsys.readouterr().out) == {"configured": False}
+    assert json.loads(capsys.readouterr().out) == {"configured": False, "teacherAccountNeeded": False, "teacherId": None}
     monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps({"school": "Test School", "teacher": "Test Teacher"})))
     assert run(args + ["--command", "setup"]) == 0
     credentials = json.loads(capsys.readouterr().out)
@@ -22,7 +22,7 @@ def test_desktop_setup_is_private_idempotent_and_survives_restart(tmp_path, monk
     assert run(args + ["--command", "setup"]) == 0
     assert json.loads(capsys.readouterr().out) == {"configured": True}
     assert run(args + ["--command", "status"]) == 0
-    assert json.loads(capsys.readouterr().out) == {"configured": True}
+    assert json.loads(capsys.readouterr().out) == {"configured": True, "teacherAccountNeeded": True, "teacherId": None}
     from app import db as store
     with store.connect() as db:
         assert db.execute("SELECT count(*) FROM schools").fetchone()[0] == 1

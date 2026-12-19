@@ -4,7 +4,11 @@ import { timeSummary } from "./learning-time";
 import { mergeProgress, type ProgressData } from "@learnai/progress/merge";
 import { chapterOneQuizKey } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
 import { progressKey } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/progress/store";
-import { courseProgress, lessonCount, resetCourseProgress } from "./course-progress";
+import {
+  courseProgress,
+  lessonCount,
+  resetCourseProgress,
+} from "./course-progress";
 import type { AccessSession } from "./preview-access";
 
 const serverKey = "learnai.school-server.v1";
@@ -38,7 +42,13 @@ export class ServerError extends Error {
   }
 }
 
-async function request<T>(path: string, token?: string, method = "GET", body?: unknown, server = readServer()): Promise<T> {
+async function request<T>(
+  path: string,
+  token?: string,
+  method = "GET",
+  body?: unknown,
+  server = readServer(),
+): Promise<T> {
   let response: Response;
   try {
     response = await fetch(server + path, {
@@ -56,9 +66,15 @@ async function request<T>(path: string, token?: string, method = "GET", body?: u
   if (!response.ok) {
     const reason = await response
       .json()
-      .then((v: { detail?: unknown }) => (typeof v.detail === "string" ? v.detail : ""))
+      .then((v: { detail?: unknown }) =>
+        typeof v.detail === "string" ? v.detail : "",
+      )
       .catch(() => "");
-    throw new ServerError(response.status, reason, Number(response.headers.get("Retry-After")) || 0);
+    throw new ServerError(
+      response.status,
+      reason,
+      Number(response.headers.get("Retry-After")) || 0,
+    );
   }
   return response.json() as Promise<T>;
 }
@@ -66,18 +82,36 @@ async function request<T>(path: string, token?: string, method = "GET", body?: u
 export async function connectServer(input: string) {
   const url = input.trim().replace(/\/+$/, "");
   if (!/^https?:\/\/[^\s/]+/i.test(url)) throw new ServerError(0);
-  const health = await request<{ service?: string }>("/health", undefined, "GET", undefined, url);
+  const health = await request<{ service?: string }>(
+    "/health",
+    undefined,
+    "GET",
+    undefined,
+    url,
+  );
   if (health.service !== "learnai-access") throw new ServerError(0);
   saveServer(url);
 }
 
-type LoginAnswer = { token: string; role: "teacher" | "student"; id: string; name: string; classId: string; mustChange?: boolean };
+type LoginAnswer = {
+  token: string;
+  role: "teacher" | "student";
+  id: string;
+  name: string;
+  classId: string;
+  mustChange?: boolean;
+};
 
-async function signIn(body: Record<string, string>): Promise<{ session: AccessSession; mustChange: boolean }> {
+async function signIn(
+  body: Record<string, string>,
+): Promise<{ session: AccessSession; mustChange: boolean }> {
   const server = readServer();
   const user = await request<LoginAnswer>("/login", undefined, "POST", body);
   const session: AccessSession = {
-    role: user.role, id: user.id, name: user.name, classId: user.classId,
+    role: user.role,
+    id: user.id,
+    name: user.name,
+    classId: user.classId,
     remote: { token: user.token, server },
   };
   const mustChange = Boolean(user.mustChange);
@@ -88,24 +122,87 @@ async function signIn(body: Record<string, string>): Promise<{ session: AccessSe
 
 /** Teacher login ID (or a printed slip code) with a password. */
 export const staffSignIn = (code: string, pin: string) => signIn({ code, pin });
-export const schoolLogin = (code: string, pin: string) => signIn({ code, pin }).then((r) => r.session);
+export const schoolLogin = (code: string, pin: string) =>
+  signIn({ code, pin }).then((r) => r.session);
 /** FR-ACC-003: class code, Student ID and password. */
-export const studentSignIn = (classCode: string, studentId: string, password: string) =>
-  signIn({ classCode, studentId, pin: password });
+export const studentSignIn = (
+  classCode: string,
+  studentId: string,
+  password: string,
+) => signIn({ classCode, studentId, pin: password });
+export const studentApproval = (
+  classCode: string,
+  studentId: string,
+  password: string,
+) =>
+  request<{ approvalState: "pending" | "approved" | "rejected" }>(
+    "/login",
+    undefined,
+    "POST",
+    { classCode, studentId, pin: password, awaitApproval: true },
+  );
 /** FR-ACC-002: a student joins a class. The student signs in afterwards. */
-export const registerStudent = (classCode: string, studentId: string, password: string) =>
-  request<{ ok: true }>("/register", undefined, "POST", { classCode, studentId, password });
+export const registerStudent = (
+  classCode: string,
+  studentId: string,
+  password: string,
+  teacherId = "",
+) =>
+  request<{ ok: true; approvalPending?: boolean; teacherName?: string }>(
+    "/register",
+    undefined,
+    "POST",
+    { classCode, studentId, password, teacherId },
+  );
+
+export type PublicTeacher = {
+  id: string;
+  name: string;
+  school: string;
+  server: string;
+};
+export const listPublicTeachers = (server: string) =>
+  request<Omit<PublicTeacher, "server">[]>(
+    "/public/teachers",
+    undefined,
+    "GET",
+    undefined,
+    server,
+  );
+export function selectedTeacher(): PublicTeacher | null {
+  try {
+    const teacher = JSON.parse(
+      sessionStorage.getItem("learnai.selected-teacher") || "null",
+    );
+    return teacher?.server === readServer() ? teacher : null;
+  } catch {
+    return null;
+  }
+}
 /** Choose a new password for the signed-in account (needed after a teacher reset). */
 export const changePassword = (session: AccessSession, password: string) =>
-  request<{ ok: true }>("/me/password", session.remote!.token, "POST", { password }, session.remote!.server)
-    .then(() => (session.role === "student" ? syncProgress(session) : undefined));
+  request<{ ok: true }>(
+    "/me/password",
+    session.remote!.token,
+    "POST",
+    { password },
+    session.remote!.server,
+  ).then(() =>
+    session.role === "student" ? syncProgress(session) : undefined,
+  );
 
 /** Revoke the session on the server. Offline, the token simply expires. */
 export async function schoolLogout(session: AccessSession) {
   const remote = session.remote;
   if (!remote) return;
   await syncProgress(session).catch(() => undefined);
-  await request("/logout", remote.token, "POST", undefined, remote.server).catch(() => undefined);
+  await request(
+    "/logout",
+    remote.token,
+    "POST",
+    undefined,
+    remote.server,
+  ).catch(() => undefined);
 }
 
 function storageKeys(session: AccessSession) {
@@ -115,10 +212,13 @@ function storageKeys(session: AccessSession) {
     fixed: {
       "ch1.quiz": chapterOneQuizKey(session),
       ch2: progressKey(session),
-      ...Object.fromEntries(["1.1", "1.2", "1.3"].map((lesson) => [
-        "ch1.lesson." + lesson,
-        "learnai.chapter-one.learning.v1." + JSON.stringify([...owner, lesson]),
-      ])),
+      ...Object.fromEntries(
+        ["1.1", "1.2", "1.3"].map((lesson) => [
+          "ch1.lesson." + lesson,
+          "learnai.chapter-one.learning.v1." +
+            JSON.stringify([...owner, lesson]),
+        ]),
+      ),
     } as Record<string, string>,
   };
 }
@@ -132,7 +232,8 @@ function collect(session: AccessSession): ProgressData {
   }
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key?.startsWith(dashboard)) data["dash." + key.slice(dashboard.length)] = localStorage.getItem(key)!;
+    if (key?.startsWith(dashboard))
+      data["dash." + key.slice(dashboard.length)] = localStorage.getItem(key)!;
   }
   return data;
 }
@@ -140,7 +241,9 @@ function collect(session: AccessSession): ProgressData {
 function apply(session: AccessSession, data: ProgressData) {
   const { dashboard, fixed } = storageKeys(session);
   for (const [name, value] of Object.entries(data)) {
-    const key = name.startsWith("dash.") ? dashboard + name.slice(5) : fixed[name];
+    const key = name.startsWith("dash.")
+      ? dashboard + name.slice(5)
+      : fixed[name];
     if (key) localStorage.setItem(key, value);
   }
 }
@@ -160,11 +263,21 @@ export function syncProgress(session: AccessSession): Promise<void> {
     const remote = session.remote;
     if (!remote || session.role !== "student") return;
     for (let attempt = 0; ; attempt++) {
-      const saved = await request<{ version: number; data: ProgressData }>("/me/progress", remote.token, "GET", undefined, remote.server);
+      const saved = await request<{ version: number; data: ProgressData }>(
+        "/me/progress",
+        remote.token,
+        "GET",
+        undefined,
+        remote.server,
+      );
       // A teacher cleared this student's results: every device drops its own copy once.
       const { __cleared: clearedAt, ...savedData } = saved.data;
-      const clearKey = "learnai.cleared." + JSON.stringify([session.classId, session.id]);
-      if (clearedAt && Number(clearedAt) > Number(localStorage.getItem(clearKey) ?? 0)) {
+      const clearKey =
+        "learnai.cleared." + JSON.stringify([session.classId, session.id]);
+      if (
+        clearedAt &&
+        Number(clearedAt) > Number(localStorage.getItem(clearKey) ?? 0)
+      ) {
         resetCourseProgress(session);
         localStorage.setItem(clearKey, clearedAt);
       }
@@ -172,29 +285,41 @@ export function syncProgress(session: AccessSession): Promise<void> {
       if (clearedAt) merged.__cleared = clearedAt;
       apply(session, merged);
       const snapshot = JSON.stringify(merged);
-      if (snapshot === JSON.stringify(saved.data) || (saved.version === 0 && snapshot === "{}")) {
+      if (
+        snapshot === JSON.stringify(saved.data) ||
+        (saved.version === 0 && snapshot === "{}")
+      ) {
         // Already up to date: remember that, so an idle student stops polling the server.
         lastSent.set(session.id, JSON.stringify(collect(session)));
         return;
       }
       const progress = courseProgress(session);
       try {
-        await request("/me/progress", remote.token, "PUT", {
-          version: saved.version,
-          data: merged,
-          summary: {
-            lessons: progress.completed.size,
-            lessonCount,
-            activities: progress.activities,
-            quiz: progress.latestQuiz?.score ?? null,
-            ...helpField(session),
-            ...timeSummary(session),
+        await request(
+          "/me/progress",
+          remote.token,
+          "PUT",
+          {
+            version: saved.version,
+            data: merged,
+            summary: {
+              lessons: progress.completed.size,
+              lessonCount,
+              activities: progress.activities,
+              quiz: progress.latestQuiz?.score ?? null,
+              ...helpField(session),
+              ...timeSummary(session),
+            },
           },
-        }, remote.server);
+          remote.server,
+        );
         lastSent.set(session.id, JSON.stringify(collect(session)));
         return;
       } catch (error) {
-        if (!(error instanceof ServerError && error.status === 409 && attempt < 3)) throw error;
+        if (
+          !(error instanceof ServerError && error.status === 409 && attempt < 3)
+        )
+          throw error;
       }
     }
   };
@@ -221,25 +346,109 @@ export function watchProgress(session: AccessSession, onSignedOut: () => void) {
   };
 }
 
-export type Credentials = { id: string; name: string; code: string; pin: string };
+export type Credentials = {
+  id: string;
+  name: string;
+  code: string;
+  pin: string;
+};
 export type ServerClass = {
   grade?: string;
   id: string;
   name: string;
   registrationCode: string;
   registrationOpen: boolean;
-  students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null; help?: number[]; time?: Record<string, number[]>; lastActive?: number } }[];
+  students: {
+    id: string;
+    name: string;
+    approvalState?: "pending" | "approved" | "rejected";
+    summary: null | {
+      lessons: number;
+      lessonCount: number;
+      activities: number;
+      quiz: number | null;
+      help?: number[];
+      time?: Record<string, number[]>;
+      lastActive?: number;
+    };
+  }[];
 };
 const token = (session: AccessSession) => session.remote!.token;
 export const teacherApi = {
-  registration: (s: AccessSession, classId: string, change: { open?: boolean; regenerate?: boolean }) =>
-    request<{ registrationCode: string; registrationOpen: boolean }>(`/teacher/classes/${classId}/registration`, token(s), "POST", change, s.remote!.server),
+  approve: (s: AccessSession, studentId: string, accept: boolean) =>
+    request<{ approvalState: string }>(
+      `/teacher/students/${studentId}/approval`,
+      token(s),
+      "POST",
+      { accept },
+      s.remote!.server,
+    ),
+  registration: (
+    s: AccessSession,
+    classId: string,
+    change: { open?: boolean; regenerate?: boolean },
+  ) =>
+    request<{ registrationCode: string; registrationOpen: boolean }>(
+      `/teacher/classes/${classId}/registration`,
+      token(s),
+      "POST",
+      change,
+      s.remote!.server,
+    ),
   audit: (s: AccessSession) =>
-    request<{ at: number; action: string; target: string }[]>("/teacher/audit", token(s), "GET", undefined, s.remote!.server),
-  classes: (s: AccessSession) => request<ServerClass[]>("/teacher/classes", token(s), "GET", undefined, s.remote!.server),
-  addClass: (s: AccessSession, name: string, grade = "") => request<ServerClass>("/teacher/classes", token(s), "POST", { name, grade }, s.remote!.server),
-  addStudents: (s: AccessSession, classId: string, names: string[]) => request<Credentials[]>(`/teacher/classes/${classId}/students`, token(s), "POST", { names }, s.remote!.server),
-  clearProgress: (s: AccessSession, studentId: string) => request<{ ok: true }>(`/teacher/students/${studentId}/clear-progress`, token(s), "POST", undefined, s.remote!.server),
-  removeStudent: (s: AccessSession, studentId: string) => request<{ ok: true }>(`/teacher/students/${studentId}`, token(s), "DELETE", undefined, s.remote!.server),
-  resetStudent: (s: AccessSession, studentId: string) => request<Credentials>(`/teacher/students/${studentId}/reset`, token(s), "POST", undefined, s.remote!.server),
+    request<{ at: number; action: string; target: string }[]>(
+      "/teacher/audit",
+      token(s),
+      "GET",
+      undefined,
+      s.remote!.server,
+    ),
+  classes: (s: AccessSession) =>
+    request<ServerClass[]>(
+      "/teacher/classes",
+      token(s),
+      "GET",
+      undefined,
+      s.remote!.server,
+    ),
+  addClass: (s: AccessSession, name: string, grade = "") =>
+    request<ServerClass>(
+      "/teacher/classes",
+      token(s),
+      "POST",
+      { name, grade },
+      s.remote!.server,
+    ),
+  addStudents: (s: AccessSession, classId: string, names: string[]) =>
+    request<Credentials[]>(
+      `/teacher/classes/${classId}/students`,
+      token(s),
+      "POST",
+      { names },
+      s.remote!.server,
+    ),
+  clearProgress: (s: AccessSession, studentId: string) =>
+    request<{ ok: true }>(
+      `/teacher/students/${studentId}/clear-progress`,
+      token(s),
+      "POST",
+      undefined,
+      s.remote!.server,
+    ),
+  removeStudent: (s: AccessSession, studentId: string) =>
+    request<{ ok: true }>(
+      `/teacher/students/${studentId}`,
+      token(s),
+      "DELETE",
+      undefined,
+      s.remote!.server,
+    ),
+  resetStudent: (s: AccessSession, studentId: string) =>
+    request<Credentials>(
+      `/teacher/students/${studentId}/reset`,
+      token(s),
+      "POST",
+      undefined,
+      s.remote!.server,
+    ),
 };

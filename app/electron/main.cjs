@@ -47,6 +47,7 @@ async function openWindow() {
 
 app.whenReady().then(async () => {
   ipcMain.handle("learnai:find-school-server", () => require("./find-server.cjs").findSchoolServer());
+  ipcMain.handle("learnai:find-school-servers", () => require("./find-server.cjs").findSchoolServers());
   schoolHost = require("./school-host.cjs").createSchoolHost({
     executable: app.isPackaged
       ? path.join(process.resourcesPath, "school-server", "school-server.exe")

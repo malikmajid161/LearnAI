@@ -215,6 +215,7 @@ export function AccessEntry({
             <SchoolSignIn
               onEnter={onEnter}
               initialRole={role}
+                onChooseTeacher={() => { setServer(""); setOffline(false); }}
               onDisconnect={() => { setServer(""); setOffline(true); }}
             />
           ) : (

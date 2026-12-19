@@ -83,6 +83,8 @@ def initialise() -> None:
             ("classes", "reg_open", "INTEGER NOT NULL DEFAULT 1"),
             ("users", "must_change", "INTEGER NOT NULL DEFAULT 0"),
             ("users", "student_id", "TEXT"),
+            ("users", "login_name", "TEXT"),
+            ("users", "approval_state", "TEXT NOT NULL DEFAULT 'approved'"),
         ):
             have = {r["name"] for r in db.execute(f"PRAGMA table_info({table})")}
             if column not in have:
@@ -144,6 +146,24 @@ def reissue(db, user_id: str, role: str) -> dict:
     )
     db.execute("DELETE FROM tokens WHERE user_id = ?", (user_id,))
     return {"id": user_id, "code": code, "pin": pin}
+
+
+def teacher_login_key(value: str) -> str:
+    return "teacher-id:" + value.strip().lower()
+
+
+def set_teacher_login(db, user_id: str, teacher_id: str, password: str) -> None:
+    import re
+    teacher_id = teacher_id.strip().lower()
+    if not re.fullmatch(r"[a-z][a-z0-9_]{2,29}", teacher_id) or not 6 <= len(password) <= 64:
+        raise ValueError("invalid-teacher-login")
+    salt = secrets.token_hex(16)
+    db.execute(
+        "UPDATE users SET login_name = ?, code_hash = ?, pin_salt = ?, pin_hash = ?, "
+        "failures = 0, locked_until = 0 WHERE id = ? AND role = 'teacher'",
+        (teacher_id, digest(teacher_login_key(teacher_id)), salt, hash_pin(password, salt), user_id),
+    )
+    db.execute("DELETE FROM tokens WHERE user_id = ?", (user_id,))
 
 
 def class_code() -> str:

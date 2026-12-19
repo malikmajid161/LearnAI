@@ -76,7 +76,7 @@ export function ProjectTour() {
           )}{" "}
           <a
             href={`${mediaRoot}learnai-overview.mp4`}
-            download="LearnAI-demo.mp4"
+            download="LearnAI-overview.mp4"
           >
             {t("Download video", "ویڈیو ڈاؤن لوڈ کریں")}
           </a>
@@ -101,14 +101,14 @@ export function ProjectTour() {
         </summary>
         <p>
           {t(
-            "Teacher: open the desktop app, choose Teacher and Start school server. Set up your school, create a class and share only its class code. Keep your private teacher login safe and the laptop awake.",
-            "استاد: ڈیسک ٹاپ ایپ میں استاد منتخب کرکے اسکول سرور شروع کریں۔ اسکول اور کلاس بنائیں اور صرف کلاس کوڈ دیں۔ استاد کا نجی لاگ اِن محفوظ رکھیں اور لیپ ٹاپ جاگتا رکھیں۔",
+            "Teacher: choose Teacher, create your Teacher ID and password, then start the school server. Create a class and share its class code. Accept students' join requests on your dashboard. Keep your login private and the laptop awake.",
+            "استاد: استاد منتخب کرکے اپنا استاد آئی ڈی اور پاس ورڈ بنائیں، پھر اسکول سرور شروع کریں۔ کلاس بناکر اس کا کلاس کوڈ دیں۔ ڈیش بورڈ پر طلبہ کی درخواستیں قبول کریں۔ اپنا لاگ اِن نجی رکھیں اور لیپ ٹاپ جاگتا رکھیں۔",
           )}
         </p>
         <p>
           {t(
-            "Student: open your LearnAI app on the same Wi-Fi and choose the school the app finds. Join with the class code, then sign in. Ask your teacher if no school is found. Practice checks help you learn; chapter assessments record your score and control chapter progress.",
-            "طالب علم: اسی وائی فائی پر LearnAI کھولیں اور ایپ کا تلاش کردہ اسکول منتخب کریں۔ کلاس کوڈ سے شامل ہوکر سائن اِن کریں۔ اسکول نہ ملے تو استاد سے مدد لیں۔ مشقی سوال سیکھنے کے لیے ہیں؛ باب کی جانچ کے نمبر اور کامیابی سے اگلے باب کی پیش رفت طے ہوتی ہے۔",
+            "Student: open LearnAI on the same Wi-Fi and select your teacher's name. Join with their class code, your Student ID and password, then wait for acceptance. The class opens after your teacher accepts. Practice checks help you learn; chapter assessments record scores and control chapter progress.",
+            "طالب علم: اسی وائی فائی پر LearnAI کھول کر اپنے استاد کا نام چنیں۔ ان کے کلاس کوڈ، اپنے اسٹوڈنٹ آئی ڈی اور پاس ورڈ سے درخواست بھیجیں اور منظوری کا انتظار کریں۔ استاد قبول کریں تو کلاس کھلے گی۔ مشقی سوال سیکھنے کے لیے ہیں؛ باب کی جانچ کے نمبر اور کامیابی سے آگے کی پیش رفت طے ہوتی ہے۔",
           )}
         </p>
       </details>
