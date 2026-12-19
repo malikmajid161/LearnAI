@@ -6,6 +6,8 @@
   },
   "files": [
     "main.cjs",
+    "preload.cjs",
+    "find-server.cjs",
     "updater.cjs",
     {
       "from": "../dist",
