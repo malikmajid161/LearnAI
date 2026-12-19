@@ -114,6 +114,11 @@ export function ChapterQuiz({
     setIndex(0);
     setMode("question");
   };
+  useEffect(() => {
+    const active = mode === "question" || mode === "review";
+    window.dispatchEvent(new CustomEvent("learnai:assessment-status", { detail: active }));
+    return () => { window.dispatchEvent(new CustomEvent("learnai:assessment-status", { detail: false })); };
+  }, [mode]);
   const quizFocus = useQuizFocus(mode === "question" || mode === "review", `chapter1:${attempt.number}`, () => submit(true));
   return (
     <div

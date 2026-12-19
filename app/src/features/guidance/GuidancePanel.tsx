@@ -9,7 +9,7 @@ import chapterTwoKnowledge from "../../../../chapters/ch02_data_the_fuel_of_ai/c
 const allKnowledge = [...knowledge, ...chapterTwoKnowledge];
 import "./guidance.css";
 
-export const assessmentRoute = (hash: string) => /\/quiz(?:\/|$)/.test(hash);
+export const assessmentRoute = (hash: string) => /^#\/chapter\/[1-9]\d*\/quiz(?:\/|$)/.test(hash);
 type Reply = ReturnType<typeof retrieveGuidance>;
 type Turn = {
   question: string;
@@ -55,7 +55,7 @@ export function GuidancePanel() {
   };
   const t = (id: keyof typeof strings) =>
     ur ? (labels[id] ?? strings[id].en) : strings[id].en;
-  const blocked = assessmentRoute(hash) || assessmentActive;
+  const blocked = assessmentRoute(hash) && assessmentActive;
   const chapter = Number(
     hash.match(/chapter\/(\d+)/)?.[1] ?? hash.match(/lesson\/(\d+)/)?.[1] ?? 1,
   );
