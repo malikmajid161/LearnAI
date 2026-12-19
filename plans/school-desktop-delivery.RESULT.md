@@ -14,6 +14,7 @@ Validation on Windows:
 - `npx tsc --noEmit -p app/tsconfig.json` and `npm run build` in `app/` passed. The build reports large-chunk warnings.
 - `node --test tools/check-external-links.test.mjs` passed.
 - Frozen-runtime smoke check covered first/repeated setup, concurrent start, serving the real web build, teacher login, grade persistence, two student accounts, stop/restart and saved records.
+- Packaged Electron 0.2.0 passed a real preload/IPC setup-and-start check using an isolated profile. The bundled server served the packaged web assets successfully. The portable executable was copied to the desktop delivery path, its SHA-256 matched the build, and the application opened with a responsive LearnAI window.
 - Headless Chrome at 360px: 14 English/Urdu cases covering login/visibility, lockout countdown, Chapters 1–4 and lesson practice passed without unexpected console errors, page exceptions or horizontal overflow. The deliberate lockout case generates an expected HTTP 429 console entry. Chapter 1 was submitted to verify guidance restoration. Chapter questions used English with optional Urdu wording; interface controls remained in their selected language.
 - A real server and two browser students exercised teacher setup, Class 9 creation, student registration/login, import of 20 synthetic pictures, training to a measured result, and account isolation at 360px without console errors or horizontal overflow. No student data was used.
 
