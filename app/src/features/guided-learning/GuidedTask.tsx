@@ -1,3 +1,4 @@
+import { UrduQuestionHelp } from "../assessment/UrduQuestionHelp";
 // Renders keyboard-accessible practical task inputs and their review. Owner: Majid.
 import { guideText, type Bilingual, type Language } from "./catalog";
 export type Task = {
@@ -20,6 +21,7 @@ export function GuidedTask({
   onChange,
   earned,
   reveal = true,
+  questionHelp = false,
 }: {
   task: Task;
   index: number;
@@ -30,6 +32,7 @@ export function GuidedTask({
   earned: number;
   /** False after a failed chapter attempt: marks are shown, answers are not. */
   reveal?: boolean;
+  questionHelp?: boolean;
 }) {
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
@@ -56,6 +59,7 @@ export function GuidedTask({
       <h2>
         {index + 1}. {task.stem[language]}
       </h2>
+      {questionHelp && <UrduQuestionHelp text={task.stem.ur} questionId={task.id}/>}
       {task.kind === "order" ? (
         <>
           <p>{text("arrange")}</p>

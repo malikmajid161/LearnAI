@@ -214,6 +214,7 @@ export function GuidedPractice({
         <GuidedTask
           key={task.id}
           task={task}
+          questionHelp={Boolean(chapter)}
           index={index}
           responses={responses}
           submitted={submitted}

@@ -53,7 +53,7 @@ export function ChapterTwo() {
   return (
     <div
       className={`app-shell c2-shell ${overview ? "chapter-overview c2-overview" : "ai-introduction c2-lesson-shell"}`}
-      dir={lang === "ur" && !chapterQuiz ? "rtl" : "ltr"}
+      dir={lang === "ur" ? "rtl" : "ltr"}
     >
       <CourseHeader
         chapter={2}
@@ -132,7 +132,7 @@ export function ChapterTwo() {
               <Assessment
                 key={scope}
                 scope={scope}
-                lang={chapterQuiz ? "en" : lang}
+                lang={lang}
                 onBack={() => {
                   window.location.hash = lesson
                     ? `#/lesson/${lesson.id}`

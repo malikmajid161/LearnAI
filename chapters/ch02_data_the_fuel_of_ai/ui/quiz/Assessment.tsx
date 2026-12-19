@@ -1,3 +1,4 @@
+import { UrduQuestionHelp } from "../../../../app/src/features/assessment/UrduQuestionHelp";
 import { RetakeNotice } from "../../../../app/src/features/assessment/RetakeNotice";
 import { chapterRetake } from "../../../../app/src/features/assessment/retake";
 // Assessment implementation. Owner: Majid.
@@ -25,6 +26,7 @@ export function Assessment({
   lang: Language;
   onBack: () => void;
 }) {
+  const questionLanguage = scope === "chapter" ? "en" : lang;
   const [restored] = useState(() => readDraft(scope));
   const [history, setHistory] = useState(() =>
       readProgress().attempts.filter((a) => a.scope === scope),
@@ -256,16 +258,19 @@ export function Assessment({
         </strong>
       </header>
       <progress max={selected.length} value={index + 1} />
-      <h3 className="c2-question">{current.stem[lang]}</h3>
+      <h3 className="c2-question" lang={questionLanguage} dir={questionLanguage === "en" ? "ltr" : "rtl"}>{current.stem[questionLanguage]}</h3>
+      {scope === "chapter" && <UrduQuestionHelp text={current.stem.ur} questionId={current.id}/>}
+      <div lang={questionLanguage} dir={questionLanguage === "en" ? "ltr" : "rtl"}>
       <TaskInput
         task={current}
         answer={answers[current.id]}
-        lang={lang}
+        lang={questionLanguage}
         onChange={(a) => {
           setAnswers({ ...answers, [current.id]: a });
           setError("");
         }}
       />
+      </div>
       {error && <p role="alert">{error}</p>}
       <div className="c2-toolbar">
         <button disabled={index === 0} onClick={() => setIndex(index - 1)}>
