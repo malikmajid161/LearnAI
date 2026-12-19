@@ -43,7 +43,6 @@ export const quizText = (id: string, lang: Lang) => {
 export function ChapterQuiz({
   onBack,
   onLesson,
-  initialLang = "en",
   onOutcomes,
   onResult,
   initialAttempt = 1,
@@ -53,7 +52,6 @@ export function ChapterQuiz({
 }: {
   onBack: () => void;
   onLesson: () => void;
-  initialLang?: Lang;
   onOutcomes?: (events: NonNullable<ReturnType<typeof submitAttempt>>) => void;
   onResult?: (score: ReturnType<typeof gradeAttempt>) => void;
   initialAttempt?: number;
@@ -61,7 +59,8 @@ export function ChapterQuiz({
   onSessionChange?: (session: QuizSession) => void;
   onNavigate?: (page: Page) => void;
 }) {
-  const [lang, setLang] = useState<Lang>(initialSession?.lang ?? initialLang);
+  // FR-LNG-003: chapter assessments are always presented in English.
+  const lang: Lang = "en";
   const [mode, setMode] = useState<
     "welcome" | "question" | "review" | "result"
   >(initialSession?.mode ?? "welcome");
@@ -119,7 +118,7 @@ export function ChapterQuiz({
   return (
     <div
       className="app-shell lesson-shell quiz-shell chapter-one-quiz"
-      dir={lang === "ur" ? "rtl" : "ltr"}
+      dir="ltr"
     >
       <QuizFocusNotice warnings={quizFocus.warnings} submitted={mode === "result"}/>
       <header className="course-header">
@@ -136,22 +135,6 @@ export function ChapterQuiz({
         <button className="quiz-back" onClick={() => leave(onBack)}>
           ← {t("back")}
         </button>
-        <div
-          className="language-switch"
-          role="group"
-          aria-label={t("english") + " / " + t("urdu")}
-        >
-          {(["en", "ur"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={lang === value}
-              onClick={() => setLang(value)}
-            >
-              {t(value === "en" ? "english" : "urdu")}
-            </button>
-          ))}
-        </div>
         <HeaderAccount />
       </header>
       <ChapterNavigation
