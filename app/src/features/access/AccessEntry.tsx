@@ -50,8 +50,9 @@ export function AccessEntry({
     [pw2, setPw2] = useState(""),
     [notice, setNotice] = useState("");
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
-  const [server, setServer] = useState(readServer);
+  const [server, setServer] = useState(() => window.learnaiDesktop?.findSchoolServer ? "" : readServer());
   const [hostOpen, setHostOpen] = useState(false);
+  const [offline, setOffline] = useState(false);
   const canHost = Boolean(window.learnaiDesktop?.schoolHost);
   // Opened from the school server's own web address: connect to it without asking.
   useEffect(() => {
@@ -214,7 +215,7 @@ export function AccessEntry({
             <SchoolSignIn
               onEnter={onEnter}
               initialRole={role}
-              onDisconnect={() => setServer("")}
+              onDisconnect={() => { setServer(""); setOffline(true); }}
             />
           ) : (
             <>
@@ -266,6 +267,10 @@ export function AccessEntry({
                 ))}
               </div>
               {role === "teacher" && canHost && <p className="access-hint">{ur ? "اسی لیپ ٹاپ پر سرور شروع کریں، پھر کلاس بنائیں۔ طلبہ اسی وائی فائی سے جڑیں گے۔" : "Start a server on this laptop, then create a class. Students connect on the same Wi-Fi."}</p>}
+              {role === "student" && !offline && window.learnaiDesktop?.findSchoolServer ? <>
+                <ConnectSchool autoConnect onConnected={() => setServer(readServer())}/>
+                <button type="button" className="access-server-link" onClick={() => setOffline(true)}>{ur ? "فی الحال آف لائن جاری رکھیں" : "Continue offline for now"}</button>
+              </> : <>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -466,6 +471,7 @@ export function AccessEntry({
                 </button>
               )}
               <ConnectSchool onConnected={() => setServer(readServer())} />
+              </>}
             </>
           )}
         </section>
