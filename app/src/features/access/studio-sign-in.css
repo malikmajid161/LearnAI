@@ -17,7 +17,21 @@
 #root .studio-sign-in .access-card input { border: 1px solid var(--learn-rule); border-radius: 10px; color: var(--learn-ink); background: var(--learn-surface); }
 .studio-sign-in :is(button, input) { min-height: 44px; }
 .studio-sign-in .access-primary { width: 100%; justify-content: center; margin-top: 4px; font-weight: 650; }
-.studio-sign-in-art { position: relative; isolation: isolate; min-width: 0; overflow: hidden; border-radius: 28px; color: #182c40; background: #dce8ef; padding: clamp(28px, 5vw, 72px); min-height: 520px; }
+.studio-sign-in-art {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  min-height: 520px;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 72px);
+  color: #182c40;
+  background: #dce8ef;
+}
 .studio-sign-in-art::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #e8f1f7 0%, #e8f1f7ed 22%, #e8f1f74d 43%, transparent 62%); }
 .studio-sign-in-art img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 49% center; }
 .studio-sign-in-art h2 { max-width: 13ch; color: #182c40; }
@@ -29,7 +43,7 @@
 }
 
 .studio-sign-in-art > div > p:nth-of-type(2) { max-width: 38ch; color: #334e63; font-size: .98rem; line-height: 1.75; margin-block: 16px; }
-.studio-learning-steps { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 20px 0 14px; }
+.studio-learning-steps { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
 .studio-learning-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid #a5c6d7; border-radius: 12px; background: #ffffffdb; color: #254f66; font-size: .8rem; font-weight: 650; }
 .studio-learning-steps li > span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 8px; background: #d5e8f7; color: #175c9a; font-size: .72rem; }
 .studio-learning-steps li:nth-child(2) > span { background: #d5eae2; color: #176b63; }

@@ -25,6 +25,12 @@ import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
 import { PinInput } from "./PinInput";
 import { readServer, saveServer } from "./school-server";
 import "./access.css";
+
+const entryPlaceholders = {
+  studentId: { en: "Enter your school ID", ur: "اپنی اسکول آئی ڈی درج کریں" },
+  classCode: { en: "Enter unique code", ur: "منفرد کوڈ درج کریں" },
+};
+
 /** Access Entry at this module boundary. */
 export function AccessEntry({
   onEnter,
@@ -223,7 +229,7 @@ export function AccessEntry({
                         onChange={(e) => setId(e.target.value)}
                         autoComplete="off"
                         dir="ltr"
-                        placeholder="e.g. student01"
+                        placeholder={entryPlaceholders.studentId[language]}
                       />
                     </label>
                     <label>
@@ -241,7 +247,7 @@ export function AccessEntry({
                         onChange={(e) => setCode(e.target.value.toUpperCase())}
                         autoComplete="off"
                         dir="ltr"
-                        placeholder="e.g. K7M2-Q9XB"
+                        placeholder={entryPlaceholders.classCode[language]}
                       />
                       <small>
                         {ur
@@ -334,29 +340,29 @@ export function AccessEntry({
                 ? "آسان اسباق دیکھیں۔ خود سرگرمیاں کریں۔ مختصر کوئز سے اپنی سمجھ جانچیں اور اپنی پیش رفت دیکھیں۔"
                 : "Watch simple lessons. Try hands-on activities. Take a short quiz, and see your progress grow."}
             </p>
-            <ol
-              className="studio-learning-steps"
-              aria-label={ur ? "سیکھنے کا طریقہ" : "How you will learn"}
-            >
-              <li>
-                <span>1</span>
-                {ur ? "سمجھیں" : "Learn"}
-              </li>
-              <li>
-                <span>2</span>
-                {ur ? "آزمائیں" : "Try"}
-              </li>
-              <li>
-                <span>3</span>
-                {ur ? "جانچیں" : "Check"}
-              </li>
-            </ol>
             <small className="studio-role-summary">
               {ur
                 ? "طلبہ خود آزما کر سیکھتے ہیں۔ اساتذہ ان کی پیش رفت دیکھتے ہیں۔"
                 : "Students learn by doing. Teachers follow their progress."}
             </small>
           </div>
+          <ol
+            className="studio-learning-steps"
+            aria-label={ur ? "سیکھنے کا طریقہ" : "How you will learn"}
+          >
+            <li>
+              <span>1</span>
+              {ur ? "سمجھیں" : "Learn"}
+            </li>
+            <li>
+              <span>2</span>
+              {ur ? "آزمائیں" : "Try"}
+            </li>
+            <li>
+              <span>3</span>
+              {ur ? "جانچیں" : "Check"}
+            </li>
+          </ol>
         </section>
       </main>
     </div>
