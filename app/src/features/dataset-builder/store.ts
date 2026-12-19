@@ -1,13 +1,19 @@
+import { readAccessSession, type AccessSession } from "../access/preview-access";
 // Saves datasets in this computer's browser storage (IndexedDB), so they survive a restart
-// and nothing is sent anywhere (NFR-SEC-008). Owner: Majid.
+// and are isolated by account. Training runs on this device. Owner: Majid.
 import type { Dataset } from "../../../../packages/widgets/dataset-builder/src/index";
 
-const DB = "learnai-datasets";
+export function datasetOwnerKey(session: AccessSession | null = readAccessSession()) {
+  return encodeURIComponent(JSON.stringify(session ? [session.remote ? "school" : "local", session.classId, session.role, session.id] : ["preview"]));
+}
+const databaseName = () => "learnai-datasets." + datasetOwnerKey();
+export const selectTrainingDataset = (id: string) => { try { sessionStorage.setItem("learnai.training-selection." + datasetOwnerKey(), id); } catch { /* The training picker remains available. */ } };
+export const selectedTrainingDataset = () => { try { return sessionStorage.getItem("learnai.training-selection." + datasetOwnerKey()); } catch { return null; } };
 const STORE = "datasets";
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, 1);
+    const request = indexedDB.open(databaseName(), 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "id" });
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -17,9 +23,10 @@ function open(): Promise<IDBDatabase> {
 async function run<T>(mode: IDBTransactionMode, act: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   const db = await open();
   return new Promise((resolve, reject) => {
-    const request = act(db.transaction(STORE, mode).objectStore(STORE));
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    const transaction = db.transaction(STORE, mode);
+    const request = act(transaction.objectStore(STORE));
+    transaction.oncomplete = () => { db.close(); resolve(request.result); };
+    transaction.onabort = transaction.onerror = () => { db.close(); reject(transaction.error ?? new Error("storage-failed")); };
   });
 }
 

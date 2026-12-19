@@ -346,3 +346,15 @@ def test_lockout_remaining_seconds_and_exact_expiry(client, monkeypatch):
     for _ in range(4):
         assert student_login(client, code, password="wrong-pw").status_code == 401
     assert student_login(client, code).status_code == 200
+
+
+def test_teacher_selects_grade_and_it_is_saved_on_dashboard(client):
+    auth, _, _ = classroom(client)
+    for grade, name in [("9", "9-A"), ("10", "10-B"), ("Foundation", "Foundation A")]:
+        response = client.post("/teacher/classes", json={"name": name, "grade": grade}, headers=auth)
+        assert response.status_code == 201
+        assert response.json()["grade"] == grade
+        saved = next(c for c in client.get("/teacher/classes", headers=auth).json() if c["id"] == response.json()["id"])
+        assert saved["grade"] == grade
+    assert client.post("/teacher/classes", json={"name": "Bad", "grade": "x" * 41}, headers=auth).status_code == 422
+

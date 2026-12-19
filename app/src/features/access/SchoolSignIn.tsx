@@ -1,3 +1,4 @@
+import type { SchoolHostAPI } from "./school-host-types";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Student and teacher sign-in used when the app is connected to a school server. Owner: Majid.
 import { useEffect, useState } from "react";
@@ -15,13 +16,15 @@ type Mode = "student" | "register" | "staff" | "change";
 export function SchoolSignIn({
   onEnter,
   onDisconnect,
+  initialRole = "student",
 }: {
   onEnter: (session: AccessSession) => void;
   onDisconnect: () => void;
+  initialRole?: "student" | "teacher";
 }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
-  const [mode, setMode] = useState<Mode>("student"),
+  const [mode, setMode] = useState<Mode>(initialRole === "teacher" ? "staff" : "student"),
     [classCode, setClassCode] = useState(""),
     [studentId, setStudentId] = useState(""),
     [code, setCode] = useState(""),
@@ -212,7 +215,7 @@ export function SchoolSignIn({
 
 declare global {
   interface Window {
-    learnaiDesktop?: { findSchoolServer: () => Promise<string | null> };
+    learnaiDesktop?: { findSchoolServer: () => Promise<string | null>; schoolHost?: SchoolHostAPI };
   }
 }
 

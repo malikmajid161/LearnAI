@@ -1,3 +1,4 @@
+import { SchoolHostPanel } from "./SchoolHostPanel";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
 import { useEffect, useState } from "react";
@@ -50,6 +51,8 @@ export function AccessEntry({
     [notice, setNotice] = useState("");
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
   const [server, setServer] = useState(readServer);
+  const [hostOpen, setHostOpen] = useState(false);
+  const canHost = Boolean(window.learnaiDesktop?.schoolHost);
   // Opened from the school server's own web address: connect to it without asking.
   useEffect(() => {
     if (server || !/^https?:$/.test(window.location.protocol)) return;
@@ -205,9 +208,12 @@ export function AccessEntry({
       </header>
       <main className="studio-sign-in-layout">
         <section className="access-card">
-          {server ? (
+          {hostOpen ? <SchoolHostPanel onBack={() => setHostOpen(false)} onReady={session => {
+            setHostOpen(false); setServer(readServer()); if (session) onEnter(session);
+          }}/> : server ? (
             <SchoolSignIn
               onEnter={onEnter}
+              initialRole={role}
               onDisconnect={() => setServer("")}
             />
           ) : (
@@ -259,13 +265,14 @@ export function AccessEntry({
                   </button>
                 ))}
               </div>
+              {role === "teacher" && canHost && <p className="access-hint">{ur ? "اسی لیپ ٹاپ پر سرور شروع کریں، پھر کلاس بنائیں۔ طلبہ اسی وائی فائی سے جڑیں گے۔" : "Start a server on this laptop, then create a class. Students connect on the same Wi-Fi."}</p>}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void enter();
+                  if (role === "teacher" && canHost) setHostOpen(true); else void enter();
                 }}
               >
-                {(role === "teacher" || mode === "join") && (
+                {((role === "teacher" && !canHost) || mode === "join") && (
                   <label>
                     {ur ? "نام" : "Name"}
                     <input
@@ -358,7 +365,7 @@ export function AccessEntry({
                     
                   </>
                 )}
-                {role === "teacher" && (
+                {role === "teacher" && !canHost && (
                   <>
                     <label className="access-secret-field">
                       {hasTeacherPin()
@@ -430,12 +437,12 @@ export function AccessEntry({
                       ? mode === "join"
                         ? "کلاس میں شامل ہوں"
                         : "سائن اِن کریں"
-                      : "استاد کے طور پر جاری رکھیں"
+                      : canHost ? "اسکول سرور شروع کریں" : "استاد کے طور پر جاری رکھیں"
                     : role === "student"
                       ? mode === "join"
                         ? "Join class"
                         : "Sign in"
-                      : "Open Teacher Workspace"}
+                      : canHost ? "Start school server" : "Open Teacher Workspace"}
                   <span aria-hidden="true">→</span>
                 </button>
               </form>

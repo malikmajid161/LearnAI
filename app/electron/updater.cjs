@@ -7,7 +7,7 @@ const ASK_AGAIN_EVERY = 20 * 1000;
 // Only interrupt on calm screens, never inside a lesson, activity or quiz.
 const CALM = /^(|#\/?|#\/home|#\/chapter\/\d+)$/;
 
-function startUpdater(window) {
+function startUpdater(window, canInstall = () => true) {
   const unattended = process.env.LEARNAI_UPDATE_TEST === "1";
   let available = null;
   let busy = false;
@@ -26,7 +26,7 @@ function startUpdater(window) {
   });
 
   async function offer() {
-    if (!available || busy || postponed || window.isDestroyed()) return;
+    if (!available || busy || postponed || window.isDestroyed() || !canInstall()) return;
     if (!unattended && !CALM.test(new URL(window.webContents.getURL()).hash)) return;
     busy = true;
     try {

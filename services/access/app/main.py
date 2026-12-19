@@ -79,6 +79,7 @@ def clean_name(value: str) -> str:
 
 
 class NewClass(BaseModel):
+    grade: str = Field(default="", max_length=40)
     name: str
     _clean = field_validator("name")(clean_name)
 
@@ -122,7 +123,7 @@ class ProgressUpdate(BaseModel):
     summary: Summary
 
 
-def current_user(authorization: str, role: str):
+def current_user(authorization: str, role: str | None = None):
     token = authorization.removeprefix("Bearer ").strip()
     with store.connect() as db:
         row = db.execute(
@@ -132,7 +133,7 @@ def current_user(authorization: str, role: str):
         ).fetchone()
     if row is None:
         raise HTTPException(401, "sign-in-required")
-    if row["role"] != role:
+    if role is not None and row["role"] != role:
         raise HTTPException(403, "wrong-role")
     return row
 
@@ -316,7 +317,7 @@ def list_classes(authorization: str = Header(default="")):
     teacher = current_user(authorization, "teacher")
     with store.connect() as db:
         classes = db.execute(
-            "SELECT id, name FROM classes WHERE teacher_id = ? ORDER BY name", (teacher["id"],)
+            "SELECT id, name, grade FROM classes WHERE teacher_id = ? ORDER BY name", (teacher["id"],)
         ).fetchall()
         result = []
         for group in classes:
@@ -332,6 +333,7 @@ def list_classes(authorization: str = Header(default="")):
             result.append({
                 "id": group["id"],
                 "name": group["name"],
+                "grade": group["grade"],
                 "registrationCode": store.ensure_class_code(db, group["id"]),
                 "registrationOpen": bool(info["reg_open"]),
                 "students": [
@@ -349,11 +351,11 @@ def add_class(body: NewClass, authorization: str = Header(default="")):
     class_id = store.new_id()
     with store.connect() as db:
         db.execute(
-            "INSERT INTO classes (id, school_id, teacher_id, name) VALUES (?, ?, ?, ?)",
-            (class_id, teacher["school_id"], teacher["id"], body.name),
+            "INSERT INTO classes (id, school_id, teacher_id, name, grade) VALUES (?, ?, ?, ?, ?)",
+            (class_id, teacher["school_id"], teacher["id"], body.name, body.grade.strip()),
         )
         code = store.new_class_code(db, class_id)
-    return {"id": class_id, "name": body.name, "students": [],
+    return {"id": class_id, "name": body.name, "grade": body.grade.strip(), "students": [],
             "registrationCode": code, "registrationOpen": True}
 
 
@@ -466,6 +468,8 @@ def remove_student(student_id: str, authorization: str = Header(default="")):
         db.execute("DELETE FROM progress WHERE user_id = ?", (student_id,))
         db.execute("DELETE FROM users WHERE id = ?", (student_id,))
     return {"ok": True}
+
+
 
 
 # Serve the built LearnAI web app from the same address, so a browser opens one link and the app

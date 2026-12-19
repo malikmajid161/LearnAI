@@ -1,3 +1,4 @@
+import { SchoolHostStatus } from "./SchoolHostPanel";
 // Teacher workspace backed by the school server: classes, student slips, live progress. Owner: Majid.
 import { useCallback, useEffect, useState } from "react";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -37,6 +38,9 @@ export function SchoolTeacherHome({
   const [classes, setClasses] = useState<ServerClass[]>([]);
   const [selected, setSelected] = useState("");
   const [className, setClassName] = useState("");
+  const [grade, setGrade] = useState("9");
+  const [otherGrade, setOtherGrade] = useState("");
+  const [showClassForm, setShowClassForm] = useState(false);
   const [names, setNames] = useState("");
   const [slips, setSlips] = useState<Credentials[]>([]);
   const [message, setMessage] = useState("");
@@ -111,8 +115,10 @@ export function SchoolTeacherHome({
   }
   const addClass = () => {
     if (busy) return;
+    const selectedGrade = (grade === "other" ? otherGrade : grade).trim();
+    if (!selectedGrade) { setMessage(t("Enter your class or grade.", "اپنی کلاس یا درجہ لکھیں۔")); return; }
     const checked = checkClassName(
-      className,
+      className.trim() || `Class ${selectedGrade}`,
       classes.map((c) => c.name),
     );
     if (!checked.ok) {
@@ -129,8 +135,9 @@ export function SchoolTeacherHome({
       return;
     }
     void act(async () => {
-      const created = await teacherApi.addClass(session, checked.value);
+      const created = await teacherApi.addClass(session, checked.value, selectedGrade);
       setClassName("");
+      setShowClassForm(false);
       setSelected(created.id);
     });
   };
@@ -237,6 +244,7 @@ export function SchoolTeacherHome({
           <BrandLogo />
         </div>
         <nav aria-label={t("My classes", "میری کلاسیں")}>
+          <button type="button" onClick={() => setShowClassForm(true)}>＋ {t("Create class", "کلاس بنائیں")}</button>
           {classes.map((item) => (
             <button
               key={item.id}
@@ -245,7 +253,7 @@ export function SchoolTeacherHome({
               onClick={() => setSelected(item.id)}
             >
               <span aria-hidden="true">▦</span>
-              {item.name}
+              {item.name}{item.grade && <small> · {t("Class", "کلاس")} {item.grade}</small>}
             </button>
           ))}
         </nav>
@@ -281,6 +289,37 @@ export function SchoolTeacherHome({
           </div>
         </header>
         <main>
+          <SchoolHostStatus/>
+          {(!group || showClassForm) && (
+          <form
+            noValidate
+            className="teacher-workspace-settings"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void addClass();
+            }}
+          >
+            <h2>{group ? t("Add another class", "ایک اور کلاس بنائیں") : t("Create your first class", "اپنی پہلی کلاس بنائیں")}</h2>
+            <label>{t("Class / grade", "کلاس / درجہ")}<select value={grade} onChange={e => setGrade(e.target.value)}><option value="9">{t("Class 9", "کلاس ۹")}</option><option value="10">{t("Class 10", "کلاس ۱۰")}</option><option value="other">{t("Other", "دوسری")}</option></select></label>
+            {grade === "other" && <label>{t("Enter class / grade", "کلاس یا درجہ لکھیں")}<input value={otherGrade} maxLength={40} onChange={e => setOtherGrade(e.target.value)} placeholder={t("e.g. Class 8", "مثلاً کلاس ۸")}/></label>}
+            <label>
+              {t("Section / class name (optional)", "سیکشن / کلاس کا نام (اختیاری)")}
+              <input
+                value={className}
+                maxLength={80}
+                placeholder={t("e.g. Class 9 A", "مثلاً کلاس ۹ الف")}
+                onChange={(e) => setClassName(e.target.value)}
+              />
+            </label>
+            <button
+              className="teacher-workspace-primary"
+              type="submit"
+              disabled={busy}
+            >
+              {t("Create class", "کلاس بنائیں")}
+            </button>
+          </form>
+          )}
           <header className="teacher-workspace-heading">
             <div>
               <h1>
@@ -297,6 +336,7 @@ export function SchoolTeacherHome({
           <p className="teacher-workspace-status" role="status">
             {message}
           </p>
+          {group?.grade && <p className="teacher-class-grade">{t("Class / grade", "کلاس / درجہ")}: <strong>{group.grade}</strong></p>}
           {group && (
             <section className="teacher-workspace-roster" aria-labelledby="teacher-reg-title">
               <header>
@@ -643,32 +683,7 @@ export function SchoolTeacherHome({
               </button>
             </form>
           )}
-          <form
-            noValidate
-            className="teacher-workspace-settings"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void addClass();
-            }}
-          >
-            <label>
-              {t("New class name", "نئی کلاس کا نام")}
-              <input
-                required
-                value={className}
-                maxLength={80}
-                placeholder={t("e.g. Class 9 A", "مثلاً کلاس ۹ الف")}
-                onChange={(e) => setClassName(e.target.value)}
-              />
-            </label>
-            <button
-              className="teacher-workspace-primary"
-              type="submit"
-              disabled={busy}
-            >
-              {t("Create class", "کلاس بنائیں")}
-            </button>
-          </form>
+
         </main>
       </div>
     </div>

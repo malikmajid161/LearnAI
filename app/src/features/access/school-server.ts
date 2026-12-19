@@ -223,6 +223,7 @@ export function watchProgress(session: AccessSession, onSignedOut: () => void) {
 
 export type Credentials = { id: string; name: string; code: string; pin: string };
 export type ServerClass = {
+  grade?: string;
   id: string;
   name: string;
   registrationCode: string;
@@ -236,7 +237,7 @@ export const teacherApi = {
   audit: (s: AccessSession) =>
     request<{ at: number; action: string; target: string }[]>("/teacher/audit", token(s), "GET", undefined, s.remote!.server),
   classes: (s: AccessSession) => request<ServerClass[]>("/teacher/classes", token(s), "GET", undefined, s.remote!.server),
-  addClass: (s: AccessSession, name: string) => request<ServerClass>("/teacher/classes", token(s), "POST", { name }, s.remote!.server),
+  addClass: (s: AccessSession, name: string, grade = "") => request<ServerClass>("/teacher/classes", token(s), "POST", { name, grade }, s.remote!.server),
   addStudents: (s: AccessSession, classId: string, names: string[]) => request<Credentials[]>(`/teacher/classes/${classId}/students`, token(s), "POST", { names }, s.remote!.server),
   clearProgress: (s: AccessSession, studentId: string) => request<{ ok: true }>(`/teacher/students/${studentId}/clear-progress`, token(s), "POST", undefined, s.remote!.server),
   removeStudent: (s: AccessSession, studentId: string) => request<{ ok: true }>(`/teacher/students/${studentId}`, token(s), "DELETE", undefined, s.remote!.server),

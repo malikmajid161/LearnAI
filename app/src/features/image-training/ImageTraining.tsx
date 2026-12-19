@@ -5,7 +5,7 @@ import { blocking, problems, trainAndReport, type Dataset, type Sample, type Tra
 import { CourseBack } from "../../CourseBack";
 import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import { listDatasets, pixels, shrink } from "../dataset-builder/store";
+import { datasetOwnerKey, listDatasets, selectedTrainingDataset, pixels, shrink } from "../dataset-builder/store";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
 import "./image-training.css";
@@ -24,7 +24,8 @@ type Run = {
   settings: Settings; accuracy: Result["accuracy"]; seconds: number;
 };
 const RUNS = "learnai-image-runs";
-const loadRuns = (): Run[] => { try { return JSON.parse(localStorage.getItem(RUNS) ?? "[]"); } catch { return []; } };
+const runsKey = () => `${RUNS}:${datasetOwnerKey()}`;
+const loadRuns = (): Run[] => { try { return JSON.parse(localStorage.getItem(runsKey()) ?? "[]"); } catch { return []; } };
 const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
 
 export function ImageTraining() {
@@ -42,7 +43,7 @@ export function ImageTraining() {
   const running = useRef(false);
   const used = useRef<Dataset | null>(null);
 
-  useEffect(() => { void listDatasets().then((list) => { setDatasets(list); setDatasetId(list.find((d) => blocking(problems(d)).length === 0)?.id ?? list[0]?.id ?? ""); }).catch(() => setDatasets([])); }, []);
+  useEffect(() => { void listDatasets().then((list) => { setDatasets(list); setDatasetId(list.find(d => d.id === selectedTrainingDataset())?.id ?? list.find((d) => blocking(problems(d)).length === 0)?.id ?? list[0]?.id ?? ""); }).catch(() => setDatasets([])); }, []);
   const dataset = datasets?.find((d) => d.id === datasetId) ?? null;
   const blockers = dataset ? blocking(problems(dataset)) : [];
 
@@ -72,7 +73,7 @@ export function ImageTraining() {
       setStatus({ id: "local", state: "done", epoch: 1, total: 1, result, error: "" });
       const run: Run = { id: crypto.randomUUID(), jobId: "local", when: Date.now(), dataset: dataset.id, datasetName: dataset.name, version: dataset.version, settings, accuracy: result.accuracy, seconds: result.seconds };
       const next = [run, ...loadRuns()].slice(0, 20);
-      try { localStorage.setItem(RUNS, JSON.stringify(next)); } catch { /* a full store only loses history */ }
+      try { localStorage.setItem(runsKey(), JSON.stringify(next)); } catch { /* a full store only loses history */ }
       setRuns(next); setState("idle");
     } catch { setState("failed"); } finally { running.current = false; }
   }

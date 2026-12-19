@@ -6,4 +6,4 @@ English remains the main question/answer language. The optional Urdu control con
 
 Validation: npx tsc --noEmit -p app/tsconfig.json passed; production build passed; python tools/dev.py test passed (137 frontend tests, 13 training tests, 40 access tests). make itself is unavailable on this Windows environment; the Python command is the Makefile test target. New interaction test covers the closed/RTL Urdu control and reset on question change.
 
-Limitations: 360px browser checks in English/Urdu and browser-console verification have not been performed. This PR does not implement the remaining practice-scoring or guide-lockout requirements.
+Final integrated 360px English/Urdu browser checks passed, including Chapters 1–4 English questions and optional Urdu wording; see school-desktop-delivery.RESULT.md for scope and limitations. This PR does not implement the remaining practice-scoring or guide-lockout requirements.

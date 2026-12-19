@@ -8,22 +8,26 @@
     "main.cjs",
     "preload.cjs",
     "find-server.cjs",
+    "external-links.cjs",
+    "school-host.cjs",
     "updater.cjs",
     {
-      "from": "../dist",
-      "to": "dist"
+      "from": "../src/assets/brand/learnai.ico",
+      "to": "learnai.ico"
     }
   ],
   "publish": {
     "provider": "github",
     "owner": "malikmajid161",
-    "repo": "LearnAI-updates",
+    "repo": "LearnAI",
     "releaseType": "release"
   },
   "win": {
     "icon": "src/assets/brand/learnai.ico",
-    "target": ["nsis"],
-    "signAndEditExecutable": false
+    "target": [
+      "nsis"
+    ],
+    "signExecutable": false
   },
   "portable": {
     "artifactName": "LearnAI.exe",
@@ -31,5 +35,15 @@
   },
   "nsis": {
     "artifactName": "LearnAI-Electron-Setup-${version}-${arch}.${ext}"
-  }
+  },
+  "extraResources": [
+    {
+      "from": "server-dist/school-server",
+      "to": "school-server"
+    },
+    {
+      "from": "dist",
+      "to": "web-app"
+    }
+  ]
 }
