@@ -27,7 +27,13 @@ export function saveServer(url: string) {
 }
 
 export class ServerError extends Error {
-  constructor(public status: number) {
+  constructor(
+    public status: number,
+    /** The server's reason, such as "password-too-short". */
+    public reason = "",
+    /** Seconds until sign-in is allowed again, when the account is locked. */
+    public retryAfter = 0,
+  ) {
     super("server-" + status);
   }
 }
@@ -47,7 +53,13 @@ async function request<T>(path: string, token?: string, method = "GET", body?: u
   } catch {
     throw new ServerError(0);
   }
-  if (!response.ok) throw new ServerError(response.status);
+  if (!response.ok) {
+    const reason = await response
+      .json()
+      .then((v: { detail?: unknown }) => (typeof v.detail === "string" ? v.detail : ""))
+      .catch(() => "");
+    throw new ServerError(response.status, reason, Number(response.headers.get("Retry-After")) || 0);
+  }
   return response.json() as Promise<T>;
 }
 
@@ -59,18 +71,34 @@ export async function connectServer(input: string) {
   saveServer(url);
 }
 
-export async function schoolLogin(code: string, pin: string): Promise<AccessSession> {
+type LoginAnswer = { token: string; role: "teacher" | "student"; id: string; name: string; classId: string; mustChange?: boolean };
+
+async function signIn(body: Record<string, string>): Promise<{ session: AccessSession; mustChange: boolean }> {
   const server = readServer();
-  const user = await request<{ token: string; role: "teacher" | "student"; id: string; name: string; classId: string }>(
-    "/login", undefined, "POST", { code, pin },
-  );
+  const user = await request<LoginAnswer>("/login", undefined, "POST", body);
   const session: AccessSession = {
     role: user.role, id: user.id, name: user.name, classId: user.classId,
     remote: { token: user.token, server },
   };
-  if (session.role === "student") await syncProgress(session);
-  return session;
+  const mustChange = Boolean(user.mustChange);
+  // A new password is chosen first; progress syncs after that.
+  if (session.role === "student" && !mustChange) await syncProgress(session);
+  return { session, mustChange };
 }
+
+/** Teacher login ID (or a printed slip code) with a password. */
+export const staffSignIn = (code: string, pin: string) => signIn({ code, pin });
+export const schoolLogin = (code: string, pin: string) => signIn({ code, pin }).then((r) => r.session);
+/** FR-ACC-003: class code, Student ID and password. */
+export const studentSignIn = (classCode: string, studentId: string, password: string) =>
+  signIn({ classCode, studentId, pin: password });
+/** FR-ACC-002: a student joins a class. The student signs in afterwards. */
+export const registerStudent = (classCode: string, studentId: string, password: string) =>
+  request<{ ok: true }>("/register", undefined, "POST", { classCode, studentId, password });
+/** Choose a new password for the signed-in account (needed after a teacher reset). */
+export const changePassword = (session: AccessSession, password: string) =>
+  request<{ ok: true }>("/me/password", session.remote!.token, "POST", { password }, session.remote!.server)
+    .then(() => (session.role === "student" ? syncProgress(session) : undefined));
 
 /** Revoke the session on the server. Offline, the token simply expires. */
 export async function schoolLogout(session: AccessSession) {
@@ -197,10 +225,16 @@ export type Credentials = { id: string; name: string; code: string; pin: string 
 export type ServerClass = {
   id: string;
   name: string;
+  registrationCode: string;
+  registrationOpen: boolean;
   students: { id: string; name: string; summary: null | { lessons: number; lessonCount: number; activities: number; quiz: number | null; help?: number[]; time?: Record<string, number[]>; lastActive?: number } }[];
 };
 const token = (session: AccessSession) => session.remote!.token;
 export const teacherApi = {
+  registration: (s: AccessSession, classId: string, change: { open?: boolean; regenerate?: boolean }) =>
+    request<{ registrationCode: string; registrationOpen: boolean }>(`/teacher/classes/${classId}/registration`, token(s), "POST", change, s.remote!.server),
+  audit: (s: AccessSession) =>
+    request<{ at: number; action: string; target: string }[]>("/teacher/audit", token(s), "GET", undefined, s.remote!.server),
   classes: (s: AccessSession) => request<ServerClass[]>("/teacher/classes", token(s), "GET", undefined, s.remote!.server),
   addClass: (s: AccessSession, name: string) => request<ServerClass>("/teacher/classes", token(s), "POST", { name }, s.remote!.server),
   addStudents: (s: AccessSession, classId: string, names: string[]) => request<Credentials[]>(`/teacher/classes/${classId}/students`, token(s), "POST", { names }, s.remote!.server),

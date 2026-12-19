@@ -40,6 +40,11 @@ CREATE TABLE IF NOT EXISTS progress (
   version INTEGER NOT NULL,
   data TEXT NOT NULL, summary TEXT NOT NULL, updated REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at REAL NOT NULL, teacher_id TEXT NOT NULL,
+  action TEXT NOT NULL, target TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS users_by_class ON users(class_id);
 CREATE INDEX IF NOT EXISTS classes_by_teacher ON classes(teacher_id);
 """
@@ -71,6 +76,16 @@ def initialise() -> None:
     with connect() as db:
         db.execute("PRAGMA journal_mode = WAL")
         db.executescript(SCHEMA)
+        # Older databases are upgraded in place; each column is added once.
+        for table, column, ddl in (
+            ("classes", "reg_code", "TEXT"),
+            ("classes", "reg_open", "INTEGER NOT NULL DEFAULT 1"),
+            ("users", "must_change", "INTEGER NOT NULL DEFAULT 0"),
+            ("users", "student_id", "TEXT"),
+        ):
+            have = {r["name"] for r in db.execute(f"PRAGMA table_info({table})")}
+            if column not in have:
+                db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")
 
 
 def new_id() -> str:
@@ -128,6 +143,40 @@ def reissue(db, user_id: str, role: str) -> dict:
     )
     db.execute("DELETE FROM tokens WHERE user_id = ?", (user_id,))
     return {"id": user_id, "code": code, "pin": pin}
+
+
+def class_code() -> str:
+    body = "".join(secrets.choice(ALPHABET) for _ in range(8))
+    return f"{body[:4]}-{body[4:]}"
+
+
+def ensure_class_code(db, class_id: str) -> str:
+    """Every class holds exactly one active registration code; make one if it has none."""
+    row = db.execute("SELECT reg_code FROM classes WHERE id = ?", (class_id,)).fetchone()
+    if row and row["reg_code"]:
+        return row["reg_code"]
+    return new_class_code(db, class_id)
+
+
+def new_class_code(db, class_id: str) -> str:
+    while True:
+        code = class_code()
+        taken = db.execute("SELECT 1 FROM classes WHERE reg_code = ?", (code,)).fetchone()
+        if not taken:
+            db.execute("UPDATE classes SET reg_code = ? WHERE id = ?", (code, class_id))
+            return code
+
+
+def student_login_code(class_code_value: str, student_id: str) -> str:
+    """Class codes are a fixed 8 characters, so this join cannot be read two ways."""
+    return normalise_code(class_code_value) + normalise_code(student_id)
+
+
+def audit(db, teacher_id: str, action: str, target: str) -> None:
+    db.execute(
+        "INSERT INTO audit (at, teacher_id, action, target) VALUES (?, ?, ?, ?)",
+        (time.time(), teacher_id, action, target),
+    )
 
 
 def read_json(text: str):

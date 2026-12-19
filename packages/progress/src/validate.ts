@@ -26,6 +26,31 @@ export function checkPin(input: string): Checked<"empty" | "digits" | "length"> 
   return { ok: true, value };
 }
 
+/** FR-ACC-009: at least six characters of any kind. */
+export function checkPassword(input: string): Checked<"empty" | "short" | "long"> {
+  const value = latinDigits(input);
+  if (!value) return { ok: false, error: "empty" };
+  if (value.length < 6) return { ok: false, error: "short" };
+  if (value.length > 64) return { ok: false, error: "long" };
+  return { ok: true, value };
+}
+
+/** A Student ID is typed by the student: letters, numbers, dash, dot, underscore, 2-30 long. */
+export function checkStudentId(input: string): Checked<"empty" | "format"> {
+  const value = latinDigits(input).trim().replace(/\s+/g, " ");
+  if (!value) return { ok: false, error: "empty" };
+  if (!/^[A-Za-z0-9_. -]{2,30}$/.test(value)) return { ok: false, error: "format" };
+  return { ok: true, value };
+}
+
+/** A class code looks like K7M2-Q9XB: eight letters and numbers. */
+export function checkClassCode(input: string): Checked<"empty" | "format"> {
+  const plain = latinDigits(input).toUpperCase().replace(/[\s\-_–—.]/g, "");
+  if (!plain) return { ok: false, error: "empty" };
+  if (!/^[A-Z0-9]{8}$/.test(plain)) return { ok: false, error: "format" };
+  return { ok: true, value: plain.slice(0, 4) + "-" + plain.slice(4) };
+}
+
 export function checkServerAddress(input: string): Checked<"empty" | "format"> {
   let value = latinDigits(input).replace(/\s/g, "").replace(/\/+$/, "");
   if (!value) return { ok: false, error: "empty" };
