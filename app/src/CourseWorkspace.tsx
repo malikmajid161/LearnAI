@@ -47,7 +47,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
     { id: "course", href: "#dashboard-course", icon: "▤", label: t("Course path", "کورس کا راستہ") },
     { id: "lab", href: "#/model-lab", icon: "◇", label: t("Tutorial", "ٹیوٹوریل") },
     { id: "dataset", href: "#/dataset-builder", icon: "▦", label: t("Dataset Builder", "ڈیٹا سیٹ بلڈر") },
-    { id: "training", href: "#/training-lab", icon: "⚙", label: t("Training Lab", "ٹریننگ لیب") },
+    { id: "training", href: "#/image-training", icon: "⚙", label: t("Training Lab", "ٹریننگ لیب") },
     { id: "tools", href: "#/ai-tools", icon: "✦", label: t("AI Tools", "اے آئی ٹولز") },
     { id: "marks", href: "#/my-marks", icon: "★", label: t("My marks", "میرے نمبر") },
     { id: "quiz", href: `#/chapter/${quizChapter}/quiz`, icon: "✓", label: t("Quizzes", "کوئز") },

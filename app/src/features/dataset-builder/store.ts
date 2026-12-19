@@ -2,6 +2,7 @@ import { readAccessSession, type AccessSession } from "../access/preview-access"
 // Saves datasets in this computer's browser storage (IndexedDB), so they survive a restart
 // and are isolated by account. Training runs on this device. Owner: Majid.
 import type { Dataset } from "../../../../packages/widgets/dataset-builder/src/index";
+import { collectionFromStored, type Collection } from "./collection";
 
 export function datasetOwnerKey(session: AccessSession | null = readAccessSession()) {
   return encodeURIComponent(JSON.stringify(session ? [session.remote ? "school" : "local", session.classId, session.role, session.id] : ["preview"]));
@@ -30,8 +31,8 @@ async function run<T>(mode: IDBTransactionMode, act: (store: IDBObjectStore) => 
   });
 }
 
-export const listDatasets = () => run<Dataset[]>("readonly", (s) => s.getAll() as IDBRequest<Dataset[]>);
-export const saveDataset = (dataset: Dataset) => run("readwrite", (s) => s.put(dataset)).then(() => undefined);
+export const listDatasets = () => run<(Dataset | Collection)[]>("readonly", (s) => s.getAll() as IDBRequest<(Dataset | Collection)[]>).then(list => list.map(collectionFromStored));
+export const saveDataset = (dataset: Collection) => run("readwrite", (s) => s.put(dataset)).then(() => undefined);
 export const deleteDataset = (id: string) => run("readwrite", (s) => s.delete(id)).then(() => undefined);
 
 /** A small JPEG of the picked file (64 px), so a whole dataset stays light. Null if unreadable. */
