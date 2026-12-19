@@ -21,6 +21,8 @@ async function checkSchoolHost() {
     assert.deepEqual(await host.setup({school:"Duplicate",teacher:"Duplicate"}), {configured:true});
     const started = await Promise.all([host.start(),host.start()]);
     assert.ok(started.every(s=>s.running));
+    const { discoverBroadcast } = require("../app/electron/find-server.cjs");
+    assert.equal(await discoverBroadcast({ targets: ["127.0.0.1"] }), "http://127.0.0.1:8100");
     const web = await fetch(base); assert.equal(web.status,200); assert.match(await web.text(),/root/);
     const login = await api("/login",{code:credentials.teacherCode,pin:credentials.teacherPin}); assert.equal(login.code,200);
     const teacher = login.data.token;

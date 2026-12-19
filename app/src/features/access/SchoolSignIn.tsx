@@ -219,7 +219,7 @@ declare global {
   }
 }
 
-export function ConnectSchool({ onConnected }: { onConnected: () => void }) {
+export function ConnectSchool({ onConnected, autoConnect = false }: { onConnected: () => void; autoConnect?: boolean }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [open, setOpen] = useState(false),
@@ -227,20 +227,36 @@ export function ConnectSchool({ onConnected }: { onConnected: () => void }) {
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [looking, setLooking] = useState(Boolean(window.learnaiDesktop)),
-    [found, setFound] = useState("");
+    [found, setFound] = useState(""),
+    [attempt, setAttempt] = useState(0);
   // The desktop app looks for the school server on this Wi-Fi by itself.
   useEffect(() => {
     const finder = window.learnaiDesktop?.findSchoolServer;
     if (!finder) return;
     let live = true;
+    let retry: number | undefined;
+    setLooking(true);
     finder()
-      .then((address) => live && setFound(address ?? ""))
+      .then(async address => {
+        if (!live || !address) return;
+        setFound(address);
+        if (autoConnect) {
+          await connectServer(address);
+          if (live) onConnected();
+        }
+      })
       .catch(() => {})
-      .finally(() => live && setLooking(false));
+      .finally(() => {
+        if (live) {
+          setLooking(false);
+          if (autoConnect) retry = window.setTimeout(() => setAttempt(value => value + 1), 10000);
+        }
+      });
     return () => {
       live = false;
+      window.clearTimeout(retry);
     };
-  }, []);
+  }, [attempt, autoConnect]);
   async function joinFound() {
     if (busy || !found) return;
     setBusy(true);
@@ -280,14 +296,16 @@ export function ConnectSchool({ onConnected }: { onConnected: () => void }) {
             {t("Looking for your school server…", "آپ کا اسکول server ڈھونڈ رہے ہیں…")}
           </p>
         )}
-        {found && (
+        {autoConnect && !looking && <p className="access-hint" role="status">{t("Your teacher’s server is not available yet. Stay on the same Wi-Fi and ask your teacher to press Start school server. We will keep looking.", "استاد کا سرور ابھی دستیاب نہیں۔ اسی وائی فائی سے جڑیں اور استاد سے اسکول سرور شروع کرنے کو کہیں۔ تلاش خود جاری رہے گی۔")}</p>}
+        {autoConnect && <button type="button" className="access-primary" disabled={looking} onClick={() => setAttempt(value => value + 1)}>{t("Find my school again", "میرا اسکول دوبارہ تلاش کریں")}</button>}
+        {found && !autoConnect && (
           <button type="button" className="access-primary" disabled={busy} onClick={() => void joinFound()}>
             {t("Connect to my school", "میرے اسکول سے جڑیں")}
           </button>
         )}
         {error && <p className="access-error" role="alert">{error}</p>}
         <button type="button" className="access-server-link" onClick={() => setOpen(true)}>
-          {found ? t("Type an address instead", "پتہ خود لکھیں") : t("Connect to a school server", "اسکول server سے جڑیں")}
+          {autoConnect ? t("More connection options", "رابطے کے مزید طریقے") : found ? t("Type an address instead", "پتہ خود لکھیں") : t("Connect to a school server", "اسکول server سے جڑیں")}
         </button>
       </>
     );

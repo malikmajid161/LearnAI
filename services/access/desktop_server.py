@@ -37,7 +37,9 @@ def run(argv=None):
         print(json.dumps({"configured": True, "teacherCode": user["code"], "teacherPin": user["pin"]}))
         return 0
     import uvicorn
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8100, loop="asyncio", http="h11", ws="none", lifespan="on", access_log=False)
+    from discovery import advertise
+    with advertise():
+        uvicorn.run("app.main:app", host="0.0.0.0", port=8100, loop="asyncio", http="h11", ws="none", lifespan="on", access_log=False)
     return 0
 
 
