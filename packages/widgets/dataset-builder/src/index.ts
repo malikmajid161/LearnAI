@@ -116,3 +116,5 @@ export function edited(dataset: Dataset, change: Partial<Pick<Dataset, "categori
 export function newDataset(name: string, id: string): Dataset {
   return { id, name, categories: [], images: [], version: 1, updated: Date.now() };
 }
+
+export * from "./ml";
