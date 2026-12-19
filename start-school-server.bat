@@ -27,12 +27,38 @@ if errorlevel 1 (
   netsh advfirewall firewall add rule name="LearnAI school server" dir=in action=allow protocol=TCP localport=8100 profile=private,domain >nul 2>&1
   if errorlevel 1 echo Port 8100 could not be opened. Right-click this file and choose Run as administrator once.
 )
+set "LAN="
+for /f "usebackq delims=" %%A in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\lan-address.ps1" 2^>nul`) do set "LAN=%%A"
+if not exist "%~dp0app\dist\index.html" (
+  echo The LearnAI app has not been built yet. Building it now, this takes a minute.
+  where npm >nul 2>&1
+  if errorlevel 1 (
+    echo Node.js is not installed, so the app cannot be built. Install Node.js 20 or newer from nodejs.org, then run this file again.
+    pause
+    exit /b 1
+  )
+  pushd "%~dp0"
+  call npm install --silent
+  call npm run build --workspace app
+  popd
+)
 echo.
-echo Other laptops must be on the same Wi-Fi. In LearnAI choose "Connect to a school server" and type
-echo   http://ADDRESS:8100
-echo using one of these addresses (usually the one that starts with 192.168 or 10.):
-ipconfig | findstr /R /C:"IPv4"
+echo ================================================================
+if defined LAN (
+  echo   SHARE THIS LINK with students and the teacher:
+  echo.
+  echo        http://%LAN%:8100
+  echo.
+  echo   It was copied to the clipboard. Open it on any laptop or phone on the same Wi-Fi or hotspot.
+  echo | set /p "=http://%LAN%:8100" | clip
+) else (
+  echo   Could not find a Wi-Fi address automatically. Connect to the Wi-Fi or turn on Mobile Hotspot, then run this file again.
+  echo   Other addresses on this laptop:
+  ipconfig | findstr /R /C:"IPv4"
+)
+echo ================================================================
 echo.
 echo Keep this window open while students use the app. Do not let the laptop sleep.
+start "" "http://localhost:8100"
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8100
 pause
