@@ -1,5 +1,6 @@
 // Plays a lesson as short automatic stories inside the same learning frame as the other lessons. Owner: Majid.
 import { markMedia } from "../access/learning-time";
+import { NextStepDialog } from "../narrated-learning/NextStepDialog";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import {
@@ -354,6 +355,7 @@ export function StoryTheatre({
           </button>
         </div>
       </div>
+      <NextStepDialog show={ended && saved === true} />
       {ended && (
         <p role="status" className="story-status">
           {saved === false
