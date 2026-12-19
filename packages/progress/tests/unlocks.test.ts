@@ -49,3 +49,12 @@ test("a pass belongs to one student only", () => {
   expect(hasRecordedPass(store, a, 1)).toBe(true);
   expect(hasRecordedPass(store, b, 1)).toBe(false);
 });
+
+
+test("lesson practice cannot unlock a chapter even if incorrectly labelled as a pass", () => {
+  expect(passedChaptersIn([
+    { type: "chapter_passed", data: { chapter: 1, scope: "lesson", score: 1 } },
+    { type: "chapter_passed", data: { chapter: 2, scope: "practice", score: 1 } },
+    { type: "chapter_passed", data: { chapter: 3, scope: "chapter", score: .8 } },
+  ])).toEqual([3]);
+});

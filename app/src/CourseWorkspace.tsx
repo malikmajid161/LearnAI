@@ -86,7 +86,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
           <CourseBack href={lessonId ? phase ? `#/lesson/${lessonId}` : `#/chapter/${lessonId.split(".")[0]}` : chapterQuiz ? `#/chapter/${quizChapter}` : "#/home"} />
           {lessonId && <div className="workspace-lesson-context"><strong>{t("Lesson", "سبق")} <bdi>{lessonId}</bdi></strong><span>{!lessonAvailable ? t("Locked · Content in preparation", "مقفل · مواد تیار ہو رہا ہے") : completed.has(lessonId) ? t("Learning complete · Review anytime", "سبق مکمل · دوبارہ دیکھیں") : t("Learn at your own pace", "اپنی رفتار سے سیکھیں")}</span></div>}
           {lessonId && <nav className="workspace-lesson-steps" aria-label={t("Lesson steps", "سبق کے مراحل")}>
-            {[t("Learning", "سبق سمجھیں"), t("Activity", "سرگرمی"), t("Quiz", "کوئز")].map((label, index) => {
+            {[t("Learning", "سبق سمجھیں"), t("Activity", "سرگرمی"), t("Practice check", "مشق کی جانچ")].map((label, index) => {
               const href = index === 0 ? `#/lesson/${lessonId}` : index === 1 ? `#/lesson/${lessonId}/activity` : `#/lesson/${lessonId}/quiz`;
               return !lessonAvailable ? <span className="workspace-step-unavailable" key={label} title={!lessonAvailable ? t("Content is being prepared", "مواد تیار ہو رہا ہے") : t("This introduction has no separate activity or quiz", "اس تعارف کی الگ سرگرمی یا کوئز نہیں ہے")}><b>{index + 1}</b>{label}</span> : <a key={label} href={href} aria-current={phase === index ? "step" : undefined}><b>{index + 1}</b>{label}</a>;
             })}
