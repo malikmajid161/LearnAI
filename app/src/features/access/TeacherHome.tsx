@@ -1,3 +1,4 @@
+import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "../../BrandLogo";
 import {
@@ -516,6 +517,7 @@ export function TeacherHome({
                 {t("Class code", "کلاس کوڈ")}
                 <input value={code} dir="ltr" readOnly aria-readonly="true" />
               </label>
+              
               <label className="access-show-pin">
                 <input
                   type="checkbox"
@@ -563,7 +565,7 @@ export function TeacherHome({
               className="teacher-workspace-settings"
               onSubmit={(event) => void changePin(event)}
             >
-              <label>
+              <label className="access-secret-field">
                 {t("Current teacher PIN", "موجودہ استاد PIN")}
                 <input
                   type={showPin ? "text" : "password"}
@@ -574,8 +576,9 @@ export function TeacherHome({
                   value={oldPin}
                   onChange={(event) => setOldPin(event.target.value)}
                 />
+<PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={true}/>
               </label>
-              <label>
+              <label className="access-secret-field">
                 {t("New teacher PIN (6 digits)", "نیا استاد PIN (۶ ہندسے)")}
                 <input
                   type={showPin ? "text" : "password"}
@@ -586,15 +589,9 @@ export function TeacherHome({
                   value={newPin}
                   onChange={(event) => setNewPin(event.target.value)}
                 />
+<PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={true}/>
               </label>
-              <label className="teacher-workspace-check">
-                <input
-                  type="checkbox"
-                  checked={showPin}
-                  onChange={(event) => setShowPin(event.target.checked)}
-                />
-                {t("Show PIN", "PIN دکھائیں")}
-              </label>
+              
               <button className="teacher-workspace-primary" type="submit">
                 {t("Change PIN", "PIN بدلیں")}
               </button>
