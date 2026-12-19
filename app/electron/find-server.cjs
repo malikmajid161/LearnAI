@@ -9,6 +9,8 @@ function probe(host) {
     const request = http.get({ host, port: PORT, path: "/health", timeout: 900 }, (response) => {
       let body = "";
       response.setEncoding("utf8");
+      response.on("error", () => resolve(null));
+      response.on("aborted", () => resolve(null));
       response.on("data", (chunk) => {
         body += chunk;
         if (body.length > 2000) request.destroy();
