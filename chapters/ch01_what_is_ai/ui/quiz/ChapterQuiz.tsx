@@ -1,3 +1,5 @@
+import { UrduQuestionHelp } from "../../../../app/src/features/assessment/UrduQuestionHelp";
+import { useInterfaceLanguage } from "../../../../app/src/InterfaceLanguage";
 import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
 import { RetakeNotice } from "../../../../app/src/features/assessment/RetakeNotice";
 import { chapterRetake } from "../../../../app/src/features/assessment/retake";
@@ -61,6 +63,7 @@ export function ChapterQuiz({
 }) {
   // FR-LNG-003: chapter assessments are always presented in English.
   const lang: Lang = "en";
+  const { language: interfaceLanguage } = useInterfaceLanguage();
   const [mode, setMode] = useState<
     "welcome" | "question" | "review" | "result"
   >(initialSession?.mode ?? "welcome");
@@ -82,7 +85,7 @@ export function ChapterQuiz({
   useEffect(() => {
     onSessionChange?.({ lang, mode, attempt, index, history });
   }, [lang, mode, attempt, index, history, onSessionChange]);
-  const t = (key: string) => quizText("quiz." + key, lang);
+  const t = (key: string) => quizText("quiz." + key, interfaceLanguage);
   const text = (key: string) => quizText(key, lang);
   const score = gradeAttempt(attempt);
   const question = attempt.questions[index];
@@ -144,7 +147,7 @@ export function ChapterQuiz({
       </header>
       <ChapterNavigation
         active="quiz"
-        lang={lang}
+        lang={interfaceLanguage}
         navigate={(next) =>
           onNavigate
             ? onNavigate(next)
@@ -153,7 +156,7 @@ export function ChapterQuiz({
               : onBack()
         }
       />
-      <main className="quiz-main" lang={lang}>
+      <main className="quiz-main" lang={interfaceLanguage} dir={interfaceLanguage === "ur" ? "rtl" : "ltr"}>
         <div className="quiz-heading">
           <div>
             <span className="eyebrow">
@@ -169,7 +172,7 @@ export function ChapterQuiz({
         {mode === "welcome" ? (
           <>
             <section className="quiz-welcome">
-              <h2 ref={heading} tabIndex={-1}>
+              <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                 {t("card_title")}
               </h2>
               <p>{t("intro")}</p>
@@ -196,7 +199,7 @@ export function ChapterQuiz({
                 <small> / {score.total}</small>
               </span>
               <div>
-                <h2 ref={heading} tabIndex={-1}>
+                <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                   {t(score.passed ? "passed" : "retry_title")}
                 </h2>
                 <p>
@@ -280,10 +283,11 @@ export function ChapterQuiz({
                     aria-label={t("answered")}
                   />
                   <QuizScene questionId={question.id} lang={lang} />
-                  <h2 ref={heading} tabIndex={-1}>
+                  <h2 ref={heading} tabIndex={-1} lang="en" dir="ltr">
                     {text(question.stem)}
                   </h2>
-                  <fieldset className="quiz-options">
+                  <UrduQuestionHelp text={quizText(question.stem, "ur")} questionId={question.id}/>
+                  <fieldset className="quiz-options" lang="en" dir="ltr">
                     <legend className="quiz-sr-only">
                       {text(question.stem)}
                     </legend>
@@ -335,7 +339,7 @@ export function ChapterQuiz({
                 </>
               ) : (
                 <>
-                  <h2 ref={heading} tabIndex={-1}>
+                  <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                     {t("review_title")}
                   </h2>
                   <p>{t("review_body")}</p>
