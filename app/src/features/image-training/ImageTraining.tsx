@@ -1,16 +1,15 @@
-// Training workspace for image datasets (SRS FR-TRN-001..008). It sends the saved Dataset Builder
-// pictures to the local training service and shows the numbers that service measured. Owner: Majid.
+// Training workspace for image datasets (SRS FR-TRN-001..008). It trains inside the app on the saved
+// Dataset Builder pictures, with nothing to install, and shows the numbers it measured. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
-import { blocking, problems, type Dataset } from "../../../../packages/widgets/dataset-builder/src/index";
+import { blocking, problems, trainAndReport, type Dataset, type Sample, type Trained } from "../../../../packages/widgets/dataset-builder/src/index";
 import { CourseBack } from "../../CourseBack";
 import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import { listDatasets, shrink } from "../dataset-builder/store";
+import { listDatasets, pixels, shrink } from "../dataset-builder/store";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
 import "./image-training.css";
 
-const SERVICE = "http://127.0.0.1:8000";
 type Model = "logistic_regression" | "neural_network" | "knn";
 type Settings = { model: Model; epochs: number; hidden_units: number; neighbours: number; seed: number };
 type Result = {
@@ -47,45 +46,44 @@ export function ImageTraining() {
   const dataset = datasets?.find((d) => d.id === datasetId) ?? null;
   const blockers = dataset ? blocking(problems(dataset)) : [];
 
+  const trained = useRef<Trained | null>(null);
+  const labels = useRef<string[]>([]);
+
   async function train() {
     if (!dataset || running.current || blockers.length) return;
     running.current = true; used.current = dataset;
     setState("running"); setStatus(null); setPick(null); setRejected("");
     try {
-      const response = await fetch(SERVICE + "/image-train", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ settings, items: dataset.images.map((i) => ({ id: i.id, label: i.label, split: i.split, data: i.data })) }),
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (response.status === 422) { setRejected(String((await response.json()).detail ?? "")); setState("rejected"); return; }
-      if (!response.ok) { setState("failed"); return; }
-      let current: Status = await response.json();
-      while (current.state === "running") {
-        setStatus(current);
-        await new Promise((r) => setTimeout(r, 400));
-        current = await (await fetch(`${SERVICE}/image-train/${current.id}`, { signal: AbortSignal.timeout(10_000) })).json();
-      }
-      setStatus(current);
-      if (current.state !== "done" || !current.result) { setState("failed"); return; }
-      const run: Run = { id: crypto.randomUUID(), jobId: current.id, when: Date.now(), dataset: dataset.id, datasetName: dataset.name, version: dataset.version, settings, accuracy: current.result.accuracy, seconds: current.result.seconds };
+      const names = [...dataset.categories];
+      let samples: (Sample & { split: "train" | "validation" | "test" })[];
+      try {
+        samples = await Promise.all(dataset.images.map(async (i) => ({ id: i.id, label: names.indexOf(i.label), x: await pixels(i.data), split: i.split! })));
+      } catch { setRejected("unreadable-image"); setState("rejected"); return; }
+      const parts = { train: samples.filter((s) => s.split === "train"), validation: samples.filter((s) => s.split === "validation"), test: samples.filter((s) => s.split === "test") };
+      if (names.some((_, c) => !parts.test.some((s) => s.label === c))) { setRejected("no-test-images"); setState("rejected"); return; }
+      const started = performance.now();
+      const { model, report } = await trainAndReport(parts, names.length, settings, (epoch, total) => setStatus({ id: "local", state: "running", epoch, total, result: null, error: "" }));
+      trained.current = model; labels.current = names;
+      const result: Result = {
+        labels: names, model: settings.model, sizes: { train: parts.train.length, validation: parts.validation.length, test: parts.test.length },
+        accuracy: report.accuracy, confusion: report.confusion, loss: report.loss, seconds: Math.round((performance.now() - started) / 10) / 100,
+        mistakes: report.mistakes.map((m) => ({ id: m.id, label: names[m.label], predicted: names[m.predicted], confidence: m.confidence })),
+      };
+      setStatus({ id: "local", state: "done", epoch: 1, total: 1, result, error: "" });
+      const run: Run = { id: crypto.randomUUID(), jobId: "local", when: Date.now(), dataset: dataset.id, datasetName: dataset.name, version: dataset.version, settings, accuracy: result.accuracy, seconds: result.seconds };
       const next = [run, ...loadRuns()].slice(0, 20);
       try { localStorage.setItem(RUNS, JSON.stringify(next)); } catch { /* a full store only loses history */ }
       setRuns(next); setState("idle");
-    } catch (error) {
-      setState(error instanceof TypeError || (error as Error).name === "TimeoutError" ? "offline" : "failed");
-    } finally { running.current = false; }
+    } catch { setState("failed"); } finally { running.current = false; }
   }
 
   async function testOne(file: File) {
-    if (!status?.result) return;
+    if (!trained.current) return;
     const data = await shrink(file);
     if (!data) { setRejected("unsupported-image"); setState("rejected"); return; }
-    try {
-      const reply = await fetch(`${SERVICE}/image-train/${status.id}/predict`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images: [data] }) });
-      if (!reply.ok) { setState("failed"); return; }
-      const [one] = await reply.json();
-      setPick({ ...one, src: data });
-    } catch { setState("offline"); }
+    const p = trained.current.predict(await pixels(data));
+    const order = p.map((_, i) => i).sort((a, b) => p[b] - p[a]);
+    setPick({ label: labels.current[order[0]], scores: Object.fromEntries(order.map((i) => [labels.current[i], p[i]])), src: data });
   }
 
   const result = status?.state === "done" ? status.result : null;
@@ -171,12 +169,6 @@ export function ImageTraining() {
           </div>
         )}
 
-        {state === "offline" && (
-          <div className="training-lab-notice" role="alert">
-            <strong>{t("The training service is not running.", "ٹریننگ سروس نہیں چل رہی۔")}</strong>
-            <p>{t("Ask your teacher to start it on this computer (start-training-service.bat), then try again. Your datasets are safe.", "اپنے استاد سے کہیں کہ اسے اس کمپیوٹر پر چلائیں (start-training-service)، پھر دوبارہ کوشش کریں۔ آپ کے ڈیٹا سیٹ محفوظ ہیں۔")}</p>
-          </div>
-        )}
         {state === "rejected" && <div className="training-lab-notice" role="alert"><strong>{reason(rejected)}</strong></div>}
         {state === "failed" && <div className="training-lab-notice" role="alert"><strong>{t("Training did not finish. Change a setting and try again.", "ٹریننگ مکمل نہیں ہوئی۔ کوئی ترتیب بدل کر دوبارہ کوشش کریں۔")}</strong></div>}
 
