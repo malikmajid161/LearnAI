@@ -5,7 +5,11 @@ import {
   useInterfaceLanguage,
 } from "../../InterfaceLanguage";
 import constants from "../../../../contracts/constants.json";
-import { courseProgress, lessonCount, resetCourseProgress } from "./course-progress";
+import {
+  courseProgress,
+  lessonCount,
+  resetCourseProgress,
+} from "./course-progress";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { ClassReport } from "./ClassReport";
 import { studentStatus, statusLabel } from "./student-status";
@@ -15,6 +19,7 @@ import {
   readClass,
   readStudents,
   removeLocalStudent,
+  resetLocalPassword,
   saveClass,
   randomClassCode,
   type AccessSession,
@@ -44,6 +49,7 @@ export function TeacherHome({
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [group, setGroup] = useState(readClass);
   const [code, setCode] = useState(group.code);
+  const [joinOpen, setJoinOpen] = useState(group.open !== false);
   const [showPin, setShowPin] = useState(false);
   const [name, setName] = useState(group.name);
   const [message, setMessage] = useState("");
@@ -55,7 +61,10 @@ export function TeacherHome({
   const [month, setMonth] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
-  const [ask, setAsk] = useState<null | { kind: "clear" | "remove" | "all"; id?: string }>(null);
+  const [ask, setAsk] = useState<null | {
+    kind: "clear" | "remove" | "all" | "reset";
+    id?: string;
+  }>(null);
   const [oldPin, setOldPin] = useState("");
   const [newPin, setNewPin] = useState("");
   useEffect(() => {
@@ -128,6 +137,7 @@ export function TeacherHome({
       const next = {
         ...group,
         code: normalized,
+        open: joinOpen,
         name: name.trim() || group.name,
         teacher: session.name,
       };
@@ -238,14 +248,30 @@ export function TeacherHome({
       resetCourseProgress({ classId: group.id, role: "student", id, name: "" });
     if (ask.kind === "all") {
       mine.forEach((s) => wipe(s.id));
-      setMessage(t("All results for this class were cleared.", "اس کلاس کے تمام نتائج صاف کر دیے گئے۔"));
+      setMessage(
+        t(
+          "All results for this class were cleared.",
+          "اس کلاس کے تمام نتائج صاف کر دیے گئے۔",
+        ),
+      );
+    } else if (ask.id && ask.kind === "reset") {
+      resetLocalPassword(group.id, ask.id);
+      setMessage(
+        t(
+          "Password reset. The student chooses a new one with “New here? Join your class”.",
+          "پاس ورڈ ری سیٹ ہو گیا۔ طالب علم “نئے ہیں؟ اپنی کلاس میں شامل ہوں” سے نیا پاس ورڈ بنائے۔",
+        ),
+      );
     } else if (ask.id) {
       wipe(ask.id);
       if (ask.kind === "remove") removeLocalStudent(group.id, ask.id);
       setMessage(
         ask.kind === "remove"
           ? t("Student removed.", "طالب علم ہٹا دیا گیا۔")
-          : t("Results cleared for this student.", "اس طالب علم کے نتائج صاف کر دیے گئے۔"),
+          : t(
+              "Results cleared for this student.",
+              "اس طالب علم کے نتائج صاف کر دیے گئے۔",
+            ),
       );
       setOpenId(null);
     }
@@ -490,6 +516,17 @@ export function TeacherHome({
                 {t("Class code", "کلاس کوڈ")}
                 <input value={code} dir="ltr" readOnly aria-readonly="true" />
               </label>
+              <label className="access-show-pin">
+                <input
+                  type="checkbox"
+                  checked={joinOpen}
+                  onChange={(event) => setJoinOpen(event.target.checked)}
+                />
+                {t(
+                  "New students can join with the class code",
+                  "نئے طلبہ کلاس کوڈ سے شامل ہو سکتے ہیں",
+                )}
+              </label>
               <button type="button" onClick={() => setCode(randomClassCode())}>
                 {t("Make a new random code", "نیا بے ترتیب کوڈ بنائیں")}
               </button>
@@ -513,7 +550,10 @@ export function TeacherHome({
                 disabled={students.length === 0}
                 onClick={() => setAsk({ kind: "all" })}
               >
-                {t("Clear all results for this class", "اس کلاس کے تمام نتائج صاف کریں")}
+                {t(
+                  "Clear all results for this class",
+                  "اس کلاس کے تمام نتائج صاف کریں",
+                )}
               </button>
             </section>
           )}
@@ -777,22 +817,39 @@ export function TeacherHome({
               title={
                 ask.kind === "all"
                   ? t("Clear all results?", "تمام نتائج صاف کریں؟")
-                  : ask.kind === "remove"
-                    ? t("Remove this student?", "اس طالب علم کو ہٹائیں؟")
-                    : t("Clear this student's results?", "اس طالب علم کے نتائج صاف کریں؟")
+                  : ask.kind === "reset"
+                    ? t(
+                        "Reset this student's password?",
+                        "اس طالب علم کا پاس ورڈ ری سیٹ کریں؟",
+                      )
+                    : ask.kind === "remove"
+                      ? t("Remove this student?", "اس طالب علم کو ہٹائیں؟")
+                      : t(
+                          "Clear this student's results?",
+                          "اس طالب علم کے نتائج صاف کریں؟",
+                        )
               }
               body={
-                ask.kind === "remove"
+                ask.kind === "reset"
                   ? t(
-                      "The student and all their results are deleted from this device. This cannot be undone.",
-                      "طالب علم اور اس کے تمام نتائج اس ڈیوائس سے مٹ جائیں گے۔ یہ واپس نہیں ہو سکتا۔",
+                      "The old password stops working. Results are kept. The student sets a new password.",
+                      "پرانا پاس ورڈ کام نہیں کرے گا۔ نتائج محفوظ رہیں گے۔ طالب علم نیا پاس ورڈ بنائے گا۔",
                     )
-                  : t(
-                      "Lessons, activities, quiz results and time spent are erased. This cannot be undone.",
-                      "سبق، سرگرمیاں، کوئز کے نتائج اور وقت مٹ جائے گا۔ یہ واپس نہیں ہو سکتا۔",
-                    )
+                  : ask.kind === "remove"
+                    ? t(
+                        "The student and all their results are deleted from this device. This cannot be undone.",
+                        "طالب علم اور اس کے تمام نتائج اس ڈیوائس سے مٹ جائیں گے۔ یہ واپس نہیں ہو سکتا۔",
+                      )
+                    : t(
+                        "Lessons, activities, quiz results and time spent are erased. This cannot be undone.",
+                        "سبق، سرگرمیاں، کوئز کے نتائج اور وقت مٹ جائے گا۔ یہ واپس نہیں ہو سکتا۔",
+                      )
               }
-              confirmLabel={t("Yes, delete", "ہاں، مٹا دیں")}
+              confirmLabel={
+                ask.kind === "reset"
+                  ? t("Yes, reset", "ہاں، ری سیٹ کریں")
+                  : t("Yes, delete", "ہاں، مٹا دیں")
+              }
               cancelLabel={t("Cancel", "منسوخ کریں")}
               onConfirm={runAsk}
               onCancel={() => setAsk(null)}
@@ -831,9 +888,19 @@ export function TeacherHome({
                       <button
                         type="button"
                         className="teacher-danger-outline"
+                        onClick={() => setAsk({ kind: "reset", id: s.id })}
+                      >
+                        {t("Reset password", "پاس ورڈ ری سیٹ کریں")}
+                      </button>
+                      <button
+                        type="button"
+                        className="teacher-danger-outline"
                         onClick={() => setAsk({ kind: "clear", id: s.id })}
                       >
-                        {t("Clear this student's results", "اس طالب علم کے نتائج صاف کریں")}
+                        {t(
+                          "Clear this student's results",
+                          "اس طالب علم کے نتائج صاف کریں",
+                        )}
                       </button>
                       <button
                         type="button"

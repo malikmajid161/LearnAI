@@ -8,8 +8,11 @@ import {
   useInterfaceLanguage,
 } from "../../InterfaceLanguage";
 import {
-  joinClass,
   joinLockedSeconds,
+  LocalAuthError,
+  PASSWORD_MIN,
+  registerLocalStudent,
+  signInLocalStudent,
   readClass,
   type AccessRole,
   type AccessSession,
@@ -39,7 +42,11 @@ export function AccessEntry({
     [code, setCode] = useState(""),
     [error, setError] = useState(""),
     [pin, setPin] = useState(""),
-    [pin2, setPin2] = useState("");
+    [pin2, setPin2] = useState(""),
+    [mode, setMode] = useState<"signin" | "join">("signin"),
+    [pw, setPw] = useState(""),
+    [pw2, setPw2] = useState(""),
+    [notice, setNotice] = useState("");
   const [errorField, setErrorField] = useState<"id" | "code" | null>(null);
   const [server, setServer] = useState(readServer);
   // Opened from the school server's own web address: connect to it without asking.
@@ -105,31 +112,88 @@ export function AccessEntry({
   }
   async function enter() {
     setError("");
+    setNotice("");
     setErrorField(null);
     try {
       if (role === "teacher") return await enterTeacher();
-      onEnter(joinClass(id, name, code));
-    } catch (e) {
-      setErrorField(
-        e instanceof Error && e.message === "student-id" ? "id" : "code",
-      );
-      if (e instanceof Error && e.message === "locked") {
-        const s = joinLockedSeconds();
+      if (pw.length < PASSWORD_MIN)
         return setError(
           ur
-            ? `بہت زیادہ غلط کوڈ۔ ${s} سیکنڈ بعد دوبارہ کوشش کریں۔`
-            : `Too many wrong codes. Try again in ${s} seconds.`,
+            ? "پاس ورڈ میں کم از کم ۶ حروف یا نمبر ہونے چاہئیں۔"
+            : "A password needs at least 6 characters.",
+        );
+      if (mode === "join") {
+        if (pw !== pw2)
+          return setError(
+            ur
+              ? "دونوں پاس ورڈ ایک جیسے نہیں ہیں۔"
+              : "The two passwords are not the same.",
+          );
+        await registerLocalStudent(code, id, pw, name);
+        setMode("signin");
+        setPw("");
+        setPw2("");
+        return setNotice(
+          ur
+            ? "آپ کلاس میں شامل ہو گئے۔ اب سائن اِن کریں۔"
+            : "You have joined the class. Now sign in.",
         );
       }
-      setError(
-        e instanceof Error && e.message === "student-id"
-          ? ur
-            ? "طالب علم کی شناخت میں ۲ سے ۲۴ انگریزی حروف، اعداد یا انڈر اسکور استعمال کریں۔"
-            : "Use 2–24 letters, numbers, underscores or hyphens for the student ID."
-          : ur
-            ? "کلاس کوڈ درست نہیں ہے۔ اپنے استاد سے کوڈ کی تصدیق کریں۔"
-            : "That class code does not match. Check the code with your teacher.",
+      onEnter(await signInLocalStudent(code, id, pw));
+    } catch (e) {
+      const reason = e instanceof LocalAuthError ? e.reason : "";
+      setErrorField(
+        reason === "student-id"
+          ? "id"
+          : reason === "class-code" || reason === "locked"
+            ? "code"
+            : null,
       );
+      const secs =
+        e instanceof LocalAuthError ? e.seconds : joinLockedSeconds();
+      const text: Record<string, [string, string]> = {
+        "student-id": [
+          "Use 2–30 letters, numbers, dots, underscores or hyphens for the Student ID.",
+          "اسٹوڈنٹ آئی ڈی میں ۲ سے ۳۰ انگریزی حروف، اعداد، نقطہ، انڈر اسکور یا ہائفن استعمال کریں۔",
+        ],
+        "class-code": [
+          "That class code does not match. Check the code with your teacher.",
+          "کلاس کوڈ درست نہیں ہے۔ اپنے استاد سے کوڈ کی تصدیق کریں۔",
+        ],
+        locked: [
+          `Too many wrong codes. Try again in ${secs} seconds.`,
+          `بہت زیادہ غلط کوڈ۔ ${secs} سیکنڈ بعد دوبارہ کوشش کریں۔`,
+        ],
+        "account-locked": [
+          `Too many wrong passwords. Wait ${secs} seconds, then try again.`,
+          `بہت بار غلط پاس ورڈ۔ ${secs} سیکنڈ انتظار کریں، پھر دوبارہ کوشش کریں۔`,
+        ],
+        password: [
+          "A password needs at least 6 characters.",
+          "پاس ورڈ میں کم از کم ۶ حروف یا نمبر ہونے چاہئیں۔",
+        ],
+        taken: [
+          "That Student ID is already used in this class. Choose another.",
+          "یہ اسٹوڈنٹ آئی ڈی اس کلاس میں پہلے سے ہے۔ دوسرا چنیں۔",
+        ],
+        closed: [
+          "Your teacher has closed joining for this class.",
+          "استاد نے اس کلاس میں شمولیت بند کر دی ہے۔",
+        ],
+        wrong: [
+          "The class code, Student ID or password is not correct.",
+          "کلاس کوڈ، اسٹوڈنٹ آئی ڈی یا پاس ورڈ درست نہیں ہے۔",
+        ],
+        "no-password": [
+          "This ID has no password yet. Choose “New here? Join your class” to set one.",
+          "اس آئی ڈی کا ابھی پاس ورڈ نہیں ہے۔ “نئے ہیں؟ اپنی کلاس میں شامل ہوں” سے پاس ورڈ بنائیں۔",
+        ],
+      };
+      const pair = text[reason] ?? [
+        "Something went wrong. Try again.",
+        "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+      ];
+      setError(ur ? pair[1] : pair[0]);
     }
   }
   return (
@@ -149,9 +213,13 @@ export function AccessEntry({
             <>
               <h1>
                 {role === "student"
-                  ? ur
-                    ? "اپنی کلاس میں شامل ہوں"
-                    : "Join your class"
+                  ? mode === "join"
+                    ? ur
+                      ? "اپنی کلاس میں شامل ہوں"
+                      : "Join your class"
+                    : ur
+                      ? "اپنی کلاس میں سائن اِن کریں"
+                      : "Sign in to your class"
                   : ur
                     ? "استاد کا ورک اسپیس کھولیں"
                     : "Teacher sign in"}
@@ -196,16 +264,18 @@ export function AccessEntry({
                   void enter();
                 }}
               >
-                <label>
-                  {ur ? "نام" : "Name"}
-                  <input
-                    value={name}
-                    placeholder={ur ? "اپنا نام درج کریں" : "Enter your name"}
-                    maxLength={50}
-                    onChange={(e) => setName(e.target.value)}
-                    autoComplete="off"
-                  />
-                </label>
+                {(role === "teacher" || mode === "join") && (
+                  <label>
+                    {ur ? "نام" : "Name"}
+                    <input
+                      value={name}
+                      placeholder={ur ? "اپنا نام درج کریں" : "Enter your name"}
+                      maxLength={50}
+                      onChange={(e) => setName(e.target.value)}
+                      autoComplete="off"
+                    />
+                  </label>
+                )}
                 {role === "student" && (
                   <>
                     <label>
@@ -246,6 +316,49 @@ export function AccessEntry({
                           ? "اپنے استاد کا دیا ہوا کوڈ درج کریں۔"
                           : "Your teacher will share your class code."}
                       </small>
+                    </label>
+                    <label>
+                      {ur ? "پاس ورڈ" : "Password"}
+                      <input
+                        required
+                        type={showPin ? "text" : "password"}
+                        value={pw}
+                        maxLength={64}
+                        onChange={(e) => setPw(e.target.value)}
+                        autoComplete="off"
+                        dir="ltr"
+                        placeholder="••••••"
+                      />
+                    </label>
+                    {mode === "join" && (
+                      <label>
+                        {ur
+                          ? "پاس ورڈ دوبارہ لکھیں"
+                          : "Type the password again"}
+                        <input
+                          required
+                          type={showPin ? "text" : "password"}
+                          value={pw2}
+                          maxLength={64}
+                          onChange={(e) => setPw2(e.target.value)}
+                          autoComplete="off"
+                          dir="ltr"
+                          placeholder="••••••"
+                        />
+                        <small>
+                          {ur
+                            ? "کم از کم ۶ حروف یا نمبر۔ بھول جائیں تو استاد نیا پاس ورڈ دے سکتا ہے۔"
+                            : "At least 6 letters or numbers. Your teacher can reset it if you forget."}
+                        </small>
+                      </label>
+                    )}
+                    <label className="access-show-pin">
+                      <input
+                        type="checkbox"
+                        checked={showPin}
+                        onChange={(e) => setShowPin(e.target.checked)}
+                      />
+                      {ur ? "پاس ورڈ دکھائیں" : "Show password"}
                     </label>
                   </>
                 )}
@@ -306,6 +419,11 @@ export function AccessEntry({
                     </div>
                   </>
                 )}
+                {notice && (
+                  <p className="access-hint" role="status">
+                    {notice}
+                  </p>
+                )}
                 {error && (
                   <p
                     id="access-form-error"
@@ -318,14 +436,37 @@ export function AccessEntry({
                 <button className="access-primary" type="submit">
                   {ur
                     ? role === "student"
-                      ? "طالب علم کے طور پر جاری رکھیں"
+                      ? mode === "join"
+                        ? "کلاس میں شامل ہوں"
+                        : "سائن اِن کریں"
                       : "استاد کے طور پر جاری رکھیں"
                     : role === "student"
-                      ? "Join class"
+                      ? mode === "join"
+                        ? "Join class"
+                        : "Sign in"
                       : "Open Teacher Workspace"}
                   <span aria-hidden="true">→</span>
                 </button>
               </form>
+              {role === "student" && (
+                <button
+                  type="button"
+                  className="access-server-link"
+                  onClick={() => {
+                    setMode(mode === "join" ? "signin" : "join");
+                    setError("");
+                    setNotice("");
+                  }}
+                >
+                  {mode === "join"
+                    ? ur
+                      ? "پہلے سے شامل ہیں؟ سائن اِن کریں"
+                      : "Already joined? Sign in"
+                    : ur
+                      ? "نئے ہیں؟ اپنی کلاس میں شامل ہوں"
+                      : "New here? Join your class"}
+                </button>
+              )}
               <ConnectSchool onConnected={() => setServer(readServer())} />
             </>
           )}
