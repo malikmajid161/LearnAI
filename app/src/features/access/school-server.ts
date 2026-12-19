@@ -375,6 +375,8 @@ export type ServerClass = {
 };
 const token = (session: AccessSession) => session.remote!.token;
 export const teacherApi = {
+  account: (s: AccessSession) => request<{ name: string; teacherId: string; school: string }>("/teacher/account", token(s), "GET", undefined, s.remote!.server),
+  updateAccount: (s: AccessSession, body: { name: string; teacherId: string; currentPassword: string; newPassword: string }) => request<{ name: string; teacherId: string; token: string }>("/teacher/account", token(s), "PATCH", body, s.remote!.server),
   approve: (s: AccessSession, studentId: string, accept: boolean) =>
     request<{ approvalState: string }>(
       `/teacher/students/${studentId}/approval`,

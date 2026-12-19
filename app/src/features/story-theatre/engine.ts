@@ -173,6 +173,7 @@ export class Theatre {
   actors: Record<string, Actor> = {};
   props: Record<string, Prop> = {};
   lang: Lang = "en";
+  audioLanguage: Lang = "en";
   paused = true;
   muted = false;
   speed = 1;
@@ -797,8 +798,8 @@ export class Theatre {
     others.forEach(
       (o) => (o.headRot = Math.sign((actor.x - o.x) * o.flip) * 4),
     );
-    const url = this.hooks.audioFor(lineId, this.lang);
-    const fallback = 1400 + line[this.lang].length * 55;
+    const url = this.hooks.audioFor(lineId, this.audioLanguage);
+    const fallback = 1400 + line[this.audioLanguage].length * 55;
     try {
       if (url) await this.play(url, fallback);
       else await this.sleep(fallback);

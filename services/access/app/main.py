@@ -78,6 +78,13 @@ class ApprovalDecision(BaseModel):
     accept: bool
 
 
+class TeacherAccountChange(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    teacherId: str = Field(default="", max_length=30)
+    currentPassword: str = Field(max_length=64)
+    newPassword: str = Field(default="", max_length=64)
+
+
 class NewPassword(BaseModel):
     password: str = Field(max_length=64)
 
@@ -482,6 +489,63 @@ def approve_student(student_id: str, body: ApprovalDecision, authorization: str 
         db.execute("UPDATE users SET approval_state = ? WHERE id = ?", (next_state, student_id))
         store.audit(db, teacher["id"], "join-accepted" if body.accept else "join-rejected", student_id)
     return {"approvalState": next_state}
+
+
+@app.get("/teacher/account")
+def teacher_account(authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        school = db.execute("SELECT name FROM schools WHERE id = ?", (teacher["school_id"],)).fetchone()[0]
+    return {"name": teacher["name"], "teacherId": teacher["login_name"] or "", "school": school}
+
+
+@app.patch("/teacher/account")
+def change_teacher_account(body: TeacherAccountChange, authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    now = time.time()
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        account = db.execute("SELECT * FROM users WHERE id = ?", (teacher["id"],)).fetchone()
+        if account["locked_until"] > now:
+            raise HTTPException(429, "locked", headers={"Retry-After": str(max(1, math.ceil(account["locked_until"] - now)))})
+        attempts = account["failures"] + 1
+        db.execute("UPDATE users SET failures = ?, locked_until = ? WHERE id = ?",
+                   (0 if attempts >= MAX_FAILURES else attempts, now + LOCK_SECONDS if attempts >= MAX_FAILURES else 0, teacher["id"]))
+    if not store.pin_matches(body.currentPassword, account["pin_salt"], account["pin_hash"]):
+        raise HTTPException(403, "current-password-incorrect")
+    with store.connect() as db:
+        db.execute("UPDATE users SET failures = 0, locked_until = 0 WHERE id = ?", (teacher["id"],))
+    try:
+        name = clean_name(body.name)
+    except ValueError:
+        raise HTTPException(422, "invalid-name")
+    login_id = body.teacherId.strip().lower()
+    if (login_id or account["login_name"]) and not re.fullmatch(r"[a-z][a-z0-9_]{2,29}", login_id):
+        raise HTTPException(422, "invalid-teacher-id")
+    if body.newPassword and len(body.newPassword) < MIN_PASSWORD:
+        raise HTTPException(422, "password-too-short")
+    changed_login = login_id != (account["login_name"] or "") or bool(body.newPassword)
+    active_token = authorization.removeprefix("Bearer ").strip()
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        current = db.execute("SELECT * FROM users WHERE id = ?", (teacher["id"],)).fetchone()
+        if not store.pin_matches(body.currentPassword, current["pin_salt"], current["pin_hash"]):
+            raise HTTPException(403, "current-password-incorrect")
+        if login_id and db.execute("SELECT 1 FROM users WHERE code_hash = ? AND id != ?", (store.digest(store.teacher_login_key(login_id)), teacher["id"])).fetchone():
+            raise HTTPException(409, "teacher-id-taken")
+        if changed_login:
+            password = body.newPassword or body.currentPassword
+            if login_id:
+                store.set_teacher_login(db, teacher["id"], login_id, password)
+            else:
+                salt = secrets.token_hex(16)
+                db.execute("UPDATE users SET pin_salt = ?, pin_hash = ? WHERE id = ?", (salt, store.hash_pin(password, salt), teacher["id"]))
+                db.execute("DELETE FROM tokens WHERE user_id = ?", (teacher["id"],))
+            active_token = secrets.token_urlsafe(32)
+            db.execute("INSERT INTO tokens VALUES (?, ?, ?)", (store.digest(active_token), teacher["id"], now + TOKEN_SECONDS))
+        db.execute("UPDATE users SET name = ?, failures = 0, locked_until = 0 WHERE id = ?", (name, teacher["id"]))
+        store.audit(db, teacher["id"], "teacher-account-updated", teacher["id"])
+    return {"name": name, "teacherId": login_id, "token": active_token}
 
 
 @app.post("/teacher/students/{student_id}/clear-progress")
