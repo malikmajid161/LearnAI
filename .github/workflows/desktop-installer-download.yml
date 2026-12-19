@@ -1,0 +1,25 @@
+name: Windows installer download
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-installer-artifact]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace app
+      - run: npm run electron:build --workspace @learnai/desktop -- --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LearnAI-Setup
+          path: app/dist-electron/*Setup*.exe
+          retention-days: 7
