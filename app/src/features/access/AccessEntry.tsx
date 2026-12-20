@@ -581,7 +581,7 @@ export function AccessMenu({
             </button>
           )}
           <button onClick={onLeave}>
-            {session.remote
+            {session.remote || session.role === "student"
               ? ur
                 ? "سائن آؤٹ"
                 : "Sign out"
