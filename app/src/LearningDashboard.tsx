@@ -1,3 +1,5 @@
+import { ChapterTopicIcon } from "./ChapterTopicIcon";
+import "./chapter-card-colors.css";
 import { isTeacherPreview } from "./features/access/teacher-preview";
 import { useEffect, useRef, useState } from "react";
 import { ConceptArt } from "./ConceptArt";
@@ -134,7 +136,7 @@ export function LearningDashboard() {
               const chapter = index + 1;
               const isOpen = expanded.has(chapter);
               return (
-                <article className="dashboard-chapter-card" data-state={count === ids.length ? "complete" : index + 1 === nextChapter && next ? "current" : "upcoming"} key={index}>
+                <article className="dashboard-chapter-card" data-chapter={chapter} data-state={count === ids.length ? "complete" : index + 1 === nextChapter && next ? "current" : "upcoming"} key={index}>
                   <div className="dashboard-chapter-row">
                   <a className="dashboard-chapter" href={`#/chapter/${chapter}`}>
                     <ConceptArt kind={concepts[index]} />
@@ -179,9 +181,9 @@ export function LearningDashboard() {
           </div>
           <div className="dashboard-chapters dashboard-future-chapters">
             {chapterTitles.slice(4).map((title, index) => (
-              <article className="dashboard-chapter-card" data-state="locked" key={title.en}>
+              <article className="dashboard-chapter-card" data-chapter={index + 5} data-state="locked" key={title.en}>
                 <div className="dashboard-locked">
-                  <span className="dashboard-lock-icon" aria-hidden="true">◇</span>
+                  <ChapterTopicIcon chapter={index + 5} />
                   <div>
                     <small>{strings.chapter[lang]} {String(index + 5).padStart(2, "0")}</small>
                     <h3>{title[lang]}</h3>

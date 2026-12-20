@@ -8,7 +8,7 @@ import {
   type PublicTeacher,
 } from "./school-server";
 
-export function TeacherPicker({ onConnected, autoConnect = false }: { onConnected: () => void; autoConnect?: boolean }) {
+export function TeacherPicker({ onConnected, autoConnect = false, retrySearch = false }: { onConnected: () => void; autoConnect?: boolean; retrySearch?: boolean }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [remembered] = useState(rememberedTeacher);
@@ -18,11 +18,17 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
   const [error, setError] = useState("");
   const [address, setAddress] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const canDiscover = Boolean(window.learnaiDesktop?.findSchoolServers);
+  const checkedAddress = address ? checkServerAddress(address) : null;
+  const openSchoolDirectly = !canDiscover && window.location.protocol === "https:" && checkedAddress?.ok && new URL(checkedAddress.value).protocol === "http:";
   useEffect(() => {
     let live = true;
     setBusy(true);
     setError("");
     const manual = address ? checkServerAddress(address) : null;
+    if (!canDiscover && (!manual || (manual.ok && window.location.protocol === "https:" && new URL(manual.value).protocol === "http:"))) {
+      setTeachers([]); setBusy(false); return;
+    }
     if (manual && !manual.ok) {
       setError(
         t(
@@ -35,6 +41,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
     }
     let retry: number | undefined;
     let connected = false;
+    let teachersFound = false;
     const cancel = () => { live = false; window.clearTimeout(retry); };
     cancelSearch.current = cancel;
     async function connect(teacher: PublicTeacher) {
@@ -57,7 +64,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
           }
         } catch { /* Rediscover the same teacher if the saved address changed. */ }
       }
-      const servers = manual?.ok ? [manual.value] : await window.learnaiDesktop!.findSchoolServers!();
+      const servers = manual?.ok ? [manual.value] : await window.learnaiDesktop?.findSchoolServers?.() ?? [];
       if (!live) return;
       const found = await Promise.allSettled(
         [...new Set(servers)].map(async server =>
@@ -69,6 +76,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
         if (result.status === "fulfilled")
           for (const teacher of result.value) unique.set(teacher.id, teacher);
       const teachers = [...unique.values()];
+      teachersFound = teachers.length > 0;
       setTeachers(teachers);
       const match = autoConnect && !manual && remembered ? teachers.find(teacher => teacher.id === remembered.id) : null;
       if (match) await connect(match);
@@ -86,18 +94,18 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
       .finally(() => {
         if (live) {
           setBusy(false);
-          if (autoConnect && remembered && !connected && !manual)
+          if (((retrySearch && canDiscover && !teachersFound) || (autoConnect && remembered)) && !connected && !manual)
             retry = window.setTimeout(() => setAttempt(value => value + 1), 10000);
         }
       });
     return cancel;
-  }, [attempt, autoConnect, remembered]);
+  }, [attempt, autoConnect, remembered, retrySearch, canDiscover]);
   return (
     <section className="teacher-picker">
-      <h2>{autoConnect && remembered ? t("Connecting to your teacher", "آپ کے استاد سے رابطہ ہو رہا ہے") : t("Choose your teacher", "اپنا استاد منتخب کریں")}</h2>
+      <h2>{!canDiscover ? t("Find your school", "اپنا اسکول تلاش کریں") : autoConnect && remembered ? t("Connecting to your teacher", "آپ کے استاد سے رابطہ ہو رہا ہے") : t("Choose your teacher", "اپنا استاد منتخب کریں")}</h2>
       {autoConnect && remembered && <p>{t(`Remembered teacher: ${remembered.name}. Your sign-in opens automatically when their server is available.`, `یاد رکھا گیا استاد: ${remembered.name}۔ سرور دستیاب ہونے پر سائن اِن خود کھل جائے گا۔`)}</p>}
       <p>
-        {autoConnect && remembered ? t(
+        {!canDiscover ? t("Use the school address shown on your teacher’s laptop. Connect to that school first; then use its class code and your Student ID/password.", "استاد کے لیپ ٹاپ پر دکھایا گیا اسکول کا پتہ استعمال کریں۔ پہلے اسی اسکول سے جڑیں، پھر اس کا کلاس کوڈ اور اپنی اسٹوڈنٹ آئی ڈی / پاس ورڈ استعمال کریں۔") : autoConnect && remembered ? t(
           "Use the same Wi-Fi as your teacher. Sign in to continue with your saved progress. Choose a name below only if you want to change teachers.",
           "استاد والے وائی فائی سے جڑیں۔ اپنی محفوظ پیش رفت کے ساتھ جاری رکھنے کے لیے سائن اِن کریں۔ استاد بدلنا ہو تو نیچے نام چنیں۔",
         ) : t(
@@ -113,7 +121,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
           )}
         </p>
       )}
-      {!busy && teachers.length === 0 && (
+      {!busy && teachers.length === 0 && canDiscover && (
         <p role="status">
           {t(
             "No teacher found yet. Ask your teacher to start their school server, then search again.",
@@ -157,7 +165,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
           {error}
         </p>
       )}
-      <button
+      {canDiscover && <button
         type="button"
         disabled={busy}
         onClick={() => {
@@ -166,9 +174,9 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
         }}
       >
         {t("Find teachers again", "اساتذہ دوبارہ تلاش کریں")}
-      </button>
-      <details>
-        <summary>{t("More connection options", "رابطے کے مزید طریقے")}</summary>
+      </button>}
+      <details open={!canDiscover || undefined}>
+        <summary>{canDiscover ? t("More connection options", "رابطے کے مزید طریقے") : t("School address", "اسکول کا پتہ")}</summary>
         <label>
           {t("Teacher's server address", "استاد کے سرور کا پتہ")}
           <input
@@ -178,13 +186,13 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
             placeholder="192.168.1.20:8100"
           />
         </label>
-        <button
+        {openSchoolDirectly && checkedAddress?.ok ? <div className="access-school-browser-link"><p>{t("Open your teacher’s school page on the same Wi-Fi to use class sign-in. Keep the teacher’s server running.", "کلاس میں سائن اِن کے لیے اسی وائی فائی پر استاد کا اسکول صفحہ کھولیں۔ استاد کا سرور چلتا رہنا چاہیے۔")}</p><a className="access-primary" href={checkedAddress.value + "/"} target="_blank" rel="noreferrer">{t("Open school sign-in", "اسکول کا سائن اِن کھولیں")} →</a></div> : <button
           type="button"
           disabled={busy}
           onClick={() => setAttempt((value) => value + 1)}
         >
           {t("Find teacher at this address", "اس پتے پر استاد تلاش کریں")}
-        </button>
+        </button>}
       </details>
     </section>
   );

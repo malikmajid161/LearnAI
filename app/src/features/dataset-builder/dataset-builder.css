@@ -679,7 +679,7 @@
 
 /* Playful touches: every category gets its own colour, pictures can be picked up and moved. */
 .dataset-builder-category { border-block-start: 6px solid var(--cat, var(--course-line)); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
-.dataset-builder-category.is-receiving { transform: scale(1.025); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cat) 35%, transparent); background: color-mix(in srgb, var(--cat) 10%, var(--course-surface)); }
+.dataset-builder-category.is-receiving { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cat) 35%, transparent); background: color-mix(in srgb, var(--cat) 8%, var(--course-surface)); }
 .dataset-builder-category .dataset-count-pill { background: var(--cat, var(--learn-tint)); color: #fff; font-weight: 700; }
 .dataset-builder-category h3 { color: color-mix(in srgb, var(--cat, currentColor) 70%, #000); }
 .dataset-example-preview .is-draggable { cursor: grab; border-radius: 12px; transition: transform 0.12s; }
@@ -698,3 +698,25 @@ html[data-theme="dark"] #root .dataset-builder input::placeholder { color: #a9bd
 #root .dataset-builder .dataset-builder-message { display: flex; align-items: start; gap: 12px; background: #fff3d5; color: #6e3b06; border: 1px solid #dea34b; border-inline-start: 5px solid #c87912; padding: 16px 18px; border-radius: 12px; font-weight: 600; line-height: 1.7; }
 #root .dataset-builder .dataset-builder-message::before { content: "⚠"; flex: 0 0 auto; font-size: 1.3rem; }
 html[data-theme="dark"] #root .dataset-builder .dataset-builder-message { background: #48371f; color: #ffe0a8; border-color: #c99445; }
+
+/* Leave room to drop a picture even when a category already has examples. */
+.dataset-builder-grid { gap:24px; }
+.dataset-builder-category { padding:22px; }
+.dataset-builder-category .dataset-dropzone { min-block-size:132px !important; padding:16px 12px; border-radius:12px; }
+.dataset-builder-category .dataset-example-preview { gap:12px; margin-block:20px 14px; }
+#root .dataset-builder .dataset-picture-target { display:grid; align-content:center; gap:8px; width:100%; min-height:86px; box-sizing:border-box; padding:16px; border:2px dashed color-mix(in srgb,var(--cat) 45%,#aab5c3); border-radius:12px; background:color-mix(in srgb,var(--cat) 4%,var(--course-surface)); text-align:center; color:var(--course-ink); font:inherit; cursor:pointer; }
+.dataset-picture-target strong { font-size:.88rem; }
+.dataset-picture-target span { font-size:.76rem; line-height:1.65; color:var(--learn-muted,#52687b); }
+#root .dataset-builder .dataset-picture-target.is-ready { border-style:solid; background:color-mix(in srgb,var(--cat) 10%,var(--course-surface)); }
+.is-receiving .dataset-picture-target { outline:3px solid var(--cat); outline-offset:3px; }
+.dataset-example-preview .is-picked-up { opacity:.65; outline:3px dashed var(--cat); }
+.dataset-example-preview .is-draggable:focus-visible { outline:3px solid #1263b7; outline-offset:3px; }
+.dataset-example-preview .just-moved { outline:3px solid #24966f; outline-offset:3px; }
+.dataset-preview-note { display:block; margin:12px 0; color:var(--learn-muted,#52687b); font-size:.76rem; line-height:1.6; }
+#root .dataset-builder .dataset-card-feedback { padding:12px 14px; border:1px solid #b8d5e8; border-inline-start-width:4px; border-radius:10px; background:#edf6fc; color:#26536e; line-height:1.6; font-size:.85rem; overflow-wrap:anywhere; }
+#root .dataset-builder .dataset-card-feedback[data-tone="success"] { background:#e9f7ef; color:#205d45; border-color:#7eb99d; }
+#root .dataset-builder .dataset-card-feedback:is([data-tone="error"],[data-tone="warning"]) { background:#fff3df; color:#784609; border-color:#d3a66b; }
+html[data-theme="dark"] #root .dataset-builder .dataset-card-feedback { background:#203a50; color:#cee7fa; border-color:#668eab; }
+html[data-theme="dark"] #root .dataset-builder .dataset-card-feedback[data-tone="success"] { background:#1e4037; color:#b2e5cf; border-color:#508c75; }
+html[data-theme="dark"] #root .dataset-builder .dataset-card-feedback:is([data-tone="error"],[data-tone="warning"]) { background:#49361f; color:#ffe1ad; border-color:#b68d53; }
+@media(max-width:540px){ .dataset-builder-category { padding:16px; } .dataset-builder-grid { gap:20px; } }
