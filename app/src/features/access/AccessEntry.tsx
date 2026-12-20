@@ -129,7 +129,6 @@ export function AccessEntry({
       if (role === "teacher") return await enterTeacher();
       if (PUBLIC_WEB) {
         setOffline(false);
-       
         return;
       }
       if (pw.length < PASSWORD_MIN)
@@ -231,7 +230,7 @@ export function AccessEntry({
             />
           ) : (
             <>
-              <h1>
+              {!findingSchool && <><h1>
                 {role === "student"
                   ? mode === "join"
                     ? ur
@@ -252,7 +251,7 @@ export function AccessEntry({
                   : ur
                     ? "اپنی کلاس اور طلبہ کی پیش رفت دیکھیں۔"
                     : "Manage your classroom and view student progress."}
-              </p>
+              </p></>}
               <div
                 className="access-roles"
                 role="group"

@@ -304,14 +304,14 @@ export function SchoolSignIn({
           val(checkClassCode(classCode)),
           val(checkStudentId(studentId)),
           password,
-          teacher?.id,
+          selectedTeacher()?.id,
         );
         if (registered.approvalPending)
           setWaiting({
             classCode: val(checkClassCode(classCode)),
             id: val(checkStudentId(studentId)),
             password,
-            teacherName: registered.teacherName || teacher?.name || "",
+            teacherName: registered.teacherName || selectedTeacher()?.name || "",
           });
         setMode("student");
         setPassword("");
@@ -371,7 +371,7 @@ export function SchoolSignIn({
 
   const titles: Record<Mode, [string, string]> = {
     student: ["Sign in to your class", "اپنی کلاس میں سائن اِن کریں"],
-    register: ["Join your class", "اپنی کلاس میں شامل ہوں"],
+    register: ["Create account", "اپنی کلاس میں شامل ہوں"],
     staff: ["Teacher sign in", "استاد کا سائن اِن"],
     change: ["Choose a new password", "نیا پاس ورڈ چنیں"],
   };
