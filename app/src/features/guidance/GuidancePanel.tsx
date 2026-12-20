@@ -7,6 +7,7 @@ import knowledge from "../../../../chapters/ch01_what_is_ai/chatbot/knowledge.js
 import strings from "./strings.json";
 import chapterTwoKnowledge from "../../../../chapters/ch02_data_the_fuel_of_ai/chatbot/knowledge.json";
 const allKnowledge = [...knowledge, ...chapterTwoKnowledge];
+import teacherKnowledge from "./teacher-knowledge.json";
 import "./guidance.css";
 
 export const assessmentRoute = (hash: string) => /^#\/chapter\/[1-9]\d*\/quiz(?:\/|$)/.test(hash);
@@ -26,7 +27,7 @@ function questionLanguage(value: string): "en" | "ur" {
     : "en";
 }
 /** Guidance Panel at this module boundary. */
-export function GuidancePanel() {
+export function GuidancePanel({ teacher = false }: { teacher?: boolean } = {}) {
   const { language } = useInterfaceLanguage();
   const ur = language === "ur";
   const [hash, setHash] = useState(window.location.hash),
@@ -54,9 +55,14 @@ export function GuidancePanel() {
     blocked: "جانچ کے دوران مدد بند ہے۔ مدد کے لیے سبق پر واپس جائیں۔",
   };
   const t = (id: keyof typeof strings) =>
-    ur ? (labels[id] ?? strings[id].en) : strings[id].en;
-  const blocked = assessmentRoute(hash) && assessmentActive;
-  const chapter = Number(
+    teacher && id === "intro" ? (ur ? "کلاس اور طلبہ کے بارے میں سوال کریں۔" : "Ask about your classes and students.")
+    : teacher && id === "unknown" ? (ur ? "نیچے سے کوئی سوال چنیں۔" : "Try one of the suggested teacher questions.")
+    : teacher && id === "source" ? (ur ? "استاد کی رہنمائی" : "Teacher guide")
+    : ur ? (labels[id] ?? strings[id].en) : strings[id].en;
+  const blocked = !teacher && assessmentRoute(hash) && assessmentActive;
+  const entries = teacher ? teacherKnowledge : allKnowledge;
+  const title = teacher ? (ur ? "استاد کی رہنمائی" : "Teacher help") : (ur ? "روبو سے پوچھیں" : "Ask Robo");
+  const chapter = teacher ? 0 : Number(
     hash.match(/chapter\/(\d+)/)?.[1] ?? hash.match(/lesson\/(\d+)/)?.[1] ?? 1,
   );
   useEffect(() => {
@@ -106,7 +112,7 @@ export function GuidancePanel() {
     const question = value.trim().slice(0, 400);
     if (!question || blocked) return;
     const lang = questionLanguage(question);
-    const reply = retrieveGuidance(allKnowledge, {
+    const reply = retrieveGuidance(entries, {
       query: question.replace(/\bwaht\b/gi, "what"),
       chapter,
       lang,
@@ -132,8 +138,8 @@ export function GuidancePanel() {
       <button
         ref={trigger}
         className="guidance-trigger"
-        aria-label={ur ? "روبو سے پوچھیں" : "Ask Robo"}
-        title={ur ? "روبو سے پوچھیں" : "Ask Robo"}
+        aria-label={title}
+        title={title}
         aria-expanded={open}
         aria-controls="lesson-guidance"
         onClick={() => setOpen(!open)}
@@ -155,9 +161,9 @@ export function GuidancePanel() {
           <header>
             <div>
               <span className="guidance-kicker">
-                {ur ? "سیکھنے کی رہنمائی" : "Learning guide"}
+                {teacher ? "LearnAI" : ur ? "سیکھنے کی رہنمائی" : "Learning guide"}
               </span>
-              <h2 id="guidance-title">{ur ? "روبو سے پوچھیں" : "Ask Robo"}</h2>
+              <h2 id="guidance-title">{title}</h2>
             </div>
             <button onClick={close} aria-label={t("close")}>
               ×
@@ -243,7 +249,7 @@ export function GuidancePanel() {
                 <details className="guidance-suggested">
                   <summary>{t("suggestions")}</summary>
                   <div className="guidance-suggestions">
-                    {allKnowledge
+                    {entries
                       .filter((entry) => entry.chapter === chapter)
                       .map((entry) => (
                         <button

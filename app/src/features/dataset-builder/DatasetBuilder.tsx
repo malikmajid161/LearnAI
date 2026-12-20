@@ -118,15 +118,6 @@ export function DatasetBuilder() {
     void listDatasets()
       .then((list) => {
         setAll(list);
-        // First visit: open a ready-made practice set so nothing has to be imported (FR-DSB-002).
-        let seen = false;
-        try {
-          seen = localStorage.getItem("learnai.dataset.sampled") === "1";
-          if (!list.length && !seen) localStorage.setItem("learnai.dataset.sampled", "1");
-        } catch {
-          /* Without storage the sample is simply offered again. */
-        }
-        if (!list.length && !seen && mounted.current) void sample("shapes");
       })
       .catch(() => {
         setAll([]);

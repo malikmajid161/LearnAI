@@ -91,6 +91,11 @@ app.whenReady().then(async () => {
       return schoolHost[method](input);
     });
   }
+  ipcMain.handle("learnai:open-student", async event => {
+    if (event.senderFrame?.url.split("#")[0] !== pathToFileURL(rendererPath).href || !schoolHost.isRunning())
+      throw new Error("school-server-required");
+    await shell.openExternal("http://127.0.0.1:8100/");
+  });
   Menu.setApplicationMenu(null);
   try {
     await openWindow();

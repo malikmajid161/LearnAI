@@ -95,6 +95,7 @@ export function ImageTraining() {
     [values, setValues] = useState<Record<number, string>>({});
   const [prediction, setPrediction] = useState<{
       scores: Record<string, number>;
+      automatic?: boolean;
       data?: string;
       text?: string;
     } | null>(null),
@@ -103,7 +104,9 @@ export function ImageTraining() {
     generation = useRef(0),
     used = useRef<Collection | null>(null),
     pending = useRef<Example | null>(null),
-    running = useRef(false);
+    running = useRef(false),
+    predictionStarted = useRef(0),
+    automaticPrediction = useRef(false);
   useEffect(() => {
     void listDatasets()
       .then((list) => {
@@ -209,6 +212,14 @@ export function ImageTraining() {
           setTrained(true);
           setBusy(false);
           running.current = false;
+          const sample = prepared.examples.find(example => example.split === "test");
+          if (sample) {
+            pending.current = sample;
+            predictionStarted.current = performance.now();
+            automaticPrediction.current = true;
+            setPredicting(true);
+            active.postMessage({ type: "predict", example: sample });
+          }
           const run: Run = {
             id: crypto.randomUUID(),
             when: Date.now(),
@@ -232,12 +243,14 @@ export function ImageTraining() {
             );
           }
         } else if (response.type === "prediction") {
-          setPrediction({
-            scores: response.scores,
-            data: pending.current?.data,
-            text: pending.current?.text,
-          });
-          setPredicting(false);
+          const example = pending.current;
+          const automatic = automaticPrediction.current;
+          const show = () => {
+            if (token !== generation.current) return;
+            setPrediction({ scores: response.scores, data: example?.data, text: example?.text, automatic });
+            setPredicting(false);
+          };
+          window.setTimeout(show, Math.max(0, 5_000 - (performance.now() - predictionStarted.current)));
         } else {
           setBusy(false);
           setPredicting(false);
@@ -273,6 +286,9 @@ export function ImageTraining() {
     if (!trained || !worker.current) return;
     setError("");
     pending.current = example;
+    predictionStarted.current = performance.now();
+    automaticPrediction.current = false;
+    setPrediction(null);
     setPredicting(true);
     worker.current.postMessage({ type: "predict", example });
   }
@@ -794,7 +810,7 @@ export function ImageTraining() {
                 {predicting && (
                   <p role="status">
                     {t(
-                      "Computing the prediction…",
+                      "Preparing the prediction · about 5 seconds",
                       "پیش گوئی حساب سے نکل رہی ہے…",
                     )}
                   </p>
@@ -813,7 +829,7 @@ export function ImageTraining() {
                         <audio controls src={prediction.data} />
                       ))}
                     <div>
-                      <p>{t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
+                      <p>{prediction.automatic ? t("Prediction on a held-out test example", "علیحدہ ٹیسٹ مثال پر پیش گوئی") : t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
                       <h3>
                         <bdi>{best[0]}</bdi>
                       </h3>

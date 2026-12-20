@@ -4,6 +4,12 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("learnaiDesktop", {
   groq: { remember: input => ipcRenderer.invoke("learnai:groq-remember",input) },
   checkForUpdates: () => ipcRenderer.invoke("learnai:check-for-updates"),
+  onUpdateProgress: callback => {
+    const listen = (_, update) => callback(update);
+    ipcRenderer.on("learnai:update-progress", listen);
+    return () => ipcRenderer.removeListener("learnai:update-progress", listen);
+  },
+  openStudent: () => ipcRenderer.invoke("learnai:open-student"),
   schoolHost: {
     status: () => ipcRenderer.invoke("learnai:school-host:status"),
     setup: input => ipcRenderer.invoke("learnai:school-host:setup", input),
