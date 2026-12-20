@@ -29,3 +29,5 @@ Shared school records, teacher administration and optional Groq calls require th
 Follow-up UI verification: Ask Robo was checked at desktop and 390x844 mobile size with a submitted question; its composer remains visible and the previous empty vertical area is removed. Typecheck and 229 existing frontend tests pass after the UI corrections.
 
 Owner reference clarified: the interface immediately after PR #91 is the baseline. The web chooser does not replace that sign-in screen. Chapter cards received requested topic colours/icons without layout or progression changes. Datasets and training records remain scoped to their existing device/browser/account; publishing the website never copies private desktop records into public assets.
+
+GitHub Pages: public-learning-checks.yml builds and uploads the static app on main, then deploy-pages publishes the github-pages environment with a short-lived OIDC token. The project Pages configuration uses workflow builds. The account-level legacy custom domain must be resolved separately with owner authorization before the default GitHub link stops inheriting its redirect.
