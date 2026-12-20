@@ -29,3 +29,15 @@
   min-height: 44px;
   max-width: 100%;
 }
+
+.llm-guide { margin-block: 20px; padding: 16px; border-radius: 18px; border: 2px solid #c9d3ff; background: linear-gradient(180deg, #f4f6ff, #fff); }
+.llm-guide h3 { margin-block: 20px 6px; }
+.llm-guide h4 { margin-block: 12px 4px; }
+.llm-guide details { border: 2px solid var(--course-line); border-radius: 12px; padding: 4px 12px; margin-block: 8px; background: #fff; }
+.llm-guide summary { cursor: pointer; min-block-size: 44px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.llm-guide summary span { opacity: .75; font-size: .9rem; }
+.llm-guide details a { display: inline-flex; gap: 6px; align-items: center; min-block-size: 44px; font-weight: 700; }
+.llm-prompt { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.llm-prompt blockquote { flex: 1 1 220px; margin: 0; padding: 10px 14px; border-inline-start: 5px solid #3e63dd; background: #eef1ff; border-radius: 10px; color: #1b2340; }
+.llm-prompt button { min-block-size: 44px; min-inline-size: 88px; border-radius: 10px; border: 2px solid #3e63dd; background: #fff; color: #1b2340; font-weight: 700; padding: 6px 14px; cursor: pointer; }
+.llm-bad { color: #7a2e0b; background: #fff0e3; padding: 8px 12px; border-radius: 10px; }

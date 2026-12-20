@@ -676,3 +676,17 @@
 .dataset-type-card > span:not(.dataset-type-choice) {
   font-size: 0.92rem;
 }
+
+/* Playful touches: every category gets its own colour, pictures can be picked up and moved. */
+.dataset-builder-category { border-block-start: 6px solid var(--cat, var(--course-line)); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+.dataset-builder-category.is-receiving { transform: scale(1.025); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cat) 35%, transparent); background: color-mix(in srgb, var(--cat) 10%, var(--course-surface)); }
+.dataset-builder-category .dataset-count-pill { background: var(--cat, var(--learn-tint)); color: #fff; font-weight: 700; }
+.dataset-builder-category h3 { color: color-mix(in srgb, var(--cat, currentColor) 70%, #000); }
+.dataset-example-preview .is-draggable { cursor: grab; border-radius: 12px; transition: transform 0.12s; }
+.dataset-example-preview .is-draggable:hover { transform: translateY(-3px) rotate(-1.5deg); }
+.dataset-example-preview .is-draggable:active { cursor: grabbing; }
+.dataset-example-preview .is-draggable img { border-color: var(--cat, var(--course-line)); border-width: 2px; }
+.dataset-drag-hint { padding: 10px 14px; border-radius: 12px; background: #e9eeff; color: #1c2f7a; font-weight: 600; }
+.dataset-samples[open] > summary { font-weight: 800; }
+.dataset-samples .dataset-builder-actions button { min-block-size: 56px; font-weight: 700; border-width: 2px; }
+@media (prefers-reduced-motion: reduce) { .dataset-builder-category, .dataset-example-preview .is-draggable { transition: none; } }

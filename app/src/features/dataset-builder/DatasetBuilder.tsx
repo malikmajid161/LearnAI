@@ -94,6 +94,7 @@ export function DatasetBuilder() {
     [features, setFeatures] = useState<number[]>([]);
   const picker = useRef<HTMLInputElement>(null),
     pickFor = useRef(""),
+    moving = useRef(""),
     lock = useRef(false),
     parser = useRef<Worker | null>(null),
     panel = useRef<HTMLElement>(null),
@@ -101,7 +102,18 @@ export function DatasetBuilder() {
   useEffect(() => {
     mounted.current = true;
     void listDatasets()
-      .then(setAll)
+      .then((list) => {
+        setAll(list);
+        // First visit: open a ready-made practice set so nothing has to be imported (FR-DSB-002).
+        let seen = false;
+        try {
+          seen = localStorage.getItem("learnai.dataset.sampled") === "1";
+          if (!list.length && !seen) localStorage.setItem("learnai.dataset.sampled", "1");
+        } catch {
+          /* Without storage the sample is simply offered again. */
+        }
+        if (!list.length && !seen && mounted.current) void sample("shapes");
+      })
       .catch(() => {
         setAll([]);
         setMessage(
@@ -130,6 +142,7 @@ export function DatasetBuilder() {
   const sizes = { train: 0, validation: 0, test: 0 };
   for (const example of current?.examples ?? [])
     if (example.split) sizes[example.split]++;
+  const CATEGORY_COLOURS = ["#e5484d", "#3e63dd", "#30a46c", "#f5a524", "#8e4ec6", "#12a594"];
   const kinds: { id: DataKind; name: string; help: string }[] = [
     {
       id: "images",
@@ -587,6 +600,29 @@ export function DatasetBuilder() {
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
+  async function moveExample(id: string, label: string) {
+    if (!current || !acquire()) return;
+    try {
+      const example = current.examples.find((item) => item.id === id);
+      if (!example || example.label === label) return;
+      await save(
+        changeCollection(current, {
+          examples: current.examples.map((item) =>
+            item.id === id ? { ...item, label } : item,
+          ),
+        }),
+      );
+      setMessage(
+        t(
+          `Moved to “${label}”. Wrong labels teach the model wrong things, so check it later in Training.`,
+          `“${label}” میں منتقل ہوئی۔ غلط لیبل ماڈل کو غلط سکھاتے ہیں، اس لیے ٹریننگ میں نتیجہ دیکھیں۔`,
+        ),
+      );
+    } finally {
+      moving.current = "";
+      release();
+    }
+  }
   const chooseFiles = (label: string) => {
     pickFor.current = label;
     picker.current?.click();
@@ -604,7 +640,9 @@ export function DatasetBuilder() {
       }}
       onDragLeave={() => setDragging("")}
       onDrop={(event) => {
+        if (!event.dataTransfer.files.length) return; // a picture being moved: the box handles it
         event.preventDefault();
+        event.stopPropagation();
         setDragging("");
         void addFiles(label, Array.from(event.dataTransfer.files));
       }}
@@ -842,7 +880,7 @@ export function DatasetBuilder() {
                 )}
               </p>
               {kind === "images" && (
-                <details className="dataset-samples">
+                <details className="dataset-samples" open>
                   <summary>
                     {t(
                       "Just exploring? Try generated practice pictures",
@@ -1203,9 +1241,34 @@ export function DatasetBuilder() {
                       </p>
                     </div>
                   )}
+                  {current.kind === "images" && current.examples.length > 0 && (
+                    <p className="dataset-drag-hint">
+                      ✋ {t(
+                        "Drag a picture into another box to move it. Open “Manage” to move with a menu.",
+                        "تصویر کو دوسرے ڈبے میں گھسیٹ کر منتقل کریں۔ مینو سے منتقل کرنے کے لیے “دیکھیں یا بدلیں” کھولیں۔",
+                      )}
+                    </p>
+                  )}
                   <div className="dataset-builder-grid">
-                    {current.categories.map((label) => (
-                      <article key={label} className="dataset-builder-category">
+                    {current.categories.map((label, index) => (
+                      <article
+                        key={label}
+                        className={`dataset-builder-category ${dragging === label && moving.current ? "is-receiving" : ""}`}
+                        style={{ ["--cat" as string]: CATEGORY_COLOURS[index % CATEGORY_COLOURS.length] }}
+                        onDragOver={(event) => {
+                          if (!moving.current) return;
+                          event.preventDefault();
+                          event.dataTransfer.dropEffect = "move";
+                          setDragging(label);
+                        }}
+                        onDragLeave={() => setDragging("")}
+                        onDrop={(event) => {
+                          if (!moving.current) return;
+                          event.preventDefault();
+                          setDragging("");
+                          void moveExample(moving.current, label);
+                        }}
+                      >
                         <header>
                           <h3>
                             <bdi>{label}</bdi>
@@ -1268,9 +1331,22 @@ export function DatasetBuilder() {
                         <div className="dataset-example-preview">
                           {current.examples
                             .filter((example) => example.label === label)
-                            .slice(0, 6)
+                            .slice(0, current.kind === "images" ? 12 : 6)
                             .map((example) => (
-                              <div key={example.id}>
+                              <div
+                                key={example.id}
+                                className={current.kind === "images" ? "is-draggable" : undefined}
+                                draggable={current.kind === "images" && !busy}
+                                onDragStart={(event) => {
+                                  moving.current = example.id;
+                                  event.dataTransfer.setData("text/plain", example.id);
+                                  event.dataTransfer.effectAllowed = "move";
+                                }}
+                                onDragEnd={() => {
+                                  moving.current = "";
+                                  setDragging("");
+                                }}
+                              >
                                 {current.kind === "images" ? (
                                   <img
                                     src={example.data}
