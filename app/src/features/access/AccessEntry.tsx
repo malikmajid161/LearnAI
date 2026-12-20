@@ -1,3 +1,4 @@
+import { StudentPasswordHelp } from "./StudentPasswordHelp";
 import { SchoolHostPanel } from "./SchoolHostPanel";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
@@ -267,6 +268,7 @@ export function AccessEntry({
                   </button>
                 ))}
               </div>
+              {role === "student" && <StudentPasswordHelp />}
               {role === "teacher" && canHost && <p className="access-hint">{ur ? "اسی لیپ ٹاپ پر سرور شروع کریں، پھر کلاس بنائیں۔ طلبہ اسی وائی فائی سے جڑیں گے۔" : "Start a server on this laptop, then create a class. Students connect on the same Wi-Fi."}</p>}
               {role === "student" && !offline && window.learnaiDesktop?.findSchoolServer ? <>
                 <ConnectSchool autoConnect onConnected={() => setServer(readServer())}/>

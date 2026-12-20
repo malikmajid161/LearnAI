@@ -1,3 +1,4 @@
+import { StudentPasswordHelp } from "./StudentPasswordHelp";
 import { forgetTeacher } from "./teacher-connection";
 import type { SchoolHostAPI } from "./school-host-types";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
@@ -543,6 +544,7 @@ export function SchoolSignIn({
           <span aria-hidden="true">→</span>
         </button>
       </form>
+      {mode === "student" && <StudentPasswordHelp />}
       {mode !== "change" && (
         <>
           {mode !== "student" && (
