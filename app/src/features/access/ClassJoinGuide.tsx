@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
+import { readServer } from "./school-server";
 
 export function ClassJoinGuide({
   code,
@@ -13,6 +14,22 @@ export function ClassJoinGuide({
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [copied, setCopied] = useState("");
+  const [schoolLinks, setSchoolLinks] = useState<string[]>([]);
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      try {
+        const host = window.learnaiDesktop?.schoolHost;
+        const candidates = host ? (await host.status()).urls : [readServer()];
+        const links = candidates.filter(value => {
+          try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) && !["localhost", "0.0.0.0", "[::1]"].includes(url.hostname) && !url.hostname.startsWith("127."); }
+          catch { return false; }
+        });
+        if (live) setSchoolLinks([...new Set(links)]);
+      } catch { /* The class code and desktop discovery remain available. */ }
+    })();
+    return () => { live = false; };
+  }, []);
   return (
     <div className="class-join-guide">
       <p>
@@ -47,7 +64,7 @@ export function ClassJoinGuide({
         </button>
       </div>
       {copied && <p role="status">{copied}</p>}
-      <p role="status">
+      <p role="status" className="class-join-status" data-open={open}>
         {open
           ? t(
               "Joining is open. Students can join now.",
@@ -58,6 +75,7 @@ export function ClassJoinGuide({
               "شمولیت بند ہے۔ نئے طلبہ کو بلانے سے پہلے نیچے شمولیت کھولیں دبائیں۔",
             )}
       </p>
+      {schoolLinks.length > 0 && <div className="class-school-link"><strong>{t("Students using a browser: open this school link", "براؤزر والے طلبہ: اسکول کا یہ لنک کھولیں")}</strong><p>{t("Use the same Wi-Fi. Open this address, then enter the class code above. 127.0.0.1 opens the student's own laptop, not your school server.", "اسی وائی فائی سے جڑیں۔ یہ پتہ کھول کر اوپر والا کلاس کوڈ لکھیں۔ 127.0.0.1 سے طالب علم کا اپنا لیپ ٹاپ کھلتا ہے، آپ کا اسکول سرور نہیں۔")}</p>{schoolLinks.map(link => <a key={link} href={link} target="_blank" rel="noreferrer"><bdi>{link}</bdi></a>)}<button type="button" onClick={async () => { try { await navigator.clipboard.writeText(schoolLinks[0]); setCopied(t("School link copied. Share it with students on your Wi-Fi.", "اسکول کا لنک کاپی ہو گیا۔ اسی وائی فائی والے طلبہ کو دیں۔")); } catch { setCopied(t("Select the school address above and copy it.", "اوپر اسکول کا پتہ منتخب کرکے کاپی کریں۔")); } }}>{t("Copy school link", "اسکول کا لنک کاپی کریں")}</button></div>}
       <details className="class-join-instructions"><summary>
         {t("What students do on their laptop", "طلبہ اپنے لیپ ٹاپ پر کیا کریں")}
       </summary>

@@ -562,6 +562,14 @@
 .class-join-code-row { padding: 16px; border: 1px dashed #b8acee; border-radius: 16px; background: var(--workspace-tint); justify-content: space-between; }
 .class-join-code-row output { color: var(--workspace-indigo); font-family: ui-monospace, Consolas, monospace; }
 .class-join-guide > p { font-size: .85rem; line-height: 1.6; }
+.class-join-status { padding:12px 14px; border:1px solid #95c9b1; border-radius:10px; background:#eaf8f0; color:#225b43; font-weight:650; }
+.class-join-status[data-open="false"] { border-color:#d8a55e; background:#fff2da; color:#754609; }
+.class-school-link { display:grid; gap:10px; padding:16px; margin:16px 0; border:1px solid var(--learn-rule,#bed5e6); border-radius:12px; background:var(--learn-tint,#edf6fc); }
+.class-school-link p { margin:0; font-size:.84rem; line-height:1.7; }
+.class-school-link a { overflow-wrap:anywhere; }
+.class-school-link button { justify-self:start; min-height:44px; }
+html[data-theme="dark"] .class-join-status { background:#214538; color:#c4ebd9; border-color:#548b72; }
+html[data-theme="dark"] .class-join-status[data-open="false"] { background:#493820; color:#ffe2b5; border-color:#ad854c; }
 .class-join-instructions { margin-block-start: 18px; border-block-start: 1px solid var(--workspace-line); padding-block-start: 10px; }
 .class-join-instructions summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; color: var(--workspace-indigo); font-weight: 650; font-size: .9rem; }
 .class-join-instructions summary::before { content: "+"; margin-inline-end: 10px; font-size: 1.2rem; }

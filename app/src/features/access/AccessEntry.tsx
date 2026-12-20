@@ -1,4 +1,5 @@
 import { StudentPasswordHelp } from "./StudentPasswordHelp";
+import { PUBLIC_WEB } from "./public-web";
 import { SchoolHostPanel } from "./SchoolHostPanel";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
@@ -56,7 +57,10 @@ export function AccessEntry({
   const [server, setServer] = useState(() => window.learnaiDesktop?.findSchoolServer ? "" : readServer());
   const [hostOpen, setHostOpen] = useState(false);
   const [offline, setOffline] = useState(false);
+  const [schoolSearch, setSchoolSearch] = useState(0);
   const canHost = Boolean(window.learnaiDesktop?.schoolHost);
+  // A teacher's class code belongs to their server. Local accounts require an explicit offline choice.
+  const findingSchool = role === "student" && !offline;
   // Opened from the school server's own web address: connect to it without asking.
   useEffect(() => {
     if (server || !/^https?:$/.test(window.location.protocol)) return;
@@ -124,6 +128,11 @@ export function AccessEntry({
     setErrorField(null);
     try {
       if (role === "teacher") return await enterTeacher();
+      if (PUBLIC_WEB) {
+        setOffline(false);
+        setSchoolSearch(value => value + 1);
+        return;
+      }
       if (pw.length < PASSWORD_MIN)
         return setError(
           ur
@@ -165,8 +174,8 @@ export function AccessEntry({
           "اسٹوڈنٹ آئی ڈی میں ۲ سے ۳۰ انگریزی حروف، اعداد، نقطہ، انڈر اسکور یا ہائفن استعمال کریں۔",
         ],
         "class-code": [
-          "That class code does not match. Check the code with your teacher.",
-          "کلاس کوڈ درست نہیں ہے۔ اپنے استاد سے کوڈ کی تصدیق کریں۔",
+          "This code does not match this computer’s offline class. Choose “Find my school / teacher” to use your teacher’s class code.",
+          "یہ کوڈ اس کمپیوٹر کی آف لائن کلاس سے نہیں ملتا۔ استاد کا کلاس کوڈ استعمال کرنے کے لیے “میرا اسکول / استاد تلاش کریں” چنیں۔",
         ],
         locked: [
           `Too many wrong codes. Try again in ${secs} seconds.`,
@@ -218,7 +227,7 @@ export function AccessEntry({
             <SchoolSignIn
               onEnter={onEnter}
               initialRole={role}
-                onChooseTeacher={() => { setServer(""); setOffline(false); }}
+                onChooseTeacher={() => { setServer(""); setOffline(false); setSchoolSearch(value => value + 1); }}
               onDisconnect={() => { setServer(""); setOffline(true); }}
             />
           ) : (
@@ -270,10 +279,11 @@ export function AccessEntry({
                   </button>
                 ))}
               </div>
+              {role === "student" && <button type="button" className="access-find-school" aria-expanded={findingSchool} onClick={() => { setOffline(false); setError(""); setNotice(""); setSchoolSearch(value => value + 1); }}>{ur ? "میرا اسکول / استاد تلاش کریں" : "Find my school / teacher"}</button>}
               {role === "teacher" && canHost && <p className="access-hint">{ur ? "اسی لیپ ٹاپ پر سرور شروع کریں، پھر کلاس بنائیں۔ طلبہ اسی وائی فائی سے جڑیں گے۔" : "Start a server on this laptop, then create a class. Students connect on the same Wi-Fi."}</p>}
-              {role === "student" && !offline && window.learnaiDesktop?.findSchoolServer ? <>
-                <ConnectSchool autoConnect onConnected={() => setServer(readServer())}/>
-                <button type="button" className="access-server-link" onClick={() => setOffline(true)}>{ur ? "فی الحال آف لائن جاری رکھیں" : "Continue offline for now"}</button>
+              {findingSchool ? <>
+                <ConnectSchool key={schoolSearch} autoConnect={Boolean(window.learnaiDesktop?.findSchoolServer)} onConnected={() => setServer(readServer())}/>
+                {!PUBLIC_WEB && <button type="button" className="access-server-link" onClick={() => setOffline(true)}>{ur ? "فی الحال آف لائن جاری رکھیں" : "Continue offline for now"}</button>}
               </> : <>
               <form
                 onSubmit={(e) => {

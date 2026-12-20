@@ -401,7 +401,7 @@ export function SchoolSignIn({
           <strong>{teacher.name}</strong>
         </p>
       )}
-      {mode !== "staff" && teacher && onChooseTeacher && (
+      {mode !== "staff" && onChooseTeacher && (
         <button
           type="button"
           className="access-server-link"
@@ -411,7 +411,7 @@ export function SchoolSignIn({
             onChooseTeacher();
           }}
         >
-          {t("Choose another teacher", "دوسرا استاد منتخب کریں")}
+          {teacher ? t("Choose another teacher", "دوسرا استاد منتخب کریں") : t("Find my school / teacher", "میرا اسکول / استاد تلاش کریں")}
         </button>
       )}
       {mode === "student" && (
@@ -611,7 +611,7 @@ export function ConnectSchool(props: {
   onConnected: () => void;
   autoConnect?: boolean;
 }) {
-  return window.learnaiDesktop?.findSchoolServers ? (
+  return window.learnaiDesktop?.findSchoolServers || !window.learnaiDesktop?.findSchoolServer ? (
     <TeacherPicker onConnected={props.onConnected} autoConnect={props.autoConnect} />
   ) : (
     <LegacyConnectSchool {...props} />
