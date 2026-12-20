@@ -8,7 +8,7 @@ import {
   type PublicTeacher,
 } from "./school-server";
 
-export function TeacherPicker({ onConnected, autoConnect = false }: { onConnected: () => void; autoConnect?: boolean }) {
+export function TeacherPicker({ onConnected, autoConnect = false, retrySearch = false }: { onConnected: () => void; autoConnect?: boolean; retrySearch?: boolean }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [remembered] = useState(rememberedTeacher);
@@ -41,6 +41,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
     }
     let retry: number | undefined;
     let connected = false;
+    let teachersFound = false;
     const cancel = () => { live = false; window.clearTimeout(retry); };
     cancelSearch.current = cancel;
     async function connect(teacher: PublicTeacher) {
@@ -75,6 +76,7 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
         if (result.status === "fulfilled")
           for (const teacher of result.value) unique.set(teacher.id, teacher);
       const teachers = [...unique.values()];
+      teachersFound = teachers.length > 0;
       setTeachers(teachers);
       const match = autoConnect && !manual && remembered ? teachers.find(teacher => teacher.id === remembered.id) : null;
       if (match) await connect(match);
@@ -92,12 +94,12 @@ export function TeacherPicker({ onConnected, autoConnect = false }: { onConnecte
       .finally(() => {
         if (live) {
           setBusy(false);
-          if (autoConnect && remembered && !connected && !manual)
+          if ((retrySearch && canDiscover || autoConnect && remembered) && !connected && !manual && !teachersFound)
             retry = window.setTimeout(() => setAttempt(value => value + 1), 10000);
         }
       });
     return cancel;
-  }, [attempt, autoConnect, remembered]);
+  }, [attempt, autoConnect, remembered, retrySearch, canDiscover]);
   return (
     <section className="teacher-picker">
       <h2>{!canDiscover ? t("Find your school", "اپنا اسکول تلاش کریں") : autoConnect && remembered ? t("Connecting to your teacher", "آپ کے استاد سے رابطہ ہو رہا ہے") : t("Choose your teacher", "اپنا استاد منتخب کریں")}</h2>

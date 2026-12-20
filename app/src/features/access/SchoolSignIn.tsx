@@ -13,7 +13,7 @@ import {
   checkStudentId,
 } from "@learnai/progress/validate";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import type { AccessSession } from "./preview-access";
+import { LocalAuthError, registerLocalStudent, signInLocalStudent, type AccessSession } from "./preview-access";
 import {
   changePassword,
   connectServer,
@@ -36,11 +36,13 @@ export function SchoolSignIn({
   onDisconnect,
   initialRole = "student",
   onChooseTeacher,
+  needsSchool = false,
 }: {
   onEnter: (session: AccessSession) => void;
   onDisconnect: () => void;
   initialRole?: "student" | "teacher";
   onChooseTeacher?: () => void;
+  needsSchool?: boolean;
 }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
@@ -64,6 +66,9 @@ export function SchoolSignIn({
     [pending, setPending] = useState<AccessSession | null>(null),
     [busy, setBusy] = useState(false);
   const teacher = selectedTeacher();
+  const [finding, setFinding] = useState(false);
+  const [deviceAccount, setDeviceAccount] = useState<AccessSession | null>(null);
+  const [schoolConnected, setSchoolConnected] = useState(false);
   const [waiting, setWaiting] = useState<null | {
     classCode: string;
     id: string;
@@ -242,7 +247,7 @@ export function SchoolSignIn({
     setLockDeadline(0);
     setLockRemaining(0);
   }, [mode, classCode, studentId, code]);
-  async function submit() {
+  async function submit(connectedNow = false) {
     if (busy || lockDeadline > Date.now()) return;
     setError("");
     setNotice("");
@@ -270,6 +275,26 @@ export function SchoolSignIn({
     if (problem) return setError(problem);
     setBusy(true);
     try {
+      if (!schoolConnected && !connectedNow && needsSchool && (mode === "student" || mode === "register")) {
+        const normalizedCode = val(checkClassCode(classCode));
+        const normalizedId = val(checkStudentId(studentId));
+        if (mode === "register") {
+          try {
+            setDeviceAccount(await registerLocalStudent(normalizedCode, normalizedId, password, "", true));
+          } catch (error) {
+            if (!(error instanceof LocalAuthError) || error.reason !== "taken") throw error;
+            setDeviceAccount(await signInLocalStudent(normalizedCode, normalizedId, password, true));
+          }
+        } else {
+          try {
+            setDeviceAccount(await signInLocalStudent(normalizedCode, normalizedId, password, true));
+          } catch (error) {
+            if (!(error instanceof LocalAuthError) || error.reason !== "wrong") throw error;
+          }
+        }
+        setFinding(true);
+        return;
+      }
       if (mode === "change" && pending) {
         await changePassword(pending, password);
         return onEnter(pending);
@@ -325,9 +350,23 @@ export function SchoolSignIn({
         setLockDeadline(Date.now() + seconds * 1000);
         setLockRemaining(seconds);
         setError("");
-      } else setError(reason(e));
+      } else if (e instanceof ServerError && e.reason === "approval-pending" && mode === "student") {
+        setWaiting({ classCode: val(checkClassCode(classCode)), id: val(checkStudentId(studentId)), password, teacherName: teacher?.name ?? "" });
+      } else if (e instanceof ServerError && e.status === 0 && mode === "student") {
+        try {
+          return onEnter(await signInLocalStudent(val(checkClassCode(classCode)), val(checkStudentId(studentId)), password, true));
+        } catch {
+          setError(reason(e));
+          setFinding(true);
+        }
+      } else if (e instanceof LocalAuthError) {
+        setError(t("Could not unlock this device account. Check your password.", "اس ڈیوائس کا اکاؤنٹ نہیں کھلا۔ پاس ورڈ دیکھیں۔"));
+      } else {
+        setError(reason(e));
+      }
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   const titles: Record<Mode, [string, string]> = {
@@ -392,6 +431,22 @@ export function SchoolSignIn({
       )}
     </label>
   );
+  if (finding) return (
+    <>
+      <h1>{t("Find my school", "میرا اسکول تلاش کریں")}</h1>
+      <ConnectSchool retrySearch onConnected={() => {
+        setSchoolConnected(true);
+        setFinding(false);
+        void submit(true);
+      }} />
+      {deviceAccount && <button type="button" className="access-server-link" onClick={() => onEnter(deviceAccount)}>
+        {t("Learn offline for now", "فی الحال آف لائن سیکھیں")}
+      </button>}
+      <button type="button" className="access-server-link" onClick={() => setFinding(false)}>
+        {t("Back", "واپس")}
+      </button>
+    </>
+  );
   return (
     <>
       <h1>{t(...titles[mode])}</h1>
@@ -413,35 +468,6 @@ export function SchoolSignIn({
         >
           {teacher ? t("Choose another teacher", "دوسرا استاد منتخب کریں") : t("Find my school / teacher", "میرا اسکول / استاد تلاش کریں")}
         </button>
-      )}
-      {mode === "student" && (
-        <button
-          type="button"
-          className="access-primary"
-          onClick={() => {
-            setMode("register");
-            setError("");
-            setNotice("");
-          }}
-        >
-          {t("New here? Join your class", "نئے ہیں؟ اپنی کلاس میں شامل ہوں")}
-        </button>
-      )}
-      {(mode === "student" || mode === "register") && (
-        <p className="access-hint">
-          {t(
-            "Next: use the class code from your teacher's classroom screen to join or sign in.",
-            "اگلا مرحلہ: استاد کی کلاس والی اسکرین کا کلاس کوڈ استعمال کرکے شامل ہوں یا سائن اِن کریں۔",
-          )}
-        </p>
-      )}
-      {mode === "register" && (
-        <p className="access-hint">
-          {t(
-            "First time: choose your own Student ID and password. After joining, use the same details to sign in.",
-            "پہلی بار: اپنا اسٹوڈنٹ آئی ڈی اور پاس ورڈ چنیں۔ شامل ہونے کے بعد انہی سے سائن اِن کریں۔",
-          )}
-        </p>
       )}
       <form
         noValidate
@@ -545,6 +571,22 @@ export function SchoolSignIn({
           <span aria-hidden="true">→</span>
         </button>
       </form>
+      {mode === "student" && (
+        <button
+          type="button"
+          className="access-server-link"
+          onClick={() => {
+            setMode("register");
+            setError("");
+            setNotice("");
+          }}
+        >
+          {t("Create account", "نئے ہیں؟ اپنی کلاس میں شامل ہوں")}
+        </button>
+      )}
+      {needsSchool && !schoolConnected && mode === "student" && (
+        <button type="button" className="access-server-link" onClick={onDisconnect}>{t("Use an existing offline classroom", "موجودہ آف لائن کلاس استعمال کریں")}</button>
+      )}
       {mode !== "change" && (
         <>
           {mode !== "student" && (
@@ -560,7 +602,7 @@ export function SchoolSignIn({
               {t("Student sign in", "طالب علم کا سائن اِن")}
             </button>
           )}
-          {mode !== "staff" && (
+          {mode !== "staff" && (!needsSchool || schoolConnected) && (
             <button
               type="button"
               className="access-server-link"
@@ -575,7 +617,7 @@ export function SchoolSignIn({
           )}
         </>
       )}
-      {!serverIsFixed() && (
+      {!serverIsFixed() && !needsSchool && (
         <button
           type="button"
           className="access-server-link"
@@ -610,9 +652,10 @@ declare global {
 export function ConnectSchool(props: {
   onConnected: () => void;
   autoConnect?: boolean;
+  retrySearch?: boolean;
 }) {
   return window.learnaiDesktop?.findSchoolServers || !window.learnaiDesktop?.findSchoolServer ? (
-    <TeacherPicker onConnected={props.onConnected} autoConnect={props.autoConnect} />
+    <TeacherPicker onConnected={props.onConnected} autoConnect={props.autoConnect} retrySearch={props.retrySearch} />
   ) : (
     <LegacyConnectSchool {...props} />
   );

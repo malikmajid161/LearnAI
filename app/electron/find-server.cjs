@@ -33,7 +33,7 @@ function probe(host, { port = PORT } = {}) {
 function candidates() {
   const hosts = ["127.0.0.1"];
   for (const [name, list] of Object.entries(os.networkInterfaces())) {
-    if (/vEthernet|WSL|Docker|VMware|VirtualBox|Loopback|Bluetooth/i.test(name)) continue;
+    if (/vEthernet|WSL|Docker|VMware|VirtualBox|Loopback/i.test(name)) continue;
     for (const item of list || []) {
       if (item.family !== "IPv4" || item.internal) continue;
       if (!/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(item.address)) continue;
@@ -50,7 +50,7 @@ function candidates() {
 function broadcastTargets() {
   const result = new Set(["255.255.255.255"]);
   for (const [name, entries] of Object.entries(os.networkInterfaces())) {
-    if (/vEthernet|WSL|Docker|VMware|VirtualBox|Loopback|Bluetooth/i.test(name)) continue;
+    if (/vEthernet|WSL|Docker|VMware|VirtualBox|Loopback/i.test(name)) continue;
     for (const item of entries || []) {
       if (item.family !== "IPv4" || item.internal) continue;
       const ip = item.address.split(".").map(Number);

@@ -49,11 +49,10 @@ it("offers the local school page instead of attempting blocked HTTP requests fro
   expect(link.href).toBe("http://192.168.1.20:8100/");
   expect(state.list).not.toHaveBeenCalled(); expect(state.connect).not.toHaveBeenCalled();
 });
-it("shows school selection before checking a public student against an unrelated offline class", async () => {
+it("shows the student form and account creation before school selection", async () => {
   await act(async () => root.render(<AccessEntry onEnter={vi.fn()}/>));
   expect(node.textContent).toContain("Sign in to your class");
-  expect(node.textContent).toContain("Find my school / teacher");
-  expect(node.textContent).toContain("Find your school");
-  expect(node.querySelector('input[placeholder="e.g. student01"]')).toBeNull();
-  expect(node.textContent).not.toContain("class code does not match");
+  expect(node.textContent).toContain("Create account");
+  expect(node.querySelector('input[placeholder="e.g. student01"]')).not.toBeNull();
+  expect(state.list).not.toHaveBeenCalled();
 });
