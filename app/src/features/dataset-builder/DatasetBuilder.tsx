@@ -88,8 +88,17 @@ export function DatasetBuilder() {
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false),
     [dragging, setDragging] = useState("");
+  const [movingId, setMovingId] = useState("");
+  const [lastMovedId, setLastMovedId] = useState("");
+  const [feedbackLabel, setFeedbackLabel] = useState("");
+  const [feedbackAction, setFeedbackAction] = useState<"upload" | "move">("upload");
+  const feedbackRef = useRef<HTMLParagraphElement>(null);
+  const [feedbackTone, setFeedbackTone] = useState<"info" | "success" | "error" | "warning">("info");
   const [text, setText] = useState<Record<string, string>>({}),
     [sampleRows, setSampleRows] = useState(60);
+  useEffect(() => {
+    if (message && feedbackLabel) feedbackRef.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [message, feedbackLabel]);
   const [draft, setDraft] = useState<{
       columns: string[];
       rows: string[][];
@@ -99,6 +108,7 @@ export function DatasetBuilder() {
   const picker = useRef<HTMLInputElement>(null),
     pickFor = useRef(""),
     moving = useRef(""),
+    moveDropped = useRef(false),
     lock = useRef(false),
     parser = useRef<Worker | null>(null),
     panel = useRef<HTMLElement>(null),
@@ -180,8 +190,12 @@ export function DatasetBuilder() {
   ];
   const title = (value: DataKind) =>
     kinds.find((type) => type.id === value)!.name;
-  const acquire = () => {
+  const acquire = (label = "", action: "upload" | "move" = "upload") => {
     if (lock.current) return false;
+    setFeedbackLabel(label);
+    setFeedbackAction(action);
+    setFeedbackTone("info");
+    setMessage("");
     lock.current = true;
     setBusy(true);
     return true;
@@ -192,6 +206,7 @@ export function DatasetBuilder() {
   };
   const go = (value: number) => {
     setStep(value);
+    setFeedbackLabel("");
     setMessage("");
     requestAnimationFrame(() => {
       panel.current?.focus({ preventScroll: true });
@@ -296,6 +311,7 @@ export function DatasetBuilder() {
         );
       return true;
     } catch {
+      setFeedbackTone("error");
       setMessage(
         t(
           "Could not save. Your previous data is unchanged. Free some device storage and try again.",
@@ -408,7 +424,7 @@ export function DatasetBuilder() {
     }
   }
   async function addFiles(label: string, files: File[]) {
-    if (!current || !files.length || !acquire()) return;
+    if (!current || !files.length || !acquire(current.kind === "table" ? "" : label)) return;
     const added: Example[] = [];
     let rejected = 0;
     try {
@@ -511,6 +527,7 @@ export function DatasetBuilder() {
           }
         } catch (failure) {
           rejected++;
+          setFeedbackTone("error");
           setMessage(
             error(failure instanceof Error ? failure.message : "file"),
           );
@@ -525,14 +542,20 @@ export function DatasetBuilder() {
         ))
       )
         return;
-      if (added.length)
+      if (added.length) {
+        setFeedbackTone(rejected ? "warning" : "success");
         setMessage(
           t(
             `${added.length} examples saved.${rejected ? ` ${rejected} files were not added; check the format and limits.` : ""}`,
             `${added.length} مثالیں محفوظ۔${rejected ? ` ${rejected} فائلیں شامل نہیں ہوئیں؛ قسم اور حد دیکھیں۔` : ""}`,
           ),
         );
+      } else if (rejected && !added.length) {
+        setFeedbackTone("error");
+        setMessage(t("No files were added. Check the file type, size and dataset limit shown here.", "کوئی فائل شامل نہیں ہوئی۔ یہاں دی گئی فائل کی قسم، سائز اور ڈیٹا سیٹ کی حد جانچیں۔"));
+      }
     } catch (failure) {
+      setFeedbackTone("error");
       setMessage(error(failure instanceof Error ? failure.message : "file"));
     } finally {
       release();
@@ -605,25 +628,36 @@ export function DatasetBuilder() {
     window.setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
   async function moveExample(id: string, label: string) {
-    if (!current || !acquire()) return;
+    if (!current || !acquire(label, "move")) return;
     try {
       const example = current.examples.find((item) => item.id === id);
-      if (!example || example.label === label) return;
-      await save(
+      if (!example || !current.categories.includes(label)) {
+        setFeedbackTone("error");
+        setMessage(t("That picture could not be moved. Pick it up again.", "یہ تصویر منتقل نہیں ہوئی۔ اسے دوبارہ اٹھائیں۔"));
+        return;
+      }
+      if (example.label === label) {
+        setMessage(t(`Already in “${label}”. Drop it in a different category to move it.`, `یہ پہلے ہی “${label}” میں ہے۔ منتقل کرنے کے لیے دوسرے زمرے میں چھوڑیں۔`));
+        return;
+      }
+      if (!(await save(
         changeCollection(current, {
           examples: current.examples.map((item) =>
             item.id === id ? { ...item, label } : item,
           ),
         }),
-      );
+      ))) return;
+      setFeedbackTone("success");
+      setLastMovedId(id);
       setMessage(
         t(
-          `Moved to “${label}”. Wrong labels teach the model wrong things, so check it later in Training.`,
-          `“${label}” میں منتقل ہوئی۔ غلط لیبل ماڈل کو غلط سکھاتے ہیں، اس لیے ٹریننگ میں نتیجہ دیکھیں۔`,
+          `Moved “${example.name}” from “${example.label}” to “${label}”. Saved; both counts are updated.`,
+          `“${example.name}” کو “${example.label}” سے “${label}” میں منتقل کر کے محفوظ کیا۔ دونوں کی تعداد درست ہو گئی۔`,
         ),
       );
     } finally {
       moving.current = "";
+      setMovingId("");
       release();
     }
   }
@@ -631,6 +665,19 @@ export function DatasetBuilder() {
     pickFor.current = label;
     picker.current?.click();
   };
+  const selectPicture = (example: Example) => {
+    if (busy) return;
+    moving.current = example.id;
+    setMovingId(example.id);
+    setFeedbackLabel(example.label);
+    setFeedbackAction("move");
+    setFeedbackTone("info");
+    setMessage(t(`Selected “${example.name}”. Now choose the empty move area in another category.`, `“${example.name}” منتخب ہے۔ اب دوسرے زمرے کی خالی منتقل کرنے والی جگہ چنیں۔`));
+  };
+  const categoryFeedback = (label: string) => feedbackLabel === label ? <>
+    {busy && <p className="dataset-card-feedback" role="status">{t("Saving changes in this category…", "اس زمرے میں تبدیلیاں محفوظ ہو رہی ہیں…")}</p>}
+    {message && <p ref={feedbackRef} className="dataset-card-feedback" data-tone={feedbackTone} role={feedbackTone === "error" ? "alert" : "status"}>{feedbackTone === "success" ? "✓ " : feedbackTone === "error" ? "⚠ " : ""}{message}</p>}
+  </> : null;
   const dropzone = (label: string) => (
     <button
       type="button"
@@ -639,10 +686,10 @@ export function DatasetBuilder() {
       onClick={() => chooseFiles(label)}
       onDragOver={(event) => {
         event.preventDefault();
-        event.dataTransfer.dropEffect = "copy";
+        event.dataTransfer.dropEffect = moving.current ? "move" : "copy";
         setDragging(label);
       }}
-      onDragLeave={() => setDragging("")}
+      onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(""); }}
       onDrop={(event) => {
         if (!event.dataTransfer.files.length) return; // a picture being moved: the box handles it
         event.preventDefault();
@@ -655,12 +702,14 @@ export function DatasetBuilder() {
         ↥
       </span>
       <strong>
-        {current?.kind === "table"
+        {movingId && current?.kind === "images"
+          ? t(`Release to move into “${label}”`, `“${label}” میں منتقل کرنے کے لیے چھوڑیں`)
+          : current?.kind === "table"
           ? t("Drop your CSV here", "اپنی CSV یہاں چھوڑیں")
-          : t("Drop files here", "فائلیں یہاں چھوڑیں")}
+          : current?.kind === "images" ? t(`Add pictures to “${label}”`, `“${label}” میں تصاویر شامل کریں`) : t("Drop files here", "فائلیں یہاں چھوڑیں")}
       </strong>
       <span>
-        {t("or click to choose files", "یا فائلیں چننے کے لیے دبائیں")}
+        {movingId ? t("This moves the picture, without making a copy.", "اس سے تصویر منتقل ہوگی، نقل نہیں بنے گی۔") : t("Drop files from your computer, or click to choose", "کمپیوٹر سے فائلیں یہاں چھوڑیں یا چننے کے لیے دبائیں")}
       </span>
       <small>
         {current?.kind === "images"
@@ -771,12 +820,12 @@ export function DatasetBuilder() {
             </span>
           </div>
         )}
-        {message && (
+        {message && !(step === 2 && current?.categories.includes(feedbackLabel)) && (
           <p className="dataset-builder-message" role="status">
             {message}
           </p>
         )}
-        {busy && (
+        {busy && !feedbackLabel && (
           <p role="status">
             {t(
               "Working… please wait. Your last saved version is kept safe.",
@@ -1252,8 +1301,8 @@ export function DatasetBuilder() {
                   {current.kind === "images" && current.examples.length > 0 && (
                     <p className="dataset-drag-hint">
                       ✋ {t(
-                        "Drag a picture into another box to move it. Open “Manage” to move with a menu.",
-                        "تصویر کو دوسرے ڈبے میں گھسیٹ کر منتقل کریں۔ مینو سے منتقل کرنے کے لیے “دیکھیں یا بدلیں” کھولیں۔",
+                        "Drag a picture onto another category’s empty move area. Or tap a picture, then tap its destination. Manage shows all pictures.",
+                        "تصویر کھینچ کر دوسرے زمرے کی خالی منتقل کرنے والی جگہ پر چھوڑیں۔ یا پہلے تصویر، پھر مطلوبہ جگہ دبائیں۔ تمام تصاویر دیکھنے کے لیے مثالیں دیکھیں یا بدلیں کھولیں۔",
                       )}
                     </p>
                   )}
@@ -1261,7 +1310,8 @@ export function DatasetBuilder() {
                     {current.categories.map((label, index) => (
                       <article
                         key={label}
-                        className={`dataset-builder-category ${dragging === label && moving.current ? "is-receiving" : ""}`}
+                        data-category={label}
+                        className={`dataset-builder-category ${dragging === label && movingId ? "is-receiving" : ""}`}
                         style={{ ["--cat" as string]: CATEGORY_COLOURS[index % CATEGORY_COLOURS.length] }}
                         onDragOver={(event) => {
                           if (!moving.current) return;
@@ -1269,11 +1319,13 @@ export function DatasetBuilder() {
                           event.dataTransfer.dropEffect = "move";
                           setDragging(label);
                         }}
-                        onDragLeave={() => setDragging("")}
+                        onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(""); }}
                         onDrop={(event) => {
                           if (!moving.current) return;
                           event.preventDefault();
+                          event.stopPropagation();
                           setDragging("");
+                          moveDropped.current = true;
                           void moveExample(moving.current, label);
                         }}
                       >
@@ -1336,22 +1388,40 @@ export function DatasetBuilder() {
                           </div>
                         )}
                         {dropzone(label)}
+                        {feedbackAction === "upload" && categoryFeedback(label)}
                         <div className="dataset-example-preview">
                           {current.examples
                             .filter((example) => example.label === label)
-                            .slice(0, current.kind === "images" ? 12 : 6)
+                            .slice(0, 6)
                             .map((example) => (
                               <div
                                 key={example.id}
-                                className={current.kind === "images" ? "is-draggable" : undefined}
+                                data-example={example.id}
+                                role={current.kind === "images" ? "button" : undefined}
+                                tabIndex={current.kind === "images" ? 0 : undefined}
+                                aria-label={current.kind === "images" ? t(`Select ${example.name} to move`, `${example.name} منتقل کرنے کے لیے چنیں`) : undefined}
+                                aria-pressed={current.kind === "images" ? movingId === example.id : undefined}
+                                onClick={() => { if (current.kind === "images") selectPicture(example); }}
+                                onKeyDown={(event) => { if (current.kind === "images" && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); selectPicture(example); } }}
+                                className={current.kind === "images" ? `is-draggable ${movingId === example.id ? "is-picked-up" : ""} ${lastMovedId === example.id ? "just-moved" : ""}` : undefined}
                                 draggable={current.kind === "images" && !busy}
                                 onDragStart={(event) => {
                                   moving.current = example.id;
+                                  moveDropped.current = false;
+                                  setMovingId(example.id);
+                                  setMessage("");
                                   event.dataTransfer.setData("text/plain", example.id);
                                   event.dataTransfer.effectAllowed = "move";
                                 }}
                                 onDragEnd={() => {
+                                  if (!moveDropped.current) {
+                                    setFeedbackLabel(example.label);
+                                    setFeedbackAction("move");
+                                    setFeedbackTone("info");
+                                    setMessage(t("Not moved. Drop the picture in another category’s empty move area.", "تصویر منتقل نہیں ہوئی۔ اسے دوسرے زمرے کی خالی منتقل کرنے والی جگہ پر چھوڑیں۔"));
+                                  }
                                   moving.current = "";
+                                  setMovingId("");
                                   setDragging("");
                                 }}
                               >
@@ -1384,6 +1454,15 @@ export function DatasetBuilder() {
                               </div>
                             ))}
                         </div>
+                        {current.kind === "images" && <button type="button" disabled={busy} className={`dataset-picture-target ${movingId ? "is-ready" : ""}`} onClick={() => {
+                          if (moving.current) { moveDropped.current = true; void moveExample(moving.current, label); }
+                          else { setFeedbackLabel(label); setFeedbackAction("move"); setFeedbackTone("info"); setMessage(t("Select a picture first, then choose its destination here.", "پہلے تصویر چنیں، پھر یہاں اس کی نئی جگہ چنیں۔")); }
+                        }}>
+                          <strong>{movingId ? t(`Drop here → ${label}`, `یہاں چھوڑیں ← ${label}`) : t(`Move a picture into “${label}”`, `تصویر کو “${label}” میں منتقل کریں`)}</strong>
+                          <span>{t("Drop a picture here, or select a thumbnail and tap this area.", "تصویر یہاں چھوڑیں، یا چھوٹی تصویر چن کر یہ جگہ دبائیں۔")}</span>
+                        </button>}
+                        {feedbackAction === "move" && categoryFeedback(label)}
+                        {current.kind === "images" && counts[label] > 6 && <small className="dataset-preview-note">{t(`Showing 6 of ${counts[label]} pictures. Manage below shows every example.`, `${counts[label]} میں سے ۶ تصاویر دکھائی گئی ہیں۔ نیچے تمام مثالیں دیکھیں یا بدلیں۔`)}</small>}
                         {counts[label] > 0 && (
                           <details className="dataset-edit-examples">
                             <summary>
@@ -1407,24 +1486,7 @@ export function DatasetBuilder() {
                                         `Category of ${example.name}`,
                                         `${example.name} کا زمرہ`,
                                       )}
-                                      onChange={async (event) => {
-                                        const value = event.target.value;
-                                        if (!acquire()) return;
-                                        try {
-                                          await save(
-                                            changeCollection(current, {
-                                              examples: current.examples.map(
-                                                (item) =>
-                                                  item.id === example.id
-                                                    ? { ...item, label: value }
-                                                    : item,
-                                              ),
-                                            }),
-                                          );
-                                        } finally {
-                                          release();
-                                        }
-                                      }}
+                                      onChange={(event) => void moveExample(example.id, event.target.value)}
                                     >
                                       {current.categories.map((value) => (
                                         <option key={value} value={value}>

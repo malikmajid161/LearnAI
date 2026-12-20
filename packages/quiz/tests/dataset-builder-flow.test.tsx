@@ -173,3 +173,69 @@ it("does not claim creation or advance the wizard after storage fails", async ()
     ui.close();
   }
 });
+
+async function pictureWorkspace() {
+  state.language = "en";
+  state.saved = [{ id: "pictures", name: "My pictures", kind: "images", version: 1, updated: 1,
+    categories: ["Circles", "Squares"],
+    examples: Array.from({ length: 9 }, (_, i) => ({ id: `picture-${i}`, name: `Picture ${i}`, label: i < 8 ? "Circles" : "Squares", data: "data:image/png;base64,AA==" })),
+  }];
+  const ui = await mount();
+  const select = ui.node.querySelector<HTMLSelectElement>('select[aria-label="Or continue a saved dataset"]')!;
+  await act(async () => { select.value = "pictures"; select.dispatchEvent(new Event("change", { bubbles: true })); });
+  return ui;
+}
+async function dragPicture(node: HTMLElement) {
+  const transfer = { files: [], setData: vi.fn(), effectAllowed: "", dropEffect: "" };
+  const dispatch = async (element: Element, type: string) => {
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "dataTransfer", { value: transfer });
+    await act(async () => { element.dispatchEvent(event); });
+  };
+  await dispatch(node.querySelector('[data-example="picture-0"]')!, "dragstart");
+  const target = node.querySelector('[data-category="Squares"]')!;
+  const upload = target.querySelector(".dataset-dropzone")!;
+  await dispatch(upload, "dragover");
+  expect(transfer.dropEffect).toBe("move");
+  expect(target.classList.contains("is-receiving")).toBe(true);
+  expect(upload.textContent).toContain("Release to move");
+  await dispatch(upload, "drop");
+  return target;
+}
+it("makes full categories usable drop targets and confirms a saved move beside its target", async () => {
+  const ui = await pictureWorkspace();
+  try {
+    expect(ui.node.querySelector('[data-category="Circles"]')!.querySelectorAll(".is-draggable")).toHaveLength(6);
+    expect(ui.node.querySelectorAll(".dataset-picture-target")).toHaveLength(2);
+    const target = await dragPicture(ui.node);
+    expect(state.saved[0].examples).toHaveLength(9);
+    expect(state.saved[0].examples.find(item => item.id === "picture-0")!.label).toBe("Squares");
+    expect(target.querySelector('[data-tone="success"]')!.textContent).toContain("Saved; both counts are updated");
+    expect(target.querySelector(".just-moved")).not.toBeNull();
+    expect(ui.node.querySelector(".dataset-builder-message")).toBeNull();
+  } finally { ui.close(); }
+});
+it("keeps a failed picture move unchanged and shows the error at the drop target", async () => {
+  const ui = await pictureWorkspace();
+  state.fail = true;
+  try {
+    const target = await dragPicture(ui.node);
+    expect(state.saved[0].examples.find(item => item.id === "picture-0")!.label).toBe("Circles");
+    expect(target.querySelector('[role="alert"]')!.textContent).toContain("Could not save");
+    expect(target.querySelector('[data-tone="success"]')).toBeNull();
+    expect(ui.node.querySelector(".just-moved")).toBeNull();
+  } finally { ui.close(); }
+});
+
+it("supports selecting a picture with the keyboard and choosing its destination", async () => {
+  const ui = await pictureWorkspace();
+  try {
+    const picture = ui.node.querySelector<HTMLElement>('[data-example="picture-0"]')!;
+    await act(async () => { picture.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); });
+    expect(picture.getAttribute("aria-pressed")).toBe("true");
+    const destination = ui.node.querySelector<HTMLButtonElement>('[data-category="Squares"] .dataset-picture-target')!;
+    await act(async () => destination.click());
+    expect(state.saved[0].examples.find(item => item.id === "picture-0")!.label).toBe("Squares");
+    expect(ui.node.querySelector('[data-category="Squares"] [data-tone="success"]')).not.toBeNull();
+  } finally { ui.close(); }
+});
