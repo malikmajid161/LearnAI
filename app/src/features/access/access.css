@@ -640,3 +640,7 @@ html[dir="rtl"] .course-hero {
 .access-password-help { margin-block: 14px; padding: 10px 14px; border: 1px solid var(--learn-rule, #cbd9e7); border-radius: 12px; background: var(--learn-tint, #edf5fb); color: var(--learn-ink, #17334b); }
 .access-password-help summary { display: list-item; min-block-size: 32px; align-content: center; cursor: pointer; font-weight: 650; line-height: 1.6; }
 .access-password-help ol { display: grid; gap: 10px; padding-inline-start: 22px; line-height: 1.8; font-size: .9rem; }
+
+#root .access-password-help { justify-self:stretch; margin-block:0 4px; padding:0; border:0; background:transparent; }
+#root .access-password-help summary { display:block; min-block-size:44px; text-align:right; font-size:.8rem; font-weight:550; color:var(--learn-action,#24649a); text-decoration:underline; text-underline-offset:4px; }
+#root .access-password-help ol { padding:14px 24px; border:1px solid var(--learn-rule,#bbcddd); border-radius:12px; margin:0 0 12px; background:var(--learn-surface,#fff); color:var(--learn-ink,#17334b); }

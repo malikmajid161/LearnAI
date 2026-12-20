@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../access/teacher-preview";
 import { LectureHeading } from "../narrated-learning/LectureHeading";
 import { QuizOverview } from "./QuizOverview";
 import { useEffect, useRef, useState } from "react";
@@ -24,6 +25,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
     )
     .toString(36);
   const session = readAccessSession();
+  const teacherPreview = isTeacherPreview(session);
   const draftKey =
     "learnai.mixed-quiz.v2." +
     JSON.stringify([
@@ -45,6 +47,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
     reason?: string;
     saveError?: boolean;
   }>(() => {
+    if (teacherPreview) return {};
     try {
       return (
         JSON.parse(
@@ -77,6 +80,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   const heading = useRef<HTMLHeadingElement>(null),
     sent = useRef(restored.submitted ?? false);
   useEffect(() => {
+    if (teacherPreview) return;
     const value = JSON.stringify({
       started,
       submitted,

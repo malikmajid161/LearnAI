@@ -491,6 +491,7 @@ export function SchoolSignIn({
             placeholder: "••••••",
           },
         )}
+        {mode === "student" && <StudentPasswordHelp />}
         {(mode === "register" || mode === "change") &&
           field(
             t("Type the password again", "پاس ورڈ دوبارہ لکھیں"),
@@ -544,7 +545,6 @@ export function SchoolSignIn({
           <span aria-hidden="true">→</span>
         </button>
       </form>
-      {mode === "student" && <StudentPasswordHelp />}
       {mode !== "change" && (
         <>
           {mode !== "student" && (
@@ -598,6 +598,7 @@ export function SchoolSignIn({
 declare global {
   interface Window {
     learnaiDesktop?: {
+      groq?: { remember:(input:{key:string;token:string;server:string})=>Promise<{persistent:boolean}> };
       findSchoolServer: () => Promise<string | null>;
       findSchoolServers?: () => Promise<string[]>;
       checkForUpdates?: () => Promise<{ status: string; version?: string }>;

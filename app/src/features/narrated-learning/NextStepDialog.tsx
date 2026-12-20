@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../access/teacher-preview";
 import { useEffect, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import "./next-step.css";
@@ -13,7 +14,7 @@ export function NextStepDialog({ show }: { show: boolean }) {
   useEffect(() => {
     if (!show) setOpen(true);
   }, [show]);
-  if (!show || !lesson || !open) return null;
+  if (isTeacherPreview() || !show || !lesson || !open) return null;
   return (
     <div
       className="next-step-backdrop"

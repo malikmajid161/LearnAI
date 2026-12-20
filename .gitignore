@@ -21,3 +21,6 @@ dist-electron/
 
 app/server-dist/
 app/server-build/
+
+# Local delivery and review artifacts
+app/dist-electron-resume/

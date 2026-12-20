@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../access/teacher-preview";
 import { LessonLanguages, useLessonLanguages } from "../narrated-learning/LessonLanguages";
 // Plays a lesson as short automatic stories inside the same learning frame as the other lessons. Owner: Majid.
 import { markMedia } from "../access/learning-time";
@@ -364,7 +365,7 @@ export function StoryTheatre({
         </div>
       </div>
       <NextStepDialog show={ended && saved === true} />
-      {ended && (
+      {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">
           {saved === false
             ? t("Progress could not be saved.", "پیش رفت محفوظ نہیں ہوئی۔")

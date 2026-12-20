@@ -17,7 +17,7 @@ function parts(flip = false): Parts {
 const base: MlSettings = { model: "logistic_regression", epochs: 20, hidden_units: 8, neighbours: 3, seed: 42 };
 
 describe("in-app image models", () => {
-  for (const model of ["logistic_regression", "knn", "neural_network"] as const) {
+  for (const model of ["logistic_regression", "knn", "neural_network", "decision_tree", "random_forest", "svm", "naive_bayes"] as const) {
     test(`${model} learns two easy colours and reports measured numbers`, async () => {
       const { report, model: trained } = await trainAndReport(parts(), 2, { ...base, model });
       expect(report.accuracy.test).toBe(1);
@@ -25,6 +25,13 @@ describe("in-app image models", () => {
       expect(report.confusion).toEqual([[3, 0], [0, 3]]);
       expect(report.mistakes).toEqual([]);
       expect(argmax(trained.predict(colour([0.8, 0.1, 0.1], 5)))).toBe(1);
+    });
+  }
+  for (const model of ["decision_tree", "random_forest", "svm", "naive_bayes"] as const) {
+    test(`${model} measures unseen labels instead of reporting a fixed accuracy`, async () => {
+      const {report, model:trained} = await trainAndReport(parts(true), 2, {...base,model});
+      expect(report.accuracy.test).toBe(0);expect(report.mistakes).toHaveLength(6);
+      const scores=trained.predict(colour([.8,.1,.1],5));expect(scores.every(Number.isFinite)).toBe(true);expect(scores.reduce((a,b)=>a+b,0)).toBeCloseTo(1);
     });
   }
   test("wrong test labels show up as low test accuracy but high training accuracy", async () => {

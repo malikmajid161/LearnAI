@@ -1,3 +1,4 @@
+import { GroqSetup } from "../training-lab/GroqSetup";
 import { SchoolHostStatus } from "./SchoolHostPanel";
 import { ClassJoinGuide } from "./ClassJoinGuide";
 import { TeacherSettings } from "./TeacherSettings";
@@ -329,6 +330,7 @@ export function SchoolTeacherHome({
         <main>
           {settingsOpen && <TeacherSettings session={session} onClose={() => setSettingsOpen(false)} onSaved={onSessionChange}/>}
           <SchoolHostStatus />
+          <GroqSetup />
           {!progressView && (!group || showClassForm) && (
             <form
               noValidate

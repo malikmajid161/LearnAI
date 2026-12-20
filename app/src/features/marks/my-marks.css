@@ -108,3 +108,17 @@
   font-style: italic;
   color: #334155;
 }
+
+#root .my-marks .tracker-dots { display: grid; grid-template-columns: repeat(auto-fit,minmax(76px,1fr)); gap: 10px; }
+#root .my-marks .tracker-dots a { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-inline-size: 0; min-block-size: 68px; padding: 10px 8px; box-sizing: border-box; border-radius: 12px; color: #fff; text-align: center; border: 1px solid #ffffff30; }
+#root .my-marks .tracker-dots a small { color: inherit; font-size: .7rem; line-height: 1.3; }
+#root .my-marks .tracker-dots a bdi { font-size: 1.05rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+#root .my-marks .tracker-dots a[data-state="todo"] { background: #334155; }
+#root .my-marks .tracker-top span { color: #263b53; line-height: 1.6; }
+html[data-theme="dark"] #root .my-marks .tracker { background: linear-gradient(135deg,#1b3048,#163c37); border-color: #496782; color: #edf4fc; }
+html[data-theme="dark"] #root .my-marks .tracker-top span { color: #edf4fc; }
+html[data-theme="dark"] #root .my-marks .tracker-top strong { color: #a2ceff; }
+html[data-theme="dark"] #root .my-marks .tracker blockquote { color: #d1e5f5; }
+html[data-theme="dark"] #root .tracker-legend span[data-state="pass"] { color: #a2e2bb; }
+html[data-theme="dark"] #root .tracker-legend span[data-state="retry"] { color: #ffc69d; }
+html[data-theme="dark"] #root .tracker-legend span[data-state="todo"] { color: #c4d3e4; }

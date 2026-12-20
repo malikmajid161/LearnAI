@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "./features/access/teacher-preview";
 import { LessonTwoActivity } from "../../chapters/ch01_what_is_ai/activity/LessonTwoActivity";
 import { UniformLessonStory } from "./features/narrated-learning/UniformLessonStory";
 import { ExtraActivityPage } from "./features/chapter-practice/ExtraActivityPage";
@@ -91,7 +92,7 @@ export function App() {
   if (page === "dataset-builder") return <DatasetBuilder />;
   if (page === "image-training") return <ImageTraining />;
   if (page === "tools-guide") return <ToolsGuide />;
-  if (page === "my-marks") return <MyMarks />;
+  if (page === "my-marks") return isTeacherPreview() ? <LearningDashboard /> : <MyMarks />;
   if (page === "lesson") return <UniformLessonStory lesson="1.1" />;
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;

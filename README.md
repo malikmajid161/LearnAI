@@ -32,4 +32,18 @@ Khuzaima: read [ACTIVITY_DESIGN_HANDOFF.md](ACTIVITY_DESIGN_HANDOFF.md) before c
 
 The active app source is `app/`. Start with `npm install` and `npm run dev --workspace @learnai/desktop`. Default zoom is 80%. Legacy `apps/desktop/` and older planning documents are preserved for history; use the current handoff for interface implementation.
 
-Current limitations are recorded in the [HCI review](.groot/specs/course-ai-lab/hci-review.md). Thirty numbered lesson shells do not mean thirty complete lessons; unbuilt content remains locked. Progress is local-device only.
+Current limitations are recorded in the [HCI review](.groot/specs/course-ai-lab/hci-review.md). Thirty numbered lesson shells do not mean thirty complete lessons; unbuilt content remains locked. Progress is account-scoped; connected school sessions sync through the school server.
+
+## Current learning lab code map
+
+The runnable Electron app is `app/`. `apps/desktop/` is legacy source.
+
+- `app/src/features/tools-guide/LearnWithLlms.tsx`: bilingual AI chat learning guide and practice prompts.
+- `app/src/features/training-lab/GroqSetup.tsx`: teacher enters a masked key and explicitly presses Connect key. Pasting and window focus do not submit it.
+- `app/src/features/training-lab/NumericLab.tsx`: numerical model settings, computed metrics and new-input regression predictions.
+- `app/src/features/training-lab/ResultCharts.tsx`: actual/predicted and residual plots, cluster projections and PCA variance bars, using computed results.
+- `app/src/features/training-lab/TrainingTrace.tsx`: actual worker events and measured training loss.
+- `packages/widgets/dataset-builder/src/numeric.ts`: offline regression, K-means, DBSCAN and PCA computation.
+- `services/access/app/online.py`: authenticated optional public datasets and Groq integration; teacher keys remain on the server.
+
+Online features need a connected school server. Local learning and numerical training work offline. Generated datasets are marked synthetic and validated before saving. The Groq key is entered through the teacher UI, never through source files or chat.

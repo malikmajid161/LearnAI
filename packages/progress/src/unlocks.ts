@@ -25,6 +25,7 @@ export function recordChapterPass(
   session: UnlockSession | null,
   chapter: number,
 ) {
+  if (session?.role === "teacher") return true;
   if (!Number.isInteger(chapter) || chapter < 1) return false;
   try {
     store.setItem(passKey(session, chapter), "1");
