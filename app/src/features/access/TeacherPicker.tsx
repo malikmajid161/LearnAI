@@ -94,7 +94,7 @@ export function TeacherPicker({ onConnected, autoConnect = false, retrySearch = 
       .finally(() => {
         if (live) {
           setBusy(false);
-          if ((retrySearch && canDiscover || autoConnect && remembered) && !connected && !manual && !teachersFound)
+          if (((retrySearch && canDiscover && !teachersFound) || (autoConnect && remembered)) && !connected && !manual)
             retry = window.setTimeout(() => setAttempt(value => value + 1), 10000);
         }
       });
