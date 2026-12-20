@@ -1,0 +1,9 @@
+# Public mobile and laptop web learning
+
+Active builder: Majid. Owner request, 20 December 2026: provide a permanent shareable web link that works while their computer is unavailable, with mobile learning and the browser model workspace on laptops.
+
+Implement a public web build with one-click local learner entry, English/Urdu, ordinary lesson/quiz progression, device-local progress/datasets and clear school-server boundaries. Preserve desktop authentication, school records, teacher permissions and existing engine behavior. No student records, API keys or QA fixtures may be published. Include the three attributed public practice datasets so local browser labs do not depend on a teacher PC. Improve mobile browser sizing and verify 390px/desktop layouts and actual lesson playback.
+
+Publish the static build through Sites with HTTPS. GitHub Pages inherited an unreachable pre-existing account custom domain, so preserve that domain and use the independent Sites URL. Add CI checks/artifacts for the public browser build. Verify frontend/typecheck/build checks, account isolation and the live public URL before delivery. School administration and optional Groq features continue to use their authenticated school server; no server credential may be embedded in browser assets.
+
+Additional owner requests: publish Windows installer and portable download buttons through the website; keep the mobile screen compact with minimal vertical scrolling. Implemented version 0.3.5 download links, collapsed mobile navigation/information, horizontal lesson tabs and compact controls. Public audio uses immutable GitHub-hosted recordings; desktop recordings remain bundled. Verification and deployment procedure are in docs/public-web.md.

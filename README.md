@@ -47,3 +47,7 @@ The runnable Electron app is `app/`. `apps/desktop/` is legacy source.
 - `services/access/app/online.py`: authenticated optional public datasets and Groq integration; teacher keys remain on the server.
 
 Online features need a connected school server. Local learning and numerical training work offline. Generated datasets are marked synthetic and validated before saving. The Groq key is entered through the teacher UI, never through source files or chat.
+
+## Open LearnAI on a phone or laptop
+
+The public browser build provides one-tap learning, English/Urdu lessons, quizzes, and model labs with device-local progress. Mobile menus and secondary information collapse to keep the main screen compact. The public website also offers the Windows installer and portable EXE from GitHub Releases. See [public web deployment and limits](docs/public-web.md).

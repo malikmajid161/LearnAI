@@ -114,3 +114,34 @@
 .teacher-preview-overview { display: inline-block; margin-block-start: 18px; color: inherit; }
 html[data-theme="dark"] #root .workspace-sidebar nav a:hover { background: #294762; color: #fff; }
 html[data-theme="dark"] #root .teacher-preview-banner button { background: #22384f; color: #edf4fc; }
+.workspace-nav-toggle { display:none; }
+@media(max-width:760px){
+ #root .workspace-sidebar { flex-wrap:wrap; justify-content:space-between; gap:8px; padding:6px 16px; }
+ #root .workspace-sidebar .workspace-brand img { inline-size:100px; }
+ #root .workspace-nav-toggle { display:flex; align-items:center; gap:12px; min-block-size:44px; padding:8px 14px; font:inherit; color:inherit; background:transparent; border:1px solid var(--learn-rule,#afc2d1); border-radius:10px; cursor:pointer; }
+ #root .workspace-sidebar nav { display:none; }
+ #root .workspace-sidebar nav.is-open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; inline-size:100%; }
+ #root .workspace-sidebar nav a { min-block-size:44px; padding:10px; font-size:.875rem; }
+ #root .workspace-sidebar-note { display:none; }
+ #root .workspace-top { min-block-size:56px; padding:6px 16px; }
+ #root .workspace-top>span { display:none; }
+ #root .workspace-account { inline-size:100%; justify-content:space-between; gap:8px; }
+ #root .workspace-account .interface-preferences { flex-wrap:nowrap; gap:6px; }
+ #root .workspace-account .language-switch button { min-inline-size:44px; min-block-size:44px; padding:6px 10px; }
+ #root .workspace-account .interface-theme-switch { inline-size:44px; min-block-size:44px; padding:10px; }
+ #root .workspace-account .interface-theme-switch span { display:none; }
+ #root .workspace-account .public-learner-menu summary { font-size:.8rem; padding:6px 10px; }
+ #root .workspace-route-bar { padding-block:8px; gap:8px; }
+ #root .workspace-lesson-context>span { display:none; }
+ #root .workspace-content .lecture-heading { margin-block:8px 16px; padding-block:8px; }
+ #root .workspace-content .lecture-heading h1 { font-size:1.6rem; margin-block:6px 10px; }
+ #root .workspace-content .lecture-heading>p:first-child { display:none; }
+ #root .workspace-content .story-player { gap:10px; }
+ #root .workspace-content .story-chapters { display:flex; overflow-x:auto; gap:8px; max-block-size:none; padding-block:3px 8px; }
+ #root .workspace-content .story-chapters button { flex:0 0 145px; min-block-size:48px; padding:8px 10px; font-size:.875rem; }
+ #root .workspace-content .story-transport { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+ #root .workspace-content .story-transport>label:nth-child(-n+2) { grid-column:span 3; display:grid; gap:4px; font-size:.875rem; text-align:start; }
+ #root .workspace-content .story-transport>label:not(:nth-child(-n+2)) { grid-column:span 4; font-size:.875rem; }
+ #root .workspace-content .story-transport>button { grid-column:span 2; min-inline-size:0; padding:8px; font-size:.875rem; }
+ #root .workspace-content .story-transport select { min-inline-size:0; inline-size:100%; padding:8px; font-size:.875rem; }
+}
