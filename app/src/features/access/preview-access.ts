@@ -1,3 +1,4 @@
+import { PUBLIC_WEB, isPublicLearner } from "./public-web";
 // Preview access implementation. Owner: Majid.
 export type AccessRole = "student" | "teacher";
 export interface LocalClass {
@@ -9,6 +10,7 @@ export interface LocalClass {
   open?: boolean;
 }
 export interface AccessSession {
+  guest?: true;
   role: AccessRole;
   id: string;
   name: string;
@@ -328,7 +330,9 @@ export function readAccessSession(): AccessSession | null {
       (s.role === "teacher" || s.role === "student") &&
       typeof s.id === "string" &&
       typeof s.name === "string" &&
-      (s.remote
+      (s.guest
+        ? PUBLIC_WEB && isPublicLearner(s)
+        : s.remote
         ? typeof s.classId === "string" &&
           typeof s.remote.token === "string" &&
           typeof s.remote.server === "string"

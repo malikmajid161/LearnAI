@@ -1,0 +1,29 @@
+# Public web learning and Windows download
+
+The browser build uses the same course, activities, quizzes and local training workers as the desktop app. `npm run build:web --workspace @learnai/desktop` selects the public mode; `npm run build --workspace @learnai/desktop` keeps the existing desktop/school sign-in flow.
+
+Public learners start without an account. Their local progress and IndexedDB datasets use a separate public-learner namespace. This session grants no school-server identity or teacher permissions; desktop builds reject it. Progress stays in the same browser on the same device and does not automatically transfer to another phone or laptop.
+
+The website provides a compact launch/download page with expandable secondary information. Opening LearnAI preserves the original app navigation, chapter tabs and lesson controls. The numeric lab has clearer measurement cards, and Ask Robo sizes to its conversation instead of filling the screen. Lab hints appear beside the relevant controls; Done returns to the workspace top without discarding results. English and Urdu remain available. The site includes all original rows of the attributed Iris, Seeds and Yacht public datasets for local browser experiments.
+
+## Hosting
+
+Sites project: `appgprj_6b2781a8a92081918242cc23e9b95e58`.
+Deployment checkout: `Desktop/fyp/.web-deployment/learnai-publish`.
+The `.openai/hosting.json` in that checkout declares `dist` as the static output. Rebuild the public app, copy app/dist into that deployment checkout, then use the Sites source helper and native save/deploy tools. Credentials stay in session memory, never in this repository.
+
+Public narration references immutable files in this public GitHub repository at the build's Git revision. Push the source revision before publishing a new public build. Desktop builds retain their bundled local recordings. This keeps the static web deployment small while retaining English/Urdu recordings without a teacher PC.
+
+GitHub Pages inherited the owner's unreachable existing custom domain. The temporary empty project Pages configuration was removed; the account's existing domain was preserved. Public build CI produces a downloadable web artifact, while Sites serves the website independently.
+
+## Windows files
+
+The website offers versioned direct downloads from GitHub Releases: the Windows installer and portable LearnAI.exe. Version 0.3.5 includes these browser/mobile improvements. The release also carries latest.yml, the installer blockmap, a portable update manifest and checksums for existing app update flows.
+
+Shared school records, teacher administration and optional Groq calls require the authenticated school server. The public website contains no school database, API key, private student records or disposable QA account.
+
+## Verification
+
+229 frontend tests pass, including public-session isolation, rejecting school credentials on public learners, rejecting public learners in desktop builds, and complete usable public datasets. Desktop typecheck, desktop build and public build pass. A 390x844 browser check confirmed that both welcome languages fit one screen with no horizontal overflow; the Urdu lesson stage/captions remain usable (before the requested app-shell restoration). The laptop browser imported all 308 Yacht rows and computed MAE 7.8399 and R² 0.6259 locally. Public English and Urdu audio URLs returned HTTP 200 with audio/mpeg. Windows installer and portable builds succeeded. Physical iOS/Android device testing and school Wi-Fi testing remain outside this recorded browser check.
+
+Follow-up UI verification: Ask Robo was checked at desktop and 390x844 mobile size with a submitted question; its composer remains visible and the previous empty vertical area is removed. Typecheck and 229 existing frontend tests pass after the UI corrections.

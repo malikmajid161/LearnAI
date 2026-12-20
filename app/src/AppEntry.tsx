@@ -1,3 +1,5 @@
+import { PUBLIC_WEB, publicLearningSession } from "./features/access/public-web";
+import { PublicWebEntry } from "./features/access/PublicWebEntry";
 import { HeaderAccountContext, TeacherCourseReturnContext } from "./features/access/HeaderAccount";
 // App entry implementation. Owner: Majid.
 import {
@@ -82,7 +84,8 @@ export function AppEntry() {
     readAccessSession,
   );
   const [courseOpen, setCourseOpen] = useState(false);
-  useInterfaceLanguage();
+  const [schoolEntry, setSchoolEntry] = useState(false);
+  const { language } = useInterfaceLanguage();
   useEffect(() => {
     const timer = window.setTimeout(() => void loadCourse().catch(() => {}), 400);
     return () => window.clearTimeout(timer);
@@ -91,6 +94,7 @@ export function AppEntry() {
     clearAccessSession();
     setSession(null);
     setCourseOpen(false);
+    setSchoolEntry(false);
   }, []);
   useEffect(() => {
     if (session?.remote && session.role === "student")
@@ -116,7 +120,8 @@ export function AppEntry() {
   }
   if (preview) return course;
   if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
-  if (!session) return <AccessEntry onEnter={enter} />;
+  if (!session && PUBLIC_WEB && !schoolEntry) return <PublicWebEntry onStart={() => enter(publicLearningSession(language))} onSchool={() => setSchoolEntry(true)} />;
+  if (!session) return <>{PUBLIC_WEB && <button className="public-school-back" type="button" onClick={() => setSchoolEntry(false)}>{language === "ur" ? "عوامی لرننگ پر واپس" : "Back to public learning"}</button>}<AccessEntry onEnter={enter} /></>;
   if (session.role === "teacher" && !courseOpen && session.remote)
     return (
       <SchoolTeacherHome
