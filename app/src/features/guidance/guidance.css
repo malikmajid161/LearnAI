@@ -637,6 +637,13 @@
 .guidance-panel > header h2 {
   color: #254e66;
 }
+.guidance-panel > header {
+  background: linear-gradient(110deg, #e4f5f1, #eef0fc);
+  border: 1px solid #d5e6ed;
+  border-radius: 13px;
+  padding: 12px;
+}
+.guidance-panel .guidance-kicker { color: #47788a; }
 .guidance-panel .guidance-response {
   background: #eaf4fb;
   border-color: #c9e2ed;

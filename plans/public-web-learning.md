@@ -9,3 +9,5 @@ Publish the static build through Sites with HTTPS. GitHub Pages inherited an unr
 Additional owner requests: publish Windows installer and portable download buttons through the website; keep the mobile screen compact with minimal vertical scrolling. Implemented version 0.3.5 download links, a compact launch/download page and expandable secondary information. Public audio uses immutable GitHub-hosted recordings; desktop recordings remain bundled. Verification and deployment procedure are in docs/public-web.md.
 
 Owner correction: keep the original app shell. Scoped numeric-lab measurement cards, local next-step hints, Done scrolling after results, and content-sized Ask Robo were requested separately. Active builder: Majid.
+
+Final owner clarification: only opening the web link shows Download for Windows / Continue on browser. Continue opens the pre-web PR #91 sign-in/app, while the EXE opens directly as before. Add requested chapter-card colours and topic icons without moving navigation or changing unlocks. Verify builder/training source against PR #91; private device-local data must not be embedded in public deployment.

@@ -2,7 +2,7 @@ import { StudentPasswordHelp } from "./StudentPasswordHelp";
 import { SchoolHostPanel } from "./SchoolHostPanel";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import studioRobot from "../../assets/learnai-robot-studio-clean.webp";
 import "./studio-sign-in.css";
 import { BrandLogo } from "../../BrandLogo";
@@ -33,8 +33,10 @@ import "./access.css";
 /** Access Entry at this module boundary. */
 export function AccessEntry({
   onEnter,
+  publicActions,
 }: {
   onEnter: (session: AccessSession) => void;
+  publicActions?: ReactNode;
 }) {
   const { language } = useInterfaceLanguage(),
     ur = language === "ur";
@@ -477,6 +479,7 @@ export function AccessEntry({
               </>}
             </>
           )}
+          {publicActions}
         </section>
         <section className="studio-sign-in-art">
           <img src={studioRobot} alt="" width="1280" height="720" />
