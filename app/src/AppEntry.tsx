@@ -1,5 +1,5 @@
-import { PUBLIC_WEB, isPublicLearner, publicLearningSession } from "./features/access/public-web";
-import { PublicWebEntry, PublicLearnerMenu } from "./features/access/PublicWebEntry";
+import { PUBLIC_WEB, publicLearningSession } from "./features/access/public-web";
+import { PublicWebEntry } from "./features/access/PublicWebEntry";
 import { HeaderAccountContext, TeacherCourseReturnContext } from "./features/access/HeaderAccount";
 // App entry implementation. Owner: Majid.
 import {
@@ -142,7 +142,7 @@ export function AppEntry() {
   return (
     <HeaderAccountContext.Provider
       value={
-        isPublicLearner(session) ? <PublicLearnerMenu onLeave={leave} /> : <AccessMenu
+        <AccessMenu
           session={session}
           onLeave={leave}
           onTeacher={

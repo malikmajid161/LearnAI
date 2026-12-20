@@ -15,13 +15,8 @@ const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
 // Electron applies native page zoom. Match it in browser previews without doubling it.
 if (!navigator.userAgent.includes("Electron/")) {
-  const desktop = window.matchMedia("(min-width: 900px)");
-  const sizeBrowser = () => {
-    root.style.zoom = desktop.matches ? "0.8" : "1";
-    root.style.minHeight = desktop.matches ? "calc(100dvh / 0.8)" : "100dvh";
-  };
-  sizeBrowser();
-  desktop.addEventListener("change", sizeBrowser);
+  root.style.zoom = "0.8";
+  root.style.minHeight = "calc(100dvh / 0.8)";
 }
 try {
   const theme = localStorage.getItem("learnai.interface-theme") === "dark" ? "dark" : "light";

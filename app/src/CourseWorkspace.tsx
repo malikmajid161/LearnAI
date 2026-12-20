@@ -17,7 +17,6 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   const contentRef = useRef<HTMLDivElement>(null);
   const previousRoute = useRef(window.location.hash);
   const [hash, setHash] = useState(window.location.hash);
-  const [mobileMenu, setMobileMenu] = useState(false);
   useEffect(() => {
     const update = () => setHash(window.location.hash);
     window.addEventListener("hashchange", update);
@@ -69,12 +68,10 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
       <a className="workspace-skip" href="#workspace-main" onClick={(event) => { event.preventDefault(); document.getElementById("workspace-main")?.focus(); }}>{t("Skip to content", "مواد پر جائیں")}</a>
       <aside className="workspace-sidebar">
         <a className="workspace-brand" href="#/home"><BrandLogo /></a>
-        <button type="button" className="workspace-nav-toggle" aria-expanded={mobileMenu} aria-controls="workspace-navigation" onClick={() => setMobileMenu(!mobileMenu)}>{t("Menu", "مینو")} <span aria-hidden="true">☰</span></button>
-        <nav id="workspace-navigation" className={mobileMenu ? "is-open" : undefined} aria-label={t("Learning workspace", "تعلیمی جگہ")}>
+        <nav aria-label={t("Learning workspace", "تعلیمی جگہ")}>
           {links.filter(link => !teacherPreview || link.id !== "marks").map(({ id, href, icon, label }) => (
             <a key={id} href={href} aria-current={active === id ? "page" : undefined}
               onClick={() => {
-                setMobileMenu(false);
                 if (hash === "#dashboard-course" && id === "course") document.getElementById("dashboard-course")?.scrollIntoView();
               }}>
               <span aria-hidden="true">{icon}</span>{label}

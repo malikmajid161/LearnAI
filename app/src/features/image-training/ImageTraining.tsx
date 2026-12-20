@@ -3,6 +3,7 @@ import { chooseTrainingMode, selectedTrainingMode, type TrainingMode } from "../
 import { NumericLab } from "../training-lab/NumericLab";
 import { AlgorithmGuide } from "../training-lab/AlgorithmGuide";
 import { algorithms } from "../training-lab/algorithms";
+import { finishLab } from "../training-lab/workspace-scroll";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ModelKind } from "../../../../packages/widgets/dataset-builder/src/ml";
 import { CourseBack } from "../../CourseBack";
@@ -331,7 +332,6 @@ export function ImageTraining() {
         {dataset && <section className="lab-start"><label>{t("Your saved dataset", "آپ کا محفوظ ڈیٹا سیٹ")}<select value={datasetId} disabled={busy} onChange={event=>{reset();setDatasetId(event.target.value);setValues({});setSentence("");}}>{datasets.map(item=><option key={item.id} value={item.id}>{item.name} · {item.examples.length} {t("examples","مثالیں")}</option>)}</select></label>
         <div className="lab-task-switch" role="group" aria-label={t("Choose what to learn", "کیا سیکھنا ہے چنیں")}>{(["classification","clustering","regression"] as const).map(task=><button key={task} type="button" aria-pressed={mode===task} disabled={busy} onClick={()=>{reset();chooseTrainingMode(task);setMode(task);}}>{task==="classification"?t("Predict a category", "زمرہ بتائیں"):task==="clustering"?t("Find groups / patterns", "گروہ / نمونے ڈھونڈیں"):t("Predict a number", "نمبر بتائیں")}</button>)}</div></section>}
         {mode!=="classification" && <NumericLab dataset={dataset} preferredKind={mode==="regression"?"linear_regression":"kmeans"} />}
-        {mode==="classification" && dataset && <div className="next-step-card"><strong>{busy?t("The model is learning. Watch the real steps below.","ماڈل سیکھ رہا ہے۔ نیچے اصل مراحل دیکھیں۔"):result?t("Next: try a new example the model has not seen.","اگلا قدم: ایسی نئی مثال آزمائیں جو ماڈل نے نہیں دیکھی۔"):t("Next: choose a model, then press Train model.","اگلا قدم: ماڈل چنیں، پھر ماڈل ٹرین کریں دبائیں۔")}</strong></div>}
         {!datasets.length && (
           <p>
             {t(
@@ -484,6 +484,7 @@ export function ImageTraining() {
                       </a>
                     </div>
                   )}
+                  {!result && <div className="next-step-card lab-action-hint"><strong>{busy ? t("The model is learning. Watch the real steps beside this panel.", "ماڈل سیکھ رہا ہے۔ اس پینل کے ساتھ اصل مراحل دیکھیں۔") : t("Next: choose a model, then press Train model.", "اگلا قدم: ماڈل چنیں، پھر ماڈل ٹرین کریں دبائیں۔")}</strong></div>}
                   <div className="dataset-builder-actions">
                     <button
                       type="submit"
@@ -675,6 +676,7 @@ export function ImageTraining() {
                     </p>
                   </div>
                 </div>
+                {!prediction && <div className="next-step-card lab-action-hint"><strong>{t("Next: try a new example the model has not seen.", "اگلا قدم: ایسی نئی مثال آزمائیں جو ماڈل نے نہیں دیکھی۔")}</strong></div>}
                 {(dataset.kind === "images" || dataset.kind === "audio") && (
                   <label className="dataset-prediction-upload">
                     {dataset.kind === "images"
@@ -832,6 +834,7 @@ export function ImageTraining() {
                         )}
                       </p>
                     </div>
+                    <button type="button" onClick={finishLab}>{t("Done", "مکمل")}</button>
                   </div>
                 )}
               </section>

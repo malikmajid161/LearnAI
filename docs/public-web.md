@@ -4,7 +4,7 @@ The browser build uses the same course, activities, quizzes and local training w
 
 Public learners start without an account. Their local progress and IndexedDB datasets use a separate public-learner namespace. This session grants no school-server identity or teacher permissions; desktop builds reject it. Progress stays in the same browser on the same device and does not automatically transfer to another phone or laptop.
 
-The phone layout has a collapsed course menu, compact chapter tabs and transport controls, a single-screen welcome page, and expandable secondary information. English and Urdu remain available. The site includes all original rows of the attributed Iris, Seeds and Yacht public datasets for local browser experiments.
+The website provides a compact launch/download page with expandable secondary information. Opening LearnAI preserves the original app navigation, chapter tabs and lesson controls. The numeric lab has clearer measurement cards, and Ask Robo sizes to its conversation instead of filling the screen. Lab hints appear beside the relevant controls; Done returns to the workspace top without discarding results. English and Urdu remain available. The site includes all original rows of the attributed Iris, Seeds and Yacht public datasets for local browser experiments.
 
 ## Hosting
 
@@ -24,4 +24,6 @@ Shared school records, teacher administration and optional Groq calls require th
 
 ## Verification
 
-229 frontend tests pass, including public-session isolation, rejecting school credentials on public learners, rejecting public learners in desktop builds, and complete usable public datasets. Desktop typecheck, desktop build and public build pass. A 390x844 browser check confirmed that both welcome languages fit one screen with no horizontal overflow; navigation is collapsed and the Urdu lesson stage/captions remain usable. The laptop browser imported all 308 Yacht rows and computed MAE 7.8399 and R² 0.6259 locally. Public English and Urdu audio URLs returned HTTP 200 with audio/mpeg. Windows installer and portable builds succeeded. Physical iOS/Android device testing and school Wi-Fi testing remain outside this recorded browser check.
+229 frontend tests pass, including public-session isolation, rejecting school credentials on public learners, rejecting public learners in desktop builds, and complete usable public datasets. Desktop typecheck, desktop build and public build pass. A 390x844 browser check confirmed that both welcome languages fit one screen with no horizontal overflow; the Urdu lesson stage/captions remain usable (before the requested app-shell restoration). The laptop browser imported all 308 Yacht rows and computed MAE 7.8399 and R² 0.6259 locally. Public English and Urdu audio URLs returned HTTP 200 with audio/mpeg. Windows installer and portable builds succeeded. Physical iOS/Android device testing and school Wi-Fi testing remain outside this recorded browser check.
+
+Follow-up UI verification: Ask Robo was checked at desktop and 390x844 mobile size with a submitted question; its composer remains visible and the previous empty vertical area is removed. Typecheck and 229 existing frontend tests pass after the UI corrections.
