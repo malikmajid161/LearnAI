@@ -1,3 +1,4 @@
+import { forgetTeacher } from "./teacher-connection";
 import type { SchoolHostAPI } from "./school-host-types";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 import { TeacherPicker } from "./TeacherPicker";
@@ -405,6 +406,7 @@ export function SchoolSignIn({
           className="access-server-link"
           onClick={() => {
             saveServer("");
+            forgetTeacher();
             onChooseTeacher();
           }}
         >
@@ -577,6 +579,7 @@ export function SchoolSignIn({
           className="access-server-link"
           onClick={() => {
             saveServer("");
+            forgetTeacher();
             onDisconnect();
           }}
         >
@@ -606,7 +609,7 @@ export function ConnectSchool(props: {
   autoConnect?: boolean;
 }) {
   return window.learnaiDesktop?.findSchoolServers ? (
-    <TeacherPicker onConnected={props.onConnected} />
+    <TeacherPicker onConnected={props.onConnected} autoConnect={props.autoConnect} />
   ) : (
     <LegacyConnectSchool {...props} />
   );

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { rememberedTeacher, rememberTeacher } from "./teacher-connection";
+import { useEffect, useRef, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { checkServerAddress } from "@learnai/progress/validate";
 import {
@@ -7,9 +8,11 @@ import {
   type PublicTeacher,
 } from "./school-server";
 
-export function TeacherPicker({ onConnected }: { onConnected: () => void }) {
+export function TeacherPicker({ onConnected, autoConnect = false }: { onConnected: () => void; autoConnect?: boolean }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
+  const [remembered] = useState(rememberedTeacher);
+  const cancelSearch = useRef<() => void>(() => {});
   const [teachers, setTeachers] = useState<PublicTeacher[]>([]);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
@@ -30,26 +33,47 @@ export function TeacherPicker({ onConnected }: { onConnected: () => void }) {
       setBusy(false);
       return;
     }
-    const find = manual?.ok
-      ? Promise.resolve([manual.value])
-      : window.learnaiDesktop!.findSchoolServers!();
-    void find
-      .then(async (servers) => {
-        const found = await Promise.allSettled(
-          [...new Set(servers)].map(async (server) =>
-            (await listPublicTeachers(server)).map((teacher) => ({
-              ...teacher,
-              server,
-            })),
-          ),
-        );
-        if (!live) return;
-        const unique = new Map<string, PublicTeacher>();
-        for (const result of found)
-          if (result.status === "fulfilled")
-            for (const teacher of result.value) unique.set(teacher.id, teacher);
-        setTeachers([...unique.values()]);
-      })
+    let retry: number | undefined;
+    let connected = false;
+    const cancel = () => { live = false; window.clearTimeout(retry); };
+    cancelSearch.current = cancel;
+    async function connect(teacher: PublicTeacher) {
+      if (!live) return;
+      await connectServer(teacher.server, () => live);
+      if (!live) return;
+      rememberTeacher(teacher);
+      connected = true;
+      onConnected();
+    }
+    async function find() {
+      // A saved IP may now belong to another teacher: check identity before reusing it.
+      if (autoConnect && remembered && !manual) {
+        try {
+          const teachers = await listPublicTeachers(remembered.server);
+          const match = teachers.find(teacher => teacher.id === remembered.id);
+          if (match) {
+            await connect({ ...match, server: remembered.server });
+            return;
+          }
+        } catch { /* Rediscover the same teacher if the saved address changed. */ }
+      }
+      const servers = manual?.ok ? [manual.value] : await window.learnaiDesktop!.findSchoolServers!();
+      if (!live) return;
+      const found = await Promise.allSettled(
+        [...new Set(servers)].map(async server =>
+          (await listPublicTeachers(server)).map(teacher => ({ ...teacher, server }))),
+      );
+      if (!live) return;
+      const unique = new Map<string, PublicTeacher>();
+      for (const result of found)
+        if (result.status === "fulfilled")
+          for (const teacher of result.value) unique.set(teacher.id, teacher);
+      const teachers = [...unique.values()];
+      setTeachers(teachers);
+      const match = autoConnect && !manual && remembered ? teachers.find(teacher => teacher.id === remembered.id) : null;
+      if (match) await connect(match);
+    }
+    void find()
       .catch(() => {
         if (live)
           setError(
@@ -60,17 +84,23 @@ export function TeacherPicker({ onConnected }: { onConnected: () => void }) {
           );
       })
       .finally(() => {
-        if (live) setBusy(false);
+        if (live) {
+          setBusy(false);
+          if (autoConnect && remembered && !connected && !manual)
+            retry = window.setTimeout(() => setAttempt(value => value + 1), 10000);
+        }
       });
-    return () => {
-      live = false;
-    };
-  }, [attempt]);
+    return cancel;
+  }, [attempt, autoConnect, remembered]);
   return (
     <section className="teacher-picker">
-      <h2>{t("Choose your teacher", "اپنا استاد منتخب کریں")}</h2>
+      <h2>{autoConnect && remembered ? t("Connecting to your teacher", "آپ کے استاد سے رابطہ ہو رہا ہے") : t("Choose your teacher", "اپنا استاد منتخب کریں")}</h2>
+      {autoConnect && remembered && <p>{t(`Remembered teacher: ${remembered.name}. Your sign-in opens automatically when their server is available.`, `یاد رکھا گیا استاد: ${remembered.name}۔ سرور دستیاب ہونے پر سائن اِن خود کھل جائے گا۔`)}</p>}
       <p>
-        {t(
+        {autoConnect && remembered ? t(
+          "Use the same Wi-Fi as your teacher. Sign in to continue with your saved progress. Choose a name below only if you want to change teachers.",
+          "استاد والے وائی فائی سے جڑیں۔ اپنی محفوظ پیش رفت کے ساتھ جاری رکھنے کے لیے سائن اِن کریں۔ استاد بدلنا ہو تو نیچے نام چنیں۔",
+        ) : t(
           "Use the same Wi-Fi as your teacher. Choose their name, then enter their class code. Your teacher will accept your join request.",
           "استاد والے وائی فائی سے جڑیں۔ ان کا نام چنیں، پھر ان کی کلاس کا کوڈ لکھیں۔ استاد آپ کی شمولیت کی درخواست قبول کریں گے۔",
         )}
@@ -98,14 +128,12 @@ export function TeacherPicker({ onConnected }: { onConnected: () => void }) {
             type="button"
             disabled={busy}
             onClick={async () => {
+              cancelSearch.current();
               setBusy(true);
               setError("");
               try {
                 await connectServer(teacher.server);
-                sessionStorage.setItem(
-                  "learnai.selected-teacher",
-                  JSON.stringify(teacher),
-                );
+                rememberTeacher(teacher);
                 onConnected();
               } catch {
                 setError(
