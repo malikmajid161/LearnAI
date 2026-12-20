@@ -15,7 +15,8 @@ import {
 } from "./features/access/preview-access";
 import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
 import { startLearningTimer } from "./features/access/learning-time";
-import { schoolLogout, watchProgress } from "./features/access/school-server";
+import { forgetLogin } from "./features/access/approved-profile";
+import { reconnectStudent, schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import symbol from "./assets/brand/learnai-symbol.webp";
@@ -98,6 +99,7 @@ export function AppEntry() {
   useEffect(() => {
     if (session?.remote && session.role === "student")
       return watchProgress(session, endSession);
+    if (session?.role === "student") return reconnectStudent(session, enter, endSession);
   }, [session, endSession]);
   useEffect(() => {
     if (session?.role === "student") return startLearningTimer(session);
@@ -114,6 +116,7 @@ export function AppEntry() {
   function leave() {
     // A last upload before a shared lab PC is handed on. If offline, the work
     // stays saved under this student and uploads at their next sign-in here.
+    if (session) forgetLogin(session);
     if (session?.remote) void schoolLogout(session);
     endSession();
   }

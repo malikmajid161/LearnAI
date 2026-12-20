@@ -1,3 +1,4 @@
+import { forgetLogin, pendingLogin, rememberApproved } from "./approved-profile";
 import { rememberedTeacher } from "./teacher-connection";
 import { chaptersNeedingHelp } from "../assessment/retake";
 // Talks to the LearnAI school server and keeps a student's progress in sync. Owner: Majid.
@@ -10,7 +11,7 @@ import {
   lessonCount,
   resetCourseProgress,
 } from "./course-progress";
-import type { AccessSession } from "./preview-access";
+import { signInLocalStudent, type AccessSession } from "./preview-access";
 
 const serverKey = "learnai.school-server.v1";
 const fixedServer: string = import.meta.env?.VITE_LEARNAI_SERVER ?? "";
@@ -118,7 +119,21 @@ async function signIn(
   };
   const mustChange = Boolean(user.mustChange);
   // A new password is chosen first; progress syncs after that.
-  if (session.role === "student" && !mustChange) await syncProgress(session);
+  if (session.role === "student" && !mustChange) {
+    // Bring forward a pre-0.3.6 device account only after both sign-ins match.
+    if (body.classCode && body.studentId) {
+      const previous = await signInLocalStudent(body.classCode, body.studentId, body.pin, true).catch(() => null);
+      if (previous) {
+        const linked = "learnai.linked-account.v1." + JSON.stringify([previous.classId, previous.id]);
+        if (!localStorage.getItem(linked)) {
+          apply(session, mergeProgress(collect(session), collect(previous)));
+          localStorage.setItem(linked, JSON.stringify([session.classId, session.id]));
+        }
+      }
+    }
+    await syncProgress(session);
+    await rememberApproved(session, body.classCode, body.studentId, body.pin).catch(() => {});
+  }
   return { session, mustChange };
 }
 
@@ -149,12 +164,13 @@ export const registerStudent = (
   studentId: string,
   password: string,
   teacherId = "",
+  name = "",
 ) =>
   request<{ ok: true; approvalPending?: boolean; teacherName?: string }>(
     "/register",
     undefined,
     "POST",
-    { classCode, studentId, password, teacherId },
+    { classCode, studentId, password, teacherId, name },
   );
 
 export type PublicTeacher = {
@@ -256,7 +272,7 @@ function helpField(session: AccessSession) {
   return help.length ? { help } : {};
 }
 
-const lastSent = new Map<string, string>();
+const lastSent = new WeakMap<AccessSession, string>();
 let queue: Promise<void> = Promise.resolve();
 
 /** Pull, merge and push this student's progress. Calls run one at a time. */
@@ -286,13 +302,14 @@ export function syncProgress(session: AccessSession): Promise<void> {
       const merged: ProgressData = mergeProgress(collect(session), savedData);
       if (clearedAt) merged.__cleared = clearedAt;
       apply(session, merged);
+      const snapshotForDevice = JSON.stringify(collect(session));
       const snapshot = JSON.stringify(merged);
       if (
         snapshot === JSON.stringify(saved.data) ||
         (saved.version === 0 && snapshot === "{}")
       ) {
         // Already up to date: remember that, so an idle student stops polling the server.
-        lastSent.set(session.id, JSON.stringify(collect(session)));
+        lastSent.set(session, snapshotForDevice);
         return;
       }
       const progress = courseProgress(session);
@@ -315,7 +332,7 @@ export function syncProgress(session: AccessSession): Promise<void> {
           },
           remote.server,
         );
-        lastSent.set(session.id, JSON.stringify(collect(session)));
+        lastSent.set(session, snapshotForDevice);
         return;
       } catch (error) {
         if (
@@ -330,19 +347,64 @@ export function syncProgress(session: AccessSession): Promise<void> {
   return result;
 }
 
+/** Reconnect only to the original school and verify both IDs before any progress exchange. */
+export function reconnectStudent(session: AccessSession, connected: (next: AccessSession) => void, denied: () => void) {
+  const saved = pendingLogin(session);
+  if (!saved) return;
+  let stopped = false, busy = false;
+  const { profile: p, password } = saved;
+  const tick = async () => {
+    if (busy || stopped || !pendingLogin(session)) return;
+    busy = true;
+    try {
+      const user = await request<LoginAnswer>("/login", undefined, "POST",
+        { classCode: p.classCode, studentId: p.studentId, pin: password }, p.server);
+      if (stopped || !pendingLogin(session)) return;
+      if (user.role !== "student" || user.id !== p.id || user.classId !== p.classId || user.mustChange) {
+        forgetLogin(session, true);
+        stopped = true;
+        denied();
+        return;
+      }
+      const next = { ...session, remote: { server: p.server, token: user.token } };
+      stopped = true;
+      forgetLogin(session);
+      connected(next);
+    } catch (e) {
+      if (!stopped && e instanceof ServerError && [401, 403].includes(e.status)) {
+        stopped = true;
+        forgetLogin(session, true);
+        denied();
+      }
+    } finally { busy = false; }
+  };
+  void tick();
+  const timer = window.setInterval(tick, 15000);
+  window.addEventListener("online", tick);
+  return () => {
+    stopped = true;
+    window.clearInterval(timer);
+    window.removeEventListener("online", tick);
+  };
+}
+
 /** Sync when something changed locally. Returns a stop function. */
 export function watchProgress(session: AccessSession, onSignedOut: () => void) {
+  let syncing = false, stopped = false;
   const tick = () => {
-    if (lastSent.get(session.id) === JSON.stringify(collect(session))) return;
+    if (syncing || stopped) return;
+    if (lastSent.get(session) === JSON.stringify(collect(session))) return;
+    syncing = true;
     syncProgress(session).catch((error) => {
-      if (error instanceof ServerError && error.status === 401) onSignedOut();
+      if (!stopped && error instanceof ServerError && error.status === 401) onSignedOut();
       // Any other failure means offline: progress stays on this device and is retried.
-    });
+    }).finally(() => { syncing = false; });
   };
   tick();
   const timer = window.setInterval(tick, 5_000);
   window.addEventListener("online", tick);
   return () => {
+    stopped = true;
     window.clearInterval(timer);
     window.removeEventListener("online", tick);
   };

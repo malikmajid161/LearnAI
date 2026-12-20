@@ -160,7 +160,7 @@ const encode = (bytes: ArrayBuffer | Uint8Array) =>
     b.toString(16).padStart(2, "0"),
   ).join("");
 /** NFR-SEC-002: salted PBKDF2. Only where the browser has no crypto does it fall back to a weaker hash. */
-async function passwordHash(password: string, salt: string) {
+export async function passwordHash(password: string, salt: string, strict = false) {
   try {
     const key = await crypto.subtle.importKey(
       "raw",
@@ -181,6 +181,7 @@ async function passwordHash(password: string, salt: string) {
     );
     return encode(bits);
   } catch {
+    if (strict) throw new Error("Secure device storage unavailable");
     let h = 2166136261;
     const text = salt + ":" + password;
     for (let i = 0; i < text.length; i++)
@@ -188,7 +189,7 @@ async function passwordHash(password: string, salt: string) {
     return "f" + (h >>> 0).toString(16);
   }
 }
-const newSalt = () => {
+export const newSalt = () => {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return encode(bytes);

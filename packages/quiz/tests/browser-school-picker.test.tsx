@@ -57,14 +57,14 @@ it("shows the student form and account creation before school selection", async 
   expect(state.list).not.toHaveBeenCalled();
 });
 
-it("creates a device account before asking for a reachable school", async () => {
+it("requires first school setup before offline access", async () => {
   const entered = vi.fn();
   await act(async () => root.render(<AccessEntry onEnter={entered}/>));
   const button = (label: string) => Array.from(node.querySelectorAll("button")).find(item => item.textContent?.trim() === label)!;
   await act(async () => button("Create account").click());
-  const values = ["k7m2q9xb", "student01", "lesson-password", "lesson-password"];
+  const values = ["k7m2q9xb", "student01", "Ali", "lesson-password", "lesson-password"];
   await act(async () => {
-    Array.from(node.querySelectorAll("form input")).slice(0, 4).forEach((input, index) => {
+    Array.from(node.querySelectorAll("form input")).slice(0, 5).forEach((input, index) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, values[index]);
       input.dispatchEvent(new Event("input", { bubbles: true }));
     });
@@ -74,7 +74,5 @@ it("creates a device account before asking for a reachable school", async () => 
   expect(state.list).not.toHaveBeenCalled();
   await vi.waitFor(async () => { await act(async () => {}); expect(node.textContent).toContain("Find my school"); });
   expect(entered).not.toHaveBeenCalled();
-  await act(async () => button("Learn offline for now").click());
-  expect(entered).toHaveBeenCalledWith(expect.objectContaining({ id: "student01", role: "student" }));
-  expect(entered.mock.calls[0][0]).not.toHaveProperty("remote");
+  expect(node.textContent).not.toContain("Learn offline for now");
 });
