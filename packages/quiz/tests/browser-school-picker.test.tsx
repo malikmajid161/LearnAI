@@ -62,13 +62,14 @@ it("creates a device account before asking for a reachable school", async () => 
   await act(async () => root.render(<AccessEntry onEnter={entered}/>));
   const button = (label: string) => Array.from(node.querySelectorAll("button")).find(item => item.textContent?.trim() === label)!;
   await act(async () => button("Create account").click());
-  const values = ["K7M2-Q9XB", "student01", "lesson-password", "lesson-password"];
+  const values = ["k7m2q9xb", "student01", "lesson-password", "lesson-password"];
   await act(async () => {
     Array.from(node.querySelectorAll("form input")).slice(0, 4).forEach((input, index) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, values[index]);
       input.dispatchEvent(new Event("input", { bubbles: true }));
     });
   });
+  expect(node.querySelector<HTMLInputElement>('input[placeholder="e.g. K7M2-Q9XB"]')!.value).toBe("K7M2-Q9XB");
   await act(async () => node.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(state.list).not.toHaveBeenCalled();
   await vi.waitFor(async () => { await act(async () => {}); expect(node.textContent).toContain("Find my school"); });

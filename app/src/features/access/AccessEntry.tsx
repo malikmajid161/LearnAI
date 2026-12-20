@@ -27,7 +27,7 @@ import {
   setTeacherPin,
   verifyTeacherPin,
 } from "./teacher-pin";
-import { checkPin } from "@learnai/progress/validate";
+import { checkPin, formatClassCode } from "@learnai/progress/validate";
 import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
 import { readServer, saveServer } from "./school-server";
 import "./access.css";
@@ -331,7 +331,7 @@ export function AccessEntry({
                         }
                         value={code}
                         maxLength={12}
-                        onChange={(e) => setCode(e.target.value.toUpperCase())}
+                        onChange={(e) => setCode(formatClassCode(e.target.value))}
                         autoComplete="off"
                         dir="ltr"
                         placeholder="e.g. K7M2-Q9XB"

@@ -7,6 +7,7 @@ import { TeacherPicker } from "./TeacherPicker";
 import { useEffect, useState } from "react";
 import {
   checkClassCode,
+  formatClassCode,
   checkLoginCode,
   checkPassword,
   checkServerAddress,
@@ -481,7 +482,7 @@ export function SchoolSignIn({
             {field(
               t("Class code", "کلاس کوڈ"),
               classCode,
-              (v) => setClassCode(v.toUpperCase()),
+              (v) => setClassCode(formatClassCode(v)),
               { maxLength: 12, placeholder: "e.g. K7M2-Q9XB" },
             )}
             {field(t("Student ID", "اسٹوڈنٹ آئی ڈی"), studentId, setStudentId, {
