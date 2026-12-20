@@ -6,7 +6,7 @@ permissions:
 concurrency: publish-update
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release-runner/v0.3.8'
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
