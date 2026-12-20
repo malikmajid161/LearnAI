@@ -6,6 +6,7 @@ import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import "../guided-learning/model-lab.css";
 import "./tools-guide.css";
+import { LearnWithLlms } from "./LearnWithLlms";
 
 export function ToolsGuide() {
   const { language: lang } = useInterfaceLanguage();
@@ -25,6 +26,7 @@ export function ToolsGuide() {
           "Open a tool family to see how it works inside, where it fails and how to check it. Then choose the right tool for six real problems.",
           "کسی ٹول کو کھولیں اور دیکھیں کہ وہ اندر سے کیسے کام کرتا ہے، کہاں غلطی کرتا ہے اور اسے کیسے جانچیں۔ پھر چھ اصلی مسائل کے لیے صحیح ٹول چنیں۔",
         )}</p>
+        <LearnWithLlms lang={lang} />
         <div className="tools-guide-list">
           {toolFamilies.map((family) => (
             <details key={family.id}>
