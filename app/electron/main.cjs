@@ -5,7 +5,9 @@ const { pathToFileURL } = require("node:url");
 let schoolHost;
 let updater;
 if (!app.requestSingleInstanceLock()) app.exit(0);
-app.on("second-instance", () => {
+const updateRequested = args => args.some(arg => /^learnai:\/\/update\/?$/i.test(arg));
+app.on("second-instance", (_, args) => {
+  if (updateRequested(args)) void updater?.checkNow();
   const window = BrowserWindow.getAllWindows()[0];
   if (window) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); }
 });
@@ -40,7 +42,10 @@ async function openWindow() {
   await window.loadFile(rendererPath);
   if (app.isPackaged) {
     try {
+      const portable = process.env.PORTABLE_EXECUTABLE_FILE;
+      app.setAsDefaultProtocolClient("learnai", portable || process.execPath);
       updater = require("./updater.cjs").startUpdater(window, () => !schoolHost?.isRunning());
+      // Both updaters already check on startup, including protocol launches.
     } catch (error) {
       console.error("update:", error);
       if (process.env.LEARNAI_UPDATE_LOG) require("node:fs").appendFileSync(process.env.LEARNAI_UPDATE_LOG, String(error?.stack || error));
