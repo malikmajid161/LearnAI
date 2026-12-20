@@ -784,7 +784,7 @@ html[data-theme="dark"] #root :is(.teacher-workspace-avatar, .teacher-workspace-
 html[data-theme="dark"] #root :is(.gl-check, .gl-metrics > div, .gl-action-strip li, .c2-checkpoint, .c2-media-preferences, .l12-what-if, .lesson-one-lab-controls, .lesson-one-lab-device, .lesson-one-lab-evidence > div) { color: #e5eff9; background: #21374e; border-color: #415c78; }
 html[data-theme="dark"] #root .studio-sign-in-art { color: #edf4fc; background: #192b40; }
 html[data-theme="dark"] #root .studio-sign-in-art::after { background: linear-gradient(180deg,#142438 0%,#142438f5 30%,#14243880 55%,#14243810 80%); }
-html[data-theme="dark"] #root .studio-sign-in-art :is(h2, .studio-role-summary, p) { color: #e3eef8; }
+html[data-theme="dark"] #root .studio-sign-in-art :is(h2, p) { color: #e3eef8; }
 html[data-theme="dark"] #root .studio-sign-in-art p:first-child { color: #9adbd5; }
 html[data-theme="dark"] #root .studio-learning-steps li { background: #203c54; color: #e5eff9; border-color: #4a6b87; }
 html[data-theme="dark"] #root :is(.access-roles, .access-teacher-note) { background: #20364c; color: #c5d8e9; border-color: #415c78; }
@@ -835,3 +835,5 @@ html[data-theme="dark"] #root .l12 .transport-controls button:nth-child(2) { col
 html[data-theme="dark"] #root :is(.l12-next, .c2-sort-targets > div, .c2-metrics > div, .c2-data-round) { background: #213b53; color: #e3eef9; border-color: #415c78; }
 html[data-theme="dark"] #root .data-walkthrough-stage > p { color: #b8dafa; }
 html[data-theme="dark"] #root :is(.c2-inputs strong, .c2-metrics strong) { color: #b8dafa; }
+
+html[data-theme="dark"] #root .studio-sign-in-art .studio-role-summary { background:#213b52; color:#eef6fd; border-color:#4e6d86; }

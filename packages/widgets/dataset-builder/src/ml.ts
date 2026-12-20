@@ -1,8 +1,9 @@
+import { trainExtra } from "./extra-classifiers";
 // Image classifiers that train inside the app (no Python, nothing to install): logistic regression,
 // nearest neighbours and a one-hidden-layer neural network. All numbers reported are measured
 // on the vectors given. Vectors are flat arrays of values in 0..1. Owner: Majid.
 
-export type ModelKind = "logistic_regression" | "knn" | "neural_network";
+export type ModelKind = "logistic_regression" | "knn" | "neural_network" | "decision_tree" | "random_forest" | "svm" | "naive_bayes";
 export type MlSettings = { model: ModelKind; epochs: number; hidden_units: number; neighbours: number; seed: number };
 export type Sample = { id: string; label: number; x: Float32Array };
 export type Parts = { train: Sample[]; validation: Sample[]; test: Sample[] };
@@ -42,9 +43,10 @@ export const argmax = (values: ArrayLike<number>) => {
 /** Trains one model. `progress` is called after each pass with the measured loss. */
 export async function train(
   samples: Sample[], classes: number, settings: MlSettings,
-  progress: (pass: number, total: number, loss: number) => void = () => {},
+  progress: (pass: number, total: number, loss?: number) => void = () => {},
 ): Promise<{ model: Trained; loss: number[] }> {
   if (samples.length === 0) throw new Error("no-training-data");
+  if (["decision_tree","random_forest","svm","naive_bayes"].includes(settings.model)) { const model = trainExtra(samples, classes, settings, (step,total) => progress(step,total)); return { model, loss: [] }; }
   const dim = samples[0].x.length;
   const loss: number[] = [];
   if (settings.model === "knn") {
@@ -60,7 +62,7 @@ export async function train(
         return votes;
       },
     };
-    progress(1, 1, 0);
+    progress(1, 1);
     return { model, loss };
   }
 
@@ -143,7 +145,7 @@ export function score(model: Trained, samples: Sample[]) {
 
 export async function trainAndReport(
   parts: Parts, classes: number, settings: MlSettings,
-  progress?: (pass: number, total: number, loss: number) => void,
+  progress?: (pass: number, total: number, loss?: number) => void,
 ): Promise<{ model: Trained; report: Report }> {
   const { model, loss } = await train(parts.train, classes, settings, progress);
   const test = score(model, parts.test);

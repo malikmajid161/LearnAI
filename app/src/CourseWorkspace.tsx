@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { isTeacherPreview } from "./features/access/teacher-preview";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { CourseBack } from "./CourseBack";
 import { BrandLogo } from "./BrandLogo";
 import { InterfaceLanguageSwitch, useInterfaceLanguage } from "./InterfaceLanguage";
-import { HeaderAccount } from "./features/access/HeaderAccount";
+import { HeaderAccount, TeacherCourseReturnContext } from "./features/access/HeaderAccount";
 import { chapterLessons, courseProgress } from "./features/access/course-progress";
 import "./workspace.css";
 import { ActivityFooter } from "./features/narrated-learning/ActivityFooter";
@@ -10,6 +11,8 @@ import { LessonPracticeLinks } from "./features/chapter-practice/PracticeLinks";
 
 export function CourseWorkspace({ children }: { children: ReactNode }) {
   const { language } = useInterfaceLanguage();
+  const teacherPreview = isTeacherPreview();
+  const returnToTeacher = useContext(TeacherCourseReturnContext);
   const t = (en: string, ur: string) => language === "ur" ? ur : en;
   const contentRef = useRef<HTMLDivElement>(null);
   const previousRoute = useRef(window.location.hash);
@@ -40,7 +43,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   const completed = courseProgress().completed;
   const nextChapter = chapterLessons.findIndex((ids) => ids.some((id) => !completed.has(id))) + 1;
   const quizChapter = chapterFromRoute?.[1] ?? (nextChapter || 4);
-  const active = hash === "#/model-lab" ? "lab" : hash === "#/training-lab" || hash === "#/image-training" ? "training" : hash === "#/dataset-builder" ? "dataset" : hash === "#/ai-tools" ? "tools" : hash === "#/my-marks" ? "marks" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
+  const active = teacherPreview && hash === "#/my-marks" ? "home" : hash === "#/model-lab" ? "lab" : hash === "#/training-lab" || hash === "#/image-training" ? "training" : hash === "#/dataset-builder" ? "dataset" : hash === "#/ai-tools" ? "tools" : hash === "#/my-marks" ? "marks" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
     : chapterFromRoute || hash === "#dashboard-course" ? "course" : "home";
   const links = [
     { id: "home", href: "#/home", icon: "⌂", label: t("Home", "ہوم") },
@@ -50,7 +53,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
     { id: "training", href: "#/image-training", icon: "⚙", label: t("Training Lab", "ٹریننگ لیب") },
     { id: "tools", href: "#/ai-tools", icon: "✦", label: t("AI Tools", "اے آئی ٹولز") },
     { id: "marks", href: "#/my-marks", icon: "★", label: t("My marks", "میرے نمبر") },
-    { id: "quiz", href: `#/chapter/${quizChapter}/quiz`, icon: "✓", label: t("Quizzes", "کوئز") },
+    { id: "quiz", href: `#/chapter/${quizChapter}/quiz`, icon: "✓", label: teacherPreview ? t("Quiz preview", "کوئز کی جھلک") : t("Quizzes", "کوئز") },
   ];
   useEffect(() => {
     if (hash === "#dashboard-course") {
@@ -61,12 +64,12 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   }, [hash]);
 
   return (
-    <div className="course-workspace" data-phase={hasFlow ? phase === 1 ? "activity" : phase === 2 ? "quiz" : "learning" : undefined} dir={language === "ur" ? "rtl" : "ltr"}>
+    <div className={teacherPreview ? "course-workspace teacher-course-preview" : "course-workspace"} data-phase={hasFlow ? phase === 1 ? "activity" : phase === 2 ? "quiz" : "learning" : undefined} dir={language === "ur" ? "rtl" : "ltr"}>
       <a className="workspace-skip" href="#workspace-main" onClick={(event) => { event.preventDefault(); document.getElementById("workspace-main")?.focus(); }}>{t("Skip to content", "مواد پر جائیں")}</a>
       <aside className="workspace-sidebar">
         <a className="workspace-brand" href="#/home"><BrandLogo /></a>
         <nav aria-label={t("Learning workspace", "تعلیمی جگہ")}>
-          {links.map(({ id, href, icon, label }) => (
+          {links.filter(link => !teacherPreview || link.id !== "marks").map(({ id, href, icon, label }) => (
             <a key={id} href={href} aria-current={active === id ? "page" : undefined}
               onClick={() => {
                 if (hash === "#dashboard-course" && id === "course") document.getElementById("dashboard-course")?.scrollIntoView();
@@ -82,6 +85,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
           <span>{links.find(({ id }) => id === active)?.label}</span>
           <div className="workspace-account"><InterfaceLanguageSwitch /><HeaderAccount /></div>
         </header>
+        {teacherPreview && <aside className="teacher-preview-banner"><div><strong>{t("Teacher course preview", "استاد کے لیے کورس کی جھلک")}</strong><p>{t("Browse the content. Personal marks and student progress are not recorded here.", "مواد دیکھیں۔ یہاں ذاتی نمبر یا طالب علم کی پیش رفت محفوظ نہیں ہوتی۔")}</p></div>{returnToTeacher && <button type="button" onClick={returnToTeacher}>{t("Back to teacher dashboard", "استاد کے ڈیش بورڈ پر واپس جائیں")}</button>}</aside>}
         {hasFlow && <div className="workspace-route-bar">
           <CourseBack href={lessonId ? phase ? `#/lesson/${lessonId}` : `#/chapter/${lessonId.split(".")[0]}` : chapterQuiz ? `#/chapter/${quizChapter}` : "#/home"} />
           {lessonId && <div className="workspace-lesson-context"><strong>{t("Lesson", "سبق")} <bdi>{lessonId}</bdi></strong><span>{!lessonAvailable ? t("Locked · Content in preparation", "مقفل · مواد تیار ہو رہا ہے") : completed.has(lessonId) ? t("Learning complete · Review anytime", "سبق مکمل · دوبارہ دیکھیں") : t("Learn at your own pace", "اپنی رفتار سے سیکھیں")}</span></div>}

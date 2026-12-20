@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "./features/access/teacher-preview";
 import type { ReactNode } from "react";
 import { CourseBack } from "./CourseBack";
 import "./chapter-sequence.css";
@@ -41,6 +42,7 @@ export function ChapterSequence({
   activity: PracticeCard;
   quiz: PracticeCard;
 }) {
+  const teacherPreview = isTeacherPreview();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const lessons = [...suppliedLessons];
   if (chapter === 1 && !lessons.some(({ id }) => id === "1.3"))
@@ -97,7 +99,7 @@ export function ChapterSequence({
           </header>
           {lessons.map((item) => {
             const unavailable = locked || item.locked;
-            const complete = item.completed ?? saved.has(item.id);
+            const complete = !teacherPreview && (item.completed ?? saved.has(item.id));
             return (
               <article
                 className="course-chapter-row"
@@ -163,7 +165,7 @@ export function ChapterSequence({
           {!locked && <ChapterPracticeLinks chapter={chapter}/>}
         </section>
         <aside className="course-chapter-aside">
-          <section className="course-chapter-progress">
+          {!teacherPreview && <section className="course-chapter-progress">
             <p>{t("YOUR PROGRESS", "آپ کی پیش رفت")}</p>
             <strong>{percent}%</strong>
             <progress
@@ -183,7 +185,7 @@ export function ChapterSequence({
             {locked && (
               <p>{t("Content is being prepared.", "مواد تیار ہو رہا ہے۔")}</p>
             )}
-          </section>
+          </section>}
           <section className="course-chapter-knowledge">
             <span className="course-chapter-row-icon" aria-hidden="true">
               {quiz.art}

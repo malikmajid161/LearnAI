@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../../../../app/src/features/access/teacher-preview";
 import { readAccessSession, type AccessSession } from "../../../../app/src/features/access/preview-access";
 /** Anonymous browser-preview summary; the Progress module owns student records. */
 export interface PreviewResult {
@@ -16,6 +17,7 @@ export function chapterOneQuizKey(session: AccessSession | null) {
 }
 /** Read Preview Results at this module boundary. */
 export function readPreviewResults(session = readAccessSession()): PreviewSummary | null {
+  if (isTeacherPreview(session)) return null;
   try {
     const value = JSON.parse(localStorage.getItem(chapterOneQuizKey(session)) ?? "null");
     if (!value || !Number.isInteger(value.attempts) || value.attempts < 1)
@@ -59,6 +61,7 @@ export function recordPreviewResult(
 }
 /** Save Preview Results at this module boundary. */
 export function savePreviewResults(summary: PreviewSummary) {
+  if (isTeacherPreview()) return;
   try {
     localStorage.setItem(chapterOneQuizKey(readAccessSession()), JSON.stringify(summary));
   } catch {

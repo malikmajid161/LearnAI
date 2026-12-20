@@ -1,3 +1,4 @@
+import { StudentPasswordHelp } from "./StudentPasswordHelp";
 import { SchoolHostPanel } from "./SchoolHostPanel";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
@@ -345,6 +346,7 @@ export function AccessEntry({
                       />
 <PasswordVisibilityButton visible={showPin} onChange={setShowPin} pin={false}/>
                     </label>
+                    {mode === "signin" && <StudentPasswordHelp />}
                     {mode === "join" && (
                       <label className="access-secret-field">
                         {ur

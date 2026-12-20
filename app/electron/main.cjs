@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, dialog, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, Menu, dialog, ipcMain, shell, safeStorage } = require("electron");
 const { isAllowedHelpLink } = require("./external-links.cjs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -49,6 +49,24 @@ async function openWindow() {
 }
 
 app.whenReady().then(async () => {
+  const keyFile = path.join(app.getPath("userData"), "school-server", "groq-key.encrypted");
+  const trusted = event => event.senderFrame?.url.split("#")[0] === pathToFileURL(rendererPath).href;
+  try {
+    if (safeStorage.isEncryptionAvailable() && require("node:fs").existsSync(keyFile))
+      process.env.GROQ_API_KEY = safeStorage.decryptString(require("node:fs").readFileSync(keyFile));
+  } catch { /* A moved Windows profile can reconnect from the teacher setup. */ }
+  ipcMain.handle("learnai:groq-remember", async (event, input) => {
+    if (!trusted(event) || !input || !/^gsk_[A-Za-z0-9_-]{16,196}$/.test(input.key) || typeof input.token !== "string" || input.token.length > 300) throw new Error("invalid-key-setup");
+    const url = new URL(input.server);
+    if (!["127.0.0.1", "localhost"].includes(url.hostname) || url.port !== "8100" || url.protocol !== "http:" || !schoolHost?.isRunning()) return {persistent:false};
+    const response = await fetch("http://127.0.0.1:8100/teacher/classes", {headers:{Authorization:"Bearer "+input.token},signal:AbortSignal.timeout(5000)});
+    if (!response.ok) throw new Error("teacher-required");
+    process.env.GROQ_API_KEY = input.key;
+    if (!safeStorage.isEncryptionAvailable()) return {persistent:false};
+    require("node:fs").mkdirSync(path.dirname(keyFile),{recursive:true});
+    require("node:fs").writeFileSync(keyFile,safeStorage.encryptString(input.key));
+    return {persistent:true};
+  });
   ipcMain.handle("learnai:check-for-updates", event => {
     if (event.senderFrame?.url.split("#")[0] !== pathToFileURL(rendererPath).href) throw new Error("untrusted-window");
     return updater?.checkNow() || { status: "unavailable" };

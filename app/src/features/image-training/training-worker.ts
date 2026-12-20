@@ -39,12 +39,15 @@ scope.onmessage = async (event) => {
     encoder = null;
     if (collectionIssues(collection).length) throw Error("not-ready");
     if (
+      (["decision_tree","random_forest","svm","naive_bayes"].includes(settings.model) && collection.examples.length > 600) ||
       (settings.model === "knn" && collection.examples.length > 1500) ||
       (settings.model === "neural_network" && collection.examples.length > 5000)
     )
       throw Error("model-size");
     const started = performance.now();
+    scope.postMessage({type:"trace",stage:"encode",current:collection.examples.length});
     encoder = fitEncoder(collection);
+    scope.postMessage({type:"trace",stage:"encoded",current:encoder.dimensions});
     labels = collection.categories;
     const parts = { train: [], validation: [], test: [] } as Parameters<
       typeof trainAndReport
@@ -55,11 +58,12 @@ scope.onmessage = async (event) => {
         label: labels.indexOf(example.label),
         x: encoder.encode(example),
       });
+    scope.postMessage({type:"trace",stage:"split",current:parts.train.length,total:parts.test.length});
     const trained = await trainAndReport(
       parts,
       labels.length,
       settings,
-      (epoch, total) => scope.postMessage({ type: "progress", epoch, total }),
+      (epoch, total, loss) => scope.postMessage({ type: "progress", epoch, total, loss }),
     );
     if (trained.report.loss.some((value) => !Number.isFinite(value)))
       throw Error("numerical");
@@ -70,6 +74,7 @@ scope.onmessage = async (event) => {
     )
       throw Error("numerical");
     model = trained.model;
+    scope.postMessage({type:"trace",stage:"evaluated",current:parts.test.length});
     scope.postMessage({
       type: "done",
       result: {

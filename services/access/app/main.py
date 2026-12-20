@@ -583,6 +583,9 @@ def remove_student(student_id: str, authorization: str = Header(default="")):
 
 
 
+from .online import build_router
+app.include_router(build_router(current_user))
+
 # Serve the built LearnAI web app from the same address, so a browser opens one link and the app
 # finds its server by itself. Mounted last so every API route above wins.
 _web = Path(os.environ.get("LEARNAI_WEB_DIR", Path(__file__).resolve().parents[3] / "app" / "dist"))

@@ -1,3 +1,8 @@
+import { TrainingTrace, type TrainingEvent } from "../training-lab/TrainingTrace";
+import { chooseTrainingMode, selectedTrainingMode, type TrainingMode } from "../dataset-builder/store";
+import { NumericLab } from "../training-lab/NumericLab";
+import { AlgorithmGuide } from "../training-lab/AlgorithmGuide";
+import { algorithms } from "../training-lab/algorithms";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ModelKind } from "../../../../packages/widgets/dataset-builder/src/ml";
 import { CourseBack } from "../../CourseBack";
@@ -68,6 +73,8 @@ export function ImageTraining() {
   const { language } = useInterfaceLanguage(),
     ur = language === "ur";
   const t = (en: string, translation: string) => (ur ? translation : en);
+  const [mode,setMode] = useState<TrainingMode>(selectedTrainingMode);
+  const [events,setEvents] = useState<TrainingEvent[]>([]);
   const [datasets, setDatasets] = useState<Collection[]>([]),
     [datasetId, setDatasetId] = useState("");
   const [settings, setSettings] = useState<Settings>({
@@ -125,7 +132,7 @@ export function ImageTraining() {
   );
   const modelTooLarge = Boolean(
     dataset &&
-      ((settings.model === "knn" && dataset.examples.length > 1500) ||
+      ((["decision_tree","random_forest","svm","naive_bayes"].includes(settings.model) && dataset.examples.length > 600) || (settings.model === "knn" && dataset.examples.length > 1500) ||
         (settings.model === "neural_network" &&
           dataset.examples.length > 5000)),
   );
@@ -140,6 +147,7 @@ export function ImageTraining() {
     setPrediction(null);
     setPredicting(false);
     setError("");
+    setEvents([]);
   }
   useEffect(() => {
     reset();
@@ -192,7 +200,8 @@ export function ImageTraining() {
       active.onmessage = (event) => {
         if (token !== generation.current) return;
         const response = event.data;
-        if (response.type === "progress") setProgress(response);
+        if (response.type === "progress") { setProgress(response); setEvents(items => [...items,{stage:"fit",current:response.epoch,total:response.total,loss:response.loss}].slice(-350)); }
+        else if (response.type === "trace") setEvents(items => [...items,response].slice(-350));
         else if (response.type === "done") {
           const measured = response.result as Result;
           setResult(measured);
@@ -300,16 +309,7 @@ export function ImageTraining() {
       }
     }
   }
-  const kindName = (kind: Collection["kind"]) =>
-    ({
-      images: t("pictures", "تصاویر"),
-      text: t("text", "متن"),
-      table: t("table rows", "جدول کی قطاریں"),
-      audio: t("sounds", "آوازیں"),
-    })[kind];
-  const best = prediction
-    ? Object.entries(prediction.scores).sort((a, b) => b[1] - a[1])[0]
-    : null;
+  const best = prediction ? Object.entries(prediction.scores).sort((a,b)=>b[1]-a[1])[0] : null;
   return (
     <div
       className="app-shell course-shell"
@@ -322,11 +322,16 @@ export function ImageTraining() {
         <h1>{t("Train & predict", "ٹرین کریں اور پیش گوئی لیں")}</h1>
         <p>
           {t(
-            "Use your saved dataset to train a real category classifier, check its results, then try a new example.",
-            "محفوظ ڈیٹا سے اصل زمرہ پہچاننے والا ماڈل ٹرین کریں، نتیجہ جانچیں، پھر نئی مثال آزمائیں۔",
+            "Choose your data and one task. Train a real model, inspect what it learned, then try a new example.",
+            "اپنا ڈیٹا اور ایک کام چنیں۔ اصل ماڈل ٹرین کریں، سیکھا ہوا نتیجہ جانچیں، پھر نئی مثال آزمائیں۔",
           )}
         </p>
         <DataGuide />
+        <AlgorithmGuide />
+        {dataset && <section className="lab-start"><label>{t("Your saved dataset", "آپ کا محفوظ ڈیٹا سیٹ")}<select value={datasetId} disabled={busy} onChange={event=>{reset();setDatasetId(event.target.value);setValues({});setSentence("");}}>{datasets.map(item=><option key={item.id} value={item.id}>{item.name} · {item.examples.length} {t("examples","مثالیں")}</option>)}</select></label>
+        <div className="lab-task-switch" role="group" aria-label={t("Choose what to learn", "کیا سیکھنا ہے چنیں")}>{(["classification","clustering","regression"] as const).map(task=><button key={task} type="button" aria-pressed={mode===task} disabled={busy} onClick={()=>{reset();chooseTrainingMode(task);setMode(task);}}>{task==="classification"?t("Predict a category", "زمرہ بتائیں"):task==="clustering"?t("Find groups / patterns", "گروہ / نمونے ڈھونڈیں"):t("Predict a number", "نمبر بتائیں")}</button>)}</div></section>}
+        {mode!=="classification" && <NumericLab dataset={dataset} preferredKind={mode==="regression"?"linear_regression":"kmeans"} />}
+        {mode==="classification" && dataset && <div className="next-step-card"><strong>{busy?t("The model is learning. Watch the real steps below.","ماڈل سیکھ رہا ہے۔ نیچے اصل مراحل دیکھیں۔"):result?t("Next: try a new example the model has not seen.","اگلا قدم: ایسی نئی مثال آزمائیں جو ماڈل نے نہیں دیکھی۔"):t("Next: choose a model, then press Train model.","اگلا قدم: ماڈل چنیں، پھر ماڈل ٹرین کریں دبائیں۔")}</strong></div>}
         {!datasets.length && (
           <p>
             {t(
@@ -338,7 +343,7 @@ export function ImageTraining() {
             </a>
           </p>
         )}
-        {dataset && (
+        {dataset && mode==="classification" && (
           <>
             <div className="dataset-training-layout">
               <section className="dataset-panel">
@@ -353,31 +358,6 @@ export function ImageTraining() {
                     void train();
                   }}
                 >
-                  <label>
-                    {t("Dataset", "ڈیٹا سیٹ")}
-                    <select
-                      aria-label={t("Dataset", "ڈیٹا سیٹ")}
-                      value={datasetId}
-                      disabled={busy || predicting}
-                      onChange={(event) => {
-                        reset();
-                        setDatasetId(event.target.value);
-                        setValues({});
-                        setSentence("");
-                        setSettings((value) => ({
-                          ...value,
-                          model: "logistic_regression",
-                        }));
-                      }}
-                    >
-                      {datasets.map((item) => (
-                        <option value={item.id} key={item.id}>
-                          {item.name} · {kindName(item.kind)} ·{" "}
-                          {item.examples.length.toLocaleString()}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
                   <p>
                     {dataset.examples.length.toLocaleString()}{" "}
                     {t("examples", "مثالیں")} · {dataset.categories.length}{" "}
@@ -396,6 +376,7 @@ export function ImageTraining() {
                         })
                       }
                     >
+                      {algorithms.filter(item => ["decision_tree","random_forest","svm","naive_bayes"].includes(item.id)).map(item => <option key={item.id} value={item.id} disabled={dataset.examples.length > 600}>{item.name[language]}</option>)}
                       <option value="logistic_regression">
                         {t(
                           "Logistic regression — learn patterns",
@@ -419,11 +400,11 @@ export function ImageTraining() {
                       </option>
                     </select>
                   </label>
-                  {dataset.examples.length > 1500 && (
+                  {dataset.examples.length > 600 && (
                     <p className="dataset-small-note">
                       {t(
-                        "All rows are used in their saved partitions. Neighbours is limited to 1,500 examples and neural networks to 5,000 so large files remain manageable. Use logistic regression for up to 100,000 CSV rows.",
-                        "تمام قطاریں اپنے محفوظ حصوں میں استعمال ہوتی ہیں۔ پڑوسی ماڈل ۱٬۵۰۰ اور نیورل نیٹ ورک ۵٬۰۰۰ مثالوں تک ہے۔ ۱۰۰٬۰۰۰ CSV قطاروں کے لیے لاجسٹک ریگریشن چنیں۔",
+                        "All rows are used in their saved partitions. Extra classifiers are limited to 600 examples. Neighbours is limited to 1,500 examples and neural networks to 5,000 so large files remain manageable. Use logistic regression for up to 100,000 CSV rows.",
+                        "تمام قطاریں اپنے محفوظ حصوں میں استعمال ہوتی ہیں۔ اضافی درجہ بندی ماڈل ۶۰۰ مثالوں تک محدود ہیں۔ پڑوسی ماڈل ۱٬۵۰۰ اور نیورل نیٹ ورک ۵٬۰۰۰ مثالوں تک ہے۔ ۱۰۰٬۰۰۰ CSV قطاروں کے لیے لاجسٹک ریگریشن چنیں۔",
                       )}
                     </p>
                   )}
@@ -542,6 +523,7 @@ export function ImageTraining() {
                 </form>
               </section>
               <section className="dataset-panel" aria-live="polite">
+                <TrainingTrace events={events} busy={busy} />
                 <div className="dataset-panel-heading">
                   <span className="dataset-step-number">2</span>
                   <h2>
@@ -884,11 +866,7 @@ export function ImageTraining() {
                         <bdi>{run.datasetName}</bdi> v{run.version}
                       </td>
                       <td>
-                        {run.settings.model === "knn"
-                          ? t("Neighbours", "پڑوسی")
-                          : run.settings.model === "neural_network"
-                            ? t("Neural network", "نیورل نیٹ ورک")
-                            : t("Logistic regression", "لاجسٹک ریگریشن")}
+                        {algorithms.find(item => item.id === run.settings.model)?.name[language] ?? run.settings.model}
                       </td>
                       <td>{percent(run.accuracy.train)}</td>
                       <td>{percent(run.accuracy.validation)}</td>

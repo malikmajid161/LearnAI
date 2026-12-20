@@ -1,4 +1,4 @@
-import { HeaderAccountContext } from "./features/access/HeaderAccount";
+import { HeaderAccountContext, TeacherCourseReturnContext } from "./features/access/HeaderAccount";
 // App entry implementation. Owner: Majid.
 import {
   AccessEntry,
@@ -122,7 +122,7 @@ export function AppEntry() {
       <SchoolTeacherHome
         session={session}
         onSessionChange={next => { saveAccessSession(next); setSession(next); }}
-        onCourse={() => setCourseOpen(true)}
+        onCourse={() => { window.location.hash = "#/home"; setCourseOpen(true); }}
         onLeave={leave}
       />
     );
@@ -130,7 +130,7 @@ export function AppEntry() {
     return (
       <TeacherHome
         session={session}
-        onCourse={() => setCourseOpen(true)}
+        onCourse={() => { window.location.hash = "#/home"; setCourseOpen(true); }}
         onLeave={leave}
       />
     );
@@ -146,8 +146,7 @@ export function AppEntry() {
         />
       }
     >
-      {course}
-      <GuidancePanel />
+      <TeacherCourseReturnContext.Provider value={session.role === "teacher" ? () => setCourseOpen(false) : null}>{course}{session.role !== "teacher" && <GuidancePanel />}</TeacherCourseReturnContext.Provider>
     </HeaderAccountContext.Provider>
   );
 }

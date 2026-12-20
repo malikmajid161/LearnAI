@@ -128,3 +128,7 @@ export async function variants(data: string): Promise<string[]> {
   };
   return [make(true, "none"), make(false, "brightness(1.2)"), make(false, "brightness(0.8)"), make(true, "brightness(1.15)")];
 }
+
+export type TrainingMode = "classification" | "clustering" | "regression";
+export function chooseTrainingMode(mode:TrainingMode){try{sessionStorage.setItem("learnai.training-mode."+datasetOwnerKey(),mode);}catch{}}
+export function selectedTrainingMode():TrainingMode{try{const value=sessionStorage.getItem("learnai.training-mode."+datasetOwnerKey());return value==="clustering"||value==="regression"?value:"classification";}catch{return "classification";}}

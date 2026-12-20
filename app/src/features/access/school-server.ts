@@ -1,3 +1,4 @@
+import { rememberedTeacher } from "./teacher-connection";
 import { chaptersNeedingHelp } from "../assessment/retake";
 // Talks to the LearnAI school server and keeps a student's progress in sync. Owner: Majid.
 import { timeSummary } from "./learning-time";
@@ -79,7 +80,7 @@ async function request<T>(
   return response.json() as Promise<T>;
 }
 
-export async function connectServer(input: string) {
+export async function connectServer(input: string, isCurrent = () => true) {
   const url = input.trim().replace(/\/+$/, "");
   if (!/^https?:\/\/[^\s/]+/i.test(url)) throw new ServerError(0);
   const health = await request<{ service?: string }>(
@@ -90,6 +91,7 @@ export async function connectServer(input: string) {
     url,
   );
   if (health.service !== "learnai-access") throw new ServerError(0);
+  if (!isCurrent()) throw new ServerError(0);
   saveServer(url);
 }
 
@@ -172,7 +174,7 @@ export const listPublicTeachers = (server: string) =>
 export function selectedTeacher(): PublicTeacher | null {
   try {
     const teacher = JSON.parse(
-      sessionStorage.getItem("learnai.selected-teacher") || "null",
+      sessionStorage.getItem("learnai.selected-teacher") || JSON.stringify(rememberedTeacher()),
     );
     return teacher?.server === readServer() ? teacher : null;
   } catch {

@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "./teacher-preview";
 import { readAccessSession, type AccessSession } from "./preview-access";
 import { pendingChapterOneLessons, clearChapterOneLearning } from "../../../../chapters/ch01_what_is_ai/ui/learning-progress";
 import { chapterOneQuizKey, readPreviewResults } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
@@ -33,6 +34,7 @@ export function quizResultKey(session: AccessSession | null, lesson: string, ban
 }
 
 export function recordCourseProgress(scope: string, score?: number) {
+  if (isTeacherPreview()) return true;
   try {
     const key = entryPrefix(readAccessSession()) + scope;
     if (score === undefined && localStorage.getItem(key)) return true;
@@ -50,6 +52,7 @@ export function recordCourseAttempt(chapter: number, score: number) {
 }
 
 export function courseAttempts(chapter: number, session = readAccessSession()) {
+  if (isTeacherPreview(session)) return [];
   const prefix = entryPrefix(session) + `attempt.${chapter}.`;
   const attempts: { score: number; at: number }[] = [];
   const add = (raw: string | null) => {
@@ -74,6 +77,7 @@ export function courseAttempts(chapter: number, session = readAccessSession()) {
 }
 
 export function courseProgressScore(scope: string, session = readAccessSession()): number | undefined {
+  if (isTeacherPreview(session)) return undefined;
   try {
     const value: Entry | null = JSON.parse(localStorage.getItem(entryPrefix(session) + scope) ?? "null");
     return typeof value?.score === "number" ? value.score : undefined;
@@ -83,6 +87,7 @@ export function courseProgressScore(scope: string, session = readAccessSession()
 }
 
 export function courseProgressEntry(scope: string, session = readAccessSession()) {
+  if (isTeacherPreview(session)) return undefined;
   try {
     const value: Entry | null = JSON.parse(localStorage.getItem(entryPrefix(session) + scope) ?? "null");
     return typeof value?.score === "number" && typeof value.at === "number" ? { score: value.score, at: value.at } : undefined;
@@ -92,6 +97,7 @@ export function courseProgressEntry(scope: string, session = readAccessSession()
 }
 
 export function courseProgress(session = readAccessSession()) {
+  if (isTeacherPreview(session)) return { completed: new Set<string>(), quizzes: [], latestQuiz: undefined, activities: 0, completedActivities: new Set<string>(), completedExtraActivities: new Set<string>() };
   const prefix = entryPrefix(session);
   function entry(scope: string): Entry | null {
     try {
@@ -136,6 +142,7 @@ export function courseProgress(session = readAccessSession()) {
 }
 
 export function resetCourseProgress(session = readAccessSession()) {
+  if (isTeacherPreview(session)) return;
   const dataKey = progressKey(session);
   const prefix = entryPrefix(session);
   const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index));

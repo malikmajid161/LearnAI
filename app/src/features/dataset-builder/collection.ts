@@ -27,6 +27,7 @@ export type Collection = {
   columns?: string[];
   target?: number;
   featureColumns?: number[];
+  provenance?: { source?: string; credit: string; synthetic: boolean; changes?: string };
 };
 export const CSV_BYTES = 20_000_000;
 export const CSV_ROWS = 100_000;

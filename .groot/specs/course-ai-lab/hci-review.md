@@ -81,3 +81,8 @@ Shared phase layout, quiz cards and Urdu/dark-theme fixes are implemented. Lesso
 now builds AI's meaning, jobs and limits; both the training-example editor and face
 scanner are removed from that activity route per the owner's correction. See
 `docs/activity-quiz-ui-review.md` for final behavior and verification limits.
+
+
+## 20 December — dataset import and expanded algorithms
+
+Active builder: Majid, owner-authorized continuation. See plans/remember-teacher-connection.md for algorithms, data limits and verification evidence. Added bilingual guides to lessons 3.1/3.3/4.1; no existing narration was rewritten. Real computations run in workers. Browser checked generated CSV, classification predictions and confusion matrices, regression, clustering/PCA, all guide demos, Urdu dark theme and 390px mobile overflow. Existing progress/account tests passed; this continuation does not claim new physical multi-PC, human usability or complete keyboard/screen-reader testing. Build logs are outside the checkout in Desktop/fyp/.app-backups/resume-*.log.

@@ -1,3 +1,4 @@
+import { AlgorithmGuide } from "../training-lab/AlgorithmGuide";
 import { LectureHeading } from "../narrated-learning/LectureHeading";
 import { CourseHeader } from "../../CourseInterface";
 import { ConceptArt } from "../../ConceptArt";
@@ -82,6 +83,9 @@ export function GuidedCourse() {
           ) : (
             <>
               <UniformLessonStory key={lesson.id} lesson={lesson.id} embedded />
+              {lesson.id === "3.1" && <AlgorithmGuide family="supervised" />}
+              {lesson.id === "3.3" && <AlgorithmGuide family="unsupervised" />}
+              {lesson.id === "4.1" && <AlgorithmGuide />}
             </>
           )
         ) : (

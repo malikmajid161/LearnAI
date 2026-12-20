@@ -1,3 +1,4 @@
+import { GroqSetup } from "../training-lab/GroqSetup";
 import { SchoolHostStatus } from "./SchoolHostPanel";
 import { ClassJoinGuide } from "./ClassJoinGuide";
 import { TeacherSettings } from "./TeacherSettings";
@@ -99,6 +100,9 @@ export function SchoolTeacherHome({
 
   // Login slips exist only on this screen, so warn before a refresh or close loses them.
   const unsavedSlips = slips.length > 0;
+  useEffect(() => {
+    if (slips.length) document.getElementById("teacher-slips-title")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }, [slips]);
   useEffect(() => {
     if (!unsavedSlips) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
@@ -214,14 +218,15 @@ export function SchoolTeacherHome({
     if (
       !window.confirm(
         t(
-          `Give ${name} a new code and PIN? The old ones will stop working. Progress is kept.`,
-          `${name} کو نیا کوڈ اور PIN دیں؟ پرانے کام نہیں کریں گے۔ پیش رفت محفوظ رہے گی۔`,
+          `Reset the PIN / password for ${name}? The old password will stop working. Saved progress is kept.`,
+          `${name} کا PIN / پاس ورڈ ری سیٹ کریں؟ پرانا پاس ورڈ کام نہیں کرے گا۔ پیش رفت محفوظ رہے گی۔`,
         ),
       )
     )
       return;
     void act(async () => {
       const created = await teacherApi.resetStudent(session, id);
+      setOpenId(null);
       setSlips((previous) => [...previous.filter((s) => s.id !== id), created]);
     });
   };
@@ -325,6 +330,7 @@ export function SchoolTeacherHome({
         <main>
           {settingsOpen && <TeacherSettings session={session} onClose={() => setSettingsOpen(false)} onSaved={onSessionChange}/>}
           <SchoolHostStatus />
+          <GroqSetup />
           {!progressView && (!group || showClassForm) && (
             <form
               noValidate
@@ -723,7 +729,7 @@ export function SchoolTeacherHome({
                                 disabled={busy}
                                 onClick={() => reset(id, name)}
                               >
-                                {t("New code", "نیا کوڈ")}
+                                {t("Reset PIN / password", "PIN / پاس ورڈ ری سیٹ کریں")}
                               </button>
                             </td>
                           </tr>
@@ -776,6 +782,7 @@ export function SchoolTeacherHome({
                   onClose={() => setOpenId(null)}
                   actions={
                     <>
+                      <button type="button" disabled={busy} onClick={() => reset(st.id, st.name)}>{t("Reset PIN / password", "PIN / پاس ورڈ ری سیٹ کریں")}</button>
                       <button
                         type="button"
                         className="teacher-danger-outline"

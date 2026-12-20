@@ -1,3 +1,5 @@
+import { StudentPasswordHelp } from "./StudentPasswordHelp";
+import { forgetTeacher } from "./teacher-connection";
 import type { SchoolHostAPI } from "./school-host-types";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 import { TeacherPicker } from "./TeacherPicker";
@@ -405,6 +407,7 @@ export function SchoolSignIn({
           className="access-server-link"
           onClick={() => {
             saveServer("");
+            forgetTeacher();
             onChooseTeacher();
           }}
         >
@@ -488,6 +491,7 @@ export function SchoolSignIn({
             placeholder: "••••••",
           },
         )}
+        {mode === "student" && <StudentPasswordHelp />}
         {(mode === "register" || mode === "change") &&
           field(
             t("Type the password again", "پاس ورڈ دوبارہ لکھیں"),
@@ -577,6 +581,7 @@ export function SchoolSignIn({
           className="access-server-link"
           onClick={() => {
             saveServer("");
+            forgetTeacher();
             onDisconnect();
           }}
         >
@@ -593,6 +598,7 @@ export function SchoolSignIn({
 declare global {
   interface Window {
     learnaiDesktop?: {
+      groq?: { remember:(input:{key:string;token:string;server:string})=>Promise<{persistent:boolean}> };
       findSchoolServer: () => Promise<string | null>;
       findSchoolServers?: () => Promise<string[]>;
       checkForUpdates?: () => Promise<{ status: string; version?: string }>;
@@ -606,7 +612,7 @@ export function ConnectSchool(props: {
   autoConnect?: boolean;
 }) {
   return window.learnaiDesktop?.findSchoolServers ? (
-    <TeacherPicker onConnected={props.onConnected} />
+    <TeacherPicker onConnected={props.onConnected} autoConnect={props.autoConnect} />
   ) : (
     <LegacyConnectSchool {...props} />
   );

@@ -1,3 +1,6 @@
+import { ProjectLibrary } from "../training-lab/ProjectLibrary";
+import { GroqLab } from "../training-lab/GroqLab";
+import { DatasetFlow } from "./DatasetFlow";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CourseBack } from "../../CourseBack";
 import { CourseHeader } from "../../CourseInterface";
@@ -77,6 +80,7 @@ export function DatasetBuilder() {
   const t = (en: string, text: string) => (ur ? text : en);
   const [all, setAll] = useState<Collection[] | null>(null),
     [openId, setOpenId] = useState("");
+  const [quickFlow, setQuickFlow] = useState(false);
   const [kind, setKind] = useState<DataKind>("images"),
     [step, setStep] = useState(1),
     [name, setName] = useState("");
@@ -723,6 +727,10 @@ export function DatasetBuilder() {
           </div>
         </header>
         <DataGuide />
+        <ProjectLibrary onSaved={dataset => { setAll(items => [dataset, ...(items ?? []).filter(item => item.id !== dataset.id)]); setOpenId(dataset.id); setKind(dataset.kind); setName(dataset.name); setQuickFlow(true); }} />
+        <GroqLab onSaved={dataset => { setAll(items => [dataset, ...(items ?? []).filter(item => item.id !== dataset.id)]); setOpenId(dataset.id); setKind(dataset.kind); setName(dataset.name); setQuickFlow(true); }} />
+        <button type="button" className="dataset-primary" aria-expanded={quickFlow} onClick={() => setQuickFlow(value => !value)}>{t("Import files or use drag & drop", "فائلیں لائیں یا کھینچ کر ڈیٹا سیٹ بنائیں")}</button>
+        {quickFlow && <DatasetFlow datasets={all ?? []} current={(all ?? []).find(item => item.id === openId) ?? null} onNew={() => { setOpenId(""); setStep(1); }} onOpen={dataset => { setAll(items => [dataset, ...(items ?? []).filter(item => item.id !== dataset.id)]); setOpenId(dataset.id); setKind(dataset.kind); setName(dataset.name); }} />}
         <nav aria-label={t("Dataset steps", "ڈیٹا سیٹ کے مراحل")}>
           <ol className="dataset-builder-steps">
             {[

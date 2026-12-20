@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../access/teacher-preview";
 import { LessonLanguages, useLessonLanguages } from "./LessonLanguages";
 import {
   lazy,
@@ -485,7 +486,7 @@ export function StoryPlayer({
         </div>
       </div>
       <NextStepDialog show={ended && saved} />
-      {ended && (
+      {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">
           {saved
             ? t(

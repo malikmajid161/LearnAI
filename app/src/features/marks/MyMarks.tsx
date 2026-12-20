@@ -172,7 +172,7 @@ export function MyMarks() {
                   title={`${t("Lesson", "سبق")} ${id}`}
                   aria-label={`${t("Lesson", "سبق")} ${id}: ${score === undefined ? t("not tried", "ابھی نہیں") : percent(score)}`}
                 >
-                  <bdi>{id}</bdi>
+                  <small>{t("Lesson", "سبق")}</small><bdi>{id}</bdi>
                 </a>
               </li>
             ))}
