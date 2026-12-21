@@ -65,7 +65,8 @@
             "do": "move",
             "name": "reach",
             "args": {
-              "object": "metal"
+              "object": "metal",
+              "duration": 600
             }
           },
           {
@@ -74,7 +75,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "metal"
+              "object": "metal",
+              "duration": 700
             }
           }
         ],
@@ -281,7 +283,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "metal"
+              "object": "metal",
+              "duration": 700
             }
           },
           {
@@ -317,7 +320,8 @@
               "to": {
                 "x": 40,
                 "y": 66.5
-              }
+              },
+              "duration": 600
             }
           },
           {
@@ -441,7 +445,8 @@
             "do": "move",
             "name": "reach",
             "args": {
-              "object": "plastic"
+              "object": "plastic",
+              "duration": 600
             }
           },
           {
@@ -450,7 +455,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "plastic"
+              "object": "plastic",
+              "duration": 700
             }
           },
           {
@@ -472,7 +478,8 @@
               "to": {
                 "x": 50,
                 "y": 66.5
-              }
+              },
+              "duration": 600
             }
           }
         ]
@@ -519,7 +526,8 @@
             "do": "move",
             "name": "reach",
             "args": {
-              "object": "swivel"
+              "object": "swivel",
+              "duration": 600
             }
           },
           {
@@ -528,7 +536,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "swivel"
+              "object": "swivel",
+              "duration": 700
             }
           },
           {
@@ -575,7 +584,8 @@
               "to": {
                 "x": 60,
                 "y": 66.5
-              }
+              },
+              "duration": 600
             }
           },
           {
@@ -652,7 +662,8 @@
             "do": "move",
             "name": "reach",
             "args": {
-              "object": "new-a"
+              "object": "new-a",
+              "duration": 600
             }
           },
           {
@@ -661,7 +672,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "new-a"
+              "object": "new-a",
+              "duration": 700
             }
           }
         ],
@@ -763,7 +775,8 @@
               "to": {
                 "x": 40,
                 "y": 66.5
-              }
+              },
+              "duration": 600
             }
           },
           {
@@ -810,7 +823,8 @@
             "do": "move",
             "name": "reach",
             "args": {
-              "object": "new-b"
+              "object": "new-b",
+              "duration": 600
             }
           },
           {
@@ -819,7 +833,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "new-b"
+              "object": "new-b",
+              "duration": 700
             }
           },
           {
@@ -866,7 +881,8 @@
               "to": {
                 "x": 50,
                 "y": 66.5
-              }
+              },
+              "duration": 600
             }
           },
           {
@@ -1583,7 +1599,8 @@
             "target": "teacher",
             "name": "pick_up",
             "args": {
-              "object": "demo-prop"
+              "object": "demo-prop",
+              "duration": 700
             }
           }
         ],
@@ -1924,7 +1941,8 @@
             "target": "teacher",
             "name": "pick_up",
             "args": {
-              "object": "demo-prop"
+              "object": "demo-prop",
+              "duration": 700
             }
           }
         ],
@@ -2290,7 +2308,8 @@
             "target": "teacher",
             "name": "pick_up",
             "args": {
-              "object": "demo-prop"
+              "object": "demo-prop",
+              "duration": 700
             }
           }
         ],
@@ -2808,7 +2827,8 @@
               "to": {
                 "x": 32,
                 "y": 78
-              }
+              },
+              "duration": 600
             }
           },
           {
@@ -2823,7 +2843,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "pencil"
+              "object": "pencil",
+              "duration": 700
             }
           },
           {
@@ -3009,7 +3030,8 @@
               "to": {
                 "x": 32,
                 "y": 78
-              }
+              },
+              "duration": 600
             }
           },
           {
@@ -3024,7 +3046,8 @@
             "do": "move",
             "name": "pick_up",
             "args": {
-              "object": "pencil"
+              "object": "pencil",
+              "duration": 700
             }
           },
           {

@@ -4,15 +4,15 @@
   bottom: 22px;
   right: 22px;
   z-index: 80;
-  color: #29163e;
+  color: #294d63;
 }
 .guidance-trigger {
-  background: #522b87;
+  background: #176e70;
   color: #fff;
-  border: 1px solid #522b87;
+  border: 1px solid #176e70;
   border-radius: 30px;
   padding: 15px 22px;
-  box-shadow: 0 5px 20px #29163e22;
+  box-shadow: 0 5px 20px #294d6322;
   font-weight: 700;
 }
 .guidance-panel {
@@ -23,10 +23,10 @@
   max-height: min(720px, calc(100dvh - 110px));
   overflow: auto;
   overscroll-behavior: contain;
-  background: #faf7ff;
-  border: 1px solid #cfc1df;
+  background: #ffffff;
+  border: 1px solid #c7dce9;
   border-radius: 20px;
-  box-shadow: 0 18px 65px #29163e26;
+  box-shadow: 0 18px 65px #294d6326;
   padding: 22px;
 }
 .guidance-panel header {
@@ -43,7 +43,7 @@
   line-height: 1.75;
 }
 .guidance-intro {
-  color: #61536d;
+  color: #58798c;
   font-size: 13px;
 }
 .guidance-panel form {
@@ -52,11 +52,11 @@
 }
 .guidance-panel input {
   min-width: 0;
-  border: 1px solid #b9a5cc;
+  border: 1px solid #b4cedf;
   border-radius: 10px;
   padding: 12px;
   background: #fff;
-  color: #29163e;
+  color: #294d63;
   font: inherit;
 }
 .guidance-response {
@@ -68,7 +68,7 @@
 .guidance-response small {
   display: block;
   margin-top: 15px;
-  color: #61536d;
+  color: #58798c;
 }
 .guidance-suggestions {
   display: grid;
@@ -103,10 +103,10 @@
   place-items: center;
   padding: 0;
   border-radius: 19px;
-  background: #56318f;
+  background: #176e70;
   color: #fff;
-  border: 1px solid #56318f;
-  box-shadow: 0 6px 20px #29163e26;
+  border: 1px solid #176e70;
+  box-shadow: 0 6px 20px #294d6326;
 }
 .guidance-trigger:hover {
   background: #412168;
@@ -180,7 +180,7 @@
   padding: 20px 0;
 }
 .lesson-next-link a {
-  color: #56318f;
+  color: #176e70;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -195,14 +195,14 @@
   overflow: hidden;
   padding: 22px;
   gap: 0;
-  background: #faf8fd;
+  background: #ffffff;
   border: 1px solid #d0bfe1;
   border-radius: 20px;
-  color: #291b3e;
-  --teal: #56318f;
-  --ink: #291b3e;
-  --line: #d8cfea;
-  box-shadow: 0 20px 70px #29163e29;
+  color: #294d63;
+  --teal: #176e70;
+  --ink: #294d63;
+  --line: #c9ddeb;
+  box-shadow: 0 20px 70px #294d6329;
 }
 .guidance-panel > header {
   display: flex;
@@ -230,7 +230,7 @@
   width: 38px;
   height: 38px;
   min-width: 38px;
-  border: 1px solid #d8cfea;
+  border: 1px solid #c9ddeb;
   border-radius: 10px;
   background: #f0e9f7;
   color: #5e3c7c;
@@ -286,7 +286,7 @@
 .guidance-user-message {
   justify-self: end;
   max-width: 88%;
-  background: #56318f;
+  background: #176e70;
   color: #fff;
   border-radius: 14px 14px 4px 14px;
   padding: 12px 16px;
@@ -319,7 +319,7 @@
   border: 1px solid #c9b4de;
   border-radius: 9px;
   color: #58347b;
-  background: #faf8fd;
+  background: #ffffff;
   margin: 5px 0 0;
 }
 .guidance-response small {
@@ -383,7 +383,7 @@
   border-radius: 10px;
   padding: 11px 12px;
   background: #fff;
-  color: #291b3e;
+  color: #294d63;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -392,9 +392,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #56318f;
+  background: #176e70;
   color: #fff;
-  border: 1px solid #56318f;
+  border: 1px solid #176e70;
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 12px;
@@ -404,7 +404,7 @@
   box-shadow: none;
 }
 .guidance-composer .primary:hover {
-  background: #43216f;
+  background: #105658;
   color: #fff;
 }
 .guidance-composer .primary:disabled {
@@ -483,4 +483,188 @@
   .guidance-composer > small {
     margin-top: 5px;
   }
+}
+
+/* One conversation scrollbar; header and composer never shrink or scroll away. */
+.guidance-widget .guidance-panel {
+  position: fixed;
+  top: 16px;
+  bottom: 16px;
+  right: calc(var(--guide-rail, 80px) + 8px);
+  width: min(480px, calc(100vw - var(--guide-rail, 80px) - 24px));
+  height: auto;
+  max-height: none;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.guidance-panel .guidance-conversation {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  padding: 8px 8px 16px 0;
+  overflow-anchor: none;
+}
+.guidance-turn {
+  flex: none;
+  min-width: 0;
+}
+.guidance-panel .guidance-user-message {
+  max-width: 92%;
+  font-size: 16px;
+  line-height: 1.5 !important;
+}
+.guidance-panel .guidance-response {
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 16px;
+}
+.guidance-panel .guidance-response small {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.guidance-panel .guidance-intro {
+  font-size: 14px;
+  margin: 16px 0;
+}
+.guidance-panel .guidance-suggested {
+  margin-top: 16px;
+}
+.guidance-panel .guidance-suggested[open] .guidance-suggestions {
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+.guidance-panel .guidance-suggestions button {
+  font-size: 14px;
+  padding: 8px 16px;
+}
+.guidance-panel .guidance-composer {
+  padding-top: 16px;
+}
+.guidance-composer input,
+.guidance-composer .primary {
+  font-size: 16px;
+  min-height: 48px;
+}
+.guidance-composer label,
+.guidance-composer > small {
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .guidance-widget .guidance-panel {
+    left: 8px;
+    right: 8px;
+    top: 72px;
+    bottom: 8px;
+    width: auto;
+    padding: 16px;
+  }
+  .guidance-panel .guidance-intro {
+    margin: 8px 0;
+  }
+}
+@media (max-height: 600px) {
+  .guidance-widget .guidance-panel {
+    top: 8px;
+    bottom: 8px;
+    padding: 16px;
+  }
+  .guidance-panel .guidance-intro {
+    display: none;
+  }
+  .guidance-panel > header {
+    padding-bottom: 8px;
+  }
+  .guidance-panel .guidance-composer {
+    padding-top: 8px;
+  }
+  .guidance-composer > small {
+    margin-top: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guidance-panel .guidance-conversation {
+    scroll-behavior: auto;
+  }
+}
+
+.guidance-widget .guidance-trigger {
+  background: #dff2f1;
+  border: 1px solid #a9d8d0;
+  border-radius: 16px;
+  padding: 4px;
+  box-shadow: 0 4px 16px #25645f1c;
+}
+.guidance-widget .guidance-trigger:hover {
+  background: #caeae7;
+}
+.guidance-trigger .robo-guide-icon,
+.guidance-empty .robo-guide-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.guidance-trigger .robo-guide-icon::before,
+.guidance-trigger .robo-guide-icon::after {
+  display: none;
+}
+.robo-guide-icon > .cast-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.guidance-empty > .robo-guide-icon {
+  width: 96px;
+  height: 80px;
+  margin: 0 auto 16px;
+}
+.guidance-panel {
+  background: white !important;
+  border-color: #c5dce9 !important;
+  color: #294d63;
+}
+.guidance-panel > header h2 {
+  color: #254e66;
+}
+.guidance-panel .guidance-response {
+  background: #eaf4fb;
+  border-color: #c9e2ed;
+  color: #294d63;
+}
+.guidance-panel .guidance-user-message {
+  background: #176e70;
+  color: white;
+}
+.guidance-panel .guidance-composer input {
+  border-color: #b6d3e5;
+  background: #f9fcff;
+  color: #25475d;
+}
+.guidance-panel .guidance-composer .primary {
+  background: #176e70;
+  border-color: #176e70;
+  color: white;
+}
+.guidance-panel .guidance-composer .primary:hover:not(:disabled) {
+  background: #105658;
+  color: white;
+}
+.guidance-panel .guidance-composer .primary:disabled {
+  background: #dce9f1;
+  color: #57778d;
+  border-color: #c9dce8;
+}
+.guidance-panel .guidance-suggestions button {
+  background: #eff6fc;
+  border-color: #cbdfea;
+  color: #3e6c85;
 }

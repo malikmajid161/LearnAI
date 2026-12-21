@@ -1,0 +1,38 @@
+.training-lab-notice {
+  margin-block: 16px;
+  padding: 16px;
+  border: 1px solid var(--course-line);
+  border-radius: 12px;
+  background: var(--course-surface);
+}
+.training-lab-notice code {
+  display: block;
+  overflow-x: auto;
+  padding: 10px;
+  text-align: left;
+}
+.training-lab .model-lab-controls select {
+  min-height: 44px;
+  max-width: 100%;
+}
+.training-lab .model-lab-results svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--course-line);
+  border-radius: 8px;
+}
+.training-lab-point.label-0 { fill: #276ac8; }
+.training-lab-point.label-1 { fill: #e08a1e; }
+.training-lab-point.wrong { stroke: #c62f2f; stroke-width: 2.5; }
+.training-lab-loss {
+  fill: none;
+  stroke: #276ac8;
+  stroke-width: 2;
+}
+.training-lab-notice summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}

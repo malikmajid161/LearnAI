@@ -18,24 +18,24 @@
       "ur": "پہلے مثبت کا مطلب"
     },
     "4.2.3.n": {
-      "en": "Rows show the reference condition: sound or damaged. Columns show the predicted condition. Place each fruit where its row and column meet. The two diagonal cells are correct matches; the other cells are mistakes. The chart keeps its row and column directions when the interface changes to Urdu so their meaning does not swap.",
-      "ur": "قطاریں اصل حالت، ٹھیک یا خراب، بتاتی ہیں۔ کالم ماڈل کا جواب ہیں۔ پھل اصل قطار اور جواب کے کالم کے ملنے والے خانے میں رکھیں۔ ترچھے دو خانے درست، باقی غلطیاں ہیں۔ اردو میں بھی قطار کالم کی سمت اور مطلب تبدیل نہیں ہوتا۔"
+      "en": "There are four inspection baskets. First read the checked condition: sound or damaged. Then read what Robo predicted. A sound fruit correctly allowed through belongs in one basket; a damaged fruit correctly flagged belongs in another. The other two baskets collect mistakes. These four destinations are the concrete version of a confusion matrix, a table that separates the kinds of result.",
+      "ur": "جانچ کی چار ٹوکریاں ہیں۔ پہلے جانچی حالت پڑھیں: ٹھیک یا خراب۔ پھر روبو کا اندازہ پڑھیں۔ درست آگے جانے والا ٹھیک پھل ایک ٹوکری میں اور درست نشان لگا خراب پھل دوسری میں ہے۔ باقی دو ٹوکریاں غلطیاں رکھتی ہیں۔ یہ چار منزلیں کنفیوژن میٹرکس کو سمجھاتی ہیں، جو نتیجوں کی قسم الگ کرنے والا جدول ہے۔"
     },
     "4.2.3.title": {
       "en": "Give each case one cell",
       "ur": "ہر مثال کا ایک خانہ"
     },
     "4.2.4.n": {
-      "en": "A false positive is a sound fruit predicted damaged. The model gave a positive decision, but the reference did not support it. Here that may cause an unnecessary extra inspection. Read the actual and predicted conditions rather than memorising the top-right cell. A table can use another layout while the meaning of the error stays the same.",
-      "ur": "غلط مثبت میں اصل ٹھیک پھل کو خراب کہا جاتا ہے۔ مثبت فیصلہ ہوا، مگر اصل حالت اس کی تائید نہیں کرتی۔ یہاں غیر ضروری دوبارہ معائنہ ہو سکتا ہے۔ صرف دائیں اوپر کا خانہ یاد نہ کریں؛ اصل اور جواب پڑھیں۔ جدول کا انداز بدلنے پر مطلب وہی رہتا ہے۔"
+      "en": "Follow a sound fruit into the unnecessary-inspection basket. Robo predicted damage, but the checked condition is sound. This is a false positive, or false alarm. It can cause extra checking of a fruit that did not need it. Read both conditions on the basket. Its position on the screen does not define the mistake; the actual and predicted conditions do.",
+      "ur": "ٹھیک پھل کو غیر ضروری جانچ کی ٹوکری میں جاتے دیکھیں۔ روبو نے خراب کہا مگر جانچی حالت ٹھیک ہے۔ یہ فالس پازیٹو یا غلط خطرہ ہے۔ ایسے پھل کی اضافی جانچ ہو سکتی ہے جسے ضرورت نہ تھی۔ ٹوکری کی دونوں حالتیں پڑھیں۔ اسکرین پر جگہ غلطی کی تعریف نہیں؛ اصل اور اندازے کی حالت تعریف ہیں۔"
     },
     "4.2.4.title": {
       "en": "A false positive",
       "ur": "غلط مثبت"
     },
     "4.2.5.n": {
-      "en": "A false negative is a damaged fruit predicted sound. The model missed the condition it should flag. Reducing this error may require a different change from reducing unnecessary checks. Read the example before choosing its cell. The table is computed from actual prediction/reference pairs, not filled from a scripted success or failure count.",
-      "ur": "غلط منفی میں اصل خراب پھل کو ٹھیک کہا جاتا ہے۔ مطلوبہ نقصان کا نشان رہ گیا۔ اس غلطی کو کم کرنے کا قدم غیر ضروری معائنہ کم کرنے سے الگ ہو سکتا ہے۔ خانہ چننے سے پہلے مثال پڑھیں۔ جدول اصل جوابوں کے جوڑوں سے بنتی ہے، لکھی ہوئی تعداد سے نہیں۔"
+      "en": "Now follow a damaged fruit that Robo wrongly allows through. This is a false negative, or missed damage. It reaches a different mistake basket because its consequence differs from a false alarm. The damaged appearance represents the checked condition; it is not copied into the model as an answer. Every destination still comes from a real prediction and its separate reference.",
+      "ur": "اب خراب پھل دیکھیں جسے روبو غلط آگے جانے دیتا ہے۔ یہ فالس نیگیٹو یا چھوٹا ہوا نقصان ہے۔ اس کی غلطی کی ٹوکری الگ ہے کیونکہ اثر غلط خطرے سے مختلف ہے۔ خراب شکل جانچی حالت دکھاتی ہے؛ یہ ماڈل کو جواب بنا کر نہیں دی جاتی۔ ہر منزل اب بھی اصل اندازے اور الگ جانچے جواب سے آتی ہے۔"
     },
     "4.2.5.title": {
       "en": "A false negative",

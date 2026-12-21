@@ -1,12 +1,34 @@
 // Classroom implementation. Owner: Majid.
 import { useId, type ReactNode } from "react";
+import computerObjects from "./assets/computer-objects.webp";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
+import { walkingPose, bendJoint } from "./presentation";
+export { LearningObject } from "./LearningObject";
+export { presenterAt, assistantAt } from "./presentation";
+export type { MouthPose } from "./Mouth";
 
 /** Object Art at this module boundary. */
 export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
   const metalId = useId().replace(/:/g, "") + "metal";
   const plasticId = metalId + "plastic";
+  if (kind.startsWith("usb") || kind === "mouse") {
+    const column =
+      kind === "mouse" ? 2 : /plastic|compact|new-b/.test(kind) ? 1 : 0;
+    return (
+      <svg
+        x={-48 * size}
+        y={-28 * size}
+        width={96 * size}
+        height={56 * size}
+        viewBox={`${column * 724} 100 724 540`}
+        overflow="hidden"
+        aria-hidden="true"
+      >
+        <image href={computerObjects} width="2172" height="724" />
+      </svg>
+    );
+  }
   if (["phone", "paper", "book"].includes(kind))
     return (
       <g transform={`scale(${size})`}>
@@ -241,12 +263,7 @@ function Arm({
   hand: [number, number];
   sleeve: string;
 }) {
-  const dx = hand[0] - shoulder[0],
-    dy = hand[1] - shoulder[1];
-  const elbow: [number, number] = [
-    shoulder[0] + dx * 0.47 + (dx < 0 ? -7 : 7),
-    shoulder[1] + dy * 0.5,
-  ];
+  const elbow = bendJoint(shoulder, hand, 32, 35, shoulder[0] < 0 ? 1 : -1);
   return (
     <g data-part="arm" strokeLinecap="round" strokeLinejoin="round">
       <path
@@ -284,9 +301,7 @@ function Character({
   const robot = actor.rig === "robot",
     teacher = actor.rig === "teacher";
   const scale = teacher ? 1.03 : robot ? 0.96 : 0.91;
-  const walk = Boolean(actor.tween),
-    swing = walk ? Math.sin((clock - actor.since) / 135) * 13 : 0;
-  const bob = walk ? Math.abs(Math.sin((clock - actor.since) / 135)) * 1.7 : 0;
+  const { swing, leftLift, rightLift, bob } = walkingPose(actor, clock);
   const hip = robot ? -68 : teacher ? -80 : -67,
     shoulder = robot ? -119 : teacher ? -139 : -119;
   const head = robot ? -161 : teacher ? -179 : -155;
@@ -297,6 +312,12 @@ function Character({
     ];
   const sleeve = robot ? "#83b9bc" : teacher ? "#e9dfca" : "#e9e5d8";
   const gaze = actor.hand ? Math.sign(actor.hand.x - actor.at.x) * 1.8 : 1;
+  const blinkTime =
+    (Math.max(0, clock) + (robot ? 1300 : teacher ? 0 : 700)) % 4700;
+  const eyeOpen = blinkTime > 4100 && blinkTime < 4240 ? 0.12 : 1;
+  const headTilt =
+    (actor.move === "react" ? -5 : actor.move === "reach" ? 3 : 0) +
+    (speaking ? Math.sin(clock / 480) * 1.1 : Math.sin(clock / 1500) * 0.5);
   return (
     <g
       data-character={actor.id}
@@ -312,19 +333,27 @@ function Character({
       >
         <g data-part="left-leg">
           <path
-            d={`M-12 ${hip}L${-13 + swing * 0.45} ${hip * 0.49}L${-14 + swing} -8`}
+            d={`M-12 ${hip}L${-13 + swing * 0.45} ${hip * 0.49}L${-14 + swing} ${-8 - leftLift}`}
             stroke={robot ? "#477c88" : "#384d61"}
             strokeWidth={teacher ? 16 : 14}
           />
-          <path d={`M${-21 + swing} -6h20`} stroke="#263c49" strokeWidth="9" />
+          <path
+            d={`M${-21 + swing} ${-6 - leftLift}h20`}
+            stroke="#263c49"
+            strokeWidth="9"
+          />
         </g>
         <g data-part="right-leg">
           <path
-            d={`M12 ${hip}L${14 - swing * 0.45} ${hip * 0.49}L${15 - swing} -8`}
+            d={`M12 ${hip}L${14 - swing * 0.45} ${hip * 0.49}L${15 - swing} ${-8 - rightLift}`}
             stroke={robot ? "#5f9399" : "#455b6d"}
             strokeWidth={teacher ? 16 : 14}
           />
-          <path d={`M${8 - swing} -6h21`} stroke="#263c49" strokeWidth="9" />
+          <path
+            d={`M${8 - swing} ${-6 - rightLift}h21`}
+            stroke="#263c49"
+            strokeWidth="9"
+          />
         </g>
       </g>
       <g transform={`translate(0 ${-bob})`}>
@@ -339,7 +368,7 @@ function Character({
         />
         <path
           data-part="torso"
-          d={`M-23 ${shoulder - 6}Q-32 ${shoulder + 1}-30 ${shoulder + 19}L-25 ${hip + 3}Q0 ${hip + 10}25 ${hip + 3}L30 ${shoulder + 19}Q32 ${shoulder + 1}23 ${shoulder - 6}Z`}
+          d={`M-23 ${shoulder - 6} Q-32 ${shoulder + 1} -30 ${shoulder + 19} L-25 ${hip + 3} Q0 ${hip + 10} 25 ${hip + 3} L30 ${shoulder + 19} Q32 ${shoulder + 1} 23 ${shoulder - 6} Z`}
           fill={robot ? "#a4d0cd" : sleeve}
           stroke={robot ? "#477b83" : "#b4b5a6"}
           strokeWidth="1.5"
@@ -391,10 +420,14 @@ function Character({
           hand={[-35 - swing * 0.3, hip - 3]}
           sleeve={sleeve}
         />
-        <Arm shoulder={[26, shoulder + 6]} hand={right} sleeve={sleeve} />
+        <Arm
+          shoulder={[26, shoulder + 6]}
+          hand={[right[0], right[1] + bob]}
+          sleeve={sleeve}
+        />
         <g
           data-part="head"
-          transform={`translate(0 ${head}) rotate(${actor.move === "react" ? -5 : actor.move === "reach" ? 3 : 0})`}
+          transform={`translate(0 ${head}) rotate(${headTilt})`}
         >
           {robot ? (
             <>
@@ -435,14 +468,14 @@ function Character({
               />
               <path
                 d="M-23-3Q-30-24-13-31Q4-39 21-25L24-8L17-17Q4-12-9-21L-19-10L-20 4Z"
-                fill={teacher ? "#434644" : "#3c4145"}
+                fill={teacher ? "#343a48" : "#3c4145"}
               />
               {teacher && (
                 <>
                   <path
                     d="M-19 15Q0 33 19 15Q13 33 0 34Q-13 33-19 15"
-                    fill="#777067"
-                    opacity=".45"
+                    fill="#b77d5f"
+                    opacity=".18"
                   />
                   <path
                     d="M-16-9q5-3 10-1M6-10q5-2 10 1"
@@ -466,7 +499,10 @@ function Character({
               />
             </g>
           )}
-          <g data-part="eyes" transform={`translate(${gaze} 0)`}>
+          <g
+            data-part="eyes"
+            transform={`translate(${gaze} 0) scale(1 ${eyeOpen})`}
+          >
             {[-9, 9].map((x) => (
               <g key={x}>
                 <ellipse
@@ -898,3 +934,7 @@ export function Classroom({
     </svg>
   );
 }
+
+export { DiscoveryRoom } from "./DiscoveryRoom";
+
+export { CastArt } from "./CastArt";

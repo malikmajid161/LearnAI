@@ -1,5 +1,9 @@
 # Lesson 1.2 AI vs Ordinary Software
 
+Activity owner: Khuzaima
+Activity lock: builder:khuzaima
+Activity authorization: plans/all-chapters-activity-handoff.md supersedes older activity exclusions and whole-lesson lock interpretations.
+
 Status: scope approved through the owner request on 25 November 2026. Scene and quiz lock: builder:majid. Activity development is excluded.
 
 ## Scenario

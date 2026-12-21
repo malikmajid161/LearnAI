@@ -9,7 +9,7 @@ const banks = import.meta.glob(
   { eager: true, import: "default" },
 ) as Record<string, { lesson: string; tasks: Task[] }>;
 
-/** Practice has no timer, question retry, unlock write or fabricated activity result. */
+/** Lesson practice is untimed; chapter attempts share a fixed whole-attempt deadline. */
 export function GuidedPractice({
   lessonId,
   language,
@@ -57,6 +57,10 @@ export function GuidedPractice({
   );
   function respond(id: string, value: string[]) {
     if (submittedRef.current) return;
+    if (deadline !== null && Date.now() >= deadline) {
+      finish("timeout");
+      return;
+    }
     changes.current.push({ taskId: id, response: [...value], at: Date.now() });
     setResponses((previous) => ({ ...previous, [id]: value }));
   }
@@ -79,6 +83,7 @@ export function GuidedPractice({
     }));
   /** One guarded whole-attempt submission emits outcomes; Progress remains the only unlock writer. */
   function finish(reason: "student" | "timeout") {
+    if (deadline !== null && Date.now() >= deadline) reason = "timeout";
     if (submittedRef.current || (!complete && reason === "student")) return;
     submittedRef.current = true;
     setSubmitted(true);
@@ -143,13 +148,13 @@ export function GuidedPractice({
   useEffect(() => {
     if (!chapter) return;
     window.dispatchEvent(
-      new CustomEvent("learnai:assessment-active", {
+      new CustomEvent("learnai:assessment-status", {
         detail: started && !submitted,
       }),
     );
     return () => {
       window.dispatchEvent(
-        new CustomEvent("learnai:assessment-active", { detail: false }),
+        new CustomEvent("learnai:assessment-status", { detail: false }),
       );
     };
   }, [chapter, started, submitted]);
@@ -191,7 +196,7 @@ export function GuidedPractice({
         </p>
         {chapter && !submitted && (
           <p role="timer">
-            {text("remaining")}: {Math.floor(remaining / 60000)}:
+            {text("remaining")}: {Math.floor(Math.ceil(remaining / 1000) / 60)}:
             {String(Math.ceil(remaining / 1000) % 60).padStart(2, "0")}
           </p>
         )}

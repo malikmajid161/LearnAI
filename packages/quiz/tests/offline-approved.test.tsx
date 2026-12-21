@@ -1,0 +1,91 @@
+// @vitest-environment jsdom
+import { webcrypto } from "node:crypto";
+import React, { act } from "react";
+import { createRoot } from "react-dom/client";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { AccessEntry, AccessMenu } from "../../../app/src/features/access/AccessEntry";
+import { unlockApproved, rememberApproved, forgetLogin } from "../../../app/src/features/access/approved-profile";
+import { clearAccessSession, saveAccessSession, type AccessSession } from "../../../app/src/features/access/preview-access";
+import { saveServer, studentSignIn, reconnectStudent, watchProgress, schoolLogout } from "../../../app/src/features/access/school-server";
+vi.mock("../../../app/src/InterfaceLanguage", () => ({ useInterfaceLanguage: () => ({ language: "en" }), InterfaceLanguageSwitch: () => null }));
+const server = "https://class.example";
+const user = { classId: "c1", id: "user-1", role: "student", name: "Ali Khan", token: "test-token" } as const;
+const pass = "example-password";
+beforeEach(() => {
+  vi.stubGlobal("crypto", webcrypto);
+  vi.stubGlobal("React", React);
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  saveServer(server);
+});
+afterEach(() => { vi.unstubAllGlobals(); localStorage.clear(); sessionStorage.clear(); });
+
+it("signs out, opens the same account by name offline, then sends saved lesson time on reconnect", async () => {
+  let online = true;
+  const put = vi.fn();
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+    if (!online) throw Error("Laptop off");
+    if (url.endsWith("/login")) return Response.json(user);
+    if (init.method === "PUT") put(JSON.parse(String(init.body)));
+    return Response.json({ version: 1, data: {} });
+  }));
+  const { session } = await studentSignIn("K7M2-Q9XB", "ali01", pass);
+  saveAccessSession(session);
+  const node = document.createElement("div");
+  document.body.append(node);
+  const root = createRoot(node);
+  const leave = vi.fn(clearAccessSession);
+  await act(async () => root.render(<AccessMenu session={session} onLeave={leave}/>));
+  act(() => node.querySelector("button")!.click());
+  const signOut = Array.from(node.querySelectorAll("button")).find(b => b.textContent === "Sign out")!;
+  act(() => signOut.click());
+  expect(leave).toHaveBeenCalledOnce();
+  await schoolLogout(session);
+  online = false;
+  expect(JSON.stringify(localStorage)).not.toContain(pass);
+  expect(JSON.stringify(localStorage)).not.toContain(user.token);
+  expect(await unlockApproved("Ali Khan", "incorrect")).toBeNull();
+  const enter = vi.fn();
+  await act(async () => root.render(<AccessEntry onEnter={enter}/>));
+  const fields = Array.from(node.querySelectorAll("form input"));
+  expect(fields).toHaveLength(2);
+  act(() => fields.forEach((input, i) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, ["Ali Khan", pass][i]);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }));
+  await act(async () => { node.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(enter).toHaveBeenCalledOnce());
+  });
+  const offline = enter.mock.calls[0][0] as AccessSession;
+  expect(offline).toEqual({ role: "student", classId: "c1", id: "user-1", name: "Ali Khan" });
+  const connected = vi.fn(), denied = vi.fn();
+  const stop = reconnectStudent(offline, connected, denied);
+  await new Promise(resolve => setTimeout(resolve, 5));
+  expect(connected).not.toHaveBeenCalled();
+  const key = 'learnai.dashboard.v1.["c1","student","user-1"].time.1.1.device';
+  localStorage.setItem(key, JSON.stringify({ w: 44, i: 16, at: 1000 }));
+  online = true;
+  window.dispatchEvent(new Event("online"));
+  await vi.waitFor(() => expect(connected).toHaveBeenCalledOnce());
+  stop?.();
+  const unwatch = watchProgress(connected.mock.calls[0][0], denied);
+  await vi.waitFor(() => expect(put).toHaveBeenCalledOnce());
+  expect(put.mock.calls[0][0].summary.time["1.1"]).toEqual([44, 0, 16, 0, 0]);
+  expect(denied).not.toHaveBeenCalled();
+  unwatch();
+  act(() => root.unmount());
+  node.remove();
+});
+
+it("does not guess which account owns a shared name or upload to a changed class", async () => {
+  for (const id of ["first","second"]) await rememberApproved({ ...user, id, remote: { server, token: "x" } }, "K7M2-Q9XB", id, pass);
+  expect(await unlockApproved(user.name, pass)).toBe("ambiguous");
+  const s = await unlockApproved("first", pass);
+  if (!s || s === "ambiguous") throw Error("expected an approved student");
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ...user, classId: "other" })));
+  const connected = vi.fn(), denied = vi.fn();
+  const stop = reconnectStudent(s, connected, denied);
+  await vi.waitFor(() => expect(denied).toHaveBeenCalledOnce());
+  expect(connected).not.toHaveBeenCalled();
+  stop?.();
+  forgetLogin(s);
+});

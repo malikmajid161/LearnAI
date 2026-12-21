@@ -1,0 +1,15 @@
+.school-host-panel { color: var(--learn-ink); }
+.school-host-panel form, .school-host-credentials, .school-host-links { display: grid; gap: 12px; }
+.school-host-panel label { display: grid; gap: 6px; }
+.school-host-panel p { color: var(--learn-muted); line-height: 1.65; }
+.school-host-steps { display: grid; gap: 8px; padding-inline-start: 22px; font-size: .85rem; line-height: 1.6; }
+.school-host-running { padding: 12px; border: 1px solid #258675; border-radius: 12px; color: var(--learn-ink); background: var(--learn-tint); font-weight: 700; }
+.school-host-credentials, .school-host-links { margin-block: 16px; border: 1px solid var(--learn-rule); padding: 16px; border-radius: 12px; background: var(--learn-canvas); }
+.school-host-links code, .school-host-banner code { overflow-wrap: anywhere; user-select: all; }
+.school-host-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block-end: 18px; padding: 14px; border: 1px solid var(--learn-rule); border-radius: 12px; background: var(--learn-tint); color: var(--learn-ink); }
+.school-host-banner span { flex: 1 1 240px; font-size: .85rem; }
+.school-host-panel input, .school-host-panel button { min-height: 44px; }
+.school-host-next { margin-block: 16px; padding: 16px; border-inline-start: 4px solid var(--learn-accent, #176e70); border-radius: 8px; background: var(--learn-tint); }
+.school-host-next h2 { font-size: 1.15rem; line-height: 1.5; margin-block: 0 8px; }
+.teacher-setup-consent { display: flex !important; align-items: start; gap: 12px; line-height: 1.7; }
+.teacher-setup-consent input { flex: 0 0 20px; min-height: 24px; margin-block-start: 4px; }

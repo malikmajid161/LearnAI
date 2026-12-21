@@ -1,0 +1,13 @@
+.simple-traffic { display: grid; gap: 24px; padding: clamp(16px, 3vw, 32px); color: var(--learn-ink); background: var(--learn-surface); border: 1px solid var(--learn-rule); border-radius: 16px; min-width: 0; }
+.simple-traffic :is(header, section, article) { display: grid; gap: 12px; min-width: 0; }
+.simple-traffic :is(h2, h3, h4, p) { margin: 0; }
+.simple-traffic-examples, .simple-traffic-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.simple-traffic-examples > div, .simple-traffic-comparison article { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--learn-rule); border-radius: 12px; }
+.simple-traffic-cars { display: flex; flex-wrap: wrap; gap: 6px; font-size: 1.5rem; }
+.simple-traffic-road { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; background: #263e48; color: #fff; border-radius: 12px; font-size: 2rem; direction: ltr; }
+.simple-traffic-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.simple-traffic-actions button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--learn-rule); border-radius: 8px; background: var(--learn-surface); color: var(--learn-ink); cursor: pointer; }
+.simple-traffic-actions button[aria-pressed="true"] { outline: 3px solid var(--learn-action); outline-offset: 2px; }
+.simple-traffic-actions button:focus-visible { outline: 3px solid var(--learn-action); outline-offset: 3px; }
+.simple-traffic-actions button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) { .simple-traffic-examples, .simple-traffic-comparison { grid-template-columns: 1fr; } }

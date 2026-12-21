@@ -4,10 +4,20 @@ import { guideText, type GuidedLesson, type Language } from "./catalog";
 import {
   calculateScene,
   initialSettings,
+  guidedSettings,
   type SceneSettings,
 } from "./scene-state";
 import { LessonStage } from "./LessonStage";
 import { captionAt } from "../chapter-02/visual-learning/media";
+import { speechPose } from "./speech-motion";
+import { directionAt } from "./direction";
+import { focusLessonArea } from "../../lesson-focus";
+import { elevenLabsNarration } from "../../elevenlabs-narration";
+
+const speechAssets = import.meta.glob(
+  "../../../../../content/chapters/ch0[34]*/lesson*/audio/*/mouth-energy.json",
+  { eager: true, import: "default" },
+) as Record<string, { step_ms: number; clips: Record<string, number[]> }>;
 
 const narrationAssets = import.meta.glob(
   "../../../../../content/chapters/ch0[34]*/lesson*/audio/*/*.mp3",
@@ -20,13 +30,18 @@ const displayTime = (value: number) =>
 export function GuidedPlayer({
   lesson,
   language,
+  autoPlay = false,
 }: {
   lesson: GuidedLesson;
   language: Language;
+  autoPlay?: boolean;
 }) {
   const [index, setIndex] = useState(0),
     [clock, setClock] = useState(0),
-    [playing, setPlaying] = useState(false);
+    [playing, setPlaying] = useState(autoPlay);
+  const [transportRevision, setTransportRevision] = useState(0);
+  const [simulationClock, setSimulationClock] = useState(0);
+  const [simulationPlaying, setSimulationPlaying] = useState(true);
   const [speed, setSpeed] = useState(1),
     [muted, setMuted] = useState(false),
     [open, setOpen] = useState(false);
@@ -37,29 +52,53 @@ export function GuidedPlayer({
     }),
     [audioError, setAudioError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null),
-    lastSource = useRef("");
+    lastSource = useRef(""),
+    lessonHeading = useRef<HTMLHeadingElement>(null),
+    experimentHeading = useRef<HTMLHeadingElement>(null);
+  const tracks = lesson.sections.map((section) =>
+    elevenLabsNarration(section.id, voiceLanguage),
+  );
+  const durations = lesson.durations.map(
+    (duration, i) => tracks[i]?.duration ?? duration,
+  );
   const part = lesson.sections[index],
-    duration = lesson.durations[index];
-  const before = lesson.durations.slice(0, index).reduce((a, b) => a + b, 0),
-    total = lesson.durations.reduce((a, b) => a + b, 0);
-  const source = Object.entries(narrationAssets).find(
-    ([path]) =>
-      path.includes(`/audio/${voiceLanguage}/`) &&
-      path.endsWith(`/${part.id}.mp3`),
-  )?.[1];
+    duration = durations[index];
+  const before = durations.slice(0, index).reduce((a, b) => a + b, 0),
+    total = durations.reduce((a, b) => a + b, 0);
+  const source =
+    tracks[index]?.url ??
+    Object.entries(narrationAssets).find(
+      ([path]) =>
+        path.includes(`/audio/${voiceLanguage}/`) &&
+        path.endsWith(`/${part.id}.mp3`),
+    )?.[1];
+  const speech = tracks[index]
+    ? undefined
+    : Object.entries(speechAssets).find(
+        ([path]) =>
+          path.includes(`/audio/${voiceLanguage}/`) &&
+          path.includes(`/lesson0${lesson.chapter}_0${lesson.lesson}_`),
+      )?.[1];
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
   const calculated = calculateScene(
     lesson.kind,
-    settings,
+    open ? settings : guidedSettings(lesson.kind, index),
     open ? 1 : Math.min(1, (clock + 1500) / Math.max(1500, duration * 0.55)),
+  );
+  const direction = directionAt(
+    open ? simulationClock : clock,
+    open ? 12000 : duration,
+    open,
   );
 
   /** Navigation resets the local clock but never fabricates section completion. */
   function select(next: number, offset = 0) {
     audio.current?.pause();
+    setOpen(false);
     setIndex(Math.max(0, Math.min(lesson.sections.length - 1, next)));
     setClock(offset);
+    setTransportRevision((value) => value + 1);
     setAudioError(false);
     lastSource.current = "";
     if (audio.current) audio.current.currentTime = offset / 1000;
@@ -84,7 +123,7 @@ export function GuidedPlayer({
         setPlaying(false);
       });
     else element.pause();
-  }, [playing, source, speed, muted]);
+  }, [playing, source, speed, muted, transportRevision]);
   useEffect(() => {
     if (!playing) return;
     let frame = 0,
@@ -106,6 +145,19 @@ export function GuidedPlayer({
     return () => cancelAnimationFrame(frame);
   }, [playing, source, duration, speed]);
   useEffect(() => {
+    if (!open || !simulationPlaying) return;
+    let frame = 0,
+      last = performance.now();
+    const tick = (now: number) => {
+      const elapsed = (now - last) * speed;
+      last = now;
+      setSimulationClock((value) => value + elapsed);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [open, simulationPlaying, speed]);
+  useEffect(() => {
     if (playing && clock >= duration - 50) endedRef.current();
   }, [clock, duration, playing]);
   useEffect(() => {
@@ -124,12 +176,15 @@ export function GuidedPlayer({
   const settingsChange = <K extends keyof SceneSettings>(
     key: K,
     value: SceneSettings[K],
-  ) =>
+  ) => {
+    setSimulationClock(0);
+    setSimulationPlaying(true);
     setSettings((old) => ({
       ...old,
       [key]: value,
       ...(key === "neighbours" ? { showTest: false } : {}),
     }));
+  };
   const slider = (
     key: keyof SceneSettings,
     label: Parameters<typeof guideText>[0],
@@ -156,11 +211,8 @@ export function GuidedPlayer({
   const seek = (value: number) => {
     let offset = value,
       next = 0;
-    while (
-      next < lesson.durations.length - 1 &&
-      offset >= lesson.durations[next]
-    )
-      offset -= lesson.durations[next++];
+    while (next < durations.length - 1 && offset >= durations[next])
+      offset -= durations[next++];
     select(next, offset);
   };
   return (
@@ -183,9 +235,11 @@ export function GuidedPlayer({
             </button>
           ))}
         </aside>
-        <section className="gl-player">
+        <section className="gl-player course-player">
           <div className="gl-player-heading">
-            <h2>{lesson.strings[part.title][language]}</h2>
+            <h2 ref={lessonHeading} tabIndex={-1}>
+              {lesson.strings[part.title][language]}
+            </h2>
             <span dir="ltr">
               {index + 1} / {lesson.sections.length}
             </span>
@@ -193,13 +247,43 @@ export function GuidedPlayer({
           <LessonStage
             state={calculated}
             kind={lesson.kind}
-            clock={clock}
+            clock={open ? simulationClock : clock}
             title={lesson.scenario[language]}
             language={language}
             speaking={playing && !!source && !muted}
+            mouth={speechPose(
+              speech?.clips[part.id],
+              clock,
+              playing && !!source && !muted && !open,
+              speech?.step_ms,
+            )}
+            duration={open ? 12000 : duration}
+            part={index}
+            experiment={open}
           />
+          <ol
+            className="gl-action-strip"
+            aria-label={text("demonstrationSteps")}
+          >
+            {(
+              [
+                "observeAction",
+                "prepareAction",
+                "performAction",
+                "inspectAction",
+              ] as const
+            ).map((key, i) => (
+              <li
+                key={key}
+                aria-current={direction.step === i ? "step" : undefined}
+              >
+                <span>{i + 1}</span>
+                {text(key)}
+              </li>
+            ))}
+          </ol>
           <div
-            className="gl-caption"
+            className="gl-caption course-caption"
             dir={captionLanguage === "ur" ? "rtl" : "ltr"}
             lang={captionLanguage}
           >
@@ -240,6 +324,7 @@ export function GuidedPlayer({
                 className="primary"
                 aria-pressed={playing}
                 onClick={() => {
+                  if (open) setOpen(false);
                   if (index === lesson.sections.length - 1 && clock >= duration)
                     select(0);
                   setPlaying(!playing);
@@ -258,8 +343,8 @@ export function GuidedPlayer({
                 {text("next")}
               </button>
             </div>
-            <div className="gl-media-settings">
-              <label>
+            <div className="gl-media-settings course-controls">
+              <label className="course-speed">
                 {text("speed")}
                 <select
                   value={speed}
@@ -336,23 +421,54 @@ export function GuidedPlayer({
         <p>{lesson.strings[part.narration][language]}</p>
       </section>
       <section className="gl-card gl-experiment">
-        <h2>{text("tryChange")}</h2>
+        <h2 ref={experimentHeading} tabIndex={-1}>
+          {text("tryChange")}
+        </h2>
         <p>{text("changeHelp")}</p>
         <button
           type="button"
           aria-expanded={open}
           onClick={() => {
+            if (!open) {
+              setSettings(guidedSettings(lesson.kind, index));
+              setSimulationClock(0);
+              setSimulationPlaying(true);
+              setPlaying(false);
+              focusLessonArea(experimentHeading.current);
+            } else {
+              focusLessonArea(lessonHeading.current);
+              if (clock < duration) setPlaying(true);
+            }
             setOpen(!open);
-            setPlaying(false);
           }}
         >
           {text("tryChange")}
         </button>
         {open && (
+          <div className="gl-button-row gl-simulation-transport">
+            <button
+              type="button"
+              aria-pressed={simulationPlaying}
+              onClick={() => setSimulationPlaying((value) => !value)}
+            >
+              {text(simulationPlaying ? "pauseSimulation" : "runSimulation")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSimulationClock(0);
+                setSimulationPlaying(true);
+              }}
+            >
+              {text("restartSimulation")}
+            </button>
+          </div>
+        )}
+        {open && (
           <div className="gl-setting-grid">
             {lesson.kind === "perceptron" &&
               slider("steps", "trainingSteps", 0, 160, 1)}
-            {["perceptron", "split"].includes(lesson.kind) && (
+            {lesson.kind === "perceptron" && (
               <>
                 {slider("x", "diameter", 0, 1, 0.01)}
                 {slider("y", "mass", 0, 1, 0.01)}

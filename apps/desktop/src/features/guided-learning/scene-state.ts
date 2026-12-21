@@ -41,6 +41,25 @@ export const initialSettings: SceneSettings = {
   neighbours: 3,
   showTest: false,
 };
+
+/** Guided actions choose inputs only; predictions and errors are calculated afterwards. */
+export function guidedSettings(kind: string, part: number): SceneSettings {
+  if (kind === "matrix")
+    return {
+      ...initialSettings,
+      balanced: true,
+      threshold: part === 3 ? 0.2 : part === 4 ? 1 : 0.6,
+    };
+  if (kind === "accuracy") return { ...initialSettings, balanced: true };
+  if (kind === "complexity")
+    return {
+      ...initialSettings,
+      neighbours: part === 3 ? 1 : part === 4 ? 17 : 3,
+    };
+  if (kind === "clusters")
+    return { ...initialSettings, groups: part === 5 ? 4 : 3 };
+  return { ...initialSettings };
+}
 export interface PlotPoint extends XY {
   id: string;
   group: number;
@@ -55,6 +74,10 @@ export interface CalculatedScene {
   metrics: { key: string; value: string | number }[];
   matrix?: number[][];
   records?: { id: string; reference: number; prediction: number }[];
+  garden?: {
+    role: "training" | "validation" | "testing";
+    rows: { x: number; y: number; prediction: number }[];
+  }[];
 }
 
 /** Narration and What-if controls call this exact pure scene calculation. */
@@ -79,7 +102,11 @@ export function calculateScene(
           }))
         : [];
     return {
-      points: ballSamples.map((p) => ({ ...p, group: p.label })),
+      points: ballSamples.map((p) => ({
+        ...p,
+        group: p.label,
+        prediction: model.predict(p),
+      })),
       line,
       query: {
         x: settings.x,
@@ -102,18 +129,18 @@ export function calculateScene(
     return {
       points: [
         ...train.map((p) => ({ ...p, group: p.label })),
-        ...test.map((p) => ({ ...p, group: p.label, test: true })),
+        ...test.map((p) => ({
+          ...p,
+          group: p.label,
+          test: true,
+          prediction: nearestClass(train, p),
+        })),
       ],
       metrics: [
         { key: "training", value: train.length },
         { key: "testing", value: test.length },
         { key: "correct", value: `${metric.correct} / ${metric.total}` },
       ],
-      query: {
-        x: settings.x,
-        y: settings.y,
-        prediction: nearestClass(train, settings),
-      },
     };
   }
   if (kind === "clusters") {
@@ -170,6 +197,30 @@ export function calculateScene(
   const predict = (x: number) =>
     nearestRegression(wateringTrain, x, settings.neighbours);
   return {
+    garden: [
+      {
+        role: "training",
+        rows: wateringTrain.map((p) => ({ ...p, prediction: predict(p.x) })),
+      },
+      {
+        role: "validation",
+        rows: wateringValidation.map((p) => ({
+          ...p,
+          prediction: predict(p.x),
+        })),
+      },
+      ...(settings.showTest
+        ? [
+            {
+              role: "testing" as const,
+              rows: wateringTest.map((p) => ({
+                ...p,
+                prediction: predict(p.x),
+              })),
+            },
+          ]
+        : []),
+    ],
     points: [
       ...wateringTrain.map((p, i) => ({ ...p, id: `train-${i}`, group: 0 })),
       ...wateringValidation.map((p, i) => ({

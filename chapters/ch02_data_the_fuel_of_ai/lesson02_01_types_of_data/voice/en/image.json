@@ -1,0 +1,117 @@
+{
+  "id": "image",
+  "speaker": "sana",
+  "language": "en",
+  "path": "en/image.mp3",
+  "start": 0,
+  "end": 8.2125,
+  "text": "The photo shows our stall. It shows the colour and shape of the decorations. The poster's words do not show that.",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.2625
+    },
+    {
+      "text": "photo",
+      "start": 0.275,
+      "end": 0.625
+    },
+    {
+      "text": "shows",
+      "start": 0.6375,
+      "end": 1.0
+    },
+    {
+      "text": "our",
+      "start": 1.0125,
+      "end": 1.125
+    },
+    {
+      "text": "stall",
+      "start": 1.1375,
+      "end": 1.6
+    },
+    {
+      "text": "It",
+      "start": 2.4625,
+      "end": 2.6625
+    },
+    {
+      "text": "shows",
+      "start": 2.675,
+      "end": 2.975
+    },
+    {
+      "text": "the",
+      "start": 2.9875,
+      "end": 3.0875
+    },
+    {
+      "text": "colour",
+      "start": 3.1,
+      "end": 3.45
+    },
+    {
+      "text": "and",
+      "start": 3.4625,
+      "end": 3.575
+    },
+    {
+      "text": "shape",
+      "start": 3.5875,
+      "end": 3.9
+    },
+    {
+      "text": "of",
+      "start": 3.9125,
+      "end": 4.0
+    },
+    {
+      "text": "the",
+      "start": 4.0125,
+      "end": 4.1
+    },
+    {
+      "text": "decorations",
+      "start": 4.1125,
+      "end": 5.0375
+    },
+    {
+      "text": "The",
+      "start": 5.9,
+      "end": 6.0625
+    },
+    {
+      "text": "poster's",
+      "start": 6.075,
+      "end": 6.5625
+    },
+    {
+      "text": "words",
+      "start": 6.575,
+      "end": 6.925
+    },
+    {
+      "text": "do",
+      "start": 6.9375,
+      "end": 7.05
+    },
+    {
+      "text": "not",
+      "start": 7.0625,
+      "end": 7.3
+    },
+    {
+      "text": "show",
+      "start": 7.3125,
+      "end": 7.5375
+    },
+    {
+      "text": "that",
+      "start": 7.55,
+      "end": 7.9625
+    }
+  ],
+  "voice": "en-US-AriaNeural"
+}

@@ -10,8 +10,8 @@
       "ur": "موضوع کے نام کے بغیر کتابیں"
     },
     "3.3.2.n": {
-      "en": "One dot is one book. Left to right shows page count on a shared scale; bottom to top shows illustration proportion. Nearby books have similar values for these two features. Their subjects can still differ. Similarity depends on which measurements you choose, so explain the axes before interpreting the groups.",
-      "ur": "ایک نقطہ ایک کتاب ہے۔ دائیں بائیں صفحات اور اوپر نیچے تصویروں کا حصہ ایک پیمانے پر ہے۔ قریب کتابوں کی یہ دو خصوصیات ملتی ہیں، موضوع پھر بھی الگ ہو سکتا ہے۔ مشابہت چنی پیمائشوں پر ہے، اس لیے گروپ سمجھنے سے پہلے محور پڑھیں۔"
+      "en": "Each numbered book keeps two measurements: its page measurement and its picture share. The drawing gives a visual reminder, while the grouping calculation uses the actual numbers. Books with similar measurements can go together even when their subjects differ. No Science or History names are supplied. The shelves will show numbered groups, not invented subject answers.",
+      "ur": "ہر نمبر والی کتاب کی دو پیمائشیں ہیں: صفحات کی پیمائش اور تصویروں کا حصہ۔ تصویر یاد رکھنے میں مدد دیتی ہے جبکہ گروپ کا حساب اصل نمبر استعمال کرتا ہے۔ ملتی پیمائش والی کتابیں ساتھ جا سکتی ہیں چاہے مضمون الگ ہو۔ سائنس یا تاریخ کے نام نہیں دیے گئے۔ شیلف نمبر والے گروپ دکھائیں گے، بنائے ہوئے مضمون کے جواب نہیں۔"
     },
     "3.3.2.title": {
       "en": "Read the book map",
@@ -26,16 +26,16 @@
       "ur": "معلوم جواب کے نام نہیں"
     },
     "3.3.4.n": {
-      "en": "Our method is k-means. The letter k gives the requested number of groups. The method starts with that many centres. Each book joins its nearest centre. Then each centre moves to the average position of its members. These are actual numeric calculations; the animation does not paint a preselected group answer.",
-      "ur": "طریقے کا نام کے مینز ہے۔ کے مطلوبہ گروپوں کی تعداد بتاتا ہے۔ اتنے مرکز رکھ کر ہر کتاب قریب ترین مرکز سے ملاتے ہیں۔ پھر مرکز ممبروں کی اوسط جگہ جاتا ہے۔ یہ اصل عددی حساب ہے؛ حرکت پہلے سے چنے گروپ کا جواب نہیں بناتی۔"
+      "en": "Watch the books move to shelves. The method is called k-means. The letter k is how many groups we request. Each group has a representative average called its centre. A book joins the group with the nearest centre in its two measurements. Then the centre is recalculated from that group. Shelf destinations come from those calculations, not from the colour of a cover.",
+      "ur": "کتابوں کو شیلف پر جاتے دیکھیں۔ طریقے کا نام کے مینز ہے۔ کے وہ تعداد ہے جتنے گروپ مانگے گئے ہیں۔ ہر گروپ کی نمائندہ اوسط ہوتی ہے جسے مرکز کہتے ہیں۔ کتاب اپنی دو پیمائشوں میں قریب مرکز کے گروپ کو ملتی ہے۔ پھر گروپ سے مرکز کا نیا حساب ہوتا ہے۔ شیلف کی منزل حساب سے آتی ہے، سرورق کے رنگ سے نہیں۔"
     },
     "3.3.4.title": {
       "en": "Begin with centres",
       "ur": "مرکز سے شروع کریں"
     },
     "3.3.5.n": {
-      "en": "An iteration is one round of assigning points and moving centres. Further rounds can change membership. Change the iteration control and watch computed centres and group counts. If a group has no members, this small implementation keeps its previous centre. It never divides by zero and shows a made-up position.",
-      "ur": "اٹریشن نقطے ملانے اور مرکز بدلنے کا ایک چکر ہے۔ اگلے چکر ممبر بدل سکتے ہیں۔ کنٹرول بدل کر حساب سے بنے مرکز اور تعداد دیکھیں۔ خالی گروپ کا مرکز اس چھوٹے طریقے میں پچھلی جگہ رہتا ہے۔ صفر سے تقسیم کرکے فرضی جگہ نہیں دکھاتے۔"
+      "en": "One round of placing books and recalculating the group averages is an iteration. Further rounds may send some books to a different shelf. Change the rounds control and inspect the membership and shelf counts. A shelf with no books keeps its previous representative in this small model. It does not pretend that an empty group has an observed average.",
+      "ur": "کتابیں رکھنے اور گروپ کی اوسط دوبارہ نکالنے کے ایک چکر کو اٹریشن کہتے ہیں۔ مزید چکروں میں کچھ کتابیں دوسری شیلف پر جا سکتی ہیں۔ چکروں کی ترتیب بدل کر ممبر اور گنتی دیکھیں۔ اس چھوٹے ماڈل میں خالی شیلف اپنی پچھلی نمائندہ پیمائش رکھتی ہے۔ وہ خالی گروپ کی دیکھی گئی اوسط کا دعویٰ نہیں کرتی۔"
     },
     "3.3.5.title": {
       "en": "Assign, average, repeat",

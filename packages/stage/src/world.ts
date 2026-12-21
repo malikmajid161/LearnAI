@@ -5,6 +5,13 @@ export interface Point {
 }
 export interface Actor {
   hidden?: boolean;
+  handTween?: {
+    from: Point;
+    to: Point;
+    start: number;
+    duration: number;
+    release?: string;
+  };
   handMotion?: { base: Point; start: number; duration: number };
   id: string;
   rig: string;
@@ -66,6 +73,7 @@ export class World {
           since: this.state.clock,
           tween: undefined,
           hand: undefined,
+          handTween: undefined,
         });
       else
         this.state.actors.push({
@@ -88,6 +96,30 @@ export class World {
     if (!Number.isFinite(delta) || delta <= 0 || this.scale === 0) return;
     this.state.clock += delta * this.scale;
     for (const actor of this.state.actors) {
+      if (actor.handTween) {
+        const motion = actor.handTween;
+        const t = Math.max(
+          0,
+          Math.min(1, (this.state.clock - motion.start) / motion.duration),
+        );
+        const eased = t * t * (3 - 2 * t);
+        actor.hand = {
+          x: motion.from.x + (motion.to.x - motion.from.x) * eased,
+          y: motion.from.y + (motion.to.y - motion.from.y) * eased,
+        };
+        if (t === 1) {
+          if (motion.release) {
+            const object = this.state.props.find(
+              (p) => p.id === motion.release,
+            );
+            if (object) {
+              object.at = clone(motion.to);
+              object.heldBy = undefined;
+            }
+          }
+          actor.handTween = undefined;
+        }
+      }
       if (actor.handMotion) {
         const elapsed = this.state.clock - actor.handMotion.start;
         const base = actor.handMotion.base;
@@ -127,10 +159,26 @@ export class World {
     const actor = this.state.actors.find((a) => a.id === target);
     const prop = this.state.props.find((p) => p.id === args.object);
     if (!actor) throw new Error(`Unknown actor: ${target}`);
+    const previousHand = clone(actorHand(actor));
+    actor.handTween = undefined;
     actor.move = name;
     actor.handMotion = undefined;
     actor.since = this.state.clock;
     const destination = point(args.to);
+    const duration =
+      typeof args.duration === "number" && Number.isFinite(args.duration)
+        ? Math.max(0, args.duration)
+        : 0;
+    const glide = (from: Point, to: Point, release?: string) => {
+      actor.hand = clone(from);
+      actor.handTween = {
+        from: clone(from),
+        to: clone(to),
+        start: this.state.clock,
+        duration,
+        release,
+      };
+    };
     switch (name) {
       case "hide":
         actor.hidden = true;
@@ -154,6 +202,8 @@ export class World {
         break;
       case "reach":
         actor.hand = destination ?? prop?.at;
+        if (duration && actor.hand && args.motion !== "write")
+          glide(previousHand, actor.hand);
         if (args.motion === "write" && actor.hand)
           actor.handMotion = {
             base: clone(actor.hand),
@@ -166,9 +216,16 @@ export class World {
         actor.hand = clone(prop.at);
         prop.heldBy = actor.id;
         prop.hidden = false;
+        if (duration)
+          glide(prop.at, { x: actor.at.x + 4.6, y: actor.at.y - 13 });
         break;
       case "place":
         if (!prop) throw new Error("place needs an existing prop");
+        if (duration && destination) {
+          prop.heldBy = actor.id;
+          glide(previousHand, destination, prop.id);
+          break;
+        }
         prop.heldBy = undefined;
         if (destination) prop.at = destination;
         actor.hand = undefined;

@@ -10,32 +10,32 @@
       "ur": "گیندوں کی نئی کھیپ"
     },
     "3.1.2.n": {
-      "en": "Each dot is one ball. Left to right shows diameter and bottom to top shows mass. The measurements are scaled to fit this board. A dot’s colour shows its known kind for teaching. The model receives measurements and a known answer. It receives neither a photograph nor a hidden answer for the new ball.",
-      "ur": "ہر نقطہ ایک گیند ہے۔ دائیں بائیں چوڑائی اور اوپر نیچے وزن ہے۔ پیمائشوں کو بورڈ میں دکھانے کے لیے ایک پیمانے پر لایا گیا ہے۔ نقطے کا رنگ سکھانے کے لیے معلوم قسم بتاتا ہے۔ ماڈل کو پیمائش اور معلوم جواب ملتا ہے، نئی گیند کی تصویر یا چھپا جواب نہیں۔"
+      "en": "Each card is a measured ball with a checked group name. Width means how wide it is; mass means how heavy it is. Both measurements use a shared scale from zero to one so we can compare them. The new ball has measurements but no supplied group answer. Its drawing is only an illustration; Robo uses the measurements, not its colour.",
+      "ur": "ہر کارڈ ایک ناپی ہوئی گیند ہے جس کا گروپ جانچا گیا ہے۔ چوڑائی بتاتی ہے گیند کتنی پھیلی ہے اور وزن بتاتا ہے کتنی بھاری ہے۔ دونوں کے لیے صفر سے ایک تک مشترک پیمانہ ہے۔ نئی گیند کی پیمائش ہے مگر گروپ کا جواب نہیں دیا گیا۔ تصویر صرف سمجھانے کے لیے ہے؛ روبو پیمائش استعمال کرتا ہے، رنگ نہیں۔"
     },
     "3.1.2.title": {
-      "en": "Read one dot",
-      "ur": "ایک نقطہ سمجھیں"
+      "en": "Measure a ball",
+      "ur": "گیند کی پیمائش کریں"
     },
     "3.1.3.n": {
-      "en": "A model is a mathematical way to turn input information into an answer. Here two measurements go in and a ball kind comes out. The dividing line separates the answers of this small model. Its starting settings do not yet capture the useful differences. Training means adjusting those settings using the known examples.",
-      "ur": "ماڈل معلومات سے جواب نکالنے کا ریاضی پر مبنی طریقہ ہے۔ یہاں دو پیمائشیں اندر جاتی ہیں اور گیند کی قسم نکلتی ہے۔ لکیر اس چھوٹے ماڈل کے دو جواب الگ کرتی ہے۔ ابتدائی ترتیبات میں مفید فرق ابھی نہیں سیکھا گیا۔ معلوم مثالوں سے ان ترتیبات کو بدلنا تربیت ہے۔"
+      "en": "A model is a mathematical method that turns information into an answer. Imagine the sorting desk: the two measurements go to Robo, and its current rule chooses a tray. The first rule has not yet learned the useful differences. Training means changing its settings by comparing predictions with the checked names on the teaching cards.",
+      "ur": "ماڈل ایک حسابی طریقہ ہے جو معلومات سے جواب نکالتا ہے۔ بانٹنے کی میز دیکھیں: دو پیمائشیں روبو کو ملتی ہیں اور موجودہ طریقہ ٹرے چنتا ہے۔ شروع کے طریقے نے ابھی مفید فرق نہیں سیکھا۔ تربیت میں اندازے کو سکھانے والے کارڈ کے جانچے نام سے ملا کر ترتیب بدلی جاتی ہے۔"
     },
     "3.1.3.title": {
       "en": "What is a model?",
       "ur": "ماڈل کیا ہے؟"
     },
     "3.1.4.n": {
-      "en": "The model tries a teaching example and compares its prediction with the known kind. A mistake changes its weights and starting value a little. A weight controls how strongly a measurement affects the answer. This simple method is called a perceptron. The line moves only when these real calculations change it; not every update improves every example.",
-      "ur": "ماڈل ایک مثال کا جواب اصل قسم سے ملاتا ہے۔ غلطی ہو تو وزن اور ابتدائی قدر تھوڑی بدلتے ہیں۔ وزن طے کرتا ہے کہ پیمائش جواب پر کتنا اثر ڈالے۔ اس طریقے کو پرسیپٹرون کہتے ہیں۔ حساب بدلنے سے لکیر بدلتی ہے؛ ہر تبدیلی ہر مثال کو بہتر نہیں کرتی۔"
+      "en": "Follow one teaching card. Robo predicts a group and checks the known answer. If they differ, it changes a little how strongly width and mass influence the decision. These strengths are called weights. This small learning method is a perceptron. The next prediction uses the updated weights. Training does not mean an animation simply moves every ball to the right tray.",
+      "ur": "سکھانے والے ایک کارڈ کو دیکھیں۔ روبو گروپ کا اندازہ معلوم جواب سے ملاتا ہے۔ فرق ہو تو چوڑائی اور وزن کا اثر تھوڑا بدلتا ہے۔ ان اثرات کو ویٹس کہتے ہیں۔ اس چھوٹے سیکھنے کے طریقے کا نام پرسیپٹرون ہے۔ اگلا اندازہ بدلے ہوئے ویٹس استعمال کرتا ہے۔ تربیت کا مطلب یہ نہیں کہ حرکت دکھا کر ہر گیند درست ٹرے میں ڈال دیں۔"
     },
     "3.1.4.title": {
       "en": "One adjustment at a time",
       "ur": "ایک وقت میں ایک تبدیلی"
     },
     "3.1.5.n": {
-      "en": "Prediction means using the current model on a new input. Change the new ball’s measurements. Its dot moves and the current learned settings determine its answer. Changing the teaching steps can also change that answer. The illustration’s colour never supplies the answer. The guided scene and your controls call the same prediction calculation.",
-      "ur": "پیش گوئی میں موجودہ ماڈل نئی معلومات کا جواب دیتا ہے۔ نئی گیند کی پیمائش بدلیں۔ نقطہ بدلے گا اور موجودہ ترتیبات جواب نکالیں گی۔ تربیتی مراحل بدلنے سے بھی جواب بدل سکتا ہے۔ تصویر کا رنگ جواب نہیں دیتا۔ منظر اور آپ کے کنٹرول ایک ہی حساب استعمال کرتے ہیں۔"
+      "en": "Now watch the separate new ball. During prediction, its measurements enter the current model and it travels to the tray that model chooses. Change its width or mass and inspect the destination. Changing training steps may also change the decision. A wrong destination is evidence to examine, not something the animation hides. Your controls and the guided demonstration use the same calculation.",
+      "ur": "اب الگ نئی گیند دیکھیں۔ اندازے کے وقت اس کی پیمائش موجودہ ماڈل میں جاتی ہے اور گیند اس کی چنی ٹرے میں پہنچتی ہے۔ چوڑائی یا وزن بدل کر منزل دیکھیں۔ تربیتی مراحل بدلنے سے بھی فیصلہ بدل سکتا ہے۔ غلط منزل جانچنے کی معلومات ہے، حرکت اسے چھپاتی نہیں۔ آپ کے کنٹرول اور رہنمائی میں ایک ہی حساب چلتا ہے۔"
     },
     "3.1.5.title": {
       "en": "Try the new ball",

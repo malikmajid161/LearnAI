@@ -1,3 +1,4 @@
+import { HeaderAccount } from "../../access/HeaderAccount";
 // Runs untimed Lesson 1.1 practice without chapter credit or unlock writes. Owner: Majid.
 import { useRef, useState, type ReactNode } from "react";
 import {
@@ -104,6 +105,7 @@ export function LessonPractice({
           {ui("back")}
         </button>
         <InterfaceLanguageSwitch />
+        <HeaderAccount />
       </header>
       <main className="lesson-practice-main">
         {beforeQuestions}

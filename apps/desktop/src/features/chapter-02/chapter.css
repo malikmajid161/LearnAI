@@ -20,12 +20,12 @@
   color: #5b358c;
 }
 .c2-main {
-  max-width: 1420px;
+  max-width: 1200px;
   margin: auto;
-  padding: 42px 36px 120px;
+  padding: 24px 32px 48px;
 }
 .c2-heading {
-  margin: 4px 0 32px;
+  margin: 0 0 24px;
 }
 .c2-heading h1 {
   font-size: clamp(30px, 4vw, 48px);
@@ -175,7 +175,7 @@
 }
 .c2-learning-layout {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-columns: 208px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -600,7 +600,7 @@
     grid-template-columns: 180px minmax(0, 1fr);
   }
   .c2-main {
-    padding: 30px 20px 130px;
+    padding: 24px 24px 48px;
   }
   .c2-model-grid {
     grid-template-columns: 1fr;
@@ -642,7 +642,7 @@
     font-size: 32px;
   }
   .c2-main {
-    padding: 24px 14px 140px;
+    padding: 16px 16px 48px;
   }
   .c2-shell .topbar {
     flex-wrap: wrap;
@@ -808,7 +808,7 @@
 }
 .c2-main > .c2-card,
 .c2-main > .c2-learning-layout {
-  margin-bottom: 64px;
+  margin-bottom: 24px;
 }
 .c2-player > header,
 .c2-caption,
@@ -816,7 +816,7 @@
   padding: 24px;
 }
 .c2-spoken-caption {
-  min-height: 64px;
+  min-height: 0;
   max-width: 68ch;
   line-height: 1.6;
   margin: 16px 0;
@@ -869,7 +869,7 @@
   text-align: start;
 }
 .c2-simple-scene {
-  min-height: 320px;
+  min-height: 0;
   text-align: start;
 }
 .c2-desk-label {
@@ -981,7 +981,7 @@
 }
 .c2-container-cards svg {
   width: 100%;
-  height: 140px;
+  height: 104px;
   direction: ltr;
 }
 .c2-container-cards span {
@@ -1011,7 +1011,7 @@
 }
 .c2-example-row svg {
   width: 100%;
-  height: 160px;
+  height: 104px;
   direction: ltr;
 }
 .c2-answer-tag {
@@ -1165,4 +1165,133 @@
 
 .c2-section-nav button span {
   color: #6b557c;
+}
+
+/* Keep playback beside the visual, before optional reading and checks. */
+.c2-player > header {
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+}
+.c2-player > header .eyebrow,
+.c2-player > header h2 {
+  grid-column: 1;
+  margin: 0;
+}
+.c2-player > header .c2-header-play {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  margin: 0;
+}
+.c2-player .c2-player-controls {
+  padding: 16px 24px;
+  display: grid;
+  gap: 8px;
+  background: #faf8fe;
+}
+.c2-player-controls > label {
+  gap: 4px;
+}
+.c2-player-controls .c2-toolbar {
+  margin: 0;
+  gap: 8px;
+}
+.c2-media-preferences {
+  order: 3;
+  font-size: 14px;
+  color: #594469;
+}
+.c2-media-preferences summary {
+  padding-top: 8px;
+}
+.c2-media-preferences .c2-media-settings {
+  margin: 16px 0 0;
+}
+.c2-player .c2-caption {
+  padding: 16px 24px;
+  background: #f0eaf7;
+}
+.c2-spoken-caption {
+  margin: 8px 0;
+}
+.c2-caption details {
+  margin-top: 8px;
+}
+.c2-caption p {
+  line-height: 1.6;
+}
+.c2-example-row article {
+  padding: 16px;
+  gap: 8px;
+}
+.c2-desk-label {
+  margin-bottom: 16px;
+}
+.c2-scene-prompt {
+  margin-top: 16px;
+  padding-top: 16px;
+  font-size: 14px;
+}
+.c2-answer-tag {
+  font-size: 24px;
+  padding: 8px 16px;
+}
+.c2-checkpoint {
+  padding: 16px 24px;
+}
+.c2-checkpoint h3 {
+  margin: 8px 0 16px;
+}
+.c2-section-nav {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+.c2-save-note {
+  margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .c2-section-nav {
+    max-height: none;
+  }
+  .c2-player > header {
+    padding: 16px;
+  }
+  .c2-player .c2-player-controls,
+  .c2-player .c2-caption,
+  .c2-checkpoint {
+    padding: 16px;
+  }
+}
+
+.c2-workshop-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0 0 16px;
+  font-size: 14px;
+}
+.c2-workshop-top span {
+  color: #5b466d;
+}
+.c2-workshop-stage {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  direction: ltr;
+}
+.c2-workshop-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.c2-workshop-evidence > span {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f7f5fb;
+  border: 1px solid #d8cfea;
 }
