@@ -1,8 +1,10 @@
+import { StudentClasses } from "./StudentClasses";
 import { StudentPasswordHelp } from "./StudentPasswordHelp";
+import { PUBLIC_WEB } from "./public-web";
 import { SchoolHostPanel } from "./SchoolHostPanel";
 import { PasswordVisibilityButton } from "./PasswordVisibilityButton";
 // Access entry implementation. Owner: Majid.
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import studioRobot from "../../assets/learnai-robot-studio-clean.webp";
 import "./studio-sign-in.css";
 import { BrandLogo } from "../../BrandLogo";
@@ -26,15 +28,17 @@ import {
   setTeacherPin,
   verifyTeacherPin,
 } from "./teacher-pin";
-import { checkPin } from "@learnai/progress/validate";
+import { checkPin, formatClassCode } from "@learnai/progress/validate";
 import { ConnectSchool, SchoolSignIn } from "./SchoolSignIn";
 import { readServer, saveServer } from "./school-server";
 import "./access.css";
 /** Access Entry at this module boundary. */
 export function AccessEntry({
   onEnter,
+  publicActions,
 }: {
   onEnter: (session: AccessSession) => void;
+  publicActions?: ReactNode;
 }) {
   const { language } = useInterfaceLanguage(),
     ur = language === "ur";
@@ -55,6 +59,26 @@ export function AccessEntry({
   const [hostOpen, setHostOpen] = useState(false);
   const [offline, setOffline] = useState(false);
   const canHost = Boolean(window.learnaiDesktop?.schoolHost);
+  const [starting, setStarting] = useState(false);
+  async function openTeacher() {
+    const api = window.learnaiDesktop?.schoolHost;
+    if (!api) return;
+    setStarting(true);
+    try {
+      const state = await api.status();
+      if (!state.configured || state.teacherAccountNeeded) return setHostOpen(true);
+      const ready = state.running ? state : await api.start();
+      if (!ready.running) return setHostOpen(true);
+      saveServer("http://127.0.0.1:8100");
+      setServer(readServer());
+    } catch {
+      setHostOpen(true);
+    } finally {
+      setStarting(false);
+    }
+  }
+  // A teacher's class code belongs to their server. Local accounts require an explicit offline choice.
+  const findingSchool = role === "student" && !offline;
   // Opened from the school server's own web address: connect to it without asking.
   useEffect(() => {
     if (server || !/^https?:$/.test(window.location.protocol)) return;
@@ -122,6 +146,10 @@ export function AccessEntry({
     setErrorField(null);
     try {
       if (role === "teacher") return await enterTeacher();
+      if (PUBLIC_WEB) {
+        setOffline(false);
+        return;
+      }
       if (pw.length < PASSWORD_MIN)
         return setError(
           ur
@@ -163,8 +191,8 @@ export function AccessEntry({
           "اسٹوڈنٹ آئی ڈی میں ۲ سے ۳۰ انگریزی حروف، اعداد، نقطہ، انڈر اسکور یا ہائفن استعمال کریں۔",
         ],
         "class-code": [
-          "That class code does not match. Check the code with your teacher.",
-          "کلاس کوڈ درست نہیں ہے۔ اپنے استاد سے کوڈ کی تصدیق کریں۔",
+          "This code does not match this computer’s offline class. Choose “Find my school / teacher” to use your teacher’s class code.",
+          "یہ کوڈ اس کمپیوٹر کی آف لائن کلاس سے نہیں ملتا۔ استاد کا کلاس کوڈ استعمال کرنے کے لیے “میرا اسکول / استاد تلاش کریں” چنیں۔",
         ],
         locked: [
           `Too many wrong codes. Try again in ${secs} seconds.`,
@@ -210,7 +238,7 @@ export function AccessEntry({
       </header>
       <main className="studio-sign-in-layout">
         <section className="access-card">
-          {hostOpen ? <SchoolHostPanel onBack={() => setHostOpen(false)} onReady={session => {
+          {starting ? <p role="status">{ur ? "براہ کرم انتظار کریں…" : "Opening teacher sign-in…"}</p> : hostOpen ? <SchoolHostPanel onBack={() => { setHostOpen(false); setRole("student"); }} onReady={session => {
             setHostOpen(false); setServer(readServer()); if (session) onEnter(session);
           }}/> : server ? (
             <SchoolSignIn
@@ -221,7 +249,7 @@ export function AccessEntry({
             />
           ) : (
             <>
-              <h1>
+              {!findingSchool && <><h1>
                 {role === "student"
                   ? mode === "join"
                     ? ur
@@ -242,7 +270,7 @@ export function AccessEntry({
                   : ur
                     ? "اپنی کلاس اور طلبہ کی پیش رفت دیکھیں۔"
                     : "Manage your classroom and view student progress."}
-              </p>
+              </p></>}
               <div
                 className="access-roles"
                 role="group"
@@ -254,6 +282,7 @@ export function AccessEntry({
                     aria-pressed={role === value}
                     onClick={() => {
                       setRole(value);
+                      if (value === "teacher" && canHost) void openTeacher();
                       setError("");
                       setErrorField(null);
                     }}
@@ -269,10 +298,11 @@ export function AccessEntry({
                 ))}
               </div>
               {role === "teacher" && canHost && <p className="access-hint">{ur ? "اسی لیپ ٹاپ پر سرور شروع کریں، پھر کلاس بنائیں۔ طلبہ اسی وائی فائی سے جڑیں گے۔" : "Start a server on this laptop, then create a class. Students connect on the same Wi-Fi."}</p>}
-              {role === "student" && !offline && window.learnaiDesktop?.findSchoolServer ? <>
-                <ConnectSchool autoConnect onConnected={() => setServer(readServer())}/>
-                <button type="button" className="access-server-link" onClick={() => setOffline(true)}>{ur ? "فی الحال آف لائن جاری رکھیں" : "Continue offline for now"}</button>
-              </> : <>
+              {findingSchool ? <SchoolSignIn
+                onEnter={onEnter}
+                needsSchool
+                onDisconnect={() => setOffline(true)}
+              /> : <>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -321,7 +351,7 @@ export function AccessEntry({
                         }
                         value={code}
                         maxLength={12}
-                        onChange={(e) => setCode(e.target.value.toUpperCase())}
+                        onChange={(e) => setCode(formatClassCode(e.target.value))}
                         autoComplete="off"
                         dir="ltr"
                         placeholder="e.g. K7M2-Q9XB"
@@ -477,6 +507,7 @@ export function AccessEntry({
               </>}
             </>
           )}
+          {publicActions}
         </section>
         <section className="studio-sign-in-art">
           <img src={studioRobot} alt="" width="1280" height="720" />
@@ -569,8 +600,9 @@ export function AccessMenu({
               {ur ? "استاد کا صفحہ" : "Teacher workspace"}
             </button>
           )}
+          {session.role === "student" && session.remote && <StudentClasses session={session} />}
           <button onClick={onLeave}>
-            {session.remote
+            {session.remote || session.role === "student"
               ? ur
                 ? "سائن آؤٹ"
                 : "Sign out"

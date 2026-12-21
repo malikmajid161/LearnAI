@@ -34,13 +34,26 @@
   color: var(--workspace-indigo);
 }
 .teacher-workspace-profile {
-  margin-block-start: auto;
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  border-block-start: 1px solid var(--workspace-line);
-  padding-block-start: 14px;
+  border-block-end: 1px solid var(--workspace-line);
+  padding-block-end: 14px;
+}
+@media (min-width: 901px) {
+  .teacher-workspace-sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    align-self: start;
+    box-sizing: border-box;
+    block-size: 100dvh;
+  }
+  .teacher-workspace-sidebar nav {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 .teacher-workspace-profile button { grid-column: 1 / -1; }
 .teacher-workspace-profile strong,
@@ -562,6 +575,14 @@
 .class-join-code-row { padding: 16px; border: 1px dashed #b8acee; border-radius: 16px; background: var(--workspace-tint); justify-content: space-between; }
 .class-join-code-row output { color: var(--workspace-indigo); font-family: ui-monospace, Consolas, monospace; }
 .class-join-guide > p { font-size: .85rem; line-height: 1.6; }
+.class-join-status { padding:12px 14px; border:1px solid #95c9b1; border-radius:10px; background:#eaf8f0; color:#225b43; font-weight:650; }
+.class-join-status[data-open="false"] { border-color:#d8a55e; background:#fff2da; color:#754609; }
+.class-school-link { display:grid; gap:10px; padding:16px; margin:16px 0; border:1px solid var(--learn-rule,#bed5e6); border-radius:12px; background:var(--learn-tint,#edf6fc); }
+.class-school-link p { margin:0; font-size:.84rem; line-height:1.7; }
+.class-school-link a { overflow-wrap:anywhere; }
+.class-school-link button { justify-self:start; min-height:44px; }
+html[data-theme="dark"] .class-join-status { background:#214538; color:#c4ebd9; border-color:#548b72; }
+html[data-theme="dark"] .class-join-status[data-open="false"] { background:#493820; color:#ffe2b5; border-color:#ad854c; }
 .class-join-instructions { margin-block-start: 18px; border-block-start: 1px solid var(--workspace-line); padding-block-start: 10px; }
 .class-join-instructions summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; color: var(--workspace-indigo); font-weight: 650; font-size: .9rem; }
 .class-join-instructions summary::before { content: "+"; margin-inline-end: 10px; font-size: 1.2rem; }
@@ -619,3 +640,57 @@ html[data-theme="dark"] .teacher-modal-card button.teacher-primary:hover:not(:di
 }
 
 html[data-theme="dark"] .class-report { --report-pass: #9be3b3; --report-attention: #ffd099; }
+
+#root .teacher-workspace-sidebar {
+  background: var(--workspace-surface);
+}
+#root .teacher-workspace-top,
+#root .teacher-workspace-sidebar nav button,
+#root .teacher-workspace-metrics > div {
+  box-shadow: none;
+}
+#root .teacher-workspace-metrics > div {
+  border-block-start: 1px solid var(--workspace-line);
+}
+#root .teacher-class-welcome,
+#root .teacher-workspace-roster > header,
+#root .class-join-code-row {
+  background: var(--workspace-surface);
+}
+#root .teacher-class-create,
+#root .teacher-join-requests {
+  border-block-start: 1px solid var(--workspace-line) !important;
+}
+.teacher-class-sections {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin-block-end: 20px;
+  border-block-end: 1px solid var(--workspace-line);
+}
+#root .teacher-class-sections button {
+  background: transparent;
+  color: var(--workspace-muted);
+  border: 0;
+  border-block-end: 3px solid transparent;
+  border-radius: 0;
+  padding: 12px 4px;
+  box-shadow: none;
+}
+#root .teacher-class-sections button[aria-pressed="true"] {
+  color: var(--workspace-ink);
+  border-block-end-color: var(--workspace-indigo);
+  font-weight: 700;
+}
+
+#root .teacher-join-requests[data-has-pending="true"] {
+  border-color: var(--workspace-indigo);
+  border-inline-start: 4px solid var(--workspace-indigo);
+}
+.teacher-request-count,
+.teacher-join-request[data-pending="true"] {
+  background: var(--workspace-tint);
+  color: var(--workspace-ink);
+  border-radius: 8px;
+  padding: 4px 8px;
+}

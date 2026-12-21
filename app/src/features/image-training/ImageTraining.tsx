@@ -1,8 +1,12 @@
+import { NetworkGraph } from "../training-lab/NetworkGraph";
+import type { NetworkDiagram } from "../../../../packages/widgets/dataset-builder/src/ml";
+import TrainingWorker from "./training-worker.ts?worker&inline";
 import { TrainingTrace, type TrainingEvent } from "../training-lab/TrainingTrace";
 import { chooseTrainingMode, selectedTrainingMode, type TrainingMode } from "../dataset-builder/store";
 import { NumericLab } from "../training-lab/NumericLab";
 import { AlgorithmGuide } from "../training-lab/AlgorithmGuide";
 import { algorithms } from "../training-lab/algorithms";
+import { finishLab } from "../training-lab/workspace-scroll";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ModelKind } from "../../../../packages/widgets/dataset-builder/src/ml";
 import { CourseBack } from "../../CourseBack";
@@ -21,6 +25,7 @@ import {
   shrink,
 } from "../dataset-builder/store";
 import { readSound } from "../dataset-builder/audio";
+import { startPythonService } from "./remote-trainer";
 import { DataGuide } from "../dataset-builder/DataGuide";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
@@ -32,8 +37,10 @@ type Settings = {
   hidden_units: number;
   neighbours: number;
   seed: number;
+  engine: "browser" | "python" | "pytorch";
 };
 type Result = {
+  library?: string;
   labels: string[];
   accuracy: { train: number; validation: number | null; test: number };
   confusion: number[][];
@@ -47,6 +54,7 @@ type Result = {
   loss: number[];
   seconds: number;
   dimensions: number;
+  network?: NetworkDiagram;
   sizes: { train: number; validation: number; test: number };
 };
 type Run = {
@@ -83,7 +91,9 @@ export function ImageTraining() {
     hidden_units: 32,
     neighbours: 3,
     seed: 42,
+    engine: "browser",
   });
+  const [pythonUp, setPythonUp] = useState<boolean | null>(null);
   const [result, setResult] = useState<Result | null>(null),
     [busy, setBusy] = useState(false),
     [trained, setTrained] = useState(false),
@@ -94,6 +104,8 @@ export function ImageTraining() {
     [values, setValues] = useState<Record<number, string>>({});
   const [prediction, setPrediction] = useState<{
       scores: Record<string, number>;
+      inputs?: string[];
+      automatic?: boolean;
       data?: string;
       text?: string;
     } | null>(null),
@@ -102,7 +114,9 @@ export function ImageTraining() {
     generation = useRef(0),
     used = useRef<Collection | null>(null),
     pending = useRef<Example | null>(null),
-    running = useRef(false);
+    running = useRef(false),
+    predictionStarted = useRef(0),
+    automaticPrediction = useRef(false);
   useEffect(() => {
     void listDatasets()
       .then((list) => {
@@ -126,6 +140,28 @@ export function ImageTraining() {
     };
   }, []);
   const dataset = datasets.find((item) => item.id === datasetId) ?? null;
+  const [submitted, setSubmitted] = useState(false);
+  const fields = useMemo(() => {
+    if (dataset?.kind !== "table") return [];
+    const rows = dataset.examples.filter(row => row.split === "train");
+    return (dataset.featureColumns ?? []).map(index => {
+      const cells = rows.map(row => row.values?.[index]?.trim() ?? "");
+      const numeric = cells.length > 0 && cells.every(v => v && Number.isFinite(Number(v)));
+      const numbers = numeric ? cells.map(Number) : [];
+      return { index, numeric, min: Math.min(...numbers), max: Math.max(...numbers),
+        choices: numeric ? [] : [...new Set(cells)].filter(Boolean) };
+    });
+  }, [dataset]);
+  const checked = fields.map(field => {
+    const raw = (values[field.index] ?? "").trim();
+    const problem = !raw ? t("Required", "ضروری ہے")
+      : !field.numeric ? ""
+      : !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) || !Number.isFinite(Number(raw))
+      ? t("Enter a valid number", "درست عدد لکھیں")
+      : Number(raw) < field.min || Number(raw) > field.max
+      ? t("Outside training range", "تربیتی حد سے باہر") : "";
+    return {...field, problem};
+  });
   const issues = useMemo(
     () => (dataset ? collectionIssues(dataset) : []),
     [dataset],
@@ -137,6 +173,7 @@ export function ImageTraining() {
           dataset.examples.length > 5000)),
   );
   function reset() {
+    setSubmitted(false);
     generation.current++;
     worker.current?.terminate();
     worker.current = null;
@@ -161,6 +198,12 @@ export function ImageTraining() {
     used.current = dataset;
     setProgress({ epoch: 0, total: 0 });
     try {
+      if (settings.engine !== "browser") {
+        const ready = await startPythonService();
+        if (token !== generation.current) return;
+        setPythonUp(ready);
+        if (!ready) throw Error("python-offline");
+      }
       let prepared = dataset;
       if (dataset.kind === "images") {
         const examples: Example[] = [];
@@ -180,10 +223,7 @@ export function ImageTraining() {
         prepared = { ...dataset, examples };
       }
       if (token !== generation.current) return;
-      const active = new Worker(
-        new URL("./training-worker.ts", import.meta.url),
-        { type: "module" },
-      );
+      const active = new TrainingWorker();
       worker.current = active;
       active.onerror = () => {
         if (token !== generation.current) return;
@@ -208,6 +248,14 @@ export function ImageTraining() {
           setTrained(true);
           setBusy(false);
           running.current = false;
+          const sample = prepared.examples.find(example => example.split === "test");
+          if (sample) {
+            pending.current = sample;
+            predictionStarted.current = performance.now();
+            automaticPrediction.current = true;
+            setPredicting(true);
+            active.postMessage({ type: "predict", example: sample });
+          }
           const run: Run = {
             id: crypto.randomUUID(),
             when: Date.now(),
@@ -231,18 +279,30 @@ export function ImageTraining() {
             );
           }
         } else if (response.type === "prediction") {
-          setPrediction({
-            scores: response.scores,
-            data: pending.current?.data,
-            text: pending.current?.text,
-          });
-          setPredicting(false);
+          const example = pending.current;
+          const automatic = automaticPrediction.current;
+          const show = () => {
+            if (token !== generation.current) return;
+            setPrediction({ scores: response.scores, inputs: example?.values, data: example?.data, text: example?.text, automatic });
+            setPredicting(false);
+          };
+          window.setTimeout(show, Math.max(0, 5_000 - (performance.now() - predictionStarted.current)));
         } else {
           setBusy(false);
           setPredicting(false);
           running.current = false;
           setError(
-            response.reason === "numerical"
+            response.reason === "python-offline"
+              ? t(
+                  "The Python service is not running on this computer. Choose the Built-in engine, or start the service and try again.",
+                  "اس کمپیوٹر پر پائتھن سروس نہیں چل رہی۔ اندرونی انجن چنیں، یا سروس چلا کر دوبارہ کوشش کریں۔",
+                )
+              : response.reason === "python-failed"
+              ? t(
+                  "The Python service could not finish this run. Try the Built-in engine.",
+                  "پائتھن سروس یہ ٹریننگ مکمل نہ کر سکی۔ اندرونی انجن آزمائیں۔",
+                )
+              : response.reason === "numerical"
               ? t(
                   "Training became unstable. Try logistic regression or fewer neurons.",
                   "ٹریننگ غیر مستحکم ہوئی۔ لاجسٹک ریگریشن یا کم نیورون آزمائیں۔",
@@ -255,12 +315,14 @@ export function ImageTraining() {
         }
       };
       active.postMessage({ type: "train", collection: prepared, settings });
-    } catch {
+    } catch (failure) {
       if (token === generation.current) {
         setBusy(false);
         running.current = false;
         setError(
-          t(
+          failure instanceof Error && failure.message === "python-offline"
+            ? t("Could not start the local training service. Use Built-in or check the Python installation.", "مقامی ٹریننگ سروس شروع نہیں ہوئی۔ اندرونی انجن آزمائیں یا پائتھن کی تنصیب دیکھیں۔")
+            : t(
             "An example could not be read. Check it in Dataset Builder.",
             "ایک مثال پڑھی نہیں گئی۔ ڈیٹا سیٹ بلڈر میں جانچیں۔",
           ),
@@ -272,6 +334,9 @@ export function ImageTraining() {
     if (!trained || !worker.current) return;
     setError("");
     pending.current = example;
+    predictionStarted.current = performance.now();
+    automaticPrediction.current = false;
+    setPrediction(null);
     setPredicting(true);
     worker.current.postMessage({ type: "predict", example });
   }
@@ -331,7 +396,6 @@ export function ImageTraining() {
         {dataset && <section className="lab-start"><label>{t("Your saved dataset", "آپ کا محفوظ ڈیٹا سیٹ")}<select value={datasetId} disabled={busy} onChange={event=>{reset();setDatasetId(event.target.value);setValues({});setSentence("");}}>{datasets.map(item=><option key={item.id} value={item.id}>{item.name} · {item.examples.length} {t("examples","مثالیں")}</option>)}</select></label>
         <div className="lab-task-switch" role="group" aria-label={t("Choose what to learn", "کیا سیکھنا ہے چنیں")}>{(["classification","clustering","regression"] as const).map(task=><button key={task} type="button" aria-pressed={mode===task} disabled={busy} onClick={()=>{reset();chooseTrainingMode(task);setMode(task);}}>{task==="classification"?t("Predict a category", "زمرہ بتائیں"):task==="clustering"?t("Find groups / patterns", "گروہ / نمونے ڈھونڈیں"):t("Predict a number", "نمبر بتائیں")}</button>)}</div></section>}
         {mode!=="classification" && <NumericLab dataset={dataset} preferredKind={mode==="regression"?"linear_regression":"kmeans"} />}
-        {mode==="classification" && dataset && <div className="next-step-card"><strong>{busy?t("The model is learning. Watch the real steps below.","ماڈل سیکھ رہا ہے۔ نیچے اصل مراحل دیکھیں۔"):result?t("Next: try a new example the model has not seen.","اگلا قدم: ایسی نئی مثال آزمائیں جو ماڈل نے نہیں دیکھی۔"):t("Next: choose a model, then press Train model.","اگلا قدم: ماڈل چنیں، پھر ماڈل ٹرین کریں دبائیں۔")}</strong></div>}
         {!datasets.length && (
           <p>
             {t(
@@ -363,11 +427,45 @@ export function ImageTraining() {
                     {t("examples", "مثالیں")} · {dataset.categories.length}{" "}
                     {t("categories", "زمرے")} · v{dataset.version}
                   </p>
+                  {(
+                    <label>
+                      {t("Training engine", "ٹریننگ انجن")}
+                      <select
+                        aria-label={t("Training engine", "ٹریننگ انجن")}
+                        data-testid="engine-select"
+                        disabled={busy}
+                        value={settings.engine}
+                        onChange={(event) => {
+                          const engine = event.target.value as Settings["engine"];
+                          setSettings({ ...settings, engine, model: engine === "pytorch" ? "neural_network" : settings.model });
+                          setPythonUp(null);
+                        }}
+                      >
+                        <option value="browser">
+                          {t("Built-in (runs in this app)", "اندرونی (اسی ایپ میں)")}
+                        </option>
+                        <option value="python">
+                          {t("Python service — scikit-learn", "پائتھن سروس — سائیکٹ لرن")}
+                        </option>
+                        <option value="pytorch">
+                          {t("Python service — PyTorch neural network", "پائتھن سروس — PyTorch نیورل نیٹ ورک")}
+                        </option>
+                      </select>
+                      {settings.engine !== "browser" && (
+                        <small data-testid="engine-status" role="status">
+                          {pythonUp === null
+                            ? t("Press Train model to connect to the local Python service.", "مقامی پائتھن سروس سے جڑنے کے لیے ماڈل ٹرین کریں۔")
+                            : pythonUp ? t("Python service is running.", "پائتھن سروس چل رہی ہے۔")
+                            : t("Python service is not running on this computer. Choose Built-in, or start it first.", "اس کمپیوٹر پر پائتھن سروس نہیں چل رہی۔ اندرونی انجن چنیں یا پہلے اسے چلائیں۔")}
+                        </small>
+                      )}
+                    </label>
+                  )}
                   <label>
                     {t("Model", "ماڈل")}
                     <select
                       aria-label={t("Model", "ماڈل")}
-                      disabled={busy}
+                      disabled={busy || settings.engine === "pytorch"}
                       value={settings.model}
                       onChange={(event) =>
                         setSettings({
@@ -484,6 +582,7 @@ export function ImageTraining() {
                       </a>
                     </div>
                   )}
+                  {!result && <div className="next-step-card lab-action-hint"><strong>{busy ? t("The model is learning. Watch the real steps beside this panel.", "ماڈل سیکھ رہا ہے۔ اس پینل کے ساتھ اصل مراحل دیکھیں۔") : t("Next: choose a model, then press Train model.", "اگلا قدم: ماڈل چنیں، پھر ماڈل ٹرین کریں دبائیں۔")}</strong></div>}
                   <div className="dataset-builder-actions">
                     <button
                       type="submit"
@@ -524,6 +623,7 @@ export function ImageTraining() {
               </section>
               <section className="dataset-panel" aria-live="polite">
                 <TrainingTrace events={events} busy={busy} />
+                {result?.network && <NetworkGraph network={result.network} labels={result.labels} loss={result.loss} />}
                 <div className="dataset-panel-heading">
                   <span className="dataset-step-number">2</span>
                   <h2>
@@ -544,6 +644,11 @@ export function ImageTraining() {
                   </div>
                 ) : (
                   <>
+                    {result.library && (
+                      <p data-testid="engine-used">
+                        {t("Trained with", "ٹریننگ کا انجن")}: <strong>{result.library}</strong>
+                      </p>
+                    )}
                     <div className="dataset-category-counts">
                       {(["train", "validation", "test"] as const).map(
                         (part, index) => (
@@ -675,6 +780,7 @@ export function ImageTraining() {
                     </p>
                   </div>
                 </div>
+                {!prediction && <div className="next-step-card lab-action-hint"><strong>{t("Next: try a new example the model has not seen.", "اگلا قدم: ایسی نئی مثال آزمائیں جو ماڈل نے نہیں دیکھی۔")}</strong></div>}
                 {(dataset.kind === "images" || dataset.kind === "audio") && (
                   <label className="dataset-prediction-upload">
                     {dataset.kind === "images"
@@ -736,15 +842,22 @@ export function ImageTraining() {
                   </form>
                 )}
                 {dataset.kind === "table" && (
-                  <form
+                  <form noValidate
                     onSubmit={(event) => {
                       event.preventDefault();
+                      if (predicting) return;
+                      setSubmitted(true);
+                      const invalid = checked.find(field => field.problem);
+                      if (invalid) {
+                        document.getElementById("predict-" + invalid.index)?.focus();
+                        return;
+                      }
                       predict({
                         id: "prediction",
                         label: "",
                         name: t("New row", "نئی قطار"),
                         values: dataset.columns!.map(
-                          (_, index) => values[index] ?? "",
+                          (_, index) => values[index]?.trim() ?? "",
                         ),
                       });
                     }}
@@ -756,43 +869,39 @@ export function ImageTraining() {
                       )}
                     </p>
                     <div className="dataset-predict-fields">
-                      {dataset.featureColumns!.map((index) => (
-                        <label key={index}>
+                      {checked.map(({index, numeric, min, max, choices, problem}) => {
+                        const invalid = Boolean(problem && (submitted || values[index] !== undefined));
+                        const props = {
+                          id: "predict-" + index, required: true, disabled: predicting,
+                          value: values[index] ?? "", "aria-invalid": invalid,
+                          "aria-describedby": "hint-" + index,
+                          onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+                            const next = event.currentTarget.value;
+                            setValues(previous => ({ ...previous, [index]: next }));
+                            setPrediction(null);
+                          }
+                        };
+                        return <label key={index}>
                           <bdi>{dataset.columns![index]}</bdi>
-                          <input
-                            required
-                            disabled={predicting}
-                            value={values[index] ?? ""}
-                            placeholder={
-                              t("e.g. ", "مثلاً ") +
-                              (
-                                dataset.examples.find(
-                                  (example) => example.split === "train",
-                                )?.values?.[index] ?? ""
-                              ).slice(0, 60)
-                            }
-                            maxLength={4000}
-                            onChange={(event) => {
-                              setValues((value) => ({
-                                ...value,
-                                [index]: event.target.value,
-                              }));
-                              setPrediction(null);
-                            }}
-                          />
-                        </label>
-                      ))}
+                          {numeric ? <input {...props} inputMode="decimal" placeholder={String(min)} />
+                            : <select {...props}><option value="">{t("Choose a value", "قدر منتخب کریں")}</option>
+                              {choices.map(choice => <option key={choice}>{choice}</option>)}</select>}
+                          <small id={"hint-" + index}>
+                            {numeric && <span>{t("Training range", "تربیتی حد")} <bdi>{min} – {max}</bdi></span>}
+                            {invalid && <strong role="alert">{problem}</strong>}
+                          </small>
+                        </label>;
+                      })}
                     </div>
                     <button type="submit" disabled={predicting}>
-                      {t("Predict category", "زمرے کی پیش گوئی کریں")}{" "}
-                      <span aria-hidden="true">{ur ? "←" : "→"}</span>
+                      {predicting ? t("Predicting…", "حساب جاری ہے…") : t("Predict category", "زمرے کی پیش گوئی کریں")}
                     </button>
                   </form>
                 )}
                 {predicting && (
                   <p role="status">
                     {t(
-                      "Computing the prediction…",
+                      "Preparing the prediction · about 5 seconds",
                       "پیش گوئی حساب سے نکل رہی ہے…",
                     )}
                   </p>
@@ -811,12 +920,14 @@ export function ImageTraining() {
                         <audio controls src={prediction.data} />
                       ))}
                     <div>
-                      <p>{t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
+                      <p>{prediction.automatic ? t("Prediction on a held-out test example", "علیحدہ ٹیسٹ مثال پر پیش گوئی") : t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
                       <h3>
-                        <bdi>{best[0]}</bdi>
+                        <bdi>{best[0]}</bdi> · {percent(best[1])}
                       </h3>
+                      {prediction.inputs && <p>{fields.map(({index}) =>
+                        <bdi key={index}>{dataset.columns![index]} = {prediction.inputs?.[index]} </bdi>)}</p>}
                       <ul>
-                        {Object.entries(prediction.scores).map(
+                        {Object.entries(prediction.scores).sort((a,b) => b[1]-a[1]).map(
                           ([label, value]) => (
                             <li key={label}>
                               <bdi>{label}</bdi>: {percent(value)}{" "}
@@ -832,6 +943,7 @@ export function ImageTraining() {
                         )}
                       </p>
                     </div>
+                    <button type="button" onClick={finishLab}>{t("Done", "مکمل")}</button>
                   </div>
                 )}
               </section>

@@ -57,7 +57,7 @@ MIN_PASSWORD = 6  # FR-ACC-009
 
 
 class Login(BaseModel):
-    """A teacher signs in with a login ID; a student with a class code and a Student ID."""
+    """A teacher signs in with a login ID; a student with a Student ID."""
 
     code: str = Field(default="", max_length=40)
     classCode: str = Field(default="", max_length=20)
@@ -72,6 +72,7 @@ class Register(BaseModel):
     password: str = Field(max_length=64)
     name: str = Field(default="", max_length=80)
     teacherId: str = Field(default="", max_length=64)
+    schoolLogin: bool = False
 
 
 class ApprovalDecision(BaseModel):
@@ -172,33 +173,33 @@ def owned_class(db, teacher, class_id: str):
 
 @app.post("/login")
 def login(body: Login):
-    if body.studentId:
-        # Unknown class gets the same answer as a wrong password, so codes cannot be probed.
-        with store.connect() as db:
-            group = db.execute(
-                "SELECT 1 FROM classes WHERE reg_code = ?",
-                (body.classCode.strip().upper(),),
-            ).fetchone()
-        if group is None:
-            time.sleep(0.2)
-            raise HTTPException(401, "wrong-code-or-pin")
-        login_code = store.student_login_code(body.classCode, body.studentId)
-    else:
-        login_code = body.code
-    code_hash = store.digest(store.normalise_code(login_code))
-    teacher_hash = None
-    if not body.studentId and re.fullmatch(r"[a-z][a-z0-9_]{2,29}", login_code.strip(), re.IGNORECASE):
-        teacher_hash = store.digest(store.teacher_login_key(login_code))
     now = time.time()
-    # Count the attempt under a write lock *before* checking the PIN. Counting
-    # afterwards would let parallel requests all pass the limit check together.
+    # Resolve identity and count attempts under the same write lock.
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
-        user = db.execute("SELECT * FROM users WHERE code_hash = ?", (teacher_hash or code_hash,)).fetchone()
-        if user is None and teacher_hash:
-            user = db.execute("SELECT * FROM users WHERE code_hash = ?", (code_hash,)).fetchone()
-        if user is None:
-            raise HTTPException(401, "wrong-code-or-pin")
+        if body.studentId:
+            class_id = None
+            if body.classCode:
+                group = lookup_class(db, body.classCode, require_open=False)
+                class_id = group["id"]
+            matches = db.execute(
+                "SELECT * FROM users WHERE role='student' AND student_key=?"
+                " AND (? IS NULL OR class_id=?) LIMIT 2",
+                (store.normalise_code(body.studentId), class_id, class_id),
+            ).fetchall()
+            if len(matches) > 1:
+                raise HTTPException(409, "ambiguous-student-id")
+            if not matches:
+                raise HTTPException(401, "unknown-student-id")
+            user = matches[0]
+        else:
+            code_hash = store.digest(store.normalise_code(body.code))
+            teacher_hash = store.digest(store.teacher_login_key(body.code))
+            user = db.execute("SELECT * FROM users WHERE code_hash=?", (teacher_hash,)).fetchone()
+            if user is None:
+                user = db.execute("SELECT * FROM users WHERE code_hash=? AND student_id IS NULL", (code_hash,)).fetchone()
+            if user is None:
+                raise HTTPException(401, "wrong-code-or-pin")
         if user["locked_until"] > now:
             wait = max(1, math.ceil(user["locked_until"] - now))
             raise HTTPException(429, "locked", headers={"Retry-After": str(wait)})
@@ -209,7 +210,7 @@ def login(body: Login):
             (0 if locked else attempts, now + LOCK_SECONDS if locked else 0, user["id"]),
         )
     if not store.pin_matches(body.pin, user["pin_salt"], user["pin_hash"]):
-        raise HTTPException(401, "wrong-code-or-pin")
+        raise HTTPException(401, "incorrect-password" if body.studentId else "wrong-code-or-pin")
     if body.awaitApproval and user["role"] == "student":
         with store.connect() as db:
             db.execute("UPDATE users SET failures = 0, locked_until = 0 WHERE id = ?", (user["id"],))
@@ -226,10 +227,12 @@ def login(body: Login):
             "INSERT INTO tokens VALUES (?, ?, ?)",
             (store.digest(token), user["id"], now + TOKEN_SECONDS),
         )
+        home = db.execute("SELECT reg_code FROM classes WHERE id=?", (user["class_id"],)).fetchone()
         school = db.execute(
             "SELECT name FROM schools WHERE id = ?", (user["school_id"],)
         ).fetchone()
     return {
+        "classCode": home["reg_code"] if home else "",
         "token": token,
         "role": user["role"],
         "id": user["id"],
@@ -244,30 +247,83 @@ def login(body: Login):
 _bad_codes: list[float] = []
 
 
-@app.post("/register", status_code=201)
-def register(body: Register):
-    """FR-ACC-002/004: a student joins a class with its code, a Student ID and a password."""
+class ClassLookup(BaseModel):
+    classCode: str = Field(max_length=20)
+
+
+def lookup_class(db, code, require_open=True):
     now = time.time()
     _bad_codes[:] = [t for t in _bad_codes if t > now - 60]
     if len(_bad_codes) >= 20:
         raise HTTPException(429, "locked", headers={"Retry-After": "30"})
+    group = db.execute("SELECT * FROM classes WHERE reg_code=?", (code.strip().upper(),)).fetchone()
+    if group is None:
+        _bad_codes.append(now)
+        raise HTTPException(404 if require_open else 401, "invalid-class-code")
+    if require_open and not group["reg_open"]:
+        raise HTTPException(403, "registration-closed")
+    return group
+
+
+@app.post("/classes/preview")
+def preview_class(body: ClassLookup):
+    with store.connect() as db:
+        group = lookup_class(db, body.classCode)
+        teacher = db.execute("SELECT name FROM users WHERE id=?", (group["teacher_id"],)).fetchone()
+        return {"name": group["name"], "grade": group["grade"], "teacher": teacher["name"], "teacherId": group["teacher_id"]}
+
+
+@app.get("/me/classes")
+def my_classes(authorization: str = Header(default="")):
+    user = current_user(authorization, "student")
+    with store.connect() as db:
+        rows = db.execute(
+            "SELECT c.name, t.name AS teacher, COALESCE(m.approval_state, 'approved') AS state"
+            " FROM classes c JOIN users t ON t.id=c.teacher_id"
+            " LEFT JOIN additional_memberships m ON m.class_id=c.id AND m.user_id=?"
+            " WHERE c.id=? OR m.id IS NOT NULL ORDER BY c.name", (user["id"], user["class_id"])
+        )
+        return [dict(row) for row in rows]
+
+
+@app.post("/me/classes", status_code=201)
+def join_another(body: ClassLookup, authorization: str = Header(default="")):
+    user = current_user(authorization, "student")
+    if user["must_change"]:
+        raise HTTPException(403, "change-password")
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        group = lookup_class(db, body.classCode)
+        if group["school_id"] != user["school_id"]:
+            raise HTTPException(403, "different-school")
+        if group["id"] == user["class_id"] or db.execute(
+            "SELECT 1 FROM additional_memberships WHERE user_id=? AND class_id=?", (user["id"], group["id"])
+        ).fetchone():
+            raise HTTPException(409, "already-joined")
+        db.execute("INSERT INTO additional_memberships(id,user_id,class_id) VALUES(?,?,?)",
+                   (store.new_id(), user["id"], group["id"]))
+    return {"approvalState": "pending"}
+
+
+@app.post("/register", status_code=201)
+def register(body: Register):
     student_id = " ".join(body.studentId.split())
     if not re.fullmatch(r"[A-Za-z0-9_. -]{2,30}", student_id):
         raise HTTPException(422, "student-id")
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
-        group = db.execute(
-            "SELECT * FROM classes WHERE reg_code = ?", (body.classCode.strip().upper(),)
-        ).fetchone()
-        if group is None:
-            _bad_codes.append(now)
-            raise HTTPException(404, "invalid-class-code")
+        group = lookup_class(db, body.classCode)
         if body.teacherId and body.teacherId != group["teacher_id"]:
             raise HTTPException(404, "class-belongs-to-another-teacher")
-        if not group["reg_open"]:
-            raise HTTPException(403, "registration-closed")
         if len(body.password) < MIN_PASSWORD:
             raise HTTPException(422, "password-too-short")
+        key = store.normalise_code(student_id)
+        if not key:
+            raise HTTPException(422, "student-id")
+        # Legacy clients use class-scoped login across independent schools.
+        if db.execute("SELECT 1 FROM users WHERE student_key=? AND (school_id=? OR ?)",
+                      (key, group["school_id"], body.schoolLogin)).fetchone():
+            raise HTTPException(409, "student-id-taken")
         code = store.student_login_code(group["reg_code"], student_id)
         if db.execute(
             "SELECT 1 FROM users WHERE code_hash = ?", (store.digest(code),)
@@ -277,9 +333,9 @@ def register(body: Register):
         name = " ".join(body.name.split())[:80] or student_id
         db.execute(
             "INSERT INTO users (id, school_id, role, name, class_id, code_hash, pin_salt,"
-            " pin_hash, student_id, approval_state) VALUES (?, ?, 'student', ?, ?, ?, ?, ?, ?, 'pending')",
+            " pin_hash, student_id, student_key, approval_state) VALUES (?, ?, 'student', ?, ?, ?, ?, ?, ?, ?, 'pending')",
             (store.new_id(), group["school_id"], name, group["id"], store.digest(code),
-             salt, store.hash_pin(body.password, salt), student_id),
+             salt, store.hash_pin(body.password, salt), student_id, key),
         )
         teacher = db.execute("SELECT name FROM users WHERE id = ?", (group["teacher_id"],)).fetchone()
     return {"ok": True, "approvalPending": True, "teacherName": teacher["name"]}
@@ -361,10 +417,13 @@ def list_classes(authorization: str = Header(default="")):
         result = []
         for group in classes:
             students = db.execute(
-                "SELECT u.id, u.name, u.approval_state, p.summary FROM users u"
-                " LEFT JOIN progress p ON p.user_id = u.id"
-                " WHERE u.class_id = ? AND u.role = 'student' ORDER BY u.name",
-                (group["id"],),
+                "SELECT u.id, u.name, u.student_id, u.approval_state, p.summary, 0 AS linked FROM users u"
+                " LEFT JOIN progress p ON p.user_id = u.id WHERE u.class_id = ? AND u.role = 'student'"
+                " UNION ALL SELECT m.id, u.name, u.student_id, m.approval_state, p.summary, 1"
+                " FROM additional_memberships m JOIN users u ON u.id=m.user_id"
+                " LEFT JOIN progress p ON p.user_id=u.id AND m.approval_state='approved'"
+                " WHERE m.class_id=? ORDER BY name",
+                (group["id"], group["id"]),
             ).fetchall()
             info = db.execute(
                 "SELECT reg_open FROM classes WHERE id = ?", (group["id"],)
@@ -377,6 +436,7 @@ def list_classes(authorization: str = Header(default="")):
                 "registrationOpen": bool(info["reg_open"]),
                 "students": [
                     {"id": s["id"], "name": s["name"], "approvalState": s["approval_state"],
+                     "linked": bool(s["linked"]), "studentId": s["student_id"],
                      "summary": store.read_json(s["summary"]) if s["summary"] else None}
                     for s in students
                 ],
@@ -465,6 +525,13 @@ def reset_student(student_id: str, authorization: str = Header(default="")):
         return {**store.reissue(db, student_id, "student"), "name": row["name"]}
 
 
+def owned_membership(db, teacher, membership_id):
+    return db.execute(
+        "SELECT m.* FROM additional_memberships m JOIN classes c ON c.id=m.class_id"
+        " WHERE m.id=? AND c.teacher_id=?", (membership_id, teacher["id"])
+    ).fetchone()
+
+
 def owned_student(db, teacher, student_id: str):
     row = db.execute(
         "SELECT u.id, u.name FROM users u JOIN classes c ON c.id = u.class_id"
@@ -481,12 +548,19 @@ def approve_student(student_id: str, body: ApprovalDecision, authorization: str 
     teacher = current_user(authorization, "teacher")
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
-        owned_student(db, teacher, student_id)
-        state = db.execute("SELECT approval_state FROM users WHERE id = ?", (student_id,)).fetchone()[0]
+        membership = owned_membership(db, teacher, student_id)
+        if membership:
+            state = membership["approval_state"]
+        else:
+            owned_student(db, teacher, student_id)
+            state = db.execute("SELECT approval_state FROM users WHERE id = ?", (student_id,)).fetchone()[0]
         if state != "pending" and not (state == "rejected" and body.accept):
             raise HTTPException(409, "request-already-reviewed")
         next_state = "approved" if body.accept else "rejected"
-        db.execute("UPDATE users SET approval_state = ? WHERE id = ?", (next_state, student_id))
+        if membership:
+            db.execute("UPDATE additional_memberships SET approval_state=? WHERE id=?", (next_state, student_id))
+        else:
+            db.execute("UPDATE users SET approval_state = ? WHERE id = ?", (next_state, student_id))
         store.audit(db, teacher["id"], "join-accepted" if body.accept else "join-rejected", student_id)
     return {"approvalState": next_state}
 
@@ -573,6 +647,11 @@ def remove_student(student_id: str, authorization: str = Header(default="")):
     """Remove a student and everything saved for them."""
     teacher = current_user(authorization, "teacher")
     with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if owned_membership(db, teacher, student_id):
+            db.execute("DELETE FROM additional_memberships WHERE id=?", (student_id,))
+            store.audit(db, teacher["id"], "membership-removed", student_id)
+            return {"ok": True}
         who = owned_student(db, teacher, student_id)
         store.audit(db, teacher["id"], "student-removed", who["name"])
         db.execute("DELETE FROM tokens WHERE user_id = ?", (student_id,))

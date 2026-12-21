@@ -78,7 +78,6 @@ export function GuidedCourse() {
           ) : hash.endsWith("/activity") ? (
             <>
               <GuidedPlayer key={`${lesson.id}-activity`} lesson={lesson} language={language} activityOnly />
-              <section className="gl-card gl-handoff"><h2>{language === "ur" ? "اپنی سمجھ جانچیں" : "Ready to check your understanding?"}</h2><a className="gl-link-button" href={`#/lesson/${lesson.id}/quiz`}>{language === "ur" ? "سبق کا کوئز کھولیں" : "Open lesson quiz"}</a></section>
             </>
           ) : (
             <>

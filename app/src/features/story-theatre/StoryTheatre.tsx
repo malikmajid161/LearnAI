@@ -62,6 +62,7 @@ export function StoryTheatre({
   const run = useRef(0);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [checkingIn, setCheckingIn] = useState(false);
   const [started, setStarted] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [muted, setMuted] = useState(false);
@@ -74,7 +75,12 @@ export function StoryTheatre({
   const [audioMissing, setAudioMissing] = useState(false);
 
   useEffect(() => {
-    markMedia(playing);
+    if (playing) setCheckingIn(false);
+    markMedia(playing, () => {
+      theatre.current?.setPaused(true);
+      setPlaying(false);
+      setCheckingIn(true);
+    });
     return () => markMedia(false);
   }, [playing]);
 
@@ -243,6 +249,13 @@ export function StoryTheatre({
         ))}
       </nav>
       <div className="story-screen theatre-screen" data-playing={playing}>
+        {checkingIn && !playing && !ended && (
+          <div className="story-check-in" role="status">
+            <button type="button" onClick={toggle}>
+              {t("Still watching? Continue story", "ابھی دیکھ رہے ہیں؟ کہانی جاری رکھیں")}
+            </button>
+          </div>
+        )}
         <div ref={host} className="theatre-host" />
         {hud && (
           <div className="theatre-hud" data-tone={hud.tone} aria-live="polite">

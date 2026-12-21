@@ -43,6 +43,12 @@ export function checkStudentId(input: string): Checked<"empty" | "format"> {
   return { ok: true, value };
 }
 
+/** Format partial input too, so students only type the letters and digits. */
+export function formatClassCode(input: string): string {
+  const plain = latinDigits(input).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  return plain.length > 4 ? plain.slice(0, 4) + "-" + plain.slice(4) : plain;
+}
+
 /** A class code looks like K7M2-Q9XB: eight letters and numbers. */
 export function checkClassCode(input: string): Checked<"empty" | "format"> {
   const plain = latinDigits(input).toUpperCase().replace(/[\s\-_–—.]/g, "");

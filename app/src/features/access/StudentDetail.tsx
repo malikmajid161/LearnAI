@@ -58,6 +58,7 @@ export function StudentDetail({
   );
   const done = doneCount ?? rows.filter((r) => r.done).length;
   const pct = (n: number) => `${Math.round(n * 100)}%`;
+  const engagementPct = (n: number) => n < 1 && n >= .995 ? "99%" : pct(n);
   const total = onLesson(sum);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -102,13 +103,17 @@ export function StudentDetail({
             <dd>{formatDuration(sum.watched)}</dd>
           </div>
           <div>
+            <dt>{t("Idle", "غیر فعال")}</dt>
+            <dd>{formatDuration(sum.idle)}</dd>
+          </div>
+          <div>
             <dt>{t("Away from the lesson", "سبق سے دور")}</dt>
             <dd>{formatDuration(sum.away)}</dd>
           </div>
           <div>
             <dt>{t("Engagement", "دلچسپی")}</dt>
             <dd data-testid="engagement-total">
-              {total ? pct(engagement(sum)) : "—"}
+              {total ? engagementPct(engagement(sum)) : "—"}
             </dd>
           </div>
           <div>
@@ -138,6 +143,7 @@ export function StudentDetail({
                 <th scope="col">{t("Time", "وقت")}</th>
                 <th scope="col">{t("Watched", "دیکھا")}</th>
                 <th scope="col">{t("Active", "سرگرم")}</th>
+                <th scope="col">{t("Idle", "غیر فعال")}</th>
                 <th scope="col">{t("Away", "دور")}</th>
                 <th scope="col">{t("Engagement", "دلچسپی")}</th>
               </tr>
@@ -162,9 +168,10 @@ export function StudentDetail({
                     <td>{spent ? formatDuration(spent) : "—"}</td>
                     <td>{spent ? formatDuration(tm.watched) : "—"}</td>
                     <td>{spent ? formatDuration(tm.active) : "—"}</td>
+                    <td>{spent ? formatDuration(tm.idle) : "—"}</td>
                     <td>{spent ? formatDuration(tm.away) : "—"}</td>
                     <td>
-                      {spent ? pct(engagement(tm)) : "—"}
+                      {spent ? engagementPct(engagement(tm)) : "—"}
                       {low && (
                         <span
                           className="teacher-workspace-badge"
@@ -182,8 +189,8 @@ export function StudentDetail({
         </div>
         <p className="student-detail-note">
           {t(
-            "Engagement counts the time the lesson was open, the tab was in front and the story was playing or the student was tapping. It cannot see whether the student is really looking.",
-            "دلچسپی میں وہ وقت گنا جاتا ہے جب سبق کھلا ہو، ٹیب سامنے ہو اور کہانی چل رہی ہو یا طالب علم ٹیپ کر رہا ہو۔ یہ نہیں دیکھ سکتا کہ طالب علم واقعی دیکھ رہا ہے یا نہیں۔",
+            "Engagement estimates time spent watching or interacting. After 45 seconds without input, the story pauses and idle time starts. Switching away counts as Away. These signals cannot confirm attention.",
+            "دلچسپی کا اندازہ کہانی دیکھنے اور سبق میں حصہ لینے کے وقت سے ہوتا ہے۔ ۴۵ سیکنڈ تک کوئی عمل نہ ہو تو کہانی رک جاتی ہے اور غیر فعال وقت شروع ہو جاتا ہے۔ دوسری ونڈو میں گزرا وقت الگ گنا جاتا ہے۔ یہ توجہ کا حتمی ثبوت نہیں ہے۔",
           )}
         </p>
         {actions && <div className="student-detail-actions">{actions}</div>}

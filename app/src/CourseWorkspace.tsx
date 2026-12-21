@@ -96,7 +96,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
             })}
           </nav>}
         </div>}
-        <div id="workspace-main" ref={contentRef} className={hasFlow ? "has-route-flow" : undefined} tabIndex={-1}>{phase === 1 && lessonAvailable && lessonId && <LessonPracticeLinks lesson={lessonId} hash={hash} />}{children}{phase === 1 && lessonAvailable && lessonId && <ActivityFooter lesson={lessonId}/>}</div>
+        <div id="workspace-main" ref={contentRef} className={hasFlow ? "has-route-flow" : undefined} tabIndex={-1}>{phase === 1 && lessonAvailable && lessonId && <LessonPracticeLinks lesson={lessonId} hash={hash} />}{children}{phase === 0 && lessonAvailable && lessonId && <LessonPracticeLinks lesson={lessonId} hash={hash} />}{chapterQuiz && <nav className="activity-page-footer"><a className="activity-next-quiz" href={chapterLessons[Number(chapterFromRoute?.[1])] ? `#/lesson/${chapterLessons[Number(chapterFromRoute?.[1])][0]}` : "#/home"}>{hash === "#/chapter/4/quiz" ? t("Course home", "مرکزی صفحہ") : t("Next chapter", "اگلا باب")} →</a></nav>}{phase > 0 && lessonAvailable && lessonId && <ActivityFooter lesson={lessonId}/>}</div>
       </div>
     </div>
   );
