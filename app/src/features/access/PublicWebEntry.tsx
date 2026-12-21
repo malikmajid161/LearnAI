@@ -1,46 +1,53 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { version } from "../../../package.json";
 import { BrandLogo } from "../../BrandLogo";
 import { InterfaceLanguageSwitch, useInterfaceLanguage } from "../../InterfaceLanguage";
 import robot from "../../assets/learnai-robot-studio-clean.webp";
 import "./public-web.css";
 
-export function PublicWebEntry({ onStart, onSchool }: { onStart: () => void; onSchool: () => void }) {
-  const { language } = useInterfaceLanguage();
-  const t = (en: string, ur: string) => language === "ur" ? ur : en;
+const downloads = `https://github.com/malikmajid161/LearnAI/releases/download/v${version}`;
+/** Only a web link shows this chooser. The EXE keeps its original entry. */
+export function PublicWebEntry({ onContinue }: { onContinue: () => void }) {
+  const pending = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    const cancel = () => window.clearTimeout(pending.current);
+    window.addEventListener("blur", cancel);
+    document.addEventListener("visibilitychange", cancel);
+    return () => {
+      cancel();
+      window.removeEventListener("blur", cancel);
+      document.removeEventListener("visibilitychange", cancel);
+    };
+  }, []);
   useEffect(() => {
     const root = document.getElementById("root");
     if (!root) return;
-    const previous = { zoom: root.style.zoom, height: root.style.minHeight };
-    const small = window.matchMedia("(max-width: 760px)");
-    const fitLauncher = () => {
-      root.style.zoom = small.matches ? "1" : previous.zoom;
-      root.style.minHeight = small.matches ? "100dvh" : previous.height;
-    };
-    fitLauncher(); small.addEventListener("change", fitLauncher);
-    return () => {
-      small.removeEventListener("change", fitLauncher);
-      root.style.zoom = previous.zoom;
-      root.style.minHeight = previous.height;
-    };
+    const previousZoom = root.style.zoom, previousHeight = root.style.minHeight;
+    root.style.zoom = "1"; root.style.minHeight = "100dvh";
+    return () => { root.style.zoom = previousZoom; root.style.minHeight = previousHeight; };
   }, []);
-  const downloads = `https://github.com/malikmajid161/LearnAI/releases/download/v${version}`;
-  const share = "https://wa.me/?text=" + encodeURIComponent(t("Learn AI in English or Urdu: ", "انگریزی یا اردو میں اے آئی سیکھیں: ") + new URL(".", window.location.href).href);
-  return <div className="public-web-entry" dir={language === "ur" ? "rtl" : "ltr"}>
+  const { language } = useInterfaceLanguage();
+  const t = (en: string, ur: string) => language === "ur" ? ur : en;
+  return <div className="web-launch" dir={language === "ur" ? "rtl" : "ltr"}>
     <header><BrandLogo /><InterfaceLanguageSwitch /></header>
-    <main>
-      <section className="public-web-welcome">
-        <p className="public-web-eyebrow">{t("LEARN AI, ANYWHERE", "کہیں بھی اے آئی سیکھیں")}</p>
-        <h1>{t("Open or download LearnAI", "LearnAI کھولیں یا ڈاؤن لوڈ کریں")}</h1>
-        <p>{t("Use the same LearnAI interface in your browser, or get the Windows app. Public learning can start without an account.", "براؤزر میں وہی LearnAI انٹرفیس استعمال کریں یا ونڈوز ایپ حاصل کریں۔ عوامی لرننگ اکاؤنٹ کے بغیر شروع ہو سکتی ہے۔")}</p>
-        <button className="public-web-start" type="button" onClick={onStart}>{t("Open LearnAI", "LearnAI کھولیں")}</button>
-        <p className="public-web-local-note">{t("Your progress stays on this device. Use this browser to continue.", "پیش رفت اسی ڈیوائس پر رہتی ہے۔ جاری رکھنے کے لیے یہی براؤزر استعمال کریں۔")}</p>
-        <div className="public-web-secondary"><a href={share} target="_blank" rel="noreferrer">{t("Share on WhatsApp", "واٹس ایپ پر شیئر کریں")}</a><button type="button" onClick={onSchool}>{t("School sign in", "اسکول سائن اِن")}</button></div>
-        <details className="public-web-downloads"><summary>{t("Windows app · download", "ونڈوز ایپ · ڈاؤن لوڈ")}</summary><p>{t("For Windows 10/11 laptops and PCs. Download, then open the installer.", "ونڈوز ۱۰/۱۱ والے لیپ ٹاپ اور پی سی کے لیے۔ ڈاؤن لوڈ کے بعد انسٹالر کھولیں۔")}</p><div><a href={`${downloads}/LearnAI-Electron-Setup-${version}-x64.exe`}>{t("Install Windows app", "ونڈوز ایپ انسٹال کریں")}</a><a href={`${downloads}/LearnAI.exe`}>{t("Portable EXE", "پورٹیبل EXE")}</a></div><small>{t("Version", "ورژن")} {version}</small></details>
-      </section>
-      <figure className="public-web-art"><img src={robot} alt="" width="880" height="880"/><figcaption><span>{t("Learn", "سمجھیں")}</span><span>{t("Try", "آزمائیں")}</span><span>{t("Check", "جانچیں")}</span></figcaption></figure>
-      <details className="public-web-more"><summary>{t("Progress and school accounts", "پیش رفت اور اسکول اکاؤنٹس")}</summary><p className="public-web-local-note">{t("Progress and datasets are local to this browser. Clearing browser data removes them. School administration and online AI use a connected school server.", "پیش رفت اور ڈیٹا سیٹس اسی براؤزر میں محفوظ ہیں۔ براؤزر کا ڈیٹا صاف کرنے سے یہ مٹ جاتے ہیں۔ اسکول انتظام اور آن لائن اے آئی کے لیے منسلک اسکول سرور ضروری ہے۔")}</p></details>
-    </main>
-    <footer>{t("Open this link anytime. A teacher laptop does not need to be running.", "یہ لنک کسی بھی وقت کھولیں۔ استاد کا لیپ ٹاپ چلنا ضروری نہیں۔")}</footer>
+    <main><div className="web-launch-copy"><span className="web-launch-eyebrow">LearnAI</span>
+      <h1>{t("Your AI learning space.", "اے آئی سیکھنے کی آپ کی جگہ۔")}</h1>
+      <p>{t("Learn, explore and practise. Choose how you want to open LearnAI.", "سمجھیں، دریافت کریں اور مشق کریں۔ LearnAI کھولنے کا طریقہ چنیں۔")}</p>
+      <div className="web-launch-choices">
+        <a className="web-launch-download" href="learnai://update" onClick={() => {
+          window.clearTimeout(pending.current);
+          pending.current = window.setTimeout(() => {
+            if (!document.hidden && document.hasFocus()) window.location.assign(`${downloads}/LearnAI-Electron-Setup-${version}-x64.exe`);
+          }, 2400);
+        }}><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m3 5 8-1v7H3zm10-1 8-1v8h-8zM3 13h8v7l-8-1zm10 0h8v8l-8-1z"/></svg><span>{t("Download for Windows", "ونڈوز کے لیے ڈاؤن لوڈ کریں")}<small>{t("Open and check for updates or install", "اپ ڈیٹ چیک کریں یا انسٹال کریں")}</small></span><b aria-hidden="true">↓</b></a>
+        <button type="button" onClick={onContinue}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>{t("Continue on browser", "براؤزر میں جاری رکھیں")}<small>{t("No installation needed", "انسٹال کرنے کی ضرورت نہیں")}</small></span><b aria-hidden="true">→</b></button>
+      </div>
+    <a href={`${downloads}/LearnAI-Electron-Setup-${version}-x64.exe`}>{t("Download installer directly", "انسٹالر براہ راست ڈاؤن لوڈ کریں")}</a>
+    </div><figure><img src={robot} alt="" width="880" height="880"/><figcaption><span>{t("Learn", "سمجھیں")}</span><span>{t("Try", "آزمائیں")}</span><span>{t("Discover", "دریافت کریں")}</span></figcaption></figure></main>
   </div>;
+}
+/** Account-free learning remains optional; the original sign-in is the main entry. */
+export function PublicWebActions({ onStart }: { onStart: () => void }) {
+  const { language } = useInterfaceLanguage();
+  return <div className="public-web-actions"><button type="button" onClick={onStart}>{language === "ur" ? "سائن اِن کے بغیر سیکھیں" : "Learn without signing in"}</button><small>{language === "ur" ? "پیش رفت اسی براؤزر میں محفوظ رہتی ہے۔" : "Progress stays in this browser."}</small></div>;
 }

@@ -111,3 +111,10 @@
     gap: 0;
   }
 }
+.dataset-predict-fields small { display: block; margin-block: 6px 14px; font-weight: 400; }
+.dataset-predict-fields [aria-invalid=true] { border-color: #c64a39; }
+.dataset-predict-fields strong[role=alert] { display: block; color: light-dark(#a22b20,#ffa89d); }
+.dataset-prediction-result > div { flex: 1 1 320px; min-width: 0; }
+.dataset-prediction-result p bdi { display: inline-block; margin-inline-end: 14px; }
+.dataset-prediction form button[type=submit] { background: #155eb1; color: white; font-weight: 700; cursor: pointer; }
+.dataset-prediction form button:disabled { opacity: .7; cursor: progress; }

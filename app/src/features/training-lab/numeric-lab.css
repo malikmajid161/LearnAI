@@ -1,18 +1,18 @@
 .numeric-lab { padding: clamp(18px, 3vw, 30px); }
-.numeric-lab > h2 { margin-top: 0; font-size: clamp(20px, 2vw, 26px); }
+.numeric-lab > h2 { margin-top: 0; font-size: clamp(20px, 2vw, 26px); color: #245c82; border-inline-start: 4px solid #9b82d4; padding-inline-start: 12px; }
 .numeric-lab > p { max-width: 74ch; line-height: 1.65; }
 .numeric-lab > label { display: grid; gap: 8px; margin-block: 18px; max-width: 640px; font-weight: 600; }
 .numeric-lab select, .numeric-lab input[type="number"] { min-height: 44px; width: 100%; box-sizing: border-box; background: #f8fbff; }
-.numeric-lab .numeric-measurements { border: 1px solid #cfdeec; border-radius: 14px; padding: 18px; margin: 20px 0; background: #f8fbff; }
+.numeric-lab .numeric-measurements { border: 1px solid #d5cbea; border-radius: 14px; padding: 18px; margin: 20px 0; background: linear-gradient(120deg,#f4effc,#eff8fc); }
 .numeric-measurements legend { padding-inline: 8px; font-weight: 700; }
 .numeric-measurements .algorithm-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .numeric-measurements .algorithm-features label { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #d3dfeb; border-radius: 10px; background: white; overflow-wrap: anywhere; min-width: 0; }
-.numeric-measurements label:has(input:checked) { background: #eaf5fb; border-color: #6da8c7; }
+.numeric-measurements label:has(input:checked) { background: #e5f4ee; border-color: #79b9a6; color: #215a49; }
 .numeric-measurements label:has(input:disabled) { color: #677788; background: #f0f3f6; }
 .numeric-measurements input[type="checkbox"] { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: #236887; }
 .lab-action-hint { border-inline-start: 3px solid #2388a4; border-radius: 10px; padding: 12px 16px; background: #eef7fb; margin-block: 16px; line-height: 1.6; }
 .numeric-compute { min-height: 46px; padding-inline: 22px; }
-.numeric-results { border-top: 1px solid #d3dfeb; margin-top: 24px; padding-top: 12px; }
+.numeric-results { border-top: 3px solid #96cabb; margin-top: 24px; padding-top: 12px; }
 .numeric-results .next-step-card label { display: inline-grid; gap: 6px; margin: 8px; max-width: 220px; }
 .numeric-done { margin-block: 18px 4px; min-width: 110px; }
 @media (max-width: 540px) {

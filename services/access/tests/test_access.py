@@ -249,6 +249,20 @@ def approve_registration(client, auth, name="Ali-9"):
     assert client.post(f"/teacher/students/{student['id']}/approval", json={"accept": True}, headers=auth).status_code == 200
 
 
+def test_student_login_reports_first_failed_field(client):
+    auth, group, _ = classroom(client)
+    code = group["registrationCode"]
+    assert join(client, code).status_code == 201
+    approve_registration(client, auth)
+    for response, reason in [
+        (student_login(client, "INVALID", "Unknown", "wrong-pw"), "invalid-class-code"),
+        (student_login(client, code, "Unknown", "wrong-pw"), "unknown-student-id"),
+        (student_login(client, code, password="wrong-pw"), "incorrect-password"),
+    ]:
+        assert response.status_code == 401
+        assert response.json()["detail"] == reason
+
+
 def test_student_registers_with_class_code_and_logs_in(client):
     auth, group, _ = classroom(client)
     assert join(client, group["registrationCode"]).status_code == 201
@@ -392,3 +406,48 @@ def test_student_cannot_read_or_change_teacher_settings(client):
     auth = login(client, students[0])
     assert client.get('/teacher/account', headers=auth).status_code == 403
     assert client.patch('/teacher/account', headers=auth, json={'name':'Other', 'currentPassword':students[0]['pin']}).status_code == 403
+
+
+def test_simple_login_preview_rotation_and_membership(client):
+    auth, home, _ = classroom(client)
+    second = client.post("/teacher/classes", json={"name": "Robotics"}, headers=auth).json()
+    code = home["registrationCode"]
+    target = {"classCode": second["registrationCode"]}
+    assert client.post("/classes/preview", json=target).json()["name"] == "Robotics"
+    assert join(client, code).status_code == 201
+    assert join(client, target["classCode"]).status_code == 409
+    assert student_login(client, "").json()["detail"] == "approval-pending"
+    approve_registration(client, auth)
+    account = student_login(client, "").json()
+    assert account["classId"] == home["id"]
+    rotated = client.post(f"/teacher/classes/{home['id']}/registration", json={"regenerate": True}, headers=auth).json()
+    assert student_login(client, code).status_code == 401
+    assert student_login(client, "").json()["classCode"] == rotated["registrationCode"]
+    student = {"Authorization": "Bearer " + account["token"]}
+    assert client.post("/me/classes", json=target, headers=student).status_code == 201
+    assert client.post("/me/classes", json=target, headers=student).status_code == 409
+    rows = client.get("/teacher/classes", headers=auth).json()
+    linked = next(g for g in rows if g["id"] == second["id"])["students"][0]
+    assert linked["linked"] and linked["summary"] is None
+    path = "/teacher/students/" + linked["id"]
+    other, other_group, _ = classroom(client, "Other")
+    assert client.post(path + "/approval", json={"accept": True}, headers=other).status_code == 404
+    assert client.post("/me/classes", json={"classCode": other_group["registrationCode"]}, headers=student).status_code == 403
+    assert client.post(path + "/approval", json={"accept": True}, headers=auth).status_code == 200
+    assert [m["state"] for m in client.get("/me/classes", headers=student).json()] == ["approved", "approved"]
+    assert client.delete(path, headers=auth).status_code == 200
+    assert len(client.get("/me/classes", headers=student).json()) == 1
+    assert student_login(client, "").json()["id"] == account["id"]
+
+
+def test_legacy_collision_requires_code_and_never_merges_records(client):
+    groups = [classroom(client, school) for school in ("One", "Two")]
+    for auth, group, _ in groups:
+        assert join(client, group["registrationCode"]).status_code == 201
+        approve_registration(client, auth)
+    with store.connect() as db:
+        db.execute("UPDATE users SET student_key=NULL")
+    store.initialise()
+    store.initialise()
+    assert student_login(client, "").json()["detail"] == "ambiguous-student-id"
+    assert len({student_login(client, group["registrationCode"]).json()["id"] for _, group, _ in groups}) == 2

@@ -160,7 +160,7 @@ const encode = (bytes: ArrayBuffer | Uint8Array) =>
     b.toString(16).padStart(2, "0"),
   ).join("");
 /** NFR-SEC-002: salted PBKDF2. Only where the browser has no crypto does it fall back to a weaker hash. */
-async function passwordHash(password: string, salt: string) {
+export async function passwordHash(password: string, salt: string, strict = false) {
   try {
     const key = await crypto.subtle.importKey(
       "raw",
@@ -181,6 +181,7 @@ async function passwordHash(password: string, salt: string) {
     );
     return encode(bits);
   } catch {
+    if (strict) throw new Error("Secure device storage unavailable");
     let h = 2166136261;
     const text = salt + ":" + password;
     for (let i = 0; i < text.length; i++)
@@ -188,7 +189,7 @@ async function passwordHash(password: string, salt: string) {
     return "f" + (h >>> 0).toString(16);
   }
 }
-const newSalt = () => {
+export const newSalt = () => {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return encode(bytes);
@@ -226,6 +227,7 @@ function guardClassCode(code: string) {
   localStorage.removeItem(joinLockKey);
   return group;
 }
+const deviceClassId = (code: string) => "device-class:" + plainCode(code);
 const sessionFor = (s: LocalStudent): AccessSession => ({
   role: "student",
   id: s.id,
@@ -240,11 +242,12 @@ export async function registerLocalStudent(
   id: string,
   password: string,
   name = "",
+  deviceOnly = false,
 ): Promise<AccessSession> {
   const clean = id.trim().replace(/\s+/g, " ");
   if (!/^[a-z0-9_. -]{2,30}$/i.test(clean))
     throw new LocalAuthError("student-id");
-  const group = guardClassCode(code);
+  const group = deviceOnly ? { id: deviceClassId(code), open: true } : guardClassCode(code);
   if (group.open === false) throw new LocalAuthError("closed");
   if (password.length < PASSWORD_MIN || password.length > 64)
     throw new LocalAuthError("password");
@@ -278,8 +281,9 @@ export async function signInLocalStudent(
   code: string,
   id: string,
   password: string,
+  deviceOnly = false,
 ): Promise<AccessSession> {
-  const group = guardClassCode(code),
+  const group = deviceOnly ? { id: deviceClassId(code) } : guardClassCode(code),
     all = readStudents(),
     student = all.find(
       (s) => s.classId === group.id && sameId(s.id, id.trim()),
@@ -336,7 +340,7 @@ export function readAccessSession(): AccessSession | null {
         ? typeof s.classId === "string" &&
           typeof s.remote.token === "string" &&
           typeof s.remote.server === "string"
-        : s.classId === readClass().id)
+        : s.classId === readClass().id || (s.role === "student" && readStudents().some(student => student.id === s.id && student.classId === s.classId && student.classId.startsWith("device-class:") && student.hash)))
     )
       return s;
   } catch {

@@ -1,18 +1,16 @@
-const { app, dialog } = require("electron");
+const { app } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
 const { latest, downloadVerified } = require("./portable-update-core.cjs");
 const CALM = /^(|#\/?|#\/home|#\/chapter\/\d+)$/;
-const text = {
-  available: ["A new LearnAI update is available", "LearnAI کی نئی اپ ڈیٹ دستیاب ہے"],
-  download: ["Download update", "اپ ڈیٹ ڈاؤن لوڈ کریں"], later: ["Later", "بعد میں"],
-  ready: ["Your update is ready", "آپ کی اپ ڈیٹ تیار ہے"],
-  restart: ["Restart & update", "دوبارہ کھولیں اور اپ ڈیٹ کریں"],
-  detail: ["Your classes and saved work will stay in place. LearnAI will close and reopen with the new version.", "آپ کی کلاسیں اور محفوظ کام وہیں رہیں گے۔ LearnAI نئے ورژن کے ساتھ بند ہو کر دوبارہ کھلے گا۔"],
-  failed: ["The update could not finish. Your current app will keep working. Try again when connected to the internet.", "اپ ڈیٹ مکمل نہیں ہوئی۔ موجودہ ایپ کام کرتی رہے گی۔ انٹرنیٹ سے جڑ کر دوبارہ کوشش کریں۔"],
-};
+function reportUpdate(window, state, progress = -1) {
+  if (window.isDestroyed()) return;
+  window.setProgressBar(state === "downloading" ? progress : -1);
+  window.webContents.send("learnai:update-progress", { state, progress });
+}
+
 async function launchSwap(file, manifest, target) {
   target = path.resolve(target);
   if (path.extname(target).toLowerCase() !== ".exe" || !fs.existsSync(target)) throw Error("invalid-portable-path");
@@ -33,44 +31,48 @@ function startPortableUpdater(window, canInstall = () => true) {
   const options = test && process.env.LEARNAI_PORTABLE_FEED ? { url: process.env.LEARNAI_PORTABLE_FEED, allowLocal: true } : {};
   const log = message => { if (test && process.env.LEARNAI_UPDATE_LOG) fs.appendFileSync(process.env.LEARNAI_UPDATE_LOG, message + "\n"); };
   log("portable version " + app.getVersion());
-  let available = null, downloaded = null, checking = false, busy = false, postponed = false;
+  let available = null, downloaded = null, checking = false, busy = false;
+  let retryAt = 0;
   const safe = () => !window.isDestroyed() && canInstall() && (test || CALM.test(new URL(window.webContents.getURL()).hash));
   async function offer() {
-    if (!available || busy || postponed || !safe()) return;
+    if (!available || busy || Date.now() < retryAt || window.isDestroyed()) return;
+    if (downloaded && !safe()) return;
     busy = true;
     try {
-      let ur = false;
-      try { ur = await window.webContents.executeJavaScript('localStorage.getItem("learnai.interface-language") === "ur"'); } catch {}
-      const t = key => text[key][ur ? 1 : 0];
       if (!downloaded) {
-        if (!test && (await dialog.showMessageBox(window, { type: "info", title: "LearnAI", message: t("available"), detail: `Version ${available.version}`, buttons: [t("download"), t("later")], defaultId: 0, cancelId: 1, noLink: true })).response !== 0) { postponed = true; return; }
-        downloaded = await downloadVerified(available, path.join(app.getPath("userData"), "updates-portable"), { allowLocal: Boolean(options.allowLocal), onProgress: ratio => { if (!window.isDestroyed()) window.setProgressBar(ratio); } });
-        if (!window.isDestroyed()) window.setProgressBar(-1);
+        reportUpdate(window, "downloading", 0);
+        downloaded = await downloadVerified(available, path.join(app.getPath("userData"), "updates-portable"), {
+          allowLocal: Boolean(options.allowLocal),
+          onProgress: ratio => reportUpdate(window, "downloading", ratio),
+        });
+        reportUpdate(window, "ready");
       }
       if (!safe()) return;
-      if (!test && (await dialog.showMessageBox(window, { type: "info", title: "LearnAI", message: t("ready"), detail: t("detail"), buttons: [t("restart"), t("later")], defaultId: 0, cancelId: 1, noLink: true })).response !== 0) { postponed = true; return; }
-      if (safe()) { log("applying portable " + available.version); await launchSwap(downloaded, available, process.env.PORTABLE_EXECUTABLE_FILE); }
+      log("applying portable " + available.version);
+      await launchSwap(downloaded, available, process.env.PORTABLE_EXECUTABLE_FILE);
     } catch {
-      postponed = true;
-      if (!window.isDestroyed()) { window.setProgressBar(-1); if (!test) await dialog.showMessageBox(window, { type: "warning", title: "LearnAI", message: text.failed[0] + "\n" + text.failed[1] }); }
-      log("portable update postponed after an error");
+      retryAt = Date.now() + 60000;
+      reportUpdate(window, "retrying");
+      log("portable update will retry");
     } finally { busy = false; }
   }
+  let needsNetwork = true;
   async function checkNow() {
     if (checking || busy) return { status: "busy" };
     checking = true;
     try {
       const info = await latest(app.getVersion(), options);
+      needsNetwork = false;
       if (!info) return { status: "current", version: app.getVersion() };
       if (available?.version !== info.version) downloaded = null;
-      available = info; postponed = false;
+      available = info;
       void offer(); return { status: "available", version: info.version };
-    } catch { return { status: "offline" }; }
+    } catch { needsNetwork = true; return { status: "offline" }; }
     finally { checking = false; }
   }
   void checkNow();
-  const timers = [setInterval(checkNow, 4 * 60 * 60 * 1000), setInterval(offer, 20000)];
+  const timers = [setInterval(checkNow, 4 * 60 * 60 * 1000), setInterval(() => { if (needsNetwork) void checkNow(); else void offer(); }, 20000)];
   window.once("closed", () => timers.forEach(clearInterval));
   return { checkNow };
 }
-module.exports = { startPortableUpdater };
+module.exports = { startPortableUpdater, reportUpdate };

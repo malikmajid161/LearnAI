@@ -49,3 +49,8 @@
 @media(max-width:740px){.studio-learning-steps { padding-block-start:130px; }.studio-learning-steps li { min-inline-size:60px; padding:10px 8px; font-size:.85rem; }}
 
 #root .studio-sign-in .studio-sign-in-art .studio-role-summary { background:#f2f8fc; color:#24465d; opacity:1; border:1px solid #bbd0df; font-weight:550; }
+#root .studio-sign-in .access-find-school { display:block; width:100%; min-height:44px; margin:0 0 16px; border:1px solid #78b8bc; border-radius:10px; background:#e8f5f3; color:#205f66; font:inherit; font-weight:650; cursor:pointer; }
+.access-school-browser-link { padding:12px; border:1px solid var(--learn-rule); border-radius:10px; margin-top:12px; }
+.access-school-browser-link p { font-size:.84rem; line-height:1.65; }
+.access-school-browser-link a { display:flex; text-decoration:none; min-height:44px; align-items:center; justify-content:center; }
+html[data-theme="dark"] #root .studio-sign-in .access-find-school { background:#204249; color:#caeeea; border-color:#518e98; }

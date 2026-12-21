@@ -78,10 +78,10 @@ export function LearnWithLlms({ lang }: { lang: "en" | "ur" }) {
   );
   return (
     <section className="llm-guide" aria-labelledby="llm-guide-title">
-      <h2 id="llm-guide-title">🤖 {lang === "ur" ? "اے آئی چیٹ سے کوئی بھی موضوع سیکھیں" : "Learn any topic with an AI chat"}</h2>
-      <p>{lang === "ur" ? "پہلے اکاؤنٹ بنائیں، پھر 5 مراحل میں سیکھیں۔" : "Make an account first, then learn in 5 steps."}</p>
+      <h2 id="llm-guide-title">{lang === "ur" ? "اے آئی چیٹ سے کوئی بھی موضوع سیکھیں" : "Learn any topic with an AI chat"}</h2>
+      <p>{lang === "ur" ? "ٹول چنیں، نمونہ پرامپٹ آزمائیں اور جواب کو درسی مواد سے جانچیں۔" : "Choose a tool, try a sample prompt, and check the answer against class material."}</p>
 
-      <h3>{lang === "ur" ? "مرحلہ 1: اکاؤنٹ بنائیں" : "Step 1: Make an account"}</h3>
+      <h3>{lang === "ur" ? "چیٹ ٹول چنیں" : "Choose a chat tool"}</h3>
       {tools.map((tool) => (
         <details key={tool.id}>
           <summary><strong>{tool.name}</strong> <span>{t(tool.best)}</span></summary>

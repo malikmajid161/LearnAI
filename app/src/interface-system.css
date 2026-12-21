@@ -837,3 +837,27 @@ html[data-theme="dark"] #root .data-walkthrough-stage > p { color: #b8dafa; }
 html[data-theme="dark"] #root :is(.c2-inputs strong, .c2-metrics strong) { color: #b8dafa; }
 
 html[data-theme="dark"] #root .studio-sign-in-art .studio-role-summary { background:#213b52; color:#eef6fd; border-color:#4e6d86; }
+
+html[data-theme="dark"] #root .brand-wordmark {
+  filter: brightness(0) invert(1);
+}
+
+.desktop-update-status {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: 8px;
+  inset-inline-start: 50%;
+  translate: -50%;
+  width: min(25rem, 90vw);
+  display: grid;
+  gap: 5px;
+  padding: 8px 14px;
+  pointer-events: none;
+  border: 1px solid var(--learn-rule, #c8d9e8);
+  border-radius: 10px;
+  background: var(--learn-surface, #fff);
+  color: var(--learn-ink, #17334b);
+  box-shadow: 0 3px 14px #0002;
+}
+[dir="rtl"] .desktop-update-status { translate: 50%; }
+.desktop-update-status progress { width: 100%; }

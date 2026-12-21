@@ -55,3 +55,22 @@ html[data-theme=dark] .project-library,html[data-theme=dark] .groq-lab,html[data
 .result-chart h4 { margin:0 0 12px; }.result-chart svg { display:block; inline-size:100%; max-block-size:400px; overflow:visible; }.result-chart text { fill:currentColor; font-size:14px; font-family:inherit; }
 .result-explanation { margin-block:24px; line-height:1.8; }.result-legend { display:flex; flex-wrap:wrap; gap:12px 24px; list-style:none; padding:0; }.result-legend li { display:flex; align-items:center; gap:8px; }.result-legend span { inline-size:14px; block-size:14px; border-radius:50%; }
 .variance-bars>div { display:grid; grid-template-columns:minmax(100px,1fr) 2fr 70px; gap:12px; align-items:center; margin-block:12px; }.variance-bars meter { inline-size:100%; block-size:22px; }
+
+.dataset-stock-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 10px;
+}
+.dataset-stock-photos button {
+  display: block;
+  padding: 3px;
+  cursor: grab;
+}
+.dataset-stock-photos img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}

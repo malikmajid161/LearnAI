@@ -1,0 +1,31 @@
+.student-classes {
+  width: min(26rem, 88vw);
+  max-height: 85vh;
+  border: 0;
+  border-radius: 18px;
+  color: #162b45;
+  background: white;
+  padding: 1.5rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.student-classes::backdrop { background: #0b1d3680; }
+.student-classes header, .student-classes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.student-classes h2, .student-classes ul { margin: 0; padding: 0; }
+.student-classes li { padding-block: 1rem; border-bottom: 1px solid #dbe4ef; overflow-wrap: anywhere; }
+.student-classes li span { color: #226057; }
+.student-classes form, .student-classes label { display: grid; gap: .75rem; }
+.student-classes form { margin-top: 1.25rem; }
+.student-classes input, .student-classes button {
+  font: inherit;
+  padding: .65rem .9rem;
+  border-radius: .65rem;
+  border: 1px solid #bdcbdb;
+}
+.student-classes button { cursor: pointer; background: #f4f7fb; color: #163452; }
+.student-classes form button { color: white; background: #154fc3; }
+.student-classes [role=alert] { color: #a72933; }
