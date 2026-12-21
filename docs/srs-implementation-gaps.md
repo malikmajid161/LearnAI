@@ -16,7 +16,7 @@ Baseline: docs/requirements/LearnAI-SRDS.pdf, locked 26 November 2026. These are
 | FR-ACC-001..010 | Passwordless role/code preview is not teacher setup, password login, lockout, scoped class permissions, import/export or sync. | Khuzaima: no authentication compliance claim. |
 | FR-CHB-002..005 | Current curated matching lacks full follow-up/clarification and all-curriculum content. | Khuzaima: handoff; retain existing behaviour during cleanup. |
 | FR-DSB-001..007 | Dataset Builder is a scaffold, not complete functionality. | Khuzaima; Chapter 7 integration required. |
-| FR-TRN-001..008 | Training service currently provides health only; no packaged model-training workflow. | Majid: implement service against agreed Dataset Builder interface; Chapter 7 gate. |
+| FR-TRN-001..008 | Partial: Training page has an optional "Python service — scikit-learn" engine that fits prepared Dataset Builder samples through `services/training` (`/train-samples`); it needs that service running on the same computer and is not bundled in the installer. The built-in JavaScript trainer remains the default. | Majid: implement service against agreed Dataset Builder interface; Chapter 7 gate. |
 | FR-TLG-001..004 | Tools/GitHub guide is a scaffold. | Majid content and tools-guide work. |
 | FR-FPW-001..008 | Final project workspace is a scaffold. | Khuzaima; no new feature work authorized in cleanup. |
 | NFR performance/security/testability | Target-machine measurements, real identity separation, transactional records and exhaustive acceptance coverage are not established. | Verify by module; never label the prototype compliant. |
