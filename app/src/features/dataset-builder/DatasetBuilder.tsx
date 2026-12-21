@@ -1,3 +1,4 @@
+import CsvWorker from "./csv-worker.ts?worker&inline";
 import { ProjectLibrary } from "../training-lab/ProjectLibrary";
 import { GroqLab } from "../training-lab/GroqLab";
 import { DatasetFlow } from "./DatasetFlow";
@@ -118,15 +119,6 @@ export function DatasetBuilder() {
     void listDatasets()
       .then((list) => {
         setAll(list);
-        // First visit: open a ready-made practice set so nothing has to be imported (FR-DSB-002).
-        let seen = false;
-        try {
-          seen = localStorage.getItem("learnai.dataset.sampled") === "1";
-          if (!list.length && !seen) localStorage.setItem("learnai.dataset.sampled", "1");
-        } catch {
-          /* Without storage the sample is simply offered again. */
-        }
-        if (!list.length && !seen && mounted.current) void sample("shapes");
       })
       .catch(() => {
         setAll([]);
@@ -444,10 +436,7 @@ export function DatasetBuilder() {
           columns: string[];
           rows: string[][];
         }>((resolve, reject) => {
-          const worker = new Worker(
-            new URL("./csv-worker.ts", import.meta.url),
-            { type: "module" },
-          );
+          const worker = new CsvWorker();
           parser.current = worker;
           worker.onmessage = (event) => {
             worker.terminate();
@@ -937,7 +926,7 @@ export function DatasetBuilder() {
                 )}
               </p>
               {kind === "images" && (
-                <details className="dataset-samples" open>
+                <details className="dataset-samples">
                   <summary>
                     {t(
                       "Just exploring? Try generated practice pictures",

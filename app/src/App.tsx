@@ -39,6 +39,9 @@ import { chapterBlocker, watchChapterPasses } from "./features/access/chapter-ac
 import { ChapterLocked } from "./features/access/ChapterLocked";
 import { recordCourseAttempt } from "./features/access/course-progress";
 import { MyMarks } from "./features/marks/MyMarks";
+import { GuestQuizLocked } from "./features/access/GuestQuizLocked";
+import { PUBLIC_WEB, isPublicLearner } from "./features/access/public-web";
+import { readAccessSession } from "./features/access/preview-access";
 export function App() {
   const { language: interfaceLanguage } = useInterfaceLanguage();
   const [routeHash, setRouteHash] = useState(window.location.hash);
@@ -67,8 +70,13 @@ export function App() {
   };
   const lang = interfaceLanguage;
   const gatedChapter = Number(routeHash.match(/^#\/(?:chapter\/(\d+)(?:\/|$)|lesson\/(\d+)\.)/)?.slice(1).find(Boolean) ?? 0);
-  const blocker = gatedChapter ? chapterBlocker(gatedChapter) : null;
+  const isGuestBrowser = PUBLIC_WEB && isPublicLearner(readAccessSession());
+  // A guest cannot take the scored chapter tests, so the "pass the previous test" gate would
+  // hide every later chapter. Guests explore all lessons; only the scored tests stay locked.
+  const blocker = gatedChapter && !isGuestBrowser ? chapterBlocker(gatedChapter) : null;
   if (blocker !== null) return <ChapterLocked chapter={gatedChapter} blocker={blocker} />;
+  const guestQuizChapter = isGuestBrowser ? routeHash.match(/^#\/chapter\/(\d+)\/quiz$/)?.[1] : undefined;
+  if (guestQuizChapter) return <GuestQuizLocked chapter={Number(guestQuizChapter)} />;
   const extraActivityMatch = routeHash.match(/^#\/lesson\/([1-4]\.[0-3])\/activity\/([a-z0-9-]+)$/);
   if (extraActivityMatch) {
     const activity = practiceActivities.find(item => item.id === extraActivityMatch[2] && item.lesson === extraActivityMatch[1]);

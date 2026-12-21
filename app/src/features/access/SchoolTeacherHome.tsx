@@ -91,12 +91,18 @@ export function SchoolTeacherHome({
       (student) =>
         !student.approvalState || student.approvalState === "approved",
     ) ?? [];
+  const averageProgress = students.length
+    ? students.reduce((sum, student) => sum + Math.min(1, (student.summary?.lessons ?? 0) /
+      Math.max(1, student.summary?.lessonCount || lessonCount)), 0) / students.length
+    : 0;
   const requests =
     group?.students.filter(
       (student) =>
         student.approvalState === "pending" ||
         student.approvalState === "rejected",
     ) ?? [];
+
+  const pendingRequests = requests.filter(student => student.approvalState === "pending").length;
 
   // Login slips exist only on this screen, so warn before a refresh or close loses them.
   const unsavedSlips = slips.length > 0;
@@ -272,6 +278,18 @@ export function SchoolTeacherHome({
         <div className="teacher-workspace-brand">
           <BrandLogo />
         </div>
+        <div className="teacher-workspace-profile">
+          <span className="teacher-workspace-avatar" aria-hidden="true">
+            {Array.from(session.name)[0]}
+          </span>
+          <div>
+            <strong>{session.name}</strong>
+            <small>{t("Teacher", "استاد")}</small>
+          </div>
+          <button type="button" onClick={signOut}>
+            {t("Sign out", "سائن آؤٹ")}
+          </button>
+        </div>
         <nav aria-label={t("My classes", "میری کلاسیں")}>
           <button type="button" onClick={() => { setProgressView(false); setShowClassForm(true); }}>
             ＋ {t("Create class", "کلاس بنائیں")}
@@ -293,19 +311,12 @@ export function SchoolTeacherHome({
               )}
             </button>
           ))}
+          {window.learnaiDesktop?.openStudent && session.remote?.server === "http://127.0.0.1:8100" &&
+            <button type="button" onClick={() => void window.learnaiDesktop!.openStudent!().catch(() =>
+              setMessage(t("Could not open the student browser. Check the school server.", "طالب علم کا براؤزر نہیں کھل سکا۔ سرور چیک کریں۔")))}>
+              {t("Open student in browser", "براؤزر میں طالب علم کا صفحہ کھولیں")}
+            </button>}
         </nav>
-        <div className="teacher-workspace-profile">
-          <span className="teacher-workspace-avatar" aria-hidden="true">
-            {Array.from(session.name)[0]}
-          </span>
-          <div>
-            <strong>{session.name}</strong>
-            <small>{t("Teacher", "استاد")}</small>
-          </div>
-          <button type="button" onClick={signOut}>
-            {t("Sign out", "سائن آؤٹ")}
-          </button>
-        </div>
       </aside>
       <div className="teacher-workspace-content">
         <header className="teacher-workspace-top">
@@ -320,7 +331,7 @@ export function SchoolTeacherHome({
           </span>
           <div>
             <InterfaceLanguageSwitch />
-            <button type="button" aria-pressed={progressView} onClick={() => { setProgressView(value => !value); window.scrollTo({ top: 0, behavior: "instant" }); }}>{progressView ? t("Classroom setup", "کلاس کی ترتیب") : t("Students & progress", "طلبہ اور پیش رفت")}</button>
+
             <button type="button" onClick={() => setSettingsOpen(true)}>{t("Settings", "ترتیبات")}</button>
             <button type="button" onClick={onCourse}>
               {t("Open course", "کورس کھولیں")}
@@ -329,8 +340,15 @@ export function SchoolTeacherHome({
         </header>
         <main>
           {settingsOpen && <TeacherSettings session={session} onClose={() => setSettingsOpen(false)} onSaved={onSessionChange}/>}
-          <SchoolHostStatus />
-          <GroqSetup />
+          {settingsOpen && <><SchoolHostStatus /><GroqSetup /></>}
+          {group && !showClassForm && (
+            <nav className="teacher-class-sections" aria-label={t("Class sections", "کلاس کے حصے")}>
+              <button type="button" aria-pressed={!progressView} onClick={() => setProgressView(false)}>{t("Class setup", "کلاس کی ترتیب")}
+                {pendingRequests > 0 && <span className="teacher-request-count"> {t(`${pendingRequests} pending`, `${pendingRequests} منتظر`)}</span>}
+              </button>
+              <button type="button" aria-pressed={progressView} onClick={() => setProgressView(true)}>{t("Students & progress", "طلبہ اور پیش رفت")}</button>
+            </nav>
+          )}
           {!progressView && (!group || showClassForm) && (
             <form
               noValidate
@@ -373,8 +391,9 @@ export function SchoolTeacherHome({
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                   >
-                    <option value="9">{t("Class 9", "کلاس ۹")}</option>
-                    <option value="10">{t("Class 10", "کلاس ۱۰")}</option>
+                    {Array.from({ length: 10 }, (_, index) => index + 1).map(value =>
+                      <option key={value} value={value}>{t(`Class ${value}`, `کلاس ${value}`)}</option>,
+                    )}
                     <option value="other">{t("Other", "دوسری")}</option>
                   </select>
                 </label>
@@ -458,69 +477,14 @@ export function SchoolTeacherHome({
           )}
           {progressView && group && <dl className="teacher-workspace-metrics">
             <div><dt>{t("Students", "طلبہ")}</dt><dd>{students.length}</dd></div>
-            <div><dt>{t("Average lesson progress", "اسباق کی اوسط پیش رفت")}</dt><dd>{students.length ? percent.format(students.reduce((sum, student) => sum + Math.min(1, (student.summary?.lessons || 0) / Math.max(1, student.summary?.lessonCount || lessonCount)), 0) / students.length) : "—"}</dd></div>
+            <div>
+              <dt>{t("Average lesson progress", "اسباق کی اوسط پیش رفت")}</dt>
+              <dd>{students.length ? percent.format(averageProgress) : "—"}</dd>
+              {students.length > 0 && <progress value={averageProgress} max={1}
+                aria-label={t("Average lesson progress", "اسباق کی اوسط پیش رفت")} />}
+            </div>
             <div><dt>{t("Assessed students", "جانچ دینے والے طلبہ")}</dt><dd>{students.filter(student => student.summary?.quiz !== null && student.summary?.quiz !== undefined).length}</dd></div>
           </dl>}
-          {!progressView && !showClassForm && group && (
-            <section
-              className="teacher-workspace-roster teacher-join-requests"
-              aria-labelledby="join-requests-title"
-            >
-              <h2 id="join-requests-title">
-                {t("Class join requests", "کلاس میں شمولیت کی درخواستیں")} (
-                {requests.length})
-              </h2>
-              <p>
-                {t(
-                  "Check who is joining. Accept to open their class.",
-                  "شامل ہونے والے طلبہ دیکھیں۔ کلاس کھولنے کے لیے قبول کریں۔",
-                )}
-              </p>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void refresh()}
-              >
-                {t("Refresh requests", "درخواستیں تازہ کریں")}
-              </button>
-              {requests.map((student) => (
-                <div className="teacher-join-request" key={student.id}>
-                  <strong>
-                    {student.name}{" "}
-                    {student.approvalState === "rejected"
-                      ? t("· Declined", "· مسترد شدہ")
-                      : t("· Waiting", "· منتظر")}
-                  </strong>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      void act(() =>
-                        teacherApi
-                          .approve(session, student.id, true)
-                          .then(() => {}),
-                      )
-                    }
-                  >
-                    {t("Accept", "قبول کریں")}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy || student.approvalState === "rejected"}
-                    onClick={() =>
-                      void act(() =>
-                        teacherApi
-                          .approve(session, student.id, false)
-                          .then(() => {}),
-                      )
-                    }
-                  >
-                    {t("Decline", "مسترد کریں")}
-                  </button>
-                </div>
-              ))}
-            </section>
-          )}
           {!progressView && !showClassForm && group && (
             <section
               className="teacher-workspace-roster"
@@ -586,6 +550,67 @@ export function SchoolTeacherHome({
               </div>
             </section>
           )}
+          {!progressView && !showClassForm && group && (
+            <section
+              className="teacher-workspace-roster teacher-join-requests"
+              aria-labelledby="join-requests-title"
+              data-has-pending={pendingRequests > 0}
+            >
+              <h2 id="join-requests-title">
+                {t("Class join requests", "کلاس میں شمولیت کی درخواستیں")} (
+                {requests.length})
+              </h2>
+              <p role="status">
+                {pendingRequests
+                  ? t(`${pendingRequests} waiting for your approval.`, `${pendingRequests} درخواستیں منظوری کی منتظر ہیں۔`)
+                  : t("No requests waiting for approval.", "کوئی درخواست منظوری کی منتظر نہیں۔")}
+              </p>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void refresh()}
+              >
+                {t("Refresh requests", "درخواستیں تازہ کریں")}
+              </button>
+              {requests.map((student) => (
+                <div className="teacher-join-request" key={student.id} data-pending={student.approvalState === "pending"}>
+                  <strong>
+                    {student.name} {student.studentId && student.studentId !== student.name && <small>({student.studentId})</small>}{" "}
+                    {student.approvalState === "rejected"
+                      ? t("· Declined", "· مسترد شدہ")
+                      : t("· Waiting", "· منتظر")}
+                  </strong>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      void act(() =>
+                        teacherApi
+                          .approve(session, student.id, true)
+                          .then(() => {}),
+                      )
+                    }
+                  >
+                    {t("Accept", "قبول کریں")}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy || student.approvalState === "rejected"}
+                    onClick={() =>
+                      void act(() =>
+                        teacherApi
+                          .approve(session, student.id, false)
+                          .then(() => {}),
+                      )
+                    }
+                  >
+                    {t("Decline", "مسترد کریں")}
+                  </button>
+                </div>
+              ))}
+            </section>
+          )}
+
           {slips.length > 0 && (
             <section
               className="teacher-workspace-roster"
@@ -782,6 +807,7 @@ export function SchoolTeacherHome({
                   onClose={() => setOpenId(null)}
                   actions={
                     <>
+                      {!st.linked && <>
                       <button type="button" disabled={busy} onClick={() => reset(st.id, st.name)}>{t("Reset PIN / password", "PIN / پاس ورڈ ری سیٹ کریں")}</button>
                       <button
                         type="button"
@@ -796,6 +822,7 @@ export function SchoolTeacherHome({
                           "اس طالب علم کے نتائج صاف کریں",
                         )}
                       </button>
+                      </>}
                       <button
                         type="button"
                         className="teacher-danger-outline"
@@ -840,7 +867,9 @@ export function SchoolTeacherHome({
               }
               body={
                 ask.kind === "remove"
-                  ? t(
+                  ? group?.students.find(s => s.id === ask.id)?.linked
+                    ? t("Only this class membership will be removed. The account and progress will remain.", "صرف اس کلاس کی رکنیت ختم ہو گی۔ اکاؤنٹ اور پیش رفت محفوظ رہیں گے۔")
+                    : t(
                       `${ask.name} and all their results are deleted from the school server. Their login stops working. This cannot be undone.`,
                       `${ask.name} اور اس کے تمام نتائج سرور سے مٹ جائیں گے اور لاگ اِن بند ہو جائے گا۔ یہ واپس نہیں ہو سکتا۔`,
                     )
