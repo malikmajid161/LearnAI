@@ -1,0 +1,48 @@
+.chapter-one-activity-content > footer {
+  margin-block: 16px;
+}
+
+.chapter-one-activity-player {
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.chapter-one-activity-player :is(h2, p) {
+  margin: 0;
+}
+
+#root .activity-course-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px clamp(12px, 3vw, 32px);
+  background: #fff;
+  color: #193c53;
+  border-bottom: 1px solid #cbdced;
+}
+.activity-course-header nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.activity-course-header nav a {
+  color: #24598a;
+}
+#root .l12-matched > .chapter-one-activity-content {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: 16px clamp(12px, 3vw, 32px) 22px;
+}
+#root .chapter-one-activity-player {
+  border: 1px solid #cbdced;
+  border-radius: 14px;
+  background: #fff;
+  color: #193c53;
+}

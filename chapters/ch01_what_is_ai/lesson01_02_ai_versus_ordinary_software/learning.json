@@ -1,0 +1,62 @@
+[
+  {
+    "title": "One junction, two approaches",
+    "headline": "Why is one road still waiting?",
+    "explanation": "Compare the same arrivals under a fixed timer and a camera-informed controller."
+  },
+  {
+    "title": "The ordinary program",
+    "headline": "A clear rule gives a predictable answer.",
+    "explanation": "The fixed controller alternates roads every 12 simulated seconds."
+  },
+  {
+    "title": "Demand changes",
+    "headline": "The same schedule meets a different road.",
+    "explanation": "A fixed instruction continues even when arrivals become uneven."
+  },
+  {
+    "title": "What AI adds",
+    "headline": "A model estimates something from evidence.",
+    "explanation": "AI can recognise patterns, make predictions, process language or generate content."
+  },
+  {
+    "title": "Labelled examples",
+    "headline": "Examples give the model its reference points.",
+    "explanation": "The teaching set contains camera thumbnails labelled quiet or busy."
+  },
+  {
+    "title": "Training and prediction",
+    "headline": "Training builds a model. Prediction uses it.",
+    "explanation": "Compare a fresh camera measurement with the learned class averages."
+  },
+  {
+    "title": "The connected controller",
+    "headline": "A prediction becomes one input to a rule.",
+    "explanation": "The controller uses the estimated demand while preserving an alternating signal cycle."
+  },
+  {
+    "title": "Incorrect labels",
+    "headline": "Bad evidence can produce a bad prediction.",
+    "explanation": "The guided scene deliberately swaps the training labels and retrains."
+  },
+  {
+    "title": "Check the limits",
+    "headline": "A tiny model cannot see the whole situation.",
+    "explanation": "Vehicle-colour coverage is useful here, but insufficient for real traffic safety."
+  },
+  {
+    "title": "Compare the evidence",
+    "headline": "Measure the outcome before judging the method.",
+    "explanation": "Arrivals, waiting cars and cleared cars are calculated from the simulation."
+  },
+  {
+    "title": "Beyond traffic",
+    "headline": "The same distinction appears in other software.",
+    "explanation": "Inspect the input, the decision method and the output."
+  },
+  {
+    "title": "Make your explanation",
+    "headline": "Trace the decision from input to output.",
+    "explanation": "Apply the distinction in the scenario assessment."
+  }
+]

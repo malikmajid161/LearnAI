@@ -1,0 +1,1610 @@
+[
+  {
+    "id": "2.1-q1",
+    "lesson": "2.1",
+    "difficulty": "easy",
+    "concept": "data-types",
+    "kind": "choice",
+    "stem": {
+      "en": "The desk must replay the sound of an announcement. Which source preserves it?",
+      "ur": "اعلان کی اصل آواز دوبارہ سننے کے لیے کیا چاہیے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Audio recording",
+          "ur": "آواز کی ریکارڈنگ"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Visitor total",
+          "ur": "افراد کا کل"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Written title",
+          "ur": "لکھا ہوا عنوان"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "Audio preserves the sound signal over time; a title does not preserve how it sounded.",
+      "ur": "آواز کی ریکارڈنگ میں وقت کے ساتھ صوتی تبدیلی محفوظ ہوتی ہے۔"
+    }
+  },
+  {
+    "id": "2.1-q2",
+    "lesson": "2.1",
+    "difficulty": "easy",
+    "concept": "data-types",
+    "kind": "choice",
+    "stem": {
+      "en": "Which input contains the poster colours?",
+      "ur": "پوسٹر کے رنگ کس معلومات میں ملیں گے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Attendance count",
+          "ur": "حاضری کی گنتی"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Image pixels",
+          "ur": "تصویر کے پکسلز"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "File name alone",
+          "ur": "صرف فائل کا نام"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Pixels hold colour measurements. The file name alone does not provide those measurements.",
+      "ur": "پکسلز رنگ کی پیمائش رکھتے ہیں۔ صرف نام سے رنگ نہیں ملتے۔"
+    }
+  },
+  {
+    "id": "2.1-q3",
+    "lesson": "2.1",
+    "difficulty": "easy",
+    "concept": "data-types",
+    "kind": "sort",
+    "stem": {
+      "en": "Match each event input to its represented information.",
+      "ur": "تقریب کی ہر معلومات کو درست قسم سے ملائیں۔"
+    },
+    "items": [
+      {
+        "en": "Invitation sentence",
+        "ur": "دعوت کا جملہ"
+      },
+      {
+        "en": "Poster picture",
+        "ur": "پوسٹر کی تصویر"
+      },
+      {
+        "en": "Spoken announcement",
+        "ur": "بولا ہوا اعلان"
+      }
+    ],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Text",
+          "ur": "متن"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Image",
+          "ur": "تصویر"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Audio",
+          "ur": "آواز"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2"
+    ],
+    "explanation": {
+      "en": "Match what is represented, not whether the file is stored on a computer.",
+      "ur": "محفوظ معلومات کی نوعیت دیکھیں۔"
+    }
+  },
+  {
+    "id": "2.1-q4",
+    "lesson": "2.1",
+    "difficulty": "easy",
+    "concept": "units",
+    "kind": "choice",
+    "stem": {
+      "en": "Two cells both contain 30. What must you check before adding them?",
+      "ur": "دو خانوں میں ۳۰ ہے۔ جمع کرنے سے پہلے کیا دیکھیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Font size",
+          "ur": "حروف کا سائز"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Column meaning and units",
+          "ur": "کالم کا مطلب اور اکائی"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "File colour",
+          "ur": "فائل کا رنگ"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Thirty visitors and thirty degrees cannot be meaningfully added as one visitor total.",
+      "ur": "افراد اور درجہ حرارت کو ایک حاضری نہیں بنا سکتے۔"
+    }
+  },
+  {
+    "id": "2.1-q5",
+    "lesson": "2.1",
+    "difficulty": "medium",
+    "concept": "representation",
+    "kind": "choice",
+    "stem": {
+      "en": "A 12 by 8 image has how many pixels?",
+      "ur": "۱۲ ضرب ۸ کی تصویر میں کتنے پکسلز ہیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "20",
+          "ur": "۲۰"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "96",
+          "ur": "۹۶"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "128",
+          "ur": "۱۲۸"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Multiply width by height: 12 × 8 = 96 pixels.",
+      "ur": "چوڑائی کو اونچائی سے ضرب دیں: ۹۶ پکسلز۔"
+    }
+  },
+  {
+    "id": "2.1-q6",
+    "lesson": "2.1",
+    "difficulty": "medium",
+    "concept": "representation",
+    "kind": "choice",
+    "stem": {
+      "en": "A three-second recording stores 8,000 samples per second. How many samples?",
+      "ur": "تین سیکنڈ، ہر سیکنڈ ۸۰۰۰ نمونے۔ کل کتنے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "24,000",
+          "ur": "۲۴۰۰۰"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "8,003",
+          "ur": "۸۰۰۳"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "2,667",
+          "ur": "۲۶۶۷"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "3 × 8,000 = 24,000 stored measurements. This is not a word count.",
+      "ur": "۳ ضرب ۸۰۰۰ برابر ۲۴۰۰۰ پیمائشیں، الفاظ نہیں۔"
+    }
+  },
+  {
+    "id": "2.1-q7",
+    "lesson": "2.1",
+    "difficulty": "medium",
+    "concept": "meaning",
+    "kind": "choice",
+    "stem": {
+      "en": "Two messages have 25 characters each. What follows?",
+      "ur": "دو پیغامات میں ۲۵ حروف ہیں۔ کیا نتیجہ نکلتا ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Their meaning is identical",
+          "ur": "مطلب ایک ہے"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Only their character counts match",
+          "ur": "صرف حروف کی گنتی برابر ہے"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "They use the same words",
+          "ur": "الفاظ ایک ہیں"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Equal length does not imply equal words or meaning.",
+      "ur": "برابر لمبائی کا مطلب برابر پیغام نہیں۔"
+    }
+  },
+  {
+    "id": "2.1-q8",
+    "lesson": "2.1",
+    "difficulty": "medium",
+    "concept": "task-evidence",
+    "kind": "order",
+    "stem": {
+      "en": "Arrange a sensible evidence-selection process.",
+      "ur": "معلومات چننے کی درست ترتیب بنائیں۔"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Define the question",
+          "ur": "سوال طے کریں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Inspect available sources",
+          "ur": "ذرائع دیکھیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Choose relevant information",
+          "ur": "متعلقہ معلومات چنیں"
+        }
+      },
+      {
+        "id": "3",
+        "text": {
+          "en": "Check meaning and units",
+          "ur": "مطلب اور اکائی جانچیں"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explanation": {
+      "en": "Start from the task, then choose evidence that can answer it.",
+      "ur": "پہلے کام سمجھیں پھر مناسب معلومات چنیں۔"
+    }
+  },
+  {
+    "id": "2.1-q9",
+    "lesson": "2.1",
+    "difficulty": "hard",
+    "concept": "task-evidence",
+    "kind": "choice",
+    "stem": {
+      "en": "The task is total attendance. Which is the strongest starting point?",
+      "ur": "کل حاضری چاہیے۔ بہترین آغاز کیا ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "A large poster photo",
+          "ur": "بڑی پوسٹر تصویر"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Session counts with collection times",
+          "ur": "نشستوں کی گنتی اور وقت"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "A louder announcement",
+          "ur": "اونچی آواز کا اعلان"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Relevant counts answer an attendance question; impressive media size does not.",
+      "ur": "متعلقہ گنتی حاضری بتاتی ہے، فائل کا بڑا ہونا نہیں۔"
+    }
+  },
+  {
+    "id": "2.1-q10",
+    "lesson": "2.1",
+    "difficulty": "hard",
+    "concept": "meaning",
+    "kind": "choice",
+    "stem": {
+      "en": "Should you average student identification numbers to estimate attendance?",
+      "ur": "کیا شناختی نمبروں کی اوسط حاضری بتائے گی؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Yes, they are numbers",
+          "ur": "ہاں، عدد ہیں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "No, they identify people rather than measure attendance",
+          "ur": "نہیں، وہ شناخت ہیں، حاضری کی پیمائش نہیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Only if sorted",
+          "ur": "صرف ترتیب دینے پر"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Numeric-looking codes can be identifiers. Count recorded attendance, not the average ID.",
+      "ur": "شناختی عدد کا مطلب پیمائش نہیں۔"
+    }
+  },
+  {
+    "id": "2.1-q11",
+    "lesson": "2.1",
+    "difficulty": "hard",
+    "concept": "task-evidence",
+    "kind": "sort",
+    "stem": {
+      "en": "Choose evidence for each task at the event desk.",
+      "ur": "ہر کام کے لیے مناسب معلومات چنیں۔"
+    },
+    "items": [
+      {
+        "en": "Count visitors",
+        "ur": "افراد گنیں"
+      },
+      {
+        "en": "Inspect visual layout",
+        "ur": "پوسٹر کی ترتیب دیکھیں"
+      },
+      {
+        "en": "Hear the speaker tone",
+        "ur": "بولنے کا لہجہ سنیں"
+      }
+    ],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Attendance table",
+          "ur": "حاضری کی جدول"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Poster image",
+          "ur": "پوسٹر کی تصویر"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Audio recording",
+          "ur": "آواز کی ریکارڈنگ"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2"
+    ],
+    "explanation": {
+      "en": "Tasks need the information their source actually preserves.",
+      "ur": "کام کے لیے وہ ذریعہ چنیں جو مطلوبہ معلومات رکھتا ہے۔"
+    }
+  },
+  {
+    "id": "2.1-q12",
+    "lesson": "2.1",
+    "difficulty": "hard",
+    "concept": "representation",
+    "kind": "choice",
+    "stem": {
+      "en": "A blurred poster is saved at higher resolution. What can you safely conclude?",
+      "ur": "دھندلا پوسٹر زیادہ ریزولوشن میں محفوظ ہوا۔ کیا یقینی ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "The original missing detail is recovered",
+          "ur": "اصل تفصیل واپس آ گئی"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "There are more pixel positions; useful detail is not guaranteed",
+          "ur": "پکسلز زیادہ ہیں، مفید تفصیل کی ضمانت نہیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "It is now a trained model",
+          "ur": "یہ تربیت یافتہ ماڈل ہے"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Increasing stored dimensions is not proof of more original evidence.",
+      "ur": "زیادہ سائز اصل معلومات کی واپسی کا ثبوت نہیں۔"
+    }
+  },
+  {
+    "id": "2.2-q1",
+    "lesson": "2.2",
+    "difficulty": "easy",
+    "concept": "example",
+    "kind": "choice",
+    "stem": {
+      "en": "In the recycling table, one row describes what?",
+      "ur": "ری سائیکلنگ کی جدول میں ایک قطار کیا ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "One container example",
+          "ur": "ایک چیز کی مثال"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "The whole model",
+          "ur": "پورا ماڈل"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "A chapter score",
+          "ur": "باب کا اسکور"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "The row groups the features and target for one item.",
+      "ur": "ایک قطار ایک چیز کی خصوصیات اور جواب رکھتی ہے۔"
+    }
+  },
+  {
+    "id": "2.2-q2",
+    "lesson": "2.2",
+    "difficulty": "easy",
+    "concept": "feature",
+    "kind": "choice",
+    "stem": {
+      "en": "Height and width are used to compare containers. What are they?",
+      "ur": "اونچائی اور چوڑائی سے چیزیں ملاتے ہیں۔ یہ کیا ہیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Labels",
+          "ur": "لیبل"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Features",
+          "ur": "خصوصیات"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Predictions already made",
+          "ur": "پہلے سے دیے جواب"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Features are supplied descriptions used as model inputs.",
+      "ur": "خصوصیات ماڈل کو دی گئی معلومات ہیں۔"
+    }
+  },
+  {
+    "id": "2.2-q3",
+    "lesson": "2.2",
+    "difficulty": "easy",
+    "concept": "label",
+    "kind": "choice",
+    "stem": {
+      "en": "The desired answer is bottle or can. What is that answer called in teaching data?",
+      "ur": "سکھانے میں بوتل یا کین کا درست جواب کیا کہلاتا ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Label",
+          "ur": "لیبل"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "File size",
+          "ur": "فائل کا سائز"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Width",
+          "ur": "چوڑائی"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "The label is the target answer for this particular task.",
+      "ur": "لیبل اس کام کا مطلوبہ جواب ہے۔"
+    }
+  },
+  {
+    "id": "2.2-q4",
+    "lesson": "2.2",
+    "difficulty": "easy",
+    "concept": "roles",
+    "kind": "sort",
+    "stem": {
+      "en": "Match the table fields to their roles.",
+      "ur": "جدول کے خانوں کو کام سے ملائیں۔"
+    },
+    "items": [
+      {
+        "en": "Example code b1",
+        "ur": "مثال کا کوڈ b1"
+      },
+      {
+        "en": "Measured height",
+        "ur": "ناپی ہوئی اونچائی"
+      },
+      {
+        "en": "Bottle",
+        "ur": "بوتل"
+      }
+    ],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Identifier",
+          "ur": "شناخت"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Feature",
+          "ur": "خصوصیت"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Label",
+          "ur": "لیبل"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2"
+    ],
+    "explanation": {
+      "en": "Identifiers refer to rows, features describe items and labels name targets.",
+      "ur": "شناخت قطار کا نام، خصوصیت تفصیل اور لیبل جواب ہے۔"
+    }
+  },
+  {
+    "id": "2.2-q5",
+    "lesson": "2.2",
+    "difficulty": "medium",
+    "concept": "label",
+    "kind": "choice",
+    "stem": {
+      "en": "The nearest example is named can by mistake. What can the model do?",
+      "ur": "قریب مثال کو غلطی سے کین کہا گیا۔ کیا ہو سکتا ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Use that wrong label",
+          "ur": "غلط لیبل جواب بنا دے"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Discover the true label automatically",
+          "ur": "خود اصل لیبل جان لے"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Ignore every label",
+          "ur": "تمام لیبل نظرانداز کرے"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "This nearest-example model returns a supplied label; it has no independent source of truth.",
+      "ur": "یہ ماڈل دیے ہوئے جواب پر انحصار کرتا ہے۔"
+    }
+  },
+  {
+    "id": "2.2-q6",
+    "lesson": "2.2",
+    "difficulty": "medium",
+    "concept": "distance",
+    "kind": "choice",
+    "stem": {
+      "en": "Test point (3,7) is compared with A (2,8) and B (8,3). Which is nearer?",
+      "ur": "نقطہ (۳،۷)، مثال A (۲،۸) اور B (۸،۳) میں کون قریب ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "A",
+          "ur": "A"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "B",
+          "ur": "B"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Both equally",
+          "ur": "دونوں برابر"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "A differs by one on each axis. B differs by five and four. A is nearer.",
+      "ur": "A دونوں پیمائشوں میں ایک سے مختلف ہے، اس لیے قریب ہے۔"
+    }
+  },
+  {
+    "id": "2.2-q7",
+    "lesson": "2.2",
+    "difficulty": "medium",
+    "concept": "dataset",
+    "kind": "order",
+    "stem": {
+      "en": "Arrange the dataset workflow.",
+      "ur": "ڈیٹا سیٹ بنانے کی ترتیب بنائیں۔"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Define the task",
+          "ur": "کام طے کریں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Collect relevant examples",
+          "ur": "متعلقہ مثالیں لیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Measure features and verify labels",
+          "ur": "خصوصیات ناپیں اور لیبل جانچیں"
+        }
+      },
+      {
+        "id": "3",
+        "text": {
+          "en": "Check on separate examples",
+          "ur": "الگ مثالوں پر جانچیں"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explanation": {
+      "en": "Checking uses new examples rather than claiming the training rows prove reliability.",
+      "ur": "جانچ نئی مثالوں سے ہونی چاہیے۔"
+    }
+  },
+  {
+    "id": "2.2-q8",
+    "lesson": "2.2",
+    "difficulty": "medium",
+    "concept": "coverage",
+    "kind": "choice",
+    "stem": {
+      "en": "Twenty exact copies of one bottle are added. What new shape coverage is added?",
+      "ur": "ایک بوتل کی بیس نقلیں شامل ہوئیں۔ کتنی نئی شکلیں ملیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Twenty new shapes",
+          "ur": "بیس نئی شکلیں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "No new shape",
+          "ur": "کوئی نئی شکل نہیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Every possible bottle",
+          "ur": "ہر ممکن بوتل"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Copies increase the row count but not the variety of shapes.",
+      "ur": "نقل گنتی بڑھاتی ہے، مختلف شکلیں نہیں۔"
+    }
+  },
+  {
+    "id": "2.2-q9",
+    "lesson": "2.2",
+    "difficulty": "hard",
+    "concept": "test",
+    "kind": "choice",
+    "stem": {
+      "en": "Three of four new containers are correctly classified. What is the test accuracy?",
+      "ur": "چار نئی چیزوں میں تین درست پہچانیں۔ کارکردگی کتنی؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "25%",
+          "ur": "۲۵ فیصد"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "75%",
+          "ur": "۷۵ فیصد"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "100%",
+          "ur": "۱۰۰ فیصد"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "3 divided by 4 equals 0.75. This describes that test set.",
+      "ur": "تین تقسیم چار برابر ۷۵ فیصد۔"
+    }
+  },
+  {
+    "id": "2.2-q10",
+    "lesson": "2.2",
+    "difficulty": "hard",
+    "concept": "label",
+    "kind": "choice",
+    "stem": {
+      "en": "The task changes from object type to recyclable status. Must the old labels remain?",
+      "ur": "کام قسم سے بدل کر قابل ری سائیکل ہونے کا ہو گیا۔ پرانے لیبل کافی ہیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Always",
+          "ur": "ہمیشہ"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "No, labels must match the new target",
+          "ur": "نہیں، لیبل نئے مطلوبہ جواب سے ملیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Labels are never needed",
+          "ur": "کبھی لیبل نہیں چاہیے"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "A label depends on the question. Bottle/can and recyclable/not are different targets.",
+      "ur": "مطلوبہ جواب بدلنے سے لیبل کا مطلب بھی بدلتا ہے۔"
+    }
+  },
+  {
+    "id": "2.2-q11",
+    "lesson": "2.2",
+    "difficulty": "hard",
+    "concept": "test",
+    "kind": "sort",
+    "stem": {
+      "en": "Assign the correct purpose to each set.",
+      "ur": "ہر مجموعے کا مقصد چنیں۔"
+    },
+    "items": [
+      {
+        "en": "Labelled examples used by the model",
+        "ur": "ماڈل کو سکھائی مثالیں"
+      },
+      {
+        "en": "New items held for checking",
+        "ur": "جانچ کے لیے نئی چیزیں"
+      }
+    ],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Teaching evidence",
+          "ur": "سکھانے کی معلومات"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Held-out checks",
+          "ur": "الگ جانچ"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1"
+    ],
+    "explanation": {
+      "en": "Keep checking examples separate to assess behaviour on new evidence.",
+      "ur": "نئی معلومات پر جانچ کے لیے جانچ کی مثالیں الگ رکھیں۔"
+    }
+  },
+  {
+    "id": "2.2-q12",
+    "lesson": "2.2",
+    "difficulty": "hard",
+    "concept": "limits",
+    "kind": "choice",
+    "stem": {
+      "en": "The drawing classifier gets both tests correct. What is justified?",
+      "ur": "تصویری پیمائش کے ماڈل نے دونوں جانچیں درست کیں۔ کیا کہیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "It understands all recycling",
+          "ur": "ہر ری سائیکلنگ سمجھتا ہے"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "It succeeded on these supplied tests",
+          "ur": "دی گئی جانچوں پر درست تھا"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "It works on every photograph",
+          "ur": "ہر تصویر پر درست ہوگا"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "A small measured result supports a limited claim about those tests.",
+      "ur": "چھوٹی جانچ صرف انہی مثالوں کا ثبوت ہے۔"
+    }
+  },
+  {
+    "id": "2.3-q1",
+    "lesson": "2.3",
+    "difficulty": "easy",
+    "concept": "missing",
+    "kind": "choice",
+    "stem": {
+      "en": "A measurement cell is blank. What does it mean?",
+      "ur": "پیمائش کا خانہ خالی ہے۔ کیا مطلب ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "It was not recorded",
+          "ur": "پیمائش درج نہیں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "It is definitely zero",
+          "ur": "یقیناً صفر ہے"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "The leaf is damaged",
+          "ur": "پتا خراب ہے"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "Missing information is not evidence of a zero or a condition.",
+      "ur": "گم معلومات صفر یا حالت کا ثبوت نہیں۔"
+    }
+  },
+  {
+    "id": "2.3-q2",
+    "lesson": "2.3",
+    "difficulty": "easy",
+    "concept": "duplicates",
+    "kind": "choice",
+    "stem": {
+      "en": "The same record is copied with the same ID and values. What is it?",
+      "ur": "ایک ہی شناخت اور اقدار کی نقل کیا ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "A new independent leaf",
+          "ur": "نیا الگ پتا"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "An exact duplicate",
+          "ur": "عین نقل"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "A new test condition",
+          "ur": "نئی حالت"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "An exact repeated record adds no independent observation.",
+      "ur": "عین نقل الگ مشاہدہ نہیں۔"
+    }
+  },
+  {
+    "id": "2.3-q3",
+    "lesson": "2.3",
+    "difficulty": "easy",
+    "concept": "wrong-label",
+    "kind": "choice",
+    "stem": {
+      "en": "A healthy leaf has a damaged label. What needs checking?",
+      "ur": "صحت مند پتے پر خراب کا لیبل ہے۔ کیا دیکھیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Label against the trusted source",
+          "ur": "اصل معلومات سے لیبل"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Screen brightness",
+          "ur": "اسکرین کی روشنی"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Computer fan",
+          "ur": "کمپیوٹر کا پنکھا"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "Verify the target against evidence, not the display settings.",
+      "ur": "جواب کی اصل معلومات سے تصدیق کریں۔"
+    }
+  },
+  {
+    "id": "2.3-q4",
+    "lesson": "2.3",
+    "difficulty": "easy",
+    "concept": "quality",
+    "kind": "sort",
+    "stem": {
+      "en": "Match each fault to its first appropriate action.",
+      "ur": "ہر خرابی کو مناسب پہلے قدم سے ملائیں۔"
+    },
+    "items": [
+      {
+        "en": "Blank measurement",
+        "ur": "خالی پیمائش"
+      },
+      {
+        "en": "Copied record",
+        "ur": "نقل شدہ قطار"
+      },
+      {
+        "en": "Incorrect answer label",
+        "ur": "غلط جواب کا لیبل"
+      }
+    ],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Remeasure or document missing data",
+          "ur": "دوبارہ ناپیں یا کمی درج کریں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Check duplicate identity",
+          "ur": "نقل کی شناخت جانچیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Verify against source",
+          "ur": "اصل معلومات سے تصدیق کریں"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2"
+    ],
+    "explanation": {
+      "en": "Different quality faults need different repairs.",
+      "ur": "الگ خرابیوں کے الگ حل ہیں۔"
+    }
+  },
+  {
+    "id": "2.3-q5",
+    "lesson": "2.3",
+    "difficulty": "medium",
+    "concept": "bias",
+    "kind": "choice",
+    "stem": {
+      "en": "Teaching data contains sunlight leaves only. What should you inspect?",
+      "ur": "سکھانے میں صرف دھوپ کے پتے ہیں۔ کیا دیکھیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Coverage of intended conditions",
+          "ur": "استعمال کی حالتوں کی نمائندگی"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Number of interface buttons",
+          "ur": "بٹنوں کی تعداد"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Only the total file size",
+          "ur": "صرف فائل کا سائز"
+        }
+      }
+    ],
+    "answer": [
+      "0"
+    ],
+    "explanation": {
+      "en": "The collection may not represent shade conditions where the model will be used.",
+      "ur": "ممکن ہے سائے کی حالت کی نمائندگی نہ ہو۔"
+    }
+  },
+  {
+    "id": "2.3-q6",
+    "lesson": "2.3",
+    "difficulty": "medium",
+    "concept": "group-results",
+    "kind": "choice",
+    "stem": {
+      "en": "Sun tests are 2/2; shade tests are 0/2. Overall accuracy is?",
+      "ur": "دھوپ ۲ میں ۲، سایہ ۲ میں صفر۔ کل کارکردگی؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "100%",
+          "ur": "۱۰۰ فیصد"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "50%",
+          "ur": "۵۰ فیصد"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "0%",
+          "ur": "صفر"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Two correct out of four is 50%, hiding the complete failure on shade if groups are omitted.",
+      "ur": "چار میں دو درست یعنی ۵۰ فیصد۔ گروپ بھی الگ دیکھیں۔"
+    }
+  },
+  {
+    "id": "2.3-q7",
+    "lesson": "2.3",
+    "difficulty": "medium",
+    "concept": "fair-test",
+    "kind": "order",
+    "stem": {
+      "en": "Arrange a fair comparison of improved data.",
+      "ur": "بہتر ڈیٹا کے منصفانہ موازنے کی ترتیب بنائیں۔"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Keep a fixed separate test set",
+          "ur": "الگ جانچ وہی رکھیں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Add verified missing conditions to teaching data",
+          "ur": "کم حالتوں کی درست مثالیں سکھانے میں شامل کریں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Recompute predictions",
+          "ur": "جواب دوبارہ نکالیں"
+        }
+      },
+      {
+        "id": "3",
+        "text": {
+          "en": "Compare results by group",
+          "ur": "گروپ کے لحاظ سے موازنہ کریں"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explanation": {
+      "en": "Do not move hard test examples into teaching data just to improve the score.",
+      "ur": "صرف اسکور کے لیے مشکل جانچ کو سکھانے میں شامل نہ کریں۔"
+    }
+  },
+  {
+    "id": "2.3-q8",
+    "lesson": "2.3",
+    "difficulty": "medium",
+    "concept": "duplicates",
+    "kind": "choice",
+    "stem": {
+      "en": "Two different leaves have equal measurements. Are they automatically duplicate records?",
+      "ur": "دو الگ پتوں کی پیمائش برابر ہے۔ کیا لازماً نقل ہیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Yes",
+          "ur": "ہاں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "No, inspect identity and collection evidence",
+          "ur": "نہیں، شناخت اور جمع کرنے کی معلومات دیکھیں"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Only if healthy",
+          "ur": "صرف صحت مند ہوں تو"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Equal values can occur in separate genuine observations.",
+      "ur": "الگ اصل مشاہدوں کی اقدار برابر ہو سکتی ہیں۔"
+    }
+  },
+  {
+    "id": "2.3-q9",
+    "lesson": "2.3",
+    "difficulty": "hard",
+    "concept": "bias",
+    "kind": "choice",
+    "stem": {
+      "en": "Overall score improves, but shade errors remain high. What should be reported?",
+      "ur": "کل اسکور بہتر ہے مگر سائے کی غلطیاں زیادہ ہیں۔ کیا بتائیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Only the best number",
+          "ur": "صرف اچھا عدد"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "Both overall and group results",
+          "ur": "کل اور ہر گروپ کے نتائج"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "No errors occurred",
+          "ur": "کوئی غلطی نہیں ہوئی"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Group results reveal uneven performance hidden by one aggregate number.",
+      "ur": "الگ گروپ کارکردگی کی کمی واضح کرتے ہیں۔"
+    }
+  },
+  {
+    "id": "2.3-q10",
+    "lesson": "2.3",
+    "difficulty": "hard",
+    "concept": "fair-test",
+    "kind": "choice",
+    "stem": {
+      "en": "Should hard held-out leaves be added to training before reporting the same test score?",
+      "ur": "اسی جانچ کا اسکور بتانے سے پہلے مشکل جانچ کے پتے سکھانے میں ڈالیں؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Yes, always",
+          "ur": "ہاں، ہمیشہ"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "No, it would compromise that independent check",
+          "ur": "نہیں، وہ جانچ الگ نہیں رہے گی"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "Only after sorting",
+          "ur": "صرف ترتیب کے بعد"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "Changing the evidence used for teaching changes the meaning of a supposedly held-out result.",
+      "ur": "سکھانے میں شامل ہونے کے بعد یہ الگ جانچ نہیں رہتی۔"
+    }
+  },
+  {
+    "id": "2.3-q11",
+    "lesson": "2.3",
+    "difficulty": "hard",
+    "concept": "quality",
+    "kind": "sort",
+    "stem": {
+      "en": "Identify which change adds evidence rather than only count.",
+      "ur": "کون سی تبدیلی نئی معلومات دیتی ہے، صرف گنتی نہیں؟"
+    },
+    "items": [
+      {
+        "en": "Copy the same sun record ten times",
+        "ur": "دھوپ کی ایک قطار دس بار نقل کریں"
+      },
+      {
+        "en": "Collect a verified new shade leaf",
+        "ur": "سائے کا نیا تصدیق شدہ پتا لیں"
+      }
+    ],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "No new independent observation",
+          "ur": "نیا الگ مشاہدہ نہیں"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "New relevant condition evidence",
+          "ur": "نئی متعلقہ حالت کی معلومات"
+        }
+      }
+    ],
+    "answer": [
+      "0",
+      "1"
+    ],
+    "explanation": {
+      "en": "Representative collection matters more than repeating known rows.",
+      "ur": "نمائندہ مثال نقل سے زیادہ مفید ہے۔"
+    }
+  },
+  {
+    "id": "2.3-q12",
+    "lesson": "2.3",
+    "difficulty": "hard",
+    "concept": "limits",
+    "kind": "choice",
+    "stem": {
+      "en": "After adding shade examples, all four tests pass. What can you conclude?",
+      "ur": "سائے کی مثالیں شامل کرکے چار جانچیں درست ہوئیں۔ کیا نتیجہ ہے؟"
+    },
+    "items": [],
+    "options": [
+      {
+        "id": "0",
+        "text": {
+          "en": "Fairness is guaranteed everywhere",
+          "ur": "ہر جگہ انصاف کی ضمانت"
+        }
+      },
+      {
+        "id": "1",
+        "text": {
+          "en": "These fixed tests improved; wider checks remain necessary",
+          "ur": "یہ جانچ بہتر ہوئی، مزید جانچ ضروری ہے"
+        }
+      },
+      {
+        "id": "2",
+        "text": {
+          "en": "No future data can differ",
+          "ur": "آئندہ ڈیٹا مختلف نہیں ہو سکتا"
+        }
+      }
+    ],
+    "answer": [
+      "1"
+    ],
+    "explanation": {
+      "en": "The result is evidence about a finite synthetic test set, not a universal guarantee.",
+      "ur": "محدود فرضی جانچ ہر آنے والی صورت کی ضمانت نہیں۔"
+    }
+  }
+]

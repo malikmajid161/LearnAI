@@ -1,0 +1,612 @@
+{
+  "text": "Robo, I watched cricket videos yesterday. Today my phone suggests football. How did it choose that? So it notices that sport appears more often in my history? The app does not read my thoughts. It only sees the choices it has information about. What if I start watching drawing videos instead? Are recommendations the only way I use AI? If a tool is good at finding photos, can it do every other AI job too? And my cricket history might be misleading. I watched those videos for my brother. Today I want to paint! Now I can follow the idea. An app gets information, uses learned patterns, and makes a suggestion or a guess. I still need to check the result.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.625
+    },
+    {
+      "text": "I",
+      "start": 0.825,
+      "end": 0.9125
+    },
+    {
+      "text": "watched",
+      "start": 0.9375,
+      "end": 1.2625
+    },
+    {
+      "text": "cricket",
+      "start": 1.2875,
+      "end": 1.6375
+    },
+    {
+      "text": "videos",
+      "start": 1.6625,
+      "end": 2.1125
+    },
+    {
+      "text": "yesterday",
+      "start": 2.1375,
+      "end": 2.7375
+    },
+    {
+      "text": "Today",
+      "start": 3.625,
+      "end": 4.0
+    },
+    {
+      "text": "my",
+      "start": 4.0125,
+      "end": 4.1625
+    },
+    {
+      "text": "phone",
+      "start": 4.1875,
+      "end": 4.4375
+    },
+    {
+      "text": "suggests",
+      "start": 4.45,
+      "end": 4.95
+    },
+    {
+      "text": "football",
+      "start": 4.975,
+      "end": 5.5
+    },
+    {
+      "text": "How",
+      "start": 6.375,
+      "end": 6.55
+    },
+    {
+      "text": "did",
+      "start": 6.575,
+      "end": 6.725
+    },
+    {
+      "text": "it",
+      "start": 6.75,
+      "end": 6.8375
+    },
+    {
+      "text": "choose",
+      "start": 6.8625,
+      "end": 7.15
+    },
+    {
+      "text": "that",
+      "start": 7.175,
+      "end": 7.525
+    },
+    {
+      "text": "So",
+      "start": 8.3875,
+      "end": 8.6375
+    },
+    {
+      "text": "it",
+      "start": 8.6625,
+      "end": 8.7625
+    },
+    {
+      "text": "notices",
+      "start": 8.7875,
+      "end": 9.25
+    },
+    {
+      "text": "that",
+      "start": 9.275,
+      "end": 9.4125
+    },
+    {
+      "text": "sport",
+      "start": 9.425,
+      "end": 9.7125
+    },
+    {
+      "text": "appears",
+      "start": 9.7375,
+      "end": 10.075
+    },
+    {
+      "text": "more",
+      "start": 10.1,
+      "end": 10.325
+    },
+    {
+      "text": "often",
+      "start": 10.35,
+      "end": 10.6375
+    },
+    {
+      "text": "in",
+      "start": 10.65,
+      "end": 10.7375
+    },
+    {
+      "text": "my",
+      "start": 10.7625,
+      "end": 10.9
+    },
+    {
+      "text": "history",
+      "start": 10.925,
+      "end": 11.4625
+    },
+    {
+      "text": "The",
+      "start": 12.35,
+      "end": 12.5125
+    },
+    {
+      "text": "app",
+      "start": 12.5375,
+      "end": 12.7625
+    },
+    {
+      "text": "does",
+      "start": 12.7875,
+      "end": 12.975
+    },
+    {
+      "text": "not",
+      "start": 12.9875,
+      "end": 13.25
+    },
+    {
+      "text": "read",
+      "start": 13.2625,
+      "end": 13.4375
+    },
+    {
+      "text": "my",
+      "start": 13.4625,
+      "end": 13.6
+    },
+    {
+      "text": "thoughts",
+      "start": 13.625,
+      "end": 14.125
+    },
+    {
+      "text": "It",
+      "start": 14.9875,
+      "end": 15.1875
+    },
+    {
+      "text": "only",
+      "start": 15.2125,
+      "end": 15.475
+    },
+    {
+      "text": "sees",
+      "start": 15.5,
+      "end": 15.775
+    },
+    {
+      "text": "the",
+      "start": 15.8,
+      "end": 15.8875
+    },
+    {
+      "text": "choices",
+      "start": 15.9,
+      "end": 16.375
+    },
+    {
+      "text": "it",
+      "start": 16.4,
+      "end": 16.475
+    },
+    {
+      "text": "has",
+      "start": 16.5,
+      "end": 16.7125
+    },
+    {
+      "text": "information",
+      "start": 16.7375,
+      "end": 17.375
+    },
+    {
+      "text": "about",
+      "start": 17.4,
+      "end": 17.8
+    },
+    {
+      "text": "What",
+      "start": 18.675,
+      "end": 18.8875
+    },
+    {
+      "text": "if",
+      "start": 18.9125,
+      "end": 19.025
+    },
+    {
+      "text": "I",
+      "start": 19.0375,
+      "end": 19.125
+    },
+    {
+      "text": "start",
+      "start": 19.15,
+      "end": 19.4875
+    },
+    {
+      "text": "watching",
+      "start": 19.5125,
+      "end": 19.8875
+    },
+    {
+      "text": "drawing",
+      "start": 19.9125,
+      "end": 20.25
+    },
+    {
+      "text": "videos",
+      "start": 20.275,
+      "end": 20.725
+    },
+    {
+      "text": "instead",
+      "start": 20.7375,
+      "end": 21.3
+    },
+    {
+      "text": "Are",
+      "start": 22.1875,
+      "end": 22.3625
+    },
+    {
+      "text": "recommendations",
+      "start": 22.3875,
+      "end": 23.225
+    },
+    {
+      "text": "the",
+      "start": 23.25,
+      "end": 23.3625
+    },
+    {
+      "text": "only",
+      "start": 23.3875,
+      "end": 23.675
+    },
+    {
+      "text": "way",
+      "start": 23.6875,
+      "end": 23.875
+    },
+    {
+      "text": "I",
+      "start": 23.9,
+      "end": 23.9625
+    },
+    {
+      "text": "use",
+      "start": 23.9875,
+      "end": 24.275
+    },
+    {
+      "text": "AI",
+      "start": 24.2875,
+      "end": 24.7875
+    },
+    {
+      "text": "If",
+      "start": 25.675,
+      "end": 25.8375
+    },
+    {
+      "text": "a",
+      "start": 25.8625,
+      "end": 25.9375
+    },
+    {
+      "text": "tool",
+      "start": 25.9625,
+      "end": 26.2125
+    },
+    {
+      "text": "is",
+      "start": 26.225,
+      "end": 26.3375
+    },
+    {
+      "text": "good",
+      "start": 26.3625,
+      "end": 26.5125
+    },
+    {
+      "text": "at",
+      "start": 26.5375,
+      "end": 26.625
+    },
+    {
+      "text": "finding",
+      "start": 26.65,
+      "end": 27.0125
+    },
+    {
+      "text": "photos",
+      "start": 27.0375,
+      "end": 27.5
+    },
+    {
+      "text": "can",
+      "start": 27.725,
+      "end": 27.8625
+    },
+    {
+      "text": "it",
+      "start": 27.8875,
+      "end": 27.975
+    },
+    {
+      "text": "do",
+      "start": 28.0,
+      "end": 28.1625
+    },
+    {
+      "text": "every",
+      "start": 28.175,
+      "end": 28.4375
+    },
+    {
+      "text": "other",
+      "start": 28.4625,
+      "end": 28.7125
+    },
+    {
+      "text": "AI",
+      "start": 28.725,
+      "end": 28.9625
+    },
+    {
+      "text": "job",
+      "start": 28.9875,
+      "end": 29.275
+    },
+    {
+      "text": "too",
+      "start": 29.3,
+      "end": 29.6125
+    },
+    {
+      "text": "And",
+      "start": 30.5,
+      "end": 30.6875
+    },
+    {
+      "text": "my",
+      "start": 30.7125,
+      "end": 30.85
+    },
+    {
+      "text": "cricket",
+      "start": 30.875,
+      "end": 31.2375
+    },
+    {
+      "text": "history",
+      "start": 31.2625,
+      "end": 31.675
+    },
+    {
+      "text": "might",
+      "start": 31.7,
+      "end": 31.9375
+    },
+    {
+      "text": "be",
+      "start": 31.95,
+      "end": 32.0625
+    },
+    {
+      "text": "misleading",
+      "start": 32.075,
+      "end": 32.7125
+    },
+    {
+      "text": "I",
+      "start": 33.6,
+      "end": 33.7375
+    },
+    {
+      "text": "watched",
+      "start": 33.7625,
+      "end": 34.1375
+    },
+    {
+      "text": "those",
+      "start": 34.1625,
+      "end": 34.375
+    },
+    {
+      "text": "videos",
+      "start": 34.4,
+      "end": 34.8875
+    },
+    {
+      "text": "for",
+      "start": 34.9125,
+      "end": 35.05
+    },
+    {
+      "text": "my",
+      "start": 35.0625,
+      "end": 35.2
+    },
+    {
+      "text": "brother",
+      "start": 35.225,
+      "end": 35.7125
+    },
+    {
+      "text": "Today",
+      "start": 36.5875,
+      "end": 37.0
+    },
+    {
+      "text": "I",
+      "start": 37.025,
+      "end": 37.1125
+    },
+    {
+      "text": "want",
+      "start": 37.1375,
+      "end": 37.3375
+    },
+    {
+      "text": "to",
+      "start": 37.35,
+      "end": 37.425
+    },
+    {
+      "text": "paint",
+      "start": 37.4375,
+      "end": 37.9
+    },
+    {
+      "text": "Now",
+      "start": 38.775,
+      "end": 39.075
+    },
+    {
+      "text": "I",
+      "start": 39.0875,
+      "end": 39.175
+    },
+    {
+      "text": "can",
+      "start": 39.2,
+      "end": 39.3625
+    },
+    {
+      "text": "follow",
+      "start": 39.3875,
+      "end": 39.725
+    },
+    {
+      "text": "the",
+      "start": 39.75,
+      "end": 39.875
+    },
+    {
+      "text": "idea",
+      "start": 39.8875,
+      "end": 40.4375
+    },
+    {
+      "text": "An",
+      "start": 41.3,
+      "end": 41.5
+    },
+    {
+      "text": "app",
+      "start": 41.525,
+      "end": 41.7
+    },
+    {
+      "text": "gets",
+      "start": 41.7125,
+      "end": 41.925
+    },
+    {
+      "text": "information",
+      "start": 41.9375,
+      "end": 42.5625
+    },
+    {
+      "text": "uses",
+      "start": 42.7125,
+      "end": 43.0125
+    },
+    {
+      "text": "learned",
+      "start": 43.0375,
+      "end": 43.275
+    },
+    {
+      "text": "patterns",
+      "start": 43.2875,
+      "end": 43.7625
+    },
+    {
+      "text": "and",
+      "start": 43.9625,
+      "end": 44.1125
+    },
+    {
+      "text": "makes",
+      "start": 44.1375,
+      "end": 44.3375
+    },
+    {
+      "text": "a",
+      "start": 44.3625,
+      "end": 44.425
+    },
+    {
+      "text": "suggestion",
+      "start": 44.45,
+      "end": 45.05
+    },
+    {
+      "text": "or",
+      "start": 45.075,
+      "end": 45.2
+    },
+    {
+      "text": "a",
+      "start": 45.225,
+      "end": 45.275
+    },
+    {
+      "text": "guess",
+      "start": 45.2875,
+      "end": 45.725
+    },
+    {
+      "text": "I",
+      "start": 46.6125,
+      "end": 46.75
+    },
+    {
+      "text": "still",
+      "start": 46.775,
+      "end": 47.0875
+    },
+    {
+      "text": "need",
+      "start": 47.1125,
+      "end": 47.2875
+    },
+    {
+      "text": "to",
+      "start": 47.3,
+      "end": 47.3875
+    },
+    {
+      "text": "check",
+      "start": 47.4125,
+      "end": 47.6625
+    },
+    {
+      "text": "the",
+      "start": 47.6875,
+      "end": 47.775
+    },
+    {
+      "text": "result",
+      "start": 47.7875,
+      "end": 48.3375
+    }
+  ]
+}

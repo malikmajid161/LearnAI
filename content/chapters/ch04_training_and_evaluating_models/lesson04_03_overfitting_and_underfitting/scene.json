@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "id": "4.3",
+  "chapter": 4,
+  "lesson": 3,
+  "introduces": [
+    "overfitting",
+    "underfitting"
+  ],
+  "builds_on": [
+    "training",
+    "model",
+    "train_test_split",
+    "generalization",
+    "accuracy"
+  ],
+  "beats": [
+    {
+      "id": "4.3.1",
+      "type": "example",
+      "narration": {
+        "string": "4.3.1.n",
+        "audio": {
+          "en": "4.3.1.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 22181
+      }
+    },
+    {
+      "id": "4.3.2",
+      "type": "example",
+      "narration": {
+        "string": "4.3.2.n",
+        "audio": {
+          "en": "4.3.2.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 24940
+      }
+    },
+    {
+      "id": "4.3.3",
+      "type": "simple",
+      "narration": {
+        "string": "4.3.3.n",
+        "audio": {
+          "en": "4.3.3.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 26535
+      }
+    },
+    {
+      "id": "4.3.4",
+      "type": "technical",
+      "narration": {
+        "string": "4.3.4.n",
+        "audio": {
+          "en": "4.3.4.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 22401
+      }
+    },
+    {
+      "id": "4.3.5",
+      "type": "technical",
+      "narration": {
+        "string": "4.3.5.n",
+        "audio": {
+          "en": "4.3.5.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 24795
+      }
+    },
+    {
+      "id": "4.3.6",
+      "type": "technical",
+      "narration": {
+        "string": "4.3.6.n",
+        "audio": {
+          "en": "4.3.6.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 23295
+      }
+    },
+    {
+      "id": "4.3.7",
+      "type": "technical",
+      "narration": {
+        "string": "4.3.7.n",
+        "audio": {
+          "en": "4.3.7.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 24285
+      }
+    },
+    {
+      "id": "4.3.8",
+      "type": "activity",
+      "narration": {
+        "string": "4.3.8.n",
+        "audio": {
+          "en": "4.3.8.mp3"
+        }
+      },
+      "animation": {
+        "actions": [
+          {
+            "at": 0,
+            "do": "move",
+            "target": "teacher",
+            "name": "listen"
+          },
+          {
+            "at": 800,
+            "do": "move",
+            "target": "robot",
+            "name": "react"
+          }
+        ]
+      },
+      "advance": {
+        "on": "timer",
+        "ms": 22531
+      }
+    }
+  ]
+}

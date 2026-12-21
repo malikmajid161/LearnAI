@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.3.1",
+    "speaker": "teacher",
+    "scene": 1,
+    "text": "The school garden has leaves from sunny and shaded places. Our small model learns to name them healthy or damaged from simple drawing measurements. Will examples from sunlight also work in shade? We will check both groups, not guess."
+  },
+  {
+    "id": "2.3.2",
+    "speaker": "teacher",
+    "scene": 2,
+    "text": "One measurement is missing. The blank does not mean zero. Our check leaves this incomplete row out and shows one missing value. Try to find the real measurement before using the row. Never silently invent it."
+  },
+  {
+    "id": "2.3.3",
+    "speaker": "teacher",
+    "scene": 3,
+    "text": "This row has been copied. The same ID and the same measurements appear again. The total row count rises, but we have not observed another leaf. Our check counts the duplicate and keeps only one copy for teaching."
+  },
+  {
+    "id": "2.3.4",
+    "speaker": "teacher",
+    "scene": 4,
+    "text": "A healthy leaf has been given the damaged label. The model cannot read our intention; it uses the answer it was given. Check the label against the original observation. Then correct it and compare the predictions."
+  },
+  {
+    "id": "2.3.5",
+    "speaker": "teacher",
+    "scene": 5,
+    "text": "Teaching examples currently come from sunlight only. The sun tests pass, but the shade tests fail. This is why we show each group separately. A single overall score can hide a group that is not working well."
+  },
+  {
+    "id": "2.3.6",
+    "speaker": "teacher",
+    "scene": 6,
+    "text": "Add correctly labelled shade examples. Keep the test leaves exactly the same. Now compare the sun and shade scores again. In this small investigation, the missing kind of teaching evidence has been added. It helps these tests, but it is not a promise about every future leaf."
+  },
+  {
+    "id": "2.3.7",
+    "speaker": "teacher",
+    "scene": 7,
+    "text": "Match the repair to the problem. Find missing measurements. Remove exact copies. Verify wrong labels. Collect examples from missing conditions. Change one thing at a time so you can explain why the result changed."
+  },
+  {
+    "id": "2.3.8",
+    "speaker": "teacher",
+    "scene": 8,
+    "text": "You now know what data can look like, how examples and labels fit together, and why quality matters. Try explaining one garden mistake in your own words. Then take the chapter assessment. Chapter 3 will show more about how learning and testing work."
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "9fc4afa015e0233f03a31bb1d0d85513e9a6216f82d7034241733dc78309252a",
+  "text": "Voice typing has a different input. It uses a recording of speech and guesses the words. Background noise can make the guessed words wrong. Always check what it writes.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 10.392
+}

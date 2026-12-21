@@ -1,0 +1,62 @@
+{
+  "open": {
+    "en": "Learning help",
+    "ur": "Seekhnay mein madad"
+  },
+  "title": {
+    "en": "Ask about this lesson",
+    "ur": "Is lesson ke baray mein poocho"
+  },
+  "close": {
+    "en": "Close help",
+    "ur": "Madad band karo"
+  },
+  "intro": {
+    "en": "Local lesson guide: answers come from curated lesson notes, not a general AI model.",
+    "ur": "Local lesson guide: jawab lesson ke likhay huay notes se aate hain, aam AI model se nahi."
+  },
+  "input": {
+    "en": "Your question",
+    "ur": "Aap ka sawal"
+  },
+  "send": {
+    "en": "Get a hint",
+    "ur": "Ishara lo"
+  },
+  "more": {
+    "en": "Explain with an example",
+    "ur": "Misaal se samjhao"
+  },
+  "source": {
+    "en": "Lesson source",
+    "ur": "Lesson ka hawala"
+  },
+  "unknown": {
+    "en": "I could not find a relevant note for that question. Try a suggested question or ask your teacher.",
+    "ur": "Is sawal ka munasib note nahi mila. Neechay diya sawal chuno ya teacher se poocho."
+  },
+  "blocked": {
+    "en": "Learning help is unavailable during a scored quiz. Return to the lesson for help.",
+    "ur": "Marks walay quiz ke dauran madad band hai. Madad ke liye lesson mein wapas jao."
+  },
+  "english": {
+    "en": "English",
+    "ur": "English"
+  },
+  "roman": {
+    "en": "Roman Urdu",
+    "ur": "Roman Urdu"
+  },
+  "suggestions": {
+    "en": "Suggested questions",
+    "ur": "Kuch sawal"
+  },
+  "empty": {
+    "en": "Type a question or choose one below.",
+    "ur": "Sawal likho ya neechay se chuno."
+  },
+  "chapter": {
+    "en": "Chapter",
+    "ur": "Chapter"
+  }
+}

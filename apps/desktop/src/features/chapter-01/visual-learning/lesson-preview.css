@@ -1,0 +1,437 @@
+/* Scoped, temporary Chapter 1 amber design. Owner: Majid. */
+.l11-preview {
+  --pv-ink: #233c42;
+  --pv-muted: #5d706f;
+  --pv-line: #dce3dc;
+  --pv-accent: #efb84e;
+  min-height: 100dvh;
+  background: #f0f3ed;
+  color: var(--pv-ink);
+  font:
+    16px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.l11-preview * {
+  box-sizing: border-box;
+}
+.pv-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 32px;
+  background: #fafbf6;
+  border-bottom: 1px solid var(--pv-line);
+}
+.pv-header .brand-wordmark {
+  width: 132px;
+  height: 44px;
+  object-fit: contain;
+}
+.pv-header > a {
+  color: var(--pv-muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+.pv-badge {
+  font-size: 14px;
+  padding: 4px 8px;
+  background: #e9efe5;
+  border: 1px solid var(--pv-line);
+  border-radius: 8px;
+  color: #526b5e;
+}
+.pv-header .language-switch {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 4px;
+}
+.l11-preview button {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #d6ddd5;
+  border-radius: 8px;
+  background: #fafbf6;
+  color: #294248;
+  padding: 8px 16px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.l11-preview button:hover {
+  background: #e2ebe1;
+  color: #1d373c;
+}
+.l11-preview button:disabled {
+  color: #71827a;
+  background: #e9ede6;
+  cursor: default;
+}
+.l11-preview button:focus-visible,
+.l11-preview a:focus-visible,
+.l11-preview input:focus-visible {
+  outline: 3px solid #6d9d8d;
+  outline-offset: 3px;
+}
+.l11-preview .pv-primary {
+  background: #284e4d;
+  color: #fff;
+  border-color: #284e4d;
+}
+.l11-preview .pv-primary:hover {
+  background: #183b3a;
+  color: #fff;
+}
+.l11-preview main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 24px 32px;
+}
+.pv-title {
+  display: flex;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.pv-title p {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #62786c;
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.pv-title h1 {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+.pv-title > span {
+  max-width: 320px;
+  font-size: 14px;
+  color: var(--pv-muted);
+}
+.pv-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pv-tabs button {
+  background: transparent;
+  border-color: transparent;
+}
+.pv-tabs button[aria-pressed="true"] {
+  background: #f8df9e;
+  border-color: #d4b96e;
+  color: #46391d;
+}
+.pv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 24px;
+  align-items: start;
+}
+.pv-main {
+  min-width: 0;
+  background: #fcfcf7;
+  border: 1px solid #d6dfd7;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px #253e3c09;
+}
+.pv-stage-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  font-size: 14px;
+}
+.pv-stage-heading > span:first-child {
+  color: #6f8277;
+  font-variant-numeric: tabular-nums;
+}
+.pv-dot {
+  margin-inline-start: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #dca74e;
+}
+.discovery-room {
+  width: 100%;
+  max-height: 390px;
+  display: block;
+  direction: ltr;
+}
+.pv-caption {
+  padding: 16px 24px;
+  background: #fcfcf7;
+}
+.pv-caption > span {
+  font-size: 14px;
+  color: #5e796b;
+  font-weight: 600;
+}
+.pv-caption p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 4px 0;
+  min-height: 26px;
+}
+.pv-playback {
+  padding: 0 24px 16px;
+}
+.pv-playback > input {
+  width: 100%;
+  accent-color: #3f6b5d;
+  height: 16px;
+  margin: 0 0 8px;
+}
+.pv-playback > div {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.pv-sidebar {
+  display: grid;
+  gap: 16px;
+}
+.pv-concept {
+  padding: 24px;
+  background: #e1ebdc;
+  border: 1px solid #cbdac4;
+  border-radius: 16px;
+}
+.pv-concept > span {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #55725b;
+}
+.pv-concept h2 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 8px 0 16px;
+}
+.pv-concept svg {
+  height: 64px;
+  width: 100%;
+}
+.pv-steps {
+  list-style: none;
+  padding: 8px;
+  margin: 0;
+  background: #fafbf6;
+  border: 1px solid var(--pv-line);
+  border-radius: 16px;
+}
+.pv-steps button {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  text-align: start;
+  background: transparent;
+  border-color: transparent;
+  padding: 8px;
+  align-items: center;
+}
+.pv-steps button > span {
+  font-size: 14px;
+  color: #718573;
+}
+.pv-steps i {
+  margin-inline-start: auto;
+  font-style: normal;
+  color: #3c7059;
+}
+.pv-steps button[aria-current] {
+  background: #f7e5b9;
+  color: #473b23;
+}
+.pv-note {
+  font-size: 14px;
+  color: #6d7d71;
+  padding-top: 16px;
+}
+.pv-experiment,
+.pv-quiz {
+  padding: 24px;
+  border-top: 1px solid var(--pv-line);
+}
+.pv-experiment h2,
+.pv-quiz h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 16px;
+}
+.pv-experiment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.pv-experiment-actions label {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  align-items: center;
+}
+.pv-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background: #e4eee4;
+  border: 1px solid #c6d8c8;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+.pv-result strong {
+  color: #28584c;
+}
+.pv-limit {
+  font-size: 14px;
+  color: #65786b;
+}
+.pv-evidence {
+  padding: 16px;
+  background: #fafbf6;
+  border-radius: 16px;
+  border: 1px solid var(--pv-line);
+}
+.pv-evidence h2 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+.pv-evidence > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-top: 1px solid var(--pv-line);
+  font-size: 14px;
+}
+.pv-evidence svg {
+  width: 72px;
+  height: 48px;
+}
+.pv-quiz {
+  min-height: 480px;
+}
+.pv-quiz h2 {
+  margin-top: 16px;
+}
+.pv-quiz > p {
+  color: #5f736b;
+}
+.pv-quiz ol {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 24px 0;
+}
+.pv-quiz li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--pv-line);
+  background: #f0f4ec;
+  padding: 16px;
+  border-radius: 8px;
+}
+.pv-quiz li > span:not(.pv-grip) {
+  flex: 1;
+}
+.pv-grip {
+  font-size: 24px;
+  color: #82968b;
+  cursor: grab;
+}
+.pv-quiz li > b {
+  color: #637b6b;
+}
+.pv-quiz li > button {
+  padding: 4px 8px;
+}
+.pv-feedback {
+  padding: 16px;
+  background: #e1ebdc;
+  border-radius: 8px;
+}
+@media (min-width: 1100px) and (max-height: 800px) {
+  .l11-preview main {
+    padding-top: 16px;
+  }
+  .discovery-room {
+    max-height: 320px;
+  }
+  .pv-caption {
+    padding: 8px 24px;
+  }
+  .pv-concept {
+    padding: 16px;
+  }
+  .pv-steps button {
+    min-height: 36px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 900px) {
+  .pv-grid {
+    grid-template-columns: 1fr;
+  }
+  .pv-sidebar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pv-title > span {
+    display: none;
+  }
+  .pv-header {
+    padding: 8px 16px;
+    gap: 16px;
+  }
+  .l11-preview main {
+    padding: 16px;
+  }
+  .pv-header > a {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .pv-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .pv-header .pv-badge {
+    display: none;
+  }
+  .pv-title h1 {
+    font-size: 24px;
+  }
+  .pv-tabs {
+    flex-wrap: wrap;
+  }
+  .pv-tabs button {
+    padding: 8px;
+  }
+  .pv-caption,
+  .pv-experiment,
+  .pv-quiz {
+    padding: 16px;
+  }
+  .pv-quiz li {
+    gap: 8px;
+    padding: 8px;
+  }
+  .pv-playback > div {
+    flex-wrap: wrap;
+  }
+}
+
+html[lang="ur"] .l11-preview {
+  font-family: "LearnAI Urdu", "Segoe UI", sans-serif;
+}
+html[lang="ur"] .pv-title h1 {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
