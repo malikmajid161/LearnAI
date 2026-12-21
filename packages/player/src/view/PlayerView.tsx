@@ -102,7 +102,7 @@ export function PlayerView({
         </p>
       )}
       <div data-role="controls" className="course-controls">
-        <div className="transport-controls">
+        <div className="transport-controls course-video-transport">
           <button
             type="button"
             data-control="back"

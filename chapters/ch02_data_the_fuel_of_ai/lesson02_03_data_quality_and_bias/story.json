@@ -1,0 +1,129 @@
+{
+  "id": "2.3",
+  "title": {
+    "en": "Data quality and bias",
+    "ur": "ڈیٹا کا معیار اور جانبداری"
+  },
+  "scenes": [
+    {
+      "id": "garden",
+      "speaker": "sana",
+      "visual": "garden",
+      "chapter": 0,
+      "text": {
+        "en": "Robo, our garden model looks good on leaves from sunny places. Can we trust it on leaves from the shade too?",
+        "ur": "روبو، باغ کا ماڈل دھوپ والے پتوں پر اچھا لگتا ہے۔ کیا سائے والے پتوں پر بھی بھروسا کر سکتے ہیں؟"
+      }
+    },
+    {
+      "id": "check-data",
+      "speaker": "robo",
+      "visual": "sun-only",
+      "chapter": 0,
+      "text": {
+        "en": "Not without checking. Our teaching examples came only from sunny places. They do not show all the conditions in the garden. First we will inspect the information, then test both groups.",
+        "ur": "جانچے بغیر نہیں۔ ہماری سکھانے کی مثالیں صرف دھوپ سے آئی ہیں۔ وہ باغ کی ہر حالت نہیں دکھاتیں۔ پہلے معلومات دیکھیں گے، پھر دونوں گروہوں کی جانچ کریں گے۔"
+      }
+    },
+    {
+      "id": "missing",
+      "speaker": "sana",
+      "visual": "missing",
+      "chapter": 1,
+      "text": {
+        "en": "One row has a blank measurement. Should I put zero there so every row is full?",
+        "ur": "ایک قطار میں پیمائش خالی ہے۔ کیا میں صفر لکھ دوں تاکہ ہر قطار مکمل ہو؟"
+      }
+    },
+    {
+      "id": "missing-answer",
+      "speaker": "robo",
+      "visual": "missing-check",
+      "chapter": 1,
+      "text": {
+        "en": "No. If you did not measure a leaf, that does not mean its size is zero. It is like being absent on exam day: absent is not the same as scoring zero. Measure it again, or leave that row out.",
+        "ur": "نہیں۔ اگر تم نے پتا ناپا ہی نہیں، تو اس کا مطلب یہ نہیں کہ اس کا سائز صفر ہے۔ جیسے امتحان کے دن غیر حاضر ہونا: غیر حاضر ہونا اور صفر نمبر لینا ایک بات نہیں۔ دوبارہ ناپو، یا وہ قطار چھوڑ دو۔"
+      }
+    },
+    {
+      "id": "duplicate",
+      "speaker": "sana",
+      "visual": "duplicate",
+      "chapter": 2,
+      "text": {
+        "en": "I also copied the same leaf row twice. Does a second copy give us a new example?",
+        "ur": "میں نے ایک پتے کی قطار دو بار نقل بھی کر دی ہے۔ کیا دوسری نقل نئی مثال ہے؟"
+      }
+    },
+    {
+      "id": "duplicate-answer",
+      "speaker": "robo",
+      "visual": "duplicate-check",
+      "chapter": 2,
+      "text": {
+        "en": "No. It repeats the same observation. Our check counts the duplicate and keeps one copy. A genuinely new leaf can add information. A copied row does not add variety.",
+        "ur": "نہیں۔ اس میں وہی مشاہدہ دوبارہ ہے۔ ہماری جانچ نقل کو گن کر ایک کاپی رکھتی ہے۔ واقعی نیا پتہ معلومات بڑھا سکتا ہے۔ نقل کی قطار تنوع نہیں بڑھاتی۔"
+      }
+    },
+    {
+      "id": "wrong-label",
+      "speaker": "sana",
+      "visual": "leaf-wrong",
+      "chapter": 3,
+      "text": {
+        "en": "This healthy leaf was named damaged. That is a wrong label, just like the bottle we named as a can.",
+        "ur": "اس صحت مند پتے کو خراب نام دے دیا گاا ہے۔ یہ غلط لیبل ہے، جیسے ہم نے بوتل کو کین کہا تھا۔"
+      }
+    },
+    {
+      "id": "quality",
+      "speaker": "robo",
+      "visual": "quality-checklist",
+      "chapter": 3,
+      "text": {
+        "en": "Right. Good data needs useful measurements, checked labels and examples that fit the task. Cleaning the rows matters, but a clean dataset can still miss an important group.",
+        "ur": "درست۔ اچھے ڈیٹا میں مفید پیمائشیں، جانچے ہوئے لیبل اور کام کی مثالیں چاہییں۔ قطاریں درست کرنا اہم ہے، مگر صاف ڈیٹا سیٹ میں بھی اہم گروہ رہ سکتا ہے۔"
+      }
+    },
+    {
+      "id": "sun-test",
+      "speaker": "robo",
+      "visual": "group-test",
+      "chapter": 4,
+      "text": {
+        "en": "Now test our sun-only model on separate sunny and shaded examples. Compare the results for each group. One overall score can hide a group that gets poor answers.",
+        "ur": "اب صرف دھوپ سے سکھائے ماڈل کو الگ دھوپ اور سائے کی مثالوں پر آزماؤ۔ ہر گروہ کا نتیجہ ملاؤ۔ ایک مجموعی نتیجہ کمزور جواب والے گروہ کو چھپا سکتا ہے۔"
+      }
+    },
+    {
+      "id": "bias",
+      "speaker": "sana",
+      "visual": "coverage",
+      "chapter": 4,
+      "text": {
+        "en": "The shade group was missing from our teaching data. So the examples were uneven. That can make the model less useful for that part of the garden.",
+        "ur": "سکھانے کے ڈیٹا میں سائے کا گروہ موجود نہیں تھا۔ تو مثالیں غیر متوازن تھیں۔ اس سے ماڈل باغ کے اس حصے پر کم مفید ہو سکتا ہے۔"
+      }
+    },
+    {
+      "id": "improve",
+      "speaker": "robo",
+      "visual": "improved-test",
+      "chapter": 5,
+      "text": {
+        "en": "So we fix the data. Add checked leaves from the shade as well as the sun. Then give the model the same test again and compare. It gets better on these leaves. That still does not promise it will be right on every leaf.",
+        "ur": "تو ہم ڈیٹا ٹھیک کرتے ہیں۔ دھوپ کے ساتھ سائے والے جانچے ہوئے پتے بھی شامل کرو۔ پھر ماڈل کا وہی امتحان دوبارہ لو اور ملاؤ۔ ان پتوں پر یہ بہتر ہو گیا۔ پھر بھی یہ وعدہ نہیں کہ ہر پتے پر صحیح ہو گا۔"
+      }
+    },
+    {
+      "id": "recap",
+      "speaker": "sana",
+      "visual": "quality-recap",
+      "chapter": 5,
+      "text": {
+        "en": "I will check missing values, duplicates, wrong labels and missing groups. Before I trust a result, I will ask what examples the model saw, and whose examples it did not see.",
+        "ur": "میں خالی پیمائشیں، نقل، غلط لیبل اور رہ جانے والے گروہ دیکھوں گا۔ نتیجے پر بھروسا کرنے سے پہلے پوچھوں گا کہ ماڈل نے کون سی مثالیں دیکھیں اور کن کی مثالیں نہیں دیکھیں۔"
+      }
+    }
+  ]
+}

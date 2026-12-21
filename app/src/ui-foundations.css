@@ -575,8 +575,7 @@ html {
 
 /* Shared desktop chrome uses one aligned row with account controls at the end. */
 #root .app-shell > .topbar,
-#root .teacher-screen > header,
-#root .sign-in-screen > header {
+#root .teacher-screen > header {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -602,8 +601,7 @@ html {
 }
 
 #root .app-shell > .topbar > .language-switch,
-#root .teacher-screen > header > div,
-#root .sign-in-screen > header > .language-switch {
+#root .teacher-screen > header > div {
   margin-inline-start: auto;
 }
 
@@ -671,70 +669,6 @@ html {
   background: #faf8f4;
 }
 
-#root .sign-in-screen .access-layout {
-  width: 100%;
-  max-width: 1180px;
-  flex: 0 1 auto;
-  margin: auto;
-  padding: 24px 32px;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-
-#root .sign-in-screen .access-intro {
-  max-width: 560px;
-}
-
-#root .sign-in-screen .access-intro h1 {
-  font-size: clamp(34px, 3.8vw, 56px);
-  line-height: 1.08;
-}
-
-#root .sign-in-screen .access-intro > p {
-  max-width: 40ch;
-  font-size: 16px;
-}
-
-#root .sign-in-artwork {
-  height: clamp(170px, 28vh, 300px);
-  margin-block: 12px;
-}
-
-#root .sign-in-screen .access-card {
-  width: 100%;
-  max-width: 440px;
-  justify-self: end;
-  padding: 26px;
-  border-radius: 18px;
-}
-
-#root .sign-in-screen .access-card h2 {
-  font-size: 25px;
-  line-height: 1.25;
-}
-
-#root .sign-in-screen .access-roles {
-  margin: 16px 0;
-}
-
-#root .sign-in-screen .access-card form {
-  gap: 12px;
-}
-
-#root .sign-in-screen .access-card input {
-  height: 40px;
-  min-height: 40px;
-}
-
-#root .sign-in-screen .access-card .access-primary {
-  min-height: 42px;
-  margin-top: 3px;
-}
-
-#root .sign-in-footer {
-  padding-bottom: 14px;
-}
-
 #root .course-shell .course-main {
   width: 100%;
   max-width: 1320px;
@@ -770,33 +704,9 @@ html {
   margin-top: 8px;
 }
 
-@media (max-height: 700px) and (min-width: 761px) {
-  #root .sign-in-screen .access-layout {
-    padding-block: 12px;
-  }
-
-  #root .sign-in-screen .access-card {
-    padding: 18px 22px;
-  }
-
-  #root .sign-in-screen .access-card form {
-    gap: 8px;
-  }
-
-  #root .sign-in-artwork {
-    height: 170px;
-    margin-block: 6px;
-  }
-
-  #root .sign-in-screen .access-intro h1 {
-    font-size: 38px;
-  }
-}
-
 @media (max-width: 760px) {
   #root .app-shell > .topbar,
-  #root .teacher-screen > header,
-  #root .sign-in-screen > header {
+  #root .teacher-screen > header {
     gap: 8px;
     padding-inline: 16px;
     flex-wrap: wrap;
@@ -809,17 +719,6 @@ html {
   #root .app-shell > .topbar > nav {
     flex: 1 0 100%;
     order: 5;
-  }
-
-  #root .sign-in-screen .access-layout {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 480px;
-    gap: 20px;
-    padding: 20px;
-  }
-
-  #root .sign-in-screen .access-card {
-    max-width: none;
   }
 
   #root .course-shell .course-main,

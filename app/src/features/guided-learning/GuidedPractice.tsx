@@ -1,4 +1,9 @@
 import { GuidedTask, type Task } from "./GuidedTask";
+import { QuizFocusNotice, useQuizFocus } from "../assessment/useQuizFocus";
+import { courseAttempts, recordCourseAttempt, recordCourseProgress } from "../access/course-progress";
+import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
+import { RetakeNotice } from "../assessment/RetakeNotice";
+import { chapterRetake } from "../assessment/retake";
 // Provides whole-attempt lesson practice with ordering and decision explanations. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import constants from "../../../../contracts/constants.json";
@@ -22,7 +27,13 @@ export function GuidedPractice({
   const scopeBanks = Object.values(banks).filter((item) =>
     chapter ? Number(item.lesson[0]) === chapter : item.lesson === lessonId,
   );
-  const bank = { tasks: scopeBanks.flatMap((item) => item.tasks) };
+  // A chapter attempt takes one task per lesson and difficulty, and a retake takes the next one.
+  const [round, setRound] = useState(() => (chapter ? courseAttempts(chapter).length + 1 : 1));
+  const bank = {
+    tasks: scopeBanks.flatMap((item) =>
+      chapter ? rotateByGroup(item.tasks, round, (task) => task.difficulty, () => 1) : item.tasks,
+    ),
+  };
   const [responses, setResponses] = useState<Record<string, string[]>>({});
   const [submitted, setSubmitted] = useState(false);
   const [attempt, setAttempt] = useState(1);
@@ -37,7 +48,6 @@ export function GuidedPractice({
     [],
   );
   const activeLanguage = chapter ? "en" : language;
-  language = activeLanguage;
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
   const points = (task: Task) =>
@@ -82,19 +92,15 @@ export function GuidedPractice({
       ),
     }));
   /** One guarded whole-attempt submission emits outcomes; Progress remains the only unlock writer. */
-  function finish(reason: "student" | "timeout") {
+  function finish(reason: "student" | "timeout" | "focus-limit") {
     if (deadline !== null && Date.now() >= deadline) reason = "timeout";
     if (submittedRef.current || (!complete && reason === "student")) return;
     submittedRef.current = true;
     setSubmitted(true);
     const score = earned / available;
-    const awarded = chapter
-      ? attempt <= 3
-        ? score
-        : complete
-          ? constants.PASS_THRESHOLD
-          : 0
-      : 0;
+    if (available > 0) recordCourseProgress(chapter ? "quiz." + chapter : "practice." + lessonId, score);
+    if (available > 0 && chapter) recordCourseAttempt(chapter, score);
+    const awarded = chapter ? score : 0;
     setHistory((previous) => [
       ...previous,
       { attempt, earned, available, awarded },
@@ -158,12 +164,14 @@ export function GuidedPractice({
       );
     };
   }, [chapter, started, submitted]);
+  const quizFocus = useQuizFocus(started && !submitted, `${lessonId}:${attempt}`, () => finish("focus-limit"));
   if (!started)
     return (
       <section className="gl-card">
         <h2>{text("assessment")}</h2>
         <p>{text("assessmentIntro")}</p>
         <p>{text("historyGap")}</p>
+        <QuizFocusNotice warnings={0}/>
         <button
           type="button"
           className="primary"
@@ -180,18 +188,15 @@ export function GuidedPractice({
   return (
     <section
       className="gl-practice"
-      dir={chapter ? "ltr" : undefined}
-      lang={activeLanguage}
+      dir={language === "ur" ? "rtl" : "ltr"}
+      lang={language}
     >
+      <QuizFocusNotice warnings={quizFocus.warnings} submitted={submitted}/>
       <header className="gl-card">
         <h2>{text("practiceTitle")}</h2>
         <p>
           {text(
-            chapter
-              ? attempt <= 3
-                ? "assessmentIntro"
-                : "completionNote"
-              : "practiceNote",
+            chapter ? "assessmentIntro" : "practiceNote",
           )}
         </p>
         {chapter && !submitted && (
@@ -208,12 +213,15 @@ export function GuidedPractice({
         <GuidedTask
           key={task.id}
           task={task}
+          questionHelp={Boolean(chapter)}
           index={index}
           responses={responses}
           submitted={submitted}
-          language={language}
+          language={activeLanguage}
+          interfaceLanguage={language}
           onChange={respond}
           earned={points(task)}
+          reveal={!(submitted && chapter && chapterRetake(chapter).blocked)}
         />
       ))}
       <footer className="gl-card">
@@ -223,21 +231,21 @@ export function GuidedPractice({
               {text("result")}: {earned} / {available} (
               {Math.round((earned / available) * 100)}%)
             </h2>
-            <button
+            {chapter && <RetakeNotice chapter={chapter} />}
+            {!(chapter && chapterRetake(chapter).blocked) && <button
               type="button"
               onClick={() => {
+                if (chapter) setRound(courseAttempts(chapter).length + 1);
                 submittedRef.current = false;
                 setSubmitted(false);
                 setResponses({});
-                setAttempt((value) =>
-                  Math.min(chapter ? 4 : Infinity, value + 1),
-                );
+                setAttempt((value) => value + 1);
                 changes.current = [];
                 setDeadline(chapter ? Date.now() + 20 * 60 * 1000 : null);
               }}
             >
               {text("retry")}
-            </button>
+            </button>}
           </>
         ) : (
           <>

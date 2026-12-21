@@ -1,6 +1,17 @@
+import { UrduQuestionHelp } from "../../../../app/src/features/assessment/UrduQuestionHelp";
+import { useInterfaceLanguage } from "../../../../app/src/InterfaceLanguage";
+import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
+import { RetakeNotice } from "../../../../app/src/features/assessment/RetakeNotice";
+import { chapterRetake } from "../../../../app/src/features/assessment/retake";
+/** Three quarters of each lesson's questions per attempt; a retake brings in the rest. */
+const bankFor = (attempt: number) => ({
+  ...bank,
+  questions: rotateByGroup(bank.questions, attempt, (q) => q.lesson, (size) => Math.ceil(size * 0.75)),
+});
 import { HeaderAccount } from "../../../../app/src/features/access/HeaderAccount";
 // Chapter quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
+import { QuizFocusNotice, useQuizFocus } from "../../../../app/src/features/assessment/useQuizFocus";
 import {
   answerQuestion,
   createAttempt,
@@ -34,7 +45,6 @@ export const quizText = (id: string, lang: Lang) => {
 export function ChapterQuiz({
   onBack,
   onLesson,
-  initialLang = "en",
   onOutcomes,
   onResult,
   initialAttempt = 1,
@@ -44,7 +54,6 @@ export function ChapterQuiz({
 }: {
   onBack: () => void;
   onLesson: () => void;
-  initialLang?: Lang;
   onOutcomes?: (events: NonNullable<ReturnType<typeof submitAttempt>>) => void;
   onResult?: (score: ReturnType<typeof gradeAttempt>) => void;
   initialAttempt?: number;
@@ -52,7 +61,9 @@ export function ChapterQuiz({
   onSessionChange?: (session: QuizSession) => void;
   onNavigate?: (page: Page) => void;
 }) {
-  const [lang, setLang] = useState<Lang>(initialSession?.lang ?? initialLang);
+  // FR-LNG-003: chapter assessments are always presented in English.
+  const lang: Lang = "en";
+  const { language: interfaceLanguage } = useInterfaceLanguage();
   const [mode, setMode] = useState<
     "welcome" | "question" | "review" | "result"
   >(initialSession?.mode ?? "welcome");
@@ -60,7 +71,7 @@ export function ChapterQuiz({
     () =>
       initialSession?.attempt ??
       createAttempt(
-        bank,
+        bankFor(initialAttempt),
         crypto.getRandomValues(new Uint32Array(1))[0],
         initialAttempt,
       ),
@@ -74,7 +85,7 @@ export function ChapterQuiz({
   useEffect(() => {
     onSessionChange?.({ lang, mode, attempt, index, history });
   }, [lang, mode, attempt, index, history, onSessionChange]);
-  const t = (key: string) => quizText("quiz." + key, lang);
+  const t = (key: string) => quizText("quiz." + key, interfaceLanguage);
   const text = (key: string) => quizText(key, lang);
   const score = gradeAttempt(attempt);
   const question = attempt.questions[index];
@@ -84,9 +95,9 @@ export function ChapterQuiz({
   const leave = (go: () => void) => {
     go();
   };
-  const submit = () => {
+  const submit = (forced = false) => {
     if (submission.current) return;
-    const events = submitAttempt(attempt);
+    const events = forced ? [{ type: "quiz_submitted" as const, data: { chapter: attempt.chapter, scope: "chapter" as const, score: score.score, attempts: attempt.number } }] : submitAttempt(attempt);
     if (!events) return;
     submission.current = true;
     setHistory((previous) => [...previous, score]);
@@ -97,7 +108,7 @@ export function ChapterQuiz({
   const retry = () => {
     setAttempt(
       createAttempt(
-        bank,
+        bankFor(attempt.number + 1),
         crypto.getRandomValues(new Uint32Array(1))[0],
         attempt.number + 1,
       ),
@@ -106,11 +117,18 @@ export function ChapterQuiz({
     setIndex(0);
     setMode("question");
   };
+  useEffect(() => {
+    const active = mode === "question" || mode === "review";
+    window.dispatchEvent(new CustomEvent("learnai:assessment-status", { detail: active }));
+    return () => { window.dispatchEvent(new CustomEvent("learnai:assessment-status", { detail: false })); };
+  }, [mode]);
+  const quizFocus = useQuizFocus(mode === "question" || mode === "review", `chapter1:${attempt.number}`, () => submit(true));
   return (
     <div
       className="app-shell lesson-shell quiz-shell chapter-one-quiz"
-      dir={lang === "ur" ? "rtl" : "ltr"}
+      dir="ltr"
     >
+      <QuizFocusNotice warnings={quizFocus.warnings} submitted={mode === "result"}/>
       <header className="course-header">
         <a
           className="brand"
@@ -125,27 +143,11 @@ export function ChapterQuiz({
         <button className="quiz-back" onClick={() => leave(onBack)}>
           ← {t("back")}
         </button>
-        <div
-          className="language-switch"
-          role="group"
-          aria-label={t("english") + " / " + t("urdu")}
-        >
-          {(["en", "ur"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={lang === value}
-              onClick={() => setLang(value)}
-            >
-              {t(value === "en" ? "english" : "urdu")}
-            </button>
-          ))}
-        </div>
         <HeaderAccount />
       </header>
       <ChapterNavigation
         active="quiz"
-        lang={lang}
+        lang={interfaceLanguage}
         navigate={(next) =>
           onNavigate
             ? onNavigate(next)
@@ -154,7 +156,7 @@ export function ChapterQuiz({
               : onBack()
         }
       />
-      <main className="quiz-main" lang={lang}>
+      <main className="quiz-main" lang={interfaceLanguage} dir={interfaceLanguage === "ur" ? "rtl" : "ltr"}>
         <div className="quiz-heading">
           <div>
             <span className="eyebrow">
@@ -164,13 +166,13 @@ export function ChapterQuiz({
             <p>{t("subtitle")}</p>
           </div>
           <span className="quiz-count">
-            {bank.questions.length} {t("questions")}
+            {attempt.questions.length} {t("questions")}
           </span>
         </div>
         {mode === "welcome" ? (
           <>
             <section className="quiz-welcome">
-              <h2 ref={heading} tabIndex={-1}>
+              <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                 {t("card_title")}
               </h2>
               <p>{t("intro")}</p>
@@ -197,7 +199,7 @@ export function ChapterQuiz({
                 <small> / {score.total}</small>
               </span>
               <div>
-                <h2 ref={heading} tabIndex={-1}>
+                <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                   {t(score.passed ? "passed" : "retry_title")}
                 </h2>
                 <p>
@@ -205,13 +207,14 @@ export function ChapterQuiz({
                 </p>
                 <p>{t("result_intro")}</p>
                 <div className="quiz-actions">
-                  <button className="primary" onClick={retry}>
+                  {!chapterRetake(1).blocked && <button className="primary" onClick={retry}>
                     {t("retry")} →
-                  </button>
+                  </button>}
                   <button onClick={onLesson}>{t("lesson")}</button>
                 </div>
               </div>
             </section>
+            <RetakeNotice chapter={1} />
             <p className="quiz-local">{t("local")}</p>
             <details className="quiz-history">
               <summary>
@@ -246,7 +249,7 @@ export function ChapterQuiz({
                           .text,
                       )}
                     </p>
-                    {!correct && (
+                    {!correct && !chapterRetake(1).blocked && (
                       <p>
                         <strong>{t("right_answer")}: </strong>
                         {text(
@@ -255,7 +258,7 @@ export function ChapterQuiz({
                         )}
                       </p>
                     )}
-                    <p className="quiz-explanation">{text(q.explanation)}</p>
+                    {!chapterRetake(1).blocked && <p className="quiz-explanation">{text(q.explanation)}</p>}
                   </article>
                 );
               })}
@@ -280,10 +283,11 @@ export function ChapterQuiz({
                     aria-label={t("answered")}
                   />
                   <QuizScene questionId={question.id} lang={lang} />
-                  <h2 ref={heading} tabIndex={-1}>
+                  <h2 ref={heading} tabIndex={-1} lang="en" dir="ltr">
                     {text(question.stem)}
                   </h2>
-                  <fieldset className="quiz-options">
+                  <UrduQuestionHelp text={quizText(question.stem, "ur")} questionId={question.id}/>
+                  <fieldset className="quiz-options" lang="en" dir="ltr">
                     <legend className="quiz-sr-only">
                       {text(question.stem)}
                     </legend>
@@ -335,7 +339,7 @@ export function ChapterQuiz({
                 </>
               ) : (
                 <>
-                  <h2 ref={heading} tabIndex={-1}>
+                  <h2 ref={heading} tabIndex={-1} lang={interfaceLanguage}>
                     {t("review_title")}
                   </h2>
                   <p>{t("review_body")}</p>
@@ -370,7 +374,7 @@ export function ChapterQuiz({
                   <button
                     className="primary"
                     disabled={score.answered !== score.total}
-                    onClick={submit}
+                    onClick={() => submit()}
                   >
                     {t("submit")}
                   </button>

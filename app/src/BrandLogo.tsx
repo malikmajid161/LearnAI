@@ -1,5 +1,5 @@
 // Brand logo implementation. Owner: Majid.
-import wordmark from "./assets/brand/learnai-wordmark.png";
+import wordmark from "./assets/brand/learnai-wordmark.webp";
 import strings from "./shell-strings.json";
 /** Brand Logo at this module boundary. */
 export function BrandLogo() {

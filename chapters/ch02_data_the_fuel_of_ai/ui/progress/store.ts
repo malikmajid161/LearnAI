@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../../../../app/src/features/access/teacher-preview";
 // Maintains the existing module state and persistence boundary. Owner: Majid.
 import { readAccessSession } from "../../../../app/src/features/access/preview-access";
 export interface Attempt {
@@ -25,14 +26,14 @@ const blank = (): ChapterProgress => ({
   activities: {},
 });
 /** Progress Key at this module boundary. */
-export function progressKey() {
-  const s = readAccessSession();
+export function progressKey(s = readAccessSession()) {
   return `learnai.chapter2.${s?.classId ?? "local"}.${s?.id ?? "guest"}.v1`;
 }
 /** Read Progress at this module boundary. */
-export function readProgress(): ChapterProgress {
+export function readProgress(session = readAccessSession()): ChapterProgress {
+  if (isTeacherPreview(session)) return blank();
   try {
-    const p = JSON.parse(localStorage.getItem(progressKey()) ?? "null");
+    const p = JSON.parse(localStorage.getItem(progressKey(session)) ?? "null");
     return p && Array.isArray(p.attempts) && p.sections && p.activities
       ? p
       : blank();
@@ -42,6 +43,7 @@ export function readProgress(): ChapterProgress {
 }
 /** Save Progress at this module boundary. */
 export function saveProgress(p: ChapterProgress) {
+  if (isTeacherPreview()) return true;
   try {
     localStorage.setItem(progressKey(), JSON.stringify(p));
     window.dispatchEvent(new Event("learnai:chapter2-progress"));
@@ -82,6 +84,7 @@ export interface AssessmentDraft {
 }
 /** Read Draft at this module boundary. */
 export function readDraft(scope: string): AssessmentDraft | null {
+  if (isTeacherPreview()) return null;
   try {
     const d = JSON.parse(
       localStorage.getItem(progressKey() + ".draft." + scope) ?? "null",
@@ -95,6 +98,7 @@ export function readDraft(scope: string): AssessmentDraft | null {
 }
 /** Save Draft at this module boundary. */
 export function saveDraft(d: AssessmentDraft) {
+  if (isTeacherPreview()) return true;
   try {
     localStorage.setItem(
       progressKey() + ".draft." + d.scope,
@@ -107,6 +111,7 @@ export function saveDraft(d: AssessmentDraft) {
 }
 /** Clear Draft at this module boundary. */
 export function clearDraft(scope: string) {
+  if (isTeacherPreview()) return;
   try {
     localStorage.removeItem(progressKey() + ".draft." + scope);
   } catch {

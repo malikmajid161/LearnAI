@@ -1,0 +1,112 @@
+{
+  "id": "numbers",
+  "speaker": "sana",
+  "language": "en",
+  "path": "en/numbers.mp3",
+  "start": 0,
+  "end": 7.65,
+  "text": "Now I count visitors at three stalls. These are numbers I can add. What should I write beside each count?",
+  "words": [
+    {
+      "text": "Now",
+      "start": 0.1,
+      "end": 0.4
+    },
+    {
+      "text": "I",
+      "start": 0.4125,
+      "end": 0.5125
+    },
+    {
+      "text": "count",
+      "start": 0.525,
+      "end": 0.8125
+    },
+    {
+      "text": "visitors",
+      "start": 0.825,
+      "end": 1.3125
+    },
+    {
+      "text": "at",
+      "start": 1.325,
+      "end": 1.45
+    },
+    {
+      "text": "three",
+      "start": 1.4625,
+      "end": 1.6875
+    },
+    {
+      "text": "stalls",
+      "start": 1.7,
+      "end": 2.3
+    },
+    {
+      "text": "These",
+      "start": 3.1625,
+      "end": 3.45
+    },
+    {
+      "text": "are",
+      "start": 3.4625,
+      "end": 3.55
+    },
+    {
+      "text": "numbers",
+      "start": 3.5625,
+      "end": 3.9375
+    },
+    {
+      "text": "I",
+      "start": 3.95,
+      "end": 4.05
+    },
+    {
+      "text": "can",
+      "start": 4.0625,
+      "end": 4.225
+    },
+    {
+      "text": "add",
+      "start": 4.2375,
+      "end": 4.6375
+    },
+    {
+      "text": "What",
+      "start": 5.5125,
+      "end": 5.75
+    },
+    {
+      "text": "should",
+      "start": 5.7625,
+      "end": 5.9125
+    },
+    {
+      "text": "I",
+      "start": 5.925,
+      "end": 6.0125
+    },
+    {
+      "text": "write",
+      "start": 6.025,
+      "end": 6.2875
+    },
+    {
+      "text": "beside",
+      "start": 6.3,
+      "end": 6.675
+    },
+    {
+      "text": "each",
+      "start": 6.6875,
+      "end": 6.9125
+    },
+    {
+      "text": "count",
+      "start": 6.925,
+      "end": 7.4
+    }
+  ],
+  "voice": "en-US-AriaNeural"
+}

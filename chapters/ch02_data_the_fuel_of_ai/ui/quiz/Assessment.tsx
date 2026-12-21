@@ -1,5 +1,9 @@
+import { UrduQuestionHelp } from "../../../../app/src/features/assessment/UrduQuestionHelp";
+import { RetakeNotice } from "../../../../app/src/features/assessment/RetakeNotice";
+import { chapterRetake } from "../../../../app/src/features/assessment/retake";
 // Assessment implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
+import { QuizFocusNotice, useQuizFocus } from "../../../../app/src/features/assessment/useQuizFocus";
 import { type Language, ui, conceptLabel } from "../content";
 import { selectTasks, scoreTasks, taskPoints } from "./tasks";
 import { TaskInput } from "./TaskInput";
@@ -22,6 +26,7 @@ export function Assessment({
   lang: Language;
   onBack: () => void;
 }) {
+  const questionLanguage = scope === "chapter" ? "en" : lang;
   const [restored] = useState(() => readDraft(scope));
   const [history, setHistory] = useState(() =>
       readProgress().attempts.filter((a) => a.scope === scope),
@@ -35,7 +40,6 @@ export function Assessment({
     [result, setResult] = useState<Attempt | null>(null),
     [error, setError] = useState("");
   const number = history.length + 1,
-    completion = scope === "chapter" && number >= 4,
     selected = selectTasks(scope, number),
     began = useRef(restored?.began ?? Date.now()),
     submitted = useRef(false),
@@ -90,8 +94,8 @@ export function Assessment({
           limit,
           Math.round((Date.now() - began.current) / 1000),
         ),
-        awarded: completion && ready ? Math.max(0.7, score.raw) : score.raw,
-        completion: completion && ready,
+        awarded: score.raw,
+        completion: false,
         answers,
       };
     if (!recordAttempt(a)) setError(ui("storageError", lang));
@@ -110,10 +114,10 @@ export function Assessment({
         limit - Math.floor((Date.now() - began.current) / 1000),
       );
       setRemaining(left);
-      if (left === 0 && !completion) finishRef.current(true);
+      if (left === 0) finishRef.current(true);
     }, 500);
     return () => window.clearInterval(timer);
-  }, [started, result, completion]);
+  }, [started, result]);
   function start() {
     submitted.current = false;
     id.current = crypto.randomUUID();
@@ -130,6 +134,8 @@ export function Assessment({
     setStarted(false);
     setResult(null);
   }
+  const quizFocus = useQuizFocus(started && !result, id.current, () => finish(true));
+  const hideAnswers = scope === "chapter" && Boolean(result) && chapterRetake(2).blocked;
   if (result)
     return (
       <section className="c2-card c2-assessment">
@@ -164,7 +170,8 @@ export function Assessment({
               </a>
             </p>
           ))}
-        <details>
+        {scope === "chapter" && <RetakeNotice chapter={2} />}
+        {!hideAnswers && <details>
           <summary>
             {lang === "ur"
               ? "جوابات اور وضاحتیں"
@@ -172,11 +179,11 @@ export function Assessment({
           </summary>
           {selected.map((q) => (
             <article className="c2-review" key={q.id}>
-              <h3>{q.stem[lang]}</h3>
+              <h3>{q.stem[questionLanguage]}</h3>
               <p>
                 {taskPoints(q, result.answers[q.id])}/{q.answer.length}
               </p>
-              <p>{q.explanation[lang]}</p>
+              <p>{q.explanation[questionLanguage]}</p>
               <p>
                 {q.answer
                   .map((a) => q.options.find((o) => o.id === a)?.text[lang])
@@ -184,26 +191,15 @@ export function Assessment({
               </p>
             </article>
           ))}
-        </details>
+        </details>}
         <div className="c2-toolbar">
           <button onClick={onBack}>{ui("continue", lang)}</button>
-          {(scope !== "chapter" || number < 4) && (
+          {!hideAnswers && (
             <button className="primary" onClick={retry}>
               {lang === "ur" ? "پوری جانچ دوبارہ" : "New full attempt"}
             </button>
           )}
         </div>
-      </section>
-    );
-  if (!started && scope === "chapter" && history.length >= 4)
-    return (
-      <section className="c2-card">
-        <h2>{ui("result", lang)}</h2>
-        <p>
-          {ui("awarded", lang)}:{" "}
-          {Math.round(Math.max(...history.map((a) => a.awarded)) * 100)}%
-        </p>
-        <button onClick={onBack}>{ui("continue", lang)}</button>
       </section>
     );
   if (!started)
@@ -219,11 +215,11 @@ export function Assessment({
             : "mixed tasks · Easy to Hard"}
         </h2>
         <p>{ui("timed", lang)}</p>
+        <QuizFocusNotice warnings={0}/>
         <p>
           {ui("attempt", lang)} {number}
           {scope === "chapter" && number <= 3 ? " / 3" : ""}
         </p>
-        {completion && <p className="c2-insight">{ui("fourth", lang)}</p>}
         <button className="primary" onClick={start}>
           {ui("start", lang)} →
         </button>
@@ -245,6 +241,7 @@ export function Assessment({
     );
   return (
     <section className="c2-card c2-assessment">
+      <QuizFocusNotice warnings={quizFocus.warnings}/>
       <header className="c2-assessment-head">
         <div>
           <span>
@@ -261,16 +258,19 @@ export function Assessment({
         </strong>
       </header>
       <progress max={selected.length} value={index + 1} />
-      <h3 className="c2-question">{current.stem[lang]}</h3>
+      <h3 className="c2-question" lang={questionLanguage} dir={questionLanguage === "en" ? "ltr" : "rtl"}>{current.stem[questionLanguage]}</h3>
+      {scope === "chapter" && <UrduQuestionHelp text={current.stem.ur} questionId={current.id}/>}
+      <div lang={questionLanguage} dir={questionLanguage === "en" ? "ltr" : "rtl"}>
       <TaskInput
         task={current}
         answer={answers[current.id]}
-        lang={lang}
+        lang={questionLanguage}
         onChange={(a) => {
           setAnswers({ ...answers, [current.id]: a });
           setError("");
         }}
       />
+      </div>
       {error && <p role="alert">{error}</p>}
       <div className="c2-toolbar">
         <button disabled={index === 0} onClick={() => setIndex(index - 1)}>

@@ -91,6 +91,12 @@ export class OfflineAudio implements AudioPort {
   resume() {
     if (this.element.src && !this.element.ended) this.tryPlay();
   }
+  retry() {
+    if (!this.active || !this.element.src) return;
+    if (this.element.error) this.element.load();
+    this.setEnabled(true);
+    this.tryPlay();
+  }
   stop() {
     this.generation++;
     this.element.pause();

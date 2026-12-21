@@ -1,0 +1,119 @@
+{
+  "id": "3.3",
+  "chapters": [
+    {
+      "en": "Books without subject names",
+      "ur": "موضوع کے نام کے بغیر کتابیں"
+    },
+    {
+      "en": "Read the book map",
+      "ur": "کتابوں کا نقشہ پڑھیں"
+    },
+    {
+      "en": "No known answer labels",
+      "ur": "معلوم جواب کے نام نہیں"
+    },
+    {
+      "en": "Begin with centres",
+      "ur": "مرکز سے شروع کریں"
+    },
+    {
+      "en": "Assign, average, repeat",
+      "ur": "ملائیں، اوسط لیں، دہرائیں"
+    },
+    {
+      "en": "Try another group count",
+      "ur": "گروپوں کی تعداد بدلیں"
+    },
+    {
+      "en": "Do not invent subject accuracy",
+      "ur": "موضوع کی فرضی درستگی نہ بتائیں"
+    },
+    {
+      "en": "Choose the learning method",
+      "ur": "سیکھنے کا طریقہ چنیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "3.3.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "clusters",
+      "text": {
+        "en": "Robo, our library got a pile of books and nobody wrote the subjects on them. I cannot tell you which is Science and which is History. Can you still arrange them?",
+        "ur": "روبو، ہماری لائبریری میں کتابوں کا ڈھیر آیا ہے اور کسی نے ان پر مضمون نہیں لکھا۔ میں تمہیں نہیں بتا سکتی کون سی سائنس ہے اور کون سی تاریخ۔ کیا تم پھر بھی انہیں ترتیب دے سکتے ہو؟"
+      }
+    },
+    {
+      "id": "3.3.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "clusters",
+      "text": {
+        "en": "I can put similar ones together. I know two things about each book: how many pages it has, and how much of it is pictures. Thin books full of pictures will end up near each other.",
+        "ur": "میں ملتی جلتی کتابیں اکٹھی کر سکتا ہوں۔ مجھے ہر کتاب کی دو باتیں پتا ہیں: اس میں کتنے صفحے ہیں، اور کتنی تصویریں۔ تصویروں سے بھری پتلی کتابیں ایک دوسرے کے پاس آ جائیں گی۔"
+      }
+    },
+    {
+      "id": "3.3.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "clusters",
+      "text": {
+        "en": "Like sorting clothes at home without anyone naming the piles. This is called unsupervised learning, and making the groups is called clustering. But Group One does not mean Science. It is only group one.",
+        "ur": "جیسے گھر میں کپڑے الگ کرنا، بغیر کسی کے بتائے کہ ڈھیروں کے نام کیا ہیں۔ اسے ان سپروائزڈ لرننگ کہتے ہیں، اور گروہ بنانے کو کلسٹرنگ۔ لیکن گروہ ایک کا مطلب سائنس نہیں۔ وہ بس گروہ ایک ہے۔"
+      }
+    },
+    {
+      "id": "3.3.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "clusters",
+      "text": {
+        "en": "Watch how I do it. You tell me how many groups, say three. That number is called k. I pick a centre for each group, send every book to its nearest centre, then move each centre to the middle of its books. This is k-means.",
+        "ur": "دیکھو میں کیسے کرتا ہوں۔ تم بتاؤ کتنے گروہ، چلو تین۔ اس نمبر کو کے کہتے ہیں۔ میں ہر گروہ کا ایک مرکز چنتا ہوں، ہر کتاب کو سب سے قریبی مرکز کے پاس بھیجتا ہوں، پھر ہر مرکز کو اس کی کتابوں کے بیچ لے آتا ہوں۔ یہ ہے کے مینز۔"
+      }
+    },
+    {
+      "id": "3.3.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "clusters",
+      "text": {
+        "en": "And when the centre moves, a book might now be closer to a different shelf, so it changes shelves. Each round like that is called an iteration. After a few rounds, the books stop moving.",
+        "ur": "اور جب مرکز ہلتا ہے تو ہو سکتا ہے کوئی کتاب اب دوسرے شیلف کے زیادہ قریب ہو، تو وہ شیلف بدل لیتی ہے۔ ایسے ہر چکر کو اٹریشن کہتے ہیں۔ کچھ چکروں کے بعد کتابیں ہلنا بند کر دیتی ہیں۔"
+      }
+    },
+    {
+      "id": "3.3.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "clusters",
+      "text": {
+        "en": "Choosing k is your job. Ask for two groups and very different books get squeezed together. Ask for ten and books that belong together get split up. Pick the number that helps the librarian.",
+        "ur": "کے چننا تمہارا کام ہے۔ دو گروہ مانگو تو بہت مختلف کتابیں ایک ساتھ ٹھنس جائیں گی۔ دس مانگو تو ساتھ والی کتابیں بکھر جائیں گی۔ وہ نمبر چنو جس سے لائبریرین کا کام آسان ہو۔"
+      }
+    },
+    {
+      "id": "3.3.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "clusters",
+      "text": {
+        "en": "Then I cannot give you marks out of a hundred, because there is no answer key. I have to open a shelf, look at the books and ask: do these really belong together?",
+        "ur": "پھر تو میں تمہیں سو میں سے نمبر نہیں دے سکتی، کیونکہ جواب ہی نہیں ہیں۔ مجھے شیلف کھول کر کتابیں دیکھنی ہوں گی اور پوچھنا ہو گا: کیا یہ واقعی ایک ساتھ کی ہیں؟"
+      }
+    },
+    {
+      "id": "3.3.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "clusters",
+      "text": {
+        "en": "Exactly. So remember the difference. With answers, I learn to name things: that is supervised. Without answers, I learn to group things: that is unsupervised. In Chapter Four, we will measure how good a model really is.",
+        "ur": "بالکل۔ تو فرق یاد رکھو۔ جواب ہوں تو میں چیزوں کے نام بتانا سیکھتا ہوں: یہ سپروائزڈ ہے۔ جواب نہ ہوں تو میں چیزوں کے گروہ بنانا سیکھتا ہوں: یہ ان سپروائزڈ ہے۔ چوتھے باب میں ہم ناپیں گے کہ ماڈل واقعی کتنا اچھا ہے۔"
+      }
+    }
+  ]
+}

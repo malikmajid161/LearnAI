@@ -524,7 +524,7 @@
     "ur": "پیمائش اندر جاتی ہے، گروپ کا اندازہ نکلتا ہے"
   },
   "learningObjects": {
-    "en": "Animated demonstration using the current calculated results",
+    "en": "Animated explanation using the current calculated results",
     "ur": "موجودہ حساب سے متحرک وضاحت"
   },
   "groupShelf": {
@@ -568,7 +568,7 @@
     "ur": "یہ نتیجہ دوبارہ دکھائیں"
   },
   "demonstrationSteps": {
-    "en": "Follow the demonstration",
+    "en": "Follow the explanation",
     "ur": "وضاحت کے مراحل دیکھیں"
   },
   "observeAction": {

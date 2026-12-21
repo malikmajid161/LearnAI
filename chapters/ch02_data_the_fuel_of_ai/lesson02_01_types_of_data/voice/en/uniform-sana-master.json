@@ -1,0 +1,617 @@
+{
+  "text": "Robo, the school fair starts tomorrow. I have a poster, a photo, a voice message and a visitor count. Are all of these data? My poster says the fair opens at nine. Those words tell visitors when to arrive. The photo shows our stall. It shows the colour and shape of the decorations. The poster's words do not show that. My friend recorded the announcement. The recording lets me hear the words and the sound of her voice. Now I count visitors at three stalls. These are numbers I can add. What should I write beside each count? So I should choose the information that answers my question. To hear an announcement, I need sound. To compare visitor totals, I need counts.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.6375
+    },
+    {
+      "text": "the",
+      "start": 0.7875,
+      "end": 0.9
+    },
+    {
+      "text": "school",
+      "start": 0.9125,
+      "end": 1.25
+    },
+    {
+      "text": "fair",
+      "start": 1.275,
+      "end": 1.5375
+    },
+    {
+      "text": "starts",
+      "start": 1.5625,
+      "end": 1.925
+    },
+    {
+      "text": "tomorrow",
+      "start": 1.95,
+      "end": 2.5125
+    },
+    {
+      "text": "I",
+      "start": 3.4,
+      "end": 3.5875
+    },
+    {
+      "text": "have",
+      "start": 3.6125,
+      "end": 3.75
+    },
+    {
+      "text": "a",
+      "start": 3.7625,
+      "end": 3.8375
+    },
+    {
+      "text": "poster",
+      "start": 3.8625,
+      "end": 4.325
+    },
+    {
+      "text": "a",
+      "start": 4.4875,
+      "end": 4.55
+    },
+    {
+      "text": "photo",
+      "start": 4.575,
+      "end": 4.9125
+    },
+    {
+      "text": "a",
+      "start": 5.1125,
+      "end": 5.175
+    },
+    {
+      "text": "voice",
+      "start": 5.2,
+      "end": 5.475
+    },
+    {
+      "text": "message",
+      "start": 5.4875,
+      "end": 5.875
+    },
+    {
+      "text": "and",
+      "start": 5.9,
+      "end": 6.0125
+    },
+    {
+      "text": "a",
+      "start": 6.0375,
+      "end": 6.0875
+    },
+    {
+      "text": "visitor",
+      "start": 6.1125,
+      "end": 6.475
+    },
+    {
+      "text": "count",
+      "start": 6.5,
+      "end": 6.9
+    },
+    {
+      "text": "Are",
+      "start": 7.7625,
+      "end": 8.0
+    },
+    {
+      "text": "all",
+      "start": 8.025,
+      "end": 8.175
+    },
+    {
+      "text": "of",
+      "start": 8.2,
+      "end": 8.3
+    },
+    {
+      "text": "these",
+      "start": 8.325,
+      "end": 8.525
+    },
+    {
+      "text": "data",
+      "start": 8.55,
+      "end": 8.975
+    },
+    {
+      "text": "My",
+      "start": 9.85,
+      "end": 10.0125
+    },
+    {
+      "text": "poster",
+      "start": 10.0375,
+      "end": 10.5125
+    },
+    {
+      "text": "says",
+      "start": 10.5375,
+      "end": 10.7625
+    },
+    {
+      "text": "the",
+      "start": 10.7875,
+      "end": 10.9
+    },
+    {
+      "text": "fair",
+      "start": 10.9125,
+      "end": 11.1875
+    },
+    {
+      "text": "opens",
+      "start": 11.2125,
+      "end": 11.55
+    },
+    {
+      "text": "at",
+      "start": 11.575,
+      "end": 11.6875
+    },
+    {
+      "text": "nine",
+      "start": 11.7125,
+      "end": 12.0875
+    },
+    {
+      "text": "Those",
+      "start": 12.975,
+      "end": 13.275
+    },
+    {
+      "text": "words",
+      "start": 13.3,
+      "end": 13.6125
+    },
+    {
+      "text": "tell",
+      "start": 13.6375,
+      "end": 13.85
+    },
+    {
+      "text": "visitors",
+      "start": 13.8625,
+      "end": 14.35
+    },
+    {
+      "text": "when",
+      "start": 14.375,
+      "end": 14.5875
+    },
+    {
+      "text": "to",
+      "start": 14.6125,
+      "end": 14.7375
+    },
+    {
+      "text": "arrive",
+      "start": 14.7625,
+      "end": 15.275
+    },
+    {
+      "text": "The",
+      "start": 16.15,
+      "end": 16.3
+    },
+    {
+      "text": "photo",
+      "start": 16.325,
+      "end": 16.6375
+    },
+    {
+      "text": "shows",
+      "start": 16.6625,
+      "end": 16.9875
+    },
+    {
+      "text": "our",
+      "start": 17.0125,
+      "end": 17.1375
+    },
+    {
+      "text": "stall",
+      "start": 17.1625,
+      "end": 17.675
+    },
+    {
+      "text": "It",
+      "start": 18.55,
+      "end": 18.7125
+    },
+    {
+      "text": "shows",
+      "start": 18.725,
+      "end": 19.0125
+    },
+    {
+      "text": "the",
+      "start": 19.0375,
+      "end": 19.15
+    },
+    {
+      "text": "colour",
+      "start": 19.175,
+      "end": 19.5125
+    },
+    {
+      "text": "and",
+      "start": 19.525,
+      "end": 19.625
+    },
+    {
+      "text": "shape",
+      "start": 19.65,
+      "end": 19.975
+    },
+    {
+      "text": "of",
+      "start": 19.9875,
+      "end": 20.0875
+    },
+    {
+      "text": "the",
+      "start": 20.1125,
+      "end": 20.2125
+    },
+    {
+      "text": "decorations",
+      "start": 20.2375,
+      "end": 21.025
+    },
+    {
+      "text": "The",
+      "start": 21.9,
+      "end": 22.05
+    },
+    {
+      "text": "poster's",
+      "start": 22.075,
+      "end": 22.5625
+    },
+    {
+      "text": "words",
+      "start": 22.5875,
+      "end": 22.925
+    },
+    {
+      "text": "do",
+      "start": 22.95,
+      "end": 23.075
+    },
+    {
+      "text": "not",
+      "start": 23.0875,
+      "end": 23.2875
+    },
+    {
+      "text": "show",
+      "start": 23.3125,
+      "end": 23.5625
+    },
+    {
+      "text": "that",
+      "start": 23.575,
+      "end": 23.925
+    },
+    {
+      "text": "My",
+      "start": 24.7875,
+      "end": 24.9625
+    },
+    {
+      "text": "friend",
+      "start": 24.9875,
+      "end": 25.3375
+    },
+    {
+      "text": "recorded",
+      "start": 25.35,
+      "end": 25.85
+    },
+    {
+      "text": "the",
+      "start": 25.875,
+      "end": 25.975
+    },
+    {
+      "text": "announcement",
+      "start": 26.0,
+      "end": 26.6625
+    },
+    {
+      "text": "The",
+      "start": 27.5375,
+      "end": 27.6625
+    },
+    {
+      "text": "recording",
+      "start": 27.675,
+      "end": 28.15
+    },
+    {
+      "text": "lets",
+      "start": 28.1625,
+      "end": 28.375
+    },
+    {
+      "text": "me",
+      "start": 28.3875,
+      "end": 28.5125
+    },
+    {
+      "text": "hear",
+      "start": 28.5375,
+      "end": 28.7375
+    },
+    {
+      "text": "the",
+      "start": 28.7625,
+      "end": 28.875
+    },
+    {
+      "text": "words",
+      "start": 28.9,
+      "end": 29.25
+    },
+    {
+      "text": "and",
+      "start": 29.2625,
+      "end": 29.3625
+    },
+    {
+      "text": "the",
+      "start": 29.3875,
+      "end": 29.4875
+    },
+    {
+      "text": "sound",
+      "start": 29.5125,
+      "end": 29.8
+    },
+    {
+      "text": "of",
+      "start": 29.8125,
+      "end": 29.8875
+    },
+    {
+      "text": "her",
+      "start": 29.9125,
+      "end": 30.0375
+    },
+    {
+      "text": "voice",
+      "start": 30.0625,
+      "end": 30.5375
+    },
+    {
+      "text": "Now",
+      "start": 31.4,
+      "end": 31.675
+    },
+    {
+      "text": "I",
+      "start": 31.6875,
+      "end": 31.7625
+    },
+    {
+      "text": "count",
+      "start": 31.7875,
+      "end": 32.05
+    },
+    {
+      "text": "visitors",
+      "start": 32.075,
+      "end": 32.55
+    },
+    {
+      "text": "at",
+      "start": 32.5625,
+      "end": 32.6625
+    },
+    {
+      "text": "three",
+      "start": 32.6875,
+      "end": 32.9125
+    },
+    {
+      "text": "stalls",
+      "start": 32.9375,
+      "end": 33.5
+    },
+    {
+      "text": "These",
+      "start": 34.375,
+      "end": 34.6375
+    },
+    {
+      "text": "are",
+      "start": 34.6625,
+      "end": 34.75
+    },
+    {
+      "text": "numbers",
+      "start": 34.775,
+      "end": 35.175
+    },
+    {
+      "text": "I",
+      "start": 35.2,
+      "end": 35.2875
+    },
+    {
+      "text": "can",
+      "start": 35.3125,
+      "end": 35.475
+    },
+    {
+      "text": "add",
+      "start": 35.5,
+      "end": 35.8375
+    },
+    {
+      "text": "What",
+      "start": 36.7125,
+      "end": 36.9125
+    },
+    {
+      "text": "should",
+      "start": 36.9375,
+      "end": 37.0875
+    },
+    {
+      "text": "I",
+      "start": 37.1125,
+      "end": 37.175
+    },
+    {
+      "text": "write",
+      "start": 37.2,
+      "end": 37.45
+    },
+    {
+      "text": "beside",
+      "start": 37.4625,
+      "end": 37.8375
+    },
+    {
+      "text": "each",
+      "start": 37.8625,
+      "end": 38.0125
+    },
+    {
+      "text": "count",
+      "start": 38.0375,
+      "end": 38.4625
+    },
+    {
+      "text": "So",
+      "start": 39.325,
+      "end": 39.5375
+    },
+    {
+      "text": "I",
+      "start": 39.5625,
+      "end": 39.625
+    },
+    {
+      "text": "should",
+      "start": 39.65,
+      "end": 39.85
+    },
+    {
+      "text": "choose",
+      "start": 39.875,
+      "end": 40.1375
+    },
+    {
+      "text": "the",
+      "start": 40.1625,
+      "end": 40.2625
+    },
+    {
+      "text": "information",
+      "start": 40.2875,
+      "end": 40.9125
+    },
+    {
+      "text": "that",
+      "start": 40.9375,
+      "end": 41.075
+    },
+    {
+      "text": "answers",
+      "start": 41.1,
+      "end": 41.45
+    },
+    {
+      "text": "my",
+      "start": 41.475,
+      "end": 41.625
+    },
+    {
+      "text": "question",
+      "start": 41.65,
+      "end": 42.175
+    },
+    {
+      "text": "To",
+      "start": 43.0625,
+      "end": 43.175
+    },
+    {
+      "text": "hear",
+      "start": 43.2,
+      "end": 43.4125
+    },
+    {
+      "text": "an",
+      "start": 43.425,
+      "end": 43.5
+    },
+    {
+      "text": "announcement",
+      "start": 43.525,
+      "end": 44.0875
+    },
+    {
+      "text": "I",
+      "start": 44.2875,
+      "end": 44.3375
+    },
+    {
+      "text": "need",
+      "start": 44.35,
+      "end": 44.5875
+    },
+    {
+      "text": "sound",
+      "start": 44.6125,
+      "end": 45.1
+    },
+    {
+      "text": "To",
+      "start": 45.9875,
+      "end": 46.125
+    },
+    {
+      "text": "compare",
+      "start": 46.15,
+      "end": 46.525
+    },
+    {
+      "text": "visitor",
+      "start": 46.55,
+      "end": 46.925
+    },
+    {
+      "text": "totals",
+      "start": 46.9375,
+      "end": 47.3375
+    },
+    {
+      "text": "I",
+      "start": 47.55,
+      "end": 47.6
+    },
+    {
+      "text": "need",
+      "start": 47.625,
+      "end": 47.8625
+    },
+    {
+      "text": "counts",
+      "start": 47.8875,
+      "end": 48.3875
+    }
+  ]
+}

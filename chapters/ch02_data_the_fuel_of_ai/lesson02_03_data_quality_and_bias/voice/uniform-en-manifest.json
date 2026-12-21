@@ -1,0 +1,1834 @@
+{
+  "provider": "Microsoft Edge neural TTS",
+  "language": "en",
+  "clips": [
+    {
+      "id": "garden",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 0.04000000000000001,
+      "end": 6.8925,
+      "text": "Robo, our garden model looks good on leaves from sunny places. Can we trust it on leaves from the shade too?",
+      "words": [
+        {
+          "text": "Robo",
+          "start": 0.1,
+          "end": 0.6
+        },
+        {
+          "text": "our",
+          "start": 0.825,
+          "end": 0.9875
+        },
+        {
+          "text": "garden",
+          "start": 1.0125,
+          "end": 1.3375
+        },
+        {
+          "text": "model",
+          "start": 1.3625,
+          "end": 1.6875
+        },
+        {
+          "text": "looks",
+          "start": 1.7125,
+          "end": 1.9375
+        },
+        {
+          "text": "good",
+          "start": 1.9625,
+          "end": 2.15
+        },
+        {
+          "text": "on",
+          "start": 2.175,
+          "end": 2.3
+        },
+        {
+          "text": "leaves",
+          "start": 2.325,
+          "end": 2.6125
+        },
+        {
+          "text": "from",
+          "start": 2.6375,
+          "end": 2.8
+        },
+        {
+          "text": "sunny",
+          "start": 2.825,
+          "end": 3.1125
+        },
+        {
+          "text": "places",
+          "start": 3.1375,
+          "end": 3.6875
+        },
+        {
+          "text": "Can",
+          "start": 4.5625,
+          "end": 4.7375
+        },
+        {
+          "text": "we",
+          "start": 4.7625,
+          "end": 4.8875
+        },
+        {
+          "text": "trust",
+          "start": 4.9,
+          "end": 5.2375
+        },
+        {
+          "text": "it",
+          "start": 5.2625,
+          "end": 5.3375
+        },
+        {
+          "text": "on",
+          "start": 5.3625,
+          "end": 5.5
+        },
+        {
+          "text": "leaves",
+          "start": 5.5125,
+          "end": 5.8375
+        },
+        {
+          "text": "from",
+          "start": 5.8625,
+          "end": 6.025
+        },
+        {
+          "text": "the",
+          "start": 6.05,
+          "end": 6.125
+        },
+        {
+          "text": "shade",
+          "start": 6.15,
+          "end": 6.475
+        },
+        {
+          "text": "too",
+          "start": 6.5,
+          "end": 6.8125
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "missing",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 7.640000000000001,
+      "end": 12.7925,
+      "text": "One row has a blank measurement. Should I put zero there so every row is full?",
+      "words": [
+        {
+          "text": "One",
+          "start": 7.7,
+          "end": 8.025
+        },
+        {
+          "text": "row",
+          "start": 8.05,
+          "end": 8.25
+        },
+        {
+          "text": "has",
+          "start": 8.2625,
+          "end": 8.475
+        },
+        {
+          "text": "a",
+          "start": 8.5,
+          "end": 8.5625
+        },
+        {
+          "text": "blank",
+          "start": 8.575,
+          "end": 8.9125
+        },
+        {
+          "text": "measurement",
+          "start": 8.925,
+          "end": 9.525
+        },
+        {
+          "text": "Should",
+          "start": 10.4,
+          "end": 10.6375
+        },
+        {
+          "text": "I",
+          "start": 10.6625,
+          "end": 10.725
+        },
+        {
+          "text": "put",
+          "start": 10.7375,
+          "end": 10.9375
+        },
+        {
+          "text": "zero",
+          "start": 10.9625,
+          "end": 11.2875
+        },
+        {
+          "text": "there",
+          "start": 11.3125,
+          "end": 11.5
+        },
+        {
+          "text": "so",
+          "start": 11.525,
+          "end": 11.7
+        },
+        {
+          "text": "every",
+          "start": 11.7125,
+          "end": 11.95
+        },
+        {
+          "text": "row",
+          "start": 11.975,
+          "end": 12.1875
+        },
+        {
+          "text": "is",
+          "start": 12.2125,
+          "end": 12.325
+        },
+        {
+          "text": "full",
+          "start": 12.35,
+          "end": 12.7125
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "duplicate",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 13.5275,
+      "end": 19.055,
+      "text": "I also copied the same leaf row twice. Does a second copy give us a new example?",
+      "words": [
+        {
+          "text": "I",
+          "start": 13.5875,
+          "end": 13.775
+        },
+        {
+          "text": "also",
+          "start": 13.8,
+          "end": 14.0625
+        },
+        {
+          "text": "copied",
+          "start": 14.0875,
+          "end": 14.45
+        },
+        {
+          "text": "the",
+          "start": 14.475,
+          "end": 14.5625
+        },
+        {
+          "text": "same",
+          "start": 14.575,
+          "end": 14.8625
+        },
+        {
+          "text": "leaf",
+          "start": 14.875,
+          "end": 15.1
+        },
+        {
+          "text": "row",
+          "start": 15.125,
+          "end": 15.2625
+        },
+        {
+          "text": "twice",
+          "start": 15.275,
+          "end": 15.7625
+        },
+        {
+          "text": "Does",
+          "start": 16.65,
+          "end": 16.8625
+        },
+        {
+          "text": "a",
+          "start": 16.8875,
+          "end": 16.95
+        },
+        {
+          "text": "second",
+          "start": 16.975,
+          "end": 17.3375
+        },
+        {
+          "text": "copy",
+          "start": 17.3625,
+          "end": 17.7
+        },
+        {
+          "text": "give",
+          "start": 17.725,
+          "end": 17.9125
+        },
+        {
+          "text": "us",
+          "start": 17.9375,
+          "end": 18.0625
+        },
+        {
+          "text": "a",
+          "start": 18.0875,
+          "end": 18.15
+        },
+        {
+          "text": "new",
+          "start": 18.175,
+          "end": 18.35
+        },
+        {
+          "text": "example",
+          "start": 18.3625,
+          "end": 18.975
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "wrong-label",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 19.790000000000003,
+      "end": 26.005,
+      "text": "This healthy leaf was named damaged. That is a wrong label, just like the bottle we named as a can.",
+      "words": [
+        {
+          "text": "This",
+          "start": 19.85,
+          "end": 20.1
+        },
+        {
+          "text": "healthy",
+          "start": 20.125,
+          "end": 20.4625
+        },
+        {
+          "text": "leaf",
+          "start": 20.475,
+          "end": 20.7875
+        },
+        {
+          "text": "was",
+          "start": 20.8125,
+          "end": 20.9875
+        },
+        {
+          "text": "named",
+          "start": 21.0,
+          "end": 21.2875
+        },
+        {
+          "text": "damaged",
+          "start": 21.3125,
+          "end": 21.8125
+        },
+        {
+          "text": "That",
+          "start": 22.675,
+          "end": 22.9
+        },
+        {
+          "text": "is",
+          "start": 22.925,
+          "end": 23.025
+        },
+        {
+          "text": "a",
+          "start": 23.05,
+          "end": 23.1125
+        },
+        {
+          "text": "wrong",
+          "start": 23.1375,
+          "end": 23.4
+        },
+        {
+          "text": "label",
+          "start": 23.425,
+          "end": 23.7875
+        },
+        {
+          "text": "just",
+          "start": 24.0,
+          "end": 24.2375
+        },
+        {
+          "text": "like",
+          "start": 24.25,
+          "end": 24.4
+        },
+        {
+          "text": "the",
+          "start": 24.425,
+          "end": 24.5375
+        },
+        {
+          "text": "bottle",
+          "start": 24.55,
+          "end": 24.8625
+        },
+        {
+          "text": "we",
+          "start": 24.8875,
+          "end": 25.0
+        },
+        {
+          "text": "named",
+          "start": 25.0125,
+          "end": 25.275
+        },
+        {
+          "text": "as",
+          "start": 25.3,
+          "end": 25.4125
+        },
+        {
+          "text": "a",
+          "start": 25.4375,
+          "end": 25.5
+        },
+        {
+          "text": "can",
+          "start": 25.5125,
+          "end": 25.925
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "bias",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 26.7525,
+      "end": 36.004999999999995,
+      "text": "The shade group was missing from our teaching data. So the examples were uneven. That can make the model less useful for that part of the garden.",
+      "words": [
+        {
+          "text": "The",
+          "start": 26.8125,
+          "end": 26.95
+        },
+        {
+          "text": "shade",
+          "start": 26.9625,
+          "end": 27.25
+        },
+        {
+          "text": "group",
+          "start": 27.275,
+          "end": 27.525
+        },
+        {
+          "text": "was",
+          "start": 27.55,
+          "end": 27.725
+        },
+        {
+          "text": "missing",
+          "start": 27.7375,
+          "end": 28.0625
+        },
+        {
+          "text": "from",
+          "start": 28.0875,
+          "end": 28.275
+        },
+        {
+          "text": "our",
+          "start": 28.3,
+          "end": 28.425
+        },
+        {
+          "text": "teaching",
+          "start": 28.45,
+          "end": 28.8375
+        },
+        {
+          "text": "data",
+          "start": 28.85,
+          "end": 29.25
+        },
+        {
+          "text": "So",
+          "start": 30.125,
+          "end": 30.3625
+        },
+        {
+          "text": "the",
+          "start": 30.375,
+          "end": 30.475
+        },
+        {
+          "text": "examples",
+          "start": 30.5,
+          "end": 31.175
+        },
+        {
+          "text": "were",
+          "start": 31.2,
+          "end": 31.3875
+        },
+        {
+          "text": "uneven",
+          "start": 31.4125,
+          "end": 31.9375
+        },
+        {
+          "text": "That",
+          "start": 32.8125,
+          "end": 33.05
+        },
+        {
+          "text": "can",
+          "start": 33.075,
+          "end": 33.225
+        },
+        {
+          "text": "make",
+          "start": 33.25,
+          "end": 33.4125
+        },
+        {
+          "text": "the",
+          "start": 33.4375,
+          "end": 33.5375
+        },
+        {
+          "text": "model",
+          "start": 33.55,
+          "end": 33.9375
+        },
+        {
+          "text": "less",
+          "start": 33.9625,
+          "end": 34.1875
+        },
+        {
+          "text": "useful",
+          "start": 34.2125,
+          "end": 34.6
+        },
+        {
+          "text": "for",
+          "start": 34.625,
+          "end": 34.7625
+        },
+        {
+          "text": "that",
+          "start": 34.775,
+          "end": 34.975
+        },
+        {
+          "text": "part",
+          "start": 34.9875,
+          "end": 35.225
+        },
+        {
+          "text": "of",
+          "start": 35.2375,
+          "end": 35.3125
+        },
+        {
+          "text": "the",
+          "start": 35.3375,
+          "end": 35.4375
+        },
+        {
+          "text": "garden",
+          "start": 35.4625,
+          "end": 35.925
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "recap",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 36.7525,
+      "end": 47.004999999999995,
+      "text": "I will check missing values, duplicates, wrong labels and missing groups. Before I trust a result, I will ask what examples the model saw, and whose examples it did not see.",
+      "words": [
+        {
+          "text": "I",
+          "start": 36.8125,
+          "end": 36.9625
+        },
+        {
+          "text": "will",
+          "start": 36.975,
+          "end": 37.125
+        },
+        {
+          "text": "check",
+          "start": 37.15,
+          "end": 37.4
+        },
+        {
+          "text": "missing",
+          "start": 37.425,
+          "end": 37.7375
+        },
+        {
+          "text": "values",
+          "start": 37.7625,
+          "end": 38.1875
+        },
+        {
+          "text": "duplicates",
+          "start": 38.375,
+          "end": 38.95
+        },
+        {
+          "text": "wrong",
+          "start": 39.15,
+          "end": 39.3625
+        },
+        {
+          "text": "labels",
+          "start": 39.3875,
+          "end": 39.7625
+        },
+        {
+          "text": "and",
+          "start": 39.775,
+          "end": 39.875
+        },
+        {
+          "text": "missing",
+          "start": 39.9,
+          "end": 40.1625
+        },
+        {
+          "text": "groups",
+          "start": 40.175,
+          "end": 40.5875
+        },
+        {
+          "text": "Before",
+          "start": 41.475,
+          "end": 41.825
+        },
+        {
+          "text": "I",
+          "start": 41.85,
+          "end": 41.9
+        },
+        {
+          "text": "trust",
+          "start": 41.9125,
+          "end": 42.225
+        },
+        {
+          "text": "a",
+          "start": 42.25,
+          "end": 42.2875
+        },
+        {
+          "text": "result",
+          "start": 42.3125,
+          "end": 42.7375
+        },
+        {
+          "text": "I",
+          "start": 42.9625,
+          "end": 43.0125
+        },
+        {
+          "text": "will",
+          "start": 43.025,
+          "end": 43.175
+        },
+        {
+          "text": "ask",
+          "start": 43.2,
+          "end": 43.45
+        },
+        {
+          "text": "what",
+          "start": 43.475,
+          "end": 43.6125
+        },
+        {
+          "text": "examples",
+          "start": 43.625,
+          "end": 44.15
+        },
+        {
+          "text": "the",
+          "start": 44.175,
+          "end": 44.275
+        },
+        {
+          "text": "model",
+          "start": 44.2875,
+          "end": 44.5875
+        },
+        {
+          "text": "saw",
+          "start": 44.6125,
+          "end": 44.9
+        },
+        {
+          "text": "and",
+          "start": 45.15,
+          "end": 45.2625
+        },
+        {
+          "text": "whose",
+          "start": 45.2875,
+          "end": 45.4625
+        },
+        {
+          "text": "examples",
+          "start": 45.4875,
+          "end": 46.0375
+        },
+        {
+          "text": "it",
+          "start": 46.0625,
+          "end": 46.15
+        },
+        {
+          "text": "did",
+          "start": 46.175,
+          "end": 46.325
+        },
+        {
+          "text": "not",
+          "start": 46.35,
+          "end": 46.525
+        },
+        {
+          "text": "see",
+          "start": 46.55,
+          "end": 46.925
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "check-data",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 0.04000000000000001,
+      "end": 12.555,
+      "text": "Not without checking. Our teaching examples came only from sunny places. They do not show all the conditions in the garden. First we will inspect the information, then test both groups.",
+      "words": [
+        {
+          "text": "Not",
+          "start": 0.1,
+          "end": 0.4125
+        },
+        {
+          "text": "without",
+          "start": 0.4375,
+          "end": 0.7875
+        },
+        {
+          "text": "checking",
+          "start": 0.8,
+          "end": 1.2375
+        },
+        {
+          "text": "Our",
+          "start": 2.1,
+          "end": 2.325
+        },
+        {
+          "text": "teaching",
+          "start": 2.35,
+          "end": 2.7125
+        },
+        {
+          "text": "examples",
+          "start": 2.7375,
+          "end": 3.325
+        },
+        {
+          "text": "came",
+          "start": 3.35,
+          "end": 3.5625
+        },
+        {
+          "text": "only",
+          "start": 3.5875,
+          "end": 3.8625
+        },
+        {
+          "text": "from",
+          "start": 3.8875,
+          "end": 4.075
+        },
+        {
+          "text": "sunny",
+          "start": 4.1,
+          "end": 4.4125
+        },
+        {
+          "text": "places",
+          "start": 4.4375,
+          "end": 5.0375
+        },
+        {
+          "text": "They",
+          "start": 5.9125,
+          "end": 6.0625
+        },
+        {
+          "text": "do",
+          "start": 6.075,
+          "end": 6.2
+        },
+        {
+          "text": "not",
+          "start": 6.2125,
+          "end": 6.4125
+        },
+        {
+          "text": "show",
+          "start": 6.4375,
+          "end": 6.7
+        },
+        {
+          "text": "all",
+          "start": 6.725,
+          "end": 6.925
+        },
+        {
+          "text": "the",
+          "start": 6.95,
+          "end": 7.0625
+        },
+        {
+          "text": "conditions",
+          "start": 7.0875,
+          "end": 7.6625
+        },
+        {
+          "text": "in",
+          "start": 7.6875,
+          "end": 7.75
+        },
+        {
+          "text": "the",
+          "start": 7.775,
+          "end": 7.875
+        },
+        {
+          "text": "garden",
+          "start": 7.8875,
+          "end": 8.35
+        },
+        {
+          "text": "First",
+          "start": 9.225,
+          "end": 9.5875
+        },
+        {
+          "text": "we",
+          "start": 9.6125,
+          "end": 9.725
+        },
+        {
+          "text": "will",
+          "start": 9.75,
+          "end": 9.9
+        },
+        {
+          "text": "inspect",
+          "start": 9.925,
+          "end": 10.3
+        },
+        {
+          "text": "the",
+          "start": 10.325,
+          "end": 10.4125
+        },
+        {
+          "text": "information",
+          "start": 10.4375,
+          "end": 11.1
+        },
+        {
+          "text": "then",
+          "start": 11.2875,
+          "end": 11.4625
+        },
+        {
+          "text": "test",
+          "start": 11.4875,
+          "end": 11.8
+        },
+        {
+          "text": "both",
+          "start": 11.8125,
+          "end": 12.05
+        },
+        {
+          "text": "groups",
+          "start": 12.0625,
+          "end": 12.475
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "missing-answer",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 13.29,
+      "end": 26.4425,
+      "text": "No. If you did not measure a leaf, that does not mean its size is zero. It is like being absent on exam day: absent is not the same as scoring zero. Measure it again, or leave that row out.",
+      "words": [
+        {
+          "text": "No.",
+          "start": 13.35,
+          "end": 13.9375
+        },
+        {
+          "text": "If",
+          "start": 14.8125,
+          "end": 14.9875
+        },
+        {
+          "text": "you",
+          "start": 15.0125,
+          "end": 15.1125
+        },
+        {
+          "text": "did",
+          "start": 15.125,
+          "end": 15.2875
+        },
+        {
+          "text": "not",
+          "start": 15.3125,
+          "end": 15.5125
+        },
+        {
+          "text": "measure",
+          "start": 15.525,
+          "end": 15.825
+        },
+        {
+          "text": "a",
+          "start": 15.85,
+          "end": 15.9
+        },
+        {
+          "text": "leaf",
+          "start": 15.9125,
+          "end": 16.225
+        },
+        {
+          "text": "that",
+          "start": 16.4125,
+          "end": 16.55
+        },
+        {
+          "text": "does",
+          "start": 16.575,
+          "end": 16.75
+        },
+        {
+          "text": "not",
+          "start": 16.775,
+          "end": 16.975
+        },
+        {
+          "text": "mean",
+          "start": 17.0,
+          "end": 17.1625
+        },
+        {
+          "text": "its",
+          "start": 17.175,
+          "end": 17.3125
+        },
+        {
+          "text": "size",
+          "start": 17.325,
+          "end": 17.6125
+        },
+        {
+          "text": "is",
+          "start": 17.6375,
+          "end": 17.7625
+        },
+        {
+          "text": "zero",
+          "start": 17.7875,
+          "end": 18.1875
+        },
+        {
+          "text": "It",
+          "start": 19.075,
+          "end": 19.225
+        },
+        {
+          "text": "is",
+          "start": 19.25,
+          "end": 19.3625
+        },
+        {
+          "text": "like",
+          "start": 19.375,
+          "end": 19.5375
+        },
+        {
+          "text": "being",
+          "start": 19.55,
+          "end": 19.7875
+        },
+        {
+          "text": "absent",
+          "start": 19.8125,
+          "end": 20.175
+        },
+        {
+          "text": "on",
+          "start": 20.2,
+          "end": 20.3125
+        },
+        {
+          "text": "exam",
+          "start": 20.3375,
+          "end": 20.7
+        },
+        {
+          "text": "day",
+          "start": 20.725,
+          "end": 20.95
+        },
+        {
+          "text": "absent",
+          "start": 21.15,
+          "end": 21.525
+        },
+        {
+          "text": "is",
+          "start": 21.5375,
+          "end": 21.6625
+        },
+        {
+          "text": "not",
+          "start": 21.6875,
+          "end": 21.875
+        },
+        {
+          "text": "the",
+          "start": 21.9,
+          "end": 22.0
+        },
+        {
+          "text": "same",
+          "start": 22.0125,
+          "end": 22.2875
+        },
+        {
+          "text": "as",
+          "start": 22.3125,
+          "end": 22.4125
+        },
+        {
+          "text": "scoring",
+          "start": 22.4375,
+          "end": 22.8375
+        },
+        {
+          "text": "zero",
+          "start": 22.85,
+          "end": 23.2625
+        },
+        {
+          "text": "Measure",
+          "start": 24.15,
+          "end": 24.5625
+        },
+        {
+          "text": "it",
+          "start": 24.5875,
+          "end": 24.6625
+        },
+        {
+          "text": "again",
+          "start": 24.6875,
+          "end": 25.0375
+        },
+        {
+          "text": "or",
+          "start": 25.2375,
+          "end": 25.3625
+        },
+        {
+          "text": "leave",
+          "start": 25.3875,
+          "end": 25.6125
+        },
+        {
+          "text": "that",
+          "start": 25.6375,
+          "end": 25.825
+        },
+        {
+          "text": "row",
+          "start": 25.85,
+          "end": 26.05
+        },
+        {
+          "text": "out",
+          "start": 26.0625,
+          "end": 26.3625
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "duplicate-answer",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 27.177500000000002,
+      "end": 40.43,
+      "text": "No. It repeats the same observation. Our check counts the duplicate and keeps one copy. A genuinely new leaf can add information. A copied row does not add variety.",
+      "words": [
+        {
+          "text": "No.",
+          "start": 27.2375,
+          "end": 27.825
+        },
+        {
+          "text": "It",
+          "start": 28.7,
+          "end": 28.8875
+        },
+        {
+          "text": "repeats",
+          "start": 28.9125,
+          "end": 29.3375
+        },
+        {
+          "text": "the",
+          "start": 29.3625,
+          "end": 29.4875
+        },
+        {
+          "text": "same",
+          "start": 29.5,
+          "end": 29.8
+        },
+        {
+          "text": "observation",
+          "start": 29.825,
+          "end": 30.6125
+        },
+        {
+          "text": "Our",
+          "start": 31.4875,
+          "end": 31.675
+        },
+        {
+          "text": "check",
+          "start": 31.6875,
+          "end": 31.9375
+        },
+        {
+          "text": "counts",
+          "start": 31.9625,
+          "end": 32.2625
+        },
+        {
+          "text": "the",
+          "start": 32.2875,
+          "end": 32.4125
+        },
+        {
+          "text": "duplicate",
+          "start": 32.4375,
+          "end": 33.0
+        },
+        {
+          "text": "and",
+          "start": 33.025,
+          "end": 33.1375
+        },
+        {
+          "text": "keeps",
+          "start": 33.1625,
+          "end": 33.4125
+        },
+        {
+          "text": "one",
+          "start": 33.4375,
+          "end": 33.6375
+        },
+        {
+          "text": "copy",
+          "start": 33.6625,
+          "end": 34.1375
+        },
+        {
+          "text": "A",
+          "start": 35.025,
+          "end": 35.175
+        },
+        {
+          "text": "genuinely",
+          "start": 35.1875,
+          "end": 35.7375
+        },
+        {
+          "text": "new",
+          "start": 35.7625,
+          "end": 35.9625
+        },
+        {
+          "text": "leaf",
+          "start": 35.9875,
+          "end": 36.2875
+        },
+        {
+          "text": "can",
+          "start": 36.3125,
+          "end": 36.475
+        },
+        {
+          "text": "add",
+          "start": 36.5,
+          "end": 36.6875
+        },
+        {
+          "text": "information",
+          "start": 36.7,
+          "end": 37.425
+        },
+        {
+          "text": "A",
+          "start": 38.3,
+          "end": 38.425
+        },
+        {
+          "text": "copied",
+          "start": 38.4375,
+          "end": 38.825
+        },
+        {
+          "text": "row",
+          "start": 38.85,
+          "end": 39.0875
+        },
+        {
+          "text": "does",
+          "start": 39.1,
+          "end": 39.2875
+        },
+        {
+          "text": "not",
+          "start": 39.3125,
+          "end": 39.5375
+        },
+        {
+          "text": "add",
+          "start": 39.5625,
+          "end": 39.725
+        },
+        {
+          "text": "variety",
+          "start": 39.75,
+          "end": 40.35
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "quality",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 41.177499999999995,
+      "end": 51.855,
+      "text": "Right. Good data needs useful measurements, checked labels and examples that fit the task. Cleaning the rows matters, but a clean dataset can still miss an important group.",
+      "words": [
+        {
+          "text": "Right",
+          "start": 41.2375,
+          "end": 41.8
+        },
+        {
+          "text": "Good",
+          "start": 42.6625,
+          "end": 42.9
+        },
+        {
+          "text": "data",
+          "start": 42.925,
+          "end": 43.1875
+        },
+        {
+          "text": "needs",
+          "start": 43.2125,
+          "end": 43.4625
+        },
+        {
+          "text": "useful",
+          "start": 43.4875,
+          "end": 43.8375
+        },
+        {
+          "text": "measurements",
+          "start": 43.85,
+          "end": 44.375
+        },
+        {
+          "text": "checked",
+          "start": 44.5375,
+          "end": 44.8
+        },
+        {
+          "text": "labels",
+          "start": 44.825,
+          "end": 45.1875
+        },
+        {
+          "text": "and",
+          "start": 45.2125,
+          "end": 45.2875
+        },
+        {
+          "text": "examples",
+          "start": 45.3,
+          "end": 45.85
+        },
+        {
+          "text": "that",
+          "start": 45.875,
+          "end": 46.0125
+        },
+        {
+          "text": "fit",
+          "start": 46.0375,
+          "end": 46.2375
+        },
+        {
+          "text": "the",
+          "start": 46.2625,
+          "end": 46.3625
+        },
+        {
+          "text": "task",
+          "start": 46.375,
+          "end": 46.8375
+        },
+        {
+          "text": "Cleaning",
+          "start": 47.725,
+          "end": 48.1
+        },
+        {
+          "text": "the",
+          "start": 48.125,
+          "end": 48.225
+        },
+        {
+          "text": "rows",
+          "start": 48.25,
+          "end": 48.5
+        },
+        {
+          "text": "matters",
+          "start": 48.525,
+          "end": 48.95
+        },
+        {
+          "text": "but",
+          "start": 49.1625,
+          "end": 49.3
+        },
+        {
+          "text": "a",
+          "start": 49.3125,
+          "end": 49.375
+        },
+        {
+          "text": "clean",
+          "start": 49.3875,
+          "end": 49.6375
+        },
+        {
+          "text": "dataset",
+          "start": 49.6625,
+          "end": 50.1625
+        },
+        {
+          "text": "can",
+          "start": 50.1875,
+          "end": 50.3375
+        },
+        {
+          "text": "still",
+          "start": 50.35,
+          "end": 50.6125
+        },
+        {
+          "text": "miss",
+          "start": 50.625,
+          "end": 50.825
+        },
+        {
+          "text": "an",
+          "start": 50.85,
+          "end": 50.9375
+        },
+        {
+          "text": "important",
+          "start": 50.95,
+          "end": 51.4
+        },
+        {
+          "text": "group",
+          "start": 51.4125,
+          "end": 51.775
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "sun-test",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 52.5775,
+      "end": 63.0175,
+      "text": "Now test our sun-only model on separate sunny and shaded examples. Compare the results for each group. One overall score can hide a group that gets poor answers.",
+      "words": [
+        {
+          "text": "Now",
+          "start": 52.6375,
+          "end": 52.875
+        },
+        {
+          "text": "test",
+          "start": 52.8875,
+          "end": 53.1875
+        },
+        {
+          "text": "our",
+          "start": 53.2125,
+          "end": 53.325
+        },
+        {
+          "text": "sun-only",
+          "start": 53.35,
+          "end": 53.8
+        },
+        {
+          "text": "model",
+          "start": 53.8125,
+          "end": 54.1875
+        },
+        {
+          "text": "on",
+          "start": 54.2125,
+          "end": 54.3375
+        },
+        {
+          "text": "separate",
+          "start": 54.3625,
+          "end": 54.75
+        },
+        {
+          "text": "sunny",
+          "start": 54.775,
+          "end": 55.1
+        },
+        {
+          "text": "and",
+          "start": 55.125,
+          "end": 55.225
+        },
+        {
+          "text": "shaded",
+          "start": 55.25,
+          "end": 55.6125
+        },
+        {
+          "text": "examples",
+          "start": 55.6375,
+          "end": 56.2875
+        },
+        {
+          "text": "Compare",
+          "start": 57.15,
+          "end": 57.55
+        },
+        {
+          "text": "the",
+          "start": 57.575,
+          "end": 57.6875
+        },
+        {
+          "text": "results",
+          "start": 57.7,
+          "end": 58.1875
+        },
+        {
+          "text": "for",
+          "start": 58.2125,
+          "end": 58.3875
+        },
+        {
+          "text": "each",
+          "start": 58.4125,
+          "end": 58.6
+        },
+        {
+          "text": "group",
+          "start": 58.6125,
+          "end": 59.025
+        },
+        {
+          "text": "One",
+          "start": 59.9,
+          "end": 60.175
+        },
+        {
+          "text": "overall",
+          "start": 60.2,
+          "end": 60.6375
+        },
+        {
+          "text": "score",
+          "start": 60.6625,
+          "end": 60.975
+        },
+        {
+          "text": "can",
+          "start": 60.9875,
+          "end": 61.1375
+        },
+        {
+          "text": "hide",
+          "start": 61.1625,
+          "end": 61.3875
+        },
+        {
+          "text": "a",
+          "start": 61.4125,
+          "end": 61.475
+        },
+        {
+          "text": "group",
+          "start": 61.5,
+          "end": 61.75
+        },
+        {
+          "text": "that",
+          "start": 61.775,
+          "end": 61.9125
+        },
+        {
+          "text": "gets",
+          "start": 61.9375,
+          "end": 62.15
+        },
+        {
+          "text": "poor",
+          "start": 62.1625,
+          "end": 62.45
+        },
+        {
+          "text": "answers",
+          "start": 62.475,
+          "end": 62.9375
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "improve",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 63.7525,
+      "end": 78.61749999999999,
+      "text": "So we fix the data. Add checked leaves from the shade as well as the sun. Then give the model the same test again and compare. It gets better on these leaves. That still does not promise it will be right on every leaf.",
+      "words": [
+        {
+          "text": "So",
+          "start": 63.8125,
+          "end": 64.0875
+        },
+        {
+          "text": "we",
+          "start": 64.1,
+          "end": 64.2375
+        },
+        {
+          "text": "fix",
+          "start": 64.2625,
+          "end": 64.5625
+        },
+        {
+          "text": "the",
+          "start": 64.5875,
+          "end": 64.7
+        },
+        {
+          "text": "data",
+          "start": 64.7125,
+          "end": 65.1375
+        },
+        {
+          "text": "Add",
+          "start": 66.0,
+          "end": 66.275
+        },
+        {
+          "text": "checked",
+          "start": 66.3,
+          "end": 66.6
+        },
+        {
+          "text": "leaves",
+          "start": 66.6125,
+          "end": 66.8875
+        },
+        {
+          "text": "from",
+          "start": 66.9125,
+          "end": 67.0625
+        },
+        {
+          "text": "the",
+          "start": 67.0875,
+          "end": 67.1625
+        },
+        {
+          "text": "shade",
+          "start": 67.175,
+          "end": 67.525
+        },
+        {
+          "text": "as",
+          "start": 67.55,
+          "end": 67.675
+        },
+        {
+          "text": "well",
+          "start": 67.7,
+          "end": 67.9
+        },
+        {
+          "text": "as",
+          "start": 67.925,
+          "end": 68.0375
+        },
+        {
+          "text": "the",
+          "start": 68.0625,
+          "end": 68.175
+        },
+        {
+          "text": "sun",
+          "start": 68.2,
+          "end": 68.5875
+        },
+        {
+          "text": "Then",
+          "start": 69.475,
+          "end": 69.7125
+        },
+        {
+          "text": "give",
+          "start": 69.7375,
+          "end": 69.9
+        },
+        {
+          "text": "the",
+          "start": 69.925,
+          "end": 70.0
+        },
+        {
+          "text": "model",
+          "start": 70.025,
+          "end": 70.35
+        },
+        {
+          "text": "the",
+          "start": 70.375,
+          "end": 70.5
+        },
+        {
+          "text": "same",
+          "start": 70.5125,
+          "end": 70.8
+        },
+        {
+          "text": "test",
+          "start": 70.8125,
+          "end": 71.0875
+        },
+        {
+          "text": "again",
+          "start": 71.1125,
+          "end": 71.45
+        },
+        {
+          "text": "and",
+          "start": 71.4625,
+          "end": 71.575
+        },
+        {
+          "text": "compare",
+          "start": 71.6,
+          "end": 72.1875
+        },
+        {
+          "text": "It",
+          "start": 73.075,
+          "end": 73.2625
+        },
+        {
+          "text": "gets",
+          "start": 73.2875,
+          "end": 73.5125
+        },
+        {
+          "text": "better",
+          "start": 73.5375,
+          "end": 73.8875
+        },
+        {
+          "text": "on",
+          "start": 73.9125,
+          "end": 74.025
+        },
+        {
+          "text": "these",
+          "start": 74.05,
+          "end": 74.25
+        },
+        {
+          "text": "leaves",
+          "start": 74.275,
+          "end": 74.775
+        },
+        {
+          "text": "That",
+          "start": 75.6375,
+          "end": 75.85
+        },
+        {
+          "text": "still",
+          "start": 75.8625,
+          "end": 76.125
+        },
+        {
+          "text": "does",
+          "start": 76.1375,
+          "end": 76.3125
+        },
+        {
+          "text": "not",
+          "start": 76.3375,
+          "end": 76.55
+        },
+        {
+          "text": "promise",
+          "start": 76.575,
+          "end": 76.975
+        },
+        {
+          "text": "it",
+          "start": 77.0,
+          "end": 77.0875
+        },
+        {
+          "text": "will",
+          "start": 77.1125,
+          "end": 77.2375
+        },
+        {
+          "text": "be",
+          "start": 77.2625,
+          "end": 77.4125
+        },
+        {
+          "text": "right",
+          "start": 77.425,
+          "end": 77.675
+        },
+        {
+          "text": "on",
+          "start": 77.7,
+          "end": 77.825
+        },
+        {
+          "text": "every",
+          "start": 77.85,
+          "end": 78.0875
+        },
+        {
+          "text": "leaf",
+          "start": 78.1125,
+          "end": 78.5375
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    }
+  ]
+}

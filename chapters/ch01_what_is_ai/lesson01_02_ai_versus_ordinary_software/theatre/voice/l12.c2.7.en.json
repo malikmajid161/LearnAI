@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "1dfbdd86f448be34594c053e8f51ab62da4c9b2b1b4d7f07d89bdc359bac21c1",
+  "text": "Here is a new picture. The model has never seen it before.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 4.128
+}

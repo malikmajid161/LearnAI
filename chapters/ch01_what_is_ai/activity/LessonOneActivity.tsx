@@ -1,286 +1,147 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChapterOneActivityLayout } from "./ChapterOneActivityLayout";
-import { ObjectLab } from "./ObjectLab";
 import { useInterfaceLanguage } from "../../../app/src/InterfaceLanguage";
-import { pageHash } from "../../../app/src/navigation";
-import { compareDemoFace, demoFaces } from "../ui/visual-learning/DemoFace";
-import studentPortrait from "./assets/scanner-student.webp";
-import visitorPortrait from "./assets/scanner-visitor.webp";
-import "./lesson-one-activity.css";
+import { recordCourseProgress } from "../../../app/src/features/access/course-progress";
+import { drawIcon, type IconName } from "../../../app/src/features/story-theatre/icons";
+import { isLearningOrder, learningSteps, sortCards, type SortGroup } from "./lesson-one-tasks";
+import "./meaning-lab.css";
 
-const copy = {
-  title: {
-    en: "Who Will the Scanner Recognize?",
-    ur: "اسکینر کس کو پہچانے گا؟",
-  },
-  instruction: {
-    en: "Drag a picture onto the scanner or click it. Try both pictures.",
-    ur: "تصویر کھینچ کر اسکینر پر رکھیں یا اس پر کلک کریں۔ دونوں تصویریں آزمائیں۔",
-  },
-  scanner: { en: "School face scanner", ur: "اسکول کا چہرہ اسکینر" },
-  drop: { en: "Drop picture here", ur: "تصویر یہاں رکھیں" },
-  release: { en: "Release to scan", ur: "اسکین کے لیے چھوڑیں" },
-  saved: { en: "Saved picture", ur: "محفوظ تصویر" },
-  choices: { en: "Pictures to scan", ur: "اسکین کرنے کی تصویریں" },
-  student: { en: "Student", ur: "طالب علم" },
-  visitor: { en: "Visitor", ur: "مہمان" },
-  ready: { en: "Ready to scan", ur: "اسکین کے لیے تیار" },
-  match: {
-    en: "✓ Face matched. Gate open.",
-    ur: "✓ چہرہ مل گیا۔ دروازہ کھل گیا۔",
-  },
-  miss: {
-    en: "✕ No match. Gate stays closed.",
-    ur: "✕ چہرہ نہیں ملا۔ دروازہ بند ہے۔",
-  },
-  matchExplanation: {
-    en: "The face is close enough to the saved picture, so the gate opens.",
-    ur: "چہرہ محفوظ تصویر سے کافی ملتا ہے، اس لیے دروازہ کھل جاتا ہے۔",
-  },
-  missExplanation: {
-    en: "The face is too different from the saved picture, so the gate stays closed.",
-    ur: "چہرہ محفوظ تصویر سے کافی مختلف ہے، اس لیے دروازہ بند رہتا ہے۔",
-  },
-  guide: {
-    en: "The dots show features a face scanner can compare.",
-    ur: "نقطے وہ نشان دکھاتے ہیں جن کا چہرہ اسکینر موازنہ کر سکتا ہے۔",
-  },
-  gate: { en: "School entrance", ur: "اسکول کا داخلہ" },
-  tryOther: { en: "Now try the other picture.", ur: "اب دوسری تصویر آزمائیں۔" },
-  complete: {
-    en: "You tried both pictures. The gate opened only for the face that matched the saved picture.",
-    ur: "آپ نے دونوں تصویریں آزمائیں۔ دروازہ صرف اس چہرے کے لیے کھلا جو محفوظ تصویر سے ملا۔",
-  },
-  matchedCard: { en: "✓ Matched", ur: "✓ چہرہ مل گیا" },
-  unmatchedCard: { en: "✕ No match", ur: "✕ چہرہ نہیں ملا" },
-  progress: { en: "Pictures tried", ur: "آزمائی گئی تصویریں" },
-  next: { en: "Open Lesson 1.2", ur: "سبق ۱.۲ کھولیں" },
-  reset: { en: "Try again", ur: "دوبارہ آزمائیں" },
-};
-
-const pictures = ["student", "visitor"] as const;
-type Picture = (typeof pictures)[number];
-const portraits = { student: studentPortrait, visitor: visitorPortrait };
-const facePoints = {
-  student: {
-    leftEye: 43.5,
-    rightEye: 57.5,
-    eyesY: 42.6,
-    noseX: 50.3,
-    noseY: 50.7,
-  },
-  visitor: {
-    leftEye: 43.2,
-    rightEye: 57.5,
-    eyesY: 48,
-    noseX: 50.5,
-    noseY: 56.4,
-  },
-};
-const pictureDragType = "application/x-learnai-practice-face";
-
-function matchesSavedPicture(picture: Picture) {
-  return compareDemoFace(demoFaces[pictures.indexOf(picture)]);
-}
-
-function Portrait({
-  picture,
-  markers,
-}: {
-  picture: Picture;
-  markers?: boolean;
-}) {
-  const face = facePoints[picture];
-  return (
-    <span className="lesson-one-scan-portrait" data-markers={markers}>
-      <img src={portraits[picture]} alt="" draggable={false} />
-      {markers && (
-        <svg
-          viewBox="0 0 100 100"
-          aria-hidden="true"
-          className="lesson-one-face-points"
-        >
-          <path
-            d={`M${face.leftEye} ${face.eyesY} H${face.rightEye} M${face.noseX} ${face.eyesY} V${face.noseY}`}
-          />
-          <circle cx={face.leftEye} cy={face.eyesY} r="2.4" />
-          <circle cx={face.rightEye} cy={face.eyesY} r="2.4" />
-          <circle cx={face.noseX} cy={face.noseY} r="2.4" />
-        </svg>
-      )}
-    </span>
-  );
+// Active builder: Khuzaima. Practice the examples in the current Lesson 1.1 story.
+function Picture({ name }: { name: IconName }) {
+  const group = useRef<SVGGElement>(null);
+  useEffect(() => {
+    if (!group.current) return;
+    group.current.replaceChildren();
+    drawIcon(name, group.current);
+  }, [name]);
+  return <svg className="l11-picture" viewBox="-30 -30 60 60" aria-hidden="true"><g ref={group}/></svg>;
 }
 
 export function LessonOneActivity() {
   const { language } = useInterfaceLanguage();
-  const t = (key: keyof typeof copy) => copy[key][language];
-  const [scanned, setScanned] = useState<{
-    picture: Picture;
-    attempt: number;
-  }>();
-  const [tried, setTried] = useState<Picture[]>([]);
-  const [dragging, setDragging] = useState<Picture>();
-  const [overScanner, setOverScanner] = useState(false);
-  const match = scanned && matchesSavedPicture(scanned.picture);
-  const finished = tried.length === pictures.length;
+  const t = (en: string, ur: string) => language === "ur" ? ur : en;
+  const [stage, setStage] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [sorted, setSorted] = useState<Record<string, SortGroup>>({});
+  const [order, setOrder] = useState<string[]>(["", "", ""]);
+  const [orderChecked, setOrderChecked] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [saved, setSaved] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const ready = stage === 0 ? Object.keys(sorted).length === sortCards.length : stage === 1 ? orderChecked : verified;
+  const titles = [t("Rule or guess?", "اصول یا اندازہ؟"), t("How does Robo learn?", "روبو کیسے سیکھتا ہے؟"), t("Check the picture", "تصویر جانچیں")];
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [stage]);
 
-  function scan(picture: Picture) {
-    setScanned((previous) => ({
-      picture,
-      attempt: (previous?.attempt ?? 0) + 1,
-    }));
-    setTried((previous) =>
-      previous.includes(picture) ? previous : [...previous, picture],
-    );
+  function place(id: string, destination: string) {
+    if (stage === 0 && (destination === "rule" || destination === "guess")) {
+      const card = sortCards.find(c => c.id === id);
+      if (!card || sorted[id]) return;
+      if (card.group === destination) {
+        setSorted(prev => ({ ...prev, [id]: destination }));
+        setFeedback(t("✓ Correct. ", "✓ درست۔ ") + card.why[language]);
+      } else {
+        setFeedback(t("Try the other basket. ", "دوسری ٹوکری آزمائیں۔ ") + card.why[language]);
+      }
+    } else if (stage === 1 && /^sequence-[0-2]$/.test(destination)) {
+      if (!learningSteps.some(s => s.id === id) || orderChecked) return;
+      const slot = Number(destination.at(-1));
+      setOrder(prev => {
+        const updated = [...prev];
+        const previousSlot = updated.indexOf(id);
+        if (previousSlot !== -1) updated[previousSlot] = updated[slot];
+        updated[slot] = id;
+        return updated;
+      });
+      setFeedback("");
+    } else if (stage === 2 && destination === "photo" && ["cat", "fox"].includes(id)) {
+      setVerified(id === "fox");
+      setFeedback(id === "fox"
+        ? t("✓ It is a fox. In the lesson, the phone called it a cat. AI guesses can be wrong: people must check.", "✓ یہ لومڑی ہے۔ سبق میں فون نے اسے بلی کہا تھا۔ اے آئی کا اندازہ غلط ہو سکتا ہے: انسانوں کو جانچنا چاہیے۔")
+        : t("Look again: a long pointed snout and a large bushy tail. Compare it with the fox in the picture guide.", "دوبارہ دیکھیں: لمبی نوکیلی تھوتھنی اور گھنی بڑی دم۔ تصویری رہنما کی لومڑی سے ملائیں۔"));
+    }
+    setSelected(null);
   }
+  function select(id: string) {
+    setSelected(id);
+    setFeedback(t("Selected. Now tap where it belongs.", "چن لیا۔ اب درست جگہ پر دبائیں۔"));
+  }
+  function card(id: string, icon: IconName, label: string, detail?: string) {
+    return <button key={id} type="button" className="l11-card" draggable aria-pressed={selected === id}
+      onDragStart={e => { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "move"; setSelected(id); }}
+      onClick={() => select(id)}><Picture name={icon}/><strong>{label}</strong>{detail && <small>{detail}</small>}<span className="l11-grip" aria-hidden="true">⠿</span></button>;
+  }
+  function dropProps(destination: string) {
+    return {
+      onDragOver: (e: React.DragEvent) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; },
+      onDrop: (e: React.DragEvent) => { e.preventDefault(); place(e.dataTransfer.getData("text/plain"), destination); },
+      onClick: () => selected ? place(selected, destination) : setFeedback(t("Choose a picture card first.", "پہلے تصویری کارڈ چنیں۔")),
+    };
+  }
+  function next() {
+    if (!ready) return;
+    if (stage === 2) setSaved(recordCourseProgress("activity.1"));
+    setStage(stage + 1); setSelected(null); setFeedback("");
+  }
+  function restart() {
+    setStage(0); setSelected(null); setSorted({}); setOrder(["", "", ""]); setOrderChecked(false); setVerified(false); setSaved(false); setFeedback("");
+  }
+  return <ChapterOneActivityLayout lesson="1.1"
+    title={t("Your turn with Sana & Robo", "اب آپ کی باری، ثنا اور روبو کے ساتھ")}
+    instruction={t("Use the pictures from your lesson. Drag a card, or tap it and then tap its place.", "اپنے سبق کی تصویریں استعمال کریں۔ کارڈ کھینچیں، یا اسے چن کر درست جگہ دبائیں۔")}>
+    <div className="meaning-lab l11-story-practice">
+      <ol className="meaning-steps" aria-label={t("Activity progress", "سرگرمی کی پیش رفت")}>
+        {titles.map((title, i) => <li key={i} aria-current={stage === i ? "step" : undefined} data-complete={stage > i || undefined}><b>{stage > i ? "✓" : i + 1}</b><span>{title}</span></li>)}
+      </ol>
+      {stage < 3 ? <section className="course-panel l11-panel">
+        <header className="l11-heading"><div className="l11-robo"><Picture name="robotSmile"/></div><div>
+          <span className="meaning-kicker">{t("FROM YOUR LESSON", "آپ کے سبق سے")} · <bdi>{stage + 1} / 3</bdi></span>
+          <h2 ref={heading} tabIndex={-1}>{titles[stage]}</h2>
+          <p>{[
+            t("Which follows a fixed rule? Which uses learned patterns? Sort the pictures.", "کون مقررہ اصول پر چلتا ہے؟ کون سیکھے ہوئے نمونے استعمال کرتا ہے؟ تصویریں الگ کریں۔"),
+            t("Remember Robo's phone? Put the three steps in order, then check.", "روبو کا فون یاد ہے؟ تین مراحل ترتیب سے رکھیں، پھر جانچیں۔"),
+            t("Remember the cat-and-fox mistake? Compare the picture with the guide. Add the correct label.", "بلی اور لومڑی والی غلطی یاد ہے؟ تصویر رہنما سے ملائیں۔ درست نام رکھیں۔"),
+          ][stage]}</p>
+        </div></header>
 
-  return (
-    <ChapterOneActivityLayout
-      lesson="1.1"
-      title={t("title")}
-      instruction={t("instruction")}
-    >
-      <ObjectLab />
-      <div className="ai-intro-player course-player chapter-one-activity-player lesson-one-lab-grid">
-        <div className="lesson-one-lab-scene">
-          <div className="lesson-one-lab-device">
-            <strong>{t("scanner")}</strong>
-            <div className="lesson-one-lab-evidence">
-              <div>
-                <Portrait picture="student" markers={Boolean(scanned)} />
-                <span>{t("saved")}</span>
-              </div>
-              <div
-                className="lesson-one-scan-target"
-                data-over={overScanner}
-                data-dragging={Boolean(dragging)}
-                onDragOver={(event) => {
-                  if (!event.dataTransfer.types.includes(pictureDragType))
-                    return;
-                  event.preventDefault();
-                  event.dataTransfer.dropEffect = "copy";
-                  setOverScanner(true);
-                }}
-                onDragLeave={(event) => {
-                  if (
-                    event.relatedTarget instanceof Node &&
-                    event.currentTarget.contains(event.relatedTarget)
-                  )
-                    return;
-                  setOverScanner(false);
-                }}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  setOverScanner(false);
-                  setDragging(undefined);
-                  const picture = event.dataTransfer.getData(pictureDragType);
-                  if (picture === "student" || picture === "visitor")
-                    scan(picture);
-                }}
-              >
-                {overScanner ? (
-                  <span>{t("release")}</span>
-                ) : scanned ? (
-                  <div
-                    className="lesson-one-scan-preview"
-                    key={scanned.attempt}
-                  >
-                    <Portrait picture={scanned.picture} markers />
-                    <span>{t(scanned.picture)}</span>
-                  </div>
-                ) : (
-                  <span>{t("drop")}</span>
-                )}
-              </div>
-            </div>
-            <div
-              className="lesson-one-school-gate"
-              data-open={Boolean(match)}
-              aria-hidden="true"
-            >
-              <span>{t("gate")}</span>
-              <div className="lesson-one-gate-frame">
-                <div className="lesson-one-gate-door" />
-                <div className="lesson-one-gate-door" />
-              </div>
-            </div>
-            <output
-              data-result={scanned ? (match ? "match" : "miss") : undefined}
-            >
-              <strong>
-                {t(scanned ? (match ? "match" : "miss") : "ready")}
-              </strong>
-              {scanned && (
-                <span>{t(match ? "matchExplanation" : "missExplanation")}</span>
-              )}
-            </output>
+        {stage === 0 && <>
+          <div className="l11-card-tray" aria-label={t("Picture cards", "تصویری کارڈ")}>
+            {sortCards.filter(c => !sorted[c.id]).map(c => card(c.id, c.icon, c.title[language]))}
+            {Object.keys(sorted).length === sortCards.length && <p className="l11-all-sorted">✓ {t("All pictures sorted!", "تمام تصویریں درست جگہ پر ہیں!")}</p>}
           </div>
-        </div>
-        <div className="lesson-one-lab-controls">
-          <h2>{t("choices")}</h2>
-          <div className="lesson-one-picture-choices">
-            {pictures.map((picture) => (
-              <button
-                type="button"
-                key={picture}
-                draggable
-                data-dragging={dragging === picture}
-                onDragStart={(event) => {
-                  event.dataTransfer.effectAllowed = "copy";
-                  event.dataTransfer.setData(pictureDragType, picture);
-                  setDragging(picture);
-                }}
-                onDragEnd={() => {
-                  setDragging(undefined);
-                  setOverScanner(false);
-                }}
-                onClick={() => scan(picture)}
-              >
-                <Portrait picture={picture} />
-                {t(picture)}
-                {tried.includes(picture) && (
-                  <span
-                    className="lesson-one-card-result"
-                    data-match={matchesSavedPicture(picture)}
-                  >
-                    {t(
-                      matchesSavedPicture(picture)
-                        ? "matchedCard"
-                        : "unmatchedCard",
-                    )}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-          <p role="status">
-            {t("progress")} {tried.length} / {pictures.length}
-          </p>
-          {scanned && <p>{t("guide")}</p>}
-          {scanned && (
-            <p className="lesson-one-scan-tip" role="status">
-              {t(finished ? "complete" : "tryOther")}
-            </p>
-          )}
-          {finished && (
-            <div className="lesson-one-scan-actions">
-              <a className="primary" href={pageHash("lesson-two")}>
-                {t("next")}
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setScanned(undefined);
-                  setTried([]);
-                }}
-              >
-                {t("reset")}
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    </ChapterOneActivityLayout>
-  );
+          <div className="l11-baskets">{(["rule", "guess"] as const).map(group => <button type="button" key={group}
+            className="l11-basket" data-group={group} data-selected={Boolean(selected)} data-drop={group} {...dropProps(group)}>
+            <span className="l11-basket-heading"><Picture name={group === "rule" ? "gear" : "brain"}/><span><strong>{group === "rule" ? t("Fixed rule", "مقررہ اصول") : t("AI guess", "اے آئی کا اندازہ")}</strong><small>{group === "rule" ? t("Follows instructions", "ہدایات پر چلتا ہے") : t("Uses learned patterns", "سیکھے ہوئے نمونے استعمال کرتا ہے")}</small></span></span>
+            <span className="l11-placed">{sortCards.filter(c => sorted[c.id] === group).map(c => <span key={c.id}><Picture name={c.icon}/><span>{c.title[language]}</span></span>)}</span>
+            <span className="l11-drop-hint">＋ {t("Drop pictures here", "تصویریں یہاں رکھیں")}</span>
+          </button>)}</div>
+        </>}
+
+        {stage === 1 && <>
+          <div className="l11-card-tray l11-sequence-tray">{[learningSteps[2], learningSteps[0], learningSteps[1]].filter(s => !order.includes(s.id)).map(s => card(s.id, s.icon, s.title[language], s.detail[language]))}</div>
+          <div className="l11-sequence" dir="ltr">{[0, 1, 2].map(i => {
+            const item = learningSteps.find(s => s.id === order[i]);
+            return <button type="button" key={i} className="l11-slot" data-drop={`sequence-${i}`} data-filled={Boolean(item)} {...dropProps(`sequence-${i}`)} aria-label={t("Step ", "مرحلہ ") + (i + 1)}>
+              <b className="l11-slot-number">{i + 1}</b>{item ? <><Picture name={item.icon}/><strong dir={language === "ur" ? "rtl" : "ltr"}>{item.title[language]}</strong></> : <><span aria-hidden="true">＋</span><small>{t("Drop here", "یہاں رکھیں")}</small></>}
+            </button>;
+          })}</div>
+          <div className="l11-order-actions"><button type="button" disabled={!order.some(Boolean) || orderChecked} onClick={() => { setOrder(["", "", ""]); setSelected(null); setFeedback(""); }}>{t("Start order again", "ترتیب دوبارہ بنائیں")}</button>
+            <button type="button" className="primary" disabled={!order.every(Boolean) || orderChecked} onClick={() => {
+              const ok = isLearningOrder(order); setOrderChecked(ok); setSelected(null);
+              setFeedback(ok ? t("✓ Examples → Pattern → Guess. First show photos, then learn patterns, then try a new photo.", "✓ مثالیں ← نمونہ ← اندازہ۔ پہلے تصویریں، پھر نمونے سیکھنا، پھر نئی تصویر آزمانا۔") : t("Try again. First the phone needs examples of Robo. Then it learns a pattern, before guessing about a new photo.", "دوبارہ آزمائیں۔ پہلے فون کو روبو کی مثالیں چاہییں۔ پھر وہ نمونہ سیکھتا ہے، اس کے بعد نئی تصویر پر اندازہ لگاتا ہے۔"));
+            }}>{t("Check my order", "میری ترتیب جانچیں")}</button></div>
+        </>}
+
+        {stage === 2 && <div className="l11-check-grid">
+          <div className="l11-guide"><h3>{t("Picture guide", "تصویری رہنما")}</h3><div>{["cat", "fox"].map(name => <div key={name}><Picture name={name as IconName}/><strong>{name === "cat" ? t("Cat", "بلی") : t("Fox", "لومڑی")}</strong></div>)}</div><p>{t("Look at the pointed snout and bushy tail.", "نوکیلی تھوتھنی اور گھنی دم دیکھیں۔")}</p></div>
+          <button type="button" className="l11-photo" data-drop="photo" {...dropProps("photo")} aria-label={t("Label the lesson picture", "سبق کی تصویر کا نام رکھیں")}>
+            <span>{t("Picture from the story", "کہانی کی تصویر")}</span><Picture name="fox"/><strong>{verified ? t("✓ Fox", "✓ لومڑی") : t("Drop the correct name here", "درست نام یہاں رکھیں")}</strong>
+          </button>
+          <div className="l11-labels">{card("cat", "cat", t("Cat", "بلی"))}{card("fox", "fox", t("Fox", "لومڑی"))}</div>
+        </div>}
+        <div className="meaning-lab-feedback" role="status" aria-live="polite">{feedback || t("Your turn! Select a card and choose its place.", "آپ کی باری! کارڈ چنیں اور درست جگہ رکھیں۔")}</div>
+        <footer className="meaning-lab-footer"><span>{ready ? t("✓ Well done!", "✓ شاباش!") : stage === 0 ? t("Sorted: ", "الگ کیے: ") + Object.keys(sorted).length + " / " + sortCards.length : stage === 1 ? t("Arrange all 3, then check", "تینوں ترتیب سے رکھیں، پھر جانچیں") : t("People check AI answers", "انسان اے آئی کے جواب جانچتے ہیں")}</span><button type="button" className="primary" disabled={!ready} onClick={next}>{stage === 2 ? t("Finish activity", "سرگرمی مکمل کریں") : t("Next task", "اگلا کام")} →</button></footer>
+      </section> : <section className="course-panel meaning-complete"><Picture name="check"/><h2 ref={heading} tabIndex={-1}>{t("You remembered the lesson!", "آپ کو سبق یاد ہے!")}</h2><p>{t("Rules follow instructions. AI uses learned patterns to make guesses. People check those guesses.", "اصول ہدایات پر چلتے ہیں۔ اے آئی سیکھے ہوئے نمونوں سے اندازے لگاتی ہے۔ انسان ان اندازوں کو جانچتے ہیں۔")}</p><p role={saved ? "status" : "alert"}>{saved ? t("Activity complete. Progress saved.", "سرگرمی مکمل۔ پیش رفت محفوظ ہے۔") : t("Progress could not be saved. Please try again.", "پیش رفت محفوظ نہیں ہوئی۔ دوبارہ کوشش کریں۔")}</p>{!saved && <button type="button" onClick={() => setSaved(recordCourseProgress("activity.1"))}>{t("Retry saving", "دوبارہ محفوظ کریں")}</button>}<button type="button" onClick={restart}>{t("Try again", "دوبارہ آزمائیں")}</button><a className="dashboard-action" href="#/lesson/1.2">{t("Next lesson 1.2", "اگلا سبق 1.2")} →</a></section>}
+    </div>
+  </ChapterOneActivityLayout>;
 }

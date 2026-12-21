@@ -3,6 +3,7 @@
   gap: 16px;
   color: #193c53;
 }
+.difference-basics { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--learn-rule); border-radius: 12px; background: var(--learn-surface); color: var(--learn-ink); }
 .difference-simulation :is(h2, h3, p) {
   margin: 0;
 }

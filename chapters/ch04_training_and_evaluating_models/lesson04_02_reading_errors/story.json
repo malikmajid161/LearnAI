@@ -1,0 +1,119 @@
+{
+  "id": "4.2",
+  "chapters": [
+    {
+      "en": "Two mistakes, different effects",
+      "ur": "دو غلطیاں، الگ اثر"
+    },
+    {
+      "en": "Define Positive first",
+      "ur": "پہلے مثبت کا مطلب"
+    },
+    {
+      "en": "Give each case one cell",
+      "ur": "ہر مثال کا ایک خانہ"
+    },
+    {
+      "en": "A false positive",
+      "ur": "غلط مثبت"
+    },
+    {
+      "en": "A false negative",
+      "ur": "غلط منفی"
+    },
+    {
+      "en": "Change the decision setting",
+      "ur": "فیصلے کی ترتیب بدلیں"
+    },
+    {
+      "en": "Check the total",
+      "ur": "کل تعداد جانچیں"
+    },
+    {
+      "en": "Choose an improvement with evidence",
+      "ur": "ثبوت سے بہتری چنیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "4.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "matrix",
+      "text": {
+        "en": "Robo, two machines both got ninety percent. One keeps throwing away good mangoes. The other keeps selling rotten ones to people. Are they really equally good?",
+        "ur": "روبو، دو مشینوں کے نوے فیصد آئے ہیں۔ ایک اچھے آم پھینکتی رہتی ہے۔ دوسری لوگوں کو گلے ہوئے آم بیچتی رہتی ہے۔ کیا دونوں واقعی برابر اچھی ہیں؟"
+      }
+    },
+    {
+      "id": "4.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "matrix",
+      "text": {
+        "en": "No, and to talk about it we need two words. The thing I am searching for is damage. So when I raise the flag, we call that positive. When I let the fruit pass, we call it negative. Positive does not mean good here.",
+        "ur": "نہیں، اور اس پر بات کرنے کے لیے دو لفظ چاہییں۔ میں خرابی ڈھونڈ رہا ہوں۔ تو جب میں نشان لگاؤں، اسے پازیٹو کہتے ہیں۔ جب پھل جانے دوں، اسے نیگیٹو کہتے ہیں۔ یہاں پازیٹو کا مطلب اچھا نہیں۔"
+      }
+    },
+    {
+      "id": "4.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "matrix",
+      "text": {
+        "en": "So there are only four things that can happen. A good mango passes. A bad mango gets caught. A good mango gets caught by mistake. Or a bad mango slips through. Let's give each one its own basket.",
+        "ur": "تو صرف چار باتیں ہو سکتی ہیں۔ اچھا آم گزر جائے۔ خراب آم پکڑا جائے۔ اچھا آم غلطی سے پکڑا جائے۔ یا خراب آم نکل جائے۔ چلو ہر ایک کو اس کی اپنی ٹوکری دیتے ہیں۔"
+      }
+    },
+    {
+      "id": "4.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "matrix",
+      "text": {
+        "en": "Watch this one. The mango is fine, but I flagged it. I raised the alarm for nothing. This is a false positive, or simply a false alarm. The cost is wasted time and a good mango pulled aside.",
+        "ur": "اسے دیکھو۔ آم ٹھیک ہے، مگر میں نے نشان لگا دیا۔ میں نے بلاوجہ الارم بجایا۔ یہ فالس پازیٹو ہے، یا سیدھا سا جھوٹا الارم۔ نقصان: وقت ضائع، اور ایک اچھا آم ایک طرف۔"
+      }
+    },
+    {
+      "id": "4.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "matrix",
+      "text": {
+        "en": "And this one is rotten inside, but you let it pass. You missed it. That is a false negative. This time someone buys it, takes it home and cuts it open for their children. Same machine, very different mistake.",
+        "ur": "اور یہ اندر سے گلا ہوا ہے، مگر تم نے جانے دیا۔ تم سے چھوٹ گیا۔ یہ فالس نیگیٹو ہے۔ اب کوئی اسے خریدے گا، گھر لے جائے گا اور اپنے بچوں کے لیے کاٹے گا۔ مشین وہی، غلطی بالکل الگ۔"
+      }
+    },
+    {
+      "id": "4.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "matrix",
+      "text": {
+        "en": "You can make me stricter or more relaxed. Make me strict and I catch more bad mangoes, but I raise more false alarms. Make me relaxed and the alarms go quiet, but more bad ones slip through. You have to choose.",
+        "ur": "تم مجھے سخت بھی بنا سکتی ہو اور نرم بھی۔ سخت بناؤ تو میں زیادہ خراب آم پکڑوں گا، مگر جھوٹے الارم بھی زیادہ ہوں گے۔ نرم بناؤ تو الارم کم، مگر زیادہ خراب آم نکل جائیں گے۔ چننا تمہیں ہے۔"
+      }
+    },
+    {
+      "id": "4.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "matrix",
+      "text": {
+        "en": "Put the four baskets together as a table of two rows and two columns, and it has a name: the confusion matrix. It shows what the model confused with what. And all four boxes must add up to every mango we tested.",
+        "ur": "چاروں ٹوکریوں کو دو قطاروں اور دو کالموں کے جدول میں رکھ دو، تو اس کا ایک نام ہے: کنفیوژن میٹرکس۔ یہ دکھاتا ہے ماڈل نے کس کو کیا سمجھ لیا۔ اور چاروں خانوں کا جوڑ اتنا ہونا چاہیے جتنے آم ہم نے جانچے۔"
+      }
+    },
+    {
+      "id": "4.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "matrix",
+      "text": {
+        "en": "So remember: do not just ask how many mistakes. Ask which mistakes. False alarm, or a miss? Next lesson has a funny problem: a student who memorised the book, and a student who did not read it at all.",
+        "ur": "تو یاد رکھو: صرف یہ نہ پوچھو کہ کتنی غلطیاں۔ پوچھو کون سی غلطیاں۔ جھوٹا الارم، یا چھوٹ جانا؟ اگلے سبق میں ایک مزے کا مسئلہ ہے: ایک طالب علم جس نے کتاب رٹ لی، اور ایک جس نے پڑھی ہی نہیں۔"
+      }
+    }
+  ]
+}

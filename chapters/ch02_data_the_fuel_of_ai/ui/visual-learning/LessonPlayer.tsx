@@ -296,7 +296,7 @@ export function LessonPlayer({
                 onChange={(e) => seek(+e.target.value)}
               />
             </label>
-            <div className="c2-toolbar">
+            <div className="c2-toolbar course-video-transport">
               <button disabled={index === 0} onClick={() => select(index - 1)}>
                 {ui("previous", lang)}
               </button>

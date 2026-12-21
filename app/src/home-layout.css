@@ -635,14 +635,6 @@ html[lang="ur"] .chapter-intro h1 {
   overflow: hidden;
   box-shadow: none;
 }
-.course-shell.learning-home .course-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url("./assets/chapter-covers/chapter-03.png") center right / cover
-    no-repeat;
-}
 .course-shell.learning-home .course-hero::after {
   content: "";
   position: absolute;

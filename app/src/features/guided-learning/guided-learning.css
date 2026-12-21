@@ -1,9 +1,9 @@
 /* Shared Chapter 3–4 visual rhythm and accessible control states. Owner: Majid. */
 .gl-shell {
-  --gl-ink: #291c46;
-  --gl-accent: #58368f;
-  --gl-border: #d6c9e7;
-  background: #eeebf5;
+  --gl-ink: #17334b;
+  --gl-accent: #1263b7;
+  --gl-border: #c1d5e8;
+  background: #f3f7fb;
   color: var(--gl-ink);
   min-height: 100vh;
   font-size: 16px;
@@ -62,7 +62,7 @@
   margin: 8px 0 16px;
 }
 .gl-title > p:first-child {
-  color: #725293;
+  color: #175c9a;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -79,7 +79,7 @@
   font-size: 14px;
 }
 .gl-shell a {
-  color: #4c2b83;
+  color: #1263b7;
 }
 .gl-shell button,
 .gl-shell select,
@@ -89,15 +89,15 @@
   border: 1px solid var(--gl-border);
   border-radius: 16px;
   padding: 8px 16px;
-  background: #f8f6fc;
+  background: #f3f8fc;
   color: var(--gl-ink);
   text-decoration: none;
   cursor: pointer;
 }
 .gl-shell button:hover,
 .gl-shell a.gl-link-button:hover {
-  background: #e3daf1;
-  color: #321b58;
+  background: #deecf8;
+  color: #17334b;
 }
 .gl-shell button.primary,
 .gl-link-button {
@@ -105,12 +105,12 @@
   color: #fff;
 }
 .gl-shell button.primary:hover {
-  background: #402368;
+  background: #0d4a8b;
   color: #fff;
 }
 .gl-shell button:disabled {
-  background: #e5e1ed;
-  color: #655b76;
+  background: #e5ebf0;
+  color: #52697e;
   cursor: default;
 }
 .gl-shell :focus-visible {
@@ -122,7 +122,7 @@
 .gl-section-nav {
   border: 1px solid var(--gl-border);
   border-radius: 16px;
-  background: #f8f6fc;
+  background: #f3f8fc;
   padding: 24px;
   box-shadow: 0 4px 16px rgba(43, 28, 66, 0.06);
 }
@@ -141,8 +141,8 @@
 .gl-lesson-number {
   font-size: 32px;
   font-weight: 700;
-  color: #58368f;
-  background: #e9e0f5;
+  color: #1263b7;
+  background: #e5f0fc;
   padding: 16px;
   border-radius: 16px;
 }
@@ -170,7 +170,7 @@
   border-color: transparent;
 }
 .gl-section-nav button[aria-current] {
-  background: #58368f;
+  background: #1263b7;
   color: white;
 }
 .gl-section-nav button span {
@@ -181,17 +181,17 @@
   min-width: 32px;
   min-height: 32px;
   border-radius: 8px;
-  background: #e9e0f3;
-  color: #58368f;
+  background: #e5f0fc;
+  color: #1263b7;
 }
 .gl-section-nav button[aria-current] span {
-  background: #f4edf9;
-  color: #43266f;
+  background: #edf5fc;
+  color: #245e8b;
 }
 .gl-player {
   min-width: 0;
   padding: 16px;
-  border-color: #c8b6dc;
+  border-color: #bcd4e9;
 }
 .gl-player-heading {
   display: flex;
@@ -211,7 +211,7 @@
 }
 .gl-caption {
   padding: 16px 24px;
-  background: #ebe4f5;
+  background: #e5f0fc;
   border-radius: 16px;
   margin-top: 16px;
   min-height: 120px;
@@ -219,7 +219,7 @@
 .gl-caption span,
 .gl-caption-note {
   font-size: 14px;
-  color: #594d6b;
+  color: #476076;
 }
 .gl-caption > span {
   display: inline-flex;
@@ -248,7 +248,7 @@
 .gl-timeline input {
   grid-column: 1/-1;
   width: 100%;
-  accent-color: #58368f;
+  accent-color: #1263b7;
 }
 .gl-media-settings label {
   display: grid;
@@ -295,7 +295,7 @@
 }
 .gl-control input {
   width: 100%;
-  accent-color: #58368f;
+  accent-color: #1263b7;
 }
 .gl-check {
   display: flex;
@@ -310,10 +310,10 @@
 }
 .gl-metrics > div {
   padding: 16px;
-  background: #e9e3f2;
+  background: #e5f0fc;
   border-radius: 16px;
   min-width: 160px;
-  border: 1px solid #d6c9e7;
+  border: 1px solid #c1d5e8;
 }
 .gl-metrics dt {
   font-size: 14px;
@@ -401,12 +401,12 @@
   cursor: pointer;
 }
 .gl-options label:has(input:checked) {
-  background: #e4daf2;
-  border-color: #58368f;
+  background: #d6e9f9;
+  border-color: #1263b7;
 }
 .gl-options input {
   margin-top: 8px;
-  accent-color: #58368f;
+  accent-color: #1263b7;
   flex: none;
 }
 .gl-order {
@@ -419,7 +419,7 @@
   align-items: center;
   gap: 16px;
   padding: 16px;
-  background: #eee8f6;
+  background: #edf5fc;
   border-radius: 16px;
 }
 .gl-order li > span {
@@ -458,7 +458,7 @@
 }
 .gl-sort-token {
   padding: 16px;
-  background: #e5dcef;
+  background: #deecf8;
   border: 1px solid #b49aca;
   border-radius: 16px;
   cursor: grab;
@@ -488,8 +488,8 @@
   gap: 8px;
   padding: 8px;
   border-radius: 8px;
-  background: #eee8f4;
-  color: #5d4a72;
+  background: #edf5fc;
+  color: #476076;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -504,7 +504,7 @@
   flex: none;
   width: 24px;
   height: 24px;
-  background: #faf8fc;
+  background: #f3f7fb;
   border-radius: 8px;
   font-weight: 700;
 }
@@ -515,7 +515,7 @@
 }
 
 #root .gl-overview {
-  background: #faf8f4;
+  background: #f3f7fb;
 }
 #root .gl-overview > main {
   width: 100%;

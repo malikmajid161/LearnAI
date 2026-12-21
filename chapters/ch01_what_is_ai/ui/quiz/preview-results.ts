@@ -1,4 +1,5 @@
-// Preview results implementation. Owner: Majid.
+import { isTeacherPreview } from "../../../../app/src/features/access/teacher-preview";
+import { readAccessSession, type AccessSession } from "../../../../app/src/features/access/preview-access";
 /** Anonymous browser-preview summary; the Progress module owns student records. */
 export interface PreviewResult {
   correct: number;
@@ -11,16 +12,22 @@ export interface PreviewSummary {
   attempts: number;
 }
 const key = "learnai.preview.chapter-1.quiz.v2";
+export function chapterOneQuizKey(session: AccessSession | null) {
+  return session ? key + "." + JSON.stringify([session.classId, session.role, session.id]) : key;
+}
 /** Read Preview Results at this module boundary. */
-export function readPreviewResults(): PreviewSummary | null {
+export function readPreviewResults(session = readAccessSession()): PreviewSummary | null {
+  if (isTeacherPreview(session)) return null;
   try {
-    const value = JSON.parse(localStorage.getItem(key) ?? "null");
+    const value = JSON.parse(localStorage.getItem(chapterOneQuizKey(session)) ?? "null");
     if (!value || !Number.isInteger(value.attempts) || value.attempts < 1)
       return null;
     for (const item of [value.last, value.best]) {
       if (
         !item ||
-        item.total !== 20 ||
+        !Number.isInteger(item.total) ||
+        item.total < 1 ||
+        item.total > 20 ||
         !Number.isInteger(item.correct) ||
         item.correct < 0 ||
         item.correct > item.total ||
@@ -29,7 +36,7 @@ export function readPreviewResults(): PreviewSummary | null {
       )
         return null;
     }
-    if (value.best.correct < value.last.correct) return null;
+    if (value.best.correct / value.best.total < value.last.correct / value.last.total) return null;
     return value as PreviewSummary;
   } catch {
     return null;
@@ -54,8 +61,9 @@ export function recordPreviewResult(
 }
 /** Save Preview Results at this module boundary. */
 export function savePreviewResults(summary: PreviewSummary) {
+  if (isTeacherPreview()) return;
   try {
-    localStorage.setItem(key, JSON.stringify(summary));
+    localStorage.setItem(chapterOneQuizKey(readAccessSession()), JSON.stringify(summary));
   } catch {
     /* Keep the in-memory result when browser storage is unavailable. */
   }

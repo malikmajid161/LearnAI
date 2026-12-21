@@ -8,6 +8,11 @@ import {
 } from "react";
 import interfaceStrings from "./shell-strings.json";
 export type InterfaceLanguage = "en" | "ur";
+export type InterfaceTheme = "light" | "dark";
+function readTheme(): InterfaceTheme {
+  try { return localStorage.getItem("learnai.interface-theme") === "dark" ? "dark" : "light"; }
+  catch { return "light"; }
+}
 /** Read Language at this module boundary. */
 function readLanguage(): InterfaceLanguage {
   try {
@@ -23,9 +28,20 @@ export const getInterfaceLanguage = () => currentLanguage;
 const Context = createContext<{
   language: InterfaceLanguage;
   setLanguage: (value: InterfaceLanguage) => void;
-}>({ language: "en", setLanguage: () => {} });
+  theme: InterfaceTheme;
+  setTheme: (value: InterfaceTheme) => void;
+}>({ language: "en", setLanguage: () => {}, theme: "light", setTheme: () => {} });
 /** Interface Provider at this module boundary. */
 export function InterfaceProvider({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<InterfaceTheme>(readTheme);
+  const setTheme = (value: InterfaceTheme) => {
+    setThemeState(value);
+    try { localStorage.setItem("learnai.interface-theme", value); } catch { /* Keep the current session usable. */ }
+  };
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
   const [language, setState] = useState<InterfaceLanguage>(currentLanguage);
   const setLanguage = (value: InterfaceLanguage) => {
     currentLanguage = value;
@@ -41,7 +57,7 @@ export function InterfaceProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
   }, [language]);
   return (
-    <Context.Provider value={{ language, setLanguage }}>
+    <Context.Provider value={{ language, setLanguage, theme, setTheme }}>
       {children}
     </Context.Provider>
   );
@@ -49,10 +65,13 @@ export function InterfaceProvider({ children }: { children: ReactNode }) {
 export const useInterfaceLanguage = () => useContext(Context);
 /** Interface Language Switch at this module boundary. */
 export function InterfaceLanguageSwitch() {
-  const { language, setLanguage } = useInterfaceLanguage();
+  const { language, setLanguage, theme, setTheme } = useInterfaceLanguage();
+  const dark = theme === "dark";
+  const themeLabel = language === "ur" ? dark ? "لائٹ تھیم لگائیں" : "ڈارک تھیم لگائیں" : dark ? "Switch to light theme" : "Switch to dark theme";
   return (
+    <div className="interface-preferences">
     <div
-      className="language-switch"
+      className="language-switch unified-language-switch"
       role="group"
       aria-label={interfaceStrings.interfaceLanguage[language]}
     >
@@ -71,6 +90,11 @@ export function InterfaceLanguageSwitch() {
       >
         {interfaceStrings.urduLanguage[language]}
       </button>
+    </div>
+    <button className="interface-theme-switch" type="button" aria-label={themeLabel} title={themeLabel} aria-pressed={dark} onClick={() => setTheme(dark ? "light" : "dark")}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></> : <path d="M20.7 13.2A8.5 8.5 0 0 1 10.8 3.3 8.5 8.5 0 1 0 20.7 13.2Z"/>}</svg>
+      <span>{language === "ur" ? dark ? "لائٹ" : "ڈارک" : dark ? "Light" : "Dark"}</span>
+    </button>
     </div>
   );
 }

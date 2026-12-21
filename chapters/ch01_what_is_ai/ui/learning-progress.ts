@@ -1,10 +1,10 @@
-import { readAccessSession } from "../../../app/src/features/access/preview-access";
+import { isTeacherPreview } from "../../../app/src/features/access/teacher-preview";
+import { readAccessSession, type AccessSession } from "../../../app/src/features/access/preview-access";
 
-const lessons = ["1.1", "1.2"] as const;
+const lessons = ["1.1", "1.2", "1.3"] as const;
 const completedInMemory = new Set<string>();
 
-function completionKey(lesson: (typeof lessons)[number]) {
-  const session = readAccessSession();
+function completionKey(lesson: (typeof lessons)[number], session: AccessSession | null) {
   const student = session
     ? [session.classId, session.role, session.id]
     : ["preview"];
@@ -14,18 +14,23 @@ function completionKey(lesson: (typeof lessons)[number]) {
 }
 
 export function markChapterOneLessonComplete(lesson: (typeof lessons)[number]) {
-  const key = completionKey(lesson);
-  completedInMemory.add(key);
+  if (isTeacherPreview()) return true;
+  const key = completionKey(lesson, readAccessSession());
   try {
     localStorage.setItem(key, "complete");
+    completedInMemory.add(key);
+    return true;
   } catch {
-    // Keep completion available in the current app session.
+    // Existing lessons keep their session fallback; new lessons can report failed saves.
+    if (lesson !== "1.3") completedInMemory.add(key);
+    return false;
   }
 }
 
-export function pendingChapterOneLessons() {
+export function pendingChapterOneLessons(session = readAccessSession()) {
+  if (isTeacherPreview(session)) return [];
   return lessons.filter((lesson) => {
-    const key = completionKey(lesson);
+    const key = completionKey(lesson, session);
     if (completedInMemory.has(key)) return false;
     try {
       return localStorage.getItem(key) !== "complete";
@@ -33,4 +38,13 @@ export function pendingChapterOneLessons() {
       return true;
     }
   });
+}
+
+export function clearChapterOneLearning(session = readAccessSession()) {
+  if (isTeacherPreview(session)) return;
+  for (const lesson of lessons) {
+    const key = completionKey(lesson, session);
+    localStorage.removeItem(key);
+    completedInMemory.delete(key);
+  }
 }

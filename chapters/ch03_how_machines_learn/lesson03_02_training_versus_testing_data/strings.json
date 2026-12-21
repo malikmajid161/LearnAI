@@ -2,64 +2,64 @@
   "schema_version": 1,
   "strings": {
     "3.2.1.n": {
-      "en": "The store wants to check a new delivery. Showing Robo every answer first would make that check less useful. Divide the recorded balls before training. One tray builds the model. Another stays out of training and checks the model later. Both have known reference answers, but those answers have different jobs.",
-      "ur": "دکان نئی کھیپ کی جانچ چاہتی ہے۔ پہلے ہر جواب روبو کو دکھا دینے سے جانچ کم مفید ہوگی۔ تربیت سے پہلے ریکارڈ بانٹیں۔ ایک ٹرے ماڈل بنائے گی۔ دوسری تربیت سے باہر رہ کر بعد میں جانچے گی۔ دونوں کے معلوم جواب ہیں، مگر کام الگ ہیں۔"
+      "en": "Robo, if our teacher gives us the exam paper a week early and everyone gets full marks, did we learn anything? I think I should not show you all the balls before your test.",
+      "ur": "روبو، اگر استاد ہمیں امتحان کا پرچہ ایک ہفتہ پہلے دے دیں اور سب کے پورے نمبر آئیں، تو کیا ہم نے کچھ سیکھا؟ میرا خیال ہے مجھے امتحان سے پہلے تمہیں ساری گیندیں نہیں دکھانی چاہییں۔"
     },
     "3.2.1.title": {
       "en": "Keep some examples unseen",
       "ur": "کچھ مثالیں الگ رکھیں"
     },
     "3.2.2.n": {
-      "en": "The left tray contains teaching records. The separate tray contains test records. Every ball keeps its record number, so we can check that the same record is not in both trays. Teaching names help build the model. Test reference names are kept for checking its predictions afterwards. Moving a record to another tray changes its job, not the physical ball.",
-      "ur": "بائیں ٹرے میں سکھانے کے ریکارڈ ہیں۔ الگ ٹرے میں جانچ کے ریکارڈ ہیں۔ ہر گیند کا ریکارڈ نمبر ہے تاکہ دیکھیں ایک ریکارڈ دونوں ٹرے میں نہ ہو۔ سکھانے کے نام ماڈل بنانے میں مدد دیتے ہیں۔ جانچ کے اصل نام بعد میں اندازہ ملانے کے لیے ہیں۔ ریکارڈ کی ٹرے بدلنے سے اس کا کام بدلتا ہے، اصل گیند نہیں۔"
+      "en": "That is the idea. We make two trays. I learn from the first one: that is training data. You hide the second one from me until the end: that is test data. No ball is allowed in both.",
+      "ur": "یہی بات ہے۔ ہم دو ٹرے بناتے ہیں۔ پہلی سے میں سیکھتا ہوں: یہ ٹریننگ ڈیٹا ہے۔ دوسری تم آخر تک مجھ سے چھپا کر رکھو: یہ ٹیسٹ ڈیٹا ہے۔ کوئی گیند دونوں میں نہیں ہو سکتی۔"
     },
     "3.2.2.title": {
       "en": "Two roles, no overlap",
       "ur": "دو کام، کوئی مشترک مثال نہیں"
     },
     "3.2.3.n": {
-      "en": "A split is the division into these sets. Change the training share and inspect both counts. A saved seed makes the shuffle repeatable: identical settings produce the same membership. The seed is not an answer key. A repeatable split may still be unrepresentative if the original examples miss important designs.",
-      "ur": "سپلٹ مثالوں کی ان حصوں میں تقسیم ہے۔ تربیتی حصہ بدل کر دونوں تعدادیں دیکھیں۔ محفوظ سیڈ شفل کو دوبارہ ویسا بناتا ہے۔ ایک ترتیب پر ممبر ایک رہتے ہیں۔ سیڈ جواب نہیں۔ اصل مثالوں میں اہم شکلیں نہ ہوں تو ایک جیسی تقسیم بھی نمائندہ نہیں ہوگی۔"
+      "en": "Dividing them is called a split. If I give you more to learn from, fewer are left to test you. And the computer can shuffle them the same way every time, using a number called a seed.",
+      "ur": "انہیں بانٹنے کو اسپلٹ کہتے ہیں۔ اگر سیکھنے کے لیے زیادہ دوں تو امتحان کے لیے کم بچیں گی۔ اور کمپیوٹر انہیں ہر بار ایک ہی طرح ملا سکتا ہے، ایک نمبر کی مدد سے جسے سیڈ کہتے ہیں۔"
     },
     "3.2.3.title": {
       "en": "Make a repeatable split",
       "ur": "دوبارہ ویسی تقسیم"
     },
     "3.2.4.n": {
-      "en": "For this check, Robo uses a nearest-example classifier. Classifier means a method that chooses a group. It compares the new ball measurements with the teaching cards and uses the name on the most similar card. The reserved test names are not searched. Watch one test ball move out for a prediction, then compare that prediction with its separate checked answer.",
-      "ur": "اس جانچ میں روبو قریب مثال کا گروپ چننے والا طریقہ استعمال کرتا ہے۔ کلاسیفائر ایسا طریقہ ہے جو گروپ بتاتا ہے۔ نئی گیند کی پیمائش سکھانے والے کارڈ سے ملتی ہے اور سب سے ملتے کارڈ کا نام لیا جاتا ہے۔ الگ جانچ کے نام تلاش میں شامل نہیں۔ جانچ کی ایک گیند نکلتے دیکھیں، پھر اندازہ الگ جانچے جواب سے ملائیں۔"
+      "en": "Now test me. I take a hidden ball and search my training tray for the ball most like it. Whatever that ball was, that is my answer. This is called a nearest-example classifier.",
+      "ur": "اب میرا امتحان لو۔ میں ایک چھپی ہوئی گیند لیتا ہوں اور ٹریننگ ٹرے میں اس سے سب سے ملتی گیند ڈھونڈتا ہوں۔ وہ جس قسم کی تھی، وہی میرا جواب ہے۔ اسے نیئرسٹ ایگزامپل کلاسیفائر کہتے ہیں۔"
     },
     "3.2.4.title": {
       "en": "Use the training tray only",
       "ur": "صرف تربیتی ٹرے لیں"
     },
     "3.2.5.n": {
-      "en": "Follow the highlighted record number from the reserved tray. Robo makes a prediction without using that record's checked name. Only afterwards do we compare the two answers. Matching answers count as correct; different answers count as errors. The totals come from all the actual comparisons in this split. Replaying the moving ball does not create another test record.",
-      "ur": "الگ ٹرے کے روشن ریکارڈ نمبر کو دیکھیں۔ روبو اس ریکارڈ کا جانچا نام لیے بغیر اندازہ بناتا ہے۔ اس کے بعد دونوں جواب ملتے ہیں۔ ملتے جواب درست اور مختلف جواب غلط گنے جاتے ہیں۔ کل نمبر اس تقسیم کے اصل موازنوں سے آتے ہیں۔ گیند کی حرکت دہرانے سے نیا جانچ ریکارڈ نہیں بنتا۔"
+      "en": "You answer first, and only then do I open the real answer. Same answer means correct. Different answer means a mistake. We do this for every ball in the test tray and count.",
+      "ur": "پہلے تم جواب دو، اس کے بعد ہی میں اصل جواب کھولوں گی۔ جواب ایک جیسا تو صحیح۔ الگ تو غلطی۔ ہم ٹیسٹ ٹرے کی ہر گیند کے ساتھ یہی کرتے ہیں اور گنتے ہیں۔"
     },
     "3.2.5.title": {
       "en": "Open the test tray",
       "ur": "جانچ کی ٹرے کھولیں"
     },
     "3.2.6.n": {
-      "en": "Generalization means applying the learned pattern beyond its training examples. Separate test results provide evidence, but their meaning depends on what the test contains. If all examples have nearly identical designs, an unusual new design may still fail. Coverage and data quality from Chapter 2 remain important.",
-      "ur": "جنرلائزیشن سیکھے ہوئے انداز کو تربیت سے الگ مثالوں پر استعمال کرنا ہے۔ الگ جانچ ثبوت دیتی ہے، مگر اس میں کیا ہے یہ بھی اہم ہے۔ تمام شکلیں تقریباً ایک ہوں تو انوکھی نئی شکل پھر بھی مشکل ہوگی۔ باب ۲ کا معیار اور نمائندگی اہم رہتے ہیں۔"
+      "en": "If I do well on balls I never saw, that is called generalisation: I learned the idea, not the balls. But if your test has only easy balls, a strange new ball can still beat me.",
+      "ur": "اگر میں ان گیندوں پر اچھا کروں جو میں نے کبھی نہیں دیکھیں، تو اسے جنرلائزیشن کہتے ہیں: میں نے بات سیکھی، گیندیں نہیں رٹیں۔ لیکن اگر امتحان میں صرف آسان گیندیں تھیں تو کوئی عجیب نئی گیند مجھے پھر بھی ہرا سکتی ہے۔"
     },
     "3.2.6.title": {
       "en": "Working beyond familiar examples",
       "ur": "دیکھی ہوئی مثالوں سے آگے"
     },
     "3.2.7.n": {
-      "en": "Repeatedly choosing settings from test answers starts using that set for model selection. It is no longer an untouched final check. Later we will introduce validation data for choosing settings and keep another final test. Here, change the split to understand membership rather than hunt for an impressive percentage.",
-      "ur": "ٹیسٹ کے جواب سے بار بار ترتیبات چننے پر وہ حصہ انتخاب میں استعمال ہونے لگتا ہے۔ پھر وہ محفوظ آخری جانچ نہیں۔ آگے ترتیب چننے کے لیے ویلیڈیشن اور الگ آخری ٹیسٹ رکھیں گے۔ یہاں تقسیم سمجھنے کو بدلیں، صرف اچھی شرح ڈھونڈنے کے لیے نہیں۔"
+      "en": "So what if I test you, change your settings, test you again, change them again, twenty times? Then you are slowly learning my test. It stops being a surprise, and the score stops being honest.",
+      "ur": "تو اگر میں تمہارا امتحان لوں، تمہاری سیٹنگ بدلوں، پھر امتحان لوں، پھر بدلوں، بیس بار؟ پھر تم آہستہ آہستہ میرا امتحان ہی سیکھ رہے ہو۔ وہ نیا نہیں رہتا، اور نمبر سچے نہیں رہتے۔"
     },
     "3.2.7.title": {
       "en": "Do not use the test to tune",
       "ur": "جانچ سے ترتیبات نہ بنائیں"
     },
     "3.2.8.n": {
-      "en": "Reserve examples, build the model from training records, predict the test records, then compare with their references. Retain record IDs so overlap can be checked. In the practical quiz, find a record that leaked into both jobs. Next we will remove answer labels and look for groups instead.",
-      "ur": "مثالیں الگ رکھیں، تربیتی ریکارڈ سے ماڈل بنائیں، ٹیسٹ کے جواب نکالیں، پھر اصل سے ملائیں۔ شناختی نمبر رکھیں تاکہ مشترک ریکارڈ پکڑیں۔ عملی کوئز میں دونوں حصوں میں آئی مثال ڈھونڈیں۔ آگے جوابوں کے نام ہٹا کر گروپ تلاش کریں گے۔"
+      "en": "Right. So remember four steps. Split the data. Learn from one part. Predict the other part. Then compare with the real answers. Next, we will try something harder: learning with no answers at all.",
+      "ur": "صحیح۔ تو چار قدم یاد رکھو۔ ڈیٹا بانٹو۔ ایک حصے سے سیکھو۔ دوسرے حصے کا جواب بتاؤ۔ پھر اصل جوابوں سے ملاؤ۔ اب ہم اس سے مشکل کام کریں گے: جوابوں کے بغیر سیکھنا۔"
     },
     "3.2.8.title": {
       "en": "Describe a fair workflow",

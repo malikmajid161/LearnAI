@@ -1,6 +1,6 @@
 {
   "name": "@learnai/desktop",
-  "version": "0.1.0",
+  "version": "0.3.8",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,20 +8,27 @@
     "dev": "vite --host 127.0.0.1 --port 4330 --strictPort",
     "build": "vite build",
     "electron:start": "npm run build && electron ./electron",
-    "electron:build": "npm run build && electron-builder --win nsis --x64"
+    "electron:build": "npm run build && python ../tools/build_school_server.py && electron-builder --win nsis --x64",
+    "electron:portable": "npm run build && python ../tools/build_school_server.py && electron-builder --win portable --x64",
+    "electron:portable:python": "npm run build && python ../tools/build_school_server.py && python ../tools/build_training_server.py && electron-builder --config electron-training-builder.cjs --win portable --x64",
+    "build:web": "vite build --mode public"
   },
   "dependencies": {
     "@learnai/player": "0.1.0",
     "@learnai/progress": "0.1.0",
     "@learnai/quiz": "0.1.0",
     "@learnai/stage": "0.1.0",
+    "@learnai/tools-guide": "0.1.0",
     "@learnai/widgets-sim": "0.1.0",
+    "electron-updater": "6.8.11",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "6.3.0",
     "electron": "45.6.1",
     "electron-builder": "26.18.0",

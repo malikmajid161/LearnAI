@@ -100,6 +100,12 @@ export function DifferenceSimulation() {
       className="ai-intro-player difference-simulation"
       aria-labelledby="difference-heading"
     >
+      <section className="difference-basics">
+        <h2>{u("First, the simple difference", "پہلے آسان الفاظ میں فرق سمجھیں")}</h2>
+        <p>{u("Ordinary software: a person writes the steps, and the computer follows them. Example: check whether the entered PIN is 1042.", "عام سافٹ ویئر: انسان ہدایات لکھتا ہے اور کمپیوٹر ان پر عمل کرتا ہے۔ مثال: دیکھو درج کیا گیا پِن 1042 ہے یا نہیں۔")}</p>
+        <p>{u("AI that learns from data: a person gives examples, and a model learns patterns to make a guess about a new input. Example: learn from face pictures to recognise a face in a new photo.", "ڈیٹا سے سیکھنے والی اے آئی: انسان مثالیں دیتا ہے اور ماڈل ان سے پہچان سیکھ کر نئی چیز کے بارے میں اندازہ لگاتا ہے۔ مثال: چہروں کی تصویروں سے سیکھ کر نئی تصویر میں چہرہ پہچاننا۔")}</p>
+        <p>{u("Both are software. The difference is how the decision is made: written steps, or a pattern learned from examples. AI can guess wrong.", "دونوں سافٹ ویئر ہیں۔ فرق فیصلہ کرنے کے طریقے میں ہے: لکھی ہوئی ہدایات یا مثالوں سے سیکھی ہوئی پہچان۔ اے آئی کا اندازہ غلط بھی ہو سکتا ہے۔")}</p>
+      </section>
       <header className="difference-header">
         <h2 id="difference-heading">
           {u("Same phone, two ways to unlock", "ایک فون، کھولنے کے دو طریقے")}
@@ -113,6 +119,8 @@ export function DifferenceSimulation() {
           src={audioUrl}
         />
       </header>
+      <p>{u("Predict, then try: enter 1042, then 1043. Does the phone open both times? Now compare the saved face and a new photo.", "پہلے اندازہ لگائیں، پھر آزمائیں: 1042 درج کریں، پھر 1043۔ کیا دونوں بار فون کھلے گا؟ اب محفوظ چہرہ اور نئی تصویر ملائیں۔")}</p>
+      <p>{u("The face check below is only a simple feature-comparison illustration. In the next section, the traffic model actually learns from labelled examples.", "نیچے چہرے کی جانچ صرف نقش ملانے کی سادہ مثال ہے۔ اگلے حصے میں ٹریفک کا ماڈل واقعی نام دی ہوئی مثالوں سے سیکھتا ہے۔")}</p>
 
       <div className="difference-methods">
         <section

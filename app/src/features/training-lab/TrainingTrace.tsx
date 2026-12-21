@@ -1,0 +1,14 @@
+import { useInterfaceLanguage } from "../../InterfaceLanguage";
+export type TrainingEvent={stage:string;current?:number;total?:number;value?:number;loss?:number};
+export function TrainingTrace({events,busy}:{events:TrainingEvent[];busy:boolean}) {
+ const {language}=useInterfaceLanguage();const t=(en:string,ur:string)=>language==="ur"?ur:en;
+ const names:Record<string,string>={encode:t("Read the real examples","اصل مثالیں پڑھیں"),encoded:t("Encode inputs as numbers","ان پٹ کو اعداد میں بدلیں"),split:t("Training examples / unseen test examples","ٹریننگ مثالیں / نئی ٹیسٹ مثالیں"),fit:t("Update the model","ماڈل کو بہتر کریں"),python:t("Train on the local Python service","مقامی پائتھن سروس پر ٹرین کریں"),evaluated:t("Evaluate on unseen examples","نئی مثالوں پر جانچیں"),iteration:t("K-means: assign groups and move centres","کے مینز: گروہ چنیں اور مرکز بدلیں"),groups:t("DBSCAN: dense groups discovered","ڈی بی اسکین: گھنے گروہ ملے"),projection:t("PCA: component computed","PCA: کمپوننٹ نکالا گیا")};
+ const losses=events.filter(event=>event.loss!==undefined).map(event=>event.loss!);
+ const maximum=Math.max(...losses,1e-9),minimum=Math.min(...losses,0);
+ const line=losses.map((value,index)=>`${10+index/Math.max(1,losses.length-1)*380},${110-(value-minimum)/(maximum-minimum||1)*100}`).join(" ");
+ const latest=events[events.length-1];
+ return <details className="training-trace" open={busy||undefined}><summary>{t("Inside the model · live computation","ماڈل کے اندر · براہ راست حساب")}{busy?" ●":""}</summary><p>{t("These messages come from the actual training worker. Some algorithms finish too quickly to watch each step. Open the history to inspect what happened.","یہ پیغامات اصل ٹریننگ ورکر سے آتے ہیں۔ کچھ الگورتھم اتنی جلد مکمل ہوتے ہیں کہ ہر مرحلہ نظر نہیں آتا۔ تاریخ میں مراحل دیکھیں۔")}</p>
+ {latest?<p role="status">{names[latest.stage]??latest.stage} · {latest.current}{latest.total!==undefined?` / ${latest.total}`:""}{latest.loss!==undefined?` · Loss ${latest.loss.toFixed(5)}`:""}</p>:<p>{t("Start training to see the actual steps here.","اصل مراحل دیکھنے کے لیے ٹریننگ شروع کریں۔")}</p>}
+ {losses.length>1&&<figure><svg viewBox="0 0 400 125" role="img" aria-label={t("Measured training loss over passes","ٹریننگ کی باریوں میں ناپی گئی غلطی")}><path d="M10 5V110H395" fill="none" stroke="currentColor" opacity=".4"/><polyline points={line} fill="none" stroke="#2d9fbc" strokeWidth="3"/></svg><figcaption>{t("Measured loss by training pass. Lower is better; unseen test accuracy still matters.","ہر ٹریننگ باری کی ناپی گئی غلطی۔ کم بہتر ہے، مگر نئے ٹیسٹ کی درستگی بھی دیکھیں۔")}</figcaption></figure>}
+ <ol>{events.slice(-18).map((event,index)=><li key={index}>{names[event.stage]??event.stage}: {event.current}{event.total!==undefined?` / ${event.total}`:""}{event.loss!==undefined?` · Loss ${event.loss.toFixed(5)}`:""}{event.value!==undefined?` · ${event.value.toFixed(5)}`:""}</li>)}</ol></details>;
+}

@@ -51,27 +51,10 @@
   background: #176e70;
   color: #fff;
 }
-.access-layout {
-  width: 100%;
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  align-items: center;
-  gap: 48px;
-  padding: 24px 32px;
-  min-height: calc(100dvh - 88px);
-}
-.access-layout > * {
-  min-width: 0;
-}
 .access-screen .brand-wordmark {
   width: 166px;
   height: 56px;
   object-fit: contain;
-}
-.access-intro {
-  max-width: 540px;
 }
 .access-kicker {
   font-size: 14px;
@@ -79,19 +62,6 @@
   text-transform: uppercase;
   font-weight: 650;
   color: #79588e;
-}
-.access-intro h1 {
-  font-size: clamp(38px, 4.5vw, 64px);
-  line-height: 1.1;
-  letter-spacing: -2px;
-  margin: 24px 0 24px;
-  color: #2e1846;
-}
-.access-intro > p:not(.access-kicker) {
-  font-size: 16px;
-  line-height: 1.85;
-  color: #73627f;
-  max-width: 42ch;
 }
 .access-journey {
   display: flex;
@@ -239,71 +209,6 @@
   outline: 3px solid #9a79b9;
   outline-offset: 3px;
 }
-.teacher-screen main {
-  max-width: 1260px;
-  margin: auto;
-  padding: 32px 32px 64px;
-}
-.teacher-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 32px;
-}
-.teacher-heading h1 {
-  font-size: 32px;
-  letter-spacing: -1px;
-  margin: 8px 0;
-}
-.teacher-heading p {
-  font-size: 14px;
-  line-height: 1.7;
-  color: #786584;
-}
-.teacher-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.teacher-grid .access-card {
-  display: grid;
-  align-content: start;
-  gap: 16px;
-}
-.teacher-grid .access-card h2 {
-  margin: 0;
-}
-.teacher-students {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-}
-.teacher-students li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  background: #e5f2f7;
-  border: 1px solid #e0d3ec;
-  border-radius: 16px;
-  font-size: 14px;
-}
-.teacher-students span {
-  font-size: 14px;
-  color: #8b749a;
-}
-.teacher-screen > header > div > button {
-  padding: 8px 16px;
-  border: 1px solid #d1e2ed;
-  border-radius: 16px;
-  background: #e5f2f7;
-  color: #5f3d7d;
-  font-size: 14px;
-}
 .access-menu {
   position: fixed;
   top: 18px;
@@ -380,7 +285,6 @@ html[lang="ur"] .lesson-shell,
 html[lang="ur"] .access-menu {
   font-family: "LearnAI Urdu", "Segoe UI", sans-serif;
 }
-html[lang="ur"] .access-intro h1,
 html[lang="ur"] .course-hero h1 {
   letter-spacing: 0;
   line-height: 1.6;
@@ -396,58 +300,15 @@ html[lang="ur"] .eyebrow {
 html[dir="rtl"] .lesson-section-list button {
   text-align: right;
 }
-html[dir="rtl"] .access-intro,
 html[dir="rtl"] .course-hero {
   text-align: right;
 }
-@media (max-width: 1000px) {
-  .access-layout {
-    gap: 48px;
-    grid-template-columns: 1fr 420px;
-    padding: 48px 24px;
-  }
-  .access-intro h1 {
-    font-size: 32px;
-  }
-  .access-intro > p:not(.access-kicker) {
-    font-size: 14px;
-  }
-}
 @media (max-width: 800px) {
-  .access-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    max-width: 580px;
-    padding: 32px 24px 64px;
-  }
-  .access-intro h1 {
-    font-size: 32px;
-    max-width: 13ch;
-    margin: 16px 0;
-  }
-  .access-intro > p:not(.access-kicker) {
-    font-size: 14px;
-  }
   .access-journey {
     display: none;
   }
   .access-card {
     padding: 24px;
-  }
-  .teacher-grid {
-    grid-template-columns: 1fr;
-  }
-  .teacher-heading {
-    display: block;
-  }
-  .teacher-heading .access-primary {
-    margin-top: 16px;
-  }
-  .teacher-screen main {
-    padding: 24px 24px;
-  }
-  .teacher-heading h1 {
-    font-size: 32px;
   }
 }
 @media (max-width: 650px) {
@@ -474,14 +335,6 @@ html[dir="rtl"] .course-hero {
   }
   .access-menu > section {
     top: 52px;
-  }
-  .teacher-screen > header > div {
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .teacher-screen > header > div > button {
-    font-size: 14px;
   }
 }
 
@@ -549,13 +402,6 @@ html[dir="rtl"] .course-hero {
 .access-card input {
   height: 48px;
 }
-
-.access-screen .access-intro h1,
-.access-screen .teacher-heading h1 {
-  font-size: 32px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
 .access-kicker {
   font-size: 14px;
   line-height: 1.4;
@@ -574,15 +420,6 @@ html[dir="rtl"] .course-hero {
 
 /* Short desktop windows keep the complete sign-in action reachable without oversized padding. */
 @media (min-width: 801px) and (max-height: 820px) {
-  .access-layout {
-    padding: 16px 32px;
-    gap: 32px;
-  }
-  .access-intro h1 {
-    font-size: 32px;
-    letter-spacing: -0.02em;
-    margin: 16px 0;
-  }
   .access-journey {
     margin-top: 24px;
   }
@@ -610,48 +447,9 @@ html[dir="rtl"] .course-hero {
   }
 }
 @media (max-width: 800px) {
-  .access-layout {
-    min-height: 0;
-    padding: 24px 16px;
-    gap: 24px;
-  }
-  .access-intro {
-    max-width: none;
-  }
-  .access-intro h1 {
-    max-width: none;
-    font-size: 24px;
-    margin: 8px 0;
-  }
-  .access-intro .access-kicker {
-    margin: 0;
-  }
-  .access-intro > p:not(.access-kicker) {
-    margin: 8px 0;
-  }
   .access-card {
     width: 100%;
   }
-}
-
-.access-cast {
-  max-width: 460px;
-  margin: 24px 0;
-}
-.access-cast .cast-art {
-  width: 100%;
-  height: 224px;
-  display: block;
-}
-.access-layout {
-  max-width: 1200px;
-  gap: 64px;
-}
-.access-intro h1 {
-  color: #254b61;
-}
-.access-intro > p:not(.access-kicker) {
-  color: #5a7a8e;
 }
 .access-kicker {
   color: #3f8790;
@@ -672,22 +470,8 @@ html[dir="rtl"] .course-hero {
   color: #628297;
 }
 @media (max-height: 760px) {
-  .access-cast .cast-art {
-    height: 160px;
-  }
-  .access-cast {
-    margin: 16px 0;
-  }
   .access-journey {
     margin-top: 16px;
-  }
-}
-@media (max-width: 800px) {
-  .access-cast {
-    display: none;
-  }
-  .access-layout {
-    gap: 24px;
   }
 }
 
@@ -695,36 +479,6 @@ html[dir="rtl"] .course-hero {
 .access-screen {
   background:
     radial-gradient(ellipse at 15% 20%, #dcf1f1, transparent 60%), #eef5ff;
-}
-.access-layout {
-  max-width: 1120px;
-  gap: 48px;
-  padding: 32px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 416px);
-  min-height: calc(100dvh - 88px);
-}
-.access-intro h1 {
-  font-size: clamp(32px, 3.5vw, 48px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 16px 0;
-  color: #193e55;
-}
-.access-intro > p:not(.access-kicker) {
-  line-height: 1.6;
-  color: #496b7e;
-}
-.access-cast {
-  margin: 24px 0 0;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px #23516a12;
-}
-.access-cast img {
-  width: 100%;
-  height: 224px;
-  object-fit: cover;
-  display: block;
 }
 .access-card {
   padding: 32px;
@@ -785,34 +539,15 @@ html[dir="rtl"] .course-hero {
   color: #1c4c73;
 }
 @media (max-height: 760px) and (min-width: 801px) {
-  .access-layout {
-    padding-block: 24px;
-  }
-  .access-cast img {
-    height: 160px;
-  }
-  .access-intro h1 {
-    font-size: 32px;
-  }
   .access-journey {
     margin-top: 16px;
   }
 }
 @media (max-width: 800px) {
-  .access-layout {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-    padding: 24px 16px;
-    gap: 24px;
-  }
   .access-card {
     padding: 24px;
   }
-  .access-intro h1 {
-    font-size: 32px;
-  }
-  .access-journey,
-  .access-cast {
+  .access-journey {
     display: none;
   }
 }
@@ -852,502 +587,60 @@ html[dir="rtl"] .course-hero {
 }
 
 /* Keep the entry form within the usable area of a short desktop window. */
-.sign-in-screen {
-  display: flex;
-  flex-direction: column;
-}
 
-.sign-in-screen > header {
-  padding: 10px max(20px, calc((100% - 1000px) / 2));
-}
-
-.sign-in-screen .brand-wordmark {
-  width: 136px;
-  height: 40px;
-}
-
-.sign-in-screen .language-switch {
-  border-radius: 12px;
-  padding: 3px;
-}
-
-.sign-in-screen .language-switch button {
-  border-radius: 9px;
-  padding: 5px 12px;
-  font-size: 13px;
-}
-
-.sign-in-screen .access-layout {
-  flex: 1;
-  min-height: 0;
-  max-width: 1000px;
-  gap: clamp(24px, 5vw, 64px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  padding: 20px 24px;
-}
-
-.sign-in-screen .access-intro h1 {
-  font-size: clamp(25px, 3vw, 36px);
-  margin: 0 0 10px;
-}
-
-.sign-in-screen .access-intro > p {
-  margin: 0;
-  font-size: 15px;
-}
-
-.sign-in-screen .access-cast {
-  margin-top: 16px;
-  border-radius: 16px;
-}
-
-.sign-in-screen .access-cast img {
-  height: clamp(148px, 25vh, 224px);
-  object-position: center 38%;
-}
-
-.sign-in-screen .access-card {
-  padding: 20px;
-  border-radius: 18px;
-}
-
-.sign-in-screen .access-card h2 {
-  margin: 0 0 4px;
-  font-size: 21px;
-}
-
-.sign-in-screen .access-card > p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.sign-in-screen .access-roles {
-  gap: 4px;
-  margin: 12px 0;
-  border-radius: 12px;
-}
-
-.sign-in-screen .access-roles button {
-  min-height: 34px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.sign-in-screen .access-card form {
-  gap: 9px;
-}
-
-.sign-in-screen .access-card label {
-  gap: 4px;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.sign-in-screen .access-card input {
-  height: 38px;
-  min-height: 38px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-.sign-in-screen .access-card .access-primary {
-  min-height: 40px;
-  padding: 6px 12px;
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-.sign-in-screen .access-card label small,
-.sign-in-screen .access-card .access-preview-note {
-  font-size: 12px !important;
-  color: #526c80 !important;
-}
-
-.sign-in-screen .access-card .access-preview-note {
-  margin-top: 8px;
-}
-
-@media (max-width: 700px) {
-  .sign-in-screen .access-layout {
-    flex: 0 1 auto;
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 420px;
-    gap: 16px;
-    margin-block: 0 auto;
-    padding: 16px;
-  }
-}
-
-.teacher-screen {
-  background: #faf7f1;
-  color: #162640;
-}
-
-.teacher-screen > header {
-  padding-block: 8px;
-  background: #faf7f1;
-}
-
-.teacher-screen .brand-wordmark {
-  width: 136px;
-  height: 42px;
-}
-
-.teacher-screen main {
-  max-width: 1184px;
-  padding: 20px 24px 14px;
-}
-
-.teacher-screen .teacher-avatar,
-.teacher-count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 30px;
-  height: 30px;
-  padding-inline: 6px;
-  border-radius: 100px;
-  background: #d9eee8;
-  color: #155f58;
-  font-size: 14px;
-}
-
-.teacher-screen .teacher-avatar {
-  background: #e9e1f7;
-  color: #473470;
-}
-
-.teacher-screen .teacher-heading {
-  gap: 16px;
-  margin-bottom: 14px;
-}
-
-.teacher-screen .teacher-heading h1 {
-  margin: 4px 0;
-  color: inherit;
-  font-size: clamp(24px, 3vw, 36px);
-}
-
-.teacher-heading p,
-.teacher-screen .access-card p {
-  margin: 0;
-  color: #4b5a70;
-}
-
-.teacher-screen .access-primary,
-.teacher-screen .teacher-outline {
-  min-height: 36px;
-  padding: 5px 12px;
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-.teacher-screen .teacher-outline {
-  border: 1px solid #3d827b;
-  background: #fff;
-  color: #12635d;
-}
-
-.teacher-screen .teacher-outline:disabled {
-  opacity: .55;
-}
-
-.teacher-banner {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-  background: #e1f1ec;
-  color: #174f50;
-  font-size: 14px;
-}
-
-.teacher-screen .teacher-grid {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 14px;
-}
-
-.teacher-screen .access-card {
-  min-width: 0;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid #dedfe5;
-  border-radius: 16px;
-  box-shadow: 0 4px 14px #20294508;
-}
-
-.teacher-screen .access-card h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: #162640;
-  font-size: 20px;
-}
-
-.teacher-school {
-  font: 32px/1 "Segoe UI Emoji", sans-serif;
-}
-
-.teacher-screen .access-card label {
-  gap: 4px;
-  font-size: 14px;
-}
-
-.teacher-screen .access-card input {
-  height: 36px;
-  min-height: 36px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.teacher-code {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-block: 4px;
-}
-
-.teacher-screen .teacher-code input {
-  background: #edf7f3;
-  font-family: "Courier New", monospace;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-
-.teacher-code-field small,
-.teacher-screen .access-card .teacher-local {
-  font-size: 13px;
-  color: #4b5a70;
-}
-
-.teacher-screen .teacher-students {
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.teacher-empty {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  border-top: 1px solid #e3e5eb;
-  padding-top: 10px;
-  text-align: center;
-}
-
-.teacher-empty h3 {
-  margin: 0;
-  font-size: 16px;
-}
-
-.teacher-profiles {
-  display: flex;
-  gap: 5px;
-  padding: 4px;
-}
-
-.teacher-profiles span {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 3px;
-  width: 31px;
-  height: 38px;
-  border-radius: 6px;
-  background: #d9eee8;
-  color: #489282;
-  transform: rotate(-9deg);
-}
-
-.teacher-profiles span:nth-child(2) {
-  background: #e9e1f7;
-  color: #896caf;
-  transform: translateY(-3px);
-}
-
-.teacher-profiles span:last-child {
-  transform: rotate(9deg);
-}
-
-.teacher-profiles span::before,
-.teacher-profiles span::after {
-  content: "";
-  background: currentColor;
-}
-
-.teacher-profiles span::before {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.teacher-profiles span::after {
-  width: 15px;
-  height: 8px;
-  border-radius: 8px 8px 2px 2px;
-}
-
-.teacher-screen .access-card .teacher-tip {
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #faf3e6;
-  font-size: 13px;
-}
-
-.teacher-screen footer {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 13px;
-  color: #4b5a70;
-}
-
-@media (max-width: 720px) {
-  .teacher-screen .teacher-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .teacher-screen main {
-    padding-inline: 16px;
-  }
-}
-
-.sign-in-screen {
-  background: #faf7f1;
-  color: #162640;
-}
-
-.sign-in-screen > header {
-  background: transparent;
-  border-color: transparent;
-}
-
-.sign-in-screen .access-layout {
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(24px, 5vw, 58px);
-}
-
-.sign-in-screen .access-intro h1 {
-  margin: 12px 0 10px;
-  color: #121f38;
-  font-size: clamp(29px, 4vw, 49px);
-}
-
-.sign-in-eyebrow {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #d6eee8;
-  color: #085c54;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.sign-in-screen .access-intro > p {
-  max-width: 42ch;
-  color: #405268;
-}
-
-.sign-in-artwork {
+.access-server-link {
   display: block;
-  width: 100%;
-  height: clamp(130px, 29vh, 280px);
-  margin-block: 8px;
-  object-fit: contain;
+  margin: 14px auto 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
-
-.sign-in-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 0;
-  padding: 0;
+.access-server-link.access-pin-toggle {
   margin: 0;
-  list-style: none;
-  font-size: 13px;
-  font-weight: 650;
+  align-self: start;
 }
 
-.sign-in-steps li {
-  padding-inline: 10px;
+.access-show-pin,
+.teacher-workspace-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.access-show-pin input,
+.teacher-workspace-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
 }
 
-.sign-in-steps li:first-child {
-  padding-inline-start: 0;
-}
+/* Put the visibility control inside its field, with a 44px keyboard/touch target. */
+#root .access-secret-field { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
+#root .access-secret-field > input, #root .access-secret-field > .access-eye-toggle { grid-area: 2 / 1; }
+#root .access-secret-field > input { width: 100%; padding-right: 52px; }
+#root .access-secret-field > .access-eye-toggle { display: grid; place-items: center; justify-self: end; align-self: center; margin-right: 2px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--learn-ink); cursor: pointer; z-index: 1; }
+#root .access-secret-field > .access-eye-toggle:hover { color: var(--learn-action); }
+#root .access-secret-field > .access-eye-toggle:focus-visible { outline: 2px solid var(--learn-action); outline-offset: -3px; }
+#root .access-secret-field > input::-ms-reveal { display: none; }
 
-.sign-in-steps li + li {
-  border-inline-start: 1px solid #d0d9d9;
-}
+#root .access-secret-field:dir(rtl) > input { padding-left: 52px; padding-right: 12px; }
+.teacher-picker-list { display: grid; gap: 12px; margin-block: 16px; }
+.teacher-picker-list button { display: grid; gap: 8px; padding: 16px; text-align: start; min-inline-size: 0; border: 1px solid #93bdd6; border-radius: 12px; background: #edf6ff; color: #14324b; }
+.teacher-picker-list strong { font-size: 1.2rem; }
+.teacher-picker-list span { overflow-wrap: anywhere; }
+.teacher-picker > button, .teacher-picker details button, .student-approval-wait button { min-block-size: 44px; margin-block: 10px; }
+.teacher-picker p, .student-approval-wait p { line-height: 1.8; }
+.student-approval-wait { padding-block: 12px; }
 
-.sign-in-steps span,
-.sign-in-screen .access-preview-note span {
-  margin-inline-end: 6px;
-  color: #006e65;
-}
+.access-password-help { margin-block: 14px; padding: 10px 14px; border: 1px solid var(--learn-rule, #cbd9e7); border-radius: 12px; background: var(--learn-tint, #edf5fb); color: var(--learn-ink, #17334b); }
+.access-password-help summary { display: list-item; min-block-size: 32px; align-content: center; cursor: pointer; font-weight: 650; line-height: 1.6; }
+.access-password-help ol { display: grid; gap: 10px; padding-inline-start: 22px; line-height: 1.8; font-size: .9rem; }
 
-.sign-in-screen .access-card {
-  padding: clamp(16px, 2.6vw, 30px);
-  border-color: #dedfe2;
-  border-radius: 22px;
-  box-shadow: 0 10px 30px #26395310;
-}
-
-.sign-in-screen .access-card h2,
-.sign-in-screen .access-card label {
-  color: #121f38;
-}
-
-.sign-in-screen .access-card input {
-  background: #f7f8f9;
-  border-color: #becbd5;
-}
-
-.sign-in-screen .access-roles {
-  background: #eaf3f1;
-  border-color: #d8e9e6;
-}
-
-.sign-in-screen .access-roles button span {
-  margin-inline-end: 6px;
-}
-
-.sign-in-screen .access-roles button[aria-pressed="true"],
-.sign-in-screen .access-roles button[aria-pressed="true"]:hover {
-  background: #08736a;
-}
-
-.sign-in-screen .access-preview-note,
-.sign-in-footer {
-  text-align: center;
-}
-
-.sign-in-footer {
-  padding: 0 12px 12px;
-  color: #405268;
-  font-size: 13px;
-  font-style: italic;
-}
-
-@media (max-height: 620px) and (min-width: 701px) {
-  .sign-in-screen .access-layout {
-    padding-block: 8px;
-  }
-  .sign-in-screen .access-card {
-    padding-block: 14px;
-  }
-}
-
-@media (max-width: 700px) {
-  .sign-in-screen .access-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+#root .access-password-help { justify-self:stretch; margin-block:0 4px; padding:0; border:0; background:transparent; }
+#root .access-password-help summary { display:block; min-block-size:44px; text-align:right; font-size:.8rem; font-weight:550; color:var(--learn-action,#24649a); text-decoration:underline; text-underline-offset:4px; }
+#root .access-password-help ol { padding:14px 24px; border:1px solid var(--learn-rule,#bbcddd); border-radius:12px; margin:0 0 12px; background:var(--learn-surface,#fff); color:var(--learn-ink,#17334b); }
