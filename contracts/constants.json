@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "PASS_THRESHOLD": 0.7,
+  "CHAPTER_COUNT": 10
+}

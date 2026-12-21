@@ -1,0 +1,590 @@
+{
+  "home": {
+    "en": "Home",
+    "ur": "ہوم"
+  },
+  "chapter": {
+    "en": "Chapter",
+    "ur": "باب"
+  },
+  "chapter3": {
+    "en": "How machines learn",
+    "ur": "مشینیں کیسے سیکھتی ہیں؟"
+  },
+  "chapter4": {
+    "en": "Training and evaluating models",
+    "ur": "ماڈل کی تربیت اور جانچ"
+  },
+  "overview3": {
+    "en": "Build a model from examples, reserve a fair test, then discover groups without known answers.",
+    "ur": "مثالوں سے ماڈل بنائیں، مناسب جانچ الگ رکھیں، پھر معلوم جواب کے بغیر گروپ ڈھونڈیں۔"
+  },
+  "overview4": {
+    "en": "Measure predictions, inspect different mistakes and choose a model using separate evidence.",
+    "ur": "پیش گوئیاں ناپیں، الگ غلطیاں دیکھیں اور الگ معلومات سے ماڈل چنیں۔"
+  },
+  "open": {
+    "en": "Open lesson",
+    "ur": "سبق کھولیں"
+  },
+  "lesson": {
+    "en": "Lesson",
+    "ur": "سبق"
+  },
+  "sections": {
+    "en": "In this lesson",
+    "ur": "اس سبق میں"
+  },
+  "play": {
+    "en": "Play explanation",
+    "ur": "وضاحت چلائیں"
+  },
+  "pause": {
+    "en": "Pause",
+    "ur": "روکیں"
+  },
+  "previous": {
+    "en": "Previous part",
+    "ur": "پچھلا حصہ"
+  },
+  "next": {
+    "en": "Next part",
+    "ur": "اگلا حصہ"
+  },
+  "repeat": {
+    "en": "Repeat this part",
+    "ur": "یہ حصہ دہرائیں"
+  },
+  "timeline": {
+    "en": "Lesson timeline",
+    "ur": "سبق کی ٹائم لائن"
+  },
+  "speed": {
+    "en": "Speed",
+    "ur": "رفتار"
+  },
+  "soundOn": {
+    "en": "Sound on",
+    "ur": "آواز آن"
+  },
+  "soundOff": {
+    "en": "Sound off",
+    "ur": "آواز بند"
+  },
+  "captionLanguage": {
+    "en": "Caption language",
+    "ur": "کیپشن کی زبان"
+  },
+  "english": {
+    "en": "English",
+    "ur": "English"
+  },
+  "urdu": {
+    "en": "اردو",
+    "ur": "اردو"
+  },
+  "voiceLanguage": {
+    "en": "Narration language",
+    "ur": "بیان کی زبان"
+  },
+  "captionOnly": {
+    "en": "Recording is being prepared. The scene currently runs with timed captions.",
+    "ur": "ریکارڈنگ تیار ہو رہی ہے۔ ابھی منظر کیپشن کے وقت کے مطابق چلتا ہے۔"
+  },
+  "audioError": {
+    "en": "This recording could not play. Read the explanation or retry this part.",
+    "ur": "یہ ریکارڈنگ نہیں چل سکی۔ وضاحت پڑھیں یا یہ حصہ دوبارہ چلائیں۔"
+  },
+  "fullExplanation": {
+    "en": "Read the full explanation",
+    "ur": "مکمل وضاحت پڑھیں"
+  },
+  "tryChange": {
+    "en": "What if I change one setting?",
+    "ur": "اگر ایک ترتیب بدلوں تو؟"
+  },
+  "changeHelp": {
+    "en": "Predict what may change. Adjust one input, then inspect the computed scene. These controls explore the explanation; the independent activity is a separate module.",
+    "ur": "پہلے اندازہ کریں۔ ایک معلومات بدل کر حساب سے بنا منظر دیکھیں۔ یہ وضاحت آزمانے کے کنٹرول ہیں؛ الگ سرگرمی کا اپنا حصہ ہے۔"
+  },
+  "trainingSteps": {
+    "en": "Training steps",
+    "ur": "تربیتی مراحل"
+  },
+  "diameter": {
+    "en": "Scaled diameter",
+    "ur": "ایک پیمانے پر چوڑائی"
+  },
+  "mass": {
+    "en": "Scaled mass",
+    "ur": "ایک پیمانے پر وزن"
+  },
+  "trainingShare": {
+    "en": "Share reserved for training",
+    "ur": "تربیت کے لیے حصہ"
+  },
+  "clusters": {
+    "en": "Number of groups",
+    "ur": "گروپوں کی تعداد"
+  },
+  "iterations": {
+    "en": "Grouping rounds",
+    "ur": "گروپ بنانے کے چکر"
+  },
+  "threshold": {
+    "en": "Share needed to flag damage",
+    "ur": "نقصان کا نشان لگانے کے لیے حصہ"
+  },
+  "damageMix": {
+    "en": "Include more damaged test fruit",
+    "ur": "جانچ میں زیادہ خراب پھل شامل کریں"
+  },
+  "neighbours": {
+    "en": "Nearby readings averaged (k)",
+    "ur": "اوسط کے لیے قریب ریکارڈ (کے)"
+  },
+  "testOnce": {
+    "en": "Inspect the reserved final test",
+    "ur": "محفوظ آخری ٹیسٹ دیکھیں"
+  },
+  "teacher": {
+    "en": "Teacher",
+    "ur": "استاد"
+  },
+  "robot": {
+    "en": "Robo",
+    "ur": "روبو"
+  },
+  "plotLabel": {
+    "en": "Live calculated lesson scene",
+    "ur": "حساب سے بنتا سبق کا منظر"
+  },
+  "prediction": {
+    "en": "Current prediction",
+    "ur": "موجودہ پیش گوئی"
+  },
+  "class0": {
+    "en": "Practice ball A",
+    "ur": "مشق کی گیند الف"
+  },
+  "class1": {
+    "en": "Practice ball B",
+    "ur": "مشق کی گیند ب"
+  },
+  "training": {
+    "en": "Training records",
+    "ur": "تربیتی ریکارڈ"
+  },
+  "testing": {
+    "en": "Reserved test records",
+    "ur": "الگ جانچ ریکارڈ"
+  },
+  "correct": {
+    "en": "Correct predictions",
+    "ur": "درست پیش گوئیاں"
+  },
+  "tested": {
+    "en": "Tested records",
+    "ur": "جانچے گئے ریکارڈ"
+  },
+  "accuracy": {
+    "en": "Accuracy",
+    "ur": "درستگی"
+  },
+  "group": {
+    "en": "Group",
+    "ur": "گروپ"
+  },
+  "members": {
+    "en": "Members",
+    "ur": "ممبر"
+  },
+  "pageCount": {
+    "en": "Scaled page count",
+    "ur": "ایک پیمانے پر صفحات"
+  },
+  "illustrations": {
+    "en": "Illustration share",
+    "ur": "تصویروں کا حصہ"
+  },
+  "sound": {
+    "en": "Sound fruit",
+    "ur": "ٹھیک پھل"
+  },
+  "damaged": {
+    "en": "Damaged fruit",
+    "ur": "خراب پھل"
+  },
+  "reference": {
+    "en": "Reference condition",
+    "ur": "اصل حالت"
+  },
+  "predicted": {
+    "en": "Predicted condition",
+    "ur": "ماڈل کی حالت"
+  },
+  "falsePositive": {
+    "en": "Sound fruit flagged damaged",
+    "ur": "ٹھیک پھل کو خراب کہا"
+  },
+  "falseNegative": {
+    "en": "Damaged fruit missed",
+    "ur": "خراب پھل رہ گیا"
+  },
+  "weather": {
+    "en": "Scaled weather reading",
+    "ur": "ایک پیمانے پر موسم"
+  },
+  "water": {
+    "en": "Scaled water amount",
+    "ur": "ایک پیمانے پر پانی"
+  },
+  "trainingError": {
+    "en": "Training mean squared error",
+    "ur": "تربیتی اوسط مربعی غلطی"
+  },
+  "validationError": {
+    "en": "Validation mean squared error",
+    "ur": "ویلیڈیشن کی اوسط مربعی غلطی"
+  },
+  "testError": {
+    "en": "Final-test mean squared error",
+    "ur": "آخری جانچ کی اوسط مربعی غلطی"
+  },
+  "sceneNote": {
+    "en": "Original schematic measurements for learning. Results are calculated from the current inputs.",
+    "ur": "سیکھنے کے لیے بنائی گئی پیمائشیں۔ نتائج موجودہ معلومات کے حساب سے نکلتے ہیں۔"
+  },
+  "handoffTitle": {
+    "en": "Independent activity",
+    "ur": "الگ سرگرمی"
+  },
+  "handoffPending": {
+    "en": "The guided lesson is available. Its separate activity provider is awaiting integration; no activity result is claimed here.",
+    "ur": "رہنمائی والا سبق موجود ہے۔ الگ سرگرمی کا حصہ جڑنا باقی ہے؛ یہاں سرگرمی کے نتیجے کا دعویٰ نہیں۔"
+  },
+  "practice": {
+    "en": "Try the lesson practice",
+    "ur": "سبق کی مشق کریں"
+  },
+  "assessment": {
+    "en": "Chapter assessment",
+    "ur": "باب کی جانچ"
+  },
+  "assessmentIntro": {
+    "en": "Use the chapter's ideas in practical tasks and decision questions. Chapter assessments are presented in English.",
+    "ur": "باب کے خیالات عملی کام اور سوالات میں استعمال کریں۔ باب کی جانچ انگریزی میں ہوتی ہے۔"
+  },
+  "nextLesson": {
+    "en": "Continue to the next lesson",
+    "ur": "اگلا سبق کھولیں"
+  },
+  "backChapter": {
+    "en": "Back to chapter",
+    "ur": "باب پر واپس جائیں"
+  },
+  "learn": {
+    "en": "Learning",
+    "ur": "سبق"
+  },
+  "activity": {
+    "en": "Activity",
+    "ur": "سرگرمی"
+  },
+  "practiceTitle": {
+    "en": "Work through the scenario",
+    "ur": "صورت حال کو حل کریں"
+  },
+  "submit": {
+    "en": "Submit the whole attempt",
+    "ur": "پوری کوشش جمع کریں"
+  },
+  "retry": {
+    "en": "Start a new whole attempt",
+    "ur": "پوری نئی کوشش شروع کریں"
+  },
+  "checkExplanation": {
+    "en": "Review the explanation",
+    "ur": "وضاحت دیکھیں"
+  },
+  "remaining": {
+    "en": "Time remaining",
+    "ur": "باقی وقت"
+  },
+  "start": {
+    "en": "Start",
+    "ur": "شروع کریں"
+  },
+  "review": {
+    "en": "Review your work",
+    "ur": "اپنے کام کا جائزہ لیں"
+  },
+  "choose": {
+    "en": "Choose a response",
+    "ur": "جواب چنیں"
+  },
+  "arrange": {
+    "en": "Arrange the steps; use the arrows or drag a card.",
+    "ur": "مراحل ترتیب دیں؛ تیر کے بٹن استعمال کریں یا کارڈ گھسیٹیں۔"
+  },
+  "sort": {
+    "en": "Choose a group for each card. Drag a group card onto the row, or use its selector.",
+    "ur": "ہر کارڈ کا گروپ چنیں۔ گروپ کا کارڈ قطار پر گھسیٹیں یا فہرست سے چنیں۔"
+  },
+  "up": {
+    "en": "Move up",
+    "ur": "اوپر کریں"
+  },
+  "down": {
+    "en": "Move down",
+    "ur": "نیچے کریں"
+  },
+  "correctChoice": {
+    "en": "Reference answer",
+    "ur": "درست جواب"
+  },
+  "result": {
+    "en": "Result",
+    "ur": "نتیجہ"
+  },
+  "practiceNote": {
+    "en": "Untimed practice. This does not unlock a chapter.",
+    "ur": "بغیر وقت کی مشق۔ اس سے باب نہیں کھلتا۔"
+  },
+  "completionNote": {
+    "en": "Completion attempt: completing all required work awards 70% credit. Actual response marks are shown separately.",
+    "ur": "مکمل کرنے والی کوشش: تمام ضروری کام کرنے پر ۷۰ فیصد کریڈٹ۔ اصل جوابوں کے نمبر الگ ہیں۔"
+  },
+  "incomplete": {
+    "en": "Complete each required task before submitting.",
+    "ur": "جمع کرنے سے پہلے ہر ضروری کام مکمل کریں۔"
+  },
+  "pass": {
+    "en": "Passing credit earned",
+    "ur": "کامیابی کا کریڈٹ ملا"
+  },
+  "revise": {
+    "en": "Review the explanations before another attempt",
+    "ur": "نئی کوشش سے پہلے وضاحتیں پڑھیں"
+  },
+  "rawScore": {
+    "en": "Actual response marks",
+    "ur": "اصل جوابوں کے نمبر"
+  },
+  "awarded": {
+    "en": "Awarded credit",
+    "ur": "دیا گیا کریڈٹ"
+  },
+  "attempt": {
+    "en": "Attempt",
+    "ur": "کوشش"
+  },
+  "historyGap": {
+    "en": "This session reports assessment events; durable history and chapter permissions need the Progress provider.",
+    "ur": "یہ سیشن جانچ کے ایونٹ دیتا ہے؛ مستقل تاریخ اور باب کی اجازت کے لیے پروگریس کا حصہ درکار ہے۔"
+  },
+  "surfaceMarks": {
+    "en": "Scaled surface marks",
+    "ur": "ایک پیمانے پر سطح کے نشان"
+  },
+  "softness": {
+    "en": "Scaled softness",
+    "ur": "ایک پیمانے پر نرمی"
+  },
+  "confirmOrder": {
+    "en": "Confirm this order",
+    "ur": "یہ ترتیب محفوظ کریں"
+  },
+  "points": {
+    "en": "Points",
+    "ur": "نمبر"
+  },
+  "answered": {
+    "en": "Tasks completed",
+    "ur": "مکمل کام"
+  },
+  "knownExamples": {
+    "en": "Examples with checked names",
+    "ur": "جانچے نام والی مثالیں"
+  },
+  "newBall": {
+    "en": "A new ball to sort",
+    "ur": "بانٹنے کے لیے نئی گیند"
+  },
+  "modelDecision": {
+    "en": "Robo predicts",
+    "ur": "روبو کا اندازہ"
+  },
+  "referenceAnswer": {
+    "en": "Checked answer",
+    "ur": "جانچا جواب"
+  },
+  "separateTest": {
+    "en": "Kept out of training",
+    "ur": "تربیت سے الگ رکھا"
+  },
+  "sealedTest": {
+    "en": "Final test stays sealed",
+    "ur": "آخری جانچ محفوظ ہے"
+  },
+  "measuredWidth": {
+    "en": "Width",
+    "ur": "چوڑائی"
+  },
+  "measuredMass": {
+    "en": "Mass",
+    "ur": "وزن"
+  },
+  "noSubjectNames": {
+    "en": "Groups have numbers, not subject answers",
+    "ur": "گروپ کے نمبر ہیں، مضمون کے جواب نہیں"
+  },
+  "bookPages": {
+    "en": "Page measurement",
+    "ur": "صفحات کی پیمائش"
+  },
+  "bookPictures": {
+    "en": "Picture share",
+    "ur": "تصویروں کا حصہ"
+  },
+  "inspectFruit": {
+    "en": "Send for inspection",
+    "ur": "مزید جانچ کے لیے"
+  },
+  "allowFruit": {
+    "en": "Allow through",
+    "ur": "آگے جانے دیں"
+  },
+  "referenceSound": {
+    "en": "Checked: sound",
+    "ur": "جانچ: ٹھیک"
+  },
+  "referenceDamaged": {
+    "en": "Checked: damaged",
+    "ur": "جانچ: خراب"
+  },
+  "predictionSound": {
+    "en": "Predicted: sound",
+    "ur": "اندازہ: ٹھیک"
+  },
+  "predictionDamaged": {
+    "en": "Predicted: damaged",
+    "ur": "اندازہ: خراب"
+  },
+  "matchedSound": {
+    "en": "Sound fruit, correctly allowed",
+    "ur": "ٹھیک پھل، درست آگے گیا"
+  },
+  "matchedDamage": {
+    "en": "Damage, correctly flagged",
+    "ur": "خراب پھل، درست نشان لگا"
+  },
+  "falseAlarmTray": {
+    "en": "Sound fruit, unnecessary inspection",
+    "ur": "ٹھیک پھل، غیر ضروری جانچ"
+  },
+  "missedDamageTray": {
+    "en": "Damaged fruit, wrongly allowed",
+    "ur": "خراب پھل، غلط آگے گیا"
+  },
+  "measuredWater": {
+    "en": "Recorded water",
+    "ur": "ریکارڈ کیا پانی"
+  },
+  "predictedWater": {
+    "en": "Suggested by model",
+    "ur": "ماڈل کا اندازہ"
+  },
+  "waterDifference": {
+    "en": "Difference in amounts",
+    "ur": "مقدار کا فرق"
+  },
+  "weatherReading": {
+    "en": "Weather reading",
+    "ur": "موسم کی پیمائش"
+  },
+  "teachingDays": {
+    "en": "Recorded teaching days",
+    "ur": "سکھانے والے دنوں کا ریکارڈ"
+  },
+  "nearbyDays": {
+    "en": "Nearby teaching readings",
+    "ur": "قریب تربیتی پیمائشیں"
+  },
+  "separateDays": {
+    "en": "Separate checking days",
+    "ur": "جانچ کے الگ دن"
+  },
+  "inspectOne": {
+    "en": "Follow the highlighted record",
+    "ur": "روشن کیے ریکارڈ کو دیکھیں"
+  },
+  "predictionNotColour": {
+    "en": "Measurements go in; a predicted group comes out",
+    "ur": "پیمائش اندر جاتی ہے، گروپ کا اندازہ نکلتا ہے"
+  },
+  "learningObjects": {
+    "en": "Animated explanation using the current calculated results",
+    "ur": "موجودہ حساب سے متحرک وضاحت"
+  },
+  "groupShelf": {
+    "en": "Shelf",
+    "ur": "شیلف"
+  },
+  "record": {
+    "en": "Record",
+    "ur": "ریکارڈ"
+  },
+  "matchingPair": {
+    "en": "Prediction matches the checked answer",
+    "ur": "اندازہ جانچے جواب سے ملا"
+  },
+  "differentPair": {
+    "en": "Prediction differs from the checked answer",
+    "ur": "اندازہ جانچے جواب سے مختلف ہے"
+  },
+  "validation": {
+    "en": "Validation records",
+    "ur": "تصدیقی ریکارڈ"
+  },
+  "shortClass0": {
+    "en": "A",
+    "ur": "الف"
+  },
+  "shortClass1": {
+    "en": "B",
+    "ur": "ب"
+  },
+  "runSimulation": {
+    "en": "Run simulation",
+    "ur": "سیمولیشن چلائیں"
+  },
+  "pauseSimulation": {
+    "en": "Pause simulation",
+    "ur": "سیمولیشن روکیں"
+  },
+  "restartSimulation": {
+    "en": "Replay this result",
+    "ur": "یہ نتیجہ دوبارہ دکھائیں"
+  },
+  "demonstrationSteps": {
+    "en": "Follow the explanation",
+    "ur": "وضاحت کے مراحل دیکھیں"
+  },
+  "observeAction": {
+    "en": "Observe",
+    "ur": "دیکھیں"
+  },
+  "prepareAction": {
+    "en": "Prepare",
+    "ur": "تیار کریں"
+  },
+  "performAction": {
+    "en": "Follow the action",
+    "ur": "عمل دیکھیں"
+  },
+  "inspectAction": {
+    "en": "Inspect the result",
+    "ur": "نتیجہ جانچیں"
+  }
+}

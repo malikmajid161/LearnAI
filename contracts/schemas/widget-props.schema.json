@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/widget-props.schema.json",
+  "title": "LearnAI Widget props",
+  "description": "Version 1 contract for widget props.",
+  "type": "object",
+  "properties": {
+    "lang": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lang"
+    },
+    "initialState": {
+      "type": "object"
+    },
+    "config": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "lang",
+    "initialState",
+    "config"
+  ],
+  "additionalProperties": false
+}

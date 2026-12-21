@@ -1,0 +1,87 @@
+{
+  "id": "text",
+  "speaker": "sana",
+  "language": "en",
+  "path": "en/text.mp3",
+  "start": 0,
+  "end": 5.85,
+  "text": "My poster says the fair opens at nine. Those words tell visitors when to arrive.",
+  "words": [
+    {
+      "text": "My",
+      "start": 0.1,
+      "end": 0.2875
+    },
+    {
+      "text": "poster",
+      "start": 0.3,
+      "end": 0.7875
+    },
+    {
+      "text": "says",
+      "start": 0.8,
+      "end": 1.05
+    },
+    {
+      "text": "the",
+      "start": 1.0625,
+      "end": 1.1625
+    },
+    {
+      "text": "fair",
+      "start": 1.175,
+      "end": 1.475
+    },
+    {
+      "text": "opens",
+      "start": 1.4875,
+      "end": 1.825
+    },
+    {
+      "text": "at",
+      "start": 1.8375,
+      "end": 1.925
+    },
+    {
+      "text": "nine",
+      "start": 1.9375,
+      "end": 2.35
+    },
+    {
+      "text": "Those",
+      "start": 3.2125,
+      "end": 3.55
+    },
+    {
+      "text": "words",
+      "start": 3.5625,
+      "end": 3.9125
+    },
+    {
+      "text": "tell",
+      "start": 3.925,
+      "end": 4.1375
+    },
+    {
+      "text": "visitors",
+      "start": 4.15,
+      "end": 4.6375
+    },
+    {
+      "text": "when",
+      "start": 4.65,
+      "end": 4.875
+    },
+    {
+      "text": "to",
+      "start": 4.8875,
+      "end": 5.0
+    },
+    {
+      "text": "arrive",
+      "start": 5.0125,
+      "end": 5.6
+    }
+  ],
+  "voice": "en-US-AriaNeural"
+}

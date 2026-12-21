@@ -1,34 +1,26 @@
-﻿# Python
-__pycache__/
-*.pyc
-venv/
-.env
-
-# Node/React
 node_modules/
-.next/
 dist/
 build/
-
-# AI Models (large files)
-*.pt
-*.pkl
-*.h5
-*.model
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Project
 .venv/
-.env.*
-!.env.example
-*.db
-*.sqlite3
-/data/
-/uploads/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+*.log
+coverage/
+test-results/
+playwright-report/
+
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+dist-electron/
+/LearnAI.exe
+/LearnAI.exe.blockmap
+.venv-voice/
+
+app/server-dist/
+app/server-build/
+
+# Local delivery and review artifacts
+app/dist-electron-resume/

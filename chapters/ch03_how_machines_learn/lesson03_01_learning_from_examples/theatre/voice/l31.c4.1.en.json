@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "6197a62ef93cb724e5d6e621fcee3762f6ae77d406e35a28dfb28b3d4571c982",
+  "text": "It doesn't. It guesses, then checks the answer. If it is wrong, it changes a little how much width matters and how much weight matters. These two amounts are called weights. This small model is called a perceptron.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 13.224
+}

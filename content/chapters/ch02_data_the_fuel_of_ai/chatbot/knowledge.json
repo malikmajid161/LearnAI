@@ -1,0 +1,558 @@
+[
+  {
+    "id": "2.1.1",
+    "chapter": 2,
+    "terms": [
+      "2.1",
+      "kinds",
+      "event",
+      "several",
+      "overview",
+      "evidence"
+    ],
+    "question": {
+      "en": "One event, several kinds of evidence?",
+      "ur": "ایک تقریب، کئی طرح کی معلومات؟"
+    },
+    "hint": {
+      "en": "The school is preparing an open day.",
+      "ur": "اسکول میں ایک تقریب کی تیاری ہے۔"
+    },
+    "explanation": {
+      "en": "The school is preparing an open day. The desk receives a written invitation, a poster, an announcement recording and a visitor-count table. They all describe the same event, but they preserve different information. A poster shows colour and layout. A recording keeps sound over time. Before choosing an AI tool, decide what information the task actually needs.",
+      "ur": "اسکول میں ایک تقریب کی تیاری ہے۔ دعوت کا پیغام، پوسٹر، اعلان کی آواز اور حاضری کی جدول الگ معلومات رکھتے ہیں۔ پہلے طے کریں کہ کام کے لیے کس معلومات کی ضرورت ہے۔"
+    }
+  },
+  {
+    "id": "2.1.2",
+    "chapter": 2,
+    "terms": [
+      "carries",
+      "2.1",
+      "text",
+      "words"
+    ],
+    "question": {
+      "en": "Text carries words?",
+      "ur": "متن میں الفاظ ہوتے ہیں؟"
+    },
+    "hint": {
+      "en": "Read the invitation: Science fair starts at nine.",
+      "ur": "دعوت کے الفاظ ایک ترتیب میں لکھے ہیں۔"
+    },
+    "explanation": {
+      "en": "Read the invitation: Science fair starts at nine. Text preserves words in a sequence. A computer stores the characters using numerical codes. Counting characters is a calculation, not an understanding of the message. Change the wording on the desk and watch the count update. Two messages can have the same length and completely different meanings.",
+      "ur": "دعوت کے الفاظ ایک ترتیب میں لکھے ہیں۔ کمپیوٹر حروف کو عددی صورت میں محفوظ کرتا ہے۔ پیغام بدلنے سے حروف کی گنتی بدلتی ہے، لیکن گنتی کا مطلب پیغام سمجھنا نہیں۔"
+    }
+  },
+  {
+    "id": "2.1.3",
+    "chapter": 2,
+    "terms": [
+      "information",
+      "2.1",
+      "visual",
+      "image",
+      "images",
+      "preserve"
+    ],
+    "question": {
+      "en": "Images preserve visual information?",
+      "ur": "تصاویر بصری معلومات رکھتی ہیں؟"
+    },
+    "hint": {
+      "en": "The poster is a grid of coloured picture elements called pixels.",
+      "ur": "پوسٹر رنگین نقطوں یعنی پکسلز سے بنتا ہے۔"
+    },
+    "explanation": {
+      "en": "The poster is a grid of coloured picture elements called pixels. Width multiplied by height gives the number of pixels. Increasing the resolution creates more positions in the grid; it does not automatically make the poster more useful. A clear relevant picture can help a visual task. A large blurred picture can still hide what matters. Inspect the grid as its resolution changes.",
+      "ur": "پوسٹر رنگین نقطوں یعنی پکسلز سے بنتا ہے۔ چوڑائی اور اونچائی کو ضرب دیں تو پکسلز کی تعداد ملتی ہے۔ زیادہ پکسلز سے تصویر کی معلومات لازماً بہتر نہیں ہوتیں۔"
+    }
+  },
+  {
+    "id": "2.1.4",
+    "chapter": 2,
+    "terms": [
+      "over",
+      "2.1",
+      "audio",
+      "preserves",
+      "time",
+      "change"
+    ],
+    "question": {
+      "en": "Audio preserves change over time?",
+      "ur": "آواز وقت کے ساتھ بدلتی ہے؟"
+    },
+    "hint": {
+      "en": "The announcement recording contains changes in a sound signal.",
+      "ur": "اعلان کی ریکارڈنگ میں وقت کے ساتھ آواز کا اتار چڑھاؤ محفوظ ہوتا ہے۔"
+    },
+    "explanation": {
+      "en": "The announcement recording contains changes in a sound signal. Its waveform shows amplitude over time, not written words. A sample rate tells us how many measurements are stored each second. Duration multiplied by sample rate gives the sample count. Listening to a recording and reading its transcript are different ways to receive information: the transcript may lose the speaker tone and background sounds.",
+      "ur": "اعلان کی ریکارڈنگ میں وقت کے ساتھ آواز کا اتار چڑھاؤ محفوظ ہوتا ہے۔ لہروں کی شکل الفاظ نہیں ہے۔ دورانیے اور نمونوں کی رفتار سے محفوظ پیمائشوں کی تعداد معلوم ہوتی ہے۔"
+    }
+  },
+  {
+    "id": "2.1.5",
+    "chapter": 2,
+    "terms": [
+      "numbers",
+      "units",
+      "2.1",
+      "meaning",
+      "need"
+    ],
+    "question": {
+      "en": "Numbers need meaning and units?",
+      "ur": "اعداد کا مطلب اور اکائی ضروری ہیں؟"
+    },
+    "hint": {
+      "en": "The event desk records visitor counts for three sessions.",
+      "ur": "حاضری کے اعداد کو جمع کرکے کل تعداد نکلتی ہے۔"
+    },
+    "explanation": {
+      "en": "The event desk records visitor counts for three sessions. The total is computed by adding those counts. A number on its own is incomplete: thirty visitors is different from thirty degrees. Keep column names, units and collection time with the values. An identification number is a name-like code, not a measurement that should be averaged. The intended meaning determines which calculations make sense.",
+      "ur": "حاضری کے اعداد کو جمع کرکے کل تعداد نکلتی ہے۔ تیس افراد اور تیس ڈگری الگ چیزیں ہیں۔ عنوان اور اکائی ساتھ رکھیں۔ شناختی نمبر کی اوسط نکالنا عام طور پر مفید نہیں۔"
+    }
+  },
+  {
+    "id": "2.1.6",
+    "chapter": 2,
+    "terms": [
+      "mixed",
+      "data",
+      "2.1",
+      "table",
+      "hold"
+    ],
+    "question": {
+      "en": "A table can hold mixed data?",
+      "ur": "جدول میں مختلف اقسام ہو سکتی ہیں؟"
+    },
+    "hint": {
+      "en": "Each row in the attendance table represents one session.",
+      "ur": "جدول کی ہر قطار ایک نشست کی مثال ہے۔"
+    },
+    "explanation": {
+      "en": "Each row in the attendance table represents one session. Columns describe properties such as session name and visitor count. A table is an organisation of data, rather than a guarantee that every value is numerical. A photo file name in a column points to an image; it is not the image itself. Inspect what each cell represents before choosing the input for a task.",
+      "ur": "جدول کی ہر قطار ایک نشست کی مثال ہے۔ کالم میں نام بھی ہو سکتا ہے اور تعداد بھی۔ تصویر کی فائل کا نام خود تصویر نہیں۔ ہر خانے کا مطلب دیکھنا ضروری ہے۔"
+    }
+  },
+  {
+    "id": "2.1.7",
+    "chapter": 2,
+    "terms": [
+      "2.1",
+      "question",
+      "choose",
+      "evidence",
+      "explore"
+    ],
+    "question": {
+      "en": "Choose evidence for the question?",
+      "ur": "سوال کے مطابق معلومات چنیں؟"
+    },
+    "hint": {
+      "en": "To count recorded visitors, use the attendance numbers.",
+      "ur": "حاضری کے لیے اعداد، اعلان سننے کے لیے آواز اور پوسٹر کے رنگ دیکھنے کے لیے تصویر چنیں۔"
+    },
+    "explanation": {
+      "en": "To count recorded visitors, use the attendance numbers. To reproduce an announcement sound, use audio. To inspect poster colours, use the image. A task may combine several sources, but extra files are not automatically helpful. Use the controls to change one input and predict which measurement should change. Then compare your prediction with the computed result. Do not collect a real student photograph or personal recording for this exercise.",
+      "ur": "حاضری کے لیے اعداد، اعلان سننے کے لیے آواز اور پوسٹر کے رنگ دیکھنے کے لیے تصویر چنیں۔ ایک معلومات بدلیں اور دیکھیں کون سی گنتی بدلی۔ مشق میں صرف فرضی معلومات استعمال کریں۔"
+    }
+  },
+  {
+    "id": "2.1.8",
+    "chapter": 2,
+    "terms": [
+      "2.1",
+      "examples",
+      "from",
+      "bridge",
+      "inputs"
+    ],
+    "question": {
+      "en": "From inputs to examples?",
+      "ur": "معلومات سے مثالوں کی طرف؟"
+    },
+    "hint": {
+      "en": "You have seen text, images, sound and numerical measurements.",
+      "ur": "اب آپ متن، تصویر، آواز اور اعداد میں فرق کر سکتے ہیں۔"
+    },
+    "explanation": {
+      "en": "You have seen text, images, sound and numerical measurements. File extensions are clues about storage, but the represented information is what matters. The next lesson organises examples for a task and attaches the answers we want a model to learn. Keep this distinction: a file is a container, a feature describes an example and a label names the answer for a particular learning task.",
+      "ur": "اب آپ متن، تصویر، آواز اور اعداد میں فرق کر سکتے ہیں۔ اگلے سبق میں مثالیں منظم کریں گے اور درست جواب کے لیبل لگائیں گے۔ فائل، خصوصیت اور لیبل کا مطلب الگ ہے۔"
+    }
+  },
+  {
+    "id": "2.2.1",
+    "chapter": 2,
+    "terms": [
+      "with",
+      "2.2",
+      "collection",
+      "purpose",
+      "overview"
+    ],
+    "question": {
+      "en": "A collection with a purpose?",
+      "ur": "مقصد کے ساتھ مثالیں جمع کریں؟"
+    },
+    "hint": {
+      "en": "A recycling station wants to distinguish bottles from cans using two measured drawing features: height and width.",
+      "ur": "ری سائیکلنگ مرکز میں بوتل اور کین الگ کرنے ہیں۔"
+    },
+    "explanation": {
+      "en": "A recycling station wants to distinguish bottles from cans using two measured drawing features: height and width. A dataset is an organised collection of examples for a purpose. It is not simply any large folder. Decide what counts as one example, which measurements describe it and which answer is needed. Our synthetic drawings are deliberately simple so you can inspect every example used by the model.",
+      "ur": "ری سائیکلنگ مرکز میں بوتل اور کین الگ کرنے ہیں۔ اس مشق میں فرضی تصویروں کی اونچائی اور چوڑائی استعمال ہوں گی۔ ڈیٹا سیٹ ایک مقصد کے لیے ترتیب دی گئی مثالوں کا مجموعہ ہے۔"
+    }
+  },
+  {
+    "id": "2.2.2",
+    "chapter": 2,
+    "terms": [
+      "example",
+      "2.2",
+      "table"
+    ],
+    "question": {
+      "en": "One row is one example?",
+      "ur": "ایک قطار ایک مثال ہے؟"
+    },
+    "hint": {
+      "en": "Each row describes one container.",
+      "ur": "ہر قطار ایک ڈبے یا بوتل کی مثال ہے۔"
+    },
+    "explanation": {
+      "en": "Each row describes one container. Height and width are features: the supplied information used to compare examples. Bottle or can is the label: the target answer for this task. An example identifier helps us refer to a row, but it is not evidence about the container. The same object could have a different label in another task, such as recyclable or not recyclable.",
+      "ur": "ہر قطار ایک ڈبے یا بوتل کی مثال ہے۔ اونچائی اور چوڑائی خصوصیات ہیں۔ بوتل یا کین اس کام کے لیے لیبل ہے۔ مثال کا نمبر صرف شناخت کے لیے ہے۔"
+    }
+  },
+  {
+    "id": "2.2.3",
+    "chapter": 2,
+    "terms": [
+      "2.2",
+      "correct",
+      "answer",
+      "show",
+      "labels"
+    ],
+    "question": {
+      "en": "Show the correct answer?",
+      "ur": "درست جواب کے ساتھ مثال دیں؟"
+    },
+    "hint": {
+      "en": "Select a container drawing and attach its correct label.",
+      "ur": "تصویر دیکھ کر درست لیبل لگائیں۔"
+    },
+    "explanation": {
+      "en": "Select a container drawing and attach its correct label. That label becomes part of the learning evidence. It does not physically change the object. A tall narrow bottle still has the same measurements if someone names it can. Incorrect labels can teach the wrong association. Compare the drawing, its measured features and the chosen answer before saving the example into the dataset.",
+      "ur": "تصویر دیکھ کر درست لیبل لگائیں۔ غلط لیبل سے چیز نہیں بدلتی، لیکن سیکھنے کے لیے غلط جواب ملتا ہے۔ محفوظ کرنے سے پہلے تصویر، خصوصیات اور لیبل کا موازنہ کریں۔"
+    }
+  },
+  {
+    "id": "2.2.4",
+    "chapter": 2,
+    "terms": [
+      "model",
+      "compares",
+      "2.2",
+      "supplied",
+      "features"
+    ],
+    "question": {
+      "en": "A model compares supplied features?",
+      "ur": "ماڈل دی گئی خصوصیات ملاتا ہے؟"
+    },
+    "hint": {
+      "en": "Our small nearest-neighbour model measures distance between a test item and each labelled example.",
+      "ur": "یہ چھوٹا ماڈل نئی مثال کو محفوظ مثالوں سے ملاتا ہے۔"
+    },
+    "explanation": {
+      "en": "Our small nearest-neighbour model measures distance between a test item and each labelled example. It returns the label of the nearest example. Both axes use the same synthetic measurement scale. This model does not understand recycling or inspect a photograph. Its decision is limited to the two measurements provided. Change the test item on the plot and watch which example becomes nearest.",
+      "ur": "یہ چھوٹا ماڈل نئی مثال کو محفوظ مثالوں سے ملاتا ہے۔ سب سے قریب مثال کا لیبل جواب بنتا ہے۔ یہ صرف دی گئی دو پیمائشیں استعمال کرتا ہے، ری سائیکلنگ کا مقصد نہیں سمجھتا۔"
+    }
+  },
+  {
+    "id": "2.2.5",
+    "chapter": 2,
+    "terms": [
+      "2.2",
+      "label",
+      "change",
+      "explore",
+      "predict"
+    ],
+    "question": {
+      "en": "Change one label and predict?",
+      "ur": "ایک لیبل بدل کر اندازہ کریں؟"
+    },
+    "hint": {
+      "en": "Keep the test object in the same position.",
+      "ur": "نئی مثال وہیں رکھیں۔"
+    },
+    "explanation": {
+      "en": "Keep the test object in the same position. First predict what will happen if you reverse the nearest example label. Then make the change. The distances stay the same, but the returned answer can change because the nearest example now carries another label. The result below is computed from the current rows. It is not a scripted success animation. Correct the label before moving on.",
+      "ur": "نئی مثال وہیں رکھیں۔ قریب ترین مثال کا لیبل بدلیں۔ فاصلہ وہی رہے گا مگر جواب بدل سکتا ہے۔ واپس درست لیبل لگائیں اور نتیجہ دیکھیں۔"
+    }
+  },
+  {
+    "id": "2.2.6",
+    "chapter": 2,
+    "terms": [
+      "coverage",
+      "2.2",
+      "variety",
+      "useful",
+      "evidence"
+    ],
+    "question": {
+      "en": "Variety is useful evidence?",
+      "ur": "مختلف مثالیں فائدہ مند ہیں؟"
+    },
+    "hint": {
+      "en": "A dataset containing only one bottle shape gives a narrow view of bottles.",
+      "ur": "بوتل کی ایک ہی شکل کافی نمائندگی نہیں کرتی۔"
+    },
+    "explanation": {
+      "en": "A dataset containing only one bottle shape gives a narrow view of bottles. Add a second shape while keeping labels accurate. More examples help only when they add useful evidence for the intended task. Repeating the same row increases a count but adds no new shape. A balanced collection is useful to inspect, but equal counts alone do not guarantee good coverage or reliable predictions.",
+      "ur": "بوتل کی ایک ہی شکل کافی نمائندگی نہیں کرتی۔ مختلف شکلیں اور درست لیبل بہتر معلومات دیتے ہیں۔ ایک ہی قطار دہرانے سے نئی شکل نہیں ملتی۔ برابر گنتی بھی مکمل معیار کی ضمانت نہیں۔"
+    }
+  },
+  {
+    "id": "2.2.7",
+    "chapter": 2,
+    "terms": [
+      "examples",
+      "2.2",
+      "test",
+      "check"
+    ],
+    "question": {
+      "en": "Check on new examples?",
+      "ur": "نئی مثالوں پر جانچیں؟"
+    },
+    "hint": {
+      "en": "The station keeps a separate set of synthetic test containers.",
+      "ur": "جانچ کی نئی مثالیں سکھانے والی مثالوں سے الگ ہیں۔"
+    },
+    "explanation": {
+      "en": "The station keeps a separate set of synthetic test containers. Their expected labels are known for checking, but the model does not use them as teaching examples. Predict first, then compare the returned label with the expected answer. Correct predictions divided by checked examples gives the measured accuracy on this small test set. It describes these examples, not every container in the world.",
+      "ur": "جانچ کی نئی مثالیں سکھانے والی مثالوں سے الگ ہیں۔ جواب کا درست لیبل سے موازنہ کریں۔ درست جوابوں کا تناسب اسی چھوٹی جانچ کی کارکردگی بتاتا ہے۔"
+    }
+  },
+  {
+    "id": "2.2.8",
+    "chapter": 2,
+    "terms": [
+      "2.2",
+      "quality",
+      "bridge",
+      "needs",
+      "dataset",
+      "check"
+    ],
+    "question": {
+      "en": "A dataset needs a quality check?",
+      "ur": "ڈیٹا سیٹ کا معیار دیکھیں؟"
+    },
+    "hint": {
+      "en": "You can now identify an example, feature and label.",
+      "ur": "اب مثال، خصوصیت اور لیبل میں فرق واضح ہے۔"
+    },
+    "explanation": {
+      "en": "You can now identify an example, feature and label. You can also explain why changing a label changes a prediction without changing the object. In Lesson 2.3, investigate what happens when data is missing, repeated or collected from only one condition. Chapter 3 will explain training and testing in more detail. Save your conclusions: which evidence changed, which computation changed and what the model still cannot know.",
+      "ur": "اب مثال، خصوصیت اور لیبل میں فرق واضح ہے۔ اگلے سبق میں گم، دہرائی ہوئی اور محدود حالات سے لی گئی معلومات کا اثر دیکھیں گے۔"
+    }
+  },
+  {
+    "id": "2.3.1",
+    "chapter": 2,
+    "terms": [
+      "2.3",
+      "answer",
+      "overview",
+      "wrong",
+      "still",
+      "confident"
+    ],
+    "question": {
+      "en": "A confident answer can still be wrong?",
+      "ur": "پراعتماد جواب بھی غلط ہو سکتا ہے؟"
+    },
+    "hint": {
+      "en": "The school garden uses a small model to classify synthetic leaf samples as healthy or damaged.",
+      "ur": "اسکول کے باغ میں فرضی پتوں کو صحت مند یا خراب پہچاننا ہے۔"
+    },
+    "explanation": {
+      "en": "The school garden uses a small model to classify synthetic leaf samples as healthy or damaged. Each sample has two measured drawing features and a known condition: sun or shade. The question is whether collected examples represent both conditions. A model can appear useful on familiar samples yet fail on a group that was poorly represented. Inspect the data before blaming the computer speed or interface.",
+      "ur": "اسکول کے باغ میں فرضی پتوں کو صحت مند یا خراب پہچاننا ہے۔ دھوپ اور سائے کے نمونے موجود ہیں۔ اگر ایک حالت کی مثالیں کم ہوں تو اس پر جواب کم درست ہو سکتے ہیں۔"
+    }
+  },
+  {
+    "id": "2.3.2",
+    "chapter": 2,
+    "terms": [
+      "missing",
+      "2.3",
+      "zero"
+    ],
+    "question": {
+      "en": "Missing is not zero?",
+      "ur": "گم قدر صفر نہیں ہوتی؟"
+    },
+    "hint": {
+      "en": "One leaf row has no measurement.",
+      "ur": "خالی خانہ بتاتا ہے کہ پیمائش نہیں ملی۔"
+    },
+    "explanation": {
+      "en": "One leaf row has no measurement. A blank field means the value was not recorded; it does not mean zero. Replacing every blank with zero can invent evidence. Our computation excludes incomplete teaching rows and reports how many were excluded. In a real investigation, first check whether the missing value can be measured again. If not, document the treatment instead of silently hiding it.",
+      "ur": "خالی خانہ بتاتا ہے کہ پیمائش نہیں ملی۔ اس کا مطلب صفر نہیں۔ یہ مشق نامکمل قطار کو سکھانے سے الگ رکھتی ہے اور اس کی گنتی دکھاتی ہے۔"
+    }
+  },
+  {
+    "id": "2.3.3",
+    "chapter": 2,
+    "terms": [
+      "duplicates",
+      "evidence",
+      "repeated",
+      "2.3",
+      "rows"
+    ],
+    "question": {
+      "en": "Repeated rows are not new evidence?",
+      "ur": "دہرائی ہوئی قطار نئی معلومات نہیں؟"
+    },
+    "hint": {
+      "en": "Copying one leaf row creates a duplicate.",
+      "ur": "ایک ہی پتے کی قطار نقل کرنے سے نئی مثال نہیں بنتی۔"
+    },
+    "explanation": {
+      "en": "Copying one leaf row creates a duplicate. It increases the displayed row count without introducing a new leaf. Repetition can make a collection look larger than its actual coverage. Our inspection compares the row identifier, measurements, condition and label. Exact duplicate records are excluded from the teaching set. Similar measurements from genuinely different leaves are not automatically duplicates.",
+      "ur": "ایک ہی پتے کی قطار نقل کرنے سے نئی مثال نہیں بنتی۔ عین نقل الگ کی جاتی ہے۔ دو مختلف پتوں کی پیمائش ملتی ہو تو وہ لازماً ایک ہی مثال نہیں۔"
+    }
+  },
+  {
+    "id": "2.3.4",
+    "chapter": 2,
+    "terms": [
+      "teaches",
+      "label",
+      "answer",
+      "wrong",
+      "2.3",
+      "labels"
+    ],
+    "question": {
+      "en": "A wrong label teaches a wrong answer?",
+      "ur": "غلط لیبل غلط تعلق سکھاتا ہے؟"
+    },
+    "hint": {
+      "en": "Now attach the damaged label to a known healthy example.",
+      "ur": "صحت مند پتے کو خراب لکھنے سے ماڈل کو غلط جواب ملتا ہے۔"
+    },
+    "explanation": {
+      "en": "Now attach the damaged label to a known healthy example. The model still uses its supplied features and the label it was given. It has no independent way to discover that the answer was entered incorrectly. Compare predictions before and after correcting the label. Quality work includes checking labels against a trustworthy source; changing a label only to improve a reported score would invalidate the investigation.",
+      "ur": "صحت مند پتے کو خراب لکھنے سے ماڈل کو غلط جواب ملتا ہے۔ ماڈل خود درستگی نہیں جانتا۔ لیبل اصل معلومات سے ملا کر درست کریں، صرف اسکور بڑھانے کے لیے نہ بدلیں۔"
+    }
+  },
+  {
+    "id": "2.3.5",
+    "chapter": 2,
+    "terms": [
+      "collection",
+      "from",
+      "bias",
+      "missing",
+      "2.3"
+    ],
+    "question": {
+      "en": "Who is missing from the collection??",
+      "ur": "مجموعے میں کس کی مثالیں کم ہیں؟؟"
+    },
+    "hint": {
+      "en": "Start with teaching examples collected only in sunlight.",
+      "ur": "پہلے صرف دھوپ کی مثالوں سے سکھائیں۔"
+    },
+    "explanation": {
+      "en": "Start with teaching examples collected only in sunlight. Test on both sun and shade leaves. Count correct answers for each condition separately. A single overall percentage may hide a weaker result for shade samples. Sampling bias means the way examples were selected does not represent the intended use well enough. In this synthetic investigation, shade leaves have a different drawing pattern, so coverage matters.",
+      "ur": "پہلے صرف دھوپ کی مثالوں سے سکھائیں۔ پھر دھوپ اور سائے کی الگ جانچ کریں۔ مجموعی فیصد کمزور گروپ کو چھپا سکتی ہے۔ نمونے چننے کا طریقہ استعمال کی جگہ کی نمائندگی کرنا چاہیے۔"
+    }
+  },
+  {
+    "id": "2.3.6",
+    "chapter": 2,
+    "terms": [
+      "fairly",
+      "2.3",
+      "improve",
+      "test",
+      "then",
+      "evidence",
+      "explore"
+    ],
+    "question": {
+      "en": "Improve evidence, then test fairly?",
+      "ur": "معلومات بہتر کریں، پھر منصفانہ جانچیں؟"
+    },
+    "hint": {
+      "en": "Add accurately labelled shade examples to the teaching collection.",
+      "ur": "سائے کی درست مثالیں شامل کریں مگر جانچ کی مثالیں وہی رہنے دیں۔"
+    },
+    "explanation": {
+      "en": "Add accurately labelled shade examples to the teaching collection. Keep the held-out test items unchanged. Recompute predictions and compare both group scores. Improvement should be explained by the added relevant evidence, not by moving difficult test items into training. Better coverage can help this model, but it does not prove fairness or reliability for all future data. Report what was checked and what remains unknown.",
+      "ur": "سائے کی درست مثالیں شامل کریں مگر جانچ کی مثالیں وہی رہنے دیں۔ دونوں گروپوں کی کارکردگی دوبارہ دیکھیں۔ بہتر نتیجہ ہر آنے والی مثال کی ضمانت نہیں۔"
+    }
+  },
+  {
+    "id": "2.3.7",
+    "chapter": 2,
+    "terms": [
+      "2.3",
+      "from",
+      "review",
+      "choose",
+      "evidence",
+      "action"
+    ],
+    "question": {
+      "en": "Choose an action from the evidence?",
+      "ur": "ثبوت کے مطابق قدم چنیں؟"
+    },
+    "hint": {
+      "en": "An incomplete row needs investigation.",
+      "ur": "ہر مسئلے کا الگ حل ہے۔"
+    },
+    "explanation": {
+      "en": "An incomplete row needs investigation. A repeated record needs a duplicate check. An incorrect label needs verification. A missing condition needs new representative examples. These problems require different actions. Use the experiment controls one change at a time and explain the effect using the computed counts and group results. More data is not a universal repair: relevant, accurate and appropriately collected evidence is the goal.",
+      "ur": "ہر مسئلے کا الگ حل ہے۔ نامکمل پیمائش دوبارہ دیکھیں، نقل الگ کریں، لیبل کی تصدیق کریں اور کم حالات کی مثالیں جمع کریں۔ ایک وقت میں ایک تبدیلی کا اثر دیکھیں۔"
+    }
+  },
+  {
+    "id": "2.3.8",
+    "chapter": 2,
+    "terms": [
+      "works",
+      "training",
+      "ready",
+      "bridge",
+      "learn",
+      "2.3"
+    ],
+    "question": {
+      "en": "Ready to learn how training works?",
+      "ur": "اب تربیت کا طریقہ سیکھیں؟"
+    },
+    "hint": {
+      "en": "Chapter 2 connected data types, labelled examples and quality checks.",
+      "ur": "اس باب میں ڈیٹا کی اقسام، لیبل اور معیار سمجھا۔"
+    },
+    "explanation": {
+      "en": "Chapter 2 connected data types, labelled examples and quality checks. You have seen that a model answer depends on the information it receives. Chapter 3 follows the next step: how a model learns a relationship from examples and why testing must use new evidence. Before leaving, explain one garden mistake and its repair, then try the chapter assessment with the lesson guide closed.",
+      "ur": "اس باب میں ڈیٹا کی اقسام، لیبل اور معیار سمجھا۔ اگلے باب میں مثالوں سے سیکھنے اور نئی معلومات پر جانچنے کا طریقہ دیکھیں گے۔"
+    }
+  }
+]

@@ -1,0 +1,108 @@
+.library-request {
+  justify-self: center;
+  width: min(100%, 520px);
+  display: grid;
+  gap: 6px;
+  background: #eff7fc;
+  border: 1px solid #aac8de;
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-align: center;
+}
+.library-request[draggable="true"] {
+  cursor: grab;
+}
+.library-request[data-dragging="true"] {
+  opacity: 0.65;
+}
+.library-counter {
+  color: #14696b;
+  font-weight: 700;
+}
+.library-desks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.library-desk {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  min-height: 134px;
+  padding: 12px;
+  border: 2px dashed #7ba2bd;
+  border-radius: 12px;
+  background: #e4f0f8;
+  color: #183e57;
+  text-align: center;
+}
+.library-desk[data-desk="ai"] {
+  border-color: #62a39b;
+  background: #e4f4f0;
+}
+.library-desk[data-over="true"],
+.library-desk:enabled:hover,
+.library-desk:focus-visible {
+  outline: 2px solid #176e70;
+  outline-offset: 2px;
+}
+.library-desk[data-result="correct"] {
+  border: 2px solid #14776d;
+  background: #d8f1e7;
+}
+.library-desk[data-result="retry"] {
+  border-color: #ad7746;
+  background: #faf0e4;
+}
+.library-desk:disabled {
+  opacity: 1;
+}
+.library-desk-books {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  padding-inline: 8px;
+  border-bottom: 5px solid #547892;
+}
+.library-desk-books i {
+  display: block;
+  width: 9px;
+  height: 24px;
+  border-radius: 2px 2px 0 0;
+  background: #23698d;
+}
+.library-desk-books i:nth-child(2) {
+  height: 19px;
+  background: #a36443;
+}
+.library-desk-books i:nth-child(3) {
+  height: 28px;
+  background: #13796d;
+}
+.library-drop-label {
+  position: absolute;
+  inset-inline: 8px;
+  inset-block-end: 5px;
+  background: #125f62;
+  color: white;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.library-feedback:not(:empty) {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  background: #eef5fa;
+  border-radius: 8px;
+}
+.library-next {
+  justify-self: start;
+}
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
