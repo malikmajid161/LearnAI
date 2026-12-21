@@ -1,0 +1,28 @@
+.three-character-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  direction: ltr;
+}
+.three-character-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.three-scene-unavailable {
+  position: absolute;
+  inset-inline: 8%;
+  bottom: 17%;
+  padding: 8px;
+  color: #203f53;
+  background: #fffdf6;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .story-screen .three-character-scene {
+    inset: 46% 0 14%;
+  }
+}

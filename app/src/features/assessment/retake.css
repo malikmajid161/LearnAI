@@ -1,0 +1,11 @@
+.retake-page { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.retake-notice { margin: 20px 0; padding: 20px; border: 1px solid #b9c9de; border-radius: 16px; background: #f3f7fc; color: #17233b; text-align: start; }
+.retake-notice h2 { margin: 0 0 8px; font-size: 1.25rem; color: inherit; }
+.retake-notice p { margin: 0 0 10px; }
+.retake-notice ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.retake-notice li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; background: #fff; border-radius: 12px; }
+.retake-notice li span { flex: 1 1 150px; font-weight: 600; }
+.retake-notice li em { display: block; font-size: 0.8rem; font-style: normal; font-weight: 500; color: #0d5f56; }
+.retake-notice li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #1261b7; color: #0f4f96; text-decoration: none; font-weight: 600; }
+.retake-notice li a:last-child { background: #1261b7; color: #fff; }
+.retake-notice .retake-teacher { margin: 14px 0 0; font-weight: 600; }

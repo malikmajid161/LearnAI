@@ -1,17 +1,21 @@
-# packages/widgets/sim
+# Simulation model
 
-- **Owner:** Khuzaima
-- **What:** Activity and Simulation Engine: widget host and reusable widgets
-- **Inside:** reusable simulation widgets in `src/`, unit tests in `tests/`, and local development previews.
-- **Current prototypes:** Chapter 2.1 data-type explorer, Chapter 2.2 editable labelled-dataset lab, and a separate Chapter 2.3 data-quality scenario with missing and uneven examples. The Lesson 1.1 sorter and recognizer are on `build/L1.1-activity` until that PR is merged.
-- **Task status:** review prototype only; P1-widgets-01 still needs its approved spec and acceptance suite.
+**Owner:** Khuzaima
 
-## Chapter 2 preview
+The first lesson uses a deliberately small nearest-example recognizer. It gets
+two normalized measurements and training labels, never an asset name or answer
+key. The nearest example supplies a label only within Euclidean radius 0.26;
+otherwise the result is Unknown. This is not a camera recognizer or a general
+model of human understanding.
 
-Run `npm run preview:data-types --workspace @learnai/widgets-sim` to serve the Chapter 2.1–2.3 prototype activities at `http://127.0.0.1:5183`.
+One immutable action reducer handles teaching, input changes, testing, removal
+and relabelling. Guided and student controllers call those same actions. Editing
+inputs/evidence invalidates stale results. Unit tests include real reference
+outputs generated using scikit-learn 1.9.1 NearestNeighbors and altered evidence.
+The student-facing first lesson hides the numerical controls.
 
-## Checks
+Run `python tools/dev.py test-widgets-sim` from the repository root.
 
-- `npm run typecheck --workspace @learnai/widgets-sim`
-- `npm run test --workspace @learnai/widgets-sim`
-- `npm run lint`
+The everyday-ai entry also supplies pure digit-prototype comparison, word-pair
+counting and learned-profile book ranking. Model data/provenance stay with the
+lesson; these functions receive data and compute answers without a service.

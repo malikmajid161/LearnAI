@@ -1,0 +1,78 @@
+{
+  "id": "4.1",
+  "chapter": 4,
+  "lesson": 1,
+  "title": {
+    "en": "Measuring accuracy",
+    "ur": "درستگی ناپنا"
+  },
+  "scenario": {
+    "en": "The fruit inspection desk",
+    "ur": "پھلوں کی جانچ کا میز"
+  },
+  "kind": "accuracy",
+  "sections": [
+    {
+      "id": "4.1.1",
+      "title": "4.1.1.title",
+      "narration": "4.1.1.n",
+      "view": "accuracy",
+      "stage": "example"
+    },
+    {
+      "id": "4.1.2",
+      "title": "4.1.2.title",
+      "narration": "4.1.2.n",
+      "view": "accuracy",
+      "stage": "example"
+    },
+    {
+      "id": "4.1.3",
+      "title": "4.1.3.title",
+      "narration": "4.1.3.n",
+      "view": "accuracy",
+      "stage": "simple"
+    },
+    {
+      "id": "4.1.4",
+      "title": "4.1.4.title",
+      "narration": "4.1.4.n",
+      "view": "accuracy",
+      "stage": "technical"
+    },
+    {
+      "id": "4.1.5",
+      "title": "4.1.5.title",
+      "narration": "4.1.5.n",
+      "view": "accuracy",
+      "stage": "technical"
+    },
+    {
+      "id": "4.1.6",
+      "title": "4.1.6.title",
+      "narration": "4.1.6.n",
+      "view": "accuracy",
+      "stage": "technical"
+    },
+    {
+      "id": "4.1.7",
+      "title": "4.1.7.title",
+      "narration": "4.1.7.n",
+      "view": "accuracy",
+      "stage": "technical"
+    },
+    {
+      "id": "4.1.8",
+      "title": "4.1.8.title",
+      "narration": "4.1.8.n",
+      "view": "accuracy",
+      "stage": "activity"
+    }
+  ],
+  "internet": "none",
+  "activity_provider": "pending_shared_approval",
+  "audio_status": {
+    "en": "generated offline, packaged with measured durations; listening review pending",
+    "ur": "approved source preserved; recording pending"
+  }
+}

@@ -1,0 +1,1233 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "1.1.1.1": {
+      "en": "Have you ever seen something for the first time? How do you find out what it is?",
+      "ur": "Kabhi aap ne koi cheez pehli baar dekhi hai? Us waqt kaise pata chalta hai ke woh kya hai?"
+    },
+    "1.1.1.2": {
+      "en": "I do not know its name.",
+      "ur": "Mujhe iska naam nahi pata."
+    },
+    "1.1.1.3": {
+      "en": "This is a USB drive. You can store files on it.",
+      "ur": "Yeh USB drive hai. Is mein files rakh sakte hain."
+    },
+    "1.1.1.n": {
+      "en": "Have you ever seen something for the first time? How do you find out what it is? I do not know its name. This is a USB drive. You can store files on it.",
+      "ur": "Kabhi aap ne koi cheez pehli baar dekhi hai? Us waqt kaise pata chalta hai ke woh kya hai? Mujhe iska naam nahi pata. Yeh USB drive hai. Is mein files rakh sakte hain."
+    },
+    "1.1.2.1": {
+      "en": "This is also a USB drive, and so is this one. Their colour, size and cover can be different.",
+      "ur": "Yeh bhi USB drive hai, aur yeh bhi. Inka rang, size aur cover alag ho sakta hai."
+    },
+    "1.1.2.2": {
+      "en": "Now I see! USB drives can look different.",
+      "ur": "Achha! USB drives alag alag dikh sakti hain."
+    },
+    "1.1.2.n": {
+      "en": "This is also a USB drive, and so is this one. Their colour, size and cover can be different. Now I see! USB drives can look different.",
+      "ur": "Yeh bhi USB drive hai, aur yeh bhi. Inka rang, size aur cover alag ho sakta hai. Achha! USB drives alag alag dikh sakti hain."
+    },
+    "1.1.3.1": {
+      "en": "Look at these new objects. What can you recognise?",
+      "ur": "Ab in nayi cheezon ko dekho. Tum kya pehchan sakte ho?"
+    },
+    "1.1.3.2": {
+      "en": "This looks like a USB drive. This one too! But you have not told me about this object yet.",
+      "ur": "Yeh USB drive lagti hai. Yeh bhi! Lekin is cheez ke bare mein aap ne abhi nahi bataya."
+    },
+    "1.1.3.3": {
+      "en": "This is a wireless mouse.",
+      "ur": "Yeh wireless mouse hai."
+    },
+    "1.1.3.n": {
+      "en": "Look at these new objects. What can you recognise? This looks like a USB drive. This one too! But you have not told me about this object yet. This is a wireless mouse.",
+      "ur": "Ab in nayi cheezon ko dekho. Tum kya pehchan sakte ho? Yeh USB drive lagti hai. Yeh bhi! Lekin is cheez ke bare mein aap ne abhi nahi bataya. Yeh wireless mouse hai."
+    },
+    "1.1.4.1": {
+      "en": "Now let us give the robot's AI some labelled examples of USB drives.",
+      "ur": "Ab robot ke AI ko bhi USB drives ke labelled examples dete hain."
+    },
+    "1.1.4.2": {
+      "en": "AI can be given many labelled examples. During training, it finds patterns in those examples. This small demonstration compares provided features of the pictures. People understand much more than this simple model does.",
+      "ur": "AI ko bohat se labelled examples diye ja sakte hain. Training ke dauran woh in mein patterns dhoondta hai. Yeh chhota model tasveeron ke diye hue features compare karta hai. Insaan ki samajh is model se kahin zyada wasee hai."
+    },
+    "1.1.4.n": {
+      "en": "Now let us give the robot's AI some labelled examples of USB drives. AI can be given many labelled examples. During training, it finds patterns in those examples. This small demonstration compares provided features of the pictures. People understand much more than this simple model does.",
+      "ur": "Ab robot ke AI ko bhi USB drives ke labelled examples dete hain. AI ko bohat se labelled examples diye ja sakte hain. Training ke dauran woh in mein patterns dhoondta hai. Yeh chhota model tasveeron ke diye hue features compare karta hai. Insaan ki samajh is model se kahin zyada wasee hai."
+    },
+    "1.1.5.1": {
+      "en": "Watch the robot test the same objects. Its labels come from comparing their features with its training examples. This model can say Unknown when no example is close enough. Predictions can also be wrong.",
+      "ur": "Robot isi tray ki cheezon ko training examples se compare karta hai. Yeh model qareeb example na milne par Unknown keh sakta hai. Prediction ghalat bhi ho sakti hai."
+    },
+    "1.1.5.n": {
+      "en": "Watch the robot test the same objects. Its labels come from comparing their features with its training examples. This model can say Unknown when no example is close enough. Predictions can also be wrong.",
+      "ur": "Robot isi tray ki cheezon ko training examples se compare karta hai. Yeh model qareeb example na milne par Unknown keh sakta hai. Prediction ghalat bhi ho sakti hai."
+    },
+    "1.1.6.1": {
+      "en": "Now let us look at calculations.",
+      "ur": "Ab dekhte hain calculations mein kya hota hai."
+    },
+    "1.1.6.2": {
+      "en": "Two plus three. Both can solve a small problem quickly. These timers show demonstration pacing, not measured thinking speed.",
+      "ur": "Do jama teen. Chhota sawal dono jaldi kar lete hain. Yeh timers sirf demo ki raftaar dikhate hain, sochne ki naapi hui raftaar nahi."
+    },
+    "1.1.6.n": {
+      "en": "Now let us look at calculations. Two plus three. Both can solve a small problem quickly. These timers show demonstration pacing, not measured thinking speed.",
+      "ur": "Ab dekhte hain calculations mein kya hota hai. Do jama teen. Chhota sawal dono jaldi kar lete hain. Yeh timers sirf demo ki raftaar dikhate hain, sochne ki naapi hui raftaar nahi."
+    },
+    "1.1.7.1": {
+      "en": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five. Follow the child's columns and carries. More steps can take us longer. A computer can perform these arithmetic steps very quickly.",
+      "ur": "Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway. Bachche ke columns aur carry ko dekhein. Zyada steps mein humein zyada waqt lag sakta hai. Computer hisaab ke yeh steps bohat tezi se kar sakta hai."
+    },
+    "1.1.7.n": {
+      "en": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five. Follow the child's columns and carries. More steps can take us longer. A computer can perform these arithmetic steps very quickly.",
+      "ur": "Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway. Bachche ke columns aur carry ko dekhein. Zyada steps mein humein zyada waqt lag sakta hai. Computer hisaab ke yeh steps bohat tezi se kar sakta hai."
+    },
+    "1.1.8.1": {
+      "en": "Now find the total of all one hundred numbers.",
+      "ur": "Ab in tamam sau numbers ka total nikalo."
+    },
+    "1.1.8.2": {
+      "en": "Both receive the same list. The computer processes the rows quickly while the child works one line at a time. These are simulated demonstration times. Fast arithmetic alone is not AI.",
+      "ur": "Dono ko ek hi list milti hai. Computer rows tezi se process karta hai aur bachcha ek ek line par kaam karta hai. Yeh demo ke simulated times hain. Sirf tez hisaab karna AI nahi."
+    },
+    "1.1.8.n": {
+      "en": "Now find the total of all one hundred numbers. Both receive the same list. The computer processes the rows quickly while the child works one line at a time. These are simulated demonstration times. Fast arithmetic alone is not AI.",
+      "ur": "Ab in tamam sau numbers ka total nikalo. Dono ko ek hi list milti hai. Computer rows tezi se process karta hai aur bachcha ek ek line par kaam karta hai. Yeh demo ke simulated times hain. Sirf tez hisaab karna AI nahi."
+    },
+    "1.1.9.1": {
+      "en": "Today we saw recognising objects from examples, and calculating with numbers.",
+      "ur": "Aaj humne examples se cheezen pehchanna aur numbers ka hisaab karna dekha."
+    },
+    "1.1.9.2": {
+      "en": "After seeing examples, I recognised new USB drives!",
+      "ur": "Examples dekh kar main nayi USB drives bhi pehchan saka!"
+    },
+    "1.1.9.3": {
+      "en": "The robot used patterns from labelled examples to make predictions. Its computer also calculates quickly. Human understanding is richer than this demonstration. Next, you can try teaching the model yourself.",
+      "ur": "Robot ne labelled examples ke patterns se prediction ki. Uska computer hisaab bhi tezi se karta hai. Insaan ki samajh is demo se zyada wasee hai. Ab aap khud model ko examples de kar dekh sakte hain."
+    },
+    "1.1.9.n": {
+      "en": "Today we saw recognising objects from examples, and calculating with numbers. After seeing examples, I recognised new USB drives! The robot used patterns from labelled examples to make predictions. Its computer also calculates quickly. Human understanding is richer than this demonstration. Next, you can try teaching the model yourself.",
+      "ur": "Aaj humne examples se cheezen pehchanna aur numbers ka hisaab karna dekha. Examples dekh kar main nayi USB drives bhi pehchan saka! Robot ne labelled examples ke patterns se prediction ki. Uska computer hisaab bhi tezi se karta hai. Insaan ki samajh is demo se zyada wasee hai. Ab aap khud model ko examples de kar dekh sakte hain."
+    },
+    "lesson.title": {
+      "en": "How do we learn?",
+      "ur": "How do we learn?"
+    },
+    "lesson.subtitle": {
+      "en": "Explore how people learn—and how AI uses examples.",
+      "ur": "Insaan kaise seekhta hai aur AI misaalein kaise istemal karti hai, samjhein."
+    },
+    "speaker.teacher": {
+      "en": "Teacher",
+      "ur": "Teacher"
+    },
+    "speaker.student": {
+      "en": "Student",
+      "ur": "Student"
+    },
+    "speaker.robot": {
+      "en": "Robot",
+      "ur": "Robot"
+    },
+    "speaker.narrator": {
+      "en": "Narrator",
+      "ur": "Narrator"
+    },
+    "object.usb": {
+      "en": "USB drive",
+      "ur": "USB drive"
+    },
+    "object.mouse": {
+      "en": "Wireless mouse",
+      "ur": "Wireless mouse"
+    },
+    "model.unknown": {
+      "en": "Unknown",
+      "ur": "Unknown"
+    },
+    "human.unknown": {
+      "en": "Not learned yet",
+      "ur": "Not learned yet"
+    },
+    "panel.memory": {
+      "en": "Things Ali has seen",
+      "ur": "Things Ali has seen"
+    },
+    "panel.training": {
+      "en": "Things we showed Robo",
+      "ur": "Things we showed Robo"
+    },
+    "timing.demo": {
+      "en": "Demo timing",
+      "ur": "Demo timing"
+    },
+    "timing.note": {
+      "en": "These times are chosen for the story. They are not measured thinking speeds.",
+      "ur": "These times are chosen for the story. They are not measured thinking speeds."
+    },
+    "audio.en": {
+      "en": "Offline English voice",
+      "ur": "Offline English voice"
+    },
+    "audio.ur.pending": {
+      "en": "Urdu voice pending — captions only",
+      "ur": "Urdu voice pending — captions only"
+    },
+    "control.repeat": {
+      "en": "Repeat line",
+      "ur": "Repeat line"
+    },
+    "control.teach": {
+      "en": "Try with Robo",
+      "ur": "Try with Robo"
+    },
+    "model.note": {
+      "en": "This small model uses supplied details about the drawings. It does not see through a camera.",
+      "ur": "This small model uses supplied details about the drawings. It does not see through a camera."
+    },
+    "ai.note": {
+      "en": "Fast calculation alone is not AI",
+      "ur": "Fast calculation alone is not AI"
+    },
+    "analogy.note": {
+      "en": "Robo compares the examples. A person understands much more.",
+      "ur": "Robo compares the examples. A person understands much more."
+    },
+    "1.1.1": {
+      "en": "Have you ever seen something for the first time?",
+      "ur": "Kya aap ne kabhi koi cheez pehli baar dekhi hai?"
+    },
+    "1.1.2": {
+      "en": "How do you find out what it is?",
+      "ur": "Phir aap ko kaise pata chalta hai ke woh kya hai?"
+    },
+    "1.1.3": {
+      "en": "I do not know its name.",
+      "ur": "Mujhe iska naam nahi pata."
+    },
+    "1.1.4": {
+      "en": "This is a USB drive.",
+      "ur": "Yeh USB drive hai."
+    },
+    "1.1.5": {
+      "en": "You can keep your homework files on it.",
+      "ur": "Is mein aap apne homework ki files rakh sakte hain."
+    },
+    "1.1.6": {
+      "en": "This is a USB drive too. And so is this one.",
+      "ur": "Yeh bhi USB drive hai. Aur yeh bhi."
+    },
+    "1.1.7": {
+      "en": "Their colour, size and cover can be different.",
+      "ur": "Inka rang, size aur cover alag ho sakta hai."
+    },
+    "1.1.8": {
+      "en": "Oh, now I understand!",
+      "ur": "Achha, ab samajh aaya!"
+    },
+    "1.1.9": {
+      "en": "USB drives do not all look the same.",
+      "ur": "Har USB drive ek jaisi nahi dikhti."
+    },
+    "1.1.10": {
+      "en": "Now look at these new objects.",
+      "ur": "Ab in nayi cheezon ko dekho."
+    },
+    "1.1.11": {
+      "en": "Which ones have you learned about?",
+      "ur": "In mein se kis cheez ke bare mein tum ne seekha hai?"
+    },
+    "1.1.12": {
+      "en": "This looks like a USB drive.",
+      "ur": "Yeh USB drive lagti hai."
+    },
+    "1.1.13": {
+      "en": "This one too!",
+      "ur": "Yeh bhi!"
+    },
+    "1.1.14": {
+      "en": "But you have not told me about this one yet.",
+      "ur": "Lekin is cheez ke bare mein aap ne abhi nahi bataya."
+    },
+    "1.1.15": {
+      "en": "That is a wireless mouse. It moves the pointer on a computer screen.",
+      "ur": "Yeh wireless mouse hai. Is se computer ki screen par teer ko hilate hain."
+    },
+    "1.1.16": {
+      "en": "Now let us show Robo the USB drives and tell it their name.",
+      "ur": "Ab Robo ko USB drives dikhate hain aur unka naam batate hain."
+    },
+    "1.1.17": {
+      "en": "We show it several examples, with a name for each one.",
+      "ur": "Hum usay kai examples dikhate hain aur har ek ka naam batate hain."
+    },
+    "1.1.18": {
+      "en": "Its AI looks for things those examples have in common.",
+      "ur": "Uska AI dekhta hai ke in examples mein kya kya milta julta hai."
+    },
+    "1.1.19": {
+      "en": "For these drawings, we give it details about the shape and the plug.",
+      "ur": "In tasveeron ke liye hum usay shakal aur plug ki jankari dete hain."
+    },
+    "1.1.20": {
+      "en": "A person understands much more than this small computer model.",
+      "ur": "Insaan is chhote computer model se bohat zyada samajhta hai."
+    },
+    "1.1.21": {
+      "en": "Now let us ask Robo about the same objects.",
+      "ur": "Ab Robo se unhi cheezon ke bare mein poochte hain."
+    },
+    "1.1.22": {
+      "en": "It compares each new object with the examples we showed it.",
+      "ur": "Woh har nayi cheez ko un examples se milata hai jo hum ne dikhaye thay."
+    },
+    "1.1.23": {
+      "en": "If nothing looks similar enough, Robo can say, I do not know yet.",
+      "ur": "Agar koi example kaafi milta julta na ho to Robo keh sakta hai, abhi nahi pata."
+    },
+    "1.1.24": {
+      "en": "It can also make a mistake.",
+      "ur": "Us se ghalti bhi ho sakti hai."
+    },
+    "1.1.25": {
+      "en": "Now let us try some sums.",
+      "ur": "Ab kuch hisaab karte hain."
+    },
+    "1.1.26": {
+      "en": "Two plus three.",
+      "ur": "Do jama teen."
+    },
+    "1.1.27": {
+      "en": "Both can find the answer quickly.",
+      "ur": "Dono iska jawab jaldi de sakte hain."
+    },
+    "1.1.28": {
+      "en": "We chose these times to show the story. They are not real thinking times.",
+      "ur": "Yeh waqt hum ne kahani dikhane ke liye rakhe hain. Yeh sochne ka naapa hua waqt nahi."
+    },
+    "1.1.29": {
+      "en": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five.",
+      "ur": "Chaar hazaar saat sau atthais jama chhe hazaar aath sau pichanway."
+    },
+    "1.1.30": {
+      "en": "Watch Ali add each column and carry a number to the next one.",
+      "ur": "Dekho, Ali har column ke numbers jorta hai aur carry agle column mein le jata hai."
+    },
+    "1.1.31": {
+      "en": "More steps can take us longer.",
+      "ur": "Zyada steps mein humein zyada waqt lag sakta hai."
+    },
+    "1.1.32": {
+      "en": "A computer can work through these steps very quickly.",
+      "ur": "Computer yeh steps bohat tezi se kar sakta hai."
+    },
+    "1.1.33": {
+      "en": "Now add all one hundred numbers on this sheet.",
+      "ur": "Ab is sheet ke tamam sau numbers ko jama karo."
+    },
+    "1.1.34": {
+      "en": "Ali and Robo get the same sheet.",
+      "ur": "Ali aur Robo ko ek hi sheet milti hai."
+    },
+    "1.1.35": {
+      "en": "Ali adds one line at a time. The computer works through the list quickly.",
+      "ur": "Ali ek ek line ko jama karta hai. Computer list par tezi se kaam karta hai."
+    },
+    "1.1.36": {
+      "en": "Remember, these times are just for this demonstration.",
+      "ur": "Yaad rahe, yeh waqt sirf is demo ko dikhane ke liye hain."
+    },
+    "1.1.37": {
+      "en": "Doing sums quickly does not, by itself, make a computer AI.",
+      "ur": "Sirf tez hisaab karne se computer AI nahi ban jata."
+    },
+    "1.1.38": {
+      "en": "Today we recognised objects, and we worked with numbers.",
+      "ur": "Aaj hum ne cheezen pehchani aur numbers ka hisaab kiya."
+    },
+    "1.1.39": {
+      "en": "After seeing examples, I recognised new USB drives!",
+      "ur": "Examples dekhne ke baad main nayi USB drives bhi pehchan saka!"
+    },
+    "1.1.40": {
+      "en": "Robo used the examples we gave it to make a guess about a new object.",
+      "ur": "Robo ne hamare dikhaye hue examples se nayi cheez ke bare mein andaza lagaya."
+    },
+    "1.1.41": {
+      "en": "Its computer also works with numbers quickly.",
+      "ur": "Uska computer numbers ka hisaab bhi jaldi karta hai."
+    },
+    "1.1.42": {
+      "en": "People understand more than this simple example shows.",
+      "ur": "Insaan is chhoti si misaal se kahin zyada samajhta hai."
+    },
+    "1.1.43": {
+      "en": "Now you can show Robo a new example yourself.",
+      "ur": "Ab aap khud Robo ko ek naya example dikha sakte hain."
+    },
+    "reaction.usb": {
+      "en": "USB drive.",
+      "ur": "USB drive."
+    },
+    "reaction.mouse": {
+      "en": "A mouse.",
+      "ur": "Mouse."
+    },
+    "reaction.unknown": {
+      "en": "I do not know yet.",
+      "ur": "Mujhe abhi nahi pata."
+    },
+    "1.1.44": {
+      "en": "What is this, Robo?",
+      "ur": "Robo, yeh kya hai?"
+    },
+    "1.1.45": {
+      "en": "What is this, Robo?",
+      "ur": "Robo, yeh kya hai?"
+    },
+    "1.1.46": {
+      "en": "What is this, Robo?",
+      "ur": "Robo, yeh kya hai?"
+    },
+    "app.brand": {
+      "en": "LearnAI",
+      "ur": "LearnAI"
+    },
+    "app.chapter": {
+      "en": "CHAPTER 01 / LESSON 01",
+      "ur": "CHAPTER 01 / LESSON 01"
+    },
+    "app.guide": {
+      "en": "GUIDED CLASSROOM",
+      "ur": "GUIDED CLASSROOM"
+    },
+    "app.estimate": {
+      "en": "5–7 minutes · pause anytime",
+      "ur": "5–7 minutes · pause anytime"
+    },
+    "app.start": {
+      "en": "Start the lesson",
+      "ur": "Start the lesson"
+    },
+    "app.intro": {
+      "en": "Ali has never seen a USB drive. Watch him ask about it, look at different USBs, and try to recognise a new one. Then help Robo try the same task.",
+      "ur": "Ali has never seen a USB drive. Watch him ask about it, look at different USBs, and try to recognise a new one. Then help Robo try the same task."
+    },
+    "app.objective": {
+      "en": "Look. Ask. Learn. Recognise.",
+      "ur": "Look. Ask. Learn. Recognise."
+    },
+    "app.available": {
+      "en": "Works offline · English narration",
+      "ur": "Works offline · English narration"
+    },
+    "app.continue": {
+      "en": "Continue lesson",
+      "ur": "Continue lesson"
+    },
+    "app.lesson": {
+      "en": "Lesson",
+      "ur": "Lesson"
+    },
+    "app.explore": {
+      "en": "Try with Robo",
+      "ur": "Try with Robo"
+    },
+    "app.restart": {
+      "en": "Watch from the beginning",
+      "ur": "Watch from the beginning"
+    },
+    "app.scene": {
+      "en": "SCENE",
+      "ur": "SCENE"
+    },
+    "app.of": {
+      "en": "of",
+      "ur": "of"
+    },
+    "app.voice": {
+      "en": "Voice",
+      "ur": "Voice"
+    },
+    "app.voice.on": {
+      "en": "Sound on",
+      "ur": "Sound on"
+    },
+    "app.voice.off": {
+      "en": "Sound off",
+      "ur": "Sound off"
+    },
+    "app.voice.blocked": {
+      "en": "Audio needs a click — resume voice",
+      "ur": "Audio needs a click — resume voice"
+    },
+    "app.voice.error": {
+      "en": "Voice could not load — replay this line",
+      "ur": "Voice could not load — replay this line"
+    },
+    "app.voice.synthetic": {
+      "en": "English narration · Urdu voice preview",
+      "ur": "English narration aur Urdu awaaz ka preview"
+    },
+    "app.motion": {
+      "en": "Reduce motion",
+      "ur": "Reduce motion"
+    },
+    "app.notes": {
+      "en": "Lesson notes",
+      "ur": "Lesson notes"
+    },
+    "app.notes.body": {
+      "en": "The USB demo uses supplied details about drawings. The handwriting demo reads picture pixels. Word and book examples use small, inspectable patterns. People understand much more. All sums are computed; demonstration speeds are illustrative.",
+      "ur": "The USB demo uses supplied details about drawings. The handwriting demo reads picture pixels. Word and book examples use small, inspectable patterns. People understand much more. All sums are computed; demonstration speeds are illustrative."
+    },
+    "app.hint": {
+      "en": "Look at what the child has seen before. Is this a new example of something already learned, or a different object?",
+      "ur": "Look at what the child has seen before. Is this a new example of something already learned, or a different object?"
+    },
+    "app.debug": {
+      "en": "Build diagnostics",
+      "ur": "Build diagnostics"
+    },
+    "app.pending": {
+      "en": "This lesson is still awaiting owner and independent review.",
+      "ur": "This lesson is still awaiting owner and independent review."
+    },
+    "app.done": {
+      "en": "Now show Robo something new.",
+      "ur": "Now show Robo something new."
+    },
+    "app.nextlesson": {
+      "en": "This is a short practice with Robo. The next lesson is not available yet.",
+      "ur": "This is a short practice with Robo. The next lesson is not available yet."
+    },
+    "control.back": {
+      "en": "Back",
+      "ur": "Back"
+    },
+    "control.play": {
+      "en": "Play",
+      "ur": "Play"
+    },
+    "control.pause": {
+      "en": "Pause",
+      "ur": "Pause"
+    },
+    "control.next": {
+      "en": "Next",
+      "ur": "Next"
+    },
+    "control.hint": {
+      "en": "Hint",
+      "ur": "Hint"
+    },
+    "control.retry": {
+      "en": "Try again",
+      "ur": "Try again"
+    },
+    "speed.0.5": {
+      "en": "0.5×",
+      "ur": "0.5×"
+    },
+    "speed.1": {
+      "en": "1×",
+      "ur": "1×"
+    },
+    "speed.1.5": {
+      "en": "1.5×",
+      "ur": "1.5×"
+    },
+    "speed.2": {
+      "en": "2×",
+      "ur": "2×"
+    },
+    "lang.en": {
+      "en": "English",
+      "ur": "English"
+    },
+    "lang.ur": {
+      "en": "Roman Urdu",
+      "ur": "Roman Urdu"
+    },
+    "widget.error": {
+      "en": "The activity needs a retry.",
+      "ur": "The activity needs a retry."
+    },
+    "lesson.done": {
+      "en": "Lesson complete. Try showing Robo something new.",
+      "ur": "Lesson complete. Try showing Robo something new."
+    },
+    "stage.title": {
+      "en": "A classroom with a teacher, a child and a robot",
+      "ur": "A classroom with a teacher, a child and a robot"
+    },
+    "stage.question": {
+      "en": "Have you seen this before?",
+      "ur": "Have you seen this before?"
+    },
+    "stage.use": {
+      "en": "A USB drive holds files, such as your homework.",
+      "ur": "A USB drive holds files, such as your homework."
+    },
+    "stage.variety": {
+      "en": "These look different. All are USB drives.",
+      "ur": "These look different. All are USB drives."
+    },
+    "stage.try": {
+      "en": "Which things does Ali recognise?",
+      "ur": "Which things does Ali recognise?"
+    },
+    "stage.train": {
+      "en": "Show Robo some USB drives",
+      "ur": "Show Robo some USB drives"
+    },
+    "stage.test": {
+      "en": "Now the robot tries",
+      "ur": "Now the robot tries"
+    },
+    "stage.small": {
+      "en": "A small calculation",
+      "ur": "A small calculation"
+    },
+    "stage.columns": {
+      "en": "Follow the columns and carries",
+      "ur": "Follow the columns and carries"
+    },
+    "stage.list": {
+      "en": "The same 100 numbers",
+      "ur": "The same 100 numbers"
+    },
+    "stage.recap": {
+      "en": "Two different abilities",
+      "ur": "Two different abilities"
+    },
+    "stage.pattern": {
+      "en": "Look for similarities",
+      "ur": "Look for similarities"
+    },
+    "stage.examples": {
+      "en": "Learn from examples",
+      "ur": "Learn from examples"
+    },
+    "stage.predictions": {
+      "en": "Try a new object",
+      "ur": "Try a new object"
+    },
+    "stage.arithmetic": {
+      "en": "Fast arithmetic",
+      "ur": "Fast arithmetic"
+    },
+    "stage.notbrain": {
+      "en": "An analogy, not a model of the human brain.",
+      "ur": "An analogy, not a model of the human brain."
+    },
+    "stage.teacher": {
+      "en": "Teacher",
+      "ur": "Teacher"
+    },
+    "stage.student": {
+      "en": "Ali",
+      "ur": "Ali"
+    },
+    "stage.robot": {
+      "en": "Robo",
+      "ur": "Robo"
+    },
+    "stage.provided": {
+      "en": "A small model for these drawings, not a camera",
+      "ur": "A small model for these drawings, not a camera"
+    },
+    "stage.carry": {
+      "en": "Carry",
+      "ur": "Carry"
+    },
+    "stage.current": {
+      "en": "Current column",
+      "ur": "Current column"
+    },
+    "stage.total": {
+      "en": "Total",
+      "ur": "Total"
+    },
+    "stage.waiting": {
+      "en": "Working…",
+      "ur": "Working…"
+    },
+    "stage.finished": {
+      "en": "Finished",
+      "ur": "Finished"
+    },
+    "stage.rows": {
+      "en": "Rows processed",
+      "ur": "Rows processed"
+    },
+    "stage.usb": {
+      "en": "USB drive",
+      "ur": "USB drive"
+    },
+    "stage.metal": {
+      "en": "Metal USB",
+      "ur": "Metal USB"
+    },
+    "stage.plastic": {
+      "en": "Plastic USB",
+      "ur": "Plastic USB"
+    },
+    "stage.swivel": {
+      "en": "Swivel USB",
+      "ur": "Swivel USB"
+    },
+    "stage.mouse": {
+      "en": "Wireless mouse",
+      "ur": "Wireless mouse"
+    },
+    "stage.newa": {
+      "en": "Metal USB",
+      "ur": "Metal USB"
+    },
+    "stage.newb": {
+      "en": "Plastic USB",
+      "ur": "Plastic USB"
+    },
+    "panel.human": {
+      "en": "FIRST, WATCH ALI",
+      "ur": "FIRST, WATCH ALI"
+    },
+    "panel.ai": {
+      "en": "NOW, HELP ROBO",
+      "ur": "NOW, HELP ROBO"
+    },
+    "panel.calc": {
+      "en": "WORKING WITH NUMBERS",
+      "ur": "WORKING WITH NUMBERS"
+    },
+    "panel.connect": {
+      "en": "WHAT DID WE SEE?",
+      "ur": "WHAT DID WE SEE?"
+    },
+    "panel.human.title": {
+      "en": "Look. Ask. Find out.",
+      "ur": "Look. Ask. Find out."
+    },
+    "panel.human.body": {
+      "en": "Ali looks at the object. The teacher tells him its name and what it is used for. Then Ali looks at more examples.",
+      "ur": "Ali looks at the object. The teacher tells him its name and what it is used for. Then Ali looks at more examples."
+    },
+    "panel.memory.empty": {
+      "en": "Ali is still finding out what this is.",
+      "ur": "Ali is still finding out what this is."
+    },
+    "panel.human.note": {
+      "en": "The thought bubble shows what Ali remembers. It is a simple illustration.",
+      "ur": "The thought bubble shows what Ali remembers. It is a simple illustration."
+    },
+    "panel.ai.title": {
+      "en": "Show it. Name it. Try again.",
+      "ur": "Show it. Name it. Try again."
+    },
+    "panel.ai.body": {
+      "en": "We show Robo different USB drives and tell it their name. Then we ask it about a new object.",
+      "ur": "We show Robo different USB drives and tell it their name. Then we ask it about a new object."
+    },
+    "panel.ai.empty": {
+      "en": "Robo has not seen any examples yet.",
+      "ur": "Robo has not seen any examples yet."
+    },
+    "panel.calc.title": {
+      "en": "One step at a time.",
+      "ur": "One step at a time."
+    },
+    "panel.calc.body": {
+      "en": "Ali writes each step. The computer works through the same sums much faster in this demonstration.",
+      "ur": "Ali writes each step. The computer works through the same sums much faster in this demonstration."
+    },
+    "panel.calc.note": {
+      "en": "Doing sums quickly does not, by itself, make a computer AI.",
+      "ur": "Doing sums quickly does not, by itself, make a computer AI."
+    },
+    "panel.connect.title": {
+      "en": "Examples help us recognise things.",
+      "ur": "Examples help us recognise things."
+    },
+    "panel.connect.body": {
+      "en": "Ali learned about USB drives. Robo used the examples we gave it. Both did sums too, but doing sums quickly is a different ability.",
+      "ur": "Ali learned about USB drives. Robo used the examples we gave it. Both did sums too, but doing sums quickly is a different ability."
+    },
+    "panel.handoff": {
+      "en": "WHAT IF YOU CHANGE THE EXAMPLES?",
+      "ur": "WHAT IF YOU CHANGE THE EXAMPLES?"
+    },
+    "scene.1": {
+      "en": "An unfamiliar object",
+      "ur": "An unfamiliar object"
+    },
+    "scene.2": {
+      "en": "Different examples",
+      "ur": "Different examples"
+    },
+    "scene.3": {
+      "en": "The child tries",
+      "ur": "The child tries"
+    },
+    "scene.4": {
+      "en": "Teaching the robot",
+      "ur": "Teaching the robot"
+    },
+    "scene.5": {
+      "en": "The robot tries",
+      "ur": "The robot tries"
+    },
+    "scene.6": {
+      "en": "Reading handwriting",
+      "ur": "Reading handwriting"
+    },
+    "scene.7": {
+      "en": "Next-word suggestions",
+      "ur": "Next-word suggestions"
+    },
+    "scene.8": {
+      "en": "Book recommendations",
+      "ur": "Book recommendations"
+    },
+    "scene.9": {
+      "en": "A small calculation",
+      "ur": "A small calculation"
+    },
+    "app.explore.locked": {
+      "en": "Watch the story first, then try with Robo.",
+      "ur": "Watch the story first, then try with Robo."
+    },
+    "1.1.50": {
+      "en": "USB drives are not the only things AI can recognise. Look at this number written by hand.",
+      "ur": "AI sirf USB drives nahi pehchanta. Haath se likha hua yeh number dekho."
+    },
+    "1.1.51": {
+      "en": "My friend writes a three differently from me. Can a computer still read it?",
+      "ur": "Mera dost teen ka number mujh se alag likhta hai. Kya computer phir bhi usay parh sakta hai?"
+    },
+    "1.1.52": {
+      "en": "We taught this small model with many handwritten number examples. These test pictures were kept separate.",
+      "ur": "Hum ne is chhote model ko haath se likhe bohat se numbers dikhaye. Test ki yeh tasveerein alag rakhi thin."
+    },
+    "1.1.53": {
+      "en": "The model compares the light and dark squares in the picture with patterns it learned.",
+      "ur": "Model tasveer ke halke aur gehre rang ke chhote khanon ko seekhe hue patterns se milata hai."
+    },
+    "1.1.54": {
+      "en": "Now watch its answer change as we show a different handwriting sample.",
+      "ur": "Ab doosri likhai dikhate hain. Dekho uska jawab kaise badalta hai."
+    },
+    "1.1.55": {
+      "en": "The number on Robo’s screen is calculated from this picture. It is not a recorded answer.",
+      "ur": "Robo ki screen ka number is tasveer se nikala gaya hai. Yeh pehle se record kiya hua jawab nahi."
+    },
+    "1.1.56": {
+      "en": "This handwriting is not clear. Could Robo read it the wrong way?",
+      "ur": "Yeh likhai saaf nahi. Kya Robo isay ghalat bhi parh sakta hai?"
+    },
+    "1.1.57": {
+      "en": "Yes. A model can make mistakes, so a person should check important results.",
+      "ur": "Haan. Model se ghalti ho sakti hai. Is liye zaroori jawabon ko insaan ko check karna chahiye."
+    },
+    "1.1.58": {
+      "en": "Think about typing a message on a phone. Sometimes words appear above the keyboard.",
+      "ur": "Phone par message likhne ka socho. Kabhi keyboard ke upar kuch lafz nazar aate hain."
+    },
+    "1.1.59": {
+      "en": "It guesses what I might type next. How does it choose?",
+      "ur": "Woh andaza lagata hai ke main aage kya likhoon ga. Woh kaise chunta hai?"
+    },
+    "1.1.60": {
+      "en": "Many phone keyboards learn word patterns from examples. Our tiny example counts which word follows another.",
+      "ur": "Bohat se phone keyboards examples se lafzon ka silsila seekhte hain. Hamari chhoti misaal ginti hai ke ek lafz ke baad kya aata hai."
+    },
+    "1.1.61": {
+      "en": "Here are everyday sentences from a classroom. We are not using anyone’s private messages.",
+      "ur": "Yeh classroom ke aam jumle hain. Hum kisi ke niji messages istemal nahi kar rahe."
+    },
+    "1.1.62": {
+      "en": "After the word the, our examples often continue with one word. Watch the suggestion.",
+      "ur": "Hamare examples mein the ke baad aksar ek khaas lafz aata hai. Suggestion ko dekho."
+    },
+    "1.1.63": {
+      "en": "What happens if I type a different phrase?",
+      "ur": "Agar main doosra jumla likhoon to kya ho ga?"
+    },
+    "1.1.64": {
+      "en": "We change the last word. The program checks the same examples and calculates a new suggestion.",
+      "ur": "Hum aakhri lafz badalte hain. Program unhi examples ko dekh kar nayi suggestion nikalta hai."
+    },
+    "1.1.65": {
+      "en": "This is a small demonstration. Real phone keyboards use much larger models.",
+      "ur": "Yeh chhota sa demo hai. Asli phone keyboards is se bohat bare models istemal karte hain."
+    },
+    "1.1.66": {
+      "en": "A suggestion is helpful, but I still choose what to write.",
+      "ur": "Suggestion madad karti hai, lekin likhna kya hai yeh main hi chunta hoon."
+    },
+    "1.1.67": {
+      "en": "Imagine choosing a book from the school library. There are more books than you can read today.",
+      "ur": "School ki library se kitab chunne ka socho. Aaj jitni kitabein aap parh sakte ho un se bohat zyada yahan hain."
+    },
+    "1.1.68": {
+      "en": "I like stories about space. Can an app help me find another one?",
+      "ur": "Mujhe space ki kahaniyan pasand hain. Kya app aisi doosri kitab dhoondne mein madad kar sakti hai?"
+    },
+    "1.1.69": {
+      "en": "We show it two books the reader liked. It learns a small picture of their interests.",
+      "ur": "Hum usay do pasand ki hui kitabein dikhate hain. Woh un se parhne wale ki pasand ka andaza banata hai."
+    },
+    "1.1.70": {
+      "en": "The program compares those interests with other books and puts similar choices first.",
+      "ur": "Program us pasand ko doosri kitabon se milata hai aur milti julti kitabein pehle rakhta hai."
+    },
+    "1.1.71": {
+      "en": "But what if my friend prefers cricket and football?",
+      "ur": "Lekin agar mere dost ko cricket aur football pasand hon to?"
+    },
+    "1.1.72": {
+      "en": "We replace the liked books. The recommendations are calculated again from that different history.",
+      "ur": "Hum pasand ki hui kitabein badalte hain. Doosri pasand se nayi kitabein recommend hoti hain."
+    },
+    "1.1.73": {
+      "en": "The app has not read your mind. It is using the examples it was given.",
+      "ur": "App ne aap ka zehan nahi parha. Woh diye hue examples ko istemal kar rahi hai."
+    },
+    "1.1.74": {
+      "en": "AI can recognise patterns, suggest words and recommend things. Its answers still need checking.",
+      "ur": "AI patterns pehchan sakta hai, lafz suggest kar sakta hai aur cheezen recommend kar sakta hai. Uske jawab phir bhi check karne chahiye."
+    },
+    "demo.scene.6": {
+      "en": "Reading a handwritten number",
+      "ur": "Reading a handwritten number"
+    },
+    "demo.scene.7": {
+      "en": "A phone suggests the next word",
+      "ur": "A phone suggests the next word"
+    },
+    "demo.scene.8": {
+      "en": "Finding a book you may like",
+      "ur": "Finding a book you may like"
+    },
+    "scene.10": {
+      "en": "More steps",
+      "ur": "More steps"
+    },
+    "scene.11": {
+      "en": "One hundred numbers",
+      "ur": "One hundred numbers"
+    },
+    "scene.12": {
+      "en": "Connecting the ideas",
+      "ur": "Connecting the ideas"
+    },
+    "demo.handwritten": {
+      "en": "Handwritten picture",
+      "ur": "Handwritten picture"
+    },
+    "demo.roboreads": {
+      "en": "Robo reads",
+      "ur": "Robo reads"
+    },
+    "demo.writtenlabel": {
+      "en": "Written label:",
+      "ur": "Written label:"
+    },
+    "demo.trainingnumbers": {
+      "en": "number examples used for teaching",
+      "ur": "number examples used for teaching"
+    },
+    "demo.suggestion": {
+      "en": "Suggested next word",
+      "ur": "Suggested next word"
+    },
+    "demo.fromexamples": {
+      "en": "From our example sentences",
+      "ur": "From our example sentences"
+    },
+    "demo.nopattern": {
+      "en": "No matching word pattern yet",
+      "ur": "No matching word pattern yet"
+    },
+    "demo.notprivate": {
+      "en": "Classroom sentences only",
+      "ur": "Classroom sentences only"
+    },
+    "demo.liked": {
+      "en": "Books this reader liked",
+      "ur": "Books this reader liked"
+    },
+    "demo.recommendation": {
+      "en": "Try this book",
+      "ur": "Try this book"
+    },
+    "demo.fromlikes": {
+      "en": "Based on the liked books",
+      "ur": "Based on the liked books"
+    },
+    "demo.tryit": {
+      "en": "Try changing an example",
+      "ur": "Try changing an example"
+    },
+    "demo.trydigits": {
+      "en": "Pause, then show Robo a different handwriting sample. Does it always get it right?",
+      "ur": "Pause, then show Robo a different handwriting sample. Does it always get it right?"
+    },
+    "demo.handwriting": {
+      "en": "Sample",
+      "ur": "Sample"
+    },
+    "demo.trywords": {
+      "en": "Pause, then change the message. The suggestion is calculated again.",
+      "ur": "Pause, then change the message. The suggestion is calculated again."
+    },
+    "demo.message": {
+      "en": "Your message",
+      "ur": "Your message"
+    },
+    "demo.trybooks": {
+      "en": "Pause, then change the books the reader liked. Watch the suggested book change.",
+      "ur": "Pause, then change the books the reader liked. Watch the suggested book change."
+    },
+    "demo.spacebooks": {
+      "en": "Ali likes space",
+      "ur": "Ali ko space pasand hai"
+    },
+    "demo.sportbooks": {
+      "en": "Ali likes sports",
+      "ur": "Ali ko sports pasand hain"
+    },
+    "demo.book.stars": {
+      "en": "Star Maps",
+      "ur": "Star Maps"
+    },
+    "demo.book.moon": {
+      "en": "Moon Trip",
+      "ur": "Moon Trip"
+    },
+    "demo.book.football": {
+      "en": "Football Days",
+      "ur": "Football Days"
+    },
+    "demo.book.cricket": {
+      "en": "Cricket Club",
+      "ur": "Cricket Club"
+    },
+    "demo.book.rocket": {
+      "en": "Rocket Journey",
+      "ur": "Rocket Journey"
+    },
+    "demo.book.team": {
+      "en": "Team Practice",
+      "ur": "Team Practice"
+    },
+    "panel.digits.title": {
+      "en": "Can it read handwriting?",
+      "ur": "Can it read handwriting?"
+    },
+    "panel.digits.body": {
+      "en": "This small model learned from number pictures. Different handwriting can change its answer, and it can make mistakes.",
+      "ur": "This small model learned from number pictures. Different handwriting can change its answer, and it can make mistakes."
+    },
+    "panel.words.title": {
+      "en": "What might come next?",
+      "ur": "What might come next?"
+    },
+    "panel.words.body": {
+      "en": "A word suggestion comes from patterns in example sentences. This small demo uses classroom text, not private messages.",
+      "ur": "A word suggestion comes from patterns in example sentences. This small demo uses classroom text, not private messages."
+    },
+    "panel.books.title": {
+      "en": "Your choices give it clues.",
+      "ur": "Your choices give it clues."
+    },
+    "panel.books.body": {
+      "en": "Books a reader liked help the program find similar choices. Change the liked books and watch the suggestion change.",
+      "ur": "Books a reader liked help the program find similar choices. Change the liked books and watch the suggestion change."
+    },
+    "control.watchagain": {
+      "en": "Watch again",
+      "ur": "Watch again"
+    },
+    "intro.step.watch": {
+      "en": "Watch how Ali learns",
+      "ur": "Ali ko seekhtay dekhein"
+    },
+    "intro.step.discover": {
+      "en": "Discover how Robo uses examples",
+      "ur": "Robo ko misaalein istemal kartay dekhein"
+    },
+    "intro.step.try": {
+      "en": "Try it yourself",
+      "ur": "Phir khud azmayein"
+    },
+    "timeline.title": {
+      "en": "Lesson timeline",
+      "ur": "Lesson ki timeline"
+    },
+    "timeline.previous": {
+      "en": "Previous part",
+      "ur": "Pichla hissa"
+    },
+    "timeline.next": {
+      "en": "Next part",
+      "ur": "Agla hissa"
+    },
+    "timeline.help": {
+      "en": "Drag to jump to a part. Skipping does not complete it.",
+      "ur": "Kisi hissay par jane ke liye slider chalayein. Skip karne se hissa complete nahi hota."
+    },
+    "audio.ur": {
+      "en": "Urdu preview voice",
+      "ur": "Urdu preview awaaz"
+    },
+    "notes.intro": {
+      "en": "Use these notes after the story. In each example, notice what is shown to the computer, what it does, and what its answer means.",
+      "ur": "Kahani ke baad yeh notes parhein. Har misaal mein dekhein computer ko kya diya, us ne kya kiya aur jawab ka kya matlab hai."
+    },
+    "notes.human.title": {
+      "en": "1. How Ali learns a new object",
+      "ur": "1. Ali nayi cheez kaise seekhta hai"
+    },
+    "notes.human.body": {
+      "en": "Ali sees a USB drive but does not know its name. The teacher names it, explains that it stores files, and shows metal and plastic versions. Ali notices that the cover can change while the object still does the same job. When he sees a mouse, he asks again instead of calling every small object a USB.",
+      "ur": "Ali USB dekhta hai lekin us ka naam nahi janta. Teacher naam aur files rakhne ka kaam batata hai, phir metal aur plastic USB dikhata hai. Ali samajhta hai ke cover badal sakta hai magar kaam wahi rehta hai. Mouse dekh kar woh dobara poochta hai."
+    },
+    "notes.human.example": {
+      "en": "Example: a silver USB and a green plastic USB can both carry your homework files. Different appearance does not always mean a different kind of object.",
+      "ur": "Misaal: silver USB aur hari plastic USB dono homework files rakh sakti hain. Alag dikhne ka matlab hamesha alag cheez nahi."
+    },
+    "notes.robo.title": {
+      "en": "2. How Robo uses named examples",
+      "ur": "2. Robo naam wali misaalein kaise istemal karta hai"
+    },
+    "notes.robo.body": {
+      "en": "We show Robo several different USB examples with the correct name. Its small model compares a new drawing with those examples using supplied shape and plug details. This is not a camera looking at a real object, and it does not understand everything a person understands.",
+      "ur": "Hum Robo ko mukhtalif USB misaalein sahi naam ke saath dikhate hain. Us ka chhota model di gayi shape aur plug ki tafseel se nayi drawing ka muqabla karta hai. Yeh camera nahi aur na hi insaan jitni samajh rakhta hai."
+    },
+    "notes.robo.example": {
+      "en": "Try this: name a USB example Mouse. Test a similar new USB and observe the computed answer. Correct the name and test again. Wrong teaching examples can lead to wrong answers; more useful, varied examples can help.",
+      "ur": "Azmayein: USB ki misaal ko Mouse ka naam dein aur nayi USB test karein. Phir naam sahi kar ke dobara test karein. Ghalat misaalein ghalat jawab ka sabab ban sakti hain."
+    },
+    "notes.digits.title": {
+      "en": "3. Reading handwriting",
+      "ur": "3. Haath ki likhai parhna"
+    },
+    "notes.digits.body": {
+      "en": "A handwritten number becomes a small grid of light and dark squares. This model learned patterns from 1,257 handwriting examples. It compares a new picture with those patterns and chooses a number. The test pictures were kept separate from training.",
+      "ur": "Haath ka likha number roshan aur gehray khanon ki chhoti tasveer banta hai. Model ne 1,257 likhai ki misaalon se patterns seekhe. Woh nayi tasveer ka un se muqabla kar ke number chunta hai. Test tasveerein training se alag thin."
+    },
+    "notes.digits.example": {
+      "en": "Example: people write 3 in different ways. Change the handwriting sample and compare the number Robo reads with the written label. Sample 4 is labelled 1, but this model reads it as 2. A confident-looking answer can still be wrong.",
+      "ur": "Misaal: log 3 mukhtalif tarah likhte hain. Sample badal kar Robo ka jawab asal label se milayein. Sample 4 ka label 1 hai lekin model usay 2 parhta hai. Saaf dikhne wala jawab bhi ghalat ho sakta hai."
+    },
+    "notes.words.title": {
+      "en": "4. Suggesting the next word",
+      "ur": "4. Agla lafz suggest karna"
+    },
+    "notes.words.body": {
+      "en": "A phone keyboard can suggest what you might type next. Our small example learns from classroom sentences by counting which word follows another. It uses the last word you entered; it is not reading your thoughts or private messages.",
+      "ur": "Phone ka keyboard agla lafz suggest kar sakta hai. Hamari chhoti misaal class ke jumlon mein ginti hai ke aik lafz ke baad kaunsa lafz aata hai. Yeh aap ka aakhri lafz dekhti hai, dimagh ya private messages nahi."
+    },
+    "notes.words.example": {
+      "en": "Example: Please bring the → book. Change the phrase to Pack your → bag, or Tell a → story. The suggestion changes because a different last word matches different examples. If the examples contain no matching pattern, there may be no suggestion. You still decide what to write.",
+      "ur": "Misaal: Please bring the → book. Pack your → bag, aur Tell a → story. Aakhri lafz badalne se misaalon ka match badalta hai. Match na ho to suggestion nahi milti. Kya likhna hai, aap khud chunte hain."
+    },
+    "notes.books.title": {
+      "en": "5. Choosing a book from your interests",
+      "ur": "5. Pasand se kitab chunna"
+    },
+    "notes.books.body": {
+      "en": "Imagine Ali enjoyed books about stars and the moon. The app compares the topics of those liked books with other available books. It suggests a new book with similar topics rather than choosing at random. It has not read Ali's mind.",
+      "ur": "Socho Ali ko sitaron aur chaand ki kitabein pasand aayin. App un ke topics ka doosri kitabon se muqabla karti hai aur miltay jultay topics ki nayi kitab suggest karti hai. Woh Ali ka dimagh nahi parhti."
+    },
+    "notes.books.example": {
+      "en": "Example: likes about space → Rocket Journey. Change the liked examples to cricket and football → Team Practice. The input is the liked books; the output is a suggested new book. A suggestion is an option, not a command or a guarantee that you will like it.",
+      "ur": "Misaal: space pasand → Rocket Journey. Pasand ki misaalein cricket aur football kar dein → Team Practice. Input pasand ki kitabein hain aur output nayi kitab ki suggestion. Yeh sirf aik option hai, pasand aane ki guarantee nahi."
+    },
+    "notes.sums.title": {
+      "en": "6. Fast calculation is not the same as learning",
+      "ur": "6. Tez hisaab aur seekhna aik baat nahi"
+    },
+    "notes.sums.body": {
+      "en": "A computer can add 2 + 3, carry digits in 4728 + 6895, or total a list of 100 numbers by following exact instructions. Fast calculation alone does not make that program AI. In the learning examples, the model uses patterns from examples to answer a new input.",
+      "ur": "Computer 2 + 3, 4728 + 6895 mein hasil aur 100 numbers ki jama tay shuda hidayaat se nikal sakta hai. Sirf tezi se hisaab karna AI nahi. Seekhne wali misaalon mein model purani misaalon ke patterns se naya input dekhta hai."
+    },
+    "notes.sums.example": {
+      "en": "Check it: 2 + 3 = 5 and 4728 + 6895 = 11623. The character timers illustrate the story; they are not measurements of how quickly real people think.",
+      "ur": "Jaanchein: 2 + 3 = 5 aur 4728 + 6895 = 11623. Characters ke timers kahani samjhate hain; yeh insaan ke sochne ke asal waqt ki paimaish nahi."
+    },
+    "notes.remember": {
+      "en": "Remember: examples matter, AI can make mistakes, and people should check important answers.",
+      "ur": "Yaad rakhein: misaalein aham hain, AI ghalti kar sakti hai aur zaroori jawab insaan ko jaanchne chahiyein."
+    },
+    "demo.ali_likes": {
+      "en": "Ali likes",
+      "ur": "Ali ko pasand hai"
+    },
+    "demo.topic_space": {
+      "en": "Space",
+      "ur": "Space"
+    },
+    "demo.topic_sports": {
+      "en": "Sports",
+      "ur": "Sports"
+    },
+    "demo.choose_interest": {
+      "en": "Choose an interest",
+      "ur": "Pasand chunein"
+    },
+    "demo.no_suggestion": {
+      "en": "No matching example",
+      "ur": "Milti misaal nahi"
+    },
+    "demo.pause_help": {
+      "en": "Changing an example pauses the story. Compare the results, then return to the story.",
+      "ur": "Misaal badalne par kahani rukti hai. Jawab milayein, phir kahani par wapas jayein."
+    },
+    "demo.before": {
+      "en": "Before",
+      "ur": "Pehle"
+    },
+    "demo.now": {
+      "en": "Now",
+      "ur": "Ab"
+    },
+    "demo.back_story": {
+      "en": "Back to the story",
+      "ur": "Kahani par wapas"
+    },
+    "demo.why_digits": {
+      "en": "A different picture changes the squares the model compares. Check Robo's number against the written label; it can be wrong.",
+      "ur": "Tasveer badalne se model ke dekhnay wale khanay badalte hain. Robo ka number asal label se milayein; ghalti ho sakti hai."
+    },
+    "demo.why_words": {
+      "en": "The last word selects matching classroom examples. A new last word can change the suggestion; no match means no suggestion.",
+      "ur": "Aakhri lafz se class ki misaalein milti hain. Naya lafz suggestion badal sakta hai; match na ho to suggestion nahi."
+    },
+    "demo.why_books": {
+      "en": "Space books lead to a space suggestion. Cricket and football books lead to a sports suggestion. The app compares book topics with the liked examples.",
+      "ur": "Space ki kitabein space ki suggestion deti hain. Cricket aur football ki kitabein sports ki suggestion deti hain. App kitab ke topics ko pasand ki misaalon se milati hai."
+    },
+    "app.home": {
+      "en": "Home",
+      "ur": "Home"
+    },
+    "app.chapter_link": {
+      "en": "Chapter 1",
+      "ur": "Chapter 1"
+    },
+    "app.lesson_number": {
+      "en": "Lesson 1.1",
+      "ur": "Lesson 1.1"
+    },
+    "app.navigation": {
+      "en": "Lesson navigation",
+      "ur": "Lesson navigation"
+    }
+  }
+}

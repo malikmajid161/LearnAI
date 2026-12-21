@@ -1,0 +1,216 @@
+{
+  "tasks": [
+    {
+      "id": "sequence",
+      "title": "sequence.title",
+      "body": "sequence.body",
+      "items": [
+        "try",
+        "ask",
+        "notice"
+      ],
+      "slots": [
+        "first",
+        "second",
+        "third"
+      ],
+      "solution": {
+        "first": "notice",
+        "second": "ask",
+        "third": "try"
+      },
+      "explanation": "sequence.explanation"
+    },
+    {
+      "id": "sort",
+      "title": "sort.title",
+      "body": "sort.body",
+      "items": [
+        "spam",
+        "sum",
+        "digit",
+        "timer"
+      ],
+      "slots": [
+        "sum.slot",
+        "spam.slot",
+        "timer.slot",
+        "digit.slot"
+      ],
+      "solution": {
+        "sum.slot": "sum",
+        "spam.slot": "spam",
+        "timer.slot": "timer",
+        "digit.slot": "digit"
+      },
+      "explanation": "sort.explanation"
+    },
+    {
+      "id": "repair",
+      "title": "repair.title",
+      "body": "repair.body",
+      "items": [
+        "retest",
+        "inspect",
+        "correct"
+      ],
+      "slots": [
+        "first",
+        "second",
+        "third"
+      ],
+      "solution": {
+        "first": "inspect",
+        "second": "correct",
+        "third": "retest"
+      },
+      "explanation": "repair.explanation"
+    }
+  ],
+  "strings": {
+    "title": {
+      "en": "Think it through. Then test yourself.",
+      "ur": "Pehle samjho aur aazmao. Phir apna quiz do."
+    },
+    "intro": {
+      "en": "Three hands-on reasoning tasks before the scored quiz. Practice does not change your quiz marks.",
+      "ur": "Marks walay quiz se pehle teen sochnay aur karnay walay kaam. Practice aap ke quiz marks nahi badalti."
+    },
+    "help": {
+      "en": "Drag a card into a space, or select a card and then select a space. Select a filled space without a card to remove it.",
+      "ur": "Card ko jagah par drag karo, ya pehle card phir jagah select karo. Card select kiye baghair bhari jagah select karo to card wapas aa jaye ga."
+    },
+    "first": {
+      "en": "1 · First",
+      "ur": "1 · Sab se pehle"
+    },
+    "second": {
+      "en": "2 · Next",
+      "ur": "2 · Phir"
+    },
+    "third": {
+      "en": "3 · Finally",
+      "ur": "3 · Aakhir mein"
+    },
+    "sequence.title": {
+      "en": "How does Ali learn about a new object?",
+      "ur": "Ali nayi cheez ke baray mein kaise seekhta hai?"
+    },
+    "sequence.body": {
+      "en": "Ali finds an unfamiliar USB drive. Arrange a sensible learning sequence. People can ask about meaning and use; our small model only compares the examples we supply.",
+      "ur": "Ali ko aik anjaan USB milti hai. Seekhnay ke qadam tarteeb do. Insan matlab aur istemal pooch sakta hai; hamara chhota model sirf di hui misaalon ka muqabla karta hai."
+    },
+    "notice": {
+      "en": "Notice the unfamiliar object",
+      "ur": "Anjaan cheez ko dekho"
+    },
+    "ask": {
+      "en": "Ask what it is and how it is used",
+      "ur": "Poocho yeh kya hai aur kis kaam aati hai"
+    },
+    "try": {
+      "en": "Try recognising another USB design",
+      "ur": "Doosri shakal ki USB pehchan kar dekho"
+    },
+    "sequence.explanation": {
+      "en": "Ali notices, asks about the object, then checks his understanding on another design. For the model, we supply varied named examples and test a new object. This is a useful comparison, not a claim that a model understands like a person.",
+      "ur": "Ali pehle dekhta hai, phir cheez ka kaam poochta hai, phir doosri shakal pe apni samajh aazmata hai. Model ko hum mukhtalif naam wali misaalain de kar nayi cheez par test karte hain. Model insan ki tarah samajhta hai, yeh daawa nahi hai."
+    },
+    "sort.title": {
+      "en": "Fixed rule or learning from examples?",
+      "ur": "Tay shuda rule ya misaalon se seekhna?"
+    },
+    "sort.body": {
+      "en": "Match each system to its described method. Judge the method, not whether the result looks impressive.",
+      "ur": "Har system ko us ke bataye huay tareeqay se milao. Faisla tareeqay par karo, sirf natija dekh kar nahi."
+    },
+    "sum": {
+      "en": "Calculator adds 27 + 15 using arithmetic rules",
+      "ur": "Calculator hisaab ke rules se 27 + 15 jorta hai"
+    },
+    "spam": {
+      "en": "Spam filter learns from emails marked spam or not spam",
+      "ur": "Spam filter spam aur sahi email ki naam wali misaalon se seekhta hai"
+    },
+    "timer": {
+      "en": "Timer rings when its countdown reaches zero",
+      "ur": "Timer ki ulti ginti zero ho to ghanti bajti hai"
+    },
+    "digit": {
+      "en": "Digit recogniser learns from labelled handwriting pictures",
+      "ur": "Digit pehchanne wala model naam wali likhai ki tasveeron se seekhta hai"
+    },
+    "sum.slot": {
+      "en": "Fixed rule · arithmetic",
+      "ur": "Tay shuda rule · hisaab"
+    },
+    "spam.slot": {
+      "en": "Learned patterns · email",
+      "ur": "Seekhay huay patterns · email"
+    },
+    "timer.slot": {
+      "en": "Fixed rule · countdown",
+      "ur": "Tay shuda rule · ulti ginti"
+    },
+    "digit.slot": {
+      "en": "Learned patterns · handwriting",
+      "ur": "Seekhay huay patterns · likhai"
+    },
+    "sort.explanation": {
+      "en": "The calculator and timer execute explicit rules. These particular spam and handwriting systems learn patterns from labelled examples. An AI system also runs software; the distinction here is how its decision behaviour is created.",
+      "ur": "Calculator aur timer wazeh rules chalate hain. Yeh spam aur likhai walay systems naam wali misaalon se patterns seekhte hain. AI bhi software hai; yahan farq faisla karnay ka tareeqa banne mein hai."
+    },
+    "repair.title": {
+      "en": "Robo calls a USB drive a mouse. What next?",
+      "ur": "Robo USB ko mouse kehta hai. Ab kya karna chahiye?"
+    },
+    "repair.body": {
+      "en": "You discover a USB example was labelled Mouse. Put the investigation and repair steps in order. A correction is not proof until you test it.",
+      "ur": "Pata chalta hai ke USB ki aik misaal ka naam Mouse diya gaya tha. Jaanch aur durusti ke qadam tarteeb do. Sirf naam theek karna kaafi nahi; test bhi zaroori hai."
+    },
+    "inspect": {
+      "en": "Inspect the examples and find the wrong label",
+      "ur": "Misaalain dekho aur ghalat naam dhoondo"
+    },
+    "correct": {
+      "en": "Correct the label and update the model",
+      "ur": "Naam theek karo aur model update karo"
+    },
+    "retest": {
+      "en": "Test again on an unseen USB and a mouse",
+      "ur": "Nayi USB aur mouse par dobara test karo"
+    },
+    "repair.explanation": {
+      "en": "Inspect the evidence, repair the wrong label, then test unseen inputs. Check both USB and mouse examples so fixing one error does not hide another. These cards check your reasoning; the Robo activity runs the actual model.",
+      "ur": "Pehle misaalain jaancho, ghalat naam sudharo, phir nayi cheezon par test karo. USB aur mouse dono test karo taake aik ghalti theek karte waqt doosri na chhupe. Yeh cards soch ko check karte hain; asli model Robo activity mein chalta hai."
+    },
+    "check": {
+      "en": "Check my reasoning",
+      "ur": "Meri tarteeb check karo"
+    },
+    "reset": {
+      "en": "Try again",
+      "ur": "Dobara karo"
+    },
+    "success": {
+      "en": "Your arrangement is correct.",
+      "ur": "Aap ki tarteeb sahi hai."
+    },
+    "retry": {
+      "en": "Some placements need another look. Revise your arrangement and check again.",
+      "ur": "Kuch cards ki jagah dobara dekho. Tarteeb badlo aur phir check karo."
+    },
+    "empty": {
+      "en": "Place a card here",
+      "ur": "Yahan card rakho"
+    },
+    "cards": {
+      "en": "Available cards",
+      "ur": "Cards"
+    },
+    "practice": {
+      "en": "Practice lab · no quiz marks",
+      "ur": "Practice lab · quiz marks nahi"
+    }
+  }
+}

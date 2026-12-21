@@ -1,0 +1,667 @@
+{
+  "text": "Robo, our garden model looks good on leaves from sunny places. Can we trust it on leaves from the shade too? One row has a blank measurement. Should I put zero there so every row is full? I also copied the same leaf row twice. Does a second copy give us a new example? This healthy leaf was named damaged. That is a wrong label, just like the bottle we named as a can. The shade group was missing from our teaching data. So the examples were uneven. That can make the model less useful for that part of the garden. I will check missing values, duplicates, wrong labels and missing groups. Before I trust a result, I will ask what examples the model saw, and whose examples it did not see.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.6
+    },
+    {
+      "text": "our",
+      "start": 0.825,
+      "end": 0.9875
+    },
+    {
+      "text": "garden",
+      "start": 1.0125,
+      "end": 1.3375
+    },
+    {
+      "text": "model",
+      "start": 1.3625,
+      "end": 1.6875
+    },
+    {
+      "text": "looks",
+      "start": 1.7125,
+      "end": 1.9375
+    },
+    {
+      "text": "good",
+      "start": 1.9625,
+      "end": 2.15
+    },
+    {
+      "text": "on",
+      "start": 2.175,
+      "end": 2.3
+    },
+    {
+      "text": "leaves",
+      "start": 2.325,
+      "end": 2.6125
+    },
+    {
+      "text": "from",
+      "start": 2.6375,
+      "end": 2.8
+    },
+    {
+      "text": "sunny",
+      "start": 2.825,
+      "end": 3.1125
+    },
+    {
+      "text": "places",
+      "start": 3.1375,
+      "end": 3.6875
+    },
+    {
+      "text": "Can",
+      "start": 4.5625,
+      "end": 4.7375
+    },
+    {
+      "text": "we",
+      "start": 4.7625,
+      "end": 4.8875
+    },
+    {
+      "text": "trust",
+      "start": 4.9,
+      "end": 5.2375
+    },
+    {
+      "text": "it",
+      "start": 5.2625,
+      "end": 5.3375
+    },
+    {
+      "text": "on",
+      "start": 5.3625,
+      "end": 5.5
+    },
+    {
+      "text": "leaves",
+      "start": 5.5125,
+      "end": 5.8375
+    },
+    {
+      "text": "from",
+      "start": 5.8625,
+      "end": 6.025
+    },
+    {
+      "text": "the",
+      "start": 6.05,
+      "end": 6.125
+    },
+    {
+      "text": "shade",
+      "start": 6.15,
+      "end": 6.475
+    },
+    {
+      "text": "too",
+      "start": 6.5,
+      "end": 6.8125
+    },
+    {
+      "text": "One",
+      "start": 7.7,
+      "end": 8.025
+    },
+    {
+      "text": "row",
+      "start": 8.05,
+      "end": 8.25
+    },
+    {
+      "text": "has",
+      "start": 8.2625,
+      "end": 8.475
+    },
+    {
+      "text": "a",
+      "start": 8.5,
+      "end": 8.5625
+    },
+    {
+      "text": "blank",
+      "start": 8.575,
+      "end": 8.9125
+    },
+    {
+      "text": "measurement",
+      "start": 8.925,
+      "end": 9.525
+    },
+    {
+      "text": "Should",
+      "start": 10.4,
+      "end": 10.6375
+    },
+    {
+      "text": "I",
+      "start": 10.6625,
+      "end": 10.725
+    },
+    {
+      "text": "put",
+      "start": 10.7375,
+      "end": 10.9375
+    },
+    {
+      "text": "zero",
+      "start": 10.9625,
+      "end": 11.2875
+    },
+    {
+      "text": "there",
+      "start": 11.3125,
+      "end": 11.5
+    },
+    {
+      "text": "so",
+      "start": 11.525,
+      "end": 11.7
+    },
+    {
+      "text": "every",
+      "start": 11.7125,
+      "end": 11.95
+    },
+    {
+      "text": "row",
+      "start": 11.975,
+      "end": 12.1875
+    },
+    {
+      "text": "is",
+      "start": 12.2125,
+      "end": 12.325
+    },
+    {
+      "text": "full",
+      "start": 12.35,
+      "end": 12.7125
+    },
+    {
+      "text": "I",
+      "start": 13.5875,
+      "end": 13.775
+    },
+    {
+      "text": "also",
+      "start": 13.8,
+      "end": 14.0625
+    },
+    {
+      "text": "copied",
+      "start": 14.0875,
+      "end": 14.45
+    },
+    {
+      "text": "the",
+      "start": 14.475,
+      "end": 14.5625
+    },
+    {
+      "text": "same",
+      "start": 14.575,
+      "end": 14.8625
+    },
+    {
+      "text": "leaf",
+      "start": 14.875,
+      "end": 15.1
+    },
+    {
+      "text": "row",
+      "start": 15.125,
+      "end": 15.2625
+    },
+    {
+      "text": "twice",
+      "start": 15.275,
+      "end": 15.7625
+    },
+    {
+      "text": "Does",
+      "start": 16.65,
+      "end": 16.8625
+    },
+    {
+      "text": "a",
+      "start": 16.8875,
+      "end": 16.95
+    },
+    {
+      "text": "second",
+      "start": 16.975,
+      "end": 17.3375
+    },
+    {
+      "text": "copy",
+      "start": 17.3625,
+      "end": 17.7
+    },
+    {
+      "text": "give",
+      "start": 17.725,
+      "end": 17.9125
+    },
+    {
+      "text": "us",
+      "start": 17.9375,
+      "end": 18.0625
+    },
+    {
+      "text": "a",
+      "start": 18.0875,
+      "end": 18.15
+    },
+    {
+      "text": "new",
+      "start": 18.175,
+      "end": 18.35
+    },
+    {
+      "text": "example",
+      "start": 18.3625,
+      "end": 18.975
+    },
+    {
+      "text": "This",
+      "start": 19.85,
+      "end": 20.1
+    },
+    {
+      "text": "healthy",
+      "start": 20.125,
+      "end": 20.4625
+    },
+    {
+      "text": "leaf",
+      "start": 20.475,
+      "end": 20.7875
+    },
+    {
+      "text": "was",
+      "start": 20.8125,
+      "end": 20.9875
+    },
+    {
+      "text": "named",
+      "start": 21.0,
+      "end": 21.2875
+    },
+    {
+      "text": "damaged",
+      "start": 21.3125,
+      "end": 21.8125
+    },
+    {
+      "text": "That",
+      "start": 22.675,
+      "end": 22.9
+    },
+    {
+      "text": "is",
+      "start": 22.925,
+      "end": 23.025
+    },
+    {
+      "text": "a",
+      "start": 23.05,
+      "end": 23.1125
+    },
+    {
+      "text": "wrong",
+      "start": 23.1375,
+      "end": 23.4
+    },
+    {
+      "text": "label",
+      "start": 23.425,
+      "end": 23.7875
+    },
+    {
+      "text": "just",
+      "start": 24.0,
+      "end": 24.2375
+    },
+    {
+      "text": "like",
+      "start": 24.25,
+      "end": 24.4
+    },
+    {
+      "text": "the",
+      "start": 24.425,
+      "end": 24.5375
+    },
+    {
+      "text": "bottle",
+      "start": 24.55,
+      "end": 24.8625
+    },
+    {
+      "text": "we",
+      "start": 24.8875,
+      "end": 25.0
+    },
+    {
+      "text": "named",
+      "start": 25.0125,
+      "end": 25.275
+    },
+    {
+      "text": "as",
+      "start": 25.3,
+      "end": 25.4125
+    },
+    {
+      "text": "a",
+      "start": 25.4375,
+      "end": 25.5
+    },
+    {
+      "text": "can",
+      "start": 25.5125,
+      "end": 25.925
+    },
+    {
+      "text": "The",
+      "start": 26.8125,
+      "end": 26.95
+    },
+    {
+      "text": "shade",
+      "start": 26.9625,
+      "end": 27.25
+    },
+    {
+      "text": "group",
+      "start": 27.275,
+      "end": 27.525
+    },
+    {
+      "text": "was",
+      "start": 27.55,
+      "end": 27.725
+    },
+    {
+      "text": "missing",
+      "start": 27.7375,
+      "end": 28.0625
+    },
+    {
+      "text": "from",
+      "start": 28.0875,
+      "end": 28.275
+    },
+    {
+      "text": "our",
+      "start": 28.3,
+      "end": 28.425
+    },
+    {
+      "text": "teaching",
+      "start": 28.45,
+      "end": 28.8375
+    },
+    {
+      "text": "data",
+      "start": 28.85,
+      "end": 29.25
+    },
+    {
+      "text": "So",
+      "start": 30.125,
+      "end": 30.3625
+    },
+    {
+      "text": "the",
+      "start": 30.375,
+      "end": 30.475
+    },
+    {
+      "text": "examples",
+      "start": 30.5,
+      "end": 31.175
+    },
+    {
+      "text": "were",
+      "start": 31.2,
+      "end": 31.3875
+    },
+    {
+      "text": "uneven",
+      "start": 31.4125,
+      "end": 31.9375
+    },
+    {
+      "text": "That",
+      "start": 32.8125,
+      "end": 33.05
+    },
+    {
+      "text": "can",
+      "start": 33.075,
+      "end": 33.225
+    },
+    {
+      "text": "make",
+      "start": 33.25,
+      "end": 33.4125
+    },
+    {
+      "text": "the",
+      "start": 33.4375,
+      "end": 33.5375
+    },
+    {
+      "text": "model",
+      "start": 33.55,
+      "end": 33.9375
+    },
+    {
+      "text": "less",
+      "start": 33.9625,
+      "end": 34.1875
+    },
+    {
+      "text": "useful",
+      "start": 34.2125,
+      "end": 34.6
+    },
+    {
+      "text": "for",
+      "start": 34.625,
+      "end": 34.7625
+    },
+    {
+      "text": "that",
+      "start": 34.775,
+      "end": 34.975
+    },
+    {
+      "text": "part",
+      "start": 34.9875,
+      "end": 35.225
+    },
+    {
+      "text": "of",
+      "start": 35.2375,
+      "end": 35.3125
+    },
+    {
+      "text": "the",
+      "start": 35.3375,
+      "end": 35.4375
+    },
+    {
+      "text": "garden",
+      "start": 35.4625,
+      "end": 35.925
+    },
+    {
+      "text": "I",
+      "start": 36.8125,
+      "end": 36.9625
+    },
+    {
+      "text": "will",
+      "start": 36.975,
+      "end": 37.125
+    },
+    {
+      "text": "check",
+      "start": 37.15,
+      "end": 37.4
+    },
+    {
+      "text": "missing",
+      "start": 37.425,
+      "end": 37.7375
+    },
+    {
+      "text": "values",
+      "start": 37.7625,
+      "end": 38.1875
+    },
+    {
+      "text": "duplicates",
+      "start": 38.375,
+      "end": 38.95
+    },
+    {
+      "text": "wrong",
+      "start": 39.15,
+      "end": 39.3625
+    },
+    {
+      "text": "labels",
+      "start": 39.3875,
+      "end": 39.7625
+    },
+    {
+      "text": "and",
+      "start": 39.775,
+      "end": 39.875
+    },
+    {
+      "text": "missing",
+      "start": 39.9,
+      "end": 40.1625
+    },
+    {
+      "text": "groups",
+      "start": 40.175,
+      "end": 40.5875
+    },
+    {
+      "text": "Before",
+      "start": 41.475,
+      "end": 41.825
+    },
+    {
+      "text": "I",
+      "start": 41.85,
+      "end": 41.9
+    },
+    {
+      "text": "trust",
+      "start": 41.9125,
+      "end": 42.225
+    },
+    {
+      "text": "a",
+      "start": 42.25,
+      "end": 42.2875
+    },
+    {
+      "text": "result",
+      "start": 42.3125,
+      "end": 42.7375
+    },
+    {
+      "text": "I",
+      "start": 42.9625,
+      "end": 43.0125
+    },
+    {
+      "text": "will",
+      "start": 43.025,
+      "end": 43.175
+    },
+    {
+      "text": "ask",
+      "start": 43.2,
+      "end": 43.45
+    },
+    {
+      "text": "what",
+      "start": 43.475,
+      "end": 43.6125
+    },
+    {
+      "text": "examples",
+      "start": 43.625,
+      "end": 44.15
+    },
+    {
+      "text": "the",
+      "start": 44.175,
+      "end": 44.275
+    },
+    {
+      "text": "model",
+      "start": 44.2875,
+      "end": 44.5875
+    },
+    {
+      "text": "saw",
+      "start": 44.6125,
+      "end": 44.9
+    },
+    {
+      "text": "and",
+      "start": 45.15,
+      "end": 45.2625
+    },
+    {
+      "text": "whose",
+      "start": 45.2875,
+      "end": 45.4625
+    },
+    {
+      "text": "examples",
+      "start": 45.4875,
+      "end": 46.0375
+    },
+    {
+      "text": "it",
+      "start": 46.0625,
+      "end": 46.15
+    },
+    {
+      "text": "did",
+      "start": 46.175,
+      "end": 46.325
+    },
+    {
+      "text": "not",
+      "start": 46.35,
+      "end": 46.525
+    },
+    {
+      "text": "see",
+      "start": 46.55,
+      "end": 46.925
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "3.1",
+  "chapter": 3,
+  "lesson": 1,
+  "title": {
+    "en": "Learning from examples",
+    "ur": "مثالوں سے سیکھنا"
+  },
+  "scenario": {
+    "en": "Sports-store sorting desk",
+    "ur": "کھیلوں کے سامان کی میز"
+  },
+  "kind": "perceptron",
+  "sections": [
+    {
+      "id": "3.1.1",
+      "title": "3.1.1.title",
+      "narration": "3.1.1.n",
+      "view": "perceptron",
+      "stage": "example"
+    },
+    {
+      "id": "3.1.2",
+      "title": "3.1.2.title",
+      "narration": "3.1.2.n",
+      "view": "perceptron",
+      "stage": "example"
+    },
+    {
+      "id": "3.1.3",
+      "title": "3.1.3.title",
+      "narration": "3.1.3.n",
+      "view": "perceptron",
+      "stage": "simple"
+    },
+    {
+      "id": "3.1.4",
+      "title": "3.1.4.title",
+      "narration": "3.1.4.n",
+      "view": "perceptron",
+      "stage": "technical"
+    },
+    {
+      "id": "3.1.5",
+      "title": "3.1.5.title",
+      "narration": "3.1.5.n",
+      "view": "perceptron",
+      "stage": "technical"
+    },
+    {
+      "id": "3.1.6",
+      "title": "3.1.6.title",
+      "narration": "3.1.6.n",
+      "view": "perceptron",
+      "stage": "technical"
+    },
+    {
+      "id": "3.1.7",
+      "title": "3.1.7.title",
+      "narration": "3.1.7.n",
+      "view": "perceptron",
+      "stage": "technical"
+    },
+    {
+      "id": "3.1.8",
+      "title": "3.1.8.title",
+      "narration": "3.1.8.n",
+      "view": "perceptron",
+      "stage": "activity"
+    }
+  ],
+  "internet": "none",
+  "activity_provider": "pending_shared_approval",
+  "audio_status": {
+    "en": "generated offline, packaged with measured durations; listening review pending",
+    "ur": "approved source preserved; recording pending"
+  }
+}

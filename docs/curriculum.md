@@ -2,11 +2,11 @@
 
 Status: chapter names are confirmed. The split into 27 lessons is agreed in planning, and Lesson 3.3 was added to cover unsupervised learning. The accepted proposal gives no lesson count, so the split is ours to change; telling the supervisor is optional (decision D20).
 
-**This file lists lessons only. No lesson content is written yet.** Content for each lesson is decided one lesson at a time, starting with Lesson 1.1, and lives in that lesson's `SPEC.md`. The chapter-by-chapter plan is in `chapter-plan.md`.
+Lesson content is authored sequentially. Lesson 1.1 has an implemented scene, and Lesson 1.2 scene work is under review in PR #16. Content for each lesson is decided one lesson at a time, starting with Lesson 1.1, and lives in that lesson's `SPEC.md`. The chapter-by-chapter plan is in `chapter-plan.md`.
 
 | Ch | Chapter | Lessons |
 |---|---|---|
-| 1 | What is AI? | 1.1 What is AI? (opens with AI around us); 1.2 AI versus ordinary software |
+| 1 | What is AI? | 1.1 What is AI? (opens with AI around us); 1.2 AI versus ordinary software; 1.3 AI in everyday life (owner-approved 16 December 2026) |
 | 2 | Data: the fuel of AI | 2.1 Types of data; 2.2 Labels and datasets; 2.3 Data quality and bias |
 | 3 | How machines learn | 3.1 Learning from examples; 3.2 Training versus testing data; 3.3 Learning without labels |
 | 4 | Training and evaluating models | 4.1 Measuring accuracy; 4.2 Reading errors; 4.3 Overfitting and underfitting |
@@ -17,7 +17,7 @@ Status: chapter names are confirmed. The split into 27 lessons is agreed in plan
 | 9 | Generative AI and prompt engineering | 9.1 How generative AI works; 9.2 Prompt engineering; 9.3 Text and image generation |
 | 10 | Responsible AI | 10.1 Bias and fairness; 10.2 Privacy and safety; 10.3 Misinformation and fake media |
 
-Total: 10 chapters, 27 lessons. Chapter 7 has the most lessons because it is where the dataset-to-model chain runs end to end.
+Total: 10 chapters, 28 lessons, following the owner-authorized addition of Lesson 1.3. Chapter 7 has the most lessons because it is where the dataset-to-model chain runs end to end.
 
 ## Final Project Workspace
 
@@ -56,3 +56,9 @@ The full design of the experience is in `interaction-design.md`.
 ## Assessment
 
 There are three assessment levels: **topic** (a few questions inside a lesson), **lesson** (at the end of each lesson) and **chapter** (at the end of each chapter). The proposal fixes the chapter quiz and the 70% pass mark. How the three levels combine, what gates progress, the retry limit and the Medium/High/Final difficulty tags are decision D7. Decided by Majid on 2026-11-21: lesson quizzes are practice and tracked, only the chapter quiz gates the next chapter at 70%, retries are unlimited and the questions are reshuffled. The Medium/High/Final tags stay open.
+
+## Continuity for authored lessons
+
+Lesson 1.1 introduces learning from examples through a familiar classroom story and computed recognition. Lesson 1.2 refers back to that idea, then uses a different traffic-junction scenario to contrast explicit rules and learned patterns. Its final explanation prepares the question for Chapter 2: what data and labels does a model need? New lessons should state prerequisites, a concrete outcome and a bridge to the next available lesson. Upcoming content remains visibly unavailable until implemented.
+
+Scene experiments are learning controls. Independent activities, lesson practice and chapter assessment remain distinct interfaces with explicit handoffs. Mixed assessments should progress from Easy through Medium to Hard and use rubrics appropriate to each task. Chapter retry and unlock policy is recorded in the current product rule update; older unlimited-retry wording above requires reconciliation during chapter-assessment integration.

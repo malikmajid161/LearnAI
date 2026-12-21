@@ -1,0 +1,19 @@
+.network-graph {
+  margin: 16px 0;
+  padding: clamp(10px, 2vw, 18px);
+  color: var(--learn-ink, #17334b);
+  background: var(--learn-surface, white);
+  border: 1px solid var(--learn-rule, #c8d9e8);
+  border-radius: 12px;
+}
+.network-graph-layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.network-graph-layers b { display: block; }
+.network-graph canvas { display: block; width: 100%; height: auto; }
+.network-graph figcaption { font-size: .9rem; }
+.network-graph figcaption p { margin-block: 8px 0; }
+.algorithm-example { scroll-margin-block-start: 100px; }
