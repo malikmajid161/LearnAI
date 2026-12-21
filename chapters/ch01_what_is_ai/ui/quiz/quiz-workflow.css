@@ -1,0 +1,176 @@
+/* Keeps practical assessment tasks spacious and consistent with lesson practice. Owner: Majid. */
+.quiz-workflow[hidden],
+.qwf-question-stage[hidden] {
+  display: none;
+}
+.qwf-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin-block: 0 32px;
+}
+.qwf-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+.qwf-steps li > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: #e8dff3;
+}
+.qwf-steps [aria-current="step"] {
+  color: var(--ui-ink);
+  font-weight: 700;
+}
+.qwf-steps [aria-current="step"] > span {
+  color: #fff;
+  background: var(--ui-action);
+}
+.qwf-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+.qwf-cards > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+.qwf-cards svg {
+  width: 96px;
+  height: 64px;
+  direction: ltr;
+}
+.qwf-cards small {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.qwf-buckets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.qwf-bucket {
+  border: 1px dashed var(--ui-action);
+  border-radius: 16px;
+  padding: 24px;
+  background: #f2eef8;
+  min-width: 0;
+}
+.qwf-bucket h3 {
+  font-size: 16px;
+  margin-block: 0 16px;
+}
+.qwf-bucket > button {
+  width: 100%;
+}
+.qwf-bucket ul,
+.qwf-review ul,
+.qwf-review ol {
+  padding-inline-start: 24px;
+  line-height: 1.6;
+}
+.qwf-order {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  margin-block: 24px;
+}
+.qwf-order > li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--ui-background);
+}
+.qwf-order strong {
+  flex: 1 1 160px;
+  line-height: 1.6;
+}
+.qwf-order li > div {
+  display: flex;
+  gap: 8px;
+}
+.qwf-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #e8dff3;
+  border-radius: 16px;
+}
+.qwf-repair {
+  display: grid;
+  gap: 24px;
+  margin-block: 24px;
+}
+.qwf-repair svg {
+  width: 128px;
+  height: 96px;
+  justify-self: center;
+  direction: ltr;
+}
+.qwf-repair label {
+  display: grid;
+  gap: 8px;
+}
+.qwf-repair select {
+  min-height: 48px;
+  padding: 8px 16px;
+  color: var(--ui-ink);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  font: inherit;
+}
+.qwf-computed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: #eee8f5;
+  border-radius: 16px;
+}
+.qwf-caption {
+  font-size: 14px;
+  color: var(--ui-muted);
+}
+.qwf-review {
+  display: grid;
+  gap: 24px;
+}
+.qwf-review h2,
+.qwf-review h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+.qwf-review article {
+  border-block-start: 1px solid var(--ui-border);
+  padding-block: 24px;
+}
+@media (max-width: 600px) {
+  .qwf-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qwf-buckets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

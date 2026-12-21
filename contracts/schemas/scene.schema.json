@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/scene.schema.json",
+  "title": "LearnAI Scene",
+  "description": "Version 1 contract for scene.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "id": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+    },
+    "chapter": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+    },
+    "lesson": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    },
+    "introduces": {
+      "type": "array",
+      "items": {
+        "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "builds_on": {
+      "type": "array",
+      "items": {
+        "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/beatId"
+          },
+          "type": {
+            "enum": [
+              "example",
+              "simple",
+              "technical",
+              "activity"
+            ]
+          },
+          "narration": {
+            "type": "object",
+            "properties": {
+              "string": {
+                "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+              },
+              "audio": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/audioFile"
+                  },
+                  "ur": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/audioFile"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "string"
+            ],
+            "additionalProperties": false
+          },
+          "animation": {
+            "type": "object",
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "target": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        },
+                        "args": {
+                          "type": "object"
+                        },
+                        "do": {
+                          "const": "move"
+                        },
+                        "name": {
+                          "enum": [
+                            "idle",
+                            "listen",
+                            "walk",
+                            "reach",
+                            "pick_up",
+                            "carry",
+                            "place",
+                            "react"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "do",
+                        "target",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "target": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        },
+                        "args": {
+                          "type": "object"
+                        },
+                        "do": {
+                          "const": "act"
+                        },
+                        "name": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "do",
+                        "target",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "minItems": 0
+              },
+              "start": {
+                "type": "object",
+                "properties": {
+                  "background": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "characters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        },
+                        "rig": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        },
+                        "at": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "rig",
+                        "at"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 0
+                  },
+                  "objects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        },
+                        "asset": {
+                          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+                        },
+                        "at": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "asset",
+                        "at"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 0
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "actions"
+            ],
+            "additionalProperties": false
+          },
+          "advance": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "const": "timer"
+                  },
+                  "ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "on",
+                  "ms"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "const": "studentAction"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "widget": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+              },
+              "initialState": {
+                "type": "object"
+              },
+              "config": {
+                "type": "object"
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/outcomeId"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "reactions": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/outcomeId"
+            },
+            "additionalProperties": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "narration",
+          "animation",
+          "advance"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "reactions": [
+            "widget"
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "advance": {
+                  "properties": {
+                    "on": {
+                      "const": "studentAction"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "widget"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "chapter",
+    "lesson",
+    "introduces",
+    "builds_on",
+    "beats"
+  ],
+  "additionalProperties": false
+}

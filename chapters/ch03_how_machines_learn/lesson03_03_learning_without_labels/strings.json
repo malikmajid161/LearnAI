@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "3.3.1.n": {
+      "en": "Robo, our library got a pile of books and nobody wrote the subjects on them. I cannot tell you which is Science and which is History. Can you still arrange them?",
+      "ur": "روبو، ہماری لائبریری میں کتابوں کا ڈھیر آیا ہے اور کسی نے ان پر مضمون نہیں لکھا۔ میں تمہیں نہیں بتا سکتی کون سی سائنس ہے اور کون سی تاریخ۔ کیا تم پھر بھی انہیں ترتیب دے سکتے ہو؟"
+    },
+    "3.3.1.title": {
+      "en": "Books without subject names",
+      "ur": "موضوع کے نام کے بغیر کتابیں"
+    },
+    "3.3.2.n": {
+      "en": "I can put similar ones together. I know two things about each book: how many pages it has, and how much of it is pictures. Thin books full of pictures will end up near each other.",
+      "ur": "میں ملتی جلتی کتابیں اکٹھی کر سکتا ہوں۔ مجھے ہر کتاب کی دو باتیں پتا ہیں: اس میں کتنے صفحے ہیں، اور کتنی تصویریں۔ تصویروں سے بھری پتلی کتابیں ایک دوسرے کے پاس آ جائیں گی۔"
+    },
+    "3.3.2.title": {
+      "en": "Read the book map",
+      "ur": "کتابوں کا نقشہ پڑھیں"
+    },
+    "3.3.3.n": {
+      "en": "Like sorting clothes at home without anyone naming the piles. This is called unsupervised learning, and making the groups is called clustering. But Group One does not mean Science. It is only group one.",
+      "ur": "جیسے گھر میں کپڑے الگ کرنا، بغیر کسی کے بتائے کہ ڈھیروں کے نام کیا ہیں۔ اسے ان سپروائزڈ لرننگ کہتے ہیں، اور گروہ بنانے کو کلسٹرنگ۔ لیکن گروہ ایک کا مطلب سائنس نہیں۔ وہ بس گروہ ایک ہے۔"
+    },
+    "3.3.3.title": {
+      "en": "No known answer labels",
+      "ur": "معلوم جواب کے نام نہیں"
+    },
+    "3.3.4.n": {
+      "en": "Watch how I do it. You tell me how many groups, say three. That number is called k. I pick a centre for each group, send every book to its nearest centre, then move each centre to the middle of its books. This is k-means.",
+      "ur": "دیکھو میں کیسے کرتا ہوں۔ تم بتاؤ کتنے گروہ، چلو تین۔ اس نمبر کو کے کہتے ہیں۔ میں ہر گروہ کا ایک مرکز چنتا ہوں، ہر کتاب کو سب سے قریبی مرکز کے پاس بھیجتا ہوں، پھر ہر مرکز کو اس کی کتابوں کے بیچ لے آتا ہوں۔ یہ ہے کے مینز۔"
+    },
+    "3.3.4.title": {
+      "en": "Begin with centres",
+      "ur": "مرکز سے شروع کریں"
+    },
+    "3.3.5.n": {
+      "en": "And when the centre moves, a book might now be closer to a different shelf, so it changes shelves. Each round like that is called an iteration. After a few rounds, the books stop moving.",
+      "ur": "اور جب مرکز ہلتا ہے تو ہو سکتا ہے کوئی کتاب اب دوسرے شیلف کے زیادہ قریب ہو، تو وہ شیلف بدل لیتی ہے۔ ایسے ہر چکر کو اٹریشن کہتے ہیں۔ کچھ چکروں کے بعد کتابیں ہلنا بند کر دیتی ہیں۔"
+    },
+    "3.3.5.title": {
+      "en": "Assign, average, repeat",
+      "ur": "ملائیں، اوسط لیں، دہرائیں"
+    },
+    "3.3.6.n": {
+      "en": "Choosing k is your job. Ask for two groups and very different books get squeezed together. Ask for ten and books that belong together get split up. Pick the number that helps the librarian.",
+      "ur": "کے چننا تمہارا کام ہے۔ دو گروہ مانگو تو بہت مختلف کتابیں ایک ساتھ ٹھنس جائیں گی۔ دس مانگو تو ساتھ والی کتابیں بکھر جائیں گی۔ وہ نمبر چنو جس سے لائبریرین کا کام آسان ہو۔"
+    },
+    "3.3.6.title": {
+      "en": "Try another group count",
+      "ur": "گروپوں کی تعداد بدلیں"
+    },
+    "3.3.7.n": {
+      "en": "Then I cannot give you marks out of a hundred, because there is no answer key. I have to open a shelf, look at the books and ask: do these really belong together?",
+      "ur": "پھر تو میں تمہیں سو میں سے نمبر نہیں دے سکتی، کیونکہ جواب ہی نہیں ہیں۔ مجھے شیلف کھول کر کتابیں دیکھنی ہوں گی اور پوچھنا ہو گا: کیا یہ واقعی ایک ساتھ کی ہیں؟"
+    },
+    "3.3.7.title": {
+      "en": "Do not invent subject accuracy",
+      "ur": "موضوع کی فرضی درستگی نہ بتائیں"
+    },
+    "3.3.8.n": {
+      "en": "Exactly. So remember the difference. With answers, I learn to name things: that is supervised. Without answers, I learn to group things: that is unsupervised. In Chapter Four, we will measure how good a model really is.",
+      "ur": "بالکل۔ تو فرق یاد رکھو۔ جواب ہوں تو میں چیزوں کے نام بتانا سیکھتا ہوں: یہ سپروائزڈ ہے۔ جواب نہ ہوں تو میں چیزوں کے گروہ بنانا سیکھتا ہوں: یہ ان سپروائزڈ ہے۔ چوتھے باب میں ہم ناپیں گے کہ ماڈل واقعی کتنا اچھا ہے۔"
+    },
+    "3.3.8.title": {
+      "en": "Choose the learning method",
+      "ur": "سیکھنے کا طریقہ چنیں"
+    },
+    "3.3.quiz.1": {
+      "en": "The library records have page counts and picture shares but no subject names. What can grouping do?",
+      "ur": "کتابوں میں صفحات اور تصویروں کا حصہ ہے مگر مضمون کے نام نہیں۔ گروپ کیا کر سکتے ہیں؟"
+    },
+    "3.3.quiz.1.why": {
+      "en": "Clustering compares the measurements that are present. It can find groups of similar books, but a person must inspect what those groups mean; no subject labels were supplied.",
+      "ur": "گروپ بنانا موجود پیمائش کا موازنہ ہے۔ ملتی کتابیں اکٹھی ہو سکتی ہیں مگر مطلب انسان دیکھے گا؛ مضمون کے نام دیے ہی نہیں گئے۔"
+    },
+    "3.3.quiz.1.0": {
+      "en": "Put similar measurements together",
+      "ur": "ملتی پیمائش ساتھ رکھنا"
+    },
+    "3.3.quiz.1.1": {
+      "en": "Prove every book topic automatically",
+      "ur": "ہر کتاب کا مضمون خود ثابت کرنا"
+    },
+    "3.3.quiz.1.2": {
+      "en": "Find the correct subject label from an absent answer column",
+      "ur": "غائب جواب کے خانے سے درست مضمون نکالنا"
+    },
+    "3.3.quiz.2": {
+      "en": "A book is assigned to a centre. What happens next in this grouping method?",
+      "ur": "کتاب ایک مرکز کو مل گئی۔ اس طریقے میں آگے کیا ہوتا ہے؟"
+    },
+    "3.3.quiz.2.why": {
+      "en": "Assignment chooses a nearby centre; the update then averages its assigned measurements. Repeating these two steps changes the groups using the data rather than an answer key.",
+      "ur": "پہلے قریب مرکز چنتے ہیں پھر اس کی پیمائشوں کی اوسط لیتے ہیں۔ دونوں مرحلے دہرانے سے گروپ معلومات سے بدلتے ہیں، جوابوں کی فہرست سے نہیں۔"
+    },
+    "3.3.quiz.2.0": {
+      "en": "Move each centre to the average of its assigned books",
+      "ur": "مرکز کو اس کی کتابوں کی اوسط پر لانا"
+    },
+    "3.3.quiz.2.1": {
+      "en": "Give every book the same subject name",
+      "ur": "ہر کتاب کو ایک مضمون کہنا"
+    },
+    "3.3.quiz.2.2": {
+      "en": "Read the hidden final-test answer",
+      "ur": "چھپا آخری جواب پڑھنا"
+    },
+    "3.3.quiz.3": {
+      "en": "Changing the number of groups changes the picture. Which conclusion is reasonable?",
+      "ur": "گروپوں کی تعداد بدلنے سے تصویر بدلتی ہے۔ کون سی بات مناسب ہے؟"
+    },
+    "3.3.quiz.3.why": {
+      "en": "The method divides the available measurements using the chosen number of centres. More centres can split one useful group into several pieces; inspect the purpose before choosing a setting.",
+      "ur": "طریقہ چنے مراکز کے مطابق پیمائش بانٹتا ہے۔ زیادہ مراکز ایک مفید گروپ کو ٹکڑوں میں بانٹ سکتے ہیں؛ ترتیب چننے سے پہلے مقصد دیکھیں۔"
+    },
+    "3.3.quiz.3.0": {
+      "en": "Grouping depends on settings and measured features",
+      "ur": "گروپ ترتیب اور ناپی ہوئی خصوصیات پر منحصر ہیں"
+    },
+    "3.3.quiz.3.1": {
+      "en": "The newest picture proves the real subjects",
+      "ur": "نئی تصویر اصل مضامین ثابت کرتی ہے"
+    },
+    "3.3.quiz.3.2": {
+      "en": "More groups always means better understanding",
+      "ur": "زیادہ گروپ ہمیشہ بہتر سمجھ ہیں"
+    }
+  }
+}

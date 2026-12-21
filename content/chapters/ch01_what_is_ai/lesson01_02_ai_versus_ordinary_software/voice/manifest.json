@@ -1,0 +1,365 @@
+{
+  "engine": "Installed Windows English voice",
+  "clips": [
+    {
+      "id": "1.2.1",
+      "speaker": "teacher",
+      "scene": 1,
+      "text": "Imagine this junction outside a busy school. Cars arrive from two roads. Each road needs a chance to move, and only one direction can have a green light at a time.",
+      "path": "audio/en/1.2.1.wav",
+      "duration_ms": 11543,
+      "audio_sha256": "d66fd76cac053a80197e58b00b0928f6b1cc842c1e201a0b569adeeaf0c85326",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.2",
+      "speaker": "teacher",
+      "scene": 1,
+      "text": "On the left, the signal follows a fixed timer. On the right, a camera model estimates traffic demand. Both are computer programs. We will inspect how each reaches its decision.",
+      "path": "audio/en/1.2.2.wav",
+      "duration_ms": 13737,
+      "audio_sha256": "7b9b6371d4f91a8ec0f1c434275e6024a29f4675895505c1ff03413fb47ae7cb",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.3",
+      "speaker": "teacher",
+      "scene": 1,
+      "text": "Watch the moving cars and the waiting queues. The numbers come from this live classroom simulation. We are explaining two decision methods, not claiming that one small model can operate a real junction.",
+      "path": "audio/en/1.2.3.wav",
+      "duration_ms": 13522,
+      "audio_sha256": "a89154d24ec1e6adfa3279daf9674da1546ca8320e64b4642b931336bad24150",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.4",
+      "speaker": "teacher",
+      "scene": 2,
+      "text": "The ordinary controller follows an instruction written by a programmer. Give the east road twelve seconds of green, then give the north road twelve seconds. Repeat this schedule.",
+      "path": "audio/en/1.2.4.wav",
+      "duration_ms": 12107,
+      "audio_sha256": "4281d7584d5bca30982fd4166f729f42d09846814f5a1f7dd8893c449db68c9a",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.5",
+      "speaker": "teacher",
+      "scene": 2,
+      "text": "This program does not need to recognise a car or learn from photographs. The current time and the written schedule are enough to calculate which signal should be green.",
+      "path": "audio/en/1.2.5.wav",
+      "duration_ms": 10168,
+      "audio_sha256": "01568da7ebe620b0bfcbaeadd17490c230ab6fd932f00418d58aaee869917e7e",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.6",
+      "speaker": "teacher",
+      "scene": 2,
+      "text": "Ordinary software can be useful and reliable. Calculators, timers and ticket price calculations often use directly specified rules. Fast processing and automatic operation do not by themselves show that a program has learned.",
+      "path": "audio/en/1.2.6.wav",
+      "duration_ms": 16146,
+      "audio_sha256": "3e0c9383e4ce8b1536e8a4215ced58fdce6e789f8e36e57fd752bbdf4959041c",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.7",
+      "speaker": "teacher",
+      "scene": 3,
+      "text": "Now more cars arrive from the east road. The left controller continues its original schedule. It does not change the schedule just because a queue has grown.",
+      "path": "audio/en/1.2.7.wav",
+      "duration_ms": 10548,
+      "audio_sha256": "56cd5c1666152e4c61ab2734a37958ca2dc75d8364cb6dd50cda5555cb8176d5",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.8",
+      "speaker": "teacher",
+      "scene": 3,
+      "text": "The simulated cars stop before a red light and move when the signal turns green. Compare the waiting count with the number that has crossed. These are different measurements.",
+      "path": "audio/en/1.2.8.wav",
+      "duration_ms": 11012,
+      "audio_sha256": "5e27fa631ed58d2639290d2f57698d2afe5d44beb5345ccebc55bee7405ea483",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.9",
+      "speaker": "teacher",
+      "scene": 3,
+      "text": "A programmer could add a rule using a road sensor. That would still be an explicit rule if the developer wrote its decision conditions directly. A complicated rule is not automatically a learned model.",
+      "path": "audio/en/1.2.9.wav",
+      "duration_ms": 12817,
+      "audio_sha256": "fc0cee4f9526e7ea16f718c7454e5e5a76f19229460bcf8bb34a4852d613c58d",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.10",
+      "speaker": "teacher",
+      "scene": 4,
+      "text": "Artificial intelligence includes systems for tasks such as recognising pictures, understanding speech, making predictions and generating content. Many modern AI systems learn patterns from data.",
+      "path": "audio/en/1.2.10.wav",
+      "duration_ms": 13112,
+      "audio_sha256": "bb765c8eeb01c04c7dfe058aa330b3d0bba6b41703126cc9de8b8b0108d47804",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.11",
+      "speaker": "teacher",
+      "scene": 4,
+      "text": "For our junction, the selected task is small. Look at a simplified camera thumbnail and estimate whether the visible road is quiet or busy. This estimate is separate from controlling the signal.",
+      "path": "audio/en/1.2.11.wav",
+      "duration_ms": 13077,
+      "audio_sha256": "49277492da17e82b361217ac45b35e44447251c35f5d0a47caace8739d330f57",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.12",
+      "speaker": "teacher",
+      "scene": 4,
+      "text": "AI is software too. A developer writes the learning program and chooses the task. The important question is how the model gets its decision pattern, and what evidence supports its answer.",
+      "path": "audio/en/1.2.12.wav",
+      "duration_ms": 12597,
+      "audio_sha256": "7a4f02610c3680e4736dd907127d343729ff1c82e5b97ae1945e0f127cbb9455",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.13",
+      "speaker": "teacher",
+      "scene": 5,
+      "text": "Here are simplified road images. Some are labelled quiet and others busy. Labels tell the training program what each example is intended to represent.",
+      "path": "audio/en/1.2.13.wav",
+      "duration_ms": 10767,
+      "audio_sha256": "336166a3564bc87c7b6095d158d94f922e2806fae42c8bd090fb268e0a34fd96",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.14",
+      "speaker": "teacher",
+      "scene": 5,
+      "text": "Our small model measures the amount of vehicle colour in each thumbnail. Training calculates an average measurement for each labelled group. These averages come from the examples, rather than a hand typed decision threshold.",
+      "path": "audio/en/1.2.14.wav",
+      "duration_ms": 14207,
+      "audio_sha256": "00c2eb087eddaeb654256dbcbb5eb718ba6dd496dd6668d07ba97a680d153983",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.15",
+      "speaker": "teacher",
+      "scene": 5,
+      "text": "This is a deliberately limited image classifier. Real traffic vision requires much broader data, camera conditions and evaluation. The small model makes its reasoning visible so you can inspect what learning means.",
+      "path": "audio/en/1.2.15.wav",
+      "duration_ms": 14412,
+      "audio_sha256": "23b146e43f54d2c38b65a2a81a15efeea9e28f6bd26867cbee2705a62517d9da",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.16",
+      "speaker": "teacher",
+      "scene": 6,
+      "text": "During training, the program reads the examples and calculates its class averages. During prediction, it measures a new camera thumbnail and checks which learned average is nearer.",
+      "path": "audio/en/1.2.16.wav",
+      "duration_ms": 11732,
+      "audio_sha256": "d0909ccf15fa28bc17313a071a9543b6344dcb12427d19042fdcd258cf2d8445",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.17",
+      "speaker": "teacher",
+      "scene": 6,
+      "text": "The highlighted label and measurement on the right are calculated from the current simulation. The model has not been given the correct label of that new image. It has to use its learned reference points.",
+      "path": "audio/en/1.2.17.wav",
+      "duration_ms": 12432,
+      "audio_sha256": "f5fa177cb03e0697ed5cdcd4988214c9c7ed0ecba5c2e0949682cee9a5f1800f",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.18",
+      "speaker": "teacher",
+      "scene": 6,
+      "text": "Training and prediction are different steps. A model can make predictions many times after training. Changing the data should trigger a new training calculation before using the updated model.",
+      "path": "audio/en/1.2.18.wav",
+      "duration_ms": 12432,
+      "audio_sha256": "571716d743071517606adf5234953be96ec74ef85a524f8e5c59a5965e68b369",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.19",
+      "speaker": "teacher",
+      "scene": 7,
+      "text": "The right controller can now use its demand estimate. A busy road receives a longer green period in this classroom controller, while a quiet road receives the shorter period.",
+      "path": "audio/en/1.2.19.wav",
+      "duration_ms": 11198,
+      "audio_sha256": "35feb310513beaf781c76cf67fd67e6357c4e811bf48bb81b8bfa89e109ad69d",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.20",
+      "speaker": "teacher",
+      "scene": 7,
+      "text": "The model estimates demand. Explicit controller code still decides how that estimate changes the schedule. An AI application often combines learned predictions with ordinary software.",
+      "path": "audio/en/1.2.20.wav",
+      "duration_ms": 12627,
+      "audio_sha256": "782e67fea4a0c7acd9f579076ddaf34ce087505b1a3f468dcf0c1843fb8f4d9e",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.21",
+      "speaker": "teacher",
+      "scene": 7,
+      "text": "Compare both roads and both controllers using the same arriving traffic. More time for one road can also mean more waiting for the other. We must inspect the whole result, rather than assume that an AI label guarantees improvement.",
+      "path": "audio/en/1.2.21.wav",
+      "duration_ms": 14952,
+      "audio_sha256": "fd6fbbeecd5b83105ab1a8d5ebc5734b8941cb83cb7cae28dab270e6a6e924d5",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.22",
+      "speaker": "teacher",
+      "scene": 8,
+      "text": "Now the quiet and busy training labels are deliberately swapped. The training calculation runs again using those incorrect labels. Watch the class averages and the resulting demand estimate change.",
+      "path": "audio/en/1.2.22.wav",
+      "duration_ms": 13107,
+      "audio_sha256": "c161dda912b7fe9bd8dd6665f7dee9009883fd0c6607ea966ba2b317c022c0ce",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.23",
+      "speaker": "teacher",
+      "scene": 8,
+      "text": "The fixed timer does not learn from this label change. Its schedule remains the same. The learned controller can react incorrectly because its model was trained on misleading evidence.",
+      "path": "audio/en/1.2.23.wav",
+      "duration_ms": 12087,
+      "audio_sha256": "8af7fb31111180d15c28fb44d3a28ab1afa8c0559456398459fac9e7f78ad16c",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.24",
+      "speaker": "teacher",
+      "scene": 8,
+      "text": "More examples are not automatically better. Labels, relevance and coverage matter. Correct the data and evaluate again. A wrong model prediction should be explained and investigated.",
+      "path": "audio/en/1.2.24.wav",
+      "duration_ms": 13302,
+      "audio_sha256": "6677bcfe33180e08a428c241d5efda45bc780ff2c53b434ce4a605b9b2c26550",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.25",
+      "speaker": "teacher",
+      "scene": 9,
+      "text": "Our classifier only measures a simplified picture feature. It cannot identify an ambulance, understand a pedestrian, detect a broken signal or determine whether a driver is behaving safely.",
+      "path": "audio/en/1.2.25.wav",
+      "duration_ms": 13152,
+      "audio_sha256": "7f15e6568eb8ea1eb3ea8f82990487669993bff2b79cdda3706d11de36a6acce",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.26",
+      "speaker": "teacher",
+      "scene": 9,
+      "text": "Real systems must handle shadows, rain, unusual vehicles and unfamiliar camera views. Performance on training examples does not prove performance on new conditions.",
+      "path": "audio/en/1.2.26.wav",
+      "duration_ms": 11597,
+      "audio_sha256": "7c9a38af932ef23438d62659c6f08330299e61ec6d0fcbeb8dcbdb5df69ed1d0",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.27",
+      "speaker": "teacher",
+      "scene": 9,
+      "text": "A traffic prediction is not permission to ignore safety rules. Real deployments require appropriate engineering and evaluation. In this lesson, the model and signal controller are transparent educational examples.",
+      "path": "audio/en/1.2.27.wav",
+      "duration_ms": 14722,
+      "audio_sha256": "f9ee7eb14694b7bca8576ce622596bf0fdbb03d63da14ec696ed15f568435eaa",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.28",
+      "speaker": "teacher",
+      "scene": 10,
+      "text": "Inspect the two result panels. Arrivals are cars entering the simulation. Cleared cars have crossed the road. Waiting cars are still queued before the junction.",
+      "path": "audio/en/1.2.28.wav",
+      "duration_ms": 11672,
+      "audio_sha256": "3f448bdf5e74d10f0b47598e0c0dea8c21440e4253f1435e188d1481b5c6190c",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.29",
+      "speaker": "teacher",
+      "scene": 10,
+      "text": "Both controllers receive the same arrival pattern. This makes the comparison easier to interpret. A different traffic pattern can produce a different result, so one successful run is not a general guarantee.",
+      "path": "audio/en/1.2.29.wav",
+      "duration_ms": 13857,
+      "audio_sha256": "c18d3b7e043737c8e7e73c2d6c43dbff175a4eef222ef2bdcc5bf3e77ae09fc9",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.30",
+      "speaker": "teacher",
+      "scene": 10,
+      "text": "When improving a model, keep the earlier measurements. Compare changed data or settings under the same conditions, then test additional conditions. Explain mistakes as well as successful predictions.",
+      "path": "audio/en/1.2.30.wav",
+      "duration_ms": 13867,
+      "audio_sha256": "22fe669a9df74837baef45f7e1b0d208801b9831c6157a4ca75607310db4beb7",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.31",
+      "speaker": "teacher",
+      "scene": 11,
+      "text": "A calculator takes numbers and follows a formula. A speech recogniser takes sound and uses learned patterns to predict words. A recommendation model uses evidence about preferences to estimate suggestions.",
+      "path": "audio/en/1.2.31.wav",
+      "duration_ms": 14032,
+      "audio_sha256": "01f0b159b7196e0f829dac19267dd47da5ed2078e076a74851b8f50adb2e125c",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.32",
+      "speaker": "teacher",
+      "scene": 11,
+      "text": "Generative AI produces new text, pictures or speech from learned patterns and an input request. Its output may look convincing while containing mistakes, so useful results still need checking.",
+      "path": "audio/en/1.2.32.wav",
+      "duration_ms": 12792,
+      "audio_sha256": "06bd24671fe0f3486ad9aa445f1f49e8a024bf288a95dcc3e0771fff82453dff",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.33",
+      "speaker": "teacher",
+      "scene": 11,
+      "text": "The screen design, a robot character and the speed of an answer do not identify the method. Ask what evidence the system uses, how its decision behaviour was formed and what its limits are.",
+      "path": "audio/en/1.2.33.wav",
+      "duration_ms": 12402,
+      "audio_sha256": "02d80cfd3985684141256a6bfd9b9460e74365dede048796726adc35fb898152",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.34",
+      "speaker": "teacher",
+      "scene": 12,
+      "text": "For the fixed signal, explain the input time, the programmed schedule and the selected green road. For the learned system, explain the camera image, training examples, model estimate and controller rule.",
+      "path": "audio/en/1.2.34.wav",
+      "duration_ms": 14032,
+      "audio_sha256": "ca7cffa5b105fd8f2c26aa6fcd1e78b29da4c108171f8c66020a421fe8b60b3b",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.35",
+      "speaker": "teacher",
+      "scene": 12,
+      "text": "Remember that AI is implemented in software. In this comparison, one decision follows a directly written schedule and another uses a pattern learned from examples. Both need suitable design and testing.",
+      "path": "audio/en/1.2.35.wav",
+      "duration_ms": 13832,
+      "audio_sha256": "964bcb01b7d600ec7af5d93ed4a76232dc995c381f640dd70df9238757187bb6",
+      "voice": "Microsoft David Desktop"
+    },
+    {
+      "id": "1.2.36",
+      "speaker": "teacher",
+      "scene": 12,
+      "text": "Next, inspect visual situations, assemble a training pipeline and choose appropriate responses to mistakes. Use what you observed to explain your choices. The assessment checks reasoning as well as the final answer.",
+      "path": "audio/en/1.2.36.wav",
+      "duration_ms": 15182,
+      "audio_sha256": "a6e5872a1472d0de3aa171b33bd562b79e690739abd9009b8254b98eea41abdb",
+      "voice": "Microsoft David Desktop"
+    }
+  ]
+}

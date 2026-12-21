@@ -1,0 +1,305 @@
+/* Shared framing; chapter scenes keep their own art and teaching content. */
+#root .workspace-content .story-player input { accent-color: var(--learn-action); }
+#root .workspace-content .story-player .story-scene-label { width: auto; max-width: 60%; padding: 4px 10px; border-radius: 8px; color: #24485b; background: #fffffff0; }
+#root .workspace-content .story-diagram-zoom { position: absolute; top: 3%; right: 2%; z-index: 5; width: 44px; height: 44px; padding: 10px; border-radius: 12px; }
+.story-diagram-zoom svg { display: block; width: 100%; height: 100%; }
+.story-expanded-diagram { width: min(1100px,92vw); max-height: 90dvh; padding: 24px; border: 1px solid var(--learn-rule); border-radius: 20px; color: var(--learn-ink); background: var(--learn-surface); }
+.story-expanded-diagram::backdrop { background: #10273ac4; }
+.story-expanded-diagram > header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.story-expanded-diagram h2 { margin: 0; font-size: 1.5rem; }
+.story-expanded-board { padding: 20px; border-radius: 16px; background: #fffdf8; color: #173e56; text-align: center; }
+.story-expanded-board svg { display: block; max-height: 65dvh; width: 100%; margin-inline: auto; }
+.story-expanded-board .uniform-model-board > svg { max-height: none; }
+#root .workspace-content .story-player button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: var(--learn-surface);
+  color: var(--learn-ink);
+  border: 1px solid var(--learn-rule);
+  box-shadow: none;
+}
+#root .workspace-content .story-player button:hover:not(:disabled) {
+  background: var(--learn-tint);
+  border-color: var(--learn-action);
+}
+#root .workspace-content .story-player .story-chapters button[aria-current],
+#root .workspace-content .story-player .story-play {
+  background: var(--learn-action);
+  border-color: var(--learn-action);
+  color: white;
+  font-weight: 700;
+}
+/* Hover must keep white text on the blue buttons; the light hover tint above made it vanish. */
+#root .workspace-content .story-player .story-chapters button[aria-current]:hover:not(:disabled),
+#root .workspace-content .story-player .story-play:hover:not(:disabled),
+#root .workspace-content .story-player .story-play:focus-visible {
+  background: var(--learn-hover);
+  border-color: var(--learn-hover);
+  color: #fff;
+}
+#root .workspace-content .lecture-heading {
+  margin: 0 0 24px;
+  padding: 0;
+}
+#root .workspace-content .lecture-heading > p:first-child {
+  color: var(--learn-action);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
+}
+#root .workspace-content .lecture-heading h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.2;
+  margin: 8px 0 10px;
+}
+#root .workspace-content .lecture-heading > p:last-child {
+  font-size: 0.98rem;
+  color: var(--learn-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+.lecture-footer {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px;
+}
+.lecture-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#root .workspace-content .lecture-footer-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--learn-rule);
+  border-radius: 12px;
+  background: var(--learn-surface);
+  color: var(--learn-action);
+  text-decoration: none;
+  font-weight: 650;
+}
+#root .workspace-content .lecture-footer-actions .lecture-footer-next {
+  background: var(--learn-action);
+  color: white;
+  border-color: var(--learn-action);
+}
+.lecture-footer-secondary {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.lecture-footer-secondary a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--learn-action);
+}
+.lecture-footer a:focus-visible {
+  outline: 3px solid var(--learn-action);
+  outline-offset: 3px;
+}
+#root .workspace-content .story-player .story-chapters button {
+  border-radius: 14px;
+  padding: 10px 14px;
+  min-height: 44px;
+  text-align: start;
+  white-space: normal;
+}
+#root .workspace-content .story-chapters {
+  gap: 8px;
+  margin: 0;
+}
+#root .workspace-content .story-chapters {
+  min-height: 112px;
+  max-height: 112px;
+  overflow-y: auto;
+  align-content: start;
+  scrollbar-gutter: stable;
+}
+#root .workspace-content .lesson-opening > p:last-child {
+  color: var(--learn-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+#root
+  .workspace-content
+  #workspace-main
+  :is(.gl-shell, .app-shell)
+  > .course-header {
+  display: none;
+}
+#root
+  .workspace-content
+  :is(
+    .lesson-opening,
+    .everyday-heading,
+    .ai-intro-heading,
+    .gl-title,
+    .c2-route-heading
+  ) {
+  margin: 0 0 24px;
+  padding: 0;
+}
+#root
+  .workspace-content
+  :is(
+    .lesson-opening,
+    .everyday-heading,
+    .ai-intro-heading,
+    .gl-title,
+    .c2-route-heading
+  )
+  h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.2;
+  margin: 8px 0 10px;
+}
+.uniform-model-board {
+  width: 100%;
+  min-width: 0;
+}
+.uniform-model-board > svg {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+}
+.uniform-workflow {
+  display: grid;
+  gap: 12px;
+  text-align: start;
+}
+.uniform-workflow > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background: #eaf3fc;
+  border-radius: 12px;
+  color: #193e58;
+}
+.uniform-workflow b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1263b7;
+  color: white;
+}
+.uniform-equation {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  color: #1263b7;
+  direction: ltr;
+}
+.uniform-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.uniform-comparison p {
+  margin: 0;
+  padding: 12px;
+  background: #eaf3fc;
+  border-radius: 12px;
+  color: #193e58;
+}
+.uniform-comparison strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.5rem;
+}
+#root
+  .workspace-content
+  :is(.lesson-learning-workspace, .gl-learning-layout, .c2-learning-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+#root
+  .workspace-content
+  :is(.ai-intro-sections, .gl-section-nav, .c2-section-nav) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  box-sizing: border-box;
+}
+#root
+  .workspace-content
+  :is(.ai-intro-sections, .gl-section-nav, .c2-section-nav)
+  h2 {
+  grid-column: 1 / -1;
+}
+#root
+  .workspace-content
+  :is(.lesson-stage-stack, .gl-player, .course-player, .story-player) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#root
+  .workspace-content
+  :is(.story-screen, .chapter-stage, .l12-stage, .ai-intro-cover, .ai-lab) {
+  aspect-ratio: 16 / 9;
+  min-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#root .workspace-content .ai-intro-cover {
+  align-items: center;
+  background: radial-gradient(ellipse at 20% 30%, #d1edff, #f3f8ff 70%);
+}
+#root .workspace-content .ai-intro-cover .ai-cover-floor {
+  width: 100%;
+  min-height: 0;
+}
+#root .workspace-content .ai-lab {
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+}
+#root .workspace-content .ai-lab-floor {
+  width: 100%;
+  height: auto;
+}
+#root .workspace-content .ai-lab-board {
+  overflow-y: auto;
+}
+#root .workspace-content .ai-intro-player {
+  padding: clamp(12px, 1.8vw, 20px);
+}
+@media (max-width: 760px) {
+  #root
+    .workspace-content
+    :is(.ai-intro-sections, .gl-section-nav, .c2-section-nav) {
+    display: flex;
+    overflow-x: auto;
+    width: 100%;
+  }
+  #root
+    .workspace-content
+    :is(.ai-intro-sections, .gl-section-nav, .c2-section-nav)
+    button {
+    flex: 0 0 180px;
+  }
+  #root .workspace-content :is(.ai-intro-cover, .ai-lab) {
+    aspect-ratio: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .workspace-content .ai-lab-board {
+    overflow: visible;
+  }
+  #root .workspace-content :is(.story-screen, .chapter-stage, .l12-stage) {
+    aspect-ratio: 4 / 5;
+    min-height: 540px;
+  }
+}
+
+/* The stage has a minimum height; without this its aspect ratio makes it wider than a phone screen. */
+#root .gl-activity-mode .chapter-stage { width: 100%; max-width: 100%; }

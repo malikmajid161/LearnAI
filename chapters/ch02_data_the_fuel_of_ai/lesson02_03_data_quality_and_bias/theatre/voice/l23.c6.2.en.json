@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "5e91c27bea74fc45dcaa1d100e6dc0998c63de9cb345f5a3611a66c8705edb58",
+  "text": "I will check missing values, duplicates, wrong labels and missing groups. Before I trust a result, I will ask what examples the model saw, and whose examples it did not see.",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 11.04
+}

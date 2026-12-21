@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "fc28ef3d30439378365149f343ae563a75d8697577e788b38146efbed93fe6bc",
+  "text": "A label depends on the job. For sorting containers, the label might be bottle or can. For checking recycling rules, the same item might be labelled recyclable. Decide the task before naming the answers.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 12.96
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/strings.schema.json",
+  "title": "LearnAI Strings",
+  "description": "Version 1 contract for strings.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "strings": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "pattern": "\\{\\{(?![a-z][a-z0-9_]*(:(percent|int|fixed1|fixed2))?\\}\\})"
+            }
+          },
+          "ur": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "pattern": "\\{\\{(?![a-z][a-z0-9_]*(:(percent|int|fixed1|fixed2))?\\}\\})"
+            }
+          }
+        },
+        "required": [
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "strings"
+  ],
+  "additionalProperties": false
+}

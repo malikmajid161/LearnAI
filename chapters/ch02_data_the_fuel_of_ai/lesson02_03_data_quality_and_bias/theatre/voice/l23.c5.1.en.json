@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "d6e5aefce9b12068a6e0750480d6c1942d89ffebc81b58f987d30e56a44ae8e0",
+  "text": "Now test our sun-only model on separate sunny and shaded examples. Compare the results for each group. One overall score can hide a group that gets poor answers.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 10.56
+}

@@ -1,0 +1,13 @@
+.chapter-one-activity-content > footer {
+  margin-block: 16px;
+}
+
+.chapter-one-activity-player {
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.chapter-one-activity-player :is(h2, p) {
+  margin: 0;
+}

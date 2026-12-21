@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "594a0eb05dc3ecc710fdfe87d9bb1a48245f3575a333cd5454de2d46b383dea3",
+  "text": "It asks: which drawing that I already know is most like this one? It compares width and height with each row, finds the closest, and borrows its label. If the closest one is a bottle, my answer is bottle.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 12.312
+}
