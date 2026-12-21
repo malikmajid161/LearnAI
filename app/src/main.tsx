@@ -1,6 +1,7 @@
 // Starts the application entry point. Owner: Majid.
 import { InterfaceProvider } from "./InterfaceLanguage";
 import { createRoot } from "react-dom/client";
+import { DesktopUpdateStatus } from "./DesktopUpdateStatus";
 import { AppEntry } from "./AppEntry";
 import "./styles.css";
 import "./theme.css";
@@ -26,5 +27,6 @@ try {
 createRoot(root).render(
   <InterfaceProvider>
     <AppEntry />
+    <DesktopUpdateStatus />
   </InterfaceProvider>,
 );

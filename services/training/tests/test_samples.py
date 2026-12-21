@@ -63,3 +63,27 @@ def test_bad_requests_are_refused_not_crashed():
 def test_cors_allows_the_local_app():
     r = client.options("/train-samples", headers={"Origin": "http://127.0.0.1:4330", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"})
     assert r.status_code == 200
+
+
+def test_pytorch_ann_keeps_its_own_model_after_another_training_run():
+    response = client.post("/train-samples", json=_body(
+        "neural_network", engine="pytorch", epochs=30, hidden_units=12,
+    ))
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["library"].startswith("PyTorch ")
+    assert result["accuracy"]["test"] >= 0.9
+    assert result["loss"][-1] < result["loss"][0]
+    assert result["network"]["inputs"] == 6
+    assert result["network"]["hidden"] == 12
+    query = {"model_id": result["model_id"], "x": [0.8] * 6}
+    before = client.post("/predict-samples", json=query).json()["scores"]
+    assert client.post("/train-samples", json=_body("random_forest")).status_code == 200
+    assert client.post("/predict-samples", json=query).json()["scores"] == before
+    assert before[1] > before[0]
+
+
+def test_pytorch_rejects_non_neural_models():
+    response = client.post("/train-samples", json=_body("knn", engine="pytorch"))
+    assert response.status_code == 422
+    assert response.json()["detail"] == "unsupported-engine-model"

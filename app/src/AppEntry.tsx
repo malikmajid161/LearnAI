@@ -46,7 +46,7 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
     const reduced = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const timer = window.setTimeout(onComplete, reduced ? 150 : 2600);
+    const timer = window.setTimeout(onComplete, reduced ? 0 : 300);
     return () => {
       window.clearTimeout(timer);
     };
@@ -126,12 +126,15 @@ export function AppEntry() {
   if (!session) return <AccessEntry onEnter={enter} publicActions={PUBLIC_WEB ? <PublicWebActions onStart={() => enter(publicLearningSession(language))} /> : undefined} />;
   if (session.role === "teacher" && !courseOpen && session.remote)
     return (
+      <>
       <SchoolTeacherHome
         session={session}
         onSessionChange={next => { saveAccessSession(next); setSession(next); }}
         onCourse={() => { window.location.hash = "#/home"; setCourseOpen(true); }}
         onLeave={leave}
       />
+      <GuidancePanel teacher />
+      </>
     );
   if (session.role === "teacher" && !courseOpen)
     return (

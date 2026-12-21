@@ -42,10 +42,14 @@ describe("in-app image models", () => {
   });
   test("neural network reports one measured loss per pass, and it goes down", async () => {
     const calls: number[] = [];
-    const { report } = await trainAndReport(parts(), 2, { ...base, model: "neural_network", epochs: 12 }, (p) => calls.push(p));
+    const { report, model } = await trainAndReport(parts(), 2, { ...base, model: "neural_network", epochs: 12 }, (p) => calls.push(p));
     expect(calls.length).toBe(12);
     expect(report.loss.length).toBe(12);
     expect(report.loss[11]).toBeLessThan(report.loss[0]);
+    expect(model.network).toMatchObject({ inputs: 48, hidden: 8, outputs: 2 });
+    expect(model.network?.inputWeights).toHaveLength(5);
+    expect(model.network?.outputWeights).toHaveLength(8);
+    expect(model.network?.outputWeights.flat().every(Number.isFinite)).toBe(true);
   });
   test("the same seed gives the same result", async () => {
     const a = await trainAndReport(parts(), 2, { ...base, model: "neural_network", epochs: 5 });

@@ -80,6 +80,7 @@ export function TeacherPicker({ onConnected, autoConnect = false, retrySearch = 
       setTeachers(teachers);
       const match = autoConnect && !manual && remembered ? teachers.find(teacher => teacher.id === remembered.id) : null;
       if (match) await connect(match);
+      else if (autoConnect && retrySearch && !remembered && teachers.length === 1) await connect(teachers[0]);
     }
     void find()
       .catch(() => {

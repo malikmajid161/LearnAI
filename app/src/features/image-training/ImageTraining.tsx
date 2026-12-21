@@ -1,3 +1,6 @@
+import { NetworkGraph } from "../training-lab/NetworkGraph";
+import type { NetworkDiagram } from "../../../../packages/widgets/dataset-builder/src/ml";
+import TrainingWorker from "./training-worker.ts?worker&inline";
 import { TrainingTrace, type TrainingEvent } from "../training-lab/TrainingTrace";
 import { chooseTrainingMode, selectedTrainingMode, type TrainingMode } from "../dataset-builder/store";
 import { NumericLab } from "../training-lab/NumericLab";
@@ -22,7 +25,7 @@ import {
   shrink,
 } from "../dataset-builder/store";
 import { readSound } from "../dataset-builder/audio";
-import { pythonServiceReady } from "./remote-trainer";
+import { startPythonService } from "./remote-trainer";
 import { DataGuide } from "../dataset-builder/DataGuide";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
@@ -34,7 +37,7 @@ type Settings = {
   hidden_units: number;
   neighbours: number;
   seed: number;
-  engine: "browser" | "python";
+  engine: "browser" | "python" | "pytorch";
 };
 type Result = {
   library?: string;
@@ -51,6 +54,7 @@ type Result = {
   loss: number[];
   seconds: number;
   dimensions: number;
+  network?: NetworkDiagram;
   sizes: { train: number; validation: number; test: number };
 };
 type Run = {
@@ -100,6 +104,7 @@ export function ImageTraining() {
     [values, setValues] = useState<Record<number, string>>({});
   const [prediction, setPrediction] = useState<{
       scores: Record<string, number>;
+      automatic?: boolean;
       data?: string;
       text?: string;
     } | null>(null),
@@ -108,7 +113,9 @@ export function ImageTraining() {
     generation = useRef(0),
     used = useRef<Collection | null>(null),
     pending = useRef<Example | null>(null),
-    running = useRef(false);
+    running = useRef(false),
+    predictionStarted = useRef(0),
+    automaticPrediction = useRef(false);
   useEffect(() => {
     void listDatasets()
       .then((list) => {
@@ -167,6 +174,12 @@ export function ImageTraining() {
     used.current = dataset;
     setProgress({ epoch: 0, total: 0 });
     try {
+      if (settings.engine !== "browser") {
+        const ready = await startPythonService();
+        if (token !== generation.current) return;
+        setPythonUp(ready);
+        if (!ready) throw Error("python-offline");
+      }
       let prepared = dataset;
       if (dataset.kind === "images") {
         const examples: Example[] = [];
@@ -186,10 +199,7 @@ export function ImageTraining() {
         prepared = { ...dataset, examples };
       }
       if (token !== generation.current) return;
-      const active = new Worker(
-        new URL("./training-worker.ts", import.meta.url),
-        { type: "module" },
-      );
+      const active = new TrainingWorker();
       worker.current = active;
       active.onerror = () => {
         if (token !== generation.current) return;
@@ -214,6 +224,14 @@ export function ImageTraining() {
           setTrained(true);
           setBusy(false);
           running.current = false;
+          const sample = prepared.examples.find(example => example.split === "test");
+          if (sample) {
+            pending.current = sample;
+            predictionStarted.current = performance.now();
+            automaticPrediction.current = true;
+            setPredicting(true);
+            active.postMessage({ type: "predict", example: sample });
+          }
           const run: Run = {
             id: crypto.randomUUID(),
             when: Date.now(),
@@ -237,12 +255,14 @@ export function ImageTraining() {
             );
           }
         } else if (response.type === "prediction") {
-          setPrediction({
-            scores: response.scores,
-            data: pending.current?.data,
-            text: pending.current?.text,
-          });
-          setPredicting(false);
+          const example = pending.current;
+          const automatic = automaticPrediction.current;
+          const show = () => {
+            if (token !== generation.current) return;
+            setPrediction({ scores: response.scores, data: example?.data, text: example?.text, automatic });
+            setPredicting(false);
+          };
+          window.setTimeout(show, Math.max(0, 5_000 - (performance.now() - predictionStarted.current)));
         } else {
           setBusy(false);
           setPredicting(false);
@@ -271,12 +291,14 @@ export function ImageTraining() {
         }
       };
       active.postMessage({ type: "train", collection: prepared, settings });
-    } catch {
+    } catch (failure) {
       if (token === generation.current) {
         setBusy(false);
         running.current = false;
         setError(
-          t(
+          failure instanceof Error && failure.message === "python-offline"
+            ? t("Could not start the local training service. Use Built-in or check the Python installation.", "مقامی ٹریننگ سروس شروع نہیں ہوئی۔ اندرونی انجن آزمائیں یا پائتھن کی تنصیب دیکھیں۔")
+            : t(
             "An example could not be read. Check it in Dataset Builder.",
             "ایک مثال پڑھی نہیں گئی۔ ڈیٹا سیٹ بلڈر میں جانچیں۔",
           ),
@@ -288,6 +310,9 @@ export function ImageTraining() {
     if (!trained || !worker.current) return;
     setError("");
     pending.current = example;
+    predictionStarted.current = performance.now();
+    automaticPrediction.current = false;
+    setPrediction(null);
     setPredicting(true);
     worker.current.postMessage({ type: "predict", example });
   }
@@ -387,10 +412,9 @@ export function ImageTraining() {
                         disabled={busy}
                         value={settings.engine}
                         onChange={(event) => {
-                          const engine = event.target.value as "browser" | "python";
-                          setSettings({ ...settings, engine });
+                          const engine = event.target.value as Settings["engine"];
+                          setSettings({ ...settings, engine, model: engine === "pytorch" ? "neural_network" : settings.model });
                           setPythonUp(null);
-                          if (engine === "python") void pythonServiceReady().then(setPythonUp);
                         }}
                       >
                         <option value="browser">
@@ -399,11 +423,15 @@ export function ImageTraining() {
                         <option value="python">
                           {t("Python service — scikit-learn", "پائتھن سروس — سائیکٹ لرن")}
                         </option>
+                        <option value="pytorch">
+                          {t("Python service — PyTorch neural network", "پائتھن سروس — PyTorch نیورل نیٹ ورک")}
+                        </option>
                       </select>
-                      {settings.engine === "python" && pythonUp !== null && (
+                      {settings.engine !== "browser" && (
                         <small data-testid="engine-status" role="status">
-                          {pythonUp
-                            ? t("Python service is running.", "پائتھن سروس چل رہی ہے۔")
+                          {pythonUp === null
+                            ? t("Press Train model to connect to the local Python service.", "مقامی پائتھن سروس سے جڑنے کے لیے ماڈل ٹرین کریں۔")
+                            : pythonUp ? t("Python service is running.", "پائتھن سروس چل رہی ہے۔")
                             : t("Python service is not running on this computer. Choose Built-in, or start it first.", "اس کمپیوٹر پر پائتھن سروس نہیں چل رہی۔ اندرونی انجن چنیں یا پہلے اسے چلائیں۔")}
                         </small>
                       )}
@@ -413,7 +441,7 @@ export function ImageTraining() {
                     {t("Model", "ماڈل")}
                     <select
                       aria-label={t("Model", "ماڈل")}
-                      disabled={busy}
+                      disabled={busy || settings.engine === "pytorch"}
                       value={settings.model}
                       onChange={(event) =>
                         setSettings({
@@ -571,6 +599,7 @@ export function ImageTraining() {
               </section>
               <section className="dataset-panel" aria-live="polite">
                 <TrainingTrace events={events} busy={busy} />
+                {result?.network && <NetworkGraph network={result.network} labels={result.labels} loss={result.loss} />}
                 <div className="dataset-panel-heading">
                   <span className="dataset-step-number">2</span>
                   <h2>
@@ -845,7 +874,7 @@ export function ImageTraining() {
                 {predicting && (
                   <p role="status">
                     {t(
-                      "Computing the prediction…",
+                      "Preparing the prediction · about 5 seconds",
                       "پیش گوئی حساب سے نکل رہی ہے…",
                     )}
                   </p>
@@ -864,7 +893,7 @@ export function ImageTraining() {
                         <audio controls src={prediction.data} />
                       ))}
                     <div>
-                      <p>{t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
+                      <p>{prediction.automatic ? t("Prediction on a held-out test example", "علیحدہ ٹیسٹ مثال پر پیش گوئی") : t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
                       <h3>
                         <bdi>{best[0]}</bdi>
                       </h3>

@@ -88,20 +88,20 @@ export function ClassJoinGuide({
         </li>
         <li>
           {t(
-            "Open LearnAI, choose Student and select your teacher's name from the teachers found on this Wi-Fi.",
-            "LearnAI میں طالب علم منتخب کریں اور اس وائی فائی پر ملنے والے اساتذہ میں اپنے استاد کا نام چنیں۔",
+            "Choose Student, then Join a class. Enter this code and press Continue. Check the class and teacher before creating your account.",
+            "طالب علم اور پھر کلاس میں شامل ہوں منتخب کریں۔ یہ کوڈ درج کریں اور جاری رکھیں دبائیں۔ کلاس اور استاد کا نام چیک کریں۔",
           )}
         </li>
         <li>
           {t(
-            "Choose New here? Join your class. Enter this class code, choose a Student ID and enter a password twice.",
-            "نئے ہیں؟ اپنی کلاس میں شامل ہوں منتخب کریں۔ یہ کلاس کوڈ لکھیں، اسٹوڈنٹ آئی ڈی چنیں اور پاس ورڈ دو بار لکھیں۔",
+            "Enter your full name, Student ID and password. Press Request to join. Your class opens when the teacher accepts.",
+            "پورا نام، اسٹوڈنٹ آئی ڈی اور پاس ورڈ لکھ کر درخواست بھیجیں۔ استاد کی منظوری کے بعد کلاس کھل جائے گی۔",
           )}
         </li>
         <li>
           {t(
-            "Press Join class and wait. The teacher accepts your request on their dashboard; your class then opens automatically.",
-            "کلاس میں شامل ہوں دباکر انتظار کریں۔ استاد اپنے ڈیش بورڈ پر آپ کی درخواست قبول کریں گے؛ پھر آپ کی کلاس خود کھل جائے گی۔",
+            "Already have an account? Sign in with your Student ID and password. Open My classes from your account menu to join another class.",
+            "اکاؤنٹ موجود ہے؟ اسٹوڈنٹ آئی ڈی اور پاس ورڈ سے سائن اِن کریں۔ دوسری کلاس میں شامل ہونے کے لیے اکاؤنٹ میں میری کلاسیں کھولیں۔",
           )}
         </li>
       </ol>
