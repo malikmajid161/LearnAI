@@ -1,0 +1,78 @@
+{
+  "id": "4.3",
+  "chapter": 4,
+  "lesson": 3,
+  "title": {
+    "en": "Overfitting and underfitting",
+    "ur": "حد سے زیادہ یا کم سیکھنا"
+  },
+  "scenario": {
+    "en": "A watering prediction workshop",
+    "ur": "پانی کی ضرورت کی پیش گوئی"
+  },
+  "kind": "complexity",
+  "sections": [
+    {
+      "id": "4.3.1",
+      "title": "4.3.1.title",
+      "narration": "4.3.1.n",
+      "view": "complexity",
+      "stage": "example"
+    },
+    {
+      "id": "4.3.2",
+      "title": "4.3.2.title",
+      "narration": "4.3.2.n",
+      "view": "complexity",
+      "stage": "example"
+    },
+    {
+      "id": "4.3.3",
+      "title": "4.3.3.title",
+      "narration": "4.3.3.n",
+      "view": "complexity",
+      "stage": "simple"
+    },
+    {
+      "id": "4.3.4",
+      "title": "4.3.4.title",
+      "narration": "4.3.4.n",
+      "view": "complexity",
+      "stage": "technical"
+    },
+    {
+      "id": "4.3.5",
+      "title": "4.3.5.title",
+      "narration": "4.3.5.n",
+      "view": "complexity",
+      "stage": "technical"
+    },
+    {
+      "id": "4.3.6",
+      "title": "4.3.6.title",
+      "narration": "4.3.6.n",
+      "view": "complexity",
+      "stage": "technical"
+    },
+    {
+      "id": "4.3.7",
+      "title": "4.3.7.title",
+      "narration": "4.3.7.n",
+      "view": "complexity",
+      "stage": "technical"
+    },
+    {
+      "id": "4.3.8",
+      "title": "4.3.8.title",
+      "narration": "4.3.8.n",
+      "view": "complexity",
+      "stage": "activity"
+    }
+  ],
+  "internet": "none",
+  "activity_provider": "pending_shared_approval",
+  "audio_status": {
+    "en": "generated offline, packaged with measured durations; listening review pending",
+    "ur": "approved source preserved; recording pending"
+  }
+}

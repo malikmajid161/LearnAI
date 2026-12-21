@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/widget-manifest.schema.json",
+  "title": "LearnAI Widget manifest",
+  "description": "Version 1 contract for widget manifest.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "name": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/name"
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/outcomeId"
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "meaning"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/outcomeId"
+          },
+          "type": {
+            "enum": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "outcomes",
+    "details"
+  ],
+  "additionalProperties": false
+}

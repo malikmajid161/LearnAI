@@ -1,0 +1,697 @@
+{
+  "text": "Let us observe and record it. Four people arrive in this example round. Count each visitor once, then write four beside the round. The recorded count is data. Keep the meaning with the number. Write visitors, the round and where the count came from. Twelve visitors and twelve minutes describe different things. A bare number can be unclear. Let's try. In the three rounds, four, eight and twelve people came. Add them and you get twenty-four. Divide by three and you get eight. So my guess for the next round is eight. It is only a guess, called a prediction. Exactly. Data is information we observe and record so we can use it later. A prediction is an estimate made from available information. Pictures, words and sound can also be data. Next, let us explore these different forms.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+0Hz",
+  "words": [
+    {
+      "text": "Let",
+      "start": 0.1,
+      "end": 0.3625
+    },
+    {
+      "text": "us",
+      "start": 0.3875,
+      "end": 0.5125
+    },
+    {
+      "text": "observe",
+      "start": 0.525,
+      "end": 0.9875
+    },
+    {
+      "text": "and",
+      "start": 1.0125,
+      "end": 1.1375
+    },
+    {
+      "text": "record",
+      "start": 1.1625,
+      "end": 1.5625
+    },
+    {
+      "text": "it",
+      "start": 1.575,
+      "end": 1.775
+    },
+    {
+      "text": "Four",
+      "start": 2.65,
+      "end": 2.95
+    },
+    {
+      "text": "people",
+      "start": 2.975,
+      "end": 3.3
+    },
+    {
+      "text": "arrive",
+      "start": 3.325,
+      "end": 3.6875
+    },
+    {
+      "text": "in",
+      "start": 3.7125,
+      "end": 3.7875
+    },
+    {
+      "text": "this",
+      "start": 3.8125,
+      "end": 3.9875
+    },
+    {
+      "text": "example",
+      "start": 4.0125,
+      "end": 4.525
+    },
+    {
+      "text": "round",
+      "start": 4.55,
+      "end": 4.9625
+    },
+    {
+      "text": "Count",
+      "start": 5.8375,
+      "end": 6.1
+    },
+    {
+      "text": "each",
+      "start": 6.1125,
+      "end": 6.2625
+    },
+    {
+      "text": "visitor",
+      "start": 6.2875,
+      "end": 6.65
+    },
+    {
+      "text": "once",
+      "start": 6.675,
+      "end": 7.0125
+    },
+    {
+      "text": "then",
+      "start": 7.1625,
+      "end": 7.3625
+    },
+    {
+      "text": "write",
+      "start": 7.3875,
+      "end": 7.575
+    },
+    {
+      "text": "four",
+      "start": 7.5875,
+      "end": 7.8625
+    },
+    {
+      "text": "beside",
+      "start": 7.8875,
+      "end": 8.25
+    },
+    {
+      "text": "the",
+      "start": 8.275,
+      "end": 8.3625
+    },
+    {
+      "text": "round",
+      "start": 8.375,
+      "end": 8.825
+    },
+    {
+      "text": "The",
+      "start": 9.7,
+      "end": 9.8625
+    },
+    {
+      "text": "recorded",
+      "start": 9.875,
+      "end": 10.375
+    },
+    {
+      "text": "count",
+      "start": 10.3875,
+      "end": 10.6875
+    },
+    {
+      "text": "is",
+      "start": 10.7,
+      "end": 10.8375
+    },
+    {
+      "text": "data",
+      "start": 10.85,
+      "end": 11.275
+    },
+    {
+      "text": "Keep",
+      "start": 12.15,
+      "end": 12.425
+    },
+    {
+      "text": "the",
+      "start": 12.45,
+      "end": 12.5625
+    },
+    {
+      "text": "meaning",
+      "start": 12.575,
+      "end": 12.925
+    },
+    {
+      "text": "with",
+      "start": 12.9375,
+      "end": 13.0875
+    },
+    {
+      "text": "the",
+      "start": 13.1125,
+      "end": 13.2
+    },
+    {
+      "text": "number",
+      "start": 13.225,
+      "end": 13.7375
+    },
+    {
+      "text": "Write",
+      "start": 14.6125,
+      "end": 14.875
+    },
+    {
+      "text": "visitors",
+      "start": 14.8875,
+      "end": 15.375
+    },
+    {
+      "text": "the",
+      "start": 15.5125,
+      "end": 15.625
+    },
+    {
+      "text": "round",
+      "start": 15.65,
+      "end": 16.0125
+    },
+    {
+      "text": "and",
+      "start": 16.125,
+      "end": 16.25
+    },
+    {
+      "text": "where",
+      "start": 16.275,
+      "end": 16.45
+    },
+    {
+      "text": "the",
+      "start": 16.4625,
+      "end": 16.575
+    },
+    {
+      "text": "count",
+      "start": 16.5875,
+      "end": 16.8375
+    },
+    {
+      "text": "came",
+      "start": 16.8625,
+      "end": 17.0875
+    },
+    {
+      "text": "from",
+      "start": 17.1125,
+      "end": 17.4125
+    },
+    {
+      "text": "Twelve",
+      "start": 18.3,
+      "end": 18.6125
+    },
+    {
+      "text": "visitors",
+      "start": 18.6375,
+      "end": 19.1125
+    },
+    {
+      "text": "and",
+      "start": 19.1375,
+      "end": 19.2375
+    },
+    {
+      "text": "twelve",
+      "start": 19.2625,
+      "end": 19.5625
+    },
+    {
+      "text": "minutes",
+      "start": 19.575,
+      "end": 19.95
+    },
+    {
+      "text": "describe",
+      "start": 19.9625,
+      "end": 20.425
+    },
+    {
+      "text": "different",
+      "start": 20.45,
+      "end": 20.7875
+    },
+    {
+      "text": "things",
+      "start": 20.8125,
+      "end": 21.275
+    },
+    {
+      "text": "A",
+      "start": 22.1625,
+      "end": 22.3125
+    },
+    {
+      "text": "bare",
+      "start": 22.325,
+      "end": 22.5625
+    },
+    {
+      "text": "number",
+      "start": 22.5875,
+      "end": 22.9375
+    },
+    {
+      "text": "can",
+      "start": 22.9625,
+      "end": 23.1125
+    },
+    {
+      "text": "be",
+      "start": 23.1375,
+      "end": 23.3125
+    },
+    {
+      "text": "unclear",
+      "start": 23.3375,
+      "end": 23.9625
+    },
+    {
+      "text": "Let's",
+      "start": 24.85,
+      "end": 25.1625
+    },
+    {
+      "text": "try",
+      "start": 25.175,
+      "end": 25.6625
+    },
+    {
+      "text": "In",
+      "start": 26.5375,
+      "end": 26.7125
+    },
+    {
+      "text": "the",
+      "start": 26.7375,
+      "end": 26.8375
+    },
+    {
+      "text": "three",
+      "start": 26.8625,
+      "end": 27.0875
+    },
+    {
+      "text": "rounds",
+      "start": 27.1125,
+      "end": 27.575
+    },
+    {
+      "text": "four",
+      "start": 27.6875,
+      "end": 27.9875
+    },
+    {
+      "text": "eight",
+      "start": 28.1875,
+      "end": 28.325
+    },
+    {
+      "text": "and",
+      "start": 28.3375,
+      "end": 28.4375
+    },
+    {
+      "text": "twelve",
+      "start": 28.45,
+      "end": 28.7625
+    },
+    {
+      "text": "people",
+      "start": 28.7875,
+      "end": 29.1
+    },
+    {
+      "text": "came",
+      "start": 29.1125,
+      "end": 29.5
+    },
+    {
+      "text": "Add",
+      "start": 30.3875,
+      "end": 30.6375
+    },
+    {
+      "text": "them",
+      "start": 30.65,
+      "end": 30.8375
+    },
+    {
+      "text": "and",
+      "start": 30.85,
+      "end": 30.95
+    },
+    {
+      "text": "you",
+      "start": 30.975,
+      "end": 31.1125
+    },
+    {
+      "text": "get",
+      "start": 31.1375,
+      "end": 31.325
+    },
+    {
+      "text": "twenty-four",
+      "start": 31.35,
+      "end": 32.15
+    },
+    {
+      "text": "Divide",
+      "start": 33.0375,
+      "end": 33.4375
+    },
+    {
+      "text": "by",
+      "start": 33.4625,
+      "end": 33.6125
+    },
+    {
+      "text": "three",
+      "start": 33.6375,
+      "end": 34.0125
+    },
+    {
+      "text": "and",
+      "start": 34.0375,
+      "end": 34.1375
+    },
+    {
+      "text": "you",
+      "start": 34.1625,
+      "end": 34.2875
+    },
+    {
+      "text": "get",
+      "start": 34.3125,
+      "end": 34.475
+    },
+    {
+      "text": "eight",
+      "start": 34.5,
+      "end": 34.825
+    },
+    {
+      "text": "So",
+      "start": 35.7,
+      "end": 35.925
+    },
+    {
+      "text": "my",
+      "start": 35.95,
+      "end": 36.1
+    },
+    {
+      "text": "guess",
+      "start": 36.125,
+      "end": 36.3375
+    },
+    {
+      "text": "for",
+      "start": 36.35,
+      "end": 36.475
+    },
+    {
+      "text": "the",
+      "start": 36.4875,
+      "end": 36.5625
+    },
+    {
+      "text": "next",
+      "start": 36.575,
+      "end": 36.8375
+    },
+    {
+      "text": "round",
+      "start": 36.8625,
+      "end": 37.1125
+    },
+    {
+      "text": "is",
+      "start": 37.1375,
+      "end": 37.2625
+    },
+    {
+      "text": "eight",
+      "start": 37.2875,
+      "end": 37.625
+    },
+    {
+      "text": "It",
+      "start": 38.5,
+      "end": 38.65
+    },
+    {
+      "text": "is",
+      "start": 38.675,
+      "end": 38.8125
+    },
+    {
+      "text": "only",
+      "start": 38.825,
+      "end": 39.0875
+    },
+    {
+      "text": "a",
+      "start": 39.1125,
+      "end": 39.175
+    },
+    {
+      "text": "guess",
+      "start": 39.2,
+      "end": 39.5875
+    },
+    {
+      "text": "called",
+      "start": 39.7375,
+      "end": 40.0
+    },
+    {
+      "text": "a",
+      "start": 40.025,
+      "end": 40.0875
+    },
+    {
+      "text": "prediction",
+      "start": 40.1,
+      "end": 40.675
+    },
+    {
+      "text": "Exactly",
+      "start": 41.5625,
+      "end": 42.425
+    },
+    {
+      "text": "Data",
+      "start": 43.2875,
+      "end": 43.6125
+    },
+    {
+      "text": "is",
+      "start": 43.625,
+      "end": 43.7625
+    },
+    {
+      "text": "information",
+      "start": 43.7875,
+      "end": 44.4
+    },
+    {
+      "text": "we",
+      "start": 44.425,
+      "end": 44.55
+    },
+    {
+      "text": "observe",
+      "start": 44.575,
+      "end": 44.95
+    },
+    {
+      "text": "and",
+      "start": 44.975,
+      "end": 45.075
+    },
+    {
+      "text": "record",
+      "start": 45.1,
+      "end": 45.5625
+    },
+    {
+      "text": "so",
+      "start": 45.5875,
+      "end": 45.7125
+    },
+    {
+      "text": "we",
+      "start": 45.7375,
+      "end": 45.8625
+    },
+    {
+      "text": "can",
+      "start": 45.8875,
+      "end": 46.0375
+    },
+    {
+      "text": "use",
+      "start": 46.0625,
+      "end": 46.2625
+    },
+    {
+      "text": "it",
+      "start": 46.2875,
+      "end": 46.3875
+    },
+    {
+      "text": "later",
+      "start": 46.4125,
+      "end": 46.825
+    },
+    {
+      "text": "A",
+      "start": 47.7125,
+      "end": 47.85
+    },
+    {
+      "text": "prediction",
+      "start": 47.875,
+      "end": 48.425
+    },
+    {
+      "text": "is",
+      "start": 48.45,
+      "end": 48.575
+    },
+    {
+      "text": "an",
+      "start": 48.6,
+      "end": 48.725
+    },
+    {
+      "text": "estimate",
+      "start": 48.7375,
+      "end": 49.1875
+    },
+    {
+      "text": "made",
+      "start": 49.2,
+      "end": 49.4375
+    },
+    {
+      "text": "from",
+      "start": 49.4625,
+      "end": 49.6375
+    },
+    {
+      "text": "available",
+      "start": 49.6625,
+      "end": 50.1875
+    },
+    {
+      "text": "information",
+      "start": 50.2,
+      "end": 50.925
+    },
+    {
+      "text": "Pictures",
+      "start": 51.8,
+      "end": 52.2875
+    },
+    {
+      "text": "words",
+      "start": 52.3875,
+      "end": 52.7
+    },
+    {
+      "text": "and",
+      "start": 52.775,
+      "end": 52.85
+    },
+    {
+      "text": "sound",
+      "start": 52.875,
+      "end": 53.2
+    },
+    {
+      "text": "can",
+      "start": 53.2125,
+      "end": 53.3625
+    },
+    {
+      "text": "also",
+      "start": 53.3875,
+      "end": 53.625
+    },
+    {
+      "text": "be",
+      "start": 53.65,
+      "end": 53.775
+    },
+    {
+      "text": "data",
+      "start": 53.7875,
+      "end": 54.1875
+    },
+    {
+      "text": "Next",
+      "start": 55.0625,
+      "end": 55.5
+    },
+    {
+      "text": "let",
+      "start": 55.7125,
+      "end": 55.875
+    },
+    {
+      "text": "us",
+      "start": 55.8875,
+      "end": 56.0125
+    },
+    {
+      "text": "explore",
+      "start": 56.0375,
+      "end": 56.4875
+    },
+    {
+      "text": "these",
+      "start": 56.5125,
+      "end": 56.7125
+    },
+    {
+      "text": "different",
+      "start": 56.7375,
+      "end": 57.075
+    },
+    {
+      "text": "forms",
+      "start": 57.0875,
+      "end": 57.575
+    }
+  ]
+}

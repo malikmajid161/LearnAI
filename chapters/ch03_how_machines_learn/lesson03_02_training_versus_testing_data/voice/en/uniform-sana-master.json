@@ -1,0 +1,702 @@
+{
+  "text": "Robo, if our teacher gives us the exam paper a week early and everyone gets full marks, did we learn anything? I think I should not show you all the balls before your test. Dividing them is called a split. If I give you more to learn from, fewer are left to test you. And the computer can shuffle them the same way every time, using a number called a seed. You answer first, and only then do I open the real answer. Same answer means correct. Different answer means a mistake. We do this for every ball in the test tray and count. So what if I test you, change your settings, test you again, change them again, twenty times? Then you are slowly learning my test. It stops being a surprise, and the score stops being honest.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.575
+    },
+    {
+      "text": "if",
+      "start": 0.775,
+      "end": 0.9125
+    },
+    {
+      "text": "our",
+      "start": 0.9375,
+      "end": 1.0625
+    },
+    {
+      "text": "teacher",
+      "start": 1.0875,
+      "end": 1.425
+    },
+    {
+      "text": "gives",
+      "start": 1.45,
+      "end": 1.6625
+    },
+    {
+      "text": "us",
+      "start": 1.6875,
+      "end": 1.8125
+    },
+    {
+      "text": "the",
+      "start": 1.8375,
+      "end": 1.925
+    },
+    {
+      "text": "exam",
+      "start": 1.95,
+      "end": 2.3625
+    },
+    {
+      "text": "paper",
+      "start": 2.3875,
+      "end": 2.7375
+    },
+    {
+      "text": "a",
+      "start": 2.7625,
+      "end": 2.825
+    },
+    {
+      "text": "week",
+      "start": 2.8375,
+      "end": 3.0625
+    },
+    {
+      "text": "early",
+      "start": 3.075,
+      "end": 3.3375
+    },
+    {
+      "text": "and",
+      "start": 3.3625,
+      "end": 3.4625
+    },
+    {
+      "text": "everyone",
+      "start": 3.4875,
+      "end": 3.8625
+    },
+    {
+      "text": "gets",
+      "start": 3.8875,
+      "end": 4.1
+    },
+    {
+      "text": "full",
+      "start": 4.1125,
+      "end": 4.3
+    },
+    {
+      "text": "marks",
+      "start": 4.325,
+      "end": 4.7
+    },
+    {
+      "text": "did",
+      "start": 4.875,
+      "end": 5.025
+    },
+    {
+      "text": "we",
+      "start": 5.05,
+      "end": 5.15
+    },
+    {
+      "text": "learn",
+      "start": 5.175,
+      "end": 5.4125
+    },
+    {
+      "text": "anything",
+      "start": 5.4375,
+      "end": 5.85
+    },
+    {
+      "text": "I",
+      "start": 6.7375,
+      "end": 6.85
+    },
+    {
+      "text": "think",
+      "start": 6.8625,
+      "end": 7.0625
+    },
+    {
+      "text": "I",
+      "start": 7.075,
+      "end": 7.1375
+    },
+    {
+      "text": "should",
+      "start": 7.1625,
+      "end": 7.3375
+    },
+    {
+      "text": "not",
+      "start": 7.3625,
+      "end": 7.55
+    },
+    {
+      "text": "show",
+      "start": 7.5625,
+      "end": 7.75
+    },
+    {
+      "text": "you",
+      "start": 7.7625,
+      "end": 7.9
+    },
+    {
+      "text": "all",
+      "start": 7.925,
+      "end": 8.1
+    },
+    {
+      "text": "the",
+      "start": 8.125,
+      "end": 8.225
+    },
+    {
+      "text": "balls",
+      "start": 8.25,
+      "end": 8.5625
+    },
+    {
+      "text": "before",
+      "start": 8.5875,
+      "end": 8.925
+    },
+    {
+      "text": "your",
+      "start": 8.95,
+      "end": 9.075
+    },
+    {
+      "text": "test",
+      "start": 9.1,
+      "end": 9.5625
+    },
+    {
+      "text": "Dividing",
+      "start": 10.45,
+      "end": 10.975
+    },
+    {
+      "text": "them",
+      "start": 11.0,
+      "end": 11.1625
+    },
+    {
+      "text": "is",
+      "start": 11.175,
+      "end": 11.3
+    },
+    {
+      "text": "called",
+      "start": 11.325,
+      "end": 11.6
+    },
+    {
+      "text": "a",
+      "start": 11.625,
+      "end": 11.675
+    },
+    {
+      "text": "split",
+      "start": 11.7,
+      "end": 12.15
+    },
+    {
+      "text": "If",
+      "start": 13.0375,
+      "end": 13.225
+    },
+    {
+      "text": "I",
+      "start": 13.25,
+      "end": 13.35
+    },
+    {
+      "text": "give",
+      "start": 13.375,
+      "end": 13.525
+    },
+    {
+      "text": "you",
+      "start": 13.55,
+      "end": 13.6625
+    },
+    {
+      "text": "more",
+      "start": 13.675,
+      "end": 13.8875
+    },
+    {
+      "text": "to",
+      "start": 13.9125,
+      "end": 14.0125
+    },
+    {
+      "text": "learn",
+      "start": 14.0375,
+      "end": 14.2625
+    },
+    {
+      "text": "from",
+      "start": 14.275,
+      "end": 14.5125
+    },
+    {
+      "text": "fewer",
+      "start": 14.6875,
+      "end": 15.0625
+    },
+    {
+      "text": "are",
+      "start": 15.0875,
+      "end": 15.1875
+    },
+    {
+      "text": "left",
+      "start": 15.2125,
+      "end": 15.4375
+    },
+    {
+      "text": "to",
+      "start": 15.4625,
+      "end": 15.55
+    },
+    {
+      "text": "test",
+      "start": 15.575,
+      "end": 15.85
+    },
+    {
+      "text": "you",
+      "start": 15.875,
+      "end": 16.0875
+    },
+    {
+      "text": "And",
+      "start": 16.975,
+      "end": 17.1375
+    },
+    {
+      "text": "the",
+      "start": 17.1625,
+      "end": 17.2625
+    },
+    {
+      "text": "computer",
+      "start": 17.2875,
+      "end": 17.75
+    },
+    {
+      "text": "can",
+      "start": 17.775,
+      "end": 17.925
+    },
+    {
+      "text": "shuffle",
+      "start": 17.9375,
+      "end": 18.2875
+    },
+    {
+      "text": "them",
+      "start": 18.3,
+      "end": 18.4625
+    },
+    {
+      "text": "the",
+      "start": 18.4875,
+      "end": 18.5875
+    },
+    {
+      "text": "same",
+      "start": 18.6,
+      "end": 18.8875
+    },
+    {
+      "text": "way",
+      "start": 18.9,
+      "end": 19.0625
+    },
+    {
+      "text": "every",
+      "start": 19.0875,
+      "end": 19.325
+    },
+    {
+      "text": "time",
+      "start": 19.35,
+      "end": 19.7
+    },
+    {
+      "text": "using",
+      "start": 19.925,
+      "end": 20.2375
+    },
+    {
+      "text": "a",
+      "start": 20.2625,
+      "end": 20.3
+    },
+    {
+      "text": "number",
+      "start": 20.3125,
+      "end": 20.65
+    },
+    {
+      "text": "called",
+      "start": 20.675,
+      "end": 20.9125
+    },
+    {
+      "text": "a",
+      "start": 20.9375,
+      "end": 20.9875
+    },
+    {
+      "text": "seed",
+      "start": 21.0125,
+      "end": 21.425
+    },
+    {
+      "text": "You",
+      "start": 22.3,
+      "end": 22.5125
+    },
+    {
+      "text": "answer",
+      "start": 22.5375,
+      "end": 22.8375
+    },
+    {
+      "text": "first",
+      "start": 22.8625,
+      "end": 23.25
+    },
+    {
+      "text": "and",
+      "start": 23.4625,
+      "end": 23.5625
+    },
+    {
+      "text": "only",
+      "start": 23.5875,
+      "end": 23.8
+    },
+    {
+      "text": "then",
+      "start": 23.8125,
+      "end": 23.9875
+    },
+    {
+      "text": "do",
+      "start": 24.0125,
+      "end": 24.1875
+    },
+    {
+      "text": "I",
+      "start": 24.2125,
+      "end": 24.3375
+    },
+    {
+      "text": "open",
+      "start": 24.3625,
+      "end": 24.6625
+    },
+    {
+      "text": "the",
+      "start": 24.6875,
+      "end": 24.7875
+    },
+    {
+      "text": "real",
+      "start": 24.8,
+      "end": 25.0375
+    },
+    {
+      "text": "answer",
+      "start": 25.0625,
+      "end": 25.4875
+    },
+    {
+      "text": "Same",
+      "start": 26.375,
+      "end": 26.75
+    },
+    {
+      "text": "answer",
+      "start": 26.775,
+      "end": 27.1125
+    },
+    {
+      "text": "means",
+      "start": 27.1375,
+      "end": 27.3875
+    },
+    {
+      "text": "correct",
+      "start": 27.4125,
+      "end": 27.925
+    },
+    {
+      "text": "Different",
+      "start": 28.8125,
+      "end": 29.2125
+    },
+    {
+      "text": "answer",
+      "start": 29.2375,
+      "end": 29.575
+    },
+    {
+      "text": "means",
+      "start": 29.6,
+      "end": 29.8375
+    },
+    {
+      "text": "a",
+      "start": 29.8625,
+      "end": 29.925
+    },
+    {
+      "text": "mistake",
+      "start": 29.9375,
+      "end": 30.5
+    },
+    {
+      "text": "We",
+      "start": 31.3625,
+      "end": 31.5375
+    },
+    {
+      "text": "do",
+      "start": 31.5625,
+      "end": 31.725
+    },
+    {
+      "text": "this",
+      "start": 31.75,
+      "end": 31.9375
+    },
+    {
+      "text": "for",
+      "start": 31.9625,
+      "end": 32.15
+    },
+    {
+      "text": "every",
+      "start": 32.1625,
+      "end": 32.4
+    },
+    {
+      "text": "ball",
+      "start": 32.4125,
+      "end": 32.6875
+    },
+    {
+      "text": "in",
+      "start": 32.7,
+      "end": 32.7625
+    },
+    {
+      "text": "the",
+      "start": 32.7875,
+      "end": 32.8875
+    },
+    {
+      "text": "test",
+      "start": 32.9125,
+      "end": 33.175
+    },
+    {
+      "text": "tray",
+      "start": 33.1875,
+      "end": 33.4
+    },
+    {
+      "text": "and",
+      "start": 33.425,
+      "end": 33.5375
+    },
+    {
+      "text": "count",
+      "start": 33.55,
+      "end": 33.9625
+    },
+    {
+      "text": "So",
+      "start": 34.85,
+      "end": 35.05
+    },
+    {
+      "text": "what",
+      "start": 35.075,
+      "end": 35.2125
+    },
+    {
+      "text": "if",
+      "start": 35.225,
+      "end": 35.3125
+    },
+    {
+      "text": "I",
+      "start": 35.3375,
+      "end": 35.4
+    },
+    {
+      "text": "test",
+      "start": 35.4125,
+      "end": 35.6625
+    },
+    {
+      "text": "you",
+      "start": 35.6875,
+      "end": 35.8375
+    },
+    {
+      "text": "change",
+      "start": 35.9875,
+      "end": 36.2875
+    },
+    {
+      "text": "your",
+      "start": 36.3,
+      "end": 36.4375
+    },
+    {
+      "text": "settings",
+      "start": 36.4625,
+      "end": 36.8875
+    },
+    {
+      "text": "test",
+      "start": 37.075,
+      "end": 37.3125
+    },
+    {
+      "text": "you",
+      "start": 37.3375,
+      "end": 37.4375
+    },
+    {
+      "text": "again",
+      "start": 37.4625,
+      "end": 37.8
+    },
+    {
+      "text": "change",
+      "start": 37.975,
+      "end": 38.2875
+    },
+    {
+      "text": "them",
+      "start": 38.3,
+      "end": 38.425
+    },
+    {
+      "text": "again",
+      "start": 38.4375,
+      "end": 38.75
+    },
+    {
+      "text": "twenty",
+      "start": 38.9125,
+      "end": 39.1875
+    },
+    {
+      "text": "times",
+      "start": 39.2,
+      "end": 39.7
+    },
+    {
+      "text": "Then",
+      "start": 40.5625,
+      "end": 40.7625
+    },
+    {
+      "text": "you",
+      "start": 40.7875,
+      "end": 40.9
+    },
+    {
+      "text": "are",
+      "start": 40.9125,
+      "end": 41.0375
+    },
+    {
+      "text": "slowly",
+      "start": 41.0625,
+      "end": 41.5
+    },
+    {
+      "text": "learning",
+      "start": 41.525,
+      "end": 41.8625
+    },
+    {
+      "text": "my",
+      "start": 41.8875,
+      "end": 42.0
+    },
+    {
+      "text": "test",
+      "start": 42.025,
+      "end": 42.525
+    },
+    {
+      "text": "It",
+      "start": 43.4,
+      "end": 43.55
+    },
+    {
+      "text": "stops",
+      "start": 43.575,
+      "end": 43.8875
+    },
+    {
+      "text": "being",
+      "start": 43.9,
+      "end": 44.1125
+    },
+    {
+      "text": "a",
+      "start": 44.1375,
+      "end": 44.1875
+    },
+    {
+      "text": "surprise",
+      "start": 44.2125,
+      "end": 44.7875
+    },
+    {
+      "text": "and",
+      "start": 44.9625,
+      "end": 45.0875
+    },
+    {
+      "text": "the",
+      "start": 45.1125,
+      "end": 45.2125
+    },
+    {
+      "text": "score",
+      "start": 45.2375,
+      "end": 45.5
+    },
+    {
+      "text": "stops",
+      "start": 45.525,
+      "end": 45.8375
+    },
+    {
+      "text": "being",
+      "start": 45.85,
+      "end": 46.075
+    },
+    {
+      "text": "honest",
+      "start": 46.0875,
+      "end": 46.5375
+    }
+  ]
+}

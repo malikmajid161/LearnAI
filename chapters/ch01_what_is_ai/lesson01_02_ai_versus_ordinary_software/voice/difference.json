@@ -1,0 +1,14 @@
+{
+  "ordinary": {
+    "en": "Ordinary software follows a rule someone wrote. The phone opens only if every digit matches the saved PIN.",
+    "ur": "عام سافٹ ویئر انسان کے لکھے ہوئے اصول پر چلتا ہے۔ فون تبھی کھلتا ہے جب ہر ہندسہ محفوظ پِن سے مل جائے۔"
+  },
+  "ai": {
+    "en": "An AI model can use examples to make a guess. This simple face model compares the eyes, nose, and mouth with a saved example. It can accept a slightly different picture, but it can get a match wrong.",
+    "ur": "اے آئی ماڈل مثالوں کی مدد سے اندازہ لگا سکتا ہے۔ یہاں ماڈل آنکھوں، ناک اور منہ کو محفوظ تصویر سے ملاتا ہے۔ ذرا بدلی ہوئی تصویر بھی مل سکتی ہے، لیکن اندازہ غلط بھی ہو سکتا ہے۔"
+  },
+  "tryIt": {
+    "en": "Try changing one digit of the PIN. Then try a new picture of the same face. Why does one check fail while the other still works?",
+    "ur": "پِن کا ایک ہندسہ بدل کر دیکھیں۔ پھر اسی چہرے کی نئی تصویر آزمائیں۔ ایک طریقہ کام کیوں نہیں کرتا جبکہ دوسرا کر لیتا ہے؟"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "4.2.1.n": {
+      "en": "At the fruit desk, a sound fruit can be wrongly flagged as damaged. A damaged fruit can also be wrongly allowed through as sound. Both reduce accuracy, but their effects differ. Before choosing an improvement, identify which error occurred and inspect the examples that caused it. One overall percentage does not tell this whole story.",
+      "ur": "ٹھیک پھل کو غلطی سے خراب کہہ سکتے ہیں۔ خراب پھل کو بھی ٹھیک سمجھ کر آگے بھیج سکتے ہیں۔ دونوں درستگی گھٹاتے ہیں، مگر اثر الگ ہے۔ بہتری چننے سے پہلے غلطی اور اس کی مثالیں دیکھیں۔ ایک مجموعی شرح یہ پوری بات نہیں بتاتی۔"
+    },
+    "4.2.1.title": {
+      "en": "Two mistakes, different effects",
+      "ur": "دو غلطیاں، الگ اثر"
+    },
+    "4.2.2.n": {
+      "en": "In this lesson, Positive means flagging damage. Negative means not flagging damage. These words do not mean good and bad. They name the decisions being counted. Define the positive condition before using false positive or false negative. If the positive condition changes, those error names refer to different cases.",
+      "ur": "یہاں مثبت کا مطلب نقصان کا نشان لگانا ہے۔ منفی کا مطلب نشان نہ لگانا۔ یہ اچھا برا نہیں بتاتے بلکہ فیصلوں کے نام ہیں۔ غلط مثبت یا غلط منفی کہنے سے پہلے مثبت حالت بتائیں۔ مثبت حالت بدلنے سے ان غلطیوں کا مطلب بدل جاتا ہے۔"
+    },
+    "4.2.2.title": {
+      "en": "Define Positive first",
+      "ur": "پہلے مثبت کا مطلب"
+    },
+    "4.2.3.n": {
+      "en": "There are four inspection baskets. First read the checked condition: sound or damaged. Then read what Robo predicted. A sound fruit correctly allowed through belongs in one basket; a damaged fruit correctly flagged belongs in another. The other two baskets collect mistakes. These four destinations are the concrete version of a confusion matrix, a table that separates the kinds of result.",
+      "ur": "جانچ کی چار ٹوکریاں ہیں۔ پہلے جانچی حالت پڑھیں: ٹھیک یا خراب۔ پھر روبو کا اندازہ پڑھیں۔ درست آگے جانے والا ٹھیک پھل ایک ٹوکری میں اور درست نشان لگا خراب پھل دوسری میں ہے۔ باقی دو ٹوکریاں غلطیاں رکھتی ہیں۔ یہ چار منزلیں کنفیوژن میٹرکس کو سمجھاتی ہیں، جو نتیجوں کی قسم الگ کرنے والا جدول ہے۔"
+    },
+    "4.2.3.title": {
+      "en": "Give each case one cell",
+      "ur": "ہر مثال کا ایک خانہ"
+    },
+    "4.2.4.n": {
+      "en": "Follow a sound fruit into the unnecessary-inspection basket. Robo predicted damage, but the checked condition is sound. This is a false positive, or false alarm. It can cause extra checking of a fruit that did not need it. Read both conditions on the basket. Its position on the screen does not define the mistake; the actual and predicted conditions do.",
+      "ur": "ٹھیک پھل کو غیر ضروری جانچ کی ٹوکری میں جاتے دیکھیں۔ روبو نے خراب کہا مگر جانچی حالت ٹھیک ہے۔ یہ فالس پازیٹو یا غلط خطرہ ہے۔ ایسے پھل کی اضافی جانچ ہو سکتی ہے جسے ضرورت نہ تھی۔ ٹوکری کی دونوں حالتیں پڑھیں۔ اسکرین پر جگہ غلطی کی تعریف نہیں؛ اصل اور اندازے کی حالت تعریف ہیں۔"
+    },
+    "4.2.4.title": {
+      "en": "A false positive",
+      "ur": "غلط مثبت"
+    },
+    "4.2.5.n": {
+      "en": "Now follow a damaged fruit that Robo wrongly allows through. This is a false negative, or missed damage. It reaches a different mistake basket because its consequence differs from a false alarm. The damaged appearance represents the checked condition; it is not copied into the model as an answer. Every destination still comes from a real prediction and its separate reference.",
+      "ur": "اب خراب پھل دیکھیں جسے روبو غلط آگے جانے دیتا ہے۔ یہ فالس نیگیٹو یا چھوٹا ہوا نقصان ہے۔ اس کی غلطی کی ٹوکری الگ ہے کیونکہ اثر غلط خطرے سے مختلف ہے۔ خراب شکل جانچی حالت دکھاتی ہے؛ یہ ماڈل کو جواب بنا کر نہیں دی جاتی۔ ہر منزل اب بھی اصل اندازے اور الگ جانچے جواب سے آتی ہے۔"
+    },
+    "4.2.5.title": {
+      "en": "A false negative",
+      "ur": "غلط منفی"
+    },
+    "4.2.6.n": {
+      "en": "Move the decision control and recompute all predictions. Inspect both mistake counts. A setting may reduce one error while increasing the other. Do not assume one value is best everywhere. The useful trade-off depends on the task, the consequences of each mistake and results from a fair evaluation.",
+      "ur": "فیصلے کا کنٹرول بدل کر سب جواب دوبارہ نکالیں۔ دونوں غلطیوں کی تعداد دیکھیں۔ ایک کم تو دوسری بڑھ سکتی ہے۔ ایک قدر ہر جگہ بہترین نہیں۔ مناسب انتخاب کام، ہر غلطی کے اثر اور منصفانہ جانچ کے نتیجے پر منحصر ہے۔"
+    },
+    "4.2.6.title": {
+      "en": "Change the decision setting",
+      "ur": "فیصلے کی ترتیب بدلیں"
+    },
+    "4.2.7.n": {
+      "en": "Every tested fruit belongs in exactly one cell. All four cells must add to the tested total. The two matching cells add to the correct count used for accuracy. This table is called a confusion matrix: it shows which classes were confused. It does not explain every cause; inspect the data and model as well.",
+      "ur": "ہر جانچا پھل ایک خانے میں آتا ہے۔ چاروں جمع کریں تو کل تعداد ملے۔ درست دو خانے درستگی کی صحیح تعداد دیتے ہیں۔ اسے کنفیوژن میٹرکس کہتے ہیں: یہ قسموں کی الجھن دکھاتی ہے۔ ہر وجہ نہیں بتاتی؛ ڈیٹا اور ماڈل بھی دیکھیں۔"
+    },
+    "4.2.7.title": {
+      "en": "Check the total",
+      "ur": "کل تعداد جانچیں"
+    },
+    "4.2.8.n": {
+      "en": "Use the practical quiz to place inspection cards and explain which mistake matters in a stated situation. Compare both classes, not accuracy alone. Lesson 4.3 introduces a different problem: a model may follow training details too closely or be too limited to capture a useful pattern. Separate data helps us notice both problems.",
+      "ur": "عملی کوئز میں کارڈ رکھیں اور دی گئی صورت میں اہم غلطی کی وجہ بتائیں۔ دونوں قسمیں دیکھیں، صرف درستگی نہیں۔ سبق ۴.۳ میں ماڈل تربیتی تفصیل کے بہت پیچھے چل سکتا ہے یا مفید انداز پکڑنے میں محدود ہو سکتا ہے۔ الگ ڈیٹا دونوں مسئلے دکھاتا ہے۔"
+    },
+    "4.2.8.title": {
+      "en": "Choose an improvement with evidence",
+      "ur": "ثبوت سے بہتری چنیں"
+    },
+    "4.2.quiz.1": {
+      "en": "The reference says sound but Robo flags damage. Which mistake occurred?",
+      "ur": "اصل جواب ٹھیک ہے مگر روبو خراب کہتا ہے۔ کون سی غلطی ہے؟"
+    },
+    "4.2.quiz.1.why": {
+      "en": "A false alarm sends sound fruit for an unnecessary inspection. Missed damage is the opposite: damaged fruit is allowed through as sound. Compare both the reference and prediction.",
+      "ur": "غلط خطرہ ٹھیک پھل کی غیر ضروری جانچ کرواتا ہے۔ چھوٹا نقصان الٹ ہے: خراب پھل ٹھیک کہہ کر نکلتا ہے۔ اصل اور اندازہ دونوں ملائیں۔"
+    },
+    "4.2.quiz.1.0": {
+      "en": "A false alarm",
+      "ur": "غلط خطرے کا نشان"
+    },
+    "4.2.quiz.1.1": {
+      "en": "Missed damage",
+      "ur": "چھوٹا ہوا نقصان"
+    },
+    "4.2.quiz.1.2": {
+      "en": "A correct damage detection",
+      "ur": "درست نقصان کی شناخت"
+    },
+    "4.2.quiz.2": {
+      "en": "The reference says damaged but Robo says sound. Which count increases?",
+      "ur": "اصل جواب خراب ہے مگر روبو ٹھیک کہتا ہے۔ کون سی گنتی بڑھے گی؟"
+    },
+    "4.2.quiz.2.why": {
+      "en": "This damaged fruit was not flagged, so it is a missed case. It belongs in the reference-damaged, predicted-sound cell of the table, not among correct predictions.",
+      "ur": "اس خراب پھل پر نشان نہیں لگا اس لیے نقصان چھوٹا۔ جدول میں اصل خراب اور اندازہ ٹھیک کے خانے میں جائے گا، درست اندازوں میں نہیں۔"
+    },
+    "4.2.quiz.2.0": {
+      "en": "Missed damage",
+      "ur": "چھوٹا ہوا نقصان"
+    },
+    "4.2.quiz.2.1": {
+      "en": "False alarms on sound fruit",
+      "ur": "ٹھیک پھل پر غلط خطرے"
+    },
+    "4.2.quiz.2.2": {
+      "en": "Correct predictions",
+      "ur": "درست اندازے"
+    },
+    "4.2.quiz.3": {
+      "en": "Lowering the share required to flag damage changes the errors. What should you do?",
+      "ur": "خراب کہنے کے لیے ضروری حصہ کم کرنے سے غلطیاں بدلتی ہیں۔ کیا کریں؟"
+    },
+    "4.2.quiz.3.why": {
+      "en": "A lower threshold can flag more fruit, reducing some misses while adding false alarms. Inspect the actual computed table and the cost of each mistake; changing reference answers would hide errors.",
+      "ur": "کم حد زیادہ پھل پر نشان لگا سکتی ہے؛ کچھ نقصان کم چھوٹے مگر غلط خطرے بڑھیں۔ اصل جدول اور ہر غلطی کا اثر دیکھیں؛ جواب بدلنا غلطی چھپائے گا۔"
+    },
+    "4.2.quiz.3.0": {
+      "en": "Compare missed damage and false alarms for the same test records",
+      "ur": "اسی جانچ پر چھوٹا نقصان اور غلط خطرے ملائیں"
+    },
+    "4.2.quiz.3.1": {
+      "en": "Assume a lower setting always removes every mistake",
+      "ur": "سمجھیں کم ترتیب ہر غلطی ختم کرتی ہے"
+    },
+    "4.2.quiz.3.2": {
+      "en": "Change the reference answers to match Robo",
+      "ur": "اصل جواب روبو جیسے بنا دیں"
+    }
+  }
+}

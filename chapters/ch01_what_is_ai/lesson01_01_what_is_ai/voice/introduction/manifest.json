@@ -1,0 +1,365 @@
+{
+  "model": "eleven_v3",
+  "clips": [
+    {
+      "id": "intro.hallway.0",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "LcsFklhuq631O25mefOw",
+      "path": "en/intro.hallway.0.wav",
+      "duration_ms": 4651,
+      "signature": "d675cb3ce4ab9efb3e5b67043af46951aa04558d7d8228d8b865ec8a73937abd"
+    },
+    {
+      "id": "intro.hallway.0",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "qKbNPDDrDwcPPzKJR0ws",
+      "path": "ur/intro.hallway.0.wav",
+      "duration_ms": 5931,
+      "signature": "1956d5df00424e0f655cd26e3e4327c32df82d1a2a854a0458ace554884d494e"
+    },
+    {
+      "id": "intro.hallway.1",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "VHpA4wsDLZdVuPJhUokG",
+      "path": "en/intro.hallway.1.wav",
+      "duration_ms": 5852,
+      "signature": "0e601a67f805602dd37bc60a578e9ff40e5bdeae4913d72db4c5aa748782b990"
+    },
+    {
+      "id": "intro.hallway.1",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "QxMFvz9SaHRgle2JANiq",
+      "path": "ur/intro.hallway.1.wav",
+      "duration_ms": 5304,
+      "signature": "2172379fa66726f2b41b0d75935bd6661f001e3c96c55a7718eb9c53b112dd7d"
+    },
+    {
+      "id": "intro.hallway.2",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "hJEaLT9g5xn16zrKlXJr",
+      "path": "en/intro.hallway.2.wav",
+      "duration_ms": 8961,
+      "signature": "177526ab764cad43b63cd7efffe6d129eb77af584cdd8d8a9c19726c283d8912"
+    },
+    {
+      "id": "intro.hallway.2",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "gO4HQ1w9W1a3GCWQQDH5",
+      "path": "ur/intro.hallway.2.wav",
+      "duration_ms": 12174,
+      "signature": "362c2ce034dbd2ec036db9dfebcc56341460f8c428d589d49fe6281d3d356077"
+    },
+    {
+      "id": "intro.meaning.0",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "stcNnMgnqFsEUpxkl253",
+      "path": "en/intro.meaning.0.wav",
+      "duration_ms": 9457,
+      "signature": "3690cd61db070be2861b2c76ba35c105150d78a063739635e9bf8802e364b651"
+    },
+    {
+      "id": "intro.meaning.0",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "w7h8ogSaJZl3iHZuWGmr",
+      "path": "ur/intro.meaning.0.wav",
+      "duration_ms": 9222,
+      "signature": "7dbab3ff4583dd2bf7a3614d70dc42569796040762b533e40810361372c60bed"
+    },
+    {
+      "id": "intro.meaning.1",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "nOcYdNqAK3Xevr79CPQd",
+      "path": "en/intro.meaning.1.wav",
+      "duration_ms": 11861,
+      "signature": "82bd61c3b126d8731ad727bf64ec848c633041cdf025f520328936f43bfdc8c0"
+    },
+    {
+      "id": "intro.meaning.1",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "xE3Q4ew4mZN9QkRVP7BA",
+      "path": "ur/intro.meaning.1.wav",
+      "duration_ms": 10424,
+      "signature": "41840e0528cfed7884a5c2dbdcc26c2dd38b50aa52e54887ecbee82e43ed9e1a"
+    },
+    {
+      "id": "intro.meaning.2",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "5KI5aYjN0H1zfS0TlJou",
+      "path": "en/intro.meaning.2.wav",
+      "duration_ms": 8177,
+      "signature": "a35a78ff26f1ebb0d45dddc53504a1d85224cc7fcde5262e07cf24fc0042fcb2"
+    },
+    {
+      "id": "intro.meaning.2",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "pYyf4pokpn3354kTVX3U",
+      "path": "ur/intro.meaning.2.wav",
+      "duration_ms": 10581,
+      "signature": "d97eb39884f1131fc6dba2a6addde1a47bc82d6f858dec6c1b831840ca8d6421"
+    },
+    {
+      "id": "intro.face.0",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "Qh2ZFUNr85QC9rxSRL4H",
+      "path": "en/intro.face.0.wav",
+      "duration_ms": 4651,
+      "signature": "2112a5a5f8a970f01a23431e24c51087d009f66d00cd952b96d94e81ad33071f"
+    },
+    {
+      "id": "intro.face.0",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "9fqmRo0Cg5cbFfuUx1I7",
+      "path": "ur/intro.face.0.wav",
+      "duration_ms": 5043,
+      "signature": "e1794a4579e25cc0037ab3939bf72037587f9dec7a22cf5902a03783c3ef97a3"
+    },
+    {
+      "id": "intro.face.1",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "DpeCm0lbqa6JZZC8drzZ",
+      "path": "en/intro.face.1.wav",
+      "duration_ms": 8491,
+      "signature": "6766f3adeada7041c02f99cc269e7352e6f9646e9fcf9b0cdd8e3640d1bb955c"
+    },
+    {
+      "id": "intro.face.1",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "y03l2qH8dr8ELnfrFc4Q",
+      "path": "ur/intro.face.1.wav",
+      "duration_ms": 10163,
+      "signature": "960f93c6c7ac66510326f7443216bc99ba6679719351da5d0e5fd097e88e9691"
+    },
+    {
+      "id": "intro.face.2",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "rHXMccMRGkmaetEZsEmF",
+      "path": "en/intro.face.2.wav",
+      "duration_ms": 5696,
+      "signature": "17b6bc9c51351e47f63c5bd4d0088f41dd55794d6de4ccefd06d09e7163cdefe"
+    },
+    {
+      "id": "intro.face.2",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "syOg8wFqeJziejPx1NIa",
+      "path": "ur/intro.face.2.wav",
+      "duration_ms": 6741,
+      "signature": "6d5f2285f0a69bc52b06f93493820ada29d5a78d55ae0c944c851a59ea85ec48"
+    },
+    {
+      "id": "intro.library.0",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "enmQfaWIb58vVa1ULtMP",
+      "path": "en/intro.library.0.wav",
+      "duration_ms": 10502,
+      "signature": "f5668a6253c67a9f15c22bc9a2cc753c7b69ea016e81c4986a8e1fd22eefca09"
+    },
+    {
+      "id": "intro.library.0",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "qidFMBRY5u33IjliJddW",
+      "path": "ur/intro.library.0.wav",
+      "duration_ms": 14003,
+      "signature": "473e4687201991f67eeb0b61690a9a14ba4dd1600247688cfab271028cad4798"
+    },
+    {
+      "id": "intro.library.1",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "1tsheZoffZPlIocOnl0m",
+      "path": "en/intro.library.1.wav",
+      "duration_ms": 12096,
+      "signature": "3585241357f2666da2ecc1e344c296e651b434e41bdd3c20ce78ae19975f093c"
+    },
+    {
+      "id": "intro.library.1",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "WYfWqKl8MKj0WmvpEGEZ",
+      "path": "ur/intro.library.1.wav",
+      "duration_ms": 16171,
+      "signature": "a1a42bd89919bb6a63d7642250a106b4fb688a23062a2f2add6262f1a502aad7"
+    },
+    {
+      "id": "intro.library.2",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "V1Z1xSguE06G0X1aO75l",
+      "path": "en/intro.library.2.wav",
+      "duration_ms": 8021,
+      "signature": "224af70d5c76220421bf6576603e80087f142bd23295ded5129b40993a38c5ec"
+    },
+    {
+      "id": "intro.library.2",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "G9dJc2cZxGWDjYUsMRan",
+      "path": "ur/intro.library.2.wav",
+      "duration_ms": 9144,
+      "signature": "4f764f98c1dbbef807343bbd1379e15c98bd6317310b79613eb21e91d676e2e8"
+    },
+    {
+      "id": "intro.video.0",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "bgs7tNGwGhbJ96ooBdhR",
+      "path": "en/intro.video.0.wav",
+      "duration_ms": 3606,
+      "signature": "cea1321a08434c771dd47a7969ff96d2907eadee13ecccc0a959b41cd60dfcc3"
+    },
+    {
+      "id": "intro.video.0",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "9bx5D3Rk1XIehk7kLgJe",
+      "path": "ur/intro.video.0.wav",
+      "duration_ms": 5382,
+      "signature": "b01f7f0a4a93626f5b75381aac719617a8b464fe1b2dfa4309f90f091befef44"
+    },
+    {
+      "id": "intro.video.1",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "NRv5zROv603cydOl0EbD",
+      "path": "en/intro.video.1.wav",
+      "duration_ms": 8491,
+      "signature": "1f181f9c743063befa4ef57a524bdd2e960746af66b824e73383fbb3cab6823b"
+    },
+    {
+      "id": "intro.video.1",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "GkmZuyzB3lI2eHeUcxDx",
+      "path": "ur/intro.video.1.wav",
+      "duration_ms": 11286,
+      "signature": "ac6c534edb79817968e1d62d085b4ad88b32fc7c8c3f00b7390735170fae6d10"
+    },
+    {
+      "id": "intro.video.2",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "qquOATzFZGUkf46fi0mw",
+      "path": "en/intro.video.2.wav",
+      "duration_ms": 5304,
+      "signature": "25cab4363e6dfdf9139fc68d0eeb033bc708a7f6a999c0b3510f69b9380cf840"
+    },
+    {
+      "id": "intro.video.2",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "rp8xM2PF2CqGKpcAJqxl",
+      "path": "ur/intro.video.2.wav",
+      "duration_ms": 6088,
+      "signature": "8437471bc98c616c041075dca51dae40b4c337d3dad37112155d8ab2730f3df6"
+    },
+    {
+      "id": "intro.recap.0",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "sp7ss7842lRzEb8djkmM",
+      "path": "en/intro.recap.0.wav",
+      "duration_ms": 5121,
+      "signature": "914e9938408188fa1029924ce42f203df3f8e1ea1e193708f8edefc7d5568e2d"
+    },
+    {
+      "id": "intro.recap.0",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "N2EU0Xp4pIQgMWVxU81H",
+      "path": "ur/intro.recap.0.wav",
+      "duration_ms": 7942,
+      "signature": "28ca4e3452abf3de08232ced9cdc66cad62c10974bdcbc3b1be6751ce54a1b68"
+    },
+    {
+      "id": "intro.recap.1",
+      "language": "en",
+      "speaker": "student",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "generation_id": "O3CxJkz9NESRnTDXouK0",
+      "path": "en/intro.recap.1.wav",
+      "duration_ms": 4808,
+      "signature": "5b83cbf0b0a89422ca3362c1cbb1c4c79af3073d59855776efc166b3589066f9"
+    },
+    {
+      "id": "intro.recap.1",
+      "language": "ur",
+      "speaker": "student",
+      "voice_id": "2pg8v7TIQjDTP7apefCe",
+      "generation_id": "mUiGtbzuAr6GeR8sguh4",
+      "path": "ur/intro.recap.1.wav",
+      "duration_ms": 6244,
+      "signature": "03c4bf98b6d36a9702510e9b43b92fda61f2269f192d4d0ce56feb304de886c7"
+    },
+    {
+      "id": "intro.recap.2",
+      "language": "en",
+      "speaker": "teacher",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "generation_id": "wmfZ4EK7l0bnRZegD7u9",
+      "path": "en/intro.recap.2.wav",
+      "duration_ms": 3136,
+      "signature": "036ad9c023401d585c363afb6728fc0a6aae9102c0790e193e6fa9405c575eed"
+    },
+    {
+      "id": "intro.recap.2",
+      "language": "ur",
+      "speaker": "teacher",
+      "voice_id": "VJLzaEMetiY2qW89X7GM",
+      "generation_id": "SGoqlwIKHetil7Ew8thF",
+      "path": "ur/intro.recap.2.wav",
+      "duration_ms": 2822,
+      "signature": "eaaefd63fedfdad8c34454aad97d25db20663a0eefa94e59702b5900b6e9d853"
+    }
+  ]
+}

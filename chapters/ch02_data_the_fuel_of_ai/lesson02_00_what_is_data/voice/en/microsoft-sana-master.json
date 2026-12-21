@@ -1,0 +1,402 @@
+{
+  "text": "Robo, the school fair is busy. If someone asks tomorrow how many people came, will I remember the exact number? In three example rounds, we recorded four, eight and twelve visitors. Now I can check the record instead of relying on memory. Can a model use these counts to guess the next round? In the new example round, ten visitors actually arrive. That observation differs from the model's guess. I should record ten, not replace it with the prediction.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.5875
+    },
+    {
+      "text": "the",
+      "start": 0.725,
+      "end": 0.8375
+    },
+    {
+      "text": "school",
+      "start": 0.8625,
+      "end": 1.1625
+    },
+    {
+      "text": "fair",
+      "start": 1.1875,
+      "end": 1.4375
+    },
+    {
+      "text": "is",
+      "start": 1.4625,
+      "end": 1.5875
+    },
+    {
+      "text": "busy",
+      "start": 1.6125,
+      "end": 2.0375
+    },
+    {
+      "text": "If",
+      "start": 2.9125,
+      "end": 3.0875
+    },
+    {
+      "text": "someone",
+      "start": 3.1,
+      "end": 3.4125
+    },
+    {
+      "text": "asks",
+      "start": 3.4375,
+      "end": 3.75
+    },
+    {
+      "text": "tomorrow",
+      "start": 3.775,
+      "end": 4.1875
+    },
+    {
+      "text": "how",
+      "start": 4.2125,
+      "end": 4.3875
+    },
+    {
+      "text": "many",
+      "start": 4.4,
+      "end": 4.65
+    },
+    {
+      "text": "people",
+      "start": 4.675,
+      "end": 5.0375
+    },
+    {
+      "text": "came",
+      "start": 5.0625,
+      "end": 5.4125
+    },
+    {
+      "text": "will",
+      "start": 5.6625,
+      "end": 5.8125
+    },
+    {
+      "text": "I",
+      "start": 5.8375,
+      "end": 5.925
+    },
+    {
+      "text": "remember",
+      "start": 5.95,
+      "end": 6.3875
+    },
+    {
+      "text": "the",
+      "start": 6.4125,
+      "end": 6.5
+    },
+    {
+      "text": "exact",
+      "start": 6.525,
+      "end": 6.975
+    },
+    {
+      "text": "number",
+      "start": 6.9875,
+      "end": 7.425
+    },
+    {
+      "text": "In",
+      "start": 8.3,
+      "end": 8.4875
+    },
+    {
+      "text": "three",
+      "start": 8.5125,
+      "end": 8.7375
+    },
+    {
+      "text": "example",
+      "start": 8.7625,
+      "end": 9.2375
+    },
+    {
+      "text": "rounds",
+      "start": 9.2625,
+      "end": 9.6625
+    },
+    {
+      "text": "we",
+      "start": 9.85,
+      "end": 9.975
+    },
+    {
+      "text": "recorded",
+      "start": 10.0,
+      "end": 10.4375
+    },
+    {
+      "text": "four",
+      "start": 10.4625,
+      "end": 10.7875
+    },
+    {
+      "text": "eight",
+      "start": 10.9875,
+      "end": 11.175
+    },
+    {
+      "text": "and",
+      "start": 11.275,
+      "end": 11.375
+    },
+    {
+      "text": "twelve",
+      "start": 11.3875,
+      "end": 11.6625
+    },
+    {
+      "text": "visitors",
+      "start": 11.6875,
+      "end": 12.2375
+    },
+    {
+      "text": "Now",
+      "start": 13.125,
+      "end": 13.3875
+    },
+    {
+      "text": "I",
+      "start": 13.4,
+      "end": 13.475
+    },
+    {
+      "text": "can",
+      "start": 13.5,
+      "end": 13.6625
+    },
+    {
+      "text": "check",
+      "start": 13.675,
+      "end": 13.9125
+    },
+    {
+      "text": "the",
+      "start": 13.9375,
+      "end": 14.0375
+    },
+    {
+      "text": "record",
+      "start": 14.0625,
+      "end": 14.4
+    },
+    {
+      "text": "instead",
+      "start": 14.425,
+      "end": 14.775
+    },
+    {
+      "text": "of",
+      "start": 14.7875,
+      "end": 14.8625
+    },
+    {
+      "text": "relying",
+      "start": 14.8875,
+      "end": 15.3
+    },
+    {
+      "text": "on",
+      "start": 15.325,
+      "end": 15.45
+    },
+    {
+      "text": "memory",
+      "start": 15.475,
+      "end": 15.9625
+    },
+    {
+      "text": "Can",
+      "start": 16.85,
+      "end": 17.025
+    },
+    {
+      "text": "a",
+      "start": 17.05,
+      "end": 17.1
+    },
+    {
+      "text": "model",
+      "start": 17.1125,
+      "end": 17.45
+    },
+    {
+      "text": "use",
+      "start": 17.475,
+      "end": 17.7
+    },
+    {
+      "text": "these",
+      "start": 17.725,
+      "end": 17.925
+    },
+    {
+      "text": "counts",
+      "start": 17.95,
+      "end": 18.25
+    },
+    {
+      "text": "to",
+      "start": 18.275,
+      "end": 18.375
+    },
+    {
+      "text": "guess",
+      "start": 18.4,
+      "end": 18.6125
+    },
+    {
+      "text": "the",
+      "start": 18.625,
+      "end": 18.7125
+    },
+    {
+      "text": "next",
+      "start": 18.7375,
+      "end": 19.0
+    },
+    {
+      "text": "round",
+      "start": 19.025,
+      "end": 19.425
+    },
+    {
+      "text": "In",
+      "start": 20.3125,
+      "end": 20.475
+    },
+    {
+      "text": "the",
+      "start": 20.4875,
+      "end": 20.5625
+    },
+    {
+      "text": "new",
+      "start": 20.575,
+      "end": 20.7375
+    },
+    {
+      "text": "example",
+      "start": 20.75,
+      "end": 21.25
+    },
+    {
+      "text": "round",
+      "start": 21.275,
+      "end": 21.6
+    },
+    {
+      "text": "ten",
+      "start": 21.8,
+      "end": 22.0125
+    },
+    {
+      "text": "visitors",
+      "start": 22.0375,
+      "end": 22.5125
+    },
+    {
+      "text": "actually",
+      "start": 22.5375,
+      "end": 22.9875
+    },
+    {
+      "text": "arrive",
+      "start": 23.0125,
+      "end": 23.525
+    },
+    {
+      "text": "That",
+      "start": 24.4,
+      "end": 24.65
+    },
+    {
+      "text": "observation",
+      "start": 24.675,
+      "end": 25.375
+    },
+    {
+      "text": "differs",
+      "start": 25.4,
+      "end": 25.7625
+    },
+    {
+      "text": "from",
+      "start": 25.7875,
+      "end": 25.95
+    },
+    {
+      "text": "the",
+      "start": 25.975,
+      "end": 26.0625
+    },
+    {
+      "text": "model's",
+      "start": 26.0875,
+      "end": 26.4875
+    },
+    {
+      "text": "guess",
+      "start": 26.5125,
+      "end": 26.9625
+    },
+    {
+      "text": "I",
+      "start": 27.85,
+      "end": 28.0125
+    },
+    {
+      "text": "should",
+      "start": 28.0375,
+      "end": 28.225
+    },
+    {
+      "text": "record",
+      "start": 28.25,
+      "end": 28.6375
+    },
+    {
+      "text": "ten",
+      "start": 28.6625,
+      "end": 28.975
+    },
+    {
+      "text": "not",
+      "start": 29.2125,
+      "end": 29.4125
+    },
+    {
+      "text": "replace",
+      "start": 29.4375,
+      "end": 29.85
+    },
+    {
+      "text": "it",
+      "start": 29.8625,
+      "end": 29.975
+    },
+    {
+      "text": "with",
+      "start": 30.0,
+      "end": 30.125
+    },
+    {
+      "text": "the",
+      "start": 30.15,
+      "end": 30.2375
+    },
+    {
+      "text": "prediction",
+      "start": 30.25,
+      "end": 30.8125
+    }
+  ]
+}
