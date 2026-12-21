@@ -1,0 +1,140 @@
+{
+  "strings": {
+    "2.3.4.w.title": {
+      "en": "When the data is uneven",
+      "ur": "Jab data mein tawazun na ho"
+    },
+    "2.3.4.w.intro": {
+      "en": "This sample has one missing value and more Sunny than Rainy labels. Inspect the dataset, find what is uneven, then run the same model and see which complete examples it can use.",
+      "ur": "Is misaali dataset mein aik value missing hai aur Sunny labels Rainy se zyada hain. Data dekho, kami dhoondo, phir wohi model chala kar dekho ke woh kin mukammal misaalon ko istemal kar sakta hai."
+    },
+    "2.3.4.w.guide.title": {
+      "en": "Your data-quality guide",
+      "ur": "Data quality ki guide"
+    },
+    "2.3.4.w.guide.body": {
+      "en": "First compare total rows, usable rows, missing values, and label counts. Then run the model. Ask which examples it had to ignore and which label appears most often.",
+      "ur": "Pehle kul rows, usable rows, missing values aur labels ki tadaad compare karo. Phir model chalao. Socho kin misaalon ko nazarandaz karna para aur kaunsa label sab se zyada hai."
+    },
+    "2.3.4.w.hint": {
+      "en": "A missing feature makes a row unusable in this small model. Uneven label counts can also shape which pattern is easiest to learn. The counts describe this sample; they do not prove that every model will behave the same way.",
+      "ur": "Missing feature ki wajah se yeh chhota model us row ko istemal nahi kar sakta. Labels ki mukhtalif tadaad bhi seekhe jane wale pattern par asar daal sakti hai. Counts isi sample ke hain; yeh sabit nahi karte ke har model ka rawayya aisa hoga."
+    },
+    "2.3.4.w.hint.button": {
+      "en": "Show a hint",
+      "ur": "Ishara dikhayein"
+    },
+    "2.3.4.w.rows.title": {
+      "en": "Your labelled examples",
+      "ur": "Aap ki label wali misaalein"
+    },
+    "2.3.4.w.rows.example": {
+      "en": "Example",
+      "ur": "Misaal"
+    },
+    "2.3.4.w.rows.feature": {
+      "en": "Feature",
+      "ur": "Feature"
+    },
+    "2.3.4.w.rows.label": {
+      "en": "Label",
+      "ur": "Label"
+    },
+    "2.3.4.w.rows.add": {
+      "en": "Add example",
+      "ur": "Misaal jorein"
+    },
+    "2.3.4.w.rows.remove": {
+      "en": "Remove example",
+      "ur": "Misaal hatayein"
+    },
+    "2.3.4.w.rows.missing": {
+      "en": "Missing",
+      "ur": "Missing"
+    },
+    "2.3.4.w.stats.title": {
+      "en": "Dataset check",
+      "ur": "Dataset ki jaanch"
+    },
+    "2.3.4.w.stats.total": {
+      "en": "Total rows",
+      "ur": "Kul rows"
+    },
+    "2.3.4.w.stats.usable": {
+      "en": "Usable",
+      "ur": "Qabil-e-istemal"
+    },
+    "2.3.4.w.stats.missing": {
+      "en": "Missing values",
+      "ur": "Missing values"
+    },
+    "2.3.4.w.stats.labels": {
+      "en": "Label balance",
+      "ur": "Labels ka tawazun"
+    },
+    "2.3.4.w.predict.title": {
+      "en": "Try a new weather reading",
+      "ur": "Mausam ki nayi reading azmayein"
+    },
+    "2.3.4.w.predict.query": {
+      "en": "This new example is not in the table yet.",
+      "ur": "Yeh nayi misaal abhi table mein nahi hai."
+    },
+    "2.3.4.w.predict.run": {
+      "en": "Run nearest-example model",
+      "ur": "Nearest-example model chalayein"
+    },
+    "2.3.4.w.predict.prediction": {
+      "en": "Model prediction",
+      "ur": "Model ki prediction"
+    },
+    "2.3.4.w.predict.nearest": {
+      "en": "Nearest example",
+      "ur": "Qareebi misaal"
+    },
+    "2.3.4.w.predict.distance": {
+      "en": "Normalized distance",
+      "ur": "Normalize kiya hua distance"
+    },
+    "2.3.4.w.predict.threshold": {
+      "en": "Unknown threshold",
+      "ur": "Unknown threshold"
+    },
+    "2.3.4.w.predict.expected": {
+      "en": "Known label for this check",
+      "ur": "Is jaanch ka maloom label"
+    },
+    "2.3.4.w.predict.correct": {
+      "en": "The current nearest example has this label.",
+      "ur": "Mojooda qareebi misaal ka yehi label hai."
+    },
+    "2.3.4.w.predict.wrong": {
+      "en": "The edited examples lead to a different label, or none is close enough.",
+      "ur": "Badli hui misaalein mukhtalif label deti hain, ya koi misaal kaafi qareeb nahi."
+    },
+    "2.3.4.w.predict.unknown": {
+      "en": "Unknown — no usable example is close enough.",
+      "ur": "Unknown — koi qabil-e-istemal misaal kaafi qareeb nahi."
+    },
+    "2.3.4.w.keyboard": {
+      "en": "Edit cells with Tab and the arrow keys. Blank a feature to mark it missing; use the label menu to correct an example.",
+      "ur": "Cells ko Tab aur arrow keys se badlein. Feature khaali kar ke missing dikhayein; misaal theek karne ke liye label menu use karein."
+    },
+    "2.3.4.w.feature.daylight": {
+      "en": "Daylight (hours)",
+      "ur": "Dhoop (ghantay)"
+    },
+    "2.3.4.w.feature.humidity": {
+      "en": "Humidity (%)",
+      "ur": "Humidity (%)"
+    },
+    "2.3.4.w.class.sunny": {
+      "en": "Sunny",
+      "ur": "Dhoop wala"
+    },
+    "2.3.4.w.class.rainy": {
+      "en": "Rainy",
+      "ur": "Barish wala"
+    }
+  }
+}

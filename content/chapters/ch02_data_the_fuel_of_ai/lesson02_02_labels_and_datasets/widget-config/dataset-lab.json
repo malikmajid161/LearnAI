@@ -1,0 +1,50 @@
+{
+  "titleId": "2.2.4.w.title",
+  "introId": "2.2.4.w.intro",
+  "guideTitleId": "2.2.4.w.guide.title",
+  "guideId": "2.2.4.w.guide.body",
+  "hintId": "2.2.4.w.hint",
+  "hintButtonId": "2.2.4.w.hint.button",
+  "rowsTitleId": "2.2.4.w.rows.title",
+  "exampleLabelId": "2.2.4.w.rows.example",
+  "featureHeadingId": "2.2.4.w.rows.feature",
+  "labelHeadingId": "2.2.4.w.rows.label",
+  "addRowId": "2.2.4.w.rows.add",
+  "removeRowId": "2.2.4.w.rows.remove",
+  "missingLabelId": "2.2.4.w.rows.missing",
+  "statsTitleId": "2.2.4.w.stats.title",
+  "totalRowsId": "2.2.4.w.stats.total",
+  "usableRowsId": "2.2.4.w.stats.usable",
+  "missingCellsId": "2.2.4.w.stats.missing",
+  "predictionTitleId": "2.2.4.w.predict.title",
+  "queryTitleId": "2.2.4.w.predict.query",
+  "runButtonId": "2.2.4.w.predict.run",
+  "predictionLabelId": "2.2.4.w.predict.prediction",
+  "nearestLabelId": "2.2.4.w.predict.nearest",
+  "distanceLabelId": "2.2.4.w.predict.distance",
+  "thresholdLabelId": "2.2.4.w.predict.threshold",
+  "expectedLabelId": "2.2.4.w.predict.expected",
+  "correctFeedbackId": "2.2.4.w.predict.correct",
+  "wrongFeedbackId": "2.2.4.w.predict.wrong",
+  "noUsableRowsId": "2.2.4.w.predict.unknown",
+  "countsTitleId": "2.2.4.w.stats.labels",
+  "keyboardHelpId": "2.2.4.w.keyboard",
+  "unknownThreshold": 0.3,
+  "features": [
+    { "id": "daylight", "labelId": "2.2.4.w.feature.daylight", "min": 0, "max": 10, "step": 0.1 },
+    { "id": "humidity", "labelId": "2.2.4.w.feature.humidity", "min": 0, "max": 100, "step": 1 }
+  ],
+  "labels": [
+    { "id": "sunny", "labelId": "2.2.4.w.class.sunny", "color": "#d3942e" },
+    { "id": "rainy", "labelId": "2.2.4.w.class.rainy", "color": "#3f6f9f" }
+  ],
+  "examples": [
+    { "id": "ex-01", "values": { "daylight": 8, "humidity": 25 }, "labelId": "sunny" },
+    { "id": "ex-02", "values": { "daylight": 7, "humidity": 40 }, "labelId": "sunny" },
+    { "id": "ex-03", "values": { "daylight": 9, "humidity": 20 }, "labelId": "sunny" },
+    { "id": "ex-04", "values": { "daylight": 2, "humidity": 85 }, "labelId": "rainy" },
+    { "id": "ex-05", "values": { "daylight": 3, "humidity": 70 }, "labelId": "rainy" },
+    { "id": "ex-06", "values": { "daylight": 1, "humidity": 95 }, "labelId": "rainy" }
+  ],
+  "query": { "values": { "daylight": 4.2, "humidity": 65 }, "expectedLabelId": "rainy" }
+}
