@@ -1,3 +1,4 @@
+// Player view implementation. Owner: Majid.
 import { useEffect, useState, type ReactNode } from "react";
 import type { Language, Player, Speed } from "../engine/index";
 
@@ -24,15 +25,22 @@ export interface PlayerViewProps {
   player: Player;
   labels: PlayerLabels;
   stage?: ReactNode;
+  captionInStage?: boolean;
+  onLanguageChange?: (language: Language) => void;
   activity?: ReactNode;
+  status?: ReactNode;
   onHint?: () => void;
   reduceMotion?: boolean;
 }
+/** Player View at this module boundary. */
 export function PlayerView({
   player,
   labels,
   stage,
+  captionInStage = false,
+  onLanguageChange,
   activity,
+  status,
   onHint,
   reduceMotion = false,
 }: PlayerViewProps) {
@@ -42,6 +50,16 @@ export function PlayerView({
     setState(player.getState());
     return off;
   }, [player]);
+  const caption = (
+    <p
+      className="course-caption"
+      data-role="caption"
+      dir={state.lang === "ur" ? "rtl" : "ltr"}
+      aria-live="polite"
+    >
+      {state.caption}
+    </p>
+  );
   return (
     <section
       data-role="player"
@@ -59,12 +77,12 @@ export function PlayerView({
           />
         ))}
       </div>
-      <div data-role="stage" dir="ltr">
+      <div data-role="stage" className="course-stage" dir="ltr">
         {stage}
+        {captionInStage && caption}
       </div>
-      <p data-role="caption" aria-live="polite">
-        {state.caption}
-      </p>
+      {!captionInStage && caption}
+      {status && <div data-role="narration-status">{status}</div>}
       <div data-role="activity">{activity}</div>
       {state.widgetError && (
         <div data-role="widget-error" role="alert">
@@ -83,8 +101,8 @@ export function PlayerView({
           {labels["lesson.done"]}
         </p>
       )}
-      <div data-role="controls">
-        <div className="transport-controls">
+      <div data-role="controls" className="course-controls">
+        <div className="transport-controls course-video-transport">
           <button
             type="button"
             data-control="back"
@@ -128,20 +146,21 @@ export function PlayerView({
           </button>
         </div>
         <div className="setting-controls">
-          <div className="control-group">
-            {([0.5, 1, 1.5, 2] as Speed[]).map((speed) => (
-              <button
-                type="button"
-                key={speed}
-                data-control="speed"
-                data-speed={speed}
-                aria-pressed={state.speed === speed}
-                onClick={() => player.setSpeed(speed)}
-              >
-                {labels[`speed.${speed}`]}
-              </button>
-            ))}
-          </div>
+          <label className="course-speed">
+            {state.lang === "ur" ? "رفتار" : "Speed"}
+            <select
+              value={state.speed}
+              onChange={(event) =>
+                player.setSpeed(Number(event.target.value) as Speed)
+              }
+            >
+              {([0.5, 1, 1.5, 2] as Speed[]).map((speed) => (
+                <option value={speed} key={speed}>
+                  {labels[`speed.${speed}`]}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="control-group">
             {(["en", "ur"] as Language[]).map((lang) => (
               <button
@@ -150,7 +169,7 @@ export function PlayerView({
                 data-control="lang"
                 data-lang={lang}
                 aria-pressed={state.lang === lang}
-                onClick={() => player.setLang(lang)}
+                onClick={() => (onLanguageChange ?? player.setLang)(lang)}
               >
                 {labels[`lang.${lang}`]}
               </button>

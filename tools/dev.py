@@ -11,7 +11,7 @@ MODULES = (
     "desktop", "player", "stage", "quiz", "tools-guide", "progress",
     "final-project", "widgets-sim", "widgets-dataset-builder",
 )
-JOBS = ("help", "lint", "typecheck", "test", "test-contracts", "slice", "test-training", "preview", "preview-build") + tuple(
+JOBS = ("help", "lint", "typecheck", "test", "test-contracts", "slice", "test-training", "test-access", "preview", "preview-build", "lesson", "lesson-build", "run-desktop", "build-desktop") + tuple(
     f"test-{name}" for name in MODULES
 )
 
@@ -27,6 +27,9 @@ def run(*args: str) -> int:
 
 
 def contracts() -> int:
+    if not (ROOT / "tools" / "contracts.py").exists():
+        print("Contract validation is not implemented yet (tools/contracts.py is missing).")
+        return 1
     return run(sys.executable, "tools/contracts.py")
 
 
@@ -42,16 +45,26 @@ def job(name: str) -> int:
     if name in ("preview", "preview-build"):
         script = "preview" if name == "preview" else "preview:build"
         return run("npm", "run", script, "--workspace", "@learnai/player")
+    if name in ("lesson", "lesson-build"):
+        script = "dev" if name == "lesson" else "build"
+        return run("npm", "run", script, "--workspace", "@learnai/desktop")
+    if name in ("run-desktop", "build-desktop"):
+        script = "desktop:dev" if name == "run-desktop" else "desktop:build"
+        return run("npm", "run", script, "--workspace", "@learnai/desktop")
     if name == "test-training":
         return run(sys.executable, "-m", "pytest", "services/training/tests", "-q")
+    if name == "test-access":
+        return run(sys.executable, "-m", "pytest", "services/access/tests", "-q")
     if name.startswith("test-"):
-        return run("npm", "run", "test", "--workspace", f"@learnai/{name[5:]}")
+        module = name[5:]
+        if module == "desktop":
+            return run("npm", "run", "typecheck", "--workspace", "@learnai/desktop") or run(
+                "npm", "run", "build", "--workspace", "@learnai/desktop"
+            )
+        return run("npm", "run", "test", "--workspace", f"@learnai/{module}")
     if name == "test":
-        for module in (*MODULES, "training"):
-            result = job(f"test-{module}")
-            if result:
-                return result
-        return job("test-contracts")
+        # All TypeScript package suites in one run, then the Python training service.
+        return run("npm", "test") or job("test-training") or job("test-access")
     if name == "typecheck":
         return run("npm", "run", "typecheck")
     commands = (

@@ -1,0 +1,642 @@
+{
+  "text": "Robo, the school sports room got a box of balls, two different kinds. You have never seen them before. How will you learn to sort them? So width and weight go in, and a tray name comes out. That thing in the middle is called a model. But on day one, how does it know the right tray? Now here is a ball it has never seen. Watch. Its width and weight go in, the model decides, and the ball rolls to a tray. If it picks the wrong tray, it may need more practice. But Robo, if you get all the practice balls right, how do I know you learned? Maybe you just remember those balls. I should test you with balls you have never seen.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.5875
+    },
+    {
+      "text": "the",
+      "start": 0.725,
+      "end": 0.8375
+    },
+    {
+      "text": "school",
+      "start": 0.8625,
+      "end": 1.15
+    },
+    {
+      "text": "sports",
+      "start": 1.175,
+      "end": 1.55
+    },
+    {
+      "text": "room",
+      "start": 1.5625,
+      "end": 1.725
+    },
+    {
+      "text": "got",
+      "start": 1.75,
+      "end": 1.9125
+    },
+    {
+      "text": "a",
+      "start": 1.9375,
+      "end": 2.0
+    },
+    {
+      "text": "box",
+      "start": 2.0125,
+      "end": 2.3
+    },
+    {
+      "text": "of",
+      "start": 2.325,
+      "end": 2.425
+    },
+    {
+      "text": "balls",
+      "start": 2.45,
+      "end": 2.825
+    },
+    {
+      "text": "two",
+      "start": 3.0125,
+      "end": 3.15
+    },
+    {
+      "text": "different",
+      "start": 3.175,
+      "end": 3.525
+    },
+    {
+      "text": "kinds",
+      "start": 3.55,
+      "end": 4.0375
+    },
+    {
+      "text": "You",
+      "start": 4.9,
+      "end": 5.1
+    },
+    {
+      "text": "have",
+      "start": 5.125,
+      "end": 5.275
+    },
+    {
+      "text": "never",
+      "start": 5.3,
+      "end": 5.6
+    },
+    {
+      "text": "seen",
+      "start": 5.625,
+      "end": 5.875
+    },
+    {
+      "text": "them",
+      "start": 5.9,
+      "end": 6.05
+    },
+    {
+      "text": "before",
+      "start": 6.0625,
+      "end": 6.6375
+    },
+    {
+      "text": "How",
+      "start": 7.525,
+      "end": 7.7
+    },
+    {
+      "text": "will",
+      "start": 7.725,
+      "end": 7.85
+    },
+    {
+      "text": "you",
+      "start": 7.8625,
+      "end": 8.0
+    },
+    {
+      "text": "learn",
+      "start": 8.025,
+      "end": 8.2625
+    },
+    {
+      "text": "to",
+      "start": 8.275,
+      "end": 8.3625
+    },
+    {
+      "text": "sort",
+      "start": 8.3875,
+      "end": 8.6875
+    },
+    {
+      "text": "them",
+      "start": 8.7,
+      "end": 8.95
+    },
+    {
+      "text": "So",
+      "start": 9.825,
+      "end": 10.0
+    },
+    {
+      "text": "width",
+      "start": 10.025,
+      "end": 10.275
+    },
+    {
+      "text": "and",
+      "start": 10.2875,
+      "end": 10.3875
+    },
+    {
+      "text": "weight",
+      "start": 10.4125,
+      "end": 10.6
+    },
+    {
+      "text": "go",
+      "start": 10.625,
+      "end": 10.8375
+    },
+    {
+      "text": "in",
+      "start": 10.85,
+      "end": 11.025
+    },
+    {
+      "text": "and",
+      "start": 11.2375,
+      "end": 11.3375
+    },
+    {
+      "text": "a",
+      "start": 11.3625,
+      "end": 11.4125
+    },
+    {
+      "text": "tray",
+      "start": 11.4375,
+      "end": 11.6625
+    },
+    {
+      "text": "name",
+      "start": 11.675,
+      "end": 11.9
+    },
+    {
+      "text": "comes",
+      "start": 11.925,
+      "end": 12.175
+    },
+    {
+      "text": "out",
+      "start": 12.1875,
+      "end": 12.5
+    },
+    {
+      "text": "That",
+      "start": 13.3875,
+      "end": 13.6375
+    },
+    {
+      "text": "thing",
+      "start": 13.6625,
+      "end": 13.9
+    },
+    {
+      "text": "in",
+      "start": 13.925,
+      "end": 13.9875
+    },
+    {
+      "text": "the",
+      "start": 14.0125,
+      "end": 14.1
+    },
+    {
+      "text": "middle",
+      "start": 14.125,
+      "end": 14.425
+    },
+    {
+      "text": "is",
+      "start": 14.45,
+      "end": 14.5625
+    },
+    {
+      "text": "called",
+      "start": 14.5875,
+      "end": 14.8375
+    },
+    {
+      "text": "a",
+      "start": 14.8625,
+      "end": 14.9125
+    },
+    {
+      "text": "model",
+      "start": 14.9375,
+      "end": 15.4
+    },
+    {
+      "text": "But",
+      "start": 16.275,
+      "end": 16.4375
+    },
+    {
+      "text": "on",
+      "start": 16.4625,
+      "end": 16.5875
+    },
+    {
+      "text": "day",
+      "start": 16.6125,
+      "end": 16.7875
+    },
+    {
+      "text": "one",
+      "start": 16.8125,
+      "end": 17.125
+    },
+    {
+      "text": "how",
+      "start": 17.325,
+      "end": 17.425
+    },
+    {
+      "text": "does",
+      "start": 17.4375,
+      "end": 17.6125
+    },
+    {
+      "text": "it",
+      "start": 17.6375,
+      "end": 17.75
+    },
+    {
+      "text": "know",
+      "start": 17.775,
+      "end": 17.9375
+    },
+    {
+      "text": "the",
+      "start": 17.95,
+      "end": 18.05
+    },
+    {
+      "text": "right",
+      "start": 18.075,
+      "end": 18.275
+    },
+    {
+      "text": "tray",
+      "start": 18.2875,
+      "end": 18.725
+    },
+    {
+      "text": "Now",
+      "start": 19.6125,
+      "end": 19.85
+    },
+    {
+      "text": "here",
+      "start": 19.8625,
+      "end": 20.1375
+    },
+    {
+      "text": "is",
+      "start": 20.1625,
+      "end": 20.275
+    },
+    {
+      "text": "a",
+      "start": 20.2875,
+      "end": 20.35
+    },
+    {
+      "text": "ball",
+      "start": 20.375,
+      "end": 20.6375
+    },
+    {
+      "text": "it",
+      "start": 20.6625,
+      "end": 20.7375
+    },
+    {
+      "text": "has",
+      "start": 20.7625,
+      "end": 20.95
+    },
+    {
+      "text": "never",
+      "start": 20.9625,
+      "end": 21.2375
+    },
+    {
+      "text": "seen",
+      "start": 21.2625,
+      "end": 21.65
+    },
+    {
+      "text": "Watch",
+      "start": 22.5375,
+      "end": 23.1625
+    },
+    {
+      "text": "Its",
+      "start": 24.025,
+      "end": 24.2625
+    },
+    {
+      "text": "width",
+      "start": 24.2875,
+      "end": 24.55
+    },
+    {
+      "text": "and",
+      "start": 24.5625,
+      "end": 24.6625
+    },
+    {
+      "text": "weight",
+      "start": 24.6875,
+      "end": 24.8625
+    },
+    {
+      "text": "go",
+      "start": 24.8875,
+      "end": 25.075
+    },
+    {
+      "text": "in",
+      "start": 25.0875,
+      "end": 25.2125
+    },
+    {
+      "text": "the",
+      "start": 25.3625,
+      "end": 25.45
+    },
+    {
+      "text": "model",
+      "start": 25.4625,
+      "end": 25.7625
+    },
+    {
+      "text": "decides",
+      "start": 25.7875,
+      "end": 26.325
+    },
+    {
+      "text": "and",
+      "start": 26.475,
+      "end": 26.6
+    },
+    {
+      "text": "the",
+      "start": 26.625,
+      "end": 26.725
+    },
+    {
+      "text": "ball",
+      "start": 26.7375,
+      "end": 26.975
+    },
+    {
+      "text": "rolls",
+      "start": 27.0,
+      "end": 27.2625
+    },
+    {
+      "text": "to",
+      "start": 27.2875,
+      "end": 27.4125
+    },
+    {
+      "text": "a",
+      "start": 27.425,
+      "end": 27.4875
+    },
+    {
+      "text": "tray",
+      "start": 27.5,
+      "end": 27.9
+    },
+    {
+      "text": "If",
+      "start": 28.7875,
+      "end": 28.9625
+    },
+    {
+      "text": "it",
+      "start": 28.975,
+      "end": 29.0875
+    },
+    {
+      "text": "picks",
+      "start": 29.1125,
+      "end": 29.3625
+    },
+    {
+      "text": "the",
+      "start": 29.3875,
+      "end": 29.4875
+    },
+    {
+      "text": "wrong",
+      "start": 29.5,
+      "end": 29.7375
+    },
+    {
+      "text": "tray",
+      "start": 29.7625,
+      "end": 30.1625
+    },
+    {
+      "text": "it",
+      "start": 30.325,
+      "end": 30.475
+    },
+    {
+      "text": "may",
+      "start": 30.4875,
+      "end": 30.6375
+    },
+    {
+      "text": "need",
+      "start": 30.65,
+      "end": 30.85
+    },
+    {
+      "text": "more",
+      "start": 30.875,
+      "end": 31.05
+    },
+    {
+      "text": "practice",
+      "start": 31.0625,
+      "end": 31.6625
+    },
+    {
+      "text": "But",
+      "start": 32.5375,
+      "end": 32.7375
+    },
+    {
+      "text": "Robo",
+      "start": 32.7625,
+      "end": 33.125
+    },
+    {
+      "text": "if",
+      "start": 33.2875,
+      "end": 33.4125
+    },
+    {
+      "text": "you",
+      "start": 33.4375,
+      "end": 33.5625
+    },
+    {
+      "text": "get",
+      "start": 33.5875,
+      "end": 33.75
+    },
+    {
+      "text": "all",
+      "start": 33.775,
+      "end": 33.8875
+    },
+    {
+      "text": "the",
+      "start": 33.9125,
+      "end": 34.0125
+    },
+    {
+      "text": "practice",
+      "start": 34.0375,
+      "end": 34.4375
+    },
+    {
+      "text": "balls",
+      "start": 34.45,
+      "end": 34.7125
+    },
+    {
+      "text": "right",
+      "start": 34.7375,
+      "end": 34.975
+    },
+    {
+      "text": "how",
+      "start": 35.1625,
+      "end": 35.2625
+    },
+    {
+      "text": "do",
+      "start": 35.275,
+      "end": 35.3875
+    },
+    {
+      "text": "I",
+      "start": 35.4,
+      "end": 35.45
+    },
+    {
+      "text": "know",
+      "start": 35.475,
+      "end": 35.625
+    },
+    {
+      "text": "you",
+      "start": 35.6375,
+      "end": 35.7625
+    },
+    {
+      "text": "learned",
+      "start": 35.7875,
+      "end": 36.2125
+    },
+    {
+      "text": "Maybe",
+      "start": 37.0875,
+      "end": 37.425
+    },
+    {
+      "text": "you",
+      "start": 37.45,
+      "end": 37.5625
+    },
+    {
+      "text": "just",
+      "start": 37.5875,
+      "end": 37.8375
+    },
+    {
+      "text": "remember",
+      "start": 37.8625,
+      "end": 38.2625
+    },
+    {
+      "text": "those",
+      "start": 38.2875,
+      "end": 38.5125
+    },
+    {
+      "text": "balls",
+      "start": 38.5375,
+      "end": 39.0375
+    },
+    {
+      "text": "I",
+      "start": 39.9125,
+      "end": 40.075
+    },
+    {
+      "text": "should",
+      "start": 40.1,
+      "end": 40.3
+    },
+    {
+      "text": "test",
+      "start": 40.325,
+      "end": 40.5875
+    },
+    {
+      "text": "you",
+      "start": 40.6125,
+      "end": 40.7
+    },
+    {
+      "text": "with",
+      "start": 40.725,
+      "end": 40.8875
+    },
+    {
+      "text": "balls",
+      "start": 40.9125,
+      "end": 41.2375
+    },
+    {
+      "text": "you",
+      "start": 41.2625,
+      "end": 41.3625
+    },
+    {
+      "text": "have",
+      "start": 41.3875,
+      "end": 41.55
+    },
+    {
+      "text": "never",
+      "start": 41.575,
+      "end": 41.85
+    },
+    {
+      "text": "seen",
+      "start": 41.875,
+      "end": 42.2625
+    }
+  ]
+}

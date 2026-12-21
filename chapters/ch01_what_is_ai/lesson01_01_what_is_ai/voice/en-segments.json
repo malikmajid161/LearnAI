@@ -1,0 +1,495 @@
+[
+  {
+    "id": "1.1.1",
+    "speaker": "teacher",
+    "text": "Have you ever seen something for the first time?",
+    "scene": 1,
+    "source_cue": "1.1.1.1"
+  },
+  {
+    "id": "1.1.2",
+    "speaker": "teacher",
+    "text": "How do you find out what it is?",
+    "scene": 1,
+    "source_cue": "1.1.1.1"
+  },
+  {
+    "id": "1.1.3",
+    "speaker": "student",
+    "text": "I do not know its name.",
+    "scene": 1,
+    "source_cue": "1.1.1.2"
+  },
+  {
+    "id": "1.1.4",
+    "speaker": "teacher",
+    "text": "This is a USB drive.",
+    "scene": 1,
+    "source_cue": "1.1.1.3"
+  },
+  {
+    "id": "1.1.5",
+    "speaker": "teacher",
+    "text": "You can keep your homework files on it.",
+    "scene": 1,
+    "source_cue": "1.1.1.3"
+  },
+  {
+    "id": "1.1.6",
+    "speaker": "teacher",
+    "text": "This is a USB drive too. And so is this one.",
+    "scene": 2,
+    "source_cue": "1.1.2.1"
+  },
+  {
+    "id": "1.1.7",
+    "speaker": "teacher",
+    "text": "Their colour, size and cover can be different.",
+    "scene": 2,
+    "source_cue": "1.1.2.1"
+  },
+  {
+    "id": "1.1.8",
+    "speaker": "student",
+    "text": "Oh, now I understand!",
+    "scene": 2,
+    "source_cue": "1.1.2.2"
+  },
+  {
+    "id": "1.1.9",
+    "speaker": "student",
+    "text": "USB drives do not all look the same.",
+    "scene": 2,
+    "source_cue": "1.1.2.2"
+  },
+  {
+    "id": "1.1.10",
+    "speaker": "teacher",
+    "text": "Now look at these new objects.",
+    "scene": 3,
+    "source_cue": "1.1.3.1"
+  },
+  {
+    "id": "1.1.11",
+    "speaker": "teacher",
+    "text": "Which ones have you learned about?",
+    "scene": 3,
+    "source_cue": "1.1.3.1"
+  },
+  {
+    "id": "1.1.12",
+    "speaker": "student",
+    "text": "This looks like a USB drive.",
+    "scene": 3,
+    "source_cue": "1.1.3.2"
+  },
+  {
+    "id": "1.1.13",
+    "speaker": "student",
+    "text": "This one too!",
+    "scene": 3,
+    "source_cue": "1.1.3.2"
+  },
+  {
+    "id": "1.1.14",
+    "speaker": "student",
+    "text": "But you have not told me about this one yet.",
+    "scene": 3,
+    "source_cue": "1.1.3.2"
+  },
+  {
+    "id": "1.1.15",
+    "speaker": "teacher",
+    "text": "That is a wireless mouse. It moves the pointer on a computer screen.",
+    "scene": 3,
+    "source_cue": "1.1.3.3"
+  },
+  {
+    "id": "1.1.16",
+    "speaker": "teacher",
+    "text": "Now let us show Robo the USB drives and tell it their name.",
+    "scene": 4,
+    "source_cue": "1.1.4.1"
+  },
+  {
+    "id": "1.1.17",
+    "speaker": "narrator",
+    "text": "We show it several examples, with a name for each one.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.18",
+    "speaker": "narrator",
+    "text": "Its AI looks for things those examples have in common.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.19",
+    "speaker": "narrator",
+    "text": "For these drawings, we give it details about the shape and the plug.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.20",
+    "speaker": "narrator",
+    "text": "A person understands much more than this small computer model.",
+    "scene": 4,
+    "source_cue": "1.1.4.2"
+  },
+  {
+    "id": "1.1.21",
+    "speaker": "narrator",
+    "text": "Now let us ask Robo about the same objects.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.22",
+    "speaker": "narrator",
+    "text": "It compares each new object with the examples we showed it.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.23",
+    "speaker": "narrator",
+    "text": "If nothing looks similar enough, Robo can say, I do not know yet.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.24",
+    "speaker": "narrator",
+    "text": "It can also make a mistake.",
+    "scene": 5,
+    "source_cue": "1.1.5.1"
+  },
+  {
+    "id": "1.1.25",
+    "speaker": "teacher",
+    "text": "Now let us try some sums.",
+    "scene": 9,
+    "source_cue": "1.1.6.1"
+  },
+  {
+    "id": "1.1.26",
+    "speaker": "narrator",
+    "text": "Two plus three.",
+    "scene": 9,
+    "source_cue": "1.1.6.2"
+  },
+  {
+    "id": "1.1.27",
+    "speaker": "narrator",
+    "text": "Both can find the answer quickly.",
+    "scene": 9,
+    "source_cue": "1.1.6.2"
+  },
+  {
+    "id": "1.1.28",
+    "speaker": "narrator",
+    "text": "We chose these times to show the story. They are not real thinking times.",
+    "scene": 9,
+    "source_cue": "1.1.6.2"
+  },
+  {
+    "id": "1.1.29",
+    "speaker": "narrator",
+    "text": "Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five.",
+    "scene": 10,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.30",
+    "speaker": "narrator",
+    "text": "Watch Ali add each column and carry a number to the next one.",
+    "scene": 10,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.31",
+    "speaker": "narrator",
+    "text": "More steps can take us longer.",
+    "scene": 10,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.32",
+    "speaker": "narrator",
+    "text": "A computer can work through these steps very quickly.",
+    "scene": 10,
+    "source_cue": "1.1.7.1"
+  },
+  {
+    "id": "1.1.33",
+    "speaker": "teacher",
+    "text": "Now add all one hundred numbers on this sheet.",
+    "scene": 11,
+    "source_cue": "1.1.8.1"
+  },
+  {
+    "id": "1.1.34",
+    "speaker": "narrator",
+    "text": "Ali and Robo get the same sheet.",
+    "scene": 11,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.35",
+    "speaker": "narrator",
+    "text": "Ali adds one line at a time. The computer works through the list quickly.",
+    "scene": 11,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.36",
+    "speaker": "narrator",
+    "text": "Remember, these times are just for this demonstration.",
+    "scene": 11,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.37",
+    "speaker": "narrator",
+    "text": "Doing sums quickly does not, by itself, make a computer AI.",
+    "scene": 11,
+    "source_cue": "1.1.8.2"
+  },
+  {
+    "id": "1.1.38",
+    "speaker": "teacher",
+    "text": "Today we recognised objects, and we worked with numbers.",
+    "scene": 12,
+    "source_cue": "1.1.9.1"
+  },
+  {
+    "id": "1.1.39",
+    "speaker": "student",
+    "text": "After seeing examples, I recognised new USB drives!",
+    "scene": 12,
+    "source_cue": "1.1.9.2"
+  },
+  {
+    "id": "1.1.40",
+    "speaker": "narrator",
+    "text": "Robo used the examples we gave it to make a guess about a new object.",
+    "scene": 12,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "1.1.41",
+    "speaker": "narrator",
+    "text": "Its computer also works with numbers quickly.",
+    "scene": 12,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "1.1.42",
+    "speaker": "narrator",
+    "text": "People understand more than this simple example shows.",
+    "scene": 12,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "1.1.43",
+    "speaker": "narrator",
+    "text": "Now you can show Robo a new example yourself.",
+    "scene": 12,
+    "source_cue": "1.1.9.3"
+  },
+  {
+    "id": "reaction.usb",
+    "speaker": "robot",
+    "text": "USB drive.",
+    "scene": 5,
+    "reaction": true
+  },
+  {
+    "id": "reaction.mouse",
+    "speaker": "robot",
+    "text": "A mouse.",
+    "scene": 5,
+    "reaction": true
+  },
+  {
+    "id": "reaction.unknown",
+    "speaker": "robot",
+    "text": "I do not know yet.",
+    "scene": 5,
+    "reaction": true
+  },
+  {
+    "id": "1.1.44",
+    "speaker": "teacher",
+    "text": "What is this, Robo?",
+    "scene": 5,
+    "test_index": 0
+  },
+  {
+    "id": "1.1.45",
+    "speaker": "teacher",
+    "text": "What is this, Robo?",
+    "scene": 5,
+    "test_index": 1
+  },
+  {
+    "id": "1.1.46",
+    "speaker": "teacher",
+    "text": "What is this, Robo?",
+    "scene": 5,
+    "test_index": 2
+  },
+  {
+    "id": "1.1.50",
+    "speaker": "teacher",
+    "text": "USB drives are not the only things AI can recognise. Look at this number written by hand.",
+    "scene": 6
+  },
+  {
+    "id": "1.1.51",
+    "speaker": "student",
+    "text": "My friend writes a three differently from me. Can a computer still read it?",
+    "scene": 6
+  },
+  {
+    "id": "1.1.52",
+    "speaker": "narrator",
+    "text": "We taught this small model with many handwritten number examples. These test pictures were kept separate.",
+    "scene": 6
+  },
+  {
+    "id": "1.1.53",
+    "speaker": "narrator",
+    "text": "The model compares the light and dark squares in the picture with patterns it learned.",
+    "scene": 6
+  },
+  {
+    "id": "1.1.54",
+    "speaker": "teacher",
+    "text": "Now watch its answer change as we show a different handwriting sample.",
+    "scene": 6
+  },
+  {
+    "id": "1.1.55",
+    "speaker": "narrator",
+    "text": "The number on Robo’s screen is calculated from this picture. It is not a recorded answer.",
+    "scene": 6
+  },
+  {
+    "id": "1.1.56",
+    "speaker": "student",
+    "text": "This handwriting is not clear. Could Robo read it the wrong way?",
+    "scene": 6
+  },
+  {
+    "id": "1.1.57",
+    "speaker": "teacher",
+    "text": "Yes. A model can make mistakes, so a person should check important results.",
+    "scene": 6
+  },
+  {
+    "id": "1.1.58",
+    "speaker": "teacher",
+    "text": "Think about typing a message on a phone. Sometimes words appear above the keyboard.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.59",
+    "speaker": "student",
+    "text": "It guesses what I might type next. How does it choose?",
+    "scene": 7
+  },
+  {
+    "id": "1.1.60",
+    "speaker": "narrator",
+    "text": "Many phone keyboards learn word patterns from examples. Our tiny example counts which word follows another.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.61",
+    "speaker": "teacher",
+    "text": "Here are everyday sentences from a classroom. We are not using anyone’s private messages.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.62",
+    "speaker": "narrator",
+    "text": "After the word the, our examples often continue with one word. Watch the suggestion.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.63",
+    "speaker": "student",
+    "text": "What happens if I type a different phrase?",
+    "scene": 7
+  },
+  {
+    "id": "1.1.64",
+    "speaker": "narrator",
+    "text": "We change the last word. The program checks the same examples and calculates a new suggestion.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.65",
+    "speaker": "teacher",
+    "text": "This is a small demonstration. Real phone keyboards use much larger models.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.66",
+    "speaker": "student",
+    "text": "A suggestion is helpful, but I still choose what to write.",
+    "scene": 7
+  },
+  {
+    "id": "1.1.67",
+    "speaker": "teacher",
+    "text": "Imagine choosing a book from the school library. There are more books than you can read today.",
+    "scene": 8
+  },
+  {
+    "id": "1.1.68",
+    "speaker": "student",
+    "text": "I like stories about space. Can an app help me find another one?",
+    "scene": 8
+  },
+  {
+    "id": "1.1.69",
+    "speaker": "narrator",
+    "text": "We show it two books the reader liked. It learns a small picture of their interests.",
+    "scene": 8
+  },
+  {
+    "id": "1.1.70",
+    "speaker": "teacher",
+    "text": "The program compares those interests with other books and puts similar choices first.",
+    "scene": 8
+  },
+  {
+    "id": "1.1.71",
+    "speaker": "student",
+    "text": "But what if my friend prefers cricket and football?",
+    "scene": 8
+  },
+  {
+    "id": "1.1.72",
+    "speaker": "narrator",
+    "text": "We replace the liked books. The recommendations are calculated again from that different history.",
+    "scene": 8
+  },
+  {
+    "id": "1.1.73",
+    "speaker": "teacher",
+    "text": "The app has not read your mind. It is using the examples it was given.",
+    "scene": 8
+  },
+  {
+    "id": "1.1.74",
+    "speaker": "narrator",
+    "text": "AI can recognise patterns, suggest words and recommend things. Its answers still need checking.",
+    "scene": 8
+  }
+]

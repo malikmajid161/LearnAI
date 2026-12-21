@@ -6,11 +6,15 @@ import {
   type WidgetRequest,
   type ProgressEvent,
   type Defect,
+  type AudioPort,
 } from "../src/index";
 import demoScene from "../fixtures/demo-lesson/scene.json";
 import demoStrings from "../fixtures/demo-lesson/strings.json";
 
-function activity(onMount?: (request: WidgetRequest, number: number) => void) {
+function activity(
+  onMount?: (request: WidgetRequest, number: number) => void,
+  audioOverrides: Partial<AudioPort> = {},
+) {
   const scene = structuredClone(demoScene) as Scene;
   scene.beats = [scene.beats[3]];
   const mounts: WidgetRequest[] = [],
@@ -47,6 +51,7 @@ function activity(onMount?: (request: WidgetRequest, number: number) => void) {
       stop() {},
       setRate() {},
       durationMs: () => null,
+      ...audioOverrides,
     },
     identity: {
       studentId: "test",
@@ -60,6 +65,30 @@ function activity(onMount?: (request: WidgetRequest, number: number) => void) {
   });
   return { player, mounts, events, defects, unmounts: () => unmounts };
 }
+
+test("computed reactions wait for their spoken clip before completing", () => {
+  const spoken: string[] = [];
+  const h = activity(undefined, {
+    playReaction(key) {
+      spoken.push(key);
+      return 12000;
+    },
+  });
+  h.player.start();
+  h.player.tick(10000);
+  expect(spoken).toEqual([]);
+  h.mounts[0].onComplete({
+    score: 0,
+    attempts: 1,
+    details: {},
+    outcomeId: "correct",
+  });
+  expect(spoken).toHaveLength(1);
+  h.player.tick(11999);
+  expect(h.player.getState().finished).toBe(false);
+  h.player.tick(1);
+  expect(h.player.getState().finished).toBe(true);
+});
 
 test("a synchronous retry completion still disposes the returned widget handle", () => {
   const h = activity((request, number) => {

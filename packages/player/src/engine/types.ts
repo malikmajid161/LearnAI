@@ -1,3 +1,4 @@
+// Types implementation. Owner: Majid.
 export type Language = "en" | "ur";
 export type Speed = 0.5 | 1 | 1.5 | 2;
 export type Phase = "pending" | "entering" | "playing" | "waiting" | "done";
@@ -23,6 +24,8 @@ export interface StagePort {
   restore(snapshot: unknown): void;
   perform(action: StageAction): void;
   setTimeScale(scale: number): void;
+  /** Optional deterministic stage clock advancement during timeline reconstruction. */
+  advance?(milliseconds: number): void;
 }
 export interface WidgetProps {
   lang: Language;
@@ -51,6 +54,8 @@ export interface WidgetHost {
   mount(request: WidgetRequest): WidgetHandle;
 }
 export interface AudioPort {
+  /** Optional local reaction clips, selected only after a computed widget result. */
+  playReaction?(stringId: string, lang: Language): number | null;
   play(beatId: string, lang: Language): void;
   pause(): void;
   resume(): void;
@@ -166,6 +171,8 @@ export interface Player {
   resume(): void;
   setSpeed(speed: Speed): void;
   setLang(lang: Language): void;
+  /** Jump to a beat without awarding completion for skipped beats. */
+  seek?(beatIndex: number): void;
   next(): void;
   back(): void;
   repeat(): void;

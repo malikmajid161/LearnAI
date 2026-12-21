@@ -1,15 +1,18 @@
+// Text implementation. Owner: Majid.
 import type { Data, WidgetResult } from "./types";
 
 export const captionDuration = (text: string) =>
   Math.max(2000, 55 * text.length);
 export const copy = <T>(value: T): T =>
   value === undefined ? value : (JSON.parse(JSON.stringify(value)) as T);
+/** Plain Object at this module boundary. */
 export function plainObject(value: unknown): value is Data {
   if (value === null || typeof value !== "object" || Array.isArray(value))
     return false;
   const proto = Object.getPrototypeOf(value);
   return proto === Object.prototype || proto === null;
 }
+/** Valid Result at this module boundary. */
 export function validResult(value: unknown): value is WidgetResult {
   return (
     plainObject(value) &&
@@ -26,6 +29,7 @@ export function validResult(value: unknown): value is WidgetResult {
         /^[a-z][a-z0-9_]*$/.test(value.outcomeId)))
   );
 }
+/** Interpolate at this module boundary. */
 export function interpolate(
   text: string,
   values: Data,
