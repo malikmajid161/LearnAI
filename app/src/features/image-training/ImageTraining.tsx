@@ -104,6 +104,7 @@ export function ImageTraining() {
     [values, setValues] = useState<Record<number, string>>({});
   const [prediction, setPrediction] = useState<{
       scores: Record<string, number>;
+      inputs?: string[];
       automatic?: boolean;
       data?: string;
       text?: string;
@@ -139,6 +140,28 @@ export function ImageTraining() {
     };
   }, []);
   const dataset = datasets.find((item) => item.id === datasetId) ?? null;
+  const [submitted, setSubmitted] = useState(false);
+  const fields = useMemo(() => {
+    if (dataset?.kind !== "table") return [];
+    const rows = dataset.examples.filter(row => row.split === "train");
+    return (dataset.featureColumns ?? []).map(index => {
+      const cells = rows.map(row => row.values?.[index]?.trim() ?? "");
+      const numeric = cells.length > 0 && cells.every(v => v && Number.isFinite(Number(v)));
+      const numbers = numeric ? cells.map(Number) : [];
+      return { index, numeric, min: Math.min(...numbers), max: Math.max(...numbers),
+        choices: numeric ? [] : [...new Set(cells)].filter(Boolean) };
+    });
+  }, [dataset]);
+  const checked = fields.map(field => {
+    const raw = (values[field.index] ?? "").trim();
+    const problem = !raw ? t("Required", "ضروری ہے")
+      : !field.numeric ? ""
+      : !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) || !Number.isFinite(Number(raw))
+      ? t("Enter a valid number", "درست عدد لکھیں")
+      : Number(raw) < field.min || Number(raw) > field.max
+      ? t("Outside training range", "تربیتی حد سے باہر") : "";
+    return {...field, problem};
+  });
   const issues = useMemo(
     () => (dataset ? collectionIssues(dataset) : []),
     [dataset],
@@ -150,6 +173,7 @@ export function ImageTraining() {
           dataset.examples.length > 5000)),
   );
   function reset() {
+    setSubmitted(false);
     generation.current++;
     worker.current?.terminate();
     worker.current = null;
@@ -259,7 +283,7 @@ export function ImageTraining() {
           const automatic = automaticPrediction.current;
           const show = () => {
             if (token !== generation.current) return;
-            setPrediction({ scores: response.scores, data: example?.data, text: example?.text, automatic });
+            setPrediction({ scores: response.scores, inputs: example?.values, data: example?.data, text: example?.text, automatic });
             setPredicting(false);
           };
           window.setTimeout(show, Math.max(0, 5_000 - (performance.now() - predictionStarted.current)));
@@ -818,15 +842,22 @@ export function ImageTraining() {
                   </form>
                 )}
                 {dataset.kind === "table" && (
-                  <form
+                  <form noValidate
                     onSubmit={(event) => {
                       event.preventDefault();
+                      if (predicting) return;
+                      setSubmitted(true);
+                      const invalid = checked.find(field => field.problem);
+                      if (invalid) {
+                        document.getElementById("predict-" + invalid.index)?.focus();
+                        return;
+                      }
                       predict({
                         id: "prediction",
                         label: "",
                         name: t("New row", "نئی قطار"),
                         values: dataset.columns!.map(
-                          (_, index) => values[index] ?? "",
+                          (_, index) => values[index]?.trim() ?? "",
                         ),
                       });
                     }}
@@ -838,36 +869,32 @@ export function ImageTraining() {
                       )}
                     </p>
                     <div className="dataset-predict-fields">
-                      {dataset.featureColumns!.map((index) => (
-                        <label key={index}>
+                      {checked.map(({index, numeric, min, max, choices, problem}) => {
+                        const invalid = Boolean(problem && (submitted || values[index] !== undefined));
+                        const props = {
+                          id: "predict-" + index, required: true, disabled: predicting,
+                          value: values[index] ?? "", "aria-invalid": invalid,
+                          "aria-describedby": "hint-" + index,
+                          onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+                            const next = event.currentTarget.value;
+                            setValues(previous => ({ ...previous, [index]: next }));
+                            setPrediction(null);
+                          }
+                        };
+                        return <label key={index}>
                           <bdi>{dataset.columns![index]}</bdi>
-                          <input
-                            required
-                            disabled={predicting}
-                            value={values[index] ?? ""}
-                            placeholder={
-                              t("e.g. ", "مثلاً ") +
-                              (
-                                dataset.examples.find(
-                                  (example) => example.split === "train",
-                                )?.values?.[index] ?? ""
-                              ).slice(0, 60)
-                            }
-                            maxLength={4000}
-                            onChange={(event) => {
-                              setValues((value) => ({
-                                ...value,
-                                [index]: event.target.value,
-                              }));
-                              setPrediction(null);
-                            }}
-                          />
-                        </label>
-                      ))}
+                          {numeric ? <input {...props} inputMode="decimal" placeholder={String(min)} />
+                            : <select {...props}><option value="">{t("Choose a value", "قدر منتخب کریں")}</option>
+                              {choices.map(choice => <option key={choice}>{choice}</option>)}</select>}
+                          <small id={"hint-" + index}>
+                            {numeric && <span>{t("Training range", "تربیتی حد")} <bdi>{min} – {max}</bdi></span>}
+                            {invalid && <strong role="alert">{problem}</strong>}
+                          </small>
+                        </label>;
+                      })}
                     </div>
                     <button type="submit" disabled={predicting}>
-                      {t("Predict category", "زمرے کی پیش گوئی کریں")}{" "}
-                      <span aria-hidden="true">{ur ? "←" : "→"}</span>
+                      {predicting ? t("Predicting…", "حساب جاری ہے…") : t("Predict category", "زمرے کی پیش گوئی کریں")}
                     </button>
                   </form>
                 )}
@@ -895,10 +922,12 @@ export function ImageTraining() {
                     <div>
                       <p>{prediction.automatic ? t("Prediction on a held-out test example", "علیحدہ ٹیسٹ مثال پر پیش گوئی") : t("Model's prediction", "ماڈل کی پیش گوئی")}</p>
                       <h3>
-                        <bdi>{best[0]}</bdi>
+                        <bdi>{best[0]}</bdi> · {percent(best[1])}
                       </h3>
+                      {prediction.inputs && <p>{fields.map(({index}) =>
+                        <bdi key={index}>{dataset.columns![index]} = {prediction.inputs?.[index]} </bdi>)}</p>}
                       <ul>
-                        {Object.entries(prediction.scores).map(
+                        {Object.entries(prediction.scores).sort((a,b) => b[1]-a[1]).map(
                           ([label, value]) => (
                             <li key={label}>
                               <bdi>{label}</bdi>: {percent(value)}{" "}
