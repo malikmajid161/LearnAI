@@ -1,0 +1,104 @@
+[
+ {
+  "id": "l13.c1.1",
+  "who": "sana",
+  "en": "Robo, I watched cricket videos yesterday. Today my phone suggests football. How did it choose that?",
+  "ur": "روبو، میں نے کل کرکٹ کی ویڈیوز دیکھی تھیں۔ آج میرا فون فٹ بال کی ویڈیو دکھا رہا ہے۔ اس نے یہ کیسے چنی؟"
+ },
+ {
+  "id": "l13.c1.2",
+  "who": "robo",
+  "en": "It used your past choices to make a guess. AI is often hidden inside ordinary apps, helping with one small job. Let's follow this suggestion from the start.",
+  "ur": "اس نے تمہاری پچھلی پسند سے اندازہ لگایا۔ اے آئی اکثر عام ایپس کے اندر ایک چھوٹا سا کام کرتی ہے۔ آؤ اس تجویز کو شروع سے سمجھیں۔"
+ },
+ {
+  "id": "l13.c1.3",
+  "who": "robo",
+  "en": "Here are three example views. Two cricket videos and one video about the Moon. The app has more examples of sport than science.",
+  "ur": "یہ تین فرضی ویوز ہیں۔ کرکٹ کی دو ویڈیوز اور چاند کی ایک ویڈیو۔ ایپ کے پاس کھیل کی مثالیں سائنس سے زیادہ ہیں۔"
+ },
+ {
+  "id": "l13.c2.1",
+  "who": "sana",
+  "en": "So it notices that sport appears more often in my history?",
+  "ur": "تو اسے پتا چلتا ہے کہ میری پچھلی پسند میں کھیل زیادہ بار آیا ہے؟"
+ },
+ {
+  "id": "l13.c2.2",
+  "who": "robo",
+  "en": "Exactly. Our tiny recommendation model counts those topics. It ranks a new sports video first. A real app uses many more clues, but it is still estimating what might interest you.",
+  "ur": "بالکل۔ ہمارا چھوٹا تجویز دینے والا ماڈل ان موضوعات کو گنتا ہے۔ وہ کھیل کی نئی ویڈیو کو پہلے رکھتا ہے۔ اصل ایپ اور بھی بہت سی نشانیاں لیتی ہے، مگر وہ بھی دلچسپی کا اندازہ ہی لگاتی ہے۔"
+ },
+ {
+  "id": "l13.c2.3",
+  "who": "sana",
+  "en": "The app does not read my thoughts. It only sees the choices it has information about.",
+  "ur": "ایپ میرے خیالات نہیں پڑھتی۔ وہ صرف ان انتخاب کو دیکھتی ہے جن کی معلومات اس کے پاس ہیں۔"
+ },
+ {
+  "id": "l13.c3.1",
+  "who": "sana",
+  "en": "What if I start watching drawing videos instead?",
+  "ur": "اگر میں ڈرائنگ کی ویڈیوز دیکھنا شروع کر دوں تو؟"
+ },
+ {
+  "id": "l13.c3.2",
+  "who": "robo",
+  "en": "Look at this new example history. Art now appears most often. The same model puts a drawing video first. The information changed, so the suggestion changed too.",
+  "ur": "یہ نئی فرضی پسند دیکھو۔ اب آرٹ سب سے زیادہ بار ہے۔ وہی ماڈل ڈرائنگ کی ویڈیو کو پہلے رکھتا ہے۔ معلومات بدلیں تو تجویز بھی بدل گئی۔"
+ },
+ {
+  "id": "l13.c4.1",
+  "who": "sana",
+  "en": "Are recommendations the only way I use AI?",
+  "ur": "کیا میں اے آئی صرف تجاویز لینے کے لیے استعمال کرتی ہوں؟"
+ },
+ {
+  "id": "l13.c4.2",
+  "who": "robo",
+  "en": "Think of photo search. You type cat. A model looks for visual patterns learned from pictures, then finds photos that may contain a cat. A blurry picture can lead to a mistake.",
+  "ur": "تصویر کی تلاش سوچو۔ تم بلی لکھتی ہو۔ ماڈل تصویروں سے سیکھی ہوئی پہچان استعمال کر کے ایسی تصاویر ڈھونڈتا ہے جن میں شاید بلی ہو۔ دھندلی تصویر سے غلطی ہو سکتی ہے۔"
+ },
+ {
+  "id": "l13.c4.3",
+  "who": "robo",
+  "en": "Voice typing has a different input. It uses a recording of speech and guesses the words. Background noise can make the guessed words wrong. Always check what it writes.",
+  "ur": "بول کر لکھنے میں الگ معلومات ملتی ہیں۔ ٹول بولنے کی ریکارڈنگ سے الفاظ کا اندازہ لگاتا ہے۔ پیچھے کے شور سے الفاظ غلط ہو سکتے ہیں۔ جو لکھا جائے اسے ضرور دیکھو۔"
+ },
+ {
+  "id": "l13.c4.4",
+  "who": "sana",
+  "en": "If a tool is good at finding photos, can it do every other AI job too?",
+  "ur": "اگر کوئی ٹول تصویریں اچھی ڈھونڈتا ہے تو کیا وہ اے آئی کے باقی سارے کام بھی کر سکتا ہے؟"
+ },
+ {
+  "id": "l13.c4.5",
+  "who": "robo",
+  "en": "No. These tools are designed for particular kinds of jobs. Photo search, speech recognition and recommendations use different information and learned patterns. One skill does not mean every skill.",
+  "ur": "نہیں۔ یہ ٹول خاص طرح کے کاموں کے لیے بنائے جاتے ہیں۔ تصویر کی تلاش، آواز کی پہچان اور تجاویز الگ معلومات اور سیکھی ہوئی پہچان استعمال کرتی ہیں۔ ایک صلاحیت کا مطلب ہر صلاحیت نہیں۔"
+ },
+ {
+  "id": "l13.c5.1",
+  "who": "sana",
+  "en": "And my cricket history might be misleading. I watched those videos for my brother. Today I want to paint!",
+  "ur": "اور میری کرکٹ والی پسند غلط تاثر بھی دے سکتی ہے۔ میں نے وہ ویڈیوز اپنے بھائی کے لیے دیکھی تھیں۔ آج میں پینٹنگ چاہتی ہوں!"
+ },
+ {
+  "id": "l13.c5.2",
+  "who": "robo",
+  "en": "That is why a suggestion is a guess, not an instruction. The app has only part of the story. You can ignore its suggestion and choose for yourself.",
+  "ur": "اسی لیے تجویز ایک اندازہ ہے، حکم نہیں۔ ایپ کے پاس پوری بات نہیں ہوتی۔ تم تجویز چھوڑ کر اپنی پسند خود چن سکتی ہو۔"
+ },
+ {
+  "id": "l13.c5.3",
+  "who": "sana",
+  "en": "Now I can follow the idea. An app gets information, uses learned patterns, and makes a suggestion or a guess. I still need to check the result.",
+  "ur": "اب میں سمجھ گئی۔ ایپ معلومات لیتی ہے، سیکھی ہوئی پہچان استعمال کرتی ہے اور تجویز یا اندازہ دیتی ہے۔ نتیجہ مجھے پھر بھی جانچنا ہوتا ہے۔"
+ },
+ {
+  "id": "l13.c5.4",
+  "who": "rabia",
+  "en": "Exactly. Pictures, speech, words and past choices are all information. We call that data. In Chapter Two, we will discover what kinds of data help a model learn. For now, try the separate activity when you are ready.",
+  "ur": "بالکل۔ تصویریں، آواز، الفاظ اور پچھلی پسند سب معلومات ہیں۔ ہم اسے ڈیٹا کہتے ہیں۔ باب دو میں ہم جانیں گے کہ کون سا ڈیٹا ماڈل کو سیکھنے میں مدد دیتا ہے۔ ابھی تیار ہو تو الگ سرگرمی آزماؤ۔"
+ }
+]

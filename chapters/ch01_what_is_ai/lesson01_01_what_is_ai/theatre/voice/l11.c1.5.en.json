@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "b6410a0f994f77ebacfb52f57c166632297b6ae6b5b06aea2470679ca2d31620",
+  "text": "So face unlock looks at examples and makes a guess. A guess is not always right.",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 5.784
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "l31.c1.1",
+  "who": "sana",
+  "en": "Robo, the school sports room got a box of balls, two different kinds. You have never seen them before. How will you learn to sort them?",
+  "ur": "روبو، اسکول کے کھیلوں کے کمرے میں گیندوں کا ڈبہ آیا ہے، دو الگ قسم کی۔ تم نے انہیں پہلے کبھی نہیں دیکھا۔ تم انہیں الگ کرنا کیسے سیکھو گے؟"
+ },
+ {
+  "id": "l31.c2.1",
+  "who": "robo",
+  "en": "The same way you would. Show me some balls and tell me which kind each one is. I will look at two things: how wide it is, and how heavy it is. Colour can fool me.",
+  "ur": "بالکل ویسے جیسے تم سیکھتی۔ مجھے کچھ گیندیں دکھاؤ اور بتاؤ کون سی کس قسم کی ہے۔ میں دو چیزیں دیکھوں گا: گیند کتنی چوڑی ہے، اور کتنی بھاری ہے۔ رنگ مجھے دھوکا دے سکتا ہے۔"
+ },
+ {
+  "id": "l31.c3.1",
+  "who": "sana",
+  "en": "So width and weight go in, and a tray name comes out. That thing in the middle is called a model. But on day one, how does it know the right tray?",
+  "ur": "تو چوڑائی اور وزن اندر جاتے ہیں، اور ٹرے کا نام باہر آتا ہے۔ بیچ والی اس چیز کو ماڈل کہتے ہیں۔ لیکن پہلے دن اسے صحیح ٹرے کیسے پتا ہو گی؟"
+ },
+ {
+  "id": "l31.c4.1",
+  "who": "robo",
+  "en": "It doesn't. It guesses, then checks the answer. If it is wrong, it changes a little how much width matters and how much weight matters. These two amounts are called weights. This small model is called a perceptron.",
+  "ur": "اسے نہیں پتا ہوتی۔ یہ اندازہ لگاتا ہے، پھر جواب دیکھتا ہے۔ غلط ہو تو تھوڑا سا بدلتا ہے کہ چوڑائی کو کتنی اہمیت دے اور وزن کو کتنی۔ ان دو مقداروں کو ویٹس کہتے ہیں۔ اس چھوٹے ماڈل کا نام پرسیپٹرون ہے۔"
+ },
+ {
+  "id": "l31.c5.1",
+  "who": "sana",
+  "en": "Now here is a ball it has never seen. Watch. Its width and weight go in, the model decides, and the ball rolls to a tray. If it picks the wrong tray, it may need more practice.",
+  "ur": "اب ایک ایسی گیند جو اس نے کبھی نہیں دیکھی۔ دیکھو۔ اس کی چوڑائی اور وزن اندر گئے، ماڈل نے فیصلہ کیا، اور گیند ایک ٹرے میں چلی گئی۔ اگر ٹرے غلط ہے تو شاید اسے اور مشق چاہیے۔"
+ },
+ {
+  "id": "l31.c6.1",
+  "who": "robo",
+  "en": "Learning from examples that already have the answer is called supervised learning, like studying with an answer key. But remember: if the answer key is wrong, I will learn the wrong thing very nicely.",
+  "ur": "جن مثالوں کا جواب پہلے سے معلوم ہو، ان سے سیکھنے کو سپروائزڈ لرننگ کہتے ہیں، جیسے جوابوں والی کتاب سے پڑھنا۔ لیکن یاد رکھو: اگر جواب ہی غلط ہوں تو میں غلط بات بہت اچھی طرح سیکھ لوں گا۔"
+ },
+ {
+  "id": "l31.c7.1",
+  "who": "sana",
+  "en": "But Robo, if you get all the practice balls right, how do I know you learned? Maybe you just remember those balls. I should test you with balls you have never seen.",
+  "ur": "لیکن روبو، اگر تم مشق والی ساری گیندیں صحیح بتا دو تو مجھے کیسے پتا کہ تم نے سیکھا؟ ہو سکتا ہے تمہیں بس وہی گیندیں یاد ہوں۔ مجھے تمہارا امتحان نئی گیندوں سے لینا چاہیے۔"
+ },
+ {
+  "id": "l31.c8.1",
+  "who": "robo",
+  "en": "Exactly. So remember two words. Training is when I see the answers and fix my mistakes. Prediction is when I see something new and give my own answer. In the next lesson, you will test me.",
+  "ur": "بالکل۔ تو دو لفظ یاد رکھو۔ ٹریننگ وہ ہے جب میں جواب دیکھ کر اپنی غلطیاں ٹھیک کرتا ہوں۔ پریڈکشن وہ ہے جب میں نئی چیز دیکھ کر اپنا جواب دیتا ہوں۔ اگلے سبق میں تم میرا امتحان لو گی۔"
+ }
+]

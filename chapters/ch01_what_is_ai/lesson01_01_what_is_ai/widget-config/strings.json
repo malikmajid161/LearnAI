@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "lab.title": {
+      "en": "Can you help Robo recognise a mouse?",
+      "ur": "Can you help Robo recognise a mouse?"
+    },
+    "lab.description": {
+      "en": "Robo has seen USB drives. Choose an object and ask Robo what it is.",
+      "ur": "Robo has seen USB drives. Choose an object and ask Robo what it is."
+    },
+    "lab.query": {
+      "en": "Choose a test object",
+      "ur": "Choose a test object"
+    },
+    "lab.test": {
+      "en": "Ask Robo",
+      "ur": "Ask Robo"
+    },
+    "lab.teach": {
+      "en": "Teach this example",
+      "ur": "Teach this example"
+    },
+    "lab.label": {
+      "en": "Training label",
+      "ur": "Training label"
+    },
+    "lab.guess": {
+      "en": "Your prediction first",
+      "ur": "Your prediction first"
+    },
+    "lab.guess.prompt": {
+      "en": "Choose your prediction",
+      "ur": "Choose your prediction"
+    },
+    "lab.result": {
+      "en": "ROBO’S ANSWER",
+      "ur": "ROBO’S ANSWER"
+    },
+    "lab.distance": {
+      "en": "Nearest distance",
+      "ur": "Nearest distance"
+    },
+    "lab.radius": {
+      "en": "Rejection radius",
+      "ur": "Rejection radius"
+    },
+    "lab.none": {
+      "en": "Choose your answer, then ask Robo.",
+      "ur": "Choose your answer, then ask Robo."
+    },
+    "lab.clear": {
+      "en": "Remove all examples",
+      "ur": "Remove all examples"
+    },
+    "lab.remove": {
+      "en": "Remove",
+      "ur": "Remove"
+    },
+    "lab.training": {
+      "en": "Training examples",
+      "ur": "Training examples"
+    },
+    "lab.add.defaults": {
+      "en": "Add the three USB examples",
+      "ur": "Add the three USB examples"
+    },
+    "lab.custom": {
+      "en": "Change the provided features",
+      "ur": "Change the provided features"
+    },
+    "lab.shape": {
+      "en": "Elongation",
+      "ur": "Elongation"
+    },
+    "lab.connector": {
+      "en": "Connector feature",
+      "ur": "Connector feature"
+    },
+    "lab.explain": {
+      "en": "The closest example supplies its label. If distance exceeds 0.26, this model returns Unknown. Distance is not a probability.",
+      "ur": "The closest example supplies its label. If distance exceeds 0.26, this model returns Unknown. Distance is not a probability."
+    },
+    "lab.match": {
+      "en": "That is what Robo said too.",
+      "ur": "That is what Robo said too."
+    },
+    "lab.mismatch": {
+      "en": "Robo gave a different answer. Look at the things it has seen.",
+      "ur": "Robo gave a different answer. Look at the things it has seen."
+    },
+    "lab.task": {
+      "en": "Try two experiments: teach the mouse, then deliberately give a USB the wrong label. Test after each change.",
+      "ur": "Try two experiments: teach the mouse, then deliberately give a USB the wrong label. Test after each change."
+    },
+    "lab.empty": {
+      "en": "No examples. This model must return Unknown.",
+      "ur": "No examples. This model must return Unknown."
+    },
+    "lab.relabel": {
+      "en": "Change label",
+      "ur": "Change label"
+    },
+    "lab.nearest": {
+      "en": "Nearest example",
+      "ur": "Nearest example"
+    },
+    "lab.changed": {
+      "en": "Evidence changed — run again.",
+      "ur": "Evidence changed — run again."
+    },
+    "lab.unknown": {
+      "en": "I do not know yet",
+      "ur": "I do not know yet"
+    },
+    "lab.step.one": {
+      "en": "1 · Things Robo has seen",
+      "ur": "1 · Things Robo has seen"
+    },
+    "lab.step.two": {
+      "en": "2 · Choose an object",
+      "ur": "2 · Choose an object"
+    },
+    "lab.step.three": {
+      "en": "3 · What do you think Robo will say?",
+      "ur": "3 · What do you think Robo will say?"
+    },
+    "lab.teach.mouse": {
+      "en": "Show Robo: this is a mouse",
+      "ur": "Show Robo: this is a mouse"
+    },
+    "lab.teach.usb": {
+      "en": "Show Robo: this is a USB drive",
+      "ur": "Show Robo: this is a USB drive"
+    },
+    "lab.afterteach": {
+      "en": "Robo has seen your example. Ask it again.",
+      "ur": "Robo has seen your example. Ask it again."
+    },
+    "lab.why.unknown": {
+      "en": "Robo has not seen a similar example yet. You can show it one.",
+      "ur": "Robo has not seen a similar example yet. You can show it one."
+    },
+    "lab.why.usb": {
+      "en": "This object is similar to the USB examples Robo has seen.",
+      "ur": "This object is similar to the USB examples Robo has seen."
+    },
+    "lab.why.mouse": {
+      "en": "You showed Robo a mouse. Now it can compare this object with that example.",
+      "ur": "You showed Robo a mouse. Now it can compare this object with that example."
+    },
+    "lab.again": {
+      "en": "Start this practice again",
+      "ur": "Start this practice again"
+    },
+    "lab.finish": {
+      "en": "You helped Robo learn a new example.",
+      "ur": "You helped Robo learn a new example."
+    },
+    "lab.noexamples": {
+      "en": "Robo has not seen anything yet. Show it an example first.",
+      "ur": "Robo has not seen anything yet. Show it an example first."
+    },
+    "lab.teacher.note": {
+      "en": "Robo uses details we give it about these drawings. People understand much more than this small computer model.",
+      "ur": "Robo uses details we give it about these drawings. People understand much more than this small computer model."
+    },
+    "lab.step.note": {
+      "en": "You can try a different object as many times as you like.",
+      "ur": "You can try a different object as many times as you like."
+    },
+    "lab.known.usb": {
+      "en": "USB drive",
+      "ur": "USB drive"
+    },
+    "lab.known.mouse": {
+      "en": "Mouse",
+      "ur": "Mouse"
+    },
+    "lab.material.metal": {
+      "en": "Silver metal body",
+      "ur": "Silver metal body"
+    },
+    "lab.material.plastic": {
+      "en": "Rounded plastic body",
+      "ur": "Rounded plastic body"
+    },
+    "lab.material.mouse": {
+      "en": "Scroll wheel and buttons",
+      "ur": "Scroll wheel and buttons"
+    },
+    "lab.ready": {
+      "en": "Robo is ready",
+      "ur": "Robo is ready"
+    },
+    "lab.learned": {
+      "en": "New example added",
+      "ur": "New example added"
+    },
+    "challenge.eyebrow": {
+      "en": "HANDS-ON ACTIVITY",
+      "ur": "HANDS-ON ACTIVITY"
+    },
+    "challenge.title": {
+      "en": "Robo’s learning workshop",
+      "ur": "Robo’s learning workshop"
+    },
+    "challenge.subtitle": {
+      "en": "Teach it. Test it. Find a mistake. Make it better.",
+      "ur": "Teach it. Test it. Find a mistake. Make it better."
+    },
+    "challenge.finished": {
+      "en": "challenges completed",
+      "ur": "challenges completed"
+    },
+    "challenge.navigation": {
+      "en": "Activity challenges",
+      "ur": "Activity challenges"
+    },
+    "challenge.mission.0.title": {
+      "en": "Teach Robo",
+      "ur": "Teach Robo"
+    },
+    "challenge.mission.1.title": {
+      "en": "Fix a mistake",
+      "ur": "Fix a mistake"
+    },
+    "challenge.mission.2.title": {
+      "en": "Take one away",
+      "ur": "Take one away"
+    },
+    "challenge.mission.3.title": {
+      "en": "New-object test",
+      "ur": "New-object test"
+    },
+    "challenge.mission.0.heading": {
+      "en": "Build Robo’s first set of examples",
+      "ur": "Build Robo’s first set of examples"
+    },
+    "challenge.mission.0.body": {
+      "en": "Show Robo at least two different USB drives and a mouse. Give each one a name. Then ask it about a new USB and a new mouse.",
+      "ur": "Show Robo at least two different USB drives and a mouse. Give each one a name. Then ask it about a new USB and a new mouse."
+    },
+    "challenge.mission.1.heading": {
+      "en": "Can a wrong name confuse Robo?",
+      "ur": "Can a wrong name confuse Robo?"
+    },
+    "challenge.mission.1.body": {
+      "en": "One USB example was given the name Mouse. First ask Robo about the new object. Then check the names under its examples, correct the wrong one, and ask again.",
+      "ur": "One USB example was given the name Mouse. First ask Robo about the new object. Then check the names under its examples, correct the wrong one, and ask again."
+    },
+    "challenge.mission.2.heading": {
+      "en": "What if Robo loses an example?",
+      "ur": "What if Robo loses an example?"
+    },
+    "challenge.mission.2.body": {
+      "en": "Ask about the mouse first. Take the mouse example away and ask again. Finally put it back, and see whether Robo’s answer changes.",
+      "ur": "Ask about the mouse first. Take the mouse example away and ask again. Finally put it back, and see whether Robo’s answer changes."
+    },
+    "challenge.mission.3.heading": {
+      "en": "Five objects Robo has not been taught",
+      "ur": "Five objects Robo has not been taught"
+    },
+    "challenge.mission.3.body": {
+      "en": "Predict Robo’s answer for each new object, then run the test. If it misses one, show it a different-looking example and test the five objects again.",
+      "ur": "Predict Robo’s answer for each new object, then run the test. If it misses one, show it a different-looking example and test the five objects again."
+    },
+    "challenge.compact": {
+      "en": "Short USB",
+      "ur": "Short USB"
+    },
+    "challenge.object.a": {
+      "en": "New object A",
+      "ur": "New object A"
+    },
+    "challenge.object.b": {
+      "en": "New object B",
+      "ur": "New object B"
+    },
+    "challenge.object.c": {
+      "en": "New object C",
+      "ur": "New object C"
+    },
+    "challenge.object.d": {
+      "en": "New object D",
+      "ur": "New object D"
+    },
+    "challenge.object.e": {
+      "en": "New object E",
+      "ur": "New object E"
+    },
+    "challenge.goal.usbs": {
+      "en": "Show two different USB drives",
+      "ur": "Show two different USB drives"
+    },
+    "challenge.goal.mouse": {
+      "en": "Show one mouse",
+      "ur": "Show one mouse"
+    },
+    "challenge.goal.testboth": {
+      "en": "Test a new USB and mouse successfully",
+      "ur": "Test a new USB and mouse successfully"
+    },
+    "challenge.goal.observe": {
+      "en": "See Robo make the mistake",
+      "ur": "See Robo make the mistake"
+    },
+    "challenge.goal.repair": {
+      "en": "Correct the wrong name",
+      "ur": "Correct the wrong name"
+    },
+    "challenge.goal.retest": {
+      "en": "Test again and see the right answer",
+      "ur": "Test again and see the right answer"
+    },
+    "challenge.goal.before": {
+      "en": "Test while the mouse example is present",
+      "ur": "Test while the mouse example is present"
+    },
+    "challenge.goal.without": {
+      "en": "Test after taking the example away",
+      "ur": "Test after taking the example away"
+    },
+    "challenge.goal.restore": {
+      "en": "Put it back and test again",
+      "ur": "Put it back and test again"
+    },
+    "challenge.goal.five": {
+      "en": "Test all five new objects",
+      "ur": "Test all five new objects"
+    },
+    "challenge.goal.improve": {
+      "en": "Help Robo name all five correctly",
+      "ur": "Help Robo name all five correctly"
+    },
+    "challenge.examples": {
+      "en": "Examples Robo can use",
+      "ur": "Examples Robo can use"
+    },
+    "challenge.closebank": {
+      "en": "Close picture tray",
+      "ur": "Close picture tray"
+    },
+    "challenge.openbank": {
+      "en": "Show a new example",
+      "ur": "Show a new example"
+    },
+    "challenge.empty": {
+      "en": "Robo has no examples yet. Choose pictures below and tell it their names.",
+      "ur": "Robo has no examples yet. Choose pictures below and tell it their names."
+    },
+    "challenge.name": {
+      "en": "Name given to Robo",
+      "ur": "Name given to Robo"
+    },
+    "challenge.remove": {
+      "en": "Take away",
+      "ur": "Take away"
+    },
+    "challenge.runfirst": {
+      "en": "Ask Robo first. After you see its answer, you can correct the names here.",
+      "ur": "Ask Robo first. After you see its answer, you can correct the names here."
+    },
+    "challenge.removemouse": {
+      "en": "Take the mouse example away",
+      "ur": "Take the mouse example away"
+    },
+    "challenge.restoremouse": {
+      "en": "Put the mouse example back",
+      "ur": "Put the mouse example back"
+    },
+    "challenge.pickexample": {
+      "en": "Pick a picture to teach",
+      "ur": "Pick a picture to teach"
+    },
+    "challenge.showexample": {
+      "en": "Show Robo this example",
+      "ur": "Show Robo this example"
+    },
+    "challenge.testobjects": {
+      "en": "Objects to test",
+      "ur": "Objects to test"
+    },
+    "challenge.guess": {
+      "en": "What do you think Robo will say?",
+      "ur": "What do you think Robo will say?"
+    },
+    "challenge.goals": {
+      "en": "YOUR CHALLENGE",
+      "ur": "YOUR CHALLENGE"
+    },
+    "challenge.waiting": {
+      "en": "Make a prediction, then ask Robo.",
+      "ur": "Make a prediction, then ask Robo."
+    },
+    "challenge.namedright": {
+      "en": "Robo named this object correctly.",
+      "ur": "Robo named this object correctly."
+    },
+    "challenge.needshelp": {
+      "en": "Robo did not name this object correctly. Check the examples it has seen.",
+      "ur": "Robo did not name this object correctly. Check the examples it has seen."
+    },
+    "challenge.lookedlike": {
+      "en": "Closest to this example:",
+      "ur": "Closest to this example:"
+    },
+    "challenge.compare": {
+      "en": "What changed?",
+      "ur": "What changed?"
+    },
+    "challenge.before": {
+      "en": "Before the fix",
+      "ur": "Before the fix"
+    },
+    "challenge.after": {
+      "en": "After the fix",
+      "ur": "After the fix"
+    },
+    "challenge.testscore": {
+      "en": "ROBO’S TEST RESULT",
+      "ur": "ROBO’S TEST RESULT"
+    },
+    "challenge.modelscore": {
+      "en": "Objects Robo named correctly in this test.",
+      "ur": "Objects Robo named correctly in this test."
+    },
+    "challenge.agreement": {
+      "en": "Your predictions matched Robo:",
+      "ur": "Your predictions matched Robo:"
+    },
+    "challenge.tested": {
+      "en": "objects tested",
+      "ur": "objects tested"
+    },
+    "challenge.firstscore": {
+      "en": "First complete test:",
+      "ur": "First complete test:"
+    },
+    "challenge.improvebutton": {
+      "en": "Show another example and improve",
+      "ur": "Show another example and improve"
+    },
+    "challenge.allcorrect": {
+      "en": "Robo named all five correctly in this test. Try changing the examples again.",
+      "ur": "Robo named all five correctly in this test. Try changing the examples again."
+    },
+    "challenge.complete": {
+      "en": "Challenge completed. Ready for the next one?",
+      "ur": "Challenge completed. Ready for the next one?"
+    },
+    "challenge.keeptrying": {
+      "en": "Try different examples and watch what changes.",
+      "ur": "Try different examples and watch what changes."
+    },
+    "challenge.local": {
+      "en": "Practice only. This does not unlock a chapter; results reset when you leave.",
+      "ur": "Practice only. This does not unlock a chapter; results reset when you leave."
+    },
+    "challenge.restart": {
+      "en": "Restart this challenge",
+      "ur": "Restart this challenge"
+    },
+    "challenge.next": {
+      "en": "Next challenge",
+      "ur": "Next challenge"
+    },
+    "challenge.named": {
+      "en": "Named",
+      "ur": "Named"
+    },
+    "challenge.needs_example": {
+      "en": "Needs help",
+      "ur": "Needs help"
+    },
+    "challenge.finalcomplete": {
+      "en": "All four challenges completed. You improved Robo with new examples.",
+      "ur": "All four challenges completed. You improved Robo with new examples."
+    },
+    "challenge.nextstep": {
+      "ur": "Agla qadam:",
+      "en": "Next step:"
+    },
+    "challenge.nextobject": {
+      "ur": "Agli cheez test karo",
+      "en": "Test the next object"
+    },
+    "challenge.selectguess": {
+      "ur": "Pehle apna andaza chuno: USB drive, Mouse, ya Mujhe abhi nahin pata. Phir Ask Robo dabao.",
+      "en": "First choose your prediction: USB drive, Mouse, or I do not know yet. Then press Ask Robo."
+    },
+    "challenge.pressask": {
+      "ur": "Andaza chun liya hai. Ab Ask Robo dabao aur us ka asal jawab dekho.",
+      "en": "Your prediction is selected. Press Ask Robo to see its actual answer."
+    },
+    "challenge.continuetest": {
+      "ur": "Ab Agli cheez test karo dabao, naya andaza chuno aur Robo se dobara poochho.",
+      "en": "Now press Test the next object, make another prediction and ask Robo again."
+    },
+    "challenge.checkgoals": {
+      "ur": "Neeche baqi qadam dekho. Robo ghalat tha to us ki misaalein theek karke dobara test karo.",
+      "en": "Check the remaining step below. If Robo was wrong, correct its examples and test again."
+    },
+    "live.title": {
+      "en": "Live simulation · inspect what changes",
+      "ur": "Live simulation · badlav dekho"
+    },
+    "live.intro": {
+      "en": "Add, remove or rename an example, or select another test object. The plot and preview update immediately. This preview does not count as a test.",
+      "ur": "Misaal do, hatao, naam badlo ya doosri test cheez chuno. Naqsha aur preview foran badalte hain. Yeh preview test mein shamil nahi."
+    },
+    "live.chart": {
+      "en": "Teaching examples and the selected object in a two-feature map",
+      "ur": "Do paimaishon ke naqshay par sikhai gayi misaalain aur chuni hui cheez"
+    },
+    "live.shape": {
+      "en": "Shape measurement",
+      "ur": "Shakal ki paimaish"
+    },
+    "live.connector": {
+      "en": "Connector measurement",
+      "ur": "Connector ki paimaish"
+    },
+    "live.query": {
+      "en": "Orange cross: selected object",
+      "ur": "Narangi cross: chuni hui cheez"
+    },
+    "live.prediction": {
+      "en": "Live preview",
+      "ur": "Live preview"
+    },
+    "live.examples": {
+      "en": "Examples available",
+      "ur": "Maujood misaalain"
+    },
+    "live.distance": {
+      "en": "Nearest distance",
+      "ur": "Qareeb tareen faasla"
+    },
+    "live.unknown": {
+      "en": "No example is within the fixed matching distance of 0.26, so this model rejects the match. The dashed circle shows that limit.",
+      "ur": "Koi misaal 0.26 ke tay shuda faaslay mein nahi, is liye model match qabool nahi karta. Tootay daire se yeh had nazar aati hai."
+    },
+    "live.nearest": {
+      "en": "The line connects this object to the nearest example. The model copies that example's name because it lies within distance 0.26. Change its name and watch the answer change.",
+      "ur": "Lakeer is cheez ko sab se qareeb misaal se milati hai. Faasla 0.26 se kam hai, is liye model usi ka naam leta hai. Us ka naam badlo aur jawab badalta dekho."
+    },
+    "live.limit": {
+      "en": "Drawing measurements are supplied data, not extracted from real photos. Preview changes never rewrite saved trial results or award challenge completion.",
+      "ur": "Drawing ki paimaishain di hui hain, asli photos se nahi nikali gayin. Preview ka badlav purane tests nahi badalta aur challenge complete nahi karta."
+    }
+  }
+}

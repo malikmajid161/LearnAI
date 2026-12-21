@@ -1,0 +1,212 @@
+[
+ {
+  "id": "l12.c1.1",
+  "who": "robo",
+  "en": "Look at this crossroad. Road B has five cars waiting. Road A has only one car.",
+  "ur": "یہ چوراہا دیکھو۔ سڑک بی پر پانچ گاڑیاں انتظار میں ہیں۔ سڑک اے پر صرف ایک گاڑی ہے۔"
+ },
+ {
+  "id": "l12.c1.2",
+  "who": "sana",
+  "en": "First, a timer light. It gives each road the same green time, one after the other. It never looks at the cars.",
+  "ur": "پہلے ٹائمر والی بتی۔ یہ ہر سڑک کو باری باری برابر ہرا وقت دیتی ہے۔ یہ گاڑیوں کو کبھی نہیں دیکھتی۔"
+ },
+ {
+  "id": "l12.c1.3",
+  "who": "robo",
+  "en": "Road A is empty now, but it still has green. Five cars wait for nothing.",
+  "ur": "سڑک اے اب خالی ہے، پھر بھی اس پر ہری بتی ہے۔ پانچ گاڑیاں بے وجہ رکی ہیں۔"
+ },
+ {
+  "id": "l12.c1.4",
+  "who": "sana",
+  "en": "A timer follows one fixed rule, even when the rule does not make sense.",
+  "ur": "ٹائمر ایک ہی طے شدہ اصول پر چلتا ہے، چاہے وہ اصول سمجھ داری کا نہ ہو۔"
+ },
+ {
+  "id": "l12.c1.5",
+  "who": "sana",
+  "en": "Now an AI light. A camera looks at each road, and the AI guesses: quiet or busy?",
+  "ur": "اب اے آئی والی بتی۔ کیمرہ ہر سڑک کو دیکھتا ہے اور اے آئی اندازہ لگاتی ہے: خاموش یا مصروف؟"
+ },
+ {
+  "id": "l12.c1.6",
+  "who": "robo",
+  "en": "Road A looks quiet. Road B looks busy. So B gets green first, and the five cars move!",
+  "ur": "سڑک اے خاموش لگتی ہے۔ سڑک بی مصروف لگتی ہے۔ اس لیے بی کو پہلے ہری بتی ملتی ہے اور پانچوں گاڑیاں چل پڑتی ہیں!"
+ },
+ {
+  "id": "l12.c1.7",
+  "who": "rabia",
+  "en": "A timer follows a fixed rule. An AI light makes a guess from what its camera sees.",
+  "ur": "ٹائمر ایک طے شدہ اصول پر چلتا ہے۔ اے آئی بتی اپنے کیمرے کی تصویر سے اندازہ لگاتی ہے۔"
+ },
+ {
+  "id": "l12.c2.1",
+  "who": "sana",
+  "en": "How does the AI light tell busy from quiet? We teach it with pictures, like Robo's phone.",
+  "ur": "اے آئی بتی کو کیسے پتا چلتا ہے کہ سڑک مصروف ہے یا خاموش؟ ہم اسے تصویروں سے سکھاتے ہیں، جیسے روبو کے فون کو۔"
+ },
+ {
+  "id": "l12.c2.2",
+  "who": "sana",
+  "en": "This picture has one car. A person says: quiet. Into the quiet box.",
+  "ur": "اس تصویر میں ایک گاڑی ہے۔ انسان کہتا ہے: خاموش۔ اسے خاموش والے ڈبے میں ڈالو۔"
+ },
+ {
+  "id": "l12.c2.3",
+  "who": "sana",
+  "en": "No cars at all. Also quiet.",
+  "ur": "کوئی گاڑی نہیں۔ یہ بھی خاموش ہے۔"
+ },
+ {
+  "id": "l12.c2.4",
+  "who": "sana",
+  "en": "This road is full of cars. Busy! Into the busy box.",
+  "ur": "اس سڑک پر بہت گاڑیاں ہیں۔ مصروف! اسے مصروف والے ڈبے میں ڈالو۔"
+ },
+ {
+  "id": "l12.c2.5",
+  "who": "sana",
+  "en": "Another crowded road. Busy again.",
+  "ur": "ایک اور بھری ہوئی سڑک۔ پھر مصروف۔"
+ },
+ {
+  "id": "l12.c2.6",
+  "who": "rabia",
+  "en": "The pictures and their labels are the examples. A label tells the model what the picture shows.",
+  "ur": "تصویریں اور ان کے لیبل مثالیں ہیں۔ لیبل ماڈل کو بتاتا ہے کہ تصویر میں کیا ہے۔"
+ },
+ {
+  "id": "l12.c2.7",
+  "who": "ali",
+  "en": "Here is a new picture. The model has never seen it before.",
+  "ur": "یہ ایک نئی تصویر ہے۔ ماڈل نے اسے پہلے کبھی نہیں دیکھا۔"
+ },
+ {
+  "id": "l12.c2.8",
+  "who": "robo",
+  "en": "Many cars. It looks more like the busy examples. So my guess is: busy!",
+  "ur": "بہت گاڑیاں ہیں۔ یہ مصروف والی مثالوں سے زیادہ ملتی ہے۔ تو میرا اندازہ ہے: مصروف!"
+ },
+ {
+  "id": "l12.c2.9",
+  "who": "rabia",
+  "en": "Examples, then a pattern, then a guess. The same three steps as before.",
+  "ur": "مثالیں، پھر نمونہ، پھر اندازہ۔ وہی تین مراحل جو پہلے تھے۔"
+ },
+ {
+  "id": "l12.c3.1",
+  "who": "sana",
+  "en": "The AI light is working now. It gives green to the busier road.",
+  "ur": "اب اے آئی بتی کام کر رہی ہے۔ یہ زیادہ مصروف سڑک کو ہری بتی دیتی ہے۔"
+ },
+ {
+  "id": "l12.c3.2",
+  "who": "ali",
+  "en": "I have an idea. Let us give green to both roads. Then everyone goes faster!",
+  "ur": "میرے پاس ایک خیال ہے۔ دونوں سڑکوں کو ہری بتی دے دیتے ہیں۔ پھر سب تیز جائیں گے!"
+ },
+ {
+  "id": "l12.c3.3",
+  "who": "robo",
+  "en": "Stop! Cars from both roads would crash in the middle.",
+  "ur": "رکو! دونوں سڑکوں کی گاڑیاں بیچ میں ٹکرا جائیں گی۔"
+ },
+ {
+  "id": "l12.c3.4",
+  "who": "sana",
+  "en": "That is why a separate safety rule forbids two greens. The AI only guesses who goes first. It cannot break this rule.",
+  "ur": "اسی لیے ایک الگ حفاظتی اصول دو ہری بتیوں کو منع کرتا ہے۔ اے آئی صرف اندازہ لگاتی ہے کہ پہلے کون جائے۔ وہ اس اصول کو توڑ نہیں سکتی۔"
+ },
+ {
+  "id": "l12.c3.5",
+  "who": "rabia",
+  "en": "The AI makes a guess. A fixed rule keeps people safe. We use both.",
+  "ur": "اے آئی اندازہ لگاتی ہے۔ ایک طے شدہ اصول لوگوں کو محفوظ رکھتا ہے۔ ہم دونوں استعمال کرتے ہیں۔"
+ },
+ {
+  "id": "l12.c4.1",
+  "who": "ali",
+  "en": "Oops! I put a busy picture in the quiet box by mistake.",
+  "ur": "اوہو! میں نے غلطی سے مصروف تصویر خاموش والے ڈبے میں ڈال دی۔"
+ },
+ {
+  "id": "l12.c4.2",
+  "who": "robo",
+  "en": "If the labels are wrong, the model learns the opposite. Watch what the light does now.",
+  "ur": "اگر لیبل غلط ہوں تو ماڈل الٹا سیکھ لیتا ہے۔ اب دیکھو بتی کیا کرتی ہے۔"
+ },
+ {
+  "id": "l12.c4.3",
+  "who": "sana",
+  "en": "It gave green to the empty road, and five cars are stuck. Wrong examples make wrong guesses.",
+  "ur": "اس نے خالی سڑک کو ہری بتی دے دی اور پانچ گاڑیاں پھنس گئیں۔ غلط مثالیں غلط اندازے بناتی ہیں۔"
+ },
+ {
+  "id": "l12.c4.4",
+  "who": "robo",
+  "en": "Now a leaf covers the camera on Road B. The AI sees zero cars, so Road B keeps waiting.",
+  "ur": "اب سڑک بی کے کیمرے پر ایک پتا آ گیا ہے۔ اے آئی کو صفر گاڑیاں نظر آتی ہیں، اس لیے سڑک بی انتظار ہی کرتی رہتی ہے۔"
+ },
+ {
+  "id": "l12.c4.5",
+  "who": "sana",
+  "en": "The model does not understand a real road. It only sees a picture.",
+  "ur": "ماڈل اصلی سڑک کو نہیں سمجھتا۔ وہ صرف ایک تصویر دیکھتا ہے۔"
+ },
+ {
+  "id": "l12.c4.6",
+  "who": "rabia",
+  "en": "So people must check, and safety rules must stay. Never trust a guess blindly.",
+  "ur": "اس لیے انسانوں کو جانچنا ہوتا ہے اور حفاظتی اصول رہنے چاہئیں۔ کسی اندازے پر آنکھیں بند کر کے بھروسا نہ کریں۔"
+ },
+ {
+  "id": "l12.c5.1",
+  "who": "robo",
+  "en": "How do I know the AI light is really better? I count how many cars cross in the same time.",
+  "ur": "مجھے کیسے پتا چلے کہ اے آئی بتی واقعی بہتر ہے؟ میں گنتا ہوں کہ برابر وقت میں کتنی گاڑیاں گزرتی ہیں۔"
+ },
+ {
+  "id": "l12.c5.2",
+  "who": "sana",
+  "en": "Timer light first. Six seconds. Count the cars that cross.",
+  "ur": "پہلے ٹائمر والی بتی۔ چھ سیکنڈ۔ گزرنے والی گاڑیاں گنو۔"
+ },
+ {
+  "id": "l12.c5.3",
+  "who": "sana",
+  "en": "Now the AI light, with the same cars and the same six seconds.",
+  "ur": "اب اے آئی بتی، انہی گاڑیوں کے ساتھ اور انہی چھ سیکنڈ میں۔"
+ },
+ {
+  "id": "l12.c5.4",
+  "who": "robo",
+  "en": "More cars crossed with the AI light. Counting gave me proof, not just a feeling.",
+  "ur": "اے آئی بتی کے ساتھ زیادہ گاڑیاں گزریں۔ گننے سے مجھے ثبوت ملا، صرف احساس نہیں۔"
+ },
+ {
+  "id": "l12.c5.5",
+  "who": "sana",
+  "en": "Now let us sort some tools. A calculator follows the same rule every time. Rule box.",
+  "ur": "اب کچھ ٹولز کو الگ کرتے ہیں۔ کیلکولیٹر ہر بار وہی اصول استعمال کرتا ہے۔ اصول والا ڈبہ۔"
+ },
+ {
+  "id": "l12.c5.6",
+  "who": "sana",
+  "en": "A keyboard guesses your next word from examples. Guess box.",
+  "ur": "کی بورڈ مثالوں سے آپ کا اگلا لفظ سوچتا ہے۔ اندازے والا ڈبہ۔"
+ },
+ {
+  "id": "l12.c5.7",
+  "who": "sana",
+  "en": "The timer light is a fixed rule again. Rule box.",
+  "ur": "ٹائمر والی بتی پھر ایک طے شدہ اصول ہے۔ اصول والا ڈبہ۔"
+ },
+ {
+  "id": "l12.c5.8",
+  "who": "rabia",
+  "en": "Rule or guess, always ask how it got its answer, and check what really happens.",
+  "ur": "اصول ہو یا اندازہ، ہمیشہ پوچھیں کہ جواب کیسے نکلا، اور دیکھیں کہ اصل میں کیا ہوتا ہے۔"
+ }
+]

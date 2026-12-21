@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.2.1",
+    "speaker": "teacher",
+    "scene": 1,
+    "text": "A recycling station needs to sort bottles and cans. We will give our small model examples with the right names. This organised collection of examples is a dataset. Watch how an example becomes one row."
+  },
+  {
+    "id": "2.2.2",
+    "speaker": "teacher",
+    "scene": 2,
+    "text": "Look at row b1. It describes one bottle. Its width and height are features: information about the item. Bottle is the label: the answer we want the model to learn. The code b1 only identifies this example."
+  },
+  {
+    "id": "2.2.3",
+    "speaker": "teacher",
+    "scene": 3,
+    "text": "Give each item the name that matches it. A bottle should be labelled bottle; a can should be labelled can. A wrong name does not change the item, but it gives the model the wrong answer to learn."
+  },
+  {
+    "id": "2.2.4",
+    "speaker": "teacher",
+    "scene": 4,
+    "text": "The green ring is a new item. Our model finds the nearest teaching point and uses its label. Move the ring in the experiment to see that comparison change. This model uses only the supplied width and height. It does not see a real photograph."
+  },
+  {
+    "id": "2.2.5",
+    "speaker": "teacher",
+    "scene": 5,
+    "text": "The test item has not moved. But the nearest example now has the wrong label, can. Look at the prediction: it changes even though the item is still the same. Correct that label in the experiment and watch the answer change back."
+  },
+  {
+    "id": "2.2.6",
+    "speaker": "teacher",
+    "scene": 6,
+    "text": "Different bottle shapes give different examples. Copying the same bottle many times does not show a new shape. Collect useful variety and keep each label correct. A large row count alone does not mean a useful dataset."
+  },
+  {
+    "id": "2.2.7",
+    "speaker": "teacher",
+    "scene": 7,
+    "text": "Now check two new containers that were not teaching examples. Compare each model answer with its correct label. If both are right, this test is two out of two. That result describes these checks, not every container the model may meet."
+  },
+  {
+    "id": "2.2.8",
+    "speaker": "teacher",
+    "scene": 8,
+    "text": "An example is one item. Features describe it. A label names the answer for the task. A dataset organises those examples. Next, we will inspect mistakes in the collection and see why the way we collect data matters."
+  }
+]

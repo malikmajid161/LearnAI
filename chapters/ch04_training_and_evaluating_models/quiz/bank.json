@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "chapter": 4,
+  "scope": "chapter",
+  "questions": [
+    {
+      "id": "4.1.Q.1",
+      "lesson": "4.1",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "accuracy"
+      ],
+      "stem": "4.1.quiz.1",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.1.quiz.1.0"
+        },
+        {
+          "id": "b",
+          "text": "4.1.quiz.1.1"
+        },
+        {
+          "id": "c",
+          "text": "4.1.quiz.1.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.1.quiz.1.why"
+    },
+    {
+      "id": "4.1.Q.2",
+      "lesson": "4.1",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "accuracy"
+      ],
+      "stem": "4.1.quiz.2",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.1.quiz.2.0"
+        },
+        {
+          "id": "b",
+          "text": "4.1.quiz.2.1"
+        },
+        {
+          "id": "c",
+          "text": "4.1.quiz.2.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.1.quiz.2.why"
+    },
+    {
+      "id": "4.1.Q.3",
+      "lesson": "4.1",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "accuracy"
+      ],
+      "stem": "4.1.quiz.3",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.1.quiz.3.0"
+        },
+        {
+          "id": "b",
+          "text": "4.1.quiz.3.1"
+        },
+        {
+          "id": "c",
+          "text": "4.1.quiz.3.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.1.quiz.3.why"
+    },
+    {
+      "id": "4.2.Q.1",
+      "lesson": "4.2",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "error_types"
+      ],
+      "stem": "4.2.quiz.1",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.2.quiz.1.0"
+        },
+        {
+          "id": "b",
+          "text": "4.2.quiz.1.1"
+        },
+        {
+          "id": "c",
+          "text": "4.2.quiz.1.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.2.quiz.1.why"
+    },
+    {
+      "id": "4.2.Q.2",
+      "lesson": "4.2",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "error_types"
+      ],
+      "stem": "4.2.quiz.2",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.2.quiz.2.0"
+        },
+        {
+          "id": "b",
+          "text": "4.2.quiz.2.1"
+        },
+        {
+          "id": "c",
+          "text": "4.2.quiz.2.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.2.quiz.2.why"
+    },
+    {
+      "id": "4.2.Q.3",
+      "lesson": "4.2",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "error_types"
+      ],
+      "stem": "4.2.quiz.3",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.2.quiz.3.0"
+        },
+        {
+          "id": "b",
+          "text": "4.2.quiz.3.1"
+        },
+        {
+          "id": "c",
+          "text": "4.2.quiz.3.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.2.quiz.3.why"
+    },
+    {
+      "id": "4.3.Q.1",
+      "lesson": "4.3",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "overfitting"
+      ],
+      "stem": "4.3.quiz.1",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.3.quiz.1.0"
+        },
+        {
+          "id": "b",
+          "text": "4.3.quiz.1.1"
+        },
+        {
+          "id": "c",
+          "text": "4.3.quiz.1.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.3.quiz.1.why"
+    },
+    {
+      "id": "4.3.Q.2",
+      "lesson": "4.3",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "overfitting"
+      ],
+      "stem": "4.3.quiz.2",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.3.quiz.2.0"
+        },
+        {
+          "id": "b",
+          "text": "4.3.quiz.2.1"
+        },
+        {
+          "id": "c",
+          "text": "4.3.quiz.2.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.3.quiz.2.why"
+    },
+    {
+      "id": "4.3.Q.3",
+      "lesson": "4.3",
+      "type": "mcq",
+      "level": "chapter",
+      "concepts": [
+        "overfitting"
+      ],
+      "stem": "4.3.quiz.3",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.3.quiz.3.0"
+        },
+        {
+          "id": "b",
+          "text": "4.3.quiz.3.1"
+        },
+        {
+          "id": "c",
+          "text": "4.3.quiz.3.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "4.3.quiz.3.why"
+    }
+  ]
+}

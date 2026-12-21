@@ -1,0 +1,133 @@
+/* Keeps lesson practice readable, keyboard accessible and separate from scored exams. Owner: Majid. */
+.lesson-practice-main {
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 32px 24px 64px;
+  text-align: start;
+}
+.lesson-practice-heading {
+  margin-block-end: 32px;
+}
+.lesson-practice h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.lesson-practice h2,
+.lesson-practice p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.lesson-practice p {
+  margin-block: 16px;
+}
+.lesson-practice-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 24px;
+}
+.lesson-practice button {
+  min-height: 48px;
+  border-radius: 16px;
+  padding: 8px 16px;
+  color: var(--ui-ink);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+}
+.lesson-practice button:hover:not(:disabled) {
+  color: var(--ui-action);
+  background: #e8dff3;
+  border-color: var(--ui-action);
+}
+.lesson-practice button.primary:hover:not(:disabled) {
+  color: #fff;
+  background: var(--ui-action-hover);
+}
+.lesson-practice button[aria-current="step"],
+.lesson-practice button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--ui-action);
+  border-color: var(--ui-action);
+}
+.lesson-practice button[aria-current="step"]:hover,
+.lesson-practice button[aria-pressed="true"]:hover {
+  color: #fff;
+  background: var(--ui-action-hover);
+}
+.lesson-practice button:focus-visible {
+  outline: 3px solid var(--ui-action);
+  outline-offset: 4px;
+}
+.lesson-practice button:disabled {
+  opacity: 1;
+  color: var(--ui-muted);
+  background: #eee8f5;
+  cursor: default;
+}
+.lesson-practice button[aria-pressed="true"]:disabled {
+  color: #fff;
+  background: var(--ui-action);
+}
+.app-shell.lesson-practice button.primary:disabled {
+  color: var(--ui-muted);
+  background: #eee8f5;
+  border-color: var(--ui-border);
+}
+.lesson-practice button[aria-disabled="true"] {
+  border-style: dashed;
+}
+.lesson-practice-card {
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+.lesson-practice .lesson-practice-caption {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+.lesson-practice-options {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px;
+}
+.lesson-practice-options button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: start;
+  line-height: 1.6;
+  padding: 16px;
+}
+.lesson-practice-options button > span:first-child {
+  flex: 0 0 24px;
+  font-weight: 700;
+}
+.lesson-practice-option-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+}
+.lesson-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-block-start: 32px;
+}
+.lesson-practice-explanation {
+  padding: 24px;
+  margin-block-start: 24px;
+  border-inline-start: 4px solid var(--ui-action);
+  background: #eee8f5;
+  border-radius: 16px;
+}
+@media (max-width: 600px) {
+  .lesson-practice-main {
+    padding: 24px 16px 64px;
+  }
+  .lesson-practice-card {
+    padding: 24px;
+  }
+}

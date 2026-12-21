@@ -1,0 +1,13 @@
+{
+  "id": "2.0",
+  "title": { "en": "What is data?", "ur": "ڈیٹا کیا ہے؟" },
+  "scenario": { "en": "Record school-fair visitors and use the counts to make a prediction", "ur": "اسکول کے میلے میں آنے والوں کی گنتی درج کریں اور اس سے اندازہ لگائیں" },
+  "sections": [
+    {
+      "text": {
+        "en": "Imagine twelve people come to your school fair. You count them and write down twelve. Later, someone asks how many people came. You can read the number you wrote. That number is data. Data is something we observe and record so we can use it later. A photo of the fair is data too. It shows what the fair looked like.",
+        "ur": "سوچیں آپ کے اسکول کے میلے میں بارہ لوگ آئے۔ آپ نے انہیں گنا اور بارہ لکھ لیا۔ بعد میں کوئی پوچھے کہ کتنے لوگ آئے تو آپ اپنی لکھی ہوئی گنتی دیکھ سکتے ہیں۔ یہ گنتی ڈیٹا ہے۔ ہم جو چیز دیکھ کر یا گن کر محفوظ کریں تاکہ بعد میں استعمال کر سکیں، وہ ڈیٹا ہے۔ میلے کی تصویر بھی ڈیٹا ہے۔ وہ دکھاتی ہے کہ میلہ کیسا تھا۔"
+      }
+    }
+  ]
+}
