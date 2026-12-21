@@ -1,15 +1,21 @@
-# packages/widgets/sim
+# Simulation model
 
-- **Owner:** Khuzaima
-- **What:** Activity and Simulation Engine: widget host and reusable widgets
+**Owner:** Khuzaima
 
-The module currently provides a guided drag-and-drop sorter and the deterministic nearest-example recognizer used by Chapter 1 activity work.
+The first lesson uses a deliberately small nearest-example recognizer. It gets
+two normalized measurements and training labels, never an asset name or answer
+key. The nearest example supplies a label only within Euclidean radius 0.26;
+otherwise the result is Unknown. This is not a camera recognizer or a general
+model of human understanding.
 
-## Local preview
+One immutable action reducer handles teaching, input changes, testing, removal
+and relabelling. Guided and student controllers call those same actions. Editing
+inputs/evidence invalidates stale results. Unit tests include real reference
+outputs generated using scikit-learn 1.9.1 NearestNeighbors and altered evidence.
+The student-facing first lesson hides the numerical controls.
 
-Run `npm run preview --workspace @learnai/widgets-sim` to serve the Lesson 1.1 activity locally at `http://127.0.0.1:5180`. The preview is a development surface for the widget, not the desktop application shell.
+Run `python tools/dev.py test-widgets-sim` from the repository root.
 
-## Package checks
-
-- `npm run typecheck --workspace @learnai/widgets-sim`
-- `npm run test --workspace @learnai/widgets-sim`
+The everyday-ai entry also supplies pure digit-prototype comparison, word-pair
+counting and learned-profile book ranking. Model data/provenance stay with the
+lesson; these functions receive data and compute answers without a service.

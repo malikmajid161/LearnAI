@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "99c7bed92689f8b0e9f67a64e7d7755bbc889d452ab18853d321df4cbd741e6b",
+  "text": "Think of photo search. You type cat. A model looks for visual patterns learned from pictures, then finds photos that may contain a cat. A blurry picture can lead to a mistake.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 11.52
+}

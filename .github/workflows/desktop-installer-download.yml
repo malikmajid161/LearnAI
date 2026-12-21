@@ -1,0 +1,69 @@
+name: Windows desktop download
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: Desktop package
+        type: choice
+        options: [portable, installer]
+        default: portable
+permissions:
+  contents: write
+concurrency: desktop-download
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      ELECTRON_BUILDER_COMPRESSION_LEVEL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r services/access/requirements-build.txt
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit -p app/tsconfig.json
+      - run: python -m pytest services/access/tests -q
+      - if: ${{ inputs.format != 'installer' }}
+        run: npm run electron:portable --workspace @learnai/desktop -- --publish never
+      - if: ${{ inputs.format == 'installer' }}
+        run: npm run electron:build --workspace @learnai/desktop -- --publish never
+      - name: Upload portable executable to a draft release
+        if: ${{ inputs.format != 'installer' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content app/package.json -Raw | ConvertFrom-Json).version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid desktop version" }
+          $tag = "v$version"
+          $existing = gh release view $tag --json isDraft 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            if (-not ($existing | ConvertFrom-Json).isDraft) { throw "Bump the version before replacing a published release" }
+          } else {
+            gh release create $tag --draft --target $env:GITHUB_SHA --title "LearnAI $version" --notes "Windows desktop executable. Publication follows verification."
+            if ($LASTEXITCODE) { throw "Draft release creation failed" }
+          }
+          $file = Get-Item app/dist-electron/LearnAI.exe
+          gh release upload $tag $file.FullName --clobber
+          if ($LASTEXITCODE) { throw "Executable upload failed" }
+          $release = gh release view $tag --json assets | ConvertFrom-Json
+          $asset = $release.assets | Where-Object name -eq "LearnAI.exe"
+          $digest = "sha256:" + (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($asset.size -ne $file.Length -or $asset.digest -ne $digest) { throw "Uploaded executable verification failed" }
+          Write-Host "Verified $tag executable: $($file.Length) bytes, $digest"
+      - name: Publish installer as a release file
+        if: ${{ inputs.format == 'installer' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "installer-$(Get-Date -Format 'yyyyMMdd-HHmm')"
+          $f = (Get-ChildItem app/dist-electron/*Setup*.exe | Select-Object -First 1).FullName
+          gh release create $tag $f --title "LearnAI installer $tag" --notes "Windows installer build" --prerelease

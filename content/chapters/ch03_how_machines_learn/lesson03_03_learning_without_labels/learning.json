@@ -1,0 +1,78 @@
+{
+  "id": "3.3",
+  "chapter": 3,
+  "lesson": 3,
+  "title": {
+    "en": "Learning without labels",
+    "ur": "نام دیے بغیر سیکھنا"
+  },
+  "scenario": {
+    "en": "A library finds groups",
+    "ur": "کتب خانہ گروپ تلاش کرتا ہے"
+  },
+  "kind": "clusters",
+  "sections": [
+    {
+      "id": "3.3.1",
+      "title": "3.3.1.title",
+      "narration": "3.3.1.n",
+      "view": "clusters",
+      "stage": "example"
+    },
+    {
+      "id": "3.3.2",
+      "title": "3.3.2.title",
+      "narration": "3.3.2.n",
+      "view": "clusters",
+      "stage": "example"
+    },
+    {
+      "id": "3.3.3",
+      "title": "3.3.3.title",
+      "narration": "3.3.3.n",
+      "view": "clusters",
+      "stage": "simple"
+    },
+    {
+      "id": "3.3.4",
+      "title": "3.3.4.title",
+      "narration": "3.3.4.n",
+      "view": "clusters",
+      "stage": "technical"
+    },
+    {
+      "id": "3.3.5",
+      "title": "3.3.5.title",
+      "narration": "3.3.5.n",
+      "view": "clusters",
+      "stage": "technical"
+    },
+    {
+      "id": "3.3.6",
+      "title": "3.3.6.title",
+      "narration": "3.3.6.n",
+      "view": "clusters",
+      "stage": "technical"
+    },
+    {
+      "id": "3.3.7",
+      "title": "3.3.7.title",
+      "narration": "3.3.7.n",
+      "view": "clusters",
+      "stage": "technical"
+    },
+    {
+      "id": "3.3.8",
+      "title": "3.3.8.title",
+      "narration": "3.3.8.n",
+      "view": "clusters",
+      "stage": "activity"
+    }
+  ],
+  "internet": "none",
+  "activity_provider": "pending_shared_approval",
+  "audio_status": {
+    "en": "generated offline, packaged with measured durations; listening review pending",
+    "ur": "approved source preserved; recording pending"
+  }
+}

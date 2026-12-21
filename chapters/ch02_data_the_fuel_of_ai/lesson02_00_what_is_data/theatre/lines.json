@@ -1,0 +1,50 @@
+[
+ {
+  "id": "l20.c1.1",
+  "who": "sana",
+  "en": "Robo, the school fair is busy. If someone asks tomorrow how many people came, will I remember the exact number?",
+  "ur": "روبو، اسکول کا میلہ بھرا ہوا ہے۔ کل کوئی پوچھے کہ کتنے لوگ آئے تو کیا مجھے صحیح گنتی یاد ہوگی؟"
+ },
+ {
+  "id": "l20.c1.2",
+  "who": "robo",
+  "en": "Let us observe and record it. Four people arrive in this example round. Count each visitor once, then write four beside the round. The recorded count is data.",
+  "ur": "آؤ دیکھ کر درج کریں۔ اس فرضی راؤنڈ میں چار لوگ آئے۔ ہر شخص ایک بار گنو، پھر راؤنڈ کے ساتھ چار لکھو۔ درج کی ہوئی گنتی ڈیٹا ہے۔"
+ },
+ {
+  "id": "l20.c2.1",
+  "who": "sana",
+  "en": "In three example rounds, we recorded four, eight and twelve visitors. Now I can check the record instead of relying on memory.",
+  "ur": "تین فرضی راؤنڈ میں ہم نے چار، آٹھ اور بارہ آنے والے درج کیے۔ اب یادداشت کے بجائے میں ریکارڈ دیکھ سکتا ہوں۔"
+ },
+ {
+  "id": "l20.c2.2",
+  "who": "robo",
+  "en": "Keep the meaning with the number. Write visitors, the round and where the count came from. Twelve visitors and twelve minutes describe different things. A bare number can be unclear.",
+  "ur": "عدد کے ساتھ مطلب بھی رکھو۔ آنے والے، راؤنڈ اور گنتی کی جگہ لکھو۔ بارہ لوگ اور بارہ منٹ الگ باتیں ہیں۔ اکیلا عدد غیر واضح ہو سکتا ہے۔"
+ },
+ {
+  "id": "l20.c3.1",
+  "who": "sana",
+  "en": "Can a model use these counts to guess the next round?",
+  "ur": "کیا ماڈل ان گنتیوں سے اگلے راؤنڈ کا اندازہ لگا سکتا ہے؟"
+ },
+ {
+  "id": "l20.c3.2",
+  "who": "robo",
+  "en": "Let's try. In the three rounds, four, eight and twelve people came. Add them and you get twenty-four. Divide by three and you get eight. So my guess for the next round is eight. It is only a guess, called a prediction.",
+  "ur": "چلو دیکھتے ہیں۔ تین باریوں میں چار، آٹھ اور بارہ لوگ آئے۔ جوڑو تو چوبیس۔ تین پر تقسیم کرو تو آٹھ۔ تو اگلی باری کے لیے میرا اندازہ آٹھ ہے۔ یہ صرف اندازہ ہے، اسے پریڈکشن کہتے ہیں۔"
+ },
+ {
+  "id": "l20.c4.1",
+  "who": "sana",
+  "en": "In the new example round, ten visitors actually arrive. That observation differs from the model's guess. I should record ten, not replace it with the prediction.",
+  "ur": "نئے فرضی راؤنڈ میں اصل میں دس لوگ آئے۔ یہ مشاہدہ ماڈل کے اندازے سے مختلف ہے۔ مجھے دس درج کرنا چاہیے، پیش گوئی سے بدلنا نہیں۔"
+ },
+ {
+  "id": "l20.c4.2",
+  "who": "rabia",
+  "en": "Exactly. Data is information we observe and record so we can use it later. A prediction is an estimate made from available information. Pictures, words and sound can also be data. Next, let us explore these different forms.",
+  "ur": "بالکل۔ ڈیٹا وہ معلومات ہیں جو ہم دیکھ کر درج کرتے ہیں تاکہ بعد میں استعمال ہوں۔ پیش گوئی دستیاب معلومات سے اندازہ ہے۔ تصویریں، الفاظ اور آواز بھی ڈیٹا ہو سکتے ہیں۔ اب ان الگ صورتوں کو جانیں گے۔"
+ }
+]

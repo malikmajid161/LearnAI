@@ -1,0 +1,147 @@
+Have you ever seen something for the first time?
+
+How do you find out what it is?
+
+I do not know its name.
+
+This is a USB drive.
+
+You can keep your homework files on it.
+
+This is a USB drive too. And so is this one.
+
+Their colour, size and cover can be different.
+
+Oh, now I understand!
+
+USB drives do not all look the same.
+
+Now look at these new objects.
+
+Which ones have you learned about?
+
+This looks like a USB drive.
+
+This one too!
+
+But you have not told me about this one yet.
+
+That is a wireless mouse. It moves the pointer on a computer screen.
+
+Now let us show Robo the USB drives and tell it their name.
+
+We show it several examples, with a name for each one.
+
+Its AI looks for things those examples have in common.
+
+For these drawings, we give it details about the shape and the plug.
+
+A person understands much more than this small computer model.
+
+Now let us ask Robo about the same objects.
+
+It compares each new object with the examples we showed it.
+
+If nothing looks similar enough, Robo can say, I do not know yet.
+
+It can also make a mistake.
+
+Now let us try some sums.
+
+Two plus three.
+
+Both can find the answer quickly.
+
+We chose these times to show the story. They are not real thinking times.
+
+Four thousand seven hundred and twenty-eight, plus six thousand eight hundred and ninety-five.
+
+Watch Ali add each column and carry a number to the next one.
+
+More steps can take us longer.
+
+A computer can work through these steps very quickly.
+
+Now add all one hundred numbers on this sheet.
+
+Ali and Robo get the same sheet.
+
+Ali adds one line at a time. The computer works through the list quickly.
+
+Remember, these times are just for this demonstration.
+
+Doing sums quickly does not, by itself, make a computer AI.
+
+Today we recognised objects, and we worked with numbers.
+
+After seeing examples, I recognised new USB drives!
+
+Robo used the examples we gave it to make a guess about a new object.
+
+Its computer also works with numbers quickly.
+
+People understand more than this simple example shows.
+
+Now you can show Robo a new example yourself.
+
+USB drive.
+
+A mouse.
+
+I do not know yet.
+
+What is this, Robo?
+
+What is this, Robo?
+
+What is this, Robo?
+
+USB drives are not the only things AI can recognise. Look at this number written by hand.
+
+My friend writes a three differently from me. Can a computer still read it?
+
+We taught this small model with many handwritten number examples. These test pictures were kept separate.
+
+The model compares the light and dark squares in the picture with patterns it learned.
+
+Now watch its answer change as we show a different handwriting sample.
+
+The number on Robo’s screen is calculated from this picture. It is not a recorded answer.
+
+This handwriting is not clear. Could Robo read it the wrong way?
+
+Yes. A model can make mistakes, so a person should check important results.
+
+Think about typing a message on a phone. Sometimes words appear above the keyboard.
+
+It guesses what I might type next. How does it choose?
+
+Many phone keyboards learn word patterns from examples. Our tiny example counts which word follows another.
+
+Here are everyday sentences from a classroom. We are not using anyone’s private messages.
+
+After the word the, our examples often continue with one word. Watch the suggestion.
+
+What happens if I type a different phrase?
+
+We change the last word. The program checks the same examples and calculates a new suggestion.
+
+This is a small demonstration. Real phone keyboards use much larger models.
+
+A suggestion is helpful, but I still choose what to write.
+
+Imagine choosing a book from the school library. There are more books than you can read today.
+
+I like stories about space. Can an app help me find another one?
+
+We show it two books the reader liked. It learns a small picture of their interests.
+
+The program compares those interests with other books and puts similar choices first.
+
+But what if my friend prefers cricket and football?
+
+We replace the liked books. The recommendations are calculated again from that different history.
+
+The app has not read your mind. It is using the examples it was given.
+
+AI can recognise patterns, suggest words and recommend things. Its answers still need checking.

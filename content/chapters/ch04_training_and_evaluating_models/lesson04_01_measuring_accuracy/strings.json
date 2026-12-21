@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "4.1.1.n": {
+      "en": "A fruit-packing desk uses measurements to flag possible damage. We keep answers from a separate inspection so the model can be checked. Our job is to compare each prediction with that reference. A lively machine is not evidence of a good model. We need to know how many answers were right on the actual test records.",
+      "ur": "پھل پیک کرنے والے میز پر پیمائش سے ممکنہ نقصان کا نشان لگتا ہے۔ الگ معائنے کے جواب ماڈل کو جانچنے کے لیے رکھتے ہیں۔ ہر پیش گوئی اصل جواب سے ملائیں گے۔ چلتی مشین اچھے ماڈل کا ثبوت نہیں۔ اصل جانچ کے ریکارڈوں میں کتنے جواب درست تھے، یہ دیکھنا ہے۔"
+    },
+    "4.1.1.title": {
+      "en": "Check the fruit sorter",
+      "ur": "پھلوں کے ماڈل کی جانچ"
+    },
+    "4.1.2.n": {
+      "en": "The reference is the known condition used to check an answer. It must not be secretly included in the model’s input. Each card shows a prediction and a separate inspection result. Count a match when they agree. A confident-looking display cannot turn a mismatch into a correct answer.",
+      "ur": "اصل جواب وہ معلوم حالت ہے جس سے جواب جانچتے ہیں۔ اسے خفیہ طور پر ماڈل کی معلومات میں شامل نہیں کرتے۔ ہر کارڈ پیش گوئی اور الگ معائنہ دکھاتا ہے۔ دونوں ملیں تو درست جواب گنیں۔ پُراعتماد اسکرین غلط موازنے کو درست نہیں بناتی۔"
+    },
+    "4.1.2.title": {
+      "en": "Reference and prediction",
+      "ur": "اصل جواب اور پیش گوئی"
+    },
+    "4.1.3.n": {
+      "en": "Accuracy is the number of correct answers divided by all tested examples. Multiply by one hundred to express that share as a percentage. Include every tested record in the total, even when its prediction is wrong. The board recomputes the fraction from the current comparison; it never removes awkward cases to improve the score.",
+      "ur": "درستگی صحیح جوابوں کو تمام جانچی مثالوں سے تقسیم کرنے پر ملتی ہے۔ فیصد کے لیے سو سے ضرب دیں۔ غلط جواب والی مثال بھی کل تعداد میں شامل ہے۔ بورڈ موجودہ موازنوں سے کسر نکالتا ہے۔ اچھا نمبر بنانے کے لیے مشکل مثالیں نہیں ہٹاتا۔"
+    },
+    "4.1.3.title": {
+      "en": "A share of correct answers",
+      "ur": "درست جوابوں کا حصہ"
+    },
+    "4.1.4.n": {
+      "en": "This model compares a new measurement with labelled teaching records. It estimates the damaged share among nearby records. The decision control sets how much evidence is needed to flag damage. Change that setting to see new predictions. The reference inspections remain fixed. The guided scene and your controls use this same calculation.",
+      "ur": "ماڈل نئی پیمائش کو معلوم نام والے تربیتی ریکارڈوں سے ملاتا ہے۔ قریب ریکارڈوں میں خراب پھل کا حصہ نکالتا ہے۔ کنٹرول نقصان کا نشان لگانے کے لیے ضروری حصہ طے کرتا ہے۔ اسے بدلیں تو جواب بدل سکتے ہیں، اصل معائنہ نہیں۔ منظر اور کنٹرول یہی حساب استعمال کرتے ہیں۔"
+    },
+    "4.1.4.title": {
+      "en": "How the decision is made",
+      "ur": "فیصلہ کیسے ہوتا ہے؟"
+    },
+    "4.1.5.n": {
+      "en": "For each fruit, reveal the prediction and then compare the reference. The tested count includes every record examined. The correct count includes only matches. Replaying the same scene does not add new test evidence or duplicate marks. These values are computed from the current records, not increased merely because a moving fruit crosses the screen again.",
+      "ur": "ہر پھل کا جواب دیکھ کر اصل حالت سے ملائیں۔ جانچی تعداد میں ہر ریکارڈ ہے، درست میں صرف ملتے جواب۔ وہی منظر دہرانے سے نئی مثال یا اضافی نمبر نہیں بنتے۔ یہ قدریں موجودہ ریکارڈوں سے ہیں؛ پھل کی حرکت دوبارہ چلنے سے تعداد نہیں بڑھتی۔"
+    },
+    "4.1.5.title": {
+      "en": "Count the current comparison",
+      "ur": "موجودہ موازنہ گنیں"
+    },
+    "4.1.6.n": {
+      "en": "If nearly all test fruit is sound, repeatedly saying Sound can produce a high overall score while missing damaged fruit. Inspect both conditions. Change the class mix and see what the percentage hides. Two percentages are not a fair comparison unless you know which records, class balance and settings produced them.",
+      "ur": "اگر زیادہ تر پھل ٹھیک ہوں تو بار بار ٹھیک کہنے سے اچھی شرح آ سکتی ہے، مگر خراب پھل رہ سکتے ہیں۔ دونوں حالتیں دیکھیں۔ تناسب بدل کر شرح کی چھپی بات جانیں۔ دو شرحیں ملانے سے پہلے ریکارڈ، تناسب اور ترتیبات جاننا ضروری ہے۔"
+    },
+    "4.1.6.title": {
+      "en": "A high score can hide a problem",
+      "ur": "اچھی شرح مسئلہ چھپا سکتی ہے"
+    },
+    "4.1.7.n": {
+      "en": "The measured accuracy describes these held-out examples and reference answers. It is not a promise about another camera, a future season or every fruit. Our small schematic records explain the calculation. A real inspection system needs representative data and further checks. Next we separate two different kinds of error hidden inside one overall score.",
+      "ur": "یہ درستگی انہی الگ مثالوں اور اصل جوابوں کی ہے۔ دوسرے کیمرے، نئے موسم یا ہر پھل کی ضمانت نہیں۔ چھوٹے تعلیمی ریکارڈ حساب سمجھاتے ہیں۔ اصل نظام کو نمائندہ ڈیٹا اور مزید جانچ چاہیے۔ آگے ایک شرح کے اندر دو مختلف غلطیاں الگ کریں گے۔"
+    },
+    "4.1.7.title": {
+      "en": "What this result means",
+      "ur": "نتیجے کا مطلب"
+    },
+    "4.1.8.n": {
+      "en": "In the practical quiz, match reference and predicted answers, count correct pairs and explain a misleading total score. Keep all tested items in the denominator. If no records were tested, say there is no measured accuracy; do not show an invalid percentage. Continue to Lesson 4.2 to organise the mistakes into a four-cell table.",
+      "ur": "عملی کوئز میں اصل اور ماڈل کے جواب ملائیں، درست جوڑے گنیں اور گمراہ مجموعی نمبر سمجھائیں۔ ہر جانچی مثال کل میں رکھیں۔ کوئی ریکارڈ نہ ہو تو کہیں درستگی ناپی نہیں گئی، غلط فیصد نہ دکھائیں۔ سبق ۴.۲ میں غلطیاں چار خانوں میں رکھیں گے۔"
+    },
+    "4.1.8.title": {
+      "en": "Explain the fraction",
+      "ur": "کسر سمجھائیں"
+    },
+    "4.1.quiz.1": {
+      "en": "To measure accuracy, what must each fruit prediction be compared with?",
+      "ur": "درستگی ناپنے کے لیے پھل کا اندازہ کس سے ملائیں؟"
+    },
+    "4.1.quiz.1.why": {
+      "en": "Accuracy counts agreements with an independent reference. Copying predictions into the reference column would make every answer seem right without checking the fruit.",
+      "ur": "درستگی الگ جانچے جواب سے اتفاق گنتی ہے۔ اندازہ ہی جواب میں نقل کریں تو پھل جانچے بغیر ہر جواب درست نظر آئے گا۔"
+    },
+    "4.1.quiz.1.0": {
+      "en": "A checked reference condition for that fruit",
+      "ur": "اسی پھل کی جانچی ہوئی حالت"
+    },
+    "4.1.quiz.1.1": {
+      "en": "The previous animation frame",
+      "ur": "اینیمیشن کا پچھلا منظر"
+    },
+    "4.1.quiz.1.2": {
+      "en": "The model prediction copied into the answer column",
+      "ur": "جواب میں نقل کیا ماڈل کا اندازہ"
+    },
+    "4.1.quiz.2": {
+      "en": "Which calculation gives accuracy?",
+      "ur": "درستگی کا حساب کون سا ہے؟"
+    },
+    "4.1.quiz.2.why": {
+      "en": "The numerator counts correct predictions; the denominator counts all tested records. Multiplying this fraction by 100 expresses it as a percentage. Damaged-fruit count alone measures the mix, not correctness.",
+      "ur": "اوپر درست اندازے اور نیچے تمام جانچے ریکارڈ ہیں۔ اس حصے کو سو سے ضرب دیں تو فیصد ملتا ہے۔ خراب پھل کی تعداد صرف آمیزہ بتاتی ہے، درستگی نہیں۔"
+    },
+    "4.1.quiz.2.0": {
+      "en": "Correct predictions divided by all tested predictions",
+      "ur": "درست اندازے تقسیم تمام جانچے اندازے"
+    },
+    "4.1.quiz.2.1": {
+      "en": "All predictions divided by wrong predictions",
+      "ur": "تمام اندازے تقسیم غلط اندازے"
+    },
+    "4.1.quiz.2.2": {
+      "en": "Only the number of damaged fruit",
+      "ur": "صرف خراب پھل کی تعداد"
+    },
+    "4.1.quiz.3": {
+      "en": "Most test fruit is sound. A model always says sound. What should you inspect besides total accuracy?",
+      "ur": "زیادہ جانچ کے پھل ٹھیک ہیں۔ ماڈل ہمیشہ ٹھیک کہتا ہے۔ کل درستگی کے ساتھ کیا دیکھیں؟"
+    },
+    "4.1.quiz.3.why": {
+      "en": "A common class can dominate total accuracy. An always-sound model can look strong while missing all damage. Count mistakes separately for sound and damaged fruit to see this failure.",
+      "ur": "عام قسم کل درستگی پر غالب ہو سکتی ہے۔ ہمیشہ ٹھیک کہنے والا ماڈل اچھا لگ کر بھی سارا نقصان چھوڑ سکتا ہے۔ دونوں قسموں کی غلطیاں الگ گنیں۔"
+    },
+    "4.1.quiz.3.0": {
+      "en": "How many damaged fruit it misses",
+      "ur": "کتنے خراب پھل چھوٹے"
+    },
+    "4.1.quiz.3.1": {
+      "en": "Whether its button is bright",
+      "ur": "بٹن روشن ہے یا نہیں"
+    },
+    "4.1.quiz.3.2": {
+      "en": "Only how quickly the total appears",
+      "ur": "صرف کل نمبر کی رفتار"
+    }
+  }
+}

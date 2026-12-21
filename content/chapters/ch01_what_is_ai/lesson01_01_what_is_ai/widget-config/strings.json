@@ -1,108 +1,965 @@
 {
-  "review_status": "Draft. Roman Urdu strings require human review before release.",
+  "schema_version": 1,
   "strings": {
-    "1.1.4.w.title": { "en": "AI or not?", "ur": "AI hai ya nahi?" },
-    "1.1.4.w.subtitle": { "en": "Look for learning from examples—not just a smart-looking device.", "ur": "Misaalon se seekhne ko dekho—sirf smart nazar aane wali device ko nahi." },
-    "1.1.4.w.guide.title": { "en": "Your guide", "ur": "Aap ka guide" },
-    "1.1.4.w.board.title": { "en": "Sort the everyday tools", "ur": "Rozmarra ke tools ko sort karo" },
-    "1.1.4.w.progress": { "en": "Step {current} of {total}", "ur": "Qadam {current} / {total}" },
-    "1.1.4.w.progress.label": { "en": "Activity progress", "ur": "Activity ki taraqqi" },
-    "1.1.4.w.showMe": { "en": "Show me", "ur": "Dikhao" },
-    "1.1.4.w.replay": { "en": "Replay step", "ur": "Qadam dobara" },
-    "1.1.4.w.hintButton": { "en": "Hint", "ur": "Ishara" },
-    "1.1.4.w.eyebrow": { "en": "A small step at a time", "ur": "Aahista aahista ek qadam" },
-    "1.1.4.w.why.label": { "en": "Why it matters:", "ur": "Yeh kyun zaroori hai:" },
-    "1.1.4.w.keyboard.help": { "en": "Drag a card, or select it and then select a zone. Keyboard: Tab, Enter/Space, Escape.", "ur": "Card drag karo, ya select karke zone select karo. Keyboard: Tab, Enter/Space, Escape." },
-    "1.1.4.w.demo.prefix": { "en": "For example:", "ur": "Misaal ke taur par:" },
-    "1.1.4.w.board.dragHint": { "en": "Drag a card into a zone", "ur": "Card ko zone mein drag karo" },
-    "1.1.4.w.board.dropHere": { "en": "Drop a card here", "ur": "Card yahan rakho" },
-    "1.1.4.w.board.cards": { "en": "Cards to sort", "ur": "Sort karne ke cards" },
-    "1.1.4.w.footer.attempts": { "en": "Tries: {count}", "ur": "Koshish: {count}" },
-    "1.1.4.w.footer.accessible": { "en": "Keyboard-friendly · no timer", "ur": "Keyboard se bhi · koi timer nahi" },
-    "1.1.4.w.card.photo.label": { "en": "Photo suggestions", "ur": "Tasveeron ki tajweez" },
-    "1.1.4.w.card.photo.description": { "en": "Groups similar faces from examples", "ur": "Misaalon se milte julte chehre jama karta hai" },
-    "1.1.4.w.card.calculator.label": { "en": "Calculator", "ur": "Calculator" },
-    "1.1.4.w.card.calculator.description": { "en": "Follows the arithmetic steps you enter", "ur": "Aap ke diye hue hisaab ke steps follow karta hai" },
-    "1.1.4.w.card.voice.label": { "en": "Voice typing", "ur": "Awaaz se likhna" },
-    "1.1.4.w.card.voice.description": { "en": "Uses speech patterns learned from recordings", "ur": "Recordings se seekhe hue bolne ke patterns use karta hai" },
-    "1.1.4.w.card.alarm.label": { "en": "Alarm clock", "ur": "Alarm clock" },
-    "1.1.4.w.card.alarm.description": { "en": "Rings at the time you set", "ur": "Aap ke set kiye hue waqt par bajta hai" },
-    "1.1.4.w.zone.learns.label": { "en": "Learns from examples", "ur": "Misaalon se seekhta hai" },
-    "1.1.4.w.zone.learns.description": { "en": "Finds patterns in examples", "ur": "Misaalon mein patterns dhoondta hai" },
-    "1.1.4.w.zone.rules.label": { "en": "Follows written steps", "ur": "Likhe hue steps follow karta hai" },
-    "1.1.4.w.zone.rules.description": { "en": "A person wrote the instructions", "ur": "Insaan ne instructions likhi hain" },
-    "1.1.4.w.step.photo.action": { "en": "Drag Photo suggestions into the best zone.", "ur": "Photo suggestions ko sahi zone mein drag karo." },
-    "1.1.4.w.step.photo.why": { "en": "It finds patterns by comparing faces with examples.", "ur": "Yeh chehron ko misaalon se mila kar patterns dhoondta hai." },
-    "1.1.4.w.step.photo.hint": { "en": "Think about what the app compares to group similar faces.", "ur": "Socho app milte julte chehre jama karne ke liye kis cheez ka muqabla karti hai." },
-    "1.1.4.w.step.calculator.action": { "en": "Now sort the Calculator.", "ur": "Ab Calculator ko sort karo." },
-    "1.1.4.w.step.calculator.why": { "en": "A calculator applies the arithmetic steps a person enters.", "ur": "Calculator insaan ke diye hue hisaab ke steps par amal karta hai." },
-    "1.1.4.w.step.calculator.hint": { "en": "Does it learn a pattern, or apply the operation you chose?", "ur": "Kya yeh pattern seekhta hai, ya aap ka chuna hua operation karta hai?" },
-    "1.1.4.w.step.voice.action": { "en": "Sort Voice typing. What helps it recognize words?", "ur": "Voice typing ko sort karo. Alfaaz pehchanne mein iski madad kya karta hai?" },
-    "1.1.4.w.step.voice.why": { "en": "Many labelled recordings can teach a speech model useful patterns.", "ur": "Label wali recordings speech model ko kaam ke patterns sikha sakti hain." },
-    "1.1.4.w.step.voice.hint": { "en": "Look for the card that mentions patterns learned from recordings.", "ur": "Woh card dhoondo jo recordings se seekhe patterns ka zikr karta hai." },
-    "1.1.4.w.step.alarm.action": { "en": "Place the Alarm clock in its zone.", "ur": "Alarm clock ko apne zone mein rakho." },
-    "1.1.4.w.step.alarm.why": { "en": "It rings because a person set a time and the alarm follows that rule.", "ur": "Insaan waqt set karta hai aur alarm us rule ke mutabiq bajta hai." },
-    "1.1.4.w.step.alarm.hint": { "en": "Does the alarm change its behavior after seeing examples?", "ur": "Kya alarm misaalein dekh kar apna behavior badalta hai?" },
-    "1.1.4.w.feedback.correct": { "en": "That fits. Notice the clue, then try the next card.", "ur": "Yeh theek hai. Clue dekho, phir agla card try karo." },
-    "1.1.4.w.complete.title": { "en": "Nice sorting!", "ur": "Shabash, sorting mukammal!" },
-    "1.1.4.w.complete.action": { "en": "You sorted every tool.", "ur": "Aap ne har tool sort kar liya." },
-    "1.1.4.w.complete.why": { "en": "AI is about learning patterns from examples; ordinary programs can follow written steps.", "ur": "AI misaalon se patterns seekhta hai; aam programs likhe hue steps follow kar sakte hain." },
-    "1.1.4.w.complete.board": { "en": "All cards are sorted. Tell someone one clue you used.", "ur": "Sab cards sort ho gaye. Apna ek clue kisi ko batao." },
-    "1.1.4.w.keyboard.picked": { "en": "Card selected. Tab to a zone, then press Enter or Space to place it.", "ur": "Card select ho gaya. Tab se zone par jao, phir Enter ya Space se rakho." },
-    "1.1.4.w.keyboard.cancelled": { "en": "Card selection cancelled.", "ur": "Card selection cancel ho gaya." },
-    "1.1.4.w.preview.chapter": { "en": "Chapter 1 · What is AI?", "ur": "Chapter 1 · AI kya hai?" },
-    "1.1.4.w.preview.lesson": { "en": "Lesson 1.1 · What is AI?", "ur": "Lesson 1.1 · AI kya hai?" },
-    "1.1.4.w.preview.activity": { "en": "Lesson activity · Explore and sort", "ur": "Lesson activity · Dekho aur sort karo" },
-    "1.1.4.w.preview.duration": { "en": "About 3 min", "ur": "Taqreeban 3 minute" },
-    "1.1.4.w.preview.footer": { "en": "LearnAI · Interactive AI lessons", "ur": "LearnAI · Interactive AI lessons" },
-    "1.1.4.w.preview.offline": { "en": "Works offline", "ur": "Offline kaam karta hai" },
-    "1.1.4.w.preview.language.en": { "en": "English", "ur": "English" },
-    "1.1.4.w.preview.language.ur": { "en": "Roman Urdu", "ur": "Roman Urdu" },
-    "1.1.4.w.preview.tab.sort": { "en": "AI or not?", "ur": "AI hai ya nahi?" },
-    "1.1.4.w.preview.tab.recognizer": { "en": "Robot recognizer", "ur": "Robot recognizer" },
-    "1.1.4.r.title": { "en": "Teach the robot to recognize shapes", "ur": "Robot ko shapes pehchanna sikhao" },
-    "1.1.4.r.subtitle": { "en": "Predict first, then inspect the example the model used.", "ur": "Pehle prediction karo, phir dekho model ne kaunsi misaal use ki." },
-    "1.1.4.r.guide.title": { "en": "Robot recognizer lab", "ur": "Robot recognizer lab" },
-    "1.1.4.r.progress": { "en": "Object {current} of {total}", "ur": "Object {current} / {total}" },
-    "1.1.4.r.progress.label": { "en": "Recognizer lab progress", "ur": "Recognizer lab ki taraqqi" },
-    "1.1.4.r.features.title": { "en": "Visible features", "ur": "Nazar aane wali features" },
-    "1.1.4.r.examples.title": { "en": "Labelled examples", "ur": "Label wali misaalein" },
-    "1.1.4.r.result.title": { "en": "What the recognizer did", "ur": "Recognizer ne kya kiya" },
-    "1.1.4.r.threshold": { "en": "Distance threshold: {threshold}", "ur": "Distance threshold: {threshold}" },
-    "1.1.4.r.guess.prompt": { "en": "What do you think the robot will call it?", "ur": "Aap ke khayal mein robot isay kya kahega?" },
-    "1.1.4.r.run": { "en": "Run recognizer", "ur": "Recognizer chalao" },
-    "1.1.4.r.addExample": { "en": "Teach it: add this as a {label} example", "ur": "Sikhao: isay {label} ki misaal ke taur par add karo" },
-    "1.1.4.r.next": { "en": "Try the next object", "ur": "Agla object try karo" },
-    "1.1.4.r.finish": { "en": "Finish activity", "ur": "Activity mukammal karo" },
-    "1.1.4.r.replay": { "en": "Replay this step", "ur": "Yeh qadam dobara dekho" },
-    "1.1.4.r.feedback.correct": { "en": "You predicted the recognizer's result. Check the nearest example below.", "ur": "Aap ne recognizer ka result sahi predict kiya. Neeche qareebi misaal dekho." },
-    "1.1.4.r.feedback.different": { "en": "The model chose a different result. Compare its nearest example and distance.", "ur": "Model ne doosra result chuna. Iski qareebi misaal aur distance dekho." },
-    "1.1.4.r.feedback.unknown": { "en": "The nearest example is beyond the threshold, so the recognizer says Unknown.", "ur": "Qareebi misaal threshold se door hai, is liye recognizer Unknown kehta hai." },
-    "1.1.4.r.result.guess": { "en": "Your prediction", "ur": "Aap ki prediction" },
-    "1.1.4.r.result.model": { "en": "Recognizer result", "ur": "Recognizer ka result" },
-    "1.1.4.r.result.closest": { "en": "Closest example: {example}", "ur": "Qareebi misaal: {example}" },
-    "1.1.4.r.result.distance": { "en": "Distance {distance} · threshold {threshold}", "ur": "Distance {distance} · threshold {threshold}" },
-    "1.1.4.r.result.expected": { "en": "This card's label: {label}", "ur": "Is card ka label: {label}" },
-    "1.1.4.r.complete.title": { "en": "You explored the recognizer", "ur": "Aap ne recognizer ko explore kiya" },
-    "1.1.4.r.complete.body": { "en": "You matched the model's output on {correct} of {total} first predictions. Changing features or examples can change what it predicts.", "ur": "Aap ki pehli predictions mein se {total} mein {correct} model ke result se milti thin. Features ya misaalein badalne se prediction badal sakti hai." },
-    "1.1.4.r.object.label": { "en": "New object", "ur": "Naya object" },
-    "1.1.4.r.experiment.hint": { "en": "Try moving a feature slider. The recognizer will use the changed values.", "ur": "Feature slider hila kar dekho. Recognizer badli hui values use karega." },
-    "1.1.4.r.offline": { "en": "Runs locally · no internet needed", "ur": "Local par chalta hai · internet ki zaroorat nahi" },
-    "1.1.4.r.label.ball": { "en": "Ball", "ur": "Ball" },
-    "1.1.4.r.label.star": { "en": "Star", "ur": "Star" },
-    "1.1.4.r.label.unknown": { "en": "Unknown", "ur": "Unknown" },
-    "1.1.4.r.feature.roundness": { "en": "Roundness", "ur": "Golai" },
-    "1.1.4.r.feature.pointiness": { "en": "Pointiness", "ur": "Nukilapan" },
-    "1.1.4.r.object.star": { "en": "Yellow star", "ur": "Peela star" },
-    "1.1.4.r.object.ball": { "en": "Blue ball", "ur": "Neeli ball" },
-    "1.1.4.r.object.unknown": { "en": "Unusual shape", "ur": "Ajeeb shape" },
-    "1.1.4.r.step.star.prompt": { "en": "First, guess what this new shape is closest to.", "ur": "Pehle andaza lagao ke yeh nayi shape kis se milti hai." },
-    "1.1.4.r.step.star.why": { "en": "Compare the pointiness value with the labelled examples.", "ur": "Pointiness value ko label wali misaalon se milao." },
-    "1.1.4.r.step.ball.prompt": { "en": "Now try another object. Make your prediction before running it.", "ur": "Ab doosra object try karo. Chalanay se pehle prediction karo." },
-    "1.1.4.r.step.ball.why": { "en": "The same recognizer function checks every object against the examples.", "ur": "Wohi recognizer function har object ko misaalon se check karta hai." },
-    "1.1.4.r.step.unknown.prompt": { "en": "This shape is between the examples. What should the robot say?", "ur": "Yeh shape misaalon ke darmiyan hai. Robot ko kya kehna chahiye?" },
-    "1.1.4.r.step.unknown.why": { "en": "If the closest example is too far away, this recognizer should say Unknown.", "ur": "Agar qareebi misaal bohat door ho, to is recognizer ko Unknown kehna chahiye." },
-    "1.1.4.w.preview.language.group": { "en": "Preview language", "ur": "Preview ki zaban" },
-    "1.1.4.w.preview.tabs.label": { "en": "Choose an activity preview", "ur": "Activity preview chunein" }
+    "1.1.4.w.title": {
+      "en": "AI or not?",
+      "ur": "AI hai ya nahi?"
+    },
+    "1.1.4.w.subtitle": {
+      "en": "Look for learning from examples—not just a smart-looking device.",
+      "ur": "Misaalon se seekhne ko dekho—sirf smart nazar aane wali device ko nahi."
+    },
+    "1.1.4.w.guide.title": {
+      "en": "Your guide",
+      "ur": "Aap ka guide"
+    },
+    "1.1.4.w.board.title": {
+      "en": "Sort the everyday tools",
+      "ur": "Rozmarra ke tools ko sort karo"
+    },
+    "1.1.4.w.progress": {
+      "en": "Step {current} of {total}",
+      "ur": "Qadam {current} / {total}"
+    },
+    "1.1.4.w.progress.label": {
+      "en": "Activity progress",
+      "ur": "Activity ki taraqqi"
+    },
+    "1.1.4.w.showMe": {
+      "en": "Show me",
+      "ur": "Dikhao"
+    },
+    "1.1.4.w.replay": {
+      "en": "Replay step",
+      "ur": "Qadam dobara"
+    },
+    "1.1.4.w.hintButton": {
+      "en": "Hint",
+      "ur": "Ishara"
+    },
+    "1.1.4.w.eyebrow": {
+      "en": "A small step at a time",
+      "ur": "Aahista aahista ek qadam"
+    },
+    "1.1.4.w.why.label": {
+      "en": "Why it matters:",
+      "ur": "Yeh kyun zaroori hai:"
+    },
+    "1.1.4.w.keyboard.help": {
+      "en": "Drag a card, or select it and then select a zone. Keyboard: Tab, Enter/Space, Escape.",
+      "ur": "Card drag karo, ya select karke zone select karo. Keyboard: Tab, Enter/Space, Escape."
+    },
+    "1.1.4.w.demo.prefix": {
+      "en": "For example:",
+      "ur": "Misaal ke taur par:"
+    },
+    "1.1.4.w.board.dragHint": {
+      "en": "Drag a card into a zone",
+      "ur": "Card ko zone mein drag karo"
+    },
+    "1.1.4.w.board.dropHere": {
+      "en": "Drop a card here",
+      "ur": "Card yahan rakho"
+    },
+    "1.1.4.w.board.cards": {
+      "en": "Cards to sort",
+      "ur": "Sort karne ke cards"
+    },
+    "1.1.4.w.footer.attempts": {
+      "en": "Tries: {count}",
+      "ur": "Koshish: {count}"
+    },
+    "1.1.4.w.footer.accessible": {
+      "en": "Keyboard-friendly · no timer",
+      "ur": "Keyboard se bhi · koi timer nahi"
+    },
+    "1.1.4.w.card.photo.label": {
+      "en": "Photo suggestions",
+      "ur": "Tasveeron ki tajweez"
+    },
+    "1.1.4.w.card.photo.description": {
+      "en": "Groups similar faces from examples",
+      "ur": "Misaalon se milte julte chehre jama karta hai"
+    },
+    "1.1.4.w.card.calculator.label": {
+      "en": "Calculator",
+      "ur": "Calculator"
+    },
+    "1.1.4.w.card.calculator.description": {
+      "en": "Follows the arithmetic steps you enter",
+      "ur": "Aap ke diye hue hisaab ke steps follow karta hai"
+    },
+    "1.1.4.w.card.voice.label": {
+      "en": "Voice typing",
+      "ur": "Awaaz se likhna"
+    },
+    "1.1.4.w.card.voice.description": {
+      "en": "Uses speech patterns learned from recordings",
+      "ur": "Recordings se seekhe hue bolne ke patterns use karta hai"
+    },
+    "1.1.4.w.card.alarm.label": {
+      "en": "Alarm clock",
+      "ur": "Alarm clock"
+    },
+    "1.1.4.w.card.alarm.description": {
+      "en": "Rings at the time you set",
+      "ur": "Aap ke set kiye hue waqt par bajta hai"
+    },
+    "1.1.4.w.zone.learns.label": {
+      "en": "Learns from examples",
+      "ur": "Misaalon se seekhta hai"
+    },
+    "1.1.4.w.zone.learns.description": {
+      "en": "Finds patterns in examples",
+      "ur": "Misaalon mein patterns dhoondta hai"
+    },
+    "1.1.4.w.zone.rules.label": {
+      "en": "Follows written steps",
+      "ur": "Likhe hue steps follow karta hai"
+    },
+    "1.1.4.w.zone.rules.description": {
+      "en": "A person wrote the instructions",
+      "ur": "Insaan ne instructions likhi hain"
+    },
+    "1.1.4.w.step.photo.action": {
+      "en": "Drag Photo suggestions into the best zone.",
+      "ur": "Photo suggestions ko sahi zone mein drag karo."
+    },
+    "1.1.4.w.step.photo.why": {
+      "en": "It finds patterns by comparing faces with examples.",
+      "ur": "Yeh chehron ko misaalon se mila kar patterns dhoondta hai."
+    },
+    "1.1.4.w.step.photo.hint": {
+      "en": "Think about what the app compares to group similar faces.",
+      "ur": "Socho app milte julte chehre jama karne ke liye kis cheez ka muqabla karti hai."
+    },
+    "1.1.4.w.step.calculator.action": {
+      "en": "Now sort the Calculator.",
+      "ur": "Ab Calculator ko sort karo."
+    },
+    "1.1.4.w.step.calculator.why": {
+      "en": "A calculator applies the arithmetic steps a person enters.",
+      "ur": "Calculator insaan ke diye hue hisaab ke steps par amal karta hai."
+    },
+    "1.1.4.w.step.calculator.hint": {
+      "en": "Does it learn a pattern, or apply the operation you chose?",
+      "ur": "Kya yeh pattern seekhta hai, ya aap ka chuna hua operation karta hai?"
+    },
+    "1.1.4.w.step.voice.action": {
+      "en": "Sort Voice typing. What helps it recognize words?",
+      "ur": "Voice typing ko sort karo. Alfaaz pehchanne mein iski madad kya karta hai?"
+    },
+    "1.1.4.w.step.voice.why": {
+      "en": "Many labelled recordings can teach a speech model useful patterns.",
+      "ur": "Label wali recordings speech model ko kaam ke patterns sikha sakti hain."
+    },
+    "1.1.4.w.step.voice.hint": {
+      "en": "Look for the card that mentions patterns learned from recordings.",
+      "ur": "Woh card dhoondo jo recordings se seekhe patterns ka zikr karta hai."
+    },
+    "1.1.4.w.step.alarm.action": {
+      "en": "Place the Alarm clock in its zone.",
+      "ur": "Alarm clock ko apne zone mein rakho."
+    },
+    "1.1.4.w.step.alarm.why": {
+      "en": "It rings because a person set a time and the alarm follows that rule.",
+      "ur": "Insaan waqt set karta hai aur alarm us rule ke mutabiq bajta hai."
+    },
+    "1.1.4.w.step.alarm.hint": {
+      "en": "Does the alarm change its behavior after seeing examples?",
+      "ur": "Kya alarm misaalein dekh kar apna behavior badalta hai?"
+    },
+    "1.1.4.w.feedback.correct": {
+      "en": "That fits. Notice the clue, then try the next card.",
+      "ur": "Yeh theek hai. Clue dekho, phir agla card try karo."
+    },
+    "1.1.4.w.complete.title": {
+      "en": "Nice sorting!",
+      "ur": "Shabash, sorting mukammal!"
+    },
+    "1.1.4.w.complete.action": {
+      "en": "You sorted every tool.",
+      "ur": "Aap ne har tool sort kar liya."
+    },
+    "1.1.4.w.complete.why": {
+      "en": "AI is about learning patterns from examples; ordinary programs can follow written steps.",
+      "ur": "AI misaalon se patterns seekhta hai; aam programs likhe hue steps follow kar sakte hain."
+    },
+    "1.1.4.w.complete.board": {
+      "en": "All cards are sorted. Tell someone one clue you used.",
+      "ur": "Sab cards sort ho gaye. Apna ek clue kisi ko batao."
+    },
+    "1.1.4.w.keyboard.picked": {
+      "en": "Card selected. Tab to a zone, then press Enter or Space to place it.",
+      "ur": "Card select ho gaya. Tab se zone par jao, phir Enter ya Space se rakho."
+    },
+    "1.1.4.w.keyboard.cancelled": {
+      "en": "Card selection cancelled.",
+      "ur": "Card selection cancel ho gaya."
+    },
+    "1.1.4.w.preview.chapter": {
+      "en": "Chapter 1 · What is AI?",
+      "ur": "Chapter 1 · AI kya hai?"
+    },
+    "1.1.4.w.preview.lesson": {
+      "en": "Lesson 1.1 · What is AI?",
+      "ur": "Lesson 1.1 · AI kya hai?"
+    },
+    "1.1.4.w.preview.activity": {
+      "en": "Lesson activity · Explore and sort",
+      "ur": "Lesson activity · Dekho aur sort karo"
+    },
+    "1.1.4.w.preview.duration": {
+      "en": "About 3 min",
+      "ur": "Taqreeban 3 minute"
+    },
+    "1.1.4.w.preview.footer": {
+      "en": "LearnAI · Interactive AI lessons",
+      "ur": "LearnAI · Interactive AI lessons"
+    },
+    "1.1.4.w.preview.offline": {
+      "en": "Works offline",
+      "ur": "Offline kaam karta hai"
+    },
+    "1.1.4.w.preview.language.en": {
+      "en": "English",
+      "ur": "English"
+    },
+    "1.1.4.w.preview.language.ur": {
+      "en": "Roman Urdu",
+      "ur": "Roman Urdu"
+    },
+    "1.1.4.w.preview.tab.sort": {
+      "en": "AI or not?",
+      "ur": "AI hai ya nahi?"
+    },
+    "1.1.4.w.preview.tab.recognizer": {
+      "en": "Robot recognizer",
+      "ur": "Robot recognizer"
+    },
+    "1.1.4.r.title": {
+      "en": "Teach the robot to recognize shapes",
+      "ur": "Robot ko shapes pehchanna sikhao"
+    },
+    "1.1.4.r.subtitle": {
+      "en": "Predict first, then inspect the example the model used.",
+      "ur": "Pehle prediction karo, phir dekho model ne kaunsi misaal use ki."
+    },
+    "1.1.4.r.guide.title": {
+      "en": "Robot recognizer lab",
+      "ur": "Robot recognizer lab"
+    },
+    "1.1.4.r.progress": {
+      "en": "Object {current} of {total}",
+      "ur": "Object {current} / {total}"
+    },
+    "1.1.4.r.progress.label": {
+      "en": "Recognizer lab progress",
+      "ur": "Recognizer lab ki taraqqi"
+    },
+    "1.1.4.r.features.title": {
+      "en": "Visible features",
+      "ur": "Nazar aane wali features"
+    },
+    "1.1.4.r.examples.title": {
+      "en": "Labelled examples",
+      "ur": "Label wali misaalein"
+    },
+    "1.1.4.r.result.title": {
+      "en": "What the recognizer did",
+      "ur": "Recognizer ne kya kiya"
+    },
+    "1.1.4.r.threshold": {
+      "en": "Distance threshold: {threshold}",
+      "ur": "Distance threshold: {threshold}"
+    },
+    "1.1.4.r.guess.prompt": {
+      "en": "What do you think the robot will call it?",
+      "ur": "Aap ke khayal mein robot isay kya kahega?"
+    },
+    "1.1.4.r.run": {
+      "en": "Run recognizer",
+      "ur": "Recognizer chalao"
+    },
+    "1.1.4.r.addExample": {
+      "en": "Teach it: add this as a {label} example",
+      "ur": "Sikhao: isay {label} ki misaal ke taur par add karo"
+    },
+    "1.1.4.r.next": {
+      "en": "Try the next object",
+      "ur": "Agla object try karo"
+    },
+    "1.1.4.r.finish": {
+      "en": "Finish activity",
+      "ur": "Activity mukammal karo"
+    },
+    "1.1.4.r.replay": {
+      "en": "Replay this step",
+      "ur": "Yeh qadam dobara dekho"
+    },
+    "1.1.4.r.feedback.correct": {
+      "en": "You predicted the recognizer's result. Check the nearest example below.",
+      "ur": "Aap ne recognizer ka result sahi predict kiya. Neeche qareebi misaal dekho."
+    },
+    "1.1.4.r.feedback.different": {
+      "en": "The model chose a different result. Compare its nearest example and distance.",
+      "ur": "Model ne doosra result chuna. Iski qareebi misaal aur distance dekho."
+    },
+    "1.1.4.r.feedback.unknown": {
+      "en": "The nearest example is beyond the threshold, so the recognizer says Unknown.",
+      "ur": "Qareebi misaal threshold se door hai, is liye recognizer Unknown kehta hai."
+    },
+    "1.1.4.r.result.guess": {
+      "en": "Your prediction",
+      "ur": "Aap ki prediction"
+    },
+    "1.1.4.r.result.model": {
+      "en": "Recognizer result",
+      "ur": "Recognizer ka result"
+    },
+    "1.1.4.r.result.closest": {
+      "en": "Closest example: {example}",
+      "ur": "Qareebi misaal: {example}"
+    },
+    "1.1.4.r.result.distance": {
+      "en": "Distance {distance} · threshold {threshold}",
+      "ur": "Distance {distance} · threshold {threshold}"
+    },
+    "1.1.4.r.result.expected": {
+      "en": "This card's label: {label}",
+      "ur": "Is card ka label: {label}"
+    },
+    "1.1.4.r.complete.title": {
+      "en": "You explored the recognizer",
+      "ur": "Aap ne recognizer ko explore kiya"
+    },
+    "1.1.4.r.complete.body": {
+      "en": "You matched the model's output on {correct} of {total} first predictions. Changing features or examples can change what it predicts.",
+      "ur": "Aap ki pehli predictions mein se {total} mein {correct} model ke result se milti thin. Features ya misaalein badalne se prediction badal sakti hai."
+    },
+    "1.1.4.r.object.label": {
+      "en": "New object",
+      "ur": "Naya object"
+    },
+    "1.1.4.r.experiment.hint": {
+      "en": "Try moving a feature slider. The recognizer will use the changed values.",
+      "ur": "Feature slider hila kar dekho. Recognizer badli hui values use karega."
+    },
+    "1.1.4.r.offline": {
+      "en": "Runs locally · no internet needed",
+      "ur": "Local par chalta hai · internet ki zaroorat nahi"
+    },
+    "1.1.4.r.label.ball": {
+      "en": "Ball",
+      "ur": "Ball"
+    },
+    "1.1.4.r.label.star": {
+      "en": "Star",
+      "ur": "Star"
+    },
+    "1.1.4.r.label.unknown": {
+      "en": "Unknown",
+      "ur": "Unknown"
+    },
+    "1.1.4.r.feature.roundness": {
+      "en": "Roundness",
+      "ur": "Golai"
+    },
+    "1.1.4.r.feature.pointiness": {
+      "en": "Pointiness",
+      "ur": "Nukilapan"
+    },
+    "1.1.4.r.object.star": {
+      "en": "Yellow star",
+      "ur": "Peela star"
+    },
+    "1.1.4.r.object.ball": {
+      "en": "Blue ball",
+      "ur": "Neeli ball"
+    },
+    "1.1.4.r.object.unknown": {
+      "en": "Unusual shape",
+      "ur": "Ajeeb shape"
+    },
+    "1.1.4.r.step.star.prompt": {
+      "en": "First, guess what this new shape is closest to.",
+      "ur": "Pehle andaza lagao ke yeh nayi shape kis se milti hai."
+    },
+    "1.1.4.r.step.star.why": {
+      "en": "Compare the pointiness value with the labelled examples.",
+      "ur": "Pointiness value ko label wali misaalon se milao."
+    },
+    "1.1.4.r.step.ball.prompt": {
+      "en": "Now try another object. Make your prediction before running it.",
+      "ur": "Ab doosra object try karo. Chalanay se pehle prediction karo."
+    },
+    "1.1.4.r.step.ball.why": {
+      "en": "The same recognizer function checks every object against the examples.",
+      "ur": "Wohi recognizer function har object ko misaalon se check karta hai."
+    },
+    "1.1.4.r.step.unknown.prompt": {
+      "en": "This shape is between the examples. What should the robot say?",
+      "ur": "Yeh shape misaalon ke darmiyan hai. Robot ko kya kehna chahiye?"
+    },
+    "1.1.4.r.step.unknown.why": {
+      "en": "If the closest example is too far away, this recognizer should say Unknown.",
+      "ur": "Agar qareebi misaal bohat door ho, to is recognizer ko Unknown kehna chahiye."
+    },
+    "1.1.4.w.preview.language.group": {
+      "en": "Preview language",
+      "ur": "Preview ki zaban"
+    },
+    "1.1.4.w.preview.tabs.label": {
+      "en": "Choose an activity preview",
+      "ur": "Activity preview chunein"
+    },
+    "lab.title": {
+      "en": "Can you help Robo recognise a mouse?",
+      "ur": "Can you help Robo recognise a mouse?"
+    },
+    "lab.description": {
+      "en": "Robo has seen USB drives. Choose an object and ask Robo what it is.",
+      "ur": "Robo has seen USB drives. Choose an object and ask Robo what it is."
+    },
+    "lab.query": {
+      "en": "Choose a test object",
+      "ur": "Choose a test object"
+    },
+    "lab.test": {
+      "en": "Ask Robo",
+      "ur": "Ask Robo"
+    },
+    "lab.teach": {
+      "en": "Teach this example",
+      "ur": "Teach this example"
+    },
+    "lab.label": {
+      "en": "Training label",
+      "ur": "Training label"
+    },
+    "lab.guess": {
+      "en": "Your prediction first",
+      "ur": "Your prediction first"
+    },
+    "lab.guess.prompt": {
+      "en": "Choose your prediction",
+      "ur": "Choose your prediction"
+    },
+    "lab.result": {
+      "en": "ROBO’S ANSWER",
+      "ur": "ROBO’S ANSWER"
+    },
+    "lab.distance": {
+      "en": "Nearest distance",
+      "ur": "Nearest distance"
+    },
+    "lab.radius": {
+      "en": "Rejection radius",
+      "ur": "Rejection radius"
+    },
+    "lab.none": {
+      "en": "Choose your answer, then ask Robo.",
+      "ur": "Choose your answer, then ask Robo."
+    },
+    "lab.clear": {
+      "en": "Remove all examples",
+      "ur": "Remove all examples"
+    },
+    "lab.remove": {
+      "en": "Remove",
+      "ur": "Remove"
+    },
+    "lab.training": {
+      "en": "Training examples",
+      "ur": "Training examples"
+    },
+    "lab.add.defaults": {
+      "en": "Add the three USB examples",
+      "ur": "Add the three USB examples"
+    },
+    "lab.custom": {
+      "en": "Change the provided features",
+      "ur": "Change the provided features"
+    },
+    "lab.shape": {
+      "en": "Elongation",
+      "ur": "Elongation"
+    },
+    "lab.connector": {
+      "en": "Connector feature",
+      "ur": "Connector feature"
+    },
+    "lab.explain": {
+      "en": "The closest example supplies its label. If distance exceeds 0.26, this model returns Unknown. Distance is not a probability.",
+      "ur": "The closest example supplies its label. If distance exceeds 0.26, this model returns Unknown. Distance is not a probability."
+    },
+    "lab.match": {
+      "en": "That is what Robo said too.",
+      "ur": "That is what Robo said too."
+    },
+    "lab.mismatch": {
+      "en": "Robo gave a different answer. Look at the things it has seen.",
+      "ur": "Robo gave a different answer. Look at the things it has seen."
+    },
+    "lab.task": {
+      "en": "Try two experiments: teach the mouse, then deliberately give a USB the wrong label. Test after each change.",
+      "ur": "Try two experiments: teach the mouse, then deliberately give a USB the wrong label. Test after each change."
+    },
+    "lab.empty": {
+      "en": "No examples. This model must return Unknown.",
+      "ur": "No examples. This model must return Unknown."
+    },
+    "lab.relabel": {
+      "en": "Change label",
+      "ur": "Change label"
+    },
+    "lab.nearest": {
+      "en": "Nearest example",
+      "ur": "Nearest example"
+    },
+    "lab.changed": {
+      "en": "Evidence changed — run again.",
+      "ur": "Evidence changed — run again."
+    },
+    "lab.unknown": {
+      "en": "I do not know yet",
+      "ur": "I do not know yet"
+    },
+    "lab.step.one": {
+      "en": "1 · Things Robo has seen",
+      "ur": "1 · Things Robo has seen"
+    },
+    "lab.step.two": {
+      "en": "2 · Choose an object",
+      "ur": "2 · Choose an object"
+    },
+    "lab.step.three": {
+      "en": "3 · What do you think Robo will say?",
+      "ur": "3 · What do you think Robo will say?"
+    },
+    "lab.teach.mouse": {
+      "en": "Show Robo: this is a mouse",
+      "ur": "Show Robo: this is a mouse"
+    },
+    "lab.teach.usb": {
+      "en": "Show Robo: this is a USB drive",
+      "ur": "Show Robo: this is a USB drive"
+    },
+    "lab.afterteach": {
+      "en": "Robo has seen your example. Ask it again.",
+      "ur": "Robo has seen your example. Ask it again."
+    },
+    "lab.why.unknown": {
+      "en": "Robo has not seen a similar example yet. You can show it one.",
+      "ur": "Robo has not seen a similar example yet. You can show it one."
+    },
+    "lab.why.usb": {
+      "en": "This object is similar to the USB examples Robo has seen.",
+      "ur": "This object is similar to the USB examples Robo has seen."
+    },
+    "lab.why.mouse": {
+      "en": "You showed Robo a mouse. Now it can compare this object with that example.",
+      "ur": "You showed Robo a mouse. Now it can compare this object with that example."
+    },
+    "lab.again": {
+      "en": "Start this practice again",
+      "ur": "Start this practice again"
+    },
+    "lab.finish": {
+      "en": "You helped Robo learn a new example.",
+      "ur": "You helped Robo learn a new example."
+    },
+    "lab.noexamples": {
+      "en": "Robo has not seen anything yet. Show it an example first.",
+      "ur": "Robo has not seen anything yet. Show it an example first."
+    },
+    "lab.teacher.note": {
+      "en": "Robo uses details we give it about these drawings. People understand much more than this small computer model.",
+      "ur": "Robo uses details we give it about these drawings. People understand much more than this small computer model."
+    },
+    "lab.step.note": {
+      "en": "You can try a different object as many times as you like.",
+      "ur": "You can try a different object as many times as you like."
+    },
+    "lab.known.usb": {
+      "en": "USB drive",
+      "ur": "USB drive"
+    },
+    "lab.known.mouse": {
+      "en": "Mouse",
+      "ur": "Mouse"
+    },
+    "lab.material.metal": {
+      "en": "Silver metal body",
+      "ur": "Silver metal body"
+    },
+    "lab.material.plastic": {
+      "en": "Rounded plastic body",
+      "ur": "Rounded plastic body"
+    },
+    "lab.material.mouse": {
+      "en": "Scroll wheel and buttons",
+      "ur": "Scroll wheel and buttons"
+    },
+    "lab.ready": {
+      "en": "Robo is ready",
+      "ur": "Robo is ready"
+    },
+    "lab.learned": {
+      "en": "New example added",
+      "ur": "New example added"
+    },
+    "challenge.eyebrow": {
+      "en": "HANDS-ON ACTIVITY",
+      "ur": "HANDS-ON ACTIVITY"
+    },
+    "challenge.title": {
+      "en": "Robo’s learning workshop",
+      "ur": "Robo’s learning workshop"
+    },
+    "challenge.subtitle": {
+      "en": "Teach it. Test it. Find a mistake. Make it better.",
+      "ur": "Teach it. Test it. Find a mistake. Make it better."
+    },
+    "challenge.finished": {
+      "en": "challenges completed",
+      "ur": "challenges completed"
+    },
+    "challenge.navigation": {
+      "en": "Activity challenges",
+      "ur": "Activity challenges"
+    },
+    "challenge.mission.0.title": {
+      "en": "Teach Robo",
+      "ur": "Teach Robo"
+    },
+    "challenge.mission.1.title": {
+      "en": "Fix a mistake",
+      "ur": "Fix a mistake"
+    },
+    "challenge.mission.2.title": {
+      "en": "Take one away",
+      "ur": "Take one away"
+    },
+    "challenge.mission.3.title": {
+      "en": "New-object test",
+      "ur": "New-object test"
+    },
+    "challenge.mission.0.heading": {
+      "en": "Build Robo’s first set of examples",
+      "ur": "Build Robo’s first set of examples"
+    },
+    "challenge.mission.0.body": {
+      "en": "Show Robo at least two different USB drives and a mouse. Give each one a name. Then ask it about a new USB and a new mouse.",
+      "ur": "Show Robo at least two different USB drives and a mouse. Give each one a name. Then ask it about a new USB and a new mouse."
+    },
+    "challenge.mission.1.heading": {
+      "en": "Can a wrong name confuse Robo?",
+      "ur": "Can a wrong name confuse Robo?"
+    },
+    "challenge.mission.1.body": {
+      "en": "One USB example was given the name Mouse. First ask Robo about the new object. Then check the names under its examples, correct the wrong one, and ask again.",
+      "ur": "One USB example was given the name Mouse. First ask Robo about the new object. Then check the names under its examples, correct the wrong one, and ask again."
+    },
+    "challenge.mission.2.heading": {
+      "en": "What if Robo loses an example?",
+      "ur": "What if Robo loses an example?"
+    },
+    "challenge.mission.2.body": {
+      "en": "Ask about the mouse first. Take the mouse example away and ask again. Finally put it back, and see whether Robo’s answer changes.",
+      "ur": "Ask about the mouse first. Take the mouse example away and ask again. Finally put it back, and see whether Robo’s answer changes."
+    },
+    "challenge.mission.3.heading": {
+      "en": "Five objects Robo has not been taught",
+      "ur": "Five objects Robo has not been taught"
+    },
+    "challenge.mission.3.body": {
+      "en": "Predict Robo’s answer for each new object, then run the test. If it misses one, show it a different-looking example and test the five objects again.",
+      "ur": "Predict Robo’s answer for each new object, then run the test. If it misses one, show it a different-looking example and test the five objects again."
+    },
+    "challenge.compact": {
+      "en": "Short USB",
+      "ur": "Short USB"
+    },
+    "challenge.object.a": {
+      "en": "New object A",
+      "ur": "New object A"
+    },
+    "challenge.object.b": {
+      "en": "New object B",
+      "ur": "New object B"
+    },
+    "challenge.object.c": {
+      "en": "New object C",
+      "ur": "New object C"
+    },
+    "challenge.object.d": {
+      "en": "New object D",
+      "ur": "New object D"
+    },
+    "challenge.object.e": {
+      "en": "New object E",
+      "ur": "New object E"
+    },
+    "challenge.goal.usbs": {
+      "en": "Show two different USB drives",
+      "ur": "Show two different USB drives"
+    },
+    "challenge.goal.mouse": {
+      "en": "Show one mouse",
+      "ur": "Show one mouse"
+    },
+    "challenge.goal.testboth": {
+      "en": "Test a new USB and mouse successfully",
+      "ur": "Test a new USB and mouse successfully"
+    },
+    "challenge.goal.observe": {
+      "en": "See Robo make the mistake",
+      "ur": "See Robo make the mistake"
+    },
+    "challenge.goal.repair": {
+      "en": "Correct the wrong name",
+      "ur": "Correct the wrong name"
+    },
+    "challenge.goal.retest": {
+      "en": "Test again and see the right answer",
+      "ur": "Test again and see the right answer"
+    },
+    "challenge.goal.before": {
+      "en": "Test while the mouse example is present",
+      "ur": "Test while the mouse example is present"
+    },
+    "challenge.goal.without": {
+      "en": "Test after taking the example away",
+      "ur": "Test after taking the example away"
+    },
+    "challenge.goal.restore": {
+      "en": "Put it back and test again",
+      "ur": "Put it back and test again"
+    },
+    "challenge.goal.five": {
+      "en": "Test all five new objects",
+      "ur": "Test all five new objects"
+    },
+    "challenge.goal.improve": {
+      "en": "Help Robo name all five correctly",
+      "ur": "Help Robo name all five correctly"
+    },
+    "challenge.examples": {
+      "en": "Examples Robo can use",
+      "ur": "Examples Robo can use"
+    },
+    "challenge.closebank": {
+      "en": "Close picture tray",
+      "ur": "Close picture tray"
+    },
+    "challenge.openbank": {
+      "en": "Show a new example",
+      "ur": "Show a new example"
+    },
+    "challenge.empty": {
+      "en": "Robo has no examples yet. Choose pictures below and tell it their names.",
+      "ur": "Robo has no examples yet. Choose pictures below and tell it their names."
+    },
+    "challenge.name": {
+      "en": "Name given to Robo",
+      "ur": "Name given to Robo"
+    },
+    "challenge.remove": {
+      "en": "Take away",
+      "ur": "Take away"
+    },
+    "challenge.runfirst": {
+      "en": "Ask Robo first. After you see its answer, you can correct the names here.",
+      "ur": "Ask Robo first. After you see its answer, you can correct the names here."
+    },
+    "challenge.removemouse": {
+      "en": "Take the mouse example away",
+      "ur": "Take the mouse example away"
+    },
+    "challenge.restoremouse": {
+      "en": "Put the mouse example back",
+      "ur": "Put the mouse example back"
+    },
+    "challenge.pickexample": {
+      "en": "Pick a picture to teach",
+      "ur": "Pick a picture to teach"
+    },
+    "challenge.showexample": {
+      "en": "Show Robo this example",
+      "ur": "Show Robo this example"
+    },
+    "challenge.testobjects": {
+      "en": "Objects to test",
+      "ur": "Objects to test"
+    },
+    "challenge.guess": {
+      "en": "What do you think Robo will say?",
+      "ur": "What do you think Robo will say?"
+    },
+    "challenge.goals": {
+      "en": "YOUR CHALLENGE",
+      "ur": "YOUR CHALLENGE"
+    },
+    "challenge.waiting": {
+      "en": "Make a prediction, then ask Robo.",
+      "ur": "Make a prediction, then ask Robo."
+    },
+    "challenge.namedright": {
+      "en": "Robo named this object correctly.",
+      "ur": "Robo named this object correctly."
+    },
+    "challenge.needshelp": {
+      "en": "Robo did not name this object correctly. Check the examples it has seen.",
+      "ur": "Robo did not name this object correctly. Check the examples it has seen."
+    },
+    "challenge.lookedlike": {
+      "en": "Closest to this example:",
+      "ur": "Closest to this example:"
+    },
+    "challenge.compare": {
+      "en": "What changed?",
+      "ur": "What changed?"
+    },
+    "challenge.before": {
+      "en": "Before the fix",
+      "ur": "Before the fix"
+    },
+    "challenge.after": {
+      "en": "After the fix",
+      "ur": "After the fix"
+    },
+    "challenge.testscore": {
+      "en": "ROBO’S TEST RESULT",
+      "ur": "ROBO’S TEST RESULT"
+    },
+    "challenge.modelscore": {
+      "en": "Objects Robo named correctly in this test.",
+      "ur": "Objects Robo named correctly in this test."
+    },
+    "challenge.agreement": {
+      "en": "Your predictions matched Robo:",
+      "ur": "Your predictions matched Robo:"
+    },
+    "challenge.tested": {
+      "en": "objects tested",
+      "ur": "objects tested"
+    },
+    "challenge.firstscore": {
+      "en": "First complete test:",
+      "ur": "First complete test:"
+    },
+    "challenge.improvebutton": {
+      "en": "Show another example and improve",
+      "ur": "Show another example and improve"
+    },
+    "challenge.allcorrect": {
+      "en": "Robo named all five correctly in this test. Try changing the examples again.",
+      "ur": "Robo named all five correctly in this test. Try changing the examples again."
+    },
+    "challenge.complete": {
+      "en": "Challenge completed. Ready for the next one?",
+      "ur": "Challenge completed. Ready for the next one?"
+    },
+    "challenge.keeptrying": {
+      "en": "Try different examples and watch what changes.",
+      "ur": "Try different examples and watch what changes."
+    },
+    "challenge.local": {
+      "en": "Practice only. This does not unlock a chapter; results reset when you leave.",
+      "ur": "Practice only. This does not unlock a chapter; results reset when you leave."
+    },
+    "challenge.restart": {
+      "en": "Restart this challenge",
+      "ur": "Restart this challenge"
+    },
+    "challenge.next": {
+      "en": "Next challenge",
+      "ur": "Next challenge"
+    },
+    "challenge.named": {
+      "en": "Named",
+      "ur": "Named"
+    },
+    "challenge.needs_example": {
+      "en": "Needs help",
+      "ur": "Needs help"
+    },
+    "challenge.finalcomplete": {
+      "en": "All four challenges completed. You improved Robo with new examples.",
+      "ur": "All four challenges completed. You improved Robo with new examples."
+    },
+    "challenge.nextstep": {
+      "ur": "Agla qadam:",
+      "en": "Next step:"
+    },
+    "challenge.nextobject": {
+      "ur": "Agli cheez test karo",
+      "en": "Test the next object"
+    },
+    "challenge.selectguess": {
+      "ur": "Pehle apna andaza chuno: USB drive, Mouse, ya Mujhe abhi nahin pata. Phir Ask Robo dabao.",
+      "en": "First choose your prediction: USB drive, Mouse, or I do not know yet. Then press Ask Robo."
+    },
+    "challenge.pressask": {
+      "ur": "Andaza chun liya hai. Ab Ask Robo dabao aur us ka asal jawab dekho.",
+      "en": "Your prediction is selected. Press Ask Robo to see its actual answer."
+    },
+    "challenge.continuetest": {
+      "ur": "Ab Agli cheez test karo dabao, naya andaza chuno aur Robo se dobara poochho.",
+      "en": "Now press Test the next object, make another prediction and ask Robo again."
+    },
+    "challenge.checkgoals": {
+      "ur": "Neeche baqi qadam dekho. Robo ghalat tha to us ki misaalein theek karke dobara test karo.",
+      "en": "Check the remaining step below. If Robo was wrong, correct its examples and test again."
+    },
+    "live.title": {
+      "en": "Live simulation · inspect what changes",
+      "ur": "Live simulation · badlav dekho"
+    },
+    "live.intro": {
+      "en": "Add, remove or rename an example, or select another test object. The plot and preview update immediately. This preview does not count as a test.",
+      "ur": "Misaal do, hatao, naam badlo ya doosri test cheez chuno. Naqsha aur preview foran badalte hain. Yeh preview test mein shamil nahi."
+    },
+    "live.chart": {
+      "en": "Teaching examples and the selected object in a two-feature map",
+      "ur": "Do paimaishon ke naqshay par sikhai gayi misaalain aur chuni hui cheez"
+    },
+    "live.shape": {
+      "en": "Shape measurement",
+      "ur": "Shakal ki paimaish"
+    },
+    "live.connector": {
+      "en": "Connector measurement",
+      "ur": "Connector ki paimaish"
+    },
+    "live.query": {
+      "en": "Orange cross: selected object",
+      "ur": "Narangi cross: chuni hui cheez"
+    },
+    "live.prediction": {
+      "en": "Live preview",
+      "ur": "Live preview"
+    },
+    "live.examples": {
+      "en": "Examples available",
+      "ur": "Maujood misaalain"
+    },
+    "live.distance": {
+      "en": "Nearest distance",
+      "ur": "Qareeb tareen faasla"
+    },
+    "live.unknown": {
+      "en": "No example is within the fixed matching distance of 0.26, so this model rejects the match. The dashed circle shows that limit.",
+      "ur": "Koi misaal 0.26 ke tay shuda faaslay mein nahi, is liye model match qabool nahi karta. Tootay daire se yeh had nazar aati hai."
+    },
+    "live.nearest": {
+      "en": "The line connects this object to the nearest example. The model copies that example's name because it lies within distance 0.26. Change its name and watch the answer change.",
+      "ur": "Lakeer is cheez ko sab se qareeb misaal se milati hai. Faasla 0.26 se kam hai, is liye model usi ka naam leta hai. Us ka naam badlo aur jawab badalta dekho."
+    },
+    "live.limit": {
+      "en": "Drawing measurements are supplied data, not extracted from real photos. Preview changes never rewrite saved trial results or award challenge completion.",
+      "ur": "Drawing ki paimaishain di hui hain, asli photos se nahi nikali gayin. Preview ka badlav purane tests nahi badalta aur challenge complete nahi karta."
+    }
   }
 }

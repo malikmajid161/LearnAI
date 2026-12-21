@@ -1,0 +1,94 @@
+:root {
+  --course-ink: #172d36;
+  --course-muted: #455d65;
+  --course-line: #d3dfdf;
+  --course-surface: #fff;
+  --course-canvas: #f3f7f6;
+  --course-action: #165a53;
+}
+
+.course-landing,
+.chapter-overview,
+.gl-shell {
+  background: var(--course-canvas);
+  color: var(--course-ink);
+}
+
+.course-landing .course-hero {
+  background: var(--course-surface);
+  border: 1px solid var(--course-line);
+  box-shadow: none;
+  border-radius: 16px;
+}
+
+.course-landing .course-hero p { color: var(--course-muted); }
+.course-landing .course-hero-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.course-landing .chapter-cover img { object-fit: cover; }
+
+.course-back-arrow {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+:is(.course-shell, .chapter-overview, .gl-shell, .chapter-one-activity-content) :is(button, .primary, .gl-link-button) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+:is(.course-shell, .chapter-overview, .gl-shell, .chapter-one-activity-content) :is(a, button, select, input):focus-visible {
+  outline: 2px solid #165a53;
+  outline-offset: 3px;
+}
+
+.object-lab {
+  margin-block: 24px;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--course-line);
+  border-radius: 16px;
+  background: var(--course-surface);
+  color: var(--course-ink);
+}
+.object-lab :is(h2, h3) { margin: 0 0 8px; }
+.object-lab p { color: var(--course-muted); max-width: 65ch; }
+.object-lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.object-lab :is(select, fieldset) {
+  width: 100%;
+  box-sizing: border-box;
+  margin-block: 8px 16px;
+  padding: 8px 12px;
+  border: 1px solid #9fb6b5;
+  border-radius: 8px;
+}
+.object-lab select { min-height: 44px; }
+.object-lab fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.object-lab input { accent-color: var(--course-action); }
+.object-lab button.primary { background: var(--course-action); color: white; }
+.object-lab-result { padding: 16px; border-radius: 12px; background: var(--course-canvas); }
+.object-lab-prediction { font-size: 1.65rem; color: var(--course-action); }
+.object-lab-result dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; }
+.object-lab-result dd { margin: 0; }
+.course-experiment-prompt {
+  max-width: 65ch;
+  color: var(--course-muted);
+  margin-block: 12px 20px;
+}
+
+@media (max-width: 720px) {
+  .object-lab-grid { grid-template-columns: minmax(0, 1fr); }
+}

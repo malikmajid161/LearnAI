@@ -3,6 +3,13 @@
 help:
 	python tools/dev.py help
 
+.PHONY: run-desktop build-desktop
+run-desktop:
+	python tools/dev.py run-desktop
+
+build-desktop:
+	python tools/dev.py build-desktop
+
 lint:
 	python tools/dev.py lint
 

@@ -1,0 +1,23 @@
+[
+  {
+    "title": { "en": "Observe", "ur": "مشاہدہ کریں" },
+    "text": {
+      "en": "At the school fair, open the gate and count the visitors. What you notice is an observation.",
+      "ur": "اسکول کے میلے میں دروازہ کھولیں اور آنے والوں کو گنیں۔ جو کچھ آپ دیکھتے ہیں، وہ ایک مشاہدہ ہے۔"
+    }
+  },
+  {
+    "title": { "en": "Record", "ur": "درج کریں" },
+    "text": {
+      "en": "Write down how many people came. The recorded count is data the model can use.",
+      "ur": "لکھیں کہ کتنے لوگ آئے۔ درج کی گئی گنتی وہ ڈیٹا ہے جسے ماڈل استعمال کر سکتا ہے۔"
+    }
+  },
+  {
+    "title": { "en": "Predict", "ur": "اندازہ لگائیں" },
+    "text": {
+      "en": "After you record several rounds, the model uses their average to guess how many people might arrive next.",
+      "ur": "کئی راؤنڈ کی گنتی درج کرنے کے بعد ماڈل ان کا اوسط لے کر اگلے راؤنڈ کا اندازہ لگاتا ہے۔"
+    }
+  }
+]

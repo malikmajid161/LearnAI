@@ -1,0 +1,962 @@
+{
+  "text": "So the answer can come quickly and still be wrong. I can check it against the original picture, recording, or school notice. I have my school ID card. I will bring it to the scanner at the entrance. The green check means my card number is on the list. A card check like this can use a simple rule. Face unlock works differently. My phone unlocks when it sees my face. What happens inside? If the faces look different to the phone, the lock stays closed. Let’s try both faces. When I type “See you,” my keyboard suggests “tomorrow.” On YouTube or TikTok, I see videos like ones I watched before. Is that AI too? An email app can also spot signs of spam and move a message to a separate folder. I can check the folder if I am missing a message. Can AI make a short video for our school recycling campaign? Before I show it to the class, I will watch it to check the action and make sure the message is right. For the keyboard example, the phone received what we typed and guessed the next word.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+0Hz",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.325
+    },
+    {
+      "text": "the",
+      "start": 0.3375,
+      "end": 0.45
+    },
+    {
+      "text": "answer",
+      "start": 0.475,
+      "end": 0.8125
+    },
+    {
+      "text": "can",
+      "start": 0.8375,
+      "end": 1.0
+    },
+    {
+      "text": "come",
+      "start": 1.025,
+      "end": 1.2125
+    },
+    {
+      "text": "quickly",
+      "start": 1.2375,
+      "end": 1.7
+    },
+    {
+      "text": "and",
+      "start": 1.7125,
+      "end": 1.825
+    },
+    {
+      "text": "still",
+      "start": 1.85,
+      "end": 2.125
+    },
+    {
+      "text": "be",
+      "start": 2.1375,
+      "end": 2.2625
+    },
+    {
+      "text": "wrong",
+      "start": 2.275,
+      "end": 2.6875
+    },
+    {
+      "text": "I",
+      "start": 3.575,
+      "end": 3.75
+    },
+    {
+      "text": "can",
+      "start": 3.7625,
+      "end": 3.9125
+    },
+    {
+      "text": "check",
+      "start": 3.9375,
+      "end": 4.15
+    },
+    {
+      "text": "it",
+      "start": 4.175,
+      "end": 4.2625
+    },
+    {
+      "text": "against",
+      "start": 4.275,
+      "end": 4.6125
+    },
+    {
+      "text": "the",
+      "start": 4.6375,
+      "end": 4.7375
+    },
+    {
+      "text": "original",
+      "start": 4.75,
+      "end": 5.25
+    },
+    {
+      "text": "picture",
+      "start": 5.275,
+      "end": 5.675
+    },
+    {
+      "text": "recording",
+      "start": 5.85,
+      "end": 6.375
+    },
+    {
+      "text": "or",
+      "start": 6.5625,
+      "end": 6.6875
+    },
+    {
+      "text": "school",
+      "start": 6.7,
+      "end": 6.9875
+    },
+    {
+      "text": "notice",
+      "start": 7.0125,
+      "end": 7.5
+    },
+    {
+      "text": "I",
+      "start": 8.3875,
+      "end": 8.575
+    },
+    {
+      "text": "have",
+      "start": 8.5875,
+      "end": 8.7625
+    },
+    {
+      "text": "my",
+      "start": 8.7875,
+      "end": 8.925
+    },
+    {
+      "text": "school",
+      "start": 8.95,
+      "end": 9.3625
+    },
+    {
+      "text": "ID",
+      "start": 9.375,
+      "end": 9.6875
+    },
+    {
+      "text": "card",
+      "start": 9.7,
+      "end": 10.075
+    },
+    {
+      "text": "I",
+      "start": 10.95,
+      "end": 11.1
+    },
+    {
+      "text": "will",
+      "start": 11.125,
+      "end": 11.275
+    },
+    {
+      "text": "bring",
+      "start": 11.2875,
+      "end": 11.525
+    },
+    {
+      "text": "it",
+      "start": 11.5375,
+      "end": 11.625
+    },
+    {
+      "text": "to",
+      "start": 11.65,
+      "end": 11.75
+    },
+    {
+      "text": "the",
+      "start": 11.775,
+      "end": 11.9
+    },
+    {
+      "text": "scanner",
+      "start": 11.925,
+      "end": 12.3875
+    },
+    {
+      "text": "at",
+      "start": 12.4125,
+      "end": 12.4875
+    },
+    {
+      "text": "the",
+      "start": 12.5125,
+      "end": 12.6125
+    },
+    {
+      "text": "entrance",
+      "start": 12.6375,
+      "end": 13.2125
+    },
+    {
+      "text": "The",
+      "start": 14.0875,
+      "end": 14.225
+    },
+    {
+      "text": "green",
+      "start": 14.25,
+      "end": 14.525
+    },
+    {
+      "text": "check",
+      "start": 14.5375,
+      "end": 14.8
+    },
+    {
+      "text": "means",
+      "start": 14.825,
+      "end": 15.075
+    },
+    {
+      "text": "my",
+      "start": 15.1,
+      "end": 15.2625
+    },
+    {
+      "text": "card",
+      "start": 15.2875,
+      "end": 15.6
+    },
+    {
+      "text": "number",
+      "start": 15.6125,
+      "end": 15.9375
+    },
+    {
+      "text": "is",
+      "start": 15.9625,
+      "end": 16.0875
+    },
+    {
+      "text": "on",
+      "start": 16.1125,
+      "end": 16.225
+    },
+    {
+      "text": "the",
+      "start": 16.2375,
+      "end": 16.325
+    },
+    {
+      "text": "list",
+      "start": 16.3375,
+      "end": 16.7625
+    },
+    {
+      "text": "A",
+      "start": 17.65,
+      "end": 17.7875
+    },
+    {
+      "text": "card",
+      "start": 17.8125,
+      "end": 18.075
+    },
+    {
+      "text": "check",
+      "start": 18.0875,
+      "end": 18.325
+    },
+    {
+      "text": "like",
+      "start": 18.35,
+      "end": 18.5125
+    },
+    {
+      "text": "this",
+      "start": 18.5375,
+      "end": 18.7625
+    },
+    {
+      "text": "can",
+      "start": 18.7875,
+      "end": 18.9375
+    },
+    {
+      "text": "use",
+      "start": 18.9625,
+      "end": 19.15
+    },
+    {
+      "text": "a",
+      "start": 19.175,
+      "end": 19.2375
+    },
+    {
+      "text": "simple",
+      "start": 19.2625,
+      "end": 19.65
+    },
+    {
+      "text": "rule",
+      "start": 19.6625,
+      "end": 20.0125
+    },
+    {
+      "text": "Face",
+      "start": 20.9,
+      "end": 21.3
+    },
+    {
+      "text": "unlock",
+      "start": 21.3125,
+      "end": 21.775
+    },
+    {
+      "text": "works",
+      "start": 21.7875,
+      "end": 22.0875
+    },
+    {
+      "text": "differently",
+      "start": 22.1,
+      "end": 22.7625
+    },
+    {
+      "text": "My",
+      "start": 23.6375,
+      "end": 23.8
+    },
+    {
+      "text": "phone",
+      "start": 23.825,
+      "end": 24.0875
+    },
+    {
+      "text": "unlocks",
+      "start": 24.1125,
+      "end": 24.5875
+    },
+    {
+      "text": "when",
+      "start": 24.6,
+      "end": 24.725
+    },
+    {
+      "text": "it",
+      "start": 24.75,
+      "end": 24.825
+    },
+    {
+      "text": "sees",
+      "start": 24.85,
+      "end": 25.0875
+    },
+    {
+      "text": "my",
+      "start": 25.1125,
+      "end": 25.25
+    },
+    {
+      "text": "face",
+      "start": 25.275,
+      "end": 25.775
+    },
+    {
+      "text": "What",
+      "start": 26.65,
+      "end": 26.85
+    },
+    {
+      "text": "happens",
+      "start": 26.875,
+      "end": 27.275
+    },
+    {
+      "text": "inside",
+      "start": 27.3,
+      "end": 27.8625
+    },
+    {
+      "text": "If",
+      "start": 28.75,
+      "end": 28.925
+    },
+    {
+      "text": "the",
+      "start": 28.9375,
+      "end": 29.05
+    },
+    {
+      "text": "faces",
+      "start": 29.075,
+      "end": 29.4375
+    },
+    {
+      "text": "look",
+      "start": 29.4625,
+      "end": 29.6375
+    },
+    {
+      "text": "different",
+      "start": 29.6625,
+      "end": 30.0
+    },
+    {
+      "text": "to",
+      "start": 30.025,
+      "end": 30.1
+    },
+    {
+      "text": "the",
+      "start": 30.125,
+      "end": 30.2375
+    },
+    {
+      "text": "phone",
+      "start": 30.2625,
+      "end": 30.5875
+    },
+    {
+      "text": "the",
+      "start": 30.725,
+      "end": 30.8375
+    },
+    {
+      "text": "lock",
+      "start": 30.8625,
+      "end": 31.0875
+    },
+    {
+      "text": "stays",
+      "start": 31.1,
+      "end": 31.3875
+    },
+    {
+      "text": "closed",
+      "start": 31.4,
+      "end": 31.875
+    },
+    {
+      "text": "Let’s",
+      "start": 32.75,
+      "end": 33.025
+    },
+    {
+      "text": "try",
+      "start": 33.0375,
+      "end": 33.2625
+    },
+    {
+      "text": "both",
+      "start": 33.275,
+      "end": 33.55
+    },
+    {
+      "text": "faces",
+      "start": 33.575,
+      "end": 34.1625
+    },
+    {
+      "text": "When",
+      "start": 35.0375,
+      "end": 35.2125
+    },
+    {
+      "text": "I",
+      "start": 35.2375,
+      "end": 35.3
+    },
+    {
+      "text": "type",
+      "start": 35.3125,
+      "end": 35.5875
+    },
+    {
+      "text": "See",
+      "start": 35.6125,
+      "end": 35.8
+    },
+    {
+      "text": "you",
+      "start": 35.825,
+      "end": 35.9875
+    },
+    {
+      "text": "my",
+      "start": 36.15,
+      "end": 36.2875
+    },
+    {
+      "text": "keyboard",
+      "start": 36.3125,
+      "end": 36.775
+    },
+    {
+      "text": "suggests",
+      "start": 36.8,
+      "end": 37.3125
+    },
+    {
+      "text": "tomorrow",
+      "start": 37.3375,
+      "end": 37.8625
+    },
+    {
+      "text": "On",
+      "start": 38.75,
+      "end": 38.9375
+    },
+    {
+      "text": "YouTube",
+      "start": 38.9625,
+      "end": 39.3125
+    },
+    {
+      "text": "or",
+      "start": 39.3375,
+      "end": 39.4375
+    },
+    {
+      "text": "TikTok",
+      "start": 39.45,
+      "end": 39.95
+    },
+    {
+      "text": "I",
+      "start": 40.125,
+      "end": 40.1875
+    },
+    {
+      "text": "see",
+      "start": 40.2125,
+      "end": 40.3875
+    },
+    {
+      "text": "videos",
+      "start": 40.4125,
+      "end": 40.825
+    },
+    {
+      "text": "like",
+      "start": 40.85,
+      "end": 41.0125
+    },
+    {
+      "text": "ones",
+      "start": 41.025,
+      "end": 41.275
+    },
+    {
+      "text": "I",
+      "start": 41.2875,
+      "end": 41.35
+    },
+    {
+      "text": "watched",
+      "start": 41.375,
+      "end": 41.65
+    },
+    {
+      "text": "before",
+      "start": 41.6625,
+      "end": 42.1875
+    },
+    {
+      "text": "Is",
+      "start": 43.075,
+      "end": 43.275
+    },
+    {
+      "text": "that",
+      "start": 43.3,
+      "end": 43.475
+    },
+    {
+      "text": "AI",
+      "start": 43.4875,
+      "end": 43.7125
+    },
+    {
+      "text": "too",
+      "start": 43.7375,
+      "end": 44.1125
+    },
+    {
+      "text": "An",
+      "start": 45.0,
+      "end": 45.175
+    },
+    {
+      "text": "email",
+      "start": 45.2,
+      "end": 45.5375
+    },
+    {
+      "text": "app",
+      "start": 45.5625,
+      "end": 45.725
+    },
+    {
+      "text": "can",
+      "start": 45.7375,
+      "end": 45.925
+    },
+    {
+      "text": "also",
+      "start": 45.95,
+      "end": 46.2
+    },
+    {
+      "text": "spot",
+      "start": 46.225,
+      "end": 46.5
+    },
+    {
+      "text": "signs",
+      "start": 46.525,
+      "end": 46.825
+    },
+    {
+      "text": "of",
+      "start": 46.8375,
+      "end": 46.9125
+    },
+    {
+      "text": "spam",
+      "start": 46.9375,
+      "end": 47.2875
+    },
+    {
+      "text": "and",
+      "start": 47.3,
+      "end": 47.4
+    },
+    {
+      "text": "move",
+      "start": 47.425,
+      "end": 47.5875
+    },
+    {
+      "text": "a",
+      "start": 47.6,
+      "end": 47.6625
+    },
+    {
+      "text": "message",
+      "start": 47.675,
+      "end": 48.0625
+    },
+    {
+      "text": "to",
+      "start": 48.0875,
+      "end": 48.2125
+    },
+    {
+      "text": "a",
+      "start": 48.225,
+      "end": 48.2875
+    },
+    {
+      "text": "separate",
+      "start": 48.3125,
+      "end": 48.6875
+    },
+    {
+      "text": "folder",
+      "start": 48.7125,
+      "end": 49.1875
+    },
+    {
+      "text": "I",
+      "start": 50.075,
+      "end": 50.2625
+    },
+    {
+      "text": "can",
+      "start": 50.275,
+      "end": 50.4375
+    },
+    {
+      "text": "check",
+      "start": 50.4625,
+      "end": 50.6875
+    },
+    {
+      "text": "the",
+      "start": 50.7125,
+      "end": 50.825
+    },
+    {
+      "text": "folder",
+      "start": 50.8375,
+      "end": 51.2625
+    },
+    {
+      "text": "if",
+      "start": 51.2875,
+      "end": 51.4125
+    },
+    {
+      "text": "I",
+      "start": 51.4375,
+      "end": 51.5625
+    },
+    {
+      "text": "am",
+      "start": 51.575,
+      "end": 51.675
+    },
+    {
+      "text": "missing",
+      "start": 51.7,
+      "end": 52.025
+    },
+    {
+      "text": "a",
+      "start": 52.05,
+      "end": 52.1
+    },
+    {
+      "text": "message",
+      "start": 52.1125,
+      "end": 52.6375
+    },
+    {
+      "text": "Can",
+      "start": 53.525,
+      "end": 53.75
+    },
+    {
+      "text": "AI",
+      "start": 53.775,
+      "end": 54.0625
+    },
+    {
+      "text": "make",
+      "start": 54.075,
+      "end": 54.2875
+    },
+    {
+      "text": "a",
+      "start": 54.3,
+      "end": 54.35
+    },
+    {
+      "text": "short",
+      "start": 54.3625,
+      "end": 54.675
+    },
+    {
+      "text": "video",
+      "start": 54.7,
+      "end": 55.05
+    },
+    {
+      "text": "for",
+      "start": 55.075,
+      "end": 55.2375
+    },
+    {
+      "text": "our",
+      "start": 55.2625,
+      "end": 55.3625
+    },
+    {
+      "text": "school",
+      "start": 55.3875,
+      "end": 55.6875
+    },
+    {
+      "text": "recycling",
+      "start": 55.7,
+      "end": 56.25
+    },
+    {
+      "text": "campaign",
+      "start": 56.275,
+      "end": 56.8125
+    },
+    {
+      "text": "Before",
+      "start": 57.7,
+      "end": 58.0625
+    },
+    {
+      "text": "I",
+      "start": 58.0875,
+      "end": 58.15
+    },
+    {
+      "text": "show",
+      "start": 58.175,
+      "end": 58.3625
+    },
+    {
+      "text": "it",
+      "start": 58.3875,
+      "end": 58.45
+    },
+    {
+      "text": "to",
+      "start": 58.475,
+      "end": 58.5625
+    },
+    {
+      "text": "the",
+      "start": 58.5875,
+      "end": 58.6875
+    },
+    {
+      "text": "class",
+      "start": 58.7125,
+      "end": 59.0875
+    },
+    {
+      "text": "I",
+      "start": 59.35,
+      "end": 59.4
+    },
+    {
+      "text": "will",
+      "start": 59.4125,
+      "end": 59.575
+    },
+    {
+      "text": "watch",
+      "start": 59.6,
+      "end": 59.8375
+    },
+    {
+      "text": "it",
+      "start": 59.85,
+      "end": 59.925
+    },
+    {
+      "text": "to",
+      "start": 59.95,
+      "end": 60.0375
+    },
+    {
+      "text": "check",
+      "start": 60.05,
+      "end": 60.3
+    },
+    {
+      "text": "the",
+      "start": 60.325,
+      "end": 60.4375
+    },
+    {
+      "text": "action",
+      "start": 60.45,
+      "end": 60.8125
+    },
+    {
+      "text": "and",
+      "start": 60.8375,
+      "end": 60.9125
+    },
+    {
+      "text": "make",
+      "start": 60.9375,
+      "end": 61.1
+    },
+    {
+      "text": "sure",
+      "start": 61.125,
+      "end": 61.3
+    },
+    {
+      "text": "the",
+      "start": 61.325,
+      "end": 61.4125
+    },
+    {
+      "text": "message",
+      "start": 61.4375,
+      "end": 61.8
+    },
+    {
+      "text": "is",
+      "start": 61.825,
+      "end": 61.9375
+    },
+    {
+      "text": "right",
+      "start": 61.9625,
+      "end": 62.3375
+    },
+    {
+      "text": "For",
+      "start": 63.2125,
+      "end": 63.3625
+    },
+    {
+      "text": "the",
+      "start": 63.375,
+      "end": 63.4625
+    },
+    {
+      "text": "keyboard",
+      "start": 63.4875,
+      "end": 63.8875
+    },
+    {
+      "text": "example",
+      "start": 63.9,
+      "end": 64.4
+    },
+    {
+      "text": "the",
+      "start": 64.575,
+      "end": 64.6875
+    },
+    {
+      "text": "phone",
+      "start": 64.7125,
+      "end": 64.95
+    },
+    {
+      "text": "received",
+      "start": 64.975,
+      "end": 65.3875
+    },
+    {
+      "text": "what",
+      "start": 65.4125,
+      "end": 65.5625
+    },
+    {
+      "text": "we",
+      "start": 65.5875,
+      "end": 65.7
+    },
+    {
+      "text": "typed",
+      "start": 65.7125,
+      "end": 66.0375
+    },
+    {
+      "text": "and",
+      "start": 66.0625,
+      "end": 66.1625
+    },
+    {
+      "text": "guessed",
+      "start": 66.175,
+      "end": 66.4625
+    },
+    {
+      "text": "the",
+      "start": 66.4875,
+      "end": 66.575
+    },
+    {
+      "text": "next",
+      "start": 66.5875,
+      "end": 66.8375
+    },
+    {
+      "text": "word",
+      "start": 66.8625,
+      "end": 67.2125
+    }
+  ]
+}

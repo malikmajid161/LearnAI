@@ -1,0 +1,1042 @@
+{
+  "text": "A school library receives books without subject labels. We have page counts and the proportion of illustrations. Can a computer find similar groups from those measurements? It has not been given Science or History answers. The task is to discover groups, not to guess subject names from information it never received. Learning patterns without supplied answer labels is called unsupervised learning. Clustering is one example: similar measurements are placed together. A cluster number only identifies a group. Group One does not automatically mean Science. Someone must inspect the books and decide whether that grouping serves the library’s purpose. One round of placing books and recalculating the group averages is an iteration. Further rounds may send some books to a different shelf. Change the rounds control and inspect the membership and shelf counts. A shelf with no books keeps its previous representative in this small model. It does not pretend that an empty group has an observed average. We have no reference subject labels in this task, so a subject-classification accuracy would be meaningless. Inspect distances, group sizes and whether the chosen features are useful instead. A group may reveal a pattern, but it does not prove every member shares every property. Names and interpretation require separate evidence.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.2375
+    },
+    {
+      "text": "school",
+      "start": 0.2625,
+      "end": 0.5625
+    },
+    {
+      "text": "library",
+      "start": 0.5875,
+      "end": 1.075
+    },
+    {
+      "text": "receives",
+      "start": 1.1,
+      "end": 1.55
+    },
+    {
+      "text": "books",
+      "start": 1.575,
+      "end": 1.875
+    },
+    {
+      "text": "without",
+      "start": 1.8875,
+      "end": 2.175
+    },
+    {
+      "text": "subject",
+      "start": 2.2,
+      "end": 2.6375
+    },
+    {
+      "text": "labels",
+      "start": 2.6625,
+      "end": 3.1125
+    },
+    {
+      "text": "We",
+      "start": 4.0,
+      "end": 4.1875
+    },
+    {
+      "text": "have",
+      "start": 4.2125,
+      "end": 4.375
+    },
+    {
+      "text": "page",
+      "start": 4.4,
+      "end": 4.725
+    },
+    {
+      "text": "counts",
+      "start": 4.75,
+      "end": 5.1125
+    },
+    {
+      "text": "and",
+      "start": 5.1375,
+      "end": 5.2625
+    },
+    {
+      "text": "the",
+      "start": 5.275,
+      "end": 5.375
+    },
+    {
+      "text": "proportion",
+      "start": 5.4,
+      "end": 5.95
+    },
+    {
+      "text": "of",
+      "start": 5.975,
+      "end": 6.075
+    },
+    {
+      "text": "illustrations",
+      "start": 6.1,
+      "end": 6.95
+    },
+    {
+      "text": "Can",
+      "start": 7.825,
+      "end": 8.0375
+    },
+    {
+      "text": "a",
+      "start": 8.0625,
+      "end": 8.125
+    },
+    {
+      "text": "computer",
+      "start": 8.15,
+      "end": 8.6625
+    },
+    {
+      "text": "find",
+      "start": 8.6875,
+      "end": 8.975
+    },
+    {
+      "text": "similar",
+      "start": 9.0,
+      "end": 9.45
+    },
+    {
+      "text": "groups",
+      "start": 9.475,
+      "end": 9.8
+    },
+    {
+      "text": "from",
+      "start": 9.825,
+      "end": 10.0125
+    },
+    {
+      "text": "those",
+      "start": 10.0375,
+      "end": 10.2375
+    },
+    {
+      "text": "measurements",
+      "start": 10.2625,
+      "end": 10.925
+    },
+    {
+      "text": "It",
+      "start": 11.7875,
+      "end": 11.95
+    },
+    {
+      "text": "has",
+      "start": 11.975,
+      "end": 12.15
+    },
+    {
+      "text": "not",
+      "start": 12.175,
+      "end": 12.4
+    },
+    {
+      "text": "been",
+      "start": 12.4125,
+      "end": 12.575
+    },
+    {
+      "text": "given",
+      "start": 12.6,
+      "end": 12.9125
+    },
+    {
+      "text": "Science",
+      "start": 12.9375,
+      "end": 13.4125
+    },
+    {
+      "text": "or",
+      "start": 13.425,
+      "end": 13.55
+    },
+    {
+      "text": "History",
+      "start": 13.575,
+      "end": 13.9875
+    },
+    {
+      "text": "answers",
+      "start": 14.0125,
+      "end": 14.5
+    },
+    {
+      "text": "The",
+      "start": 15.3875,
+      "end": 15.525
+    },
+    {
+      "text": "task",
+      "start": 15.55,
+      "end": 15.9
+    },
+    {
+      "text": "is",
+      "start": 15.925,
+      "end": 16.0375
+    },
+    {
+      "text": "to",
+      "start": 16.0625,
+      "end": 16.15
+    },
+    {
+      "text": "discover",
+      "start": 16.1625,
+      "end": 16.6375
+    },
+    {
+      "text": "groups",
+      "start": 16.6625,
+      "end": 16.975
+    },
+    {
+      "text": "not",
+      "start": 17.2,
+      "end": 17.4125
+    },
+    {
+      "text": "to",
+      "start": 17.425,
+      "end": 17.525
+    },
+    {
+      "text": "guess",
+      "start": 17.55,
+      "end": 17.7375
+    },
+    {
+      "text": "subject",
+      "start": 17.7625,
+      "end": 18.175
+    },
+    {
+      "text": "names",
+      "start": 18.2,
+      "end": 18.475
+    },
+    {
+      "text": "from",
+      "start": 18.5,
+      "end": 18.6625
+    },
+    {
+      "text": "information",
+      "start": 18.6875,
+      "end": 19.275
+    },
+    {
+      "text": "it",
+      "start": 19.3,
+      "end": 19.4125
+    },
+    {
+      "text": "never",
+      "start": 19.425,
+      "end": 19.675
+    },
+    {
+      "text": "received",
+      "start": 19.6875,
+      "end": 20.275
+    },
+    {
+      "text": "Learning",
+      "start": 21.1625,
+      "end": 21.55
+    },
+    {
+      "text": "patterns",
+      "start": 21.575,
+      "end": 22.0125
+    },
+    {
+      "text": "without",
+      "start": 22.025,
+      "end": 22.325
+    },
+    {
+      "text": "supplied",
+      "start": 22.35,
+      "end": 22.75
+    },
+    {
+      "text": "answer",
+      "start": 22.775,
+      "end": 23.0625
+    },
+    {
+      "text": "labels",
+      "start": 23.0875,
+      "end": 23.4625
+    },
+    {
+      "text": "is",
+      "start": 23.475,
+      "end": 23.6
+    },
+    {
+      "text": "called",
+      "start": 23.625,
+      "end": 23.9125
+    },
+    {
+      "text": "unsupervised",
+      "start": 23.9375,
+      "end": 24.775
+    },
+    {
+      "text": "learning",
+      "start": 24.8,
+      "end": 25.1875
+    },
+    {
+      "text": "Clustering",
+      "start": 26.075,
+      "end": 26.575
+    },
+    {
+      "text": "is",
+      "start": 26.5875,
+      "end": 26.7125
+    },
+    {
+      "text": "one",
+      "start": 26.7375,
+      "end": 26.9125
+    },
+    {
+      "text": "example",
+      "start": 26.9375,
+      "end": 27.425
+    },
+    {
+      "text": "similar",
+      "start": 27.7125,
+      "end": 28.0875
+    },
+    {
+      "text": "measurements",
+      "start": 28.1,
+      "end": 28.6
+    },
+    {
+      "text": "are",
+      "start": 28.6125,
+      "end": 28.725
+    },
+    {
+      "text": "placed",
+      "start": 28.7375,
+      "end": 29.0125
+    },
+    {
+      "text": "together",
+      "start": 29.0375,
+      "end": 29.5625
+    },
+    {
+      "text": "A",
+      "start": 30.45,
+      "end": 30.5625
+    },
+    {
+      "text": "cluster",
+      "start": 30.5875,
+      "end": 31.0
+    },
+    {
+      "text": "number",
+      "start": 31.025,
+      "end": 31.3875
+    },
+    {
+      "text": "only",
+      "start": 31.4125,
+      "end": 31.7
+    },
+    {
+      "text": "identifies",
+      "start": 31.725,
+      "end": 32.4
+    },
+    {
+      "text": "a",
+      "start": 32.425,
+      "end": 32.4875
+    },
+    {
+      "text": "group",
+      "start": 32.5125,
+      "end": 32.875
+    },
+    {
+      "text": "Group",
+      "start": 33.75,
+      "end": 34.0375
+    },
+    {
+      "text": "One",
+      "start": 34.0625,
+      "end": 34.275
+    },
+    {
+      "text": "does",
+      "start": 34.3,
+      "end": 34.4875
+    },
+    {
+      "text": "not",
+      "start": 34.5,
+      "end": 34.725
+    },
+    {
+      "text": "automatically",
+      "start": 34.75,
+      "end": 35.5
+    },
+    {
+      "text": "mean",
+      "start": 35.525,
+      "end": 35.7375
+    },
+    {
+      "text": "Science",
+      "start": 35.7625,
+      "end": 36.375
+    },
+    {
+      "text": "Someone",
+      "start": 37.2625,
+      "end": 37.6625
+    },
+    {
+      "text": "must",
+      "start": 37.6875,
+      "end": 37.9125
+    },
+    {
+      "text": "inspect",
+      "start": 37.9375,
+      "end": 38.2875
+    },
+    {
+      "text": "the",
+      "start": 38.3125,
+      "end": 38.4125
+    },
+    {
+      "text": "books",
+      "start": 38.4375,
+      "end": 38.75
+    },
+    {
+      "text": "and",
+      "start": 38.775,
+      "end": 38.85
+    },
+    {
+      "text": "decide",
+      "start": 38.875,
+      "end": 39.3
+    },
+    {
+      "text": "whether",
+      "start": 39.325,
+      "end": 39.5875
+    },
+    {
+      "text": "that",
+      "start": 39.6125,
+      "end": 39.75
+    },
+    {
+      "text": "grouping",
+      "start": 39.775,
+      "end": 40.1875
+    },
+    {
+      "text": "serves",
+      "start": 40.2125,
+      "end": 40.525
+    },
+    {
+      "text": "the",
+      "start": 40.55,
+      "end": 40.6625
+    },
+    {
+      "text": "library’s",
+      "start": 40.6875,
+      "end": 41.2375
+    },
+    {
+      "text": "purpose",
+      "start": 41.2625,
+      "end": 41.7625
+    },
+    {
+      "text": "One",
+      "start": 42.65,
+      "end": 42.9625
+    },
+    {
+      "text": "round",
+      "start": 42.9875,
+      "end": 43.2125
+    },
+    {
+      "text": "of",
+      "start": 43.225,
+      "end": 43.325
+    },
+    {
+      "text": "placing",
+      "start": 43.35,
+      "end": 43.75
+    },
+    {
+      "text": "books",
+      "start": 43.775,
+      "end": 44.075
+    },
+    {
+      "text": "and",
+      "start": 44.0875,
+      "end": 44.2125
+    },
+    {
+      "text": "recalculating",
+      "start": 44.2375,
+      "end": 45.0375
+    },
+    {
+      "text": "the",
+      "start": 45.0625,
+      "end": 45.1625
+    },
+    {
+      "text": "group",
+      "start": 45.1875,
+      "end": 45.4375
+    },
+    {
+      "text": "averages",
+      "start": 45.45,
+      "end": 45.9375
+    },
+    {
+      "text": "is",
+      "start": 45.95,
+      "end": 46.0875
+    },
+    {
+      "text": "an",
+      "start": 46.1,
+      "end": 46.2
+    },
+    {
+      "text": "iteration",
+      "start": 46.225,
+      "end": 46.875
+    },
+    {
+      "text": "Further",
+      "start": 47.7625,
+      "end": 48.2
+    },
+    {
+      "text": "rounds",
+      "start": 48.225,
+      "end": 48.5625
+    },
+    {
+      "text": "may",
+      "start": 48.5875,
+      "end": 48.725
+    },
+    {
+      "text": "send",
+      "start": 48.75,
+      "end": 49.025
+    },
+    {
+      "text": "some",
+      "start": 49.0375,
+      "end": 49.2125
+    },
+    {
+      "text": "books",
+      "start": 49.2375,
+      "end": 49.5125
+    },
+    {
+      "text": "to",
+      "start": 49.5375,
+      "end": 49.6625
+    },
+    {
+      "text": "a",
+      "start": 49.6875,
+      "end": 49.7625
+    },
+    {
+      "text": "different",
+      "start": 49.775,
+      "end": 50.1125
+    },
+    {
+      "text": "shelf",
+      "start": 50.1375,
+      "end": 50.6125
+    },
+    {
+      "text": "Change",
+      "start": 51.5,
+      "end": 51.8625
+    },
+    {
+      "text": "the",
+      "start": 51.875,
+      "end": 51.975
+    },
+    {
+      "text": "rounds",
+      "start": 52.0,
+      "end": 52.2875
+    },
+    {
+      "text": "control",
+      "start": 52.3125,
+      "end": 52.8375
+    },
+    {
+      "text": "and",
+      "start": 52.85,
+      "end": 52.9375
+    },
+    {
+      "text": "inspect",
+      "start": 52.9625,
+      "end": 53.3375
+    },
+    {
+      "text": "the",
+      "start": 53.35,
+      "end": 53.4375
+    },
+    {
+      "text": "membership",
+      "start": 53.45,
+      "end": 53.9625
+    },
+    {
+      "text": "and",
+      "start": 53.9875,
+      "end": 54.0875
+    },
+    {
+      "text": "shelf",
+      "start": 54.1125,
+      "end": 54.4
+    },
+    {
+      "text": "counts",
+      "start": 54.425,
+      "end": 54.875
+    },
+    {
+      "text": "A",
+      "start": 55.75,
+      "end": 55.8375
+    },
+    {
+      "text": "shelf",
+      "start": 55.8625,
+      "end": 56.15
+    },
+    {
+      "text": "with",
+      "start": 56.175,
+      "end": 56.325
+    },
+    {
+      "text": "no",
+      "start": 56.35,
+      "end": 56.5375
+    },
+    {
+      "text": "books",
+      "start": 56.55,
+      "end": 56.9
+    },
+    {
+      "text": "keeps",
+      "start": 56.925,
+      "end": 57.15
+    },
+    {
+      "text": "its",
+      "start": 57.175,
+      "end": 57.325
+    },
+    {
+      "text": "previous",
+      "start": 57.3375,
+      "end": 57.825
+    },
+    {
+      "text": "representative",
+      "start": 57.85,
+      "end": 58.575
+    },
+    {
+      "text": "in",
+      "start": 58.6,
+      "end": 58.675
+    },
+    {
+      "text": "this",
+      "start": 58.7,
+      "end": 58.85
+    },
+    {
+      "text": "small",
+      "start": 58.875,
+      "end": 59.15
+    },
+    {
+      "text": "model",
+      "start": 59.175,
+      "end": 59.5875
+    },
+    {
+      "text": "It",
+      "start": 60.4625,
+      "end": 60.625
+    },
+    {
+      "text": "does",
+      "start": 60.6375,
+      "end": 60.825
+    },
+    {
+      "text": "not",
+      "start": 60.85,
+      "end": 61.05
+    },
+    {
+      "text": "pretend",
+      "start": 61.0625,
+      "end": 61.4875
+    },
+    {
+      "text": "that",
+      "start": 61.5,
+      "end": 61.6125
+    },
+    {
+      "text": "an",
+      "start": 61.6375,
+      "end": 61.7625
+    },
+    {
+      "text": "empty",
+      "start": 61.7875,
+      "end": 62.0625
+    },
+    {
+      "text": "group",
+      "start": 62.0875,
+      "end": 62.35
+    },
+    {
+      "text": "has",
+      "start": 62.375,
+      "end": 62.5625
+    },
+    {
+      "text": "an",
+      "start": 62.575,
+      "end": 62.6625
+    },
+    {
+      "text": "observed",
+      "start": 62.6875,
+      "end": 63.0875
+    },
+    {
+      "text": "average",
+      "start": 63.1125,
+      "end": 63.6125
+    },
+    {
+      "text": "We",
+      "start": 64.5,
+      "end": 64.6375
+    },
+    {
+      "text": "have",
+      "start": 64.6625,
+      "end": 64.825
+    },
+    {
+      "text": "no",
+      "start": 64.8375,
+      "end": 65.05
+    },
+    {
+      "text": "reference",
+      "start": 65.075,
+      "end": 65.4625
+    },
+    {
+      "text": "subject",
+      "start": 65.4875,
+      "end": 65.9
+    },
+    {
+      "text": "labels",
+      "start": 65.9125,
+      "end": 66.2375
+    },
+    {
+      "text": "in",
+      "start": 66.2625,
+      "end": 66.325
+    },
+    {
+      "text": "this",
+      "start": 66.35,
+      "end": 66.525
+    },
+    {
+      "text": "task",
+      "start": 66.55,
+      "end": 66.9375
+    },
+    {
+      "text": "so",
+      "start": 67.15,
+      "end": 67.275
+    },
+    {
+      "text": "a",
+      "start": 67.3,
+      "end": 67.35
+    },
+    {
+      "text": "subject-classification",
+      "start": 67.3625,
+      "end": 68.5625
+    },
+    {
+      "text": "accuracy",
+      "start": 68.5875,
+      "end": 69.125
+    },
+    {
+      "text": "would",
+      "start": 69.15,
+      "end": 69.2875
+    },
+    {
+      "text": "be",
+      "start": 69.3,
+      "end": 69.4125
+    },
+    {
+      "text": "meaningless",
+      "start": 69.425,
+      "end": 70.075
+    },
+    {
+      "text": "Inspect",
+      "start": 70.95,
+      "end": 71.425
+    },
+    {
+      "text": "distances",
+      "start": 71.4375,
+      "end": 72.0375
+    },
+    {
+      "text": "group",
+      "start": 72.1875,
+      "end": 72.425
+    },
+    {
+      "text": "sizes",
+      "start": 72.45,
+      "end": 72.85
+    },
+    {
+      "text": "and",
+      "start": 72.9625,
+      "end": 73.0875
+    },
+    {
+      "text": "whether",
+      "start": 73.1125,
+      "end": 73.3625
+    },
+    {
+      "text": "the",
+      "start": 73.3875,
+      "end": 73.4875
+    },
+    {
+      "text": "chosen",
+      "start": 73.5,
+      "end": 73.8875
+    },
+    {
+      "text": "features",
+      "start": 73.9125,
+      "end": 74.325
+    },
+    {
+      "text": "are",
+      "start": 74.35,
+      "end": 74.4625
+    },
+    {
+      "text": "useful",
+      "start": 74.4875,
+      "end": 74.8375
+    },
+    {
+      "text": "instead",
+      "start": 74.8625,
+      "end": 75.375
+    },
+    {
+      "text": "A",
+      "start": 76.25,
+      "end": 76.375
+    },
+    {
+      "text": "group",
+      "start": 76.4,
+      "end": 76.6375
+    },
+    {
+      "text": "may",
+      "start": 76.65,
+      "end": 76.7875
+    },
+    {
+      "text": "reveal",
+      "start": 76.8125,
+      "end": 77.175
+    },
+    {
+      "text": "a",
+      "start": 77.2,
+      "end": 77.2625
+    },
+    {
+      "text": "pattern",
+      "start": 77.2875,
+      "end": 77.6875
+    },
+    {
+      "text": "but",
+      "start": 77.9125,
+      "end": 78.0375
+    },
+    {
+      "text": "it",
+      "start": 78.05,
+      "end": 78.1125
+    },
+    {
+      "text": "does",
+      "start": 78.1375,
+      "end": 78.325
+    },
+    {
+      "text": "not",
+      "start": 78.35,
+      "end": 78.5625
+    },
+    {
+      "text": "prove",
+      "start": 78.575,
+      "end": 78.825
+    },
+    {
+      "text": "every",
+      "start": 78.8375,
+      "end": 79.075
+    },
+    {
+      "text": "member",
+      "start": 79.0875,
+      "end": 79.3875
+    },
+    {
+      "text": "shares",
+      "start": 79.4,
+      "end": 79.7625
+    },
+    {
+      "text": "every",
+      "start": 79.7875,
+      "end": 80.0
+    },
+    {
+      "text": "property",
+      "start": 80.025,
+      "end": 80.6
+    },
+    {
+      "text": "Names",
+      "start": 81.4875,
+      "end": 81.9
+    },
+    {
+      "text": "and",
+      "start": 81.9125,
+      "end": 82.025
+    },
+    {
+      "text": "interpretation",
+      "start": 82.05,
+      "end": 82.9
+    },
+    {
+      "text": "require",
+      "start": 82.925,
+      "end": 83.375
+    },
+    {
+      "text": "separate",
+      "start": 83.4,
+      "end": 83.825
+    },
+    {
+      "text": "evidence",
+      "start": 83.85,
+      "end": 84.375
+    }
+  ]
+}

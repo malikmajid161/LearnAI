@@ -1,0 +1,216 @@
+{
+  "lesson": "3.3",
+  "tasks": [
+    {
+      "id": "3.3.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Measure books without subject labels",
+            "ur": "مضمون کے نام کے بغیر کتاب ناپیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Assign each book to a nearby centre",
+            "ur": "ہر کتاب قریب مرکز کو دیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Move centres to their group averages",
+            "ur": "مراکز گروپ کی اوسط پر لائیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "3.3.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Separate supported observations from claims the groups do not prove.",
+        "ur": "گروپ سے ملنے والی بات اور بغیر ثبوت دعویٰ الگ کریں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Supported by these measurements",
+            "ur": "ان پیمائشوں سے معلوم"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Not established by grouping",
+            "ur": "گروپ سے ثابت نہیں"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "These books have similar page counts",
+          "ur": "ان کتابوں کے صفحات ملتے ہیں"
+        },
+        {
+          "en": "Every book in this group is history",
+          "ur": "اس گروپ کی ہر کتاب تاریخ ہے"
+        },
+        {
+          "en": "This group has a high illustration share",
+          "ur": "اس گروپ میں تصویروں کا حصہ زیادہ ہے"
+        },
+        {
+          "en": "All students will enjoy this group",
+          "ur": "تمام طلبہ کو یہ گروپ پسند آئے گا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "3.3.quiz.1",
+      "kind": "choice",
+      "difficulty": "easy",
+      "stem": {
+        "en": "The library records have page counts and picture shares but no subject names. What can grouping do?",
+        "ur": "کتابوں میں صفحات اور تصویروں کا حصہ ہے مگر مضمون کے نام نہیں۔ گروپ کیا کر سکتے ہیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Put similar measurements together",
+            "ur": "ملتی پیمائش ساتھ رکھنا"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Prove every book topic automatically",
+            "ur": "ہر کتاب کا مضمون خود ثابت کرنا"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Find the correct subject label from an absent answer column",
+            "ur": "غائب جواب کے خانے سے درست مضمون نکالنا"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Clustering compares the measurements that are present. It can find groups of similar books, but a person must inspect what those groups mean; no subject labels were supplied.",
+        "ur": "گروپ بنانا موجود پیمائش کا موازنہ ہے۔ ملتی کتابیں اکٹھی ہو سکتی ہیں مگر مطلب انسان دیکھے گا؛ مضمون کے نام دیے ہی نہیں گئے۔"
+      }
+    },
+    {
+      "id": "3.3.quiz.2",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "A book is assigned to a centre. What happens next in this grouping method?",
+        "ur": "کتاب ایک مرکز کو مل گئی۔ اس طریقے میں آگے کیا ہوتا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Move each centre to the average of its assigned books",
+            "ur": "مرکز کو اس کی کتابوں کی اوسط پر لانا"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Give every book the same subject name",
+            "ur": "ہر کتاب کو ایک مضمون کہنا"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Read the hidden final-test answer",
+            "ur": "چھپا آخری جواب پڑھنا"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Assignment chooses a nearby centre; the update then averages its assigned measurements. Repeating these two steps changes the groups using the data rather than an answer key.",
+        "ur": "پہلے قریب مرکز چنتے ہیں پھر اس کی پیمائشوں کی اوسط لیتے ہیں۔ دونوں مرحلے دہرانے سے گروپ معلومات سے بدلتے ہیں، جوابوں کی فہرست سے نہیں۔"
+      }
+    },
+    {
+      "id": "3.3.quiz.3",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Changing the number of groups changes the picture. Which conclusion is reasonable?",
+        "ur": "گروپوں کی تعداد بدلنے سے تصویر بدلتی ہے۔ کون سی بات مناسب ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Grouping depends on settings and measured features",
+            "ur": "گروپ ترتیب اور ناپی ہوئی خصوصیات پر منحصر ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The newest picture proves the real subjects",
+            "ur": "نئی تصویر اصل مضامین ثابت کرتی ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "More groups always means better understanding",
+            "ur": "زیادہ گروپ ہمیشہ بہتر سمجھ ہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "The method divides the available measurements using the chosen number of centres. More centres can split one useful group into several pieces; inspect the purpose before choosing a setting.",
+        "ur": "طریقہ چنے مراکز کے مطابق پیمائش بانٹتا ہے۔ زیادہ مراکز ایک مفید گروپ کو ٹکڑوں میں بانٹ سکتے ہیں؛ ترتیب چننے سے پہلے مقصد دیکھیں۔"
+      }
+    }
+  ]
+}

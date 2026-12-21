@@ -1,118 +1,188 @@
-﻿# Lesson 1.1: What is AI?
+# Lesson 1.1: human learning, then everyday AI
 
-Status: spec-approved (Khuzaima, 2026-11-30; direct implementation approval in chat)
-Owners: scene part Majid, activity part Khuzaima
-Lock: builder:khuzaima
-Task ids: L1.1-scene, L1.1-activity
-Branches: build/L1.1-scene, build/L1.1-activity
-Internet use: none
+Activity owner: Khuzaima
+Activity lock: builder:khuzaima
+Activity authorization: plans/all-chapters-activity-handoff.md supersedes older activity exclusions and whole-lesson lock interpretations.
 
-## 1. Goal
-The student can distinguish a system that learns a pattern from examples from a system that follows a fixed rule, and explain that an AI model's answer can be uncertain or wrong.
+Continuation scope: plans/L1.1-completion.spec.md, authorized by the owner's Chapters 1–4 task on 26 November 2026. Existing story/audio remain preserved; complete bilingual visual-learning labels before further lesson work. Whole-lesson finalization still needs provider and independent review.
 
-## 2. Concepts
-Introduces: `ai`, `rule_based_program`, `learned_program`, `narrow_ai`
-Builds on: none
-Common misconceptions to fix:
-- Every computer program is AI.
-- AI understands objects as a person does.
-- A model is always correct.
-- One example is enough to learn a reliable pattern.
+Status: built for owner/independent review; not finalized
+Lock: none
+Branch: build/L1.1
+Dependency: PR #11; do not merge automatically
+Internet at runtime: none
 
-## 3. The question (step 1: Problem)
-Which familiar tools learn a pattern from examples, and which simply follow steps written by a person? Then, how can a small robot learn to recognize a new object from labelled examples, and what happens when the example is unfamiliar?
+## Owner direction and teaching order
 
-## 4. Beat table (the timeline)
-| Beat | Step | Narration (en / ur string id) | Characters do | Stage shows | Student does | Computed by |
-|---|---|---|---|---|---|---|
-| 1.1.1 | Problem | 1.1.1.n | Student points out familiar tools | AI-around-us board with everyday examples | Predicts which tools learn from examples | none |
-| 1.1.2 | Guided demonstration | 1.1.2.n | Teacher sorts the first examples aloud | Two labelled drop zones; a sample card is demonstrated | Watches a card move and reads the clue | Deterministic answer mapping; no model claim |
-| 1.1.3 | Live result | 1.1.3.n | Robot studies labelled object examples | Example cards, visible feature clues and robot prediction | Predicts the robot's label before revealing it | Real nearest-example classifier with distance threshold |
-| 1.1.4 | Mistake and improvement | 1.1.4.n | Student changes an example or its label | Example set and prediction update together | Adds/corrects a labelled example and predicts again | Same classifier re-runs on the edited examples |
-| 1.1.5 | Try together | 1.1.5.n | Teacher guides one new object | Feature highlights connect the new object to its nearest example | Places a new object, then compares clues | Same nearest-example classifier |
-| 1.1.6 | Independent activity | 1.1.6.n | Student tries an unfamiliar object alone | New object and confidence/Unknown explanation | Predicts, runs the recognizer and explains one clue | Same classifier; threshold can return `Unknown` |
-| 1.1.7 | Quiz | 1.1.Q | Student answers a short practice check | Questions, explanations and score | Answers and retries | Quiz scorer |
+Majid delegated storyboard/scope and implementation to this session. The original
+USB brief is preserved in BRIEF.md. His later directions extend the guide to
+5-7 minutes, with deeper AI examples, natural classroom/characters, speech-linked
+mouths, clear eyes, non-overlapping choreography and a richer activity. These
+supersede the earlier single-loop practice and 190-second target.
 
-Scene string ids above are placeholders for the scene owner; actual narration is written/reviewed by Majid and the Roman Urdu guidance by a human language reviewer.
+The 12 scenes run in about 357.43 seconds at 1x, excluding pauses and activities:
+1-3: Ali observes an unfamiliar USB, asks its name/use, handles varied examples,
+recognises new USBs and asks about a mouse. Complete this human example first.
+4-5: Teacher gives Robo named examples; actual recognition and rejection results
+select the spoken answer. Unknown is this model's explicit rule, not universal AI.
+6: Read handwritten numbers using a small trained image model. Keep a genuine
+error visible; the held-out examples are not an estimate of general accuracy.
+7: Suggest a next word from learned counts of original classroom sentences.
+8: Recommend a book from a preference profile learned from liked examples.
+9-11: Compute a small sum, column addition/carries and the same 100-number list.
+Timings describe illustrative character pacing, not measured thinking speed.
+12: Relate the examples and distinguish fast arithmetic from learning.
 
-## 5. Interaction plan
-- Predictions (before a result): sort everyday examples into “learns from examples” or “follows written steps”; predict the robot's label for a familiar object before its result appears.
-- Experiments ("what if?"): change an object's visible features; add or correct a labelled example and rerun the same nearest-example classifier; compare its nearest example and distance-threshold outcome.
-- Independent activity: test the recognizer with a new object without step-by-step highlighting, with a visible progress counter and optional replay of instructions.
-- Hint points for the chatbot: AI learns patterns from examples; fixed rules are written in advance; a model can be uncertain or wrong; adding varied, correctly labelled examples may change the result.
-- Reactions: `learned_pattern`, `fixed_rule`, `uncertain_prediction`, `try_again`, `round_complete`.
+People understand more than these small models. Real phone/recommendation
+systems are larger; these demonstrations expose a few underlying ideas. Student
+controls use the same model functions as guided actions. No private messages,
+student images or personal preferences are sent anywhere.
 
-## 6. Widgets and the interface between the two parts
-The interface is approved by both owners before either part is built. The reusable guided drag-and-drop widget is used for the activity portion; the lesson-specific card scenarios and copy are configured by the lesson.
+## Four activity challenges
 
-| Widget | New / reuse | Lives in | Props | Result shape |
-|---|---|---|---|---|
-| `guided-sort` | New reusable widget | `packages/widgets/sim` | `{ lang, initialState, config }`; config has lesson id, palette token, guide steps, draggable everyday-example cards, labelled drop zones, accepted mappings and hint strings. | `{ score: 0..1, attempts, details: { correct, total, outcomes, explanationIds } }`; emits `onChange(state)` and `onComplete(result)` |
-| `recognizer-lab` | New reusable widget | `packages/widgets/sim` | `{ lang, initialState, config }`; config has example objects, numeric toy features, labels, test objects and an `unknownThreshold`. | `{ score: 0..1, attempts, details: { predictions, closestExampleIds, distances, outcomes } }`; emits `onChange(state)` and `onComplete(result)` |
+1. Start without examples. Name/show two different USBs and a mouse, then test a
+   distinct new USB and mouse. Results and completion come from actual runs.
+2. Observe a wrong prediction caused by one wrong training name. Correct that
+   name and test again; show computed before/after answers.
+3. Test a mouse, take its example away, test again, then restore and retest it.
+4. Predict/test five unseen objects. Distinguish model correctness from the
+   learner's prediction agreement. First coverage can be 4/5; another varied
+   example improves it to 5/5. Completion requires the actual 5/5 run, not a fake
+   score. Earlier results remain visible; edited evidence requires fresh tests.
 
-`guided-sort` supports mouse/touch drag and drop plus keyboard: focus a card, press Space/Enter to pick it up, arrows/Tab to select a zone, Space/Enter to place, Escape to cancel. Cards have accessible names and explicit labels; color is never the sole clue. The persistent guide panel shows (1) current step, (2) one short action sentence, (3) why it matters, and (4) a visual example/arrow. Incorrect placements stay movable and show a brief reason plus “try again”; they do not advance. A correct placement animates the card into the zone, marks the step, and updates progress. Include “Show me” demonstration and replay, reduced-motion behavior, visible completion state, and no countdown.
+Use everyday words, visual cards, contextual name editing and clear goals. No
+unexplained numeric feature form. Practice does not unlock a chapter; its results
+are local to the current activity session.
 
-Visual direction: match the approved application shell palette and spacing tokens when supplied by the scene/app owner; use existing CSS variables, typography and button styles, with warm neutral canvas, high-contrast zone outlines, one restrained accent, clear card illustrations, generous hit targets and consistent rounded surfaces. Do not invent a conflicting palette or add a dependency. Responsive layout keeps guide and zones visible together; on narrow view the guide sits above the board.
+## Stage, assets and speech
 
-## 7. Real computation
-The robot uses a small deterministic nearest-example classifier over declared toy features, with a distance threshold. It needs no random seed. The same function powers teacher demonstration and student experiments. It returns the predicted label (or `Unknown`), closest example id, distance and threshold comparison. A unit/acceptance test compares the result with a transparent reference calculation on fixed input. Drag/drop concept sorting uses explicit answer mappings and makes no AI-result claim.
+Live state-driven SVG, never a video. Original classroom with natural light,
+curtains, wooden furniture, chairs, books, papers and rigged cast. Props follow
+hands. Memory bubble/dots stay beside the head; separate standing/walking spots
+prevent face/body overlap. Metal and plastic USB bodies visibly differ.
 
-## 8. Quiz
-Practice question: “Which system changes its prediction when you add a useful labelled example?” Options: “A system learning from examples” (correct), “A fixed rule that never reads examples”, “Neither”. Explain each wrong answer; concept `learned_program`; level `topic`.
+74 English MP3 cues/reactions ship locally, using installed Windows voices.
+Capture viseme events during the exact WAV generation encoded into each MP3.
+Six original mouth poses use actual audio playback position, including pause,
+speed, mute and replay. A human listening review is still pending. Urdu speech
+is pending at Majid's direction; Roman Urdu captions remain available.
 
-## 9. Strings
-All visible UI text is keyed in lesson widget configuration, in English and Roman Urdu according to the approved language rule. IDs use `1.1.4.w.<key>`. Include concise guide/action/why text, card and zone labels, keyboard instructions, hint and retry feedback, prediction/outcome explanations, completion summary and replay controls. The language decision is marked unconfirmed in the repo; both owners must resolve this inconsistency before approval/build. Glossary: AI / Artificial Intelligence — AI / Artificial Intelligence; model — model; example — misaal; rule — qaaida; prediction — peshgoi.
+## Computation, ownership and scope
 
-## 10. Assets
-Original flat 2D school sorting desk, picture cards (recyclable bottle, cup, ball, leaf, unfamiliar patterned container), rule/example labels, example-to-prediction connector and simple focus/highlight states. Use SVG or CSS primitives consistent with stage art. All essential meaning also has text/icon labels. No external art.
+The recognizer receives supplied drawing measurements and training names, not
+test filenames or answer keys. Digit prototypes are trained on 1257 attributed
+UCI examples; reference outputs use a held-out split. Text uses word-pair counts;
+books use a learned tag profile. Actual arrays determine all sums and counters.
 
-## 11. Files to create (paths)
-- `content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/SPEC.md` (this document)
-- `content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/strings.json`
-- `content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/guided-sort.json`
-- `packages/widgets/sim/src/guided-sort.ts`
-- `packages/widgets/sim/src/guided-sort.css`
-- `packages/widgets/sim/src/index.ts`
-- `packages/widgets/sim/tests/guided-sort.test.ts`
-- `tests/acceptance/L1.1-activity/check_l1_1_activity.py`
-- `content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/RESULT.activity.md`
+Scoped paths: this lesson's content/assets/reports; apps/desktop shell, activity,
+audio and authoring scripts; packages/stage; packages/widgets/sim; optional player
+ports; related package files, dev jobs/CI, lesson-status and decision/error logs.
+Majid's existing both-sides direction applies; Khuzaima approval debt remains.
+Existing acceptance tests, contracts, demo fixtures and AGENTS.md are unchanged.
+Runtime dependencies retain existing exact React/Vite pins. Optional digit
+regeneration uses installed scikit-learn; no model/speech runtime service is added.
 
-## 12. Acceptance tests
-Committed by the Planner before build under `tests/acceptance/L1.1-activity/`:
-- A correct placement advances exactly one step; an incorrect placement gives its configured reason and leaves the card available to retry.
-- Every card can be placed and removed using mouse and keyboard; Escape cancels a keyboard pickup.
-- The guide shows step number, action and learning reason; replay and “Show me” work without changing score.
-- Completed steps persist while language changes; every configured UI string exists in English and Roman Urdu.
-- Reduced-motion mode suppresses movement while retaining clear state transitions.
-- Same input/examples yields the same model result; adding a counterexample changes a result when expected; an out-of-threshold input returns `Unknown`.
-- Result details report correct/total/attempts and valid outcome ids; completion fires once only after all required placements.
-- Activity layout and UI tokens use the app theme, have visible focus, accessible labels, contrast and no color-only cues.
+## Verification commands
 
-The chapter-level activity plan in `../activity/README.md` and chatbot knowledge in `../chatbot/knowledge.md` cover both lessons in this chapter. Lesson 1.2 is built after Lesson 1.1 is finalized, following `docs/workflow.md`.
+- python apps/desktop/scripts/check_lesson.py
+- python tools/dev.py lint
+- python tools/dev.py typecheck
+- python tools/dev.py test
+- python tools/dev.py lesson-build
+- python tests/acceptance/P0-02/check_p0_02.py
+- python tests/acceptance/P1-contracts-01/check_p1_contracts_01.py
+- python tests/acceptance/P1-player-01/check_p1_player_01.py
+- python tools/dev.py lesson (development, port 4330)
 
-## 13. Commands (exact)
-1. `npm ci`
-2. `python tools/dev.py lint`
-3. `python tools/dev.py typecheck`
-4. `python tools/dev.py test-sim`
-5. `python tests/acceptance/L1.1-activity/check_l1_1_activity.py`
-6. `python tools/dev.py test-contracts`
+Check full flow, model references/mutations, real practice scores, actor spacing,
+clear eyes, speech timing and demo input changes. Owner/native-language review,
+independent review and target i3/4GB Windows 10 run remain pending. Self-authored
+checks do not substitute for those reviews.
 
-## 14. Out of scope
-- Building or changing the scene, stage, app shell or player-owned paths.
-- Building the full dataset builder, training service, progress store or chatbot engine.
-- Adding user accounts, sync, network calls or external assets/services.
-- Promoting lesson-specific chapter content into other chapters.
-- Claiming the concept sorting itself is an AI model.
+Voice-status layout refinement: the player accepts an optional narration-status
+slot below captions. The shell uses it instead of absolute positioning, so
+speaker/language text cannot overlap completion buttons. The end replay action
+is labelled Watch again; transport Repeat line retains its single-beat meaning.
+Urdu audio is still pending while an actual offline Urdu voice is evaluated.
+## App entry flow - owner feedback
 
-## 15. Questions for the owner
-1. Confirm the widget language conflict: repo decision says activity text is English-only, while the broader contract requires bilingual user-facing strings and the activity must support the selected Urdu/English mode. Does the lesson use keyed English + Roman Urdu activity text?
-2. Confirm the palette can consume the app's design tokens rather than defining independent widget colors. (Default proposed: consume tokens, use an accessible fallback only in isolated preview.)
-3. Approve “school recycling helper” as the Lesson 1.1 activity story and the scenario card set.
-4. Confirm the classifier example features can be a tiny, transparent authored dataset (shape/color cues) for teaching; they must not imply real-world image understanding.
-5. Which app screenshot/theme tokens should the widget match? No app screen currently exists in the repo.
+Majid requested the app start before Chapter 1, rather than opening the lesson.
+The desktop entry now opens Home, with the curriculum chapter cards. Chapter 1
+opens an overview, then Lesson 1.1 opens its introduction. Later content is
+explicitly coming soon. Hash routes support reload and browser back. Leaving a
+lesson pauses narration. No account, saved progress or unlock system is claimed.
+This extends the existing apps/desktop scope under the owner's planning delegation.
 
-## 16. Committee questions to prepare
-- How can a student tell whether a system learned from examples? The activity lets them add a labelled example and observe the same deterministic nearest-example classifier change its output.
-- Is every drag-and-drop choice AI? No. Sorting concept cards checks explicit answers; the separate prediction demonstration uses a real deterministic classifier.
-- How is it accessible without a mouse? Keyboard users focus, pick up, choose a zone, place, or cancel, with visible focus and screen-reader labels.
+## Separate module paths
+
+Owner requested separate visual-learning, activity, quiz and chatbot boundaries.
+Chapter folders expose separate indexes/reserved data folders; canonical lesson
+scene/audio and widget-config paths remain compatible with current contracts.
+Desktop visual-learning and activity adapters move into distinct feature folders.
+Activity strings move to widget-config/strings.json; language runtime composes
+both dictionaries. Shared example data has a neutral file. No new quiz/chatbot
+implementation, schema change, or ownership transfer is implied. The boundary
+map is docs/module-boundaries.md. Existing feature and full-flow tests must pass.
+
+Owner visual refinement: clean white/blue light shell, aligned navigation,
+segmented language buttons, classroom preview in place of the decorative oval,
+chapter cards with distinct original line icons, and a compact lesson intro with
+three learning steps. Remove the Works offline badge from Home and lesson UI.
+Keep developer folder/ownership details out of student screens. Consolidate
+repeated Home CSS rules and remove unused Home text while keeping shared assets.
+
+## Owner feedback: speech and transport
+
+Provide bundled Urdu narration for the Roman Urdu captions using the previously
+authorized local offline route. Preserve the caption script; record Urdu-script
+speech text, pinned model/license/provenance and measured durations separately.
+A single pretrained Urdu voice is acceptable for this implementation; native
+listening review remains pending. Urdu mouth motion is an actual audio-energy
+envelope, not claimed phonetic alignment. No runtime model download/service.
+English keeps its existing SAPI events. Do not use English audio for Urdu.
+
+Remove decorative star glyphs requested by the owner. Play/Pause selected/hover
+states must retain readable text. Add lesson timeline navigation in both
+directions, snapped to narration parts. Player seek rebuilds stage/model state
+from the initial snapshot through the same scripted actions without emitting
+completion events for skipped material. It preserves pause/speed. This is
+within-lesson navigation, not a chapter unlock or quiz pass. Existing Next and
+completion semantics remain unchanged. Optional StagePort.advance supports
+clock reconstruction; existing ports remain compatible. Test reconstruction,
+no skipped awards, pause preservation, language audio isolation and durations.
+
+Lesson notes owner refinement: six bilingual revision sections with real examples,
+inputs/results/reasons and limits: Ali/USB, Robo names, handwriting errors, word
+suggestions, books by interest and arithmetic versus learning. Reviewer status
+is recorded in developer reports, not shown as student revision material.
+Owner rejected the single offline Urdu voice as halting/unnatural; replacement
+needs distinct smooth teacher/student/Robo voices. Current clips are provisional.
+
+## Owner branding and launch animation
+
+Use the owner's original transparent wordmark and symbol PNGs as local assets.
+Both Home and lesson headers use the wordmark; the symbol is also the favicon.
+On document launch, show a viewport-filling branded intro with symbol/name reveal
+and a subtle expanding halo, then enter the existing route after 2.6 seconds.
+No browser fullscreen permission, audio autoplay or fake download progress.
+Skip intro and Escape bypass it. Reduced-motion preference uses a brief static
+intro. It runs once per page launch, not on chapter/lesson navigation. Preserve
+original source PNGs; do not regenerate the owner's logo or add star decorations.
+Scope: desktop branding/assets, app entry and tests; Urdu download stays stopped.
+
+Latest owner directions supersede the earlier skip option: no Skip intro button
+or Escape shortcut. Automatically enter after the short intro; reduced-motion
+preference still avoids the animated delay. Preserve exact Home heading wording
+Your first step into AI., with two deliberate typographic lines. Lesson subtitle:
+Explore how people learn—and how AI uses examples. Shared theme tokens set
+purple primary actions, dark neutral text, teal status highlights and one pale
+lavender surface family; no alternating blue/lavender/mint chapter cards.
+
+Owner requested a more natural classroom. A local original illustrated room
+background adds daylight, courtyard, believable textures, furniture perspective
+and shadows. Stage accepts optional backgroundUrl; defaults remain compatible.
+Actors, demonstration table, props and model-driven board content remain live.
+Existing flat room/desks are omitted when this background is supplied, not layered
+under duplicate furniture. Chapter 1 card uses a sourced Canva free robot graphic
+with attribution; remaining chapter pictograms remain original SVGs. Initial browser check reported Free; the owner later connected a paid account.
+Premium entitlements are not independently verified; do not make purchases.

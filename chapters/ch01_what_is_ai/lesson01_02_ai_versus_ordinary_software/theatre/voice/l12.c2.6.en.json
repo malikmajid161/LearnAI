@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "84682b361d7fa9539d7de6931b044372e8c1b644c54d2ccee557a0ffdf66e337",
+  "text": "The pictures and their labels are the examples. A label tells the model what the picture shows.",
+  "voice": "en-US-JennyNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 7.128
+}
