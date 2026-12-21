@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "72864b611f8141abe5d4bfde0c6e50ff50b19fc3689d2afc9d5cca8570363975",
+  "text": "That is audio data. It records sound over time. A transcript records the words as text, but it may lose tone or background sounds. A written sentence and a recording are different forms of information.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 12.888
+}

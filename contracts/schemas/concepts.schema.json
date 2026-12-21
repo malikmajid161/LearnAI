@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/concepts.schema.json",
+  "title": "LearnAI Concepts",
+  "description": "Version 1 contract for concepts.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "chapter": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+          },
+          "lesson": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "chapter",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "concepts"
+  ],
+  "additionalProperties": false
+}

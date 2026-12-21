@@ -1,0 +1,211 @@
+{
+  "id": "1.1",
+  "chapters": [
+    {
+      "en": "What is AI?",
+      "ur": "اے آئی کیا ہے؟"
+    },
+    {
+      "en": "At the school entrance",
+      "ur": "اسکول کے دروازے پر"
+    },
+    {
+      "en": "How does face unlock work?",
+      "ur": "چہرے سے فون کیسے کھلتا ہے؟"
+    },
+    {
+      "en": "AI you can find on a phone",
+      "ur": "فون میں اے آئی کہاں ملتی ہے؟"
+    },
+    {
+      "en": "Can AI make a video?",
+      "ur": "کیا اے آئی ویڈیو بنا سکتی ہے؟"
+    },
+    {
+      "en": "Explain it in three steps",
+      "ur": "تین مرحلوں میں سمجھائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro.meaning.0",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "meaning",
+      "text": {
+        "en": "AI stands for artificial intelligence. Think of software that can help a computer do jobs like recognizing a face or guessing your next word.",
+        "ur": "اے آئی کا مطلب مصنوعی ذہانت ہے۔ یہ ایسا سافٹ ویئر ہو سکتا ہے جو کمپیوٹر کو چہرہ پہچاننے یا اگلے لفظ کا اندازہ لگانے میں مدد دے۔"
+      }
+    },
+    {
+      "id": "intro.meaning.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "meaning",
+      "text": {
+        "en": "A calculator follows a fixed rule to add numbers. Many AI programs learn patterns from lots of examples, then use what they learned to make a guess about something new.",
+        "ur": "کیلکولیٹر جمع کرنے کا مقررہ اصول استعمال کرتا ہے۔ بہت سے اے آئی پروگرام مثالوں سے نمونے سیکھتے ہیں، پھر ان سے کسی نئی چیز کا اندازہ لگاتے ہیں۔"
+      }
+    },
+    {
+      "id": "intro.meaning.2",
+      "speaker": "robo",
+      "chapter": 0,
+      "visual": "meaning",
+      "text": {
+        "en": "So the answer can come quickly and still be wrong. I can check it against the original picture, recording, or school notice.",
+        "ur": "یعنی جواب جلدی آ سکتا ہے اور پھر بھی غلط ہو سکتا ہے۔ میں اسے اصل تصویر، ریکارڈنگ یا اسکول کے نوٹس سے ملا سکتا ہوں۔"
+      }
+    },
+    {
+      "id": "intro.hallway.0",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "hallway",
+      "text": {
+        "en": "I have my school ID card. I will bring it to the scanner at the entrance.",
+        "ur": "میرے پاس اسکول کا شناختی کارڈ ہے۔ میں اسے دروازے پر اسکینر کے پاس لے جاتا ہوں۔"
+      }
+    },
+    {
+      "id": "intro.hallway.1",
+      "speaker": "sana",
+      "chapter": 1,
+      "visual": "hallway",
+      "text": {
+        "en": "Place your card on the scanner. It reads the number on the card and checks the school's list.",
+        "ur": "کارڈ اسکینر پر رکھیں۔ یہ کارڈ کا نمبر پڑھ کر اسکول کی فہرست میں دیکھتا ہے۔"
+      }
+    },
+    {
+      "id": "intro.hallway.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "hallway",
+      "text": {
+        "en": "The green check means my card number is on the list. A card check like this can use a simple rule. Face unlock works differently.",
+        "ur": "سبز نشان بتاتا ہے کہ میرے کارڈ کا نمبر فہرست میں ہے۔ کارڈ کی یہ جانچ ایک سادہ اصول سے ہو سکتی ہے۔ چہرے سے فون کھولنے کا طریقہ مختلف ہے۔"
+      }
+    },
+    {
+      "id": "intro.face.0",
+      "speaker": "robo",
+      "chapter": 2,
+      "visual": "face",
+      "text": {
+        "en": "My phone unlocks when it sees my face. What happens inside?",
+        "ur": "میرا فون میرا چہرہ دیکھ کر کھل جاتا ہے۔ اس کے اندر کیا ہوتا ہے؟"
+      }
+    },
+    {
+      "id": "intro.face.1",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "face",
+      "text": {
+        "en": "The camera sees a face. The phone checks how similar it is to the face saved earlier. Try it here with two cartoon faces.",
+        "ur": "کیمرہ چہرہ دیکھتا ہے۔ فون جانچتا ہے کہ یہ پہلے سے محفوظ چہرے سے کتنا ملتا ہے۔ یہاں دو کارٹون چہروں سے آزما کر دیکھیں۔"
+      }
+    },
+    {
+      "id": "intro.face.2",
+      "speaker": "robo",
+      "chapter": 2,
+      "visual": "face",
+      "text": {
+        "en": "If the faces look different to the phone, the lock stays closed. Let’s try both faces.",
+        "ur": "اگر فون کو چہرے مختلف لگیں تو تالا بند رہتا ہے۔ دونوں چہروں سے آزماتے ہیں۔"
+      }
+    },
+    {
+      "id": "intro.library.0",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "library",
+      "text": {
+        "en": "When I type “See you,” my keyboard suggests “tomorrow.” On YouTube or TikTok, I see videos like ones I watched before. Is that AI too?",
+        "ur": "جب میں لکھتا ہوں پھر ملتے ہیں، تو کی بورڈ اگلا لفظ کل بتاتا ہے۔ یوٹیوب یا ٹک ٹاک پر مجھے پہلے دیکھی ہوئی ویڈیوز سے ملتی جلتی ویڈیوز نظر آتی ہیں۔ کیا یہ بھی اے آئی ہے؟"
+      }
+    },
+    {
+      "id": "intro.library.1",
+      "speaker": "sana",
+      "chapter": 3,
+      "visual": "library",
+      "text": {
+        "en": "Yes. The keyboard guesses your next word. Video apps can use what you watched to suggest something you might like. Maps can use recent traffic speeds to suggest a faster road.",
+        "ur": "ہاں۔ کی بورڈ اگلے لفظ کا اندازہ لگاتا ہے۔ ویڈیو ایپس آپ کی دیکھی ہوئی ویڈیوز سے نئی ویڈیو تجویز کر سکتی ہیں۔ نقشے کی ایپ گاڑیوں کی حالیہ رفتار سے تیز راستہ تجویز کر سکتی ہے۔"
+      }
+    },
+    {
+      "id": "intro.library.2",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "library",
+      "text": {
+        "en": "An email app can also spot signs of spam and move a message to a separate folder. I can check the folder if I am missing a message.",
+        "ur": "ای میل ایپ اسپیم کی نشانیاں پہچان کر پیغام الگ فولڈر میں بھیج سکتی ہے۔ اگر کوئی پیغام نہ ملے تو میں وہ فولڈر دیکھ سکتا ہوں۔"
+      }
+    },
+    {
+      "id": "intro.video.0",
+      "speaker": "robo",
+      "chapter": 4,
+      "visual": "video",
+      "text": {
+        "en": "Can AI make a short video for our school recycling campaign?",
+        "ur": "کیا اے آئی اسکول کی ری سائیکلنگ مہم کے لیے مختصر ویڈیو بنا سکتی ہے؟"
+      }
+    },
+    {
+      "id": "intro.video.1",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "video",
+      "text": {
+        "en": "Some AI tools can turn words or a picture into a short video. Try describing a student putting a bottle into a blue bin.",
+        "ur": "کچھ اے آئی ٹول الفاظ یا تصویر سے مختصر ویڈیو بنا سکتے ہیں۔ مثال کے طور پر لکھیں کہ ایک طالب علم بوتل نیلے ڈبے میں ڈال رہا ہے۔"
+      }
+    },
+    {
+      "id": "intro.video.2",
+      "speaker": "robo",
+      "chapter": 4,
+      "visual": "video",
+      "text": {
+        "en": "Before I show it to the class, I will watch it to check the action and make sure the message is right.",
+        "ur": "جماعت کو دکھانے سے پہلے میں ویڈیو دیکھ کر جانچوں گا کہ کام اور پیغام دونوں درست ہیں۔"
+      }
+    },
+    {
+      "id": "intro.recap.0",
+      "speaker": "sana",
+      "chapter": 5,
+      "visual": "recap",
+      "text": {
+        "en": "Turn to a partner. Pick one example. What did the computer receive?",
+        "ur": "اپنے ساتھی سے بات کریں۔ ایک مثال چنیں۔ کمپیوٹر کو کیا ملا؟"
+      }
+    },
+    {
+      "id": "intro.recap.1",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "recap",
+      "text": {
+        "en": "For the keyboard example, the phone received what we typed and guessed the next word.",
+        "ur": "کی بورڈ کی مثال میں فون کو ہمارے لکھے ہوئے الفاظ ملے اور اس نے اگلے لفظ کا اندازہ لگایا۔"
+      }
+    },
+    {
+      "id": "intro.recap.2",
+      "speaker": "sana",
+      "chapter": 5,
+      "visual": "recap",
+      "text": {
+        "en": "Now tell your partner how you would check the answer.",
+        "ur": "اب اپنے ساتھی کو بتائیں کہ جواب کیسے جانچیں گے۔"
+      }
+    }
+  ]
+}

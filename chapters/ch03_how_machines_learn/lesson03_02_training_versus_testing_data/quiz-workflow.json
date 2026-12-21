@@ -1,0 +1,216 @@
+{
+  "lesson": "3.2",
+  "tasks": [
+    {
+      "id": "3.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Keep a final-test tray separate",
+            "ur": "آخری جانچ الگ رکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Fit the model on training records",
+            "ur": "تربیتی ریکارڈ سے ماڈل سکھائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Check the selected model on the reserved tray",
+            "ur": "چنا ماڈل الگ ٹرے پر جانچیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "3.2.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Place each action in training or final testing.",
+        "ur": "ہر کام کو تربیت یا آخری جانچ میں رکھیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Training",
+            "ur": "تربیت"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Final testing",
+            "ur": "آخری جانچ"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Use known answers to adjust model weights",
+          "ur": "معلوم جواب سے ماڈل کے وزن بدلنا"
+        },
+        {
+          "en": "Evaluate the selected model on untouched records",
+          "ur": "چنے ماڈل کو الگ محفوظ ریکارڈ پر جانچنا"
+        },
+        {
+          "en": "Fit the nearest-example rule using the teaching tray",
+          "ur": "سکھانے کی ٹرے سے قریب مثال کا طریقہ بنانا"
+        },
+        {
+          "en": "Report errors without changing the selected model",
+          "ur": "چنا ماڈل بدلے بغیر غلطیاں بتانا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "3.2.quiz.1",
+      "kind": "choice",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Which tray should the model learn from?",
+        "ur": "ماڈل کو کس ٹرے سے سیکھنا چاہیے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The training tray",
+            "ur": "تربیت کی ٹرے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The sealed final-test tray",
+            "ur": "محفوظ آخری جانچ کی ٹرے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Both trays, then report the second tray as unseen",
+            "ur": "دونوں، پھر دوسری کو نئی جانچ کہنا"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Training uses the training tray. The final-test tray is kept separate so it can check predictions on records that did not teach the model. Learning from both would remove that separation.",
+        "ur": "سیکھنے کے لیے تربیت کی ٹرے ہے۔ آخری جانچ الگ رہتی ہے تاکہ ان ریکارڈ پر اندازہ جانچیں جن سے ماڈل نہیں سیکھا۔ دونوں سے سیکھنا یہ فرق ختم کرتا ہے۔"
+      }
+    },
+    {
+      "id": "3.2.quiz.2",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "The same ball record appears in training and test. What should you do?",
+        "ur": "ایک ہی گیند کا ریکارڈ تربیت اور جانچ دونوں میں ہے۔ کیا کریں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Keep that ball in only one partition",
+            "ur": "گیند کو صرف ایک حصے میں رکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Change the test tray colour",
+            "ur": "جانچ کی ٹرے کا رنگ بدلیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Count the copied record as new evidence",
+            "ur": "نقل کو نئی معلومات گنیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A copied record is familiar to the model even if its filename changes. Keep copies of the same original together so the test does not reward remembering a training example.",
+        "ur": "فائل کا نام بدلنے سے نقل نئی نہیں ہوتی۔ ایک اصل کی نقلیں ایک حصے میں رکھیں تاکہ جانچ یاد کی ہوئی مثال کا انعام نہ دے۔"
+      }
+    },
+    {
+      "id": "3.2.quiz.3",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "You repeatedly change the model after looking at final-test mistakes. Why is the final score less reliable?",
+        "ur": "آخری جانچ کی غلطیاں دیکھ کر بار بار ماڈل بدلیں تو اس کا نمبر کم قابل بھروسا کیوں ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The final test has started guiding model choices",
+            "ur": "آخری جانچ ماڈل کے انتخاب میں استعمال ہونے لگی ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The test has too many button clicks",
+            "ur": "جانچ میں بٹن زیادہ دبے ہیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Separate data can never be useful",
+            "ur": "الگ معلومات کبھی کام نہیں آتیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Repeated decisions based on final-test answers let information from that test influence the model. Use validation data for choices and save the final test for the final check.",
+        "ur": "آخری جواب دیکھ کر فیصلے کریں تو ان کی معلومات ماڈل پر اثر کرتی ہیں۔ انتخاب کے لیے تصدیقی معلومات اور آخری جانچ آخر کے لیے رکھیں۔"
+      }
+    }
+  ]
+}

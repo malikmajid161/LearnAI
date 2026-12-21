@@ -1,0 +1,119 @@
+{
+  "id": "4.3",
+  "chapters": [
+    {
+      "en": "A pattern and irregular readings",
+      "ur": "انداز اور پیمائش کا فرق"
+    },
+    {
+      "en": "Three separate roles",
+      "ur": "تین الگ کام"
+    },
+    {
+      "en": "Predict from nearby readings",
+      "ur": "قریب پیمائش سے جواب"
+    },
+    {
+      "en": "Following training details too closely",
+      "ur": "تربیتی فرق کے بہت پیچھے"
+    },
+    {
+      "en": "Missing the useful relationship",
+      "ur": "مفید تعلق رہ جانا"
+    },
+    {
+      "en": "Measure the error",
+      "ur": "غلطی ناپیں"
+    },
+    {
+      "en": "Choose, then open the final test",
+      "ur": "چنیں، پھر آخری ٹیسٹ کھولیں"
+    },
+    {
+      "en": "Bring the ideas together",
+      "ur": "خیالات ایک ساتھ لائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "4.3.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "complexity",
+      "text": {
+        "en": "Robo, Ali memorised every sum in the book and failed when the numbers changed. Bilal never practised and failed too. Can a computer make both of these mistakes?",
+        "ur": "روبو، علی نے کتاب کا ہر سوال رٹ لیا اور نمبر بدلتے ہی فیل ہو گیا۔ بلال نے مشق ہی نہیں کی اور وہ بھی فیل ہوا۔ کیا کمپیوٹر بھی یہ دونوں غلطیاں کر سکتا ہے؟"
+      }
+    },
+    {
+      "id": "4.3.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "complexity",
+      "text": {
+        "en": "Both. Let's catch it doing them, in the school garden. I want to guess how much water the plants need from the weather. We split our days into three beds: one to learn from, one to choose settings with, and one locked for the final test.",
+        "ur": "دونوں۔ چلو اسے اسکول کے باغ میں کرتے ہوئے پکڑتے ہیں۔ میں موسم دیکھ کر بتانا چاہتا ہوں کہ پودوں کو کتنا پانی چاہیے۔ ہم دنوں کو تین کیاریوں میں بانٹتے ہیں: ایک سیکھنے کے لیے، ایک سیٹنگ چننے کے لیے، اور ایک آخری امتحان کے لیے بند۔"
+      }
+    },
+    {
+      "id": "4.3.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "complexity",
+      "text": {
+        "en": "So for a new day, you find the old days with the most similar weather and take the average of their water. How many old days you look at is called k. One day, five days, fifteen days. You get to pick.",
+        "ur": "تو نئے دن کے لیے تم وہ پرانے دن ڈھونڈتے ہو جن کا موسم سب سے ملتا تھا، اور ان کے پانی کا اوسط لے لیتے ہو۔ کتنے پرانے دن دیکھنے ہیں، اسے کے کہتے ہیں۔ ایک دن، پانچ دن، پندرہ دن۔ چننا ہمیں ہے۔"
+      }
+    },
+    {
+      "id": "4.3.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "complexity",
+      "text": {
+        "en": "Set k to one and I just copy the single closest day. On days I have seen, I look perfect. On new days, I am off, because I copied its little accidents too. I am Ali. This is called overfitting.",
+        "ur": "کے کو ایک کر دو تو میں بس سب سے قریبی ایک دن کی نقل کرتا ہوں۔ دیکھے ہوئے دنوں پر میں بالکل صحیح لگتا ہوں۔ نئے دنوں پر غلط، کیونکہ میں نے اس دن کی اتفاقی باتیں بھی نقل کر لیں۔ میں علی ہوں۔ اسے اوور فٹنگ کہتے ہیں۔"
+      }
+    },
+    {
+      "id": "4.3.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "complexity",
+      "text": {
+        "en": "And if you average nearly every day together, a burning hot day and a cool day get almost the same water. You did not learn the pattern at all. You are Bilal. This is underfitting.",
+        "ur": "اور اگر تم تقریباً سارے دنوں کا اوسط لے لو، تو تپتے ہوئے دن اور ٹھنڈے دن کو لگ بھگ ایک جتنا پانی ملے گا۔ تم نے بات سیکھی ہی نہیں۔ تم بلال ہو۔ یہ انڈر فٹنگ ہے۔"
+      }
+    },
+    {
+      "id": "4.3.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "complexity",
+      "text": {
+        "en": "How do we score it? Take how far each guess was from the real amount. Multiply that by itself, so too much and too little both count and big misses count more. Then average. This is mean squared error. Smaller is better.",
+        "ur": "نمبر کیسے دیں؟ دیکھو ہر اندازہ اصل مقدار سے کتنا دور تھا۔ اسے خود سے ضرب دو، تاکہ زیادہ اور کم دونوں گنے جائیں اور بڑی غلطی زیادہ گنی جائے۔ پھر اوسط لو۔ یہ مین اسکوئرڈ ایرر ہے۔ جتنا چھوٹا، اتنا اچھا۔"
+      }
+    },
+    {
+      "id": "4.3.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "complexity",
+      "text": {
+        "en": "So I try different values of k on the middle bed, pick the best one, and only then open the locked bed. Once. If I peek and then change k again, my final test is not a real test any more.",
+        "ur": "تو میں بیچ والی کیاری پر کے کی الگ الگ قیمتیں آزماتی ہوں، سب سے اچھی چنتی ہوں، اور تب ہی بند کیاری کھولتی ہوں۔ ایک بار۔ اگر جھانک کر پھر کے بدل دوں، تو میرا آخری امتحان اصلی امتحان نہیں رہتا۔"
+      }
+    },
+    {
+      "id": "4.3.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "complexity",
+      "text": {
+        "en": "That is it. Too close to the examples is overfitting. Too far from them is underfitting. A good model sits in between, and only new data can tell you where. You have finished four chapters. Next, we will look inside a neural network.",
+        "ur": "بس یہی ہے۔ مثالوں سے بہت چپک جانا اوور فٹنگ ہے۔ ان سے بہت دور رہنا انڈر فٹنگ ہے۔ اچھا ماڈل بیچ میں ہوتا ہے، اور کہاں، یہ صرف نیا ڈیٹا بتاتا ہے۔ تم نے چار باب مکمل کر لیے۔ آگے ہم نیورل نیٹ ورک کے اندر جھانکیں گے۔"
+      }
+    }
+  ]
+}

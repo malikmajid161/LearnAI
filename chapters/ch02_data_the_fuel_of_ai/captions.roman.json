@@ -1,0 +1,32 @@
+{
+  "2.1": [
+    "Socho tum school science fair mein madad kar rahe ho. Paigham, poster, recording aur hazri ki list alag maloomat deti hain. Aao aik aik ko dekhen.",
+    "Yeh dawat ka matn hai. Is mein likhe hue alfaaz hain. Lafz shamil karne se harfon ki ginti badalti hai. Harf ginna paigham samajhna nahi.",
+    "Chhote poster ko dekho. Rangin khane pixels hain. Aath choray aur aath oonchay khane mil kar chonsath pixels banate hain. Bari tasveer lazmi saaf tasveer nahi.",
+    "Recording waqt ke sath badalti awaz rakhti hai. Yeh shakl alfaaz nahi, awaz ka utar charhao hai. Teen second aur har second aath hazar paimaishain hon to kul chobees hazar banti hain.",
+    "List mein chobees, atharah aur tees afrad hain. Jama karo to bahattar afrad hain. Adad ke sath afrad ka matlab rakho. Afrad aur degree alag paimaishain hain.",
+    "Table ki har qatar aik nashist hai. Column mein naam ya afrad ki tadaad hai. Table mein alfaaz aur adad sath ho sakte hain. Value use karne se pehle heading parho.",
+    "Ab kaam ke mutabiq maloomat chuno. Afrad ginne ke liye list, elan sunne ke liye recording aur rang dekhne ke liye tasveer lo. Neeche tajrube mein aik waqt mein aik tabdeeli karo.",
+    "Aik taqreeb se kai qisam ka data milta hai. Sawal ke liye mufeed qisam chuno. Agle sabaq mein misaalon ka dataset aur labels banayen ge. Pehle activity mein apni samajh azmao."
+  ],
+  "2.2": [
+    "Recycling station par bottle aur can alag karne hain. Chhote model ko durust naam wali misaalain den ge. Tarteeb di hui misaalon ka majmua dataset hai. Aik misaal aik qatar banti hai.",
+    "Qatar b1 aik bottle hai. Chorai aur unchai features hain. Bottle is kaam ka durust jawab, yani label hai. b1 sirf misaal ki pehchan hai.",
+    "Har cheez ko durust naam do. Bottle ko bottle aur can ko can kaho. Ghalat naam cheez nahi badalta magar model ko ghalat jawab sikhata hai.",
+    "Sabz daira nayi cheez hai. Model qareeb tareen misaal ka label leta hai. Tajrube mein daira badal kar muqabla dekho. Yeh sirf di hui chorai aur unchai use karta hai, asli tasveer nahi dekhta.",
+    "Nayi cheez apni jagah hai magar qareeb misaal par ghalat label can hai. Jawab badal gaya halanke cheez wohi hai. Tajrube mein label durust karke jawab wapas badalta dekho.",
+    "Mukhtalif bottle shapes nayi misaalain deti hain. Aik bottle ki naqalain nayi shakl nahi dikhati. Mufeed tanawwu aur durust labels rakho. Sirf zyada qatren achhe data ki zamanat nahi.",
+    "Ab do nayi cheezon par jaancho jo sikhane mein shamil nahi thin. Jawab durust label se milao. Dono durust hon to do mein do hain. Is ka matlab har cheez par kamyabi nahi.",
+    "Aik cheez misaal hai, us ki tafseel feature aur matlooba jawab label hai. Dataset misaalain munazzam karta hai. Agle sabaq mein data ki ghaltiyan aur jama karne ka asar dekhen ge."
+  ],
+  "2.3": [
+    "Bagh mein dhoop aur saye ke patte hain. Model drawing paimaishon se healthy ya damaged ka jawab seekhta hai. Kya sirf dhoop ki misaalain saye par kaam karen gi? Dono ki jaanch karen ge.",
+    "Aik paimaish ghum hai. Khali khane ka matlab zero nahi. Jaanch namukammal qatar ko alag karke kami dikhati hai. Asal paimaish talash karo, khud se mat banao.",
+    "Yeh aik hi qatar ki naqal hai. ID aur paimaishain wohi hain. Kul ginti barhi magar naya patta nahi dekha. Jaanch naqal ki ginti dikhati hai aur aik hi misaal rakhti hai.",
+    "Healthy patte par damaged ka label hai. Model hamari niyat nahi parhta, diya hua jawab leta hai. Label asal mushahide se milao, durust karo aur jawabon ka muqabla karo.",
+    "Sikhane ki misaalain sirf dhoop ki hain. Dhoop ki jaanch durust aur saye ki ghalat hai. Isi liye groups alag dikhate hain. Sirf kul score kamzor group chhupa sakta hai.",
+    "Saye ki durust misaalain shamil karo. Test patte wohi rakho. Dono groups phir dekho. Is tehqeeq mein kam maloomat poori karne se jaanch behtar hoti hai, har agle patte ki zamanat nahi.",
+    "Masle ke mutabiq hal chuno. Ghum paimaish talash karo, naqal alag karo, ghalat label jaancho aur kam halaton ki misaalain lo. Aik waqt mein aik cheez badlo taake wajah samajh aaye.",
+    "Ab data ki qisamain, misaalain, labels aur quality ka matlab wazeh hai. Bagh ki aik ghalti apne alfaaz mein samjhao, phir chapter ki jaanch do. Agla chapter learning aur testing ko agay barhaye ga."
+  ]
+}

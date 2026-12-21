@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "concepts": [
+    {
+      "id": "ai",
+      "chapter": 1,
+      "label": {
+        "en": "AI"
+      }
+    },
+    {
+      "id": "rule_based_program",
+      "chapter": 1,
+      "label": {
+        "en": "Rule-based program"
+      }
+    },
+    {
+      "id": "learned_program",
+      "chapter": 1,
+      "label": {
+        "en": "Learned program"
+      }
+    },
+    {
+      "id": "narrow_ai",
+      "chapter": 1,
+      "label": {
+        "en": "Narrow AI"
+      }
+    },
+    {
+      "id": "data",
+      "chapter": 2,
+      "label": {
+        "en": "Data"
+      }
+    },
+    {
+      "id": "data_type",
+      "chapter": 2,
+      "label": {
+        "en": "Data type"
+      }
+    },
+    {
+      "id": "feature",
+      "chapter": 2,
+      "label": {
+        "en": "Feature"
+      }
+    },
+    {
+      "id": "label",
+      "chapter": 2,
+      "label": {
+        "en": "Label"
+      }
+    },
+    {
+      "id": "dataset",
+      "chapter": 2,
+      "label": {
+        "en": "Dataset"
+      }
+    },
+    {
+      "id": "data_quality",
+      "chapter": 2,
+      "label": {
+        "en": "Data quality"
+      }
+    },
+    {
+      "id": "sampling_bias",
+      "chapter": 2,
+      "label": {
+        "en": "Sampling bias"
+      }
+    },
+    {
+      "id": "model",
+      "chapter": 3,
+      "label": {
+        "en": "Model"
+      }
+    },
+    {
+      "id": "training",
+      "chapter": 3,
+      "label": {
+        "en": "Training"
+      }
+    },
+    {
+      "id": "prediction",
+      "chapter": 3,
+      "label": {
+        "en": "Prediction"
+      }
+    },
+    {
+      "id": "supervised_learning",
+      "chapter": 3,
+      "label": {
+        "en": "Supervised learning"
+      }
+    },
+    {
+      "id": "train_test_split",
+      "chapter": 3,
+      "label": {
+        "en": "Train/test split"
+      }
+    },
+    {
+      "id": "generalization",
+      "chapter": 3,
+      "label": {
+        "en": "Generalization"
+      }
+    },
+    {
+      "id": "unsupervised_learning",
+      "chapter": 3,
+      "label": {
+        "en": "Unsupervised learning"
+      }
+    },
+    {
+      "id": "clustering",
+      "chapter": 3,
+      "label": {
+        "en": "Clustering"
+      }
+    },
+    {
+      "id": "accuracy",
+      "chapter": 4,
+      "label": {
+        "en": "Accuracy"
+      }
+    },
+    {
+      "id": "error_types",
+      "chapter": 4,
+      "label": {
+        "en": "Error types"
+      }
+    },
+    {
+      "id": "confusion_matrix",
+      "chapter": 4,
+      "label": {
+        "en": "Confusion matrix"
+      }
+    },
+    {
+      "id": "overfitting",
+      "chapter": 4,
+      "label": {
+        "en": "Overfitting"
+      }
+    },
+    {
+      "id": "underfitting",
+      "chapter": 4,
+      "label": {
+        "en": "Underfitting"
+      }
+    },
+    {
+      "id": "neuron",
+      "chapter": 5,
+      "label": {
+        "en": "Neuron"
+      }
+    },
+    {
+      "id": "layer",
+      "chapter": 5,
+      "label": {
+        "en": "Layer"
+      }
+    },
+    {
+      "id": "weight",
+      "chapter": 5,
+      "label": {
+        "en": "Weight"
+      }
+    },
+    {
+      "id": "neural_network",
+      "chapter": 5,
+      "label": {
+        "en": "Neural network"
+      }
+    },
+    {
+      "id": "loss",
+      "chapter": 5,
+      "label": {
+        "en": "Loss"
+      }
+    },
+    {
+      "id": "epoch",
+      "chapter": 5,
+      "label": {
+        "en": "Epoch"
+      }
+    },
+    {
+      "id": "pixel",
+      "chapter": 6,
+      "label": {
+        "en": "Pixel"
+      }
+    },
+    {
+      "id": "image_as_numbers",
+      "chapter": 6,
+      "label": {
+        "en": "Image as numbers"
+      }
+    },
+    {
+      "id": "filter",
+      "chapter": 6,
+      "label": {
+        "en": "Filter"
+      }
+    },
+    {
+      "id": "feature_detection",
+      "chapter": 6,
+      "label": {
+        "en": "Feature detection"
+      }
+    },
+    {
+      "id": "model_attention",
+      "chapter": 6,
+      "label": {
+        "en": "Model attention"
+      }
+    },
+    {
+      "id": "image_classification",
+      "chapter": 7,
+      "label": {
+        "en": "Image classification"
+      }
+    },
+    {
+      "id": "dataset_preparation",
+      "chapter": 7,
+      "label": {
+        "en": "Dataset preparation"
+      }
+    },
+    {
+      "id": "training_from_scratch",
+      "chapter": 7,
+      "label": {
+        "en": "Training from scratch"
+      }
+    },
+    {
+      "id": "transfer_learning",
+      "chapter": 7,
+      "label": {
+        "en": "Transfer learning"
+      }
+    },
+    {
+      "id": "fine_tuning",
+      "chapter": 7,
+      "label": {
+        "en": "Fine-tuning"
+      }
+    },
+    {
+      "id": "evaluation_on_new_data",
+      "chapter": 7,
+      "label": {
+        "en": "Evaluation on new data"
+      }
+    },
+    {
+      "id": "token",
+      "chapter": 8,
+      "label": {
+        "en": "Token"
+      }
+    },
+    {
+      "id": "text_as_numbers",
+      "chapter": 8,
+      "label": {
+        "en": "Text as numbers"
+      }
+    },
+    {
+      "id": "next_word_prediction",
+      "chapter": 8,
+      "label": {
+        "en": "Next word prediction"
+      }
+    },
+    {
+      "id": "intent",
+      "chapter": 8,
+      "label": {
+        "en": "Intent"
+      }
+    },
+    {
+      "id": "retrieval",
+      "chapter": 8,
+      "label": {
+        "en": "Retrieval"
+      }
+    },
+    {
+      "id": "hallucination",
+      "chapter": 8,
+      "label": {
+        "en": "Hallucination"
+      }
+    },
+    {
+      "id": "generative_model",
+      "chapter": 9,
+      "label": {
+        "en": "Generative model"
+      }
+    },
+    {
+      "id": "prompt",
+      "chapter": 9,
+      "label": {
+        "en": "Prompt"
+      }
+    },
+    {
+      "id": "context",
+      "chapter": 9,
+      "label": {
+        "en": "Context"
+      }
+    },
+    {
+      "id": "prompt_iteration",
+      "chapter": 9,
+      "label": {
+        "en": "Prompt iteration"
+      }
+    },
+    {
+      "id": "image_generation",
+      "chapter": 9,
+      "label": {
+        "en": "Image generation"
+      }
+    },
+    {
+      "id": "fairness",
+      "chapter": 10,
+      "label": {
+        "en": "Fairness"
+      }
+    },
+    {
+      "id": "ai_bias",
+      "chapter": 10,
+      "label": {
+        "en": "AI bias"
+      }
+    },
+    {
+      "id": "privacy",
+      "chapter": 10,
+      "label": {
+        "en": "Privacy"
+      }
+    },
+    {
+      "id": "personal_data",
+      "chapter": 10,
+      "label": {
+        "en": "Personal data"
+      }
+    },
+    {
+      "id": "misinformation",
+      "chapter": 10,
+      "label": {
+        "en": "Misinformation"
+      }
+    },
+    {
+      "id": "deepfake",
+      "chapter": 10,
+      "label": {
+        "en": "Deepfake"
+      }
+    },
+    {
+      "id": "verification",
+      "chapter": 10,
+      "label": {
+        "en": "Verification"
+      }
+    }
+  ]
+}

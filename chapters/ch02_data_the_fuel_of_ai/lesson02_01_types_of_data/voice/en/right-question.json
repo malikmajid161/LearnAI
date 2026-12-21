@@ -1,0 +1,132 @@
+{
+  "id": "right-question",
+  "speaker": "sana",
+  "language": "en",
+  "path": "en/right-question.mp3",
+  "start": 0,
+  "end": 9.975,
+  "text": "So I should choose the information that answers my question. To hear an announcement, I need sound. To compare visitor totals, I need counts.",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.375
+    },
+    {
+      "text": "I",
+      "start": 0.3875,
+      "end": 0.475
+    },
+    {
+      "text": "should",
+      "start": 0.4875,
+      "end": 0.725
+    },
+    {
+      "text": "choose",
+      "start": 0.7375,
+      "end": 1.025
+    },
+    {
+      "text": "the",
+      "start": 1.0375,
+      "end": 1.125
+    },
+    {
+      "text": "information",
+      "start": 1.1375,
+      "end": 1.825
+    },
+    {
+      "text": "that",
+      "start": 1.8375,
+      "end": 2.0125
+    },
+    {
+      "text": "answers",
+      "start": 2.025,
+      "end": 2.3875
+    },
+    {
+      "text": "my",
+      "start": 2.4,
+      "end": 2.55
+    },
+    {
+      "text": "question",
+      "start": 2.5625,
+      "end": 3.1875
+    },
+    {
+      "text": "To",
+      "start": 4.0625,
+      "end": 4.2
+    },
+    {
+      "text": "hear",
+      "start": 4.2125,
+      "end": 4.475
+    },
+    {
+      "text": "an",
+      "start": 4.4875,
+      "end": 4.5625
+    },
+    {
+      "text": "announcement",
+      "start": 4.575,
+      "end": 5.2125
+    },
+    {
+      "text": "I",
+      "start": 5.4,
+      "end": 5.45
+    },
+    {
+      "text": "need",
+      "start": 5.4625,
+      "end": 5.7375
+    },
+    {
+      "text": "sound",
+      "start": 5.75,
+      "end": 6.2875
+    },
+    {
+      "text": "To",
+      "start": 7.1625,
+      "end": 7.325
+    },
+    {
+      "text": "compare",
+      "start": 7.3375,
+      "end": 7.75
+    },
+    {
+      "text": "visitor",
+      "start": 7.7625,
+      "end": 8.1125
+    },
+    {
+      "text": "totals",
+      "start": 8.125,
+      "end": 8.6
+    },
+    {
+      "text": "I",
+      "start": 8.8125,
+      "end": 8.8625
+    },
+    {
+      "text": "need",
+      "start": 8.875,
+      "end": 9.15
+    },
+    {
+      "text": "counts",
+      "start": 9.1625,
+      "end": 9.725
+    }
+  ],
+  "voice": "en-US-AriaNeural"
+}
