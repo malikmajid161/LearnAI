@@ -22,6 +22,7 @@ import {
   shrink,
 } from "../dataset-builder/store";
 import { readSound } from "../dataset-builder/audio";
+import { pythonServiceReady } from "./remote-trainer";
 import { DataGuide } from "../dataset-builder/DataGuide";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
@@ -33,8 +34,10 @@ type Settings = {
   hidden_units: number;
   neighbours: number;
   seed: number;
+  engine: "browser" | "python";
 };
 type Result = {
+  library?: string;
   labels: string[];
   accuracy: { train: number; validation: number | null; test: number };
   confusion: number[][];
@@ -84,7 +87,9 @@ export function ImageTraining() {
     hidden_units: 32,
     neighbours: 3,
     seed: 42,
+    engine: "browser",
   });
+  const [pythonUp, setPythonUp] = useState<boolean | null>(null);
   const [result, setResult] = useState<Result | null>(null),
     [busy, setBusy] = useState(false),
     [trained, setTrained] = useState(false),
@@ -243,7 +248,17 @@ export function ImageTraining() {
           setPredicting(false);
           running.current = false;
           setError(
-            response.reason === "numerical"
+            response.reason === "python-offline"
+              ? t(
+                  "The Python service is not running on this computer. Choose the Built-in engine, or start the service and try again.",
+                  "اس کمپیوٹر پر پائتھن سروس نہیں چل رہی۔ اندرونی انجن چنیں، یا سروس چلا کر دوبارہ کوشش کریں۔",
+                )
+              : response.reason === "python-failed"
+              ? t(
+                  "The Python service could not finish this run. Try the Built-in engine.",
+                  "پائتھن سروس یہ ٹریننگ مکمل نہ کر سکی۔ اندرونی انجن آزمائیں۔",
+                )
+              : response.reason === "numerical"
               ? t(
                   "Training became unstable. Try logistic regression or fewer neurons.",
                   "ٹریننگ غیر مستحکم ہوئی۔ لاجسٹک ریگریشن یا کم نیورون آزمائیں۔",
@@ -363,6 +378,37 @@ export function ImageTraining() {
                     {t("examples", "مثالیں")} · {dataset.categories.length}{" "}
                     {t("categories", "زمرے")} · v{dataset.version}
                   </p>
+                  {(
+                    <label>
+                      {t("Training engine", "ٹریننگ انجن")}
+                      <select
+                        aria-label={t("Training engine", "ٹریننگ انجن")}
+                        data-testid="engine-select"
+                        disabled={busy}
+                        value={settings.engine}
+                        onChange={(event) => {
+                          const engine = event.target.value as "browser" | "python";
+                          setSettings({ ...settings, engine });
+                          setPythonUp(null);
+                          if (engine === "python") void pythonServiceReady().then(setPythonUp);
+                        }}
+                      >
+                        <option value="browser">
+                          {t("Built-in (runs in this app)", "اندرونی (اسی ایپ میں)")}
+                        </option>
+                        <option value="python">
+                          {t("Python service — scikit-learn", "پائتھن سروس — سائیکٹ لرن")}
+                        </option>
+                      </select>
+                      {settings.engine === "python" && pythonUp !== null && (
+                        <small data-testid="engine-status" role="status">
+                          {pythonUp
+                            ? t("Python service is running.", "پائتھن سروس چل رہی ہے۔")
+                            : t("Python service is not running on this computer. Choose Built-in, or start it first.", "اس کمپیوٹر پر پائتھن سروس نہیں چل رہی۔ اندرونی انجن چنیں یا پہلے اسے چلائیں۔")}
+                        </small>
+                      )}
+                    </label>
+                  )}
                   <label>
                     {t("Model", "ماڈل")}
                     <select
@@ -545,6 +591,11 @@ export function ImageTraining() {
                   </div>
                 ) : (
                   <>
+                    {result.library && (
+                      <p data-testid="engine-used">
+                        {t("Trained with", "ٹریننگ کا انجن")}: <strong>{result.library}</strong>
+                      </p>
+                    )}
                     <div className="dataset-category-counts">
                       {(["train", "validation", "test"] as const).map(
                         (part, index) => (
