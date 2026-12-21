@@ -1,3 +1,4 @@
+import CsvWorker from "./csv-worker.ts?worker&inline";
 import { fileProblem } from "../../../../packages/widgets/dataset-builder/src/index";
 import { assignTable, changeCollection, collectionIssues, CSV_BYTES, EXAMPLE_LIMIT, makeCollection, parseCSV, practiceCSV, splitCollection, type Collection, type DataKind, type Example } from "./collection";
 import { makeSample, shrink } from "./store";
@@ -9,7 +10,7 @@ export function generatedDataset(kind:"shapes"|"patterns"|"table",name:string):C
  const generated=makeSample(kind);return prepareSplit({...makeCollection(name,"images"),categories:generated.categories,examples:generated.images});
 }
 function parseFile(file:File):Promise<ReturnType<typeof parseCSV>> {
- return new Promise((resolve,reject)=>{const worker=new Worker(new URL("./csv-worker.ts",import.meta.url),{type:"module"});
+ return new Promise((resolve,reject)=>{const worker=new CsvWorker();
  worker.onmessage=event=>{worker.terminate();if(event.data.type==="parsed")resolve(event.data);else reject(Error(event.data.reason));};
  worker.onerror=()=>{worker.terminate();reject(Error("csv-file"));};worker.postMessage(file);});
 }

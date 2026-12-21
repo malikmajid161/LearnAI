@@ -15,7 +15,8 @@ import {
 } from "./features/access/preview-access";
 import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
 import { startLearningTimer } from "./features/access/learning-time";
-import { schoolLogout, watchProgress } from "./features/access/school-server";
+import { forgetLogin } from "./features/access/approved-profile";
+import { reconnectStudent, schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import symbol from "./assets/brand/learnai-symbol.webp";
@@ -45,7 +46,7 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
     const reduced = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const timer = window.setTimeout(onComplete, reduced ? 150 : 2600);
+    const timer = window.setTimeout(onComplete, reduced ? 0 : 300);
     return () => {
       window.clearTimeout(timer);
     };
@@ -98,6 +99,7 @@ export function AppEntry() {
   useEffect(() => {
     if (session?.remote && session.role === "student")
       return watchProgress(session, endSession);
+    if (session?.role === "student") return reconnectStudent(session, enter, endSession);
   }, [session, endSession]);
   useEffect(() => {
     if (session?.role === "student") return startLearningTimer(session);
@@ -114,6 +116,7 @@ export function AppEntry() {
   function leave() {
     // A last upload before a shared lab PC is handed on. If offline, the work
     // stays saved under this student and uploads at their next sign-in here.
+    if (session) forgetLogin(session);
     if (session?.remote) void schoolLogout(session);
     endSession();
   }
@@ -123,12 +126,15 @@ export function AppEntry() {
   if (!session) return <AccessEntry onEnter={enter} publicActions={PUBLIC_WEB ? <PublicWebActions onStart={() => enter(publicLearningSession(language))} /> : undefined} />;
   if (session.role === "teacher" && !courseOpen && session.remote)
     return (
+      <>
       <SchoolTeacherHome
         session={session}
         onSessionChange={next => { saveAccessSession(next); setSession(next); }}
         onCourse={() => { window.location.hash = "#/home"; setCourseOpen(true); }}
         onLeave={leave}
       />
+      <GuidancePanel teacher />
+      </>
     );
   if (session.role === "teacher" && !courseOpen)
     return (

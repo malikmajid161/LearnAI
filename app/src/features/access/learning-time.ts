@@ -42,8 +42,10 @@ function deviceId() {
 }
 
 let media = false;
+let pauseForCheckIn: (() => void) | undefined;
 /** The story theatre tells the timer whether it is playing. */
-export function markMedia(playing: boolean) {
+export function markMedia(playing: boolean, onIdle?: () => void) {
+  pauseForCheckIn = playing ? onIdle : undefined;
   media = playing;
 }
 
@@ -98,10 +100,18 @@ export function startLearningTimer(session: AccessSession) {
     if (!lesson) return;
     const key = `${base}${lesson}.${dev}`;
     const slot = pending.get(lesson) ?? readSlot(key);
-    if (document.hidden || !document.hasFocus()) slot.o++;
+    const away = document.hidden || !document.hasFocus();
+    if (Date.now() - lastInput >= IDLE_AFTER_MS) {
+      if (away) slot.o++;
+      else slot.i++;
+      if (media) {
+        const pause = pauseForCheckIn;
+        markMedia(false);
+        pause?.();
+      }
+    } else if (away) slot.o++;
     else if (media) slot.w++;
-    else if (Date.now() - lastInput < IDLE_AFTER_MS) slot.a++;
-    else slot.i++;
+    else slot.a++;
     slot.x += touches;
     touches = 0;
     slot.at = Date.now();

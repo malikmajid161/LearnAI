@@ -11,6 +11,7 @@
     "find-server.cjs",
     "external-links.cjs",
     "school-host.cjs",
+    "training-host.cjs",
     "updater.cjs",
     "portable-updater.cjs",
     "portable-update-core.cjs",
@@ -48,6 +49,11 @@
     {
       "from": "dist",
       "to": "web-app"
+    },
+    {
+      "from": "../services/training",
+      "to": "training-service",
+      "filter": ["desktop_server.py", "requirements.txt", "app/*.py"]
     }
   ]
 }

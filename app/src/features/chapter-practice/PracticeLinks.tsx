@@ -22,7 +22,7 @@ export function LessonPracticeLinks({
       className="lesson-practice-links"
       aria-label={t("Practice choices for this lesson", "اس سبق کی مشقیں")}
     >
-      <strong>{t("Choose an activity", "سرگرمی چنیں")}</strong>
+      <strong>{t("Main activity and optional practice", "بنیادی سرگرمی اور اختیاری مشق")}</strong>
       <div>
         <a
           href={`#/lesson/${lesson}/activity`}
@@ -65,13 +65,13 @@ export function ChapterPracticeLinks({ chapter }: { chapter: number }) {
     <section className="chapter-extra-practice">
       <header>
         <h2>
-          {language === "ur" ? "مزید عملی مشقیں" : "More hands-on practice"}
+          {language === "ur" ? "مزید عملی مشقیں" : "Optional lesson practice"}
         </h2>
         <p>
           {activities.length}{" "}
           {language === "ur"
-            ? "مختصر سرگرمیاں · ہر ایک اپنے سبق کے مطابق"
-            : "short activities · each linked to its lesson"}
+            ? "اختیاری سرگرمیاں۔ بنیادی سبق کے بعد کسی مہارت کی مزید مشق کے لیے ایک سرگرمی چنیں۔"
+            : "short activities to try after the main lesson. Pick one below to practise that skill."}
         </p>
       </header>
       <div>
@@ -86,6 +86,7 @@ export function ChapterPracticeLinks({ chapter }: { chapter: number }) {
                 <bdi>{activity.lesson}</bdi>
               </small>
               <strong>{activity.title[language]}</strong>
+              <span>{activity.goal[language]}</span>
             </span>
             <span>
               {completed.has(activity.id)
@@ -94,7 +95,7 @@ export function ChapterPracticeLinks({ chapter }: { chapter: number }) {
                   : "Complete"
                 : language === "ur"
                   ? "کھولیں"
-                  : "Open"}
+                  : "Start practice"}
             </span>
           </a>
         ))}

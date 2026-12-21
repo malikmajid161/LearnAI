@@ -45,6 +45,14 @@ CREATE TABLE IF NOT EXISTS audit (
   at REAL NOT NULL, teacher_id TEXT NOT NULL,
   action TEXT NOT NULL, target TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS additional_memberships (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  class_id TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+  approval_state TEXT NOT NULL DEFAULT 'pending',
+  UNIQUE(user_id, class_id)
+);
+CREATE INDEX IF NOT EXISTS memberships_by_class ON additional_memberships(class_id);
 CREATE INDEX IF NOT EXISTS users_by_class ON users(class_id);
 CREATE INDEX IF NOT EXISTS classes_by_teacher ON classes(teacher_id);
 """
@@ -83,12 +91,19 @@ def initialise() -> None:
             ("classes", "reg_open", "INTEGER NOT NULL DEFAULT 1"),
             ("users", "must_change", "INTEGER NOT NULL DEFAULT 0"),
             ("users", "student_id", "TEXT"),
+            ("users", "student_key", "TEXT"),
             ("users", "login_name", "TEXT"),
             ("users", "approval_state", "TEXT NOT NULL DEFAULT 'approved'"),
         ):
             have = {r["name"] for r in db.execute(f"PRAGMA table_info({table})")}
             if column not in have:
                 db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")
+
+
+        # Keep legacy collisions separate. A class code disambiguates those accounts.
+        for row in db.execute("SELECT id, student_id FROM users WHERE student_id IS NOT NULL AND student_key IS NULL"):
+            db.execute("UPDATE users SET student_key=? WHERE id=?", (normalise_code(row["student_id"]), row["id"]))
+        db.execute("CREATE INDEX IF NOT EXISTS student_login ON users(student_key)")
 
 
 def new_id() -> str:

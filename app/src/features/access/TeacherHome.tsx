@@ -393,6 +393,18 @@ export function TeacherHome({
         <div className="teacher-workspace-brand">
           <BrandLogo />
         </div>
+        <div className="teacher-workspace-profile">
+          <span className="teacher-workspace-avatar" aria-hidden="true">
+            {initials(session.name)}
+          </span>
+          <div>
+            <strong>{session.name}</strong>
+            <small>{t("Teacher", "استاد")}</small>
+          </div>
+          <button type="button" onClick={onLeave}>
+            {t("Sign out", "سائن آؤٹ")}
+          </button>
+        </div>
         <nav aria-label={t("Teacher workspace", "استاد کی جگہ")}>
           {(Object.keys(labels) as View[]).map((item) => (
             <button
@@ -412,18 +424,6 @@ export function TeacherHome({
             </button>
           ))}
         </nav>
-        <div className="teacher-workspace-profile">
-          <span className="teacher-workspace-avatar" aria-hidden="true">
-            {initials(session.name)}
-          </span>
-          <div>
-            <strong>{session.name}</strong>
-            <small>{t("Teacher", "استاد")}</small>
-          </div>
-          <button type="button" onClick={onLeave}>
-            {t("Switch role", "کردار تبدیل کریں")}
-          </button>
-        </div>
       </aside>
       <div className="teacher-workspace-content">
         <header className="teacher-workspace-top">

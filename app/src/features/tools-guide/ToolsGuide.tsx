@@ -6,6 +6,8 @@ import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import "../guided-learning/model-lab.css";
 import "./tools-guide.css";
+import datasetScreen from "./screens/dataset.jpg";
+import trainingScreen from "./screens/training.jpg";
 import { LearnWithLlms } from "./LearnWithLlms";
 
 export function ToolsGuide() {
@@ -21,12 +23,37 @@ export function ToolsGuide() {
       <CourseHeader />
       <main className="course-main model-lab tools-guide">
         <CourseBack href="#/home" />
-        <h1>{t("AI applications and tools", "اے آئی کے استعمال اور ٹولز")}</h1>
-        <p>{t(
-          "Open a tool family to see how it works inside, where it fails and how to check it. Then choose the right tool for six real problems.",
-          "کسی ٹول کو کھولیں اور دیکھیں کہ وہ اندر سے کیسے کام کرتا ہے، کہاں غلطی کرتا ہے اور اسے کیسے جانچیں۔ پھر چھ اصلی مسائل کے لیے صحیح ٹول چنیں۔",
-        )}</p>
+        <header className="tools-guide-heading">
+          <h1>{t("AI tools and practice", "اے آئی ٹولز اور مشق")}</h1>
+          <p>{t("Follow a workflow, practise with a model, or learn how to check an AI answer.", "کوئی طریقہ آزمائیں، ماڈل کی مشق کریں یا اے آئی کے جواب کو جانچیں۔")}</p>
+        </header>
+        <section className="tools-guide-workflow" aria-labelledby="tools-workflow-title">
+          <h2 id="tools-workflow-title">{t("Build and test a model in LearnAI", "LearnAI میں ماڈل بنائیں اور جانچیں")}</h2>
+          <div className="tools-guide-workflow-grid">
+            <article>
+              <h3>{t("Prepare examples", "مثالیں تیار کریں")}</h3>
+              <img src={datasetScreen} alt={t("LearnAI Dataset Builder with photo cards and a dataset drop area", "LearnAI ڈیٹا سیٹ بلڈر میں تصویری کارڈ اور ڈیٹا باکس")} loading="lazy" />
+              <ol>
+                <li>{t("Open Import files or use drag & drop.", "فائلیں لائیں یا ڈریگ اینڈ ڈراپ کھولیں۔")}</li>
+                <li>{t("Enter a category such as Leaves. Click or drag a matching photo into the dataset.", "پتے جیسا زمرہ درج کریں۔ اس سے ملتی تصویر منتخب کریں یا ڈیٹا سیٹ میں گھسیٹیں۔")}</li>
+                <li>{t("Repeat for a second category. Use at least five different examples per category.", "دوسرے زمرے کے لیے یہی کریں۔ ہر زمرے کی کم از کم پانچ مختلف مثالیں لیں۔")}</li>
+              </ol>
+              <a href="#/dataset-builder">{t("Open Dataset Builder", "ڈیٹا سیٹ بلڈر کھولیں")}</a>
+            </article>
+            <article>
+              <h3>{t("Train and check the result", "ٹرین کریں اور نتیجہ دیکھیں")}</h3>
+              <img src={trainingScreen} alt={t("LearnAI Training Lab dataset and algorithm controls", "LearnAI ٹریننگ لیب میں ڈیٹا سیٹ اور الگورتھم کے اختیارات")} loading="lazy" />
+              <ol>
+                <li>{t("Choose Train this dataset, then select Predict a category in Training Lab.", "یہ ڈیٹا سیٹ ٹرین کریں دبائیں، پھر ٹریننگ لیب میں زمرہ بتائیں چنیں۔")}</li>
+                <li>{t("Select a model and train. Look at test accuracy and which categories it confused.", "ماڈل چن کر ٹرین کریں۔ ٹیسٹ کی درستگی اور غلط زمروں کو دیکھیں۔")}</li>
+                <li>{t("Try a fresh photo. If it fails, improve the examples and run the test again.", "نئی تصویر آزمائیں۔ غلطی آئے تو مثالیں بہتر کریں اور دوبارہ جانچیں۔")}</li>
+              </ol>
+              <a href="#/image-training">{t("Open Training Lab", "ٹریننگ لیب کھولیں")}</a>
+            </article>
+          </div>
+        </section>
         <LearnWithLlms lang={lang} />
+        <h2>{t("Compare AI tool types", "اے آئی ٹولز کی اقسام دیکھیں")}</h2>
         <div className="tools-guide-list">
           {toolFamilies.map((family) => (
             <details key={family.id}>

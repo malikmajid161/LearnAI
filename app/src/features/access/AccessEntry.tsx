@@ -1,3 +1,4 @@
+import { StudentClasses } from "./StudentClasses";
 import { StudentPasswordHelp } from "./StudentPasswordHelp";
 import { PUBLIC_WEB } from "./public-web";
 import { SchoolHostPanel } from "./SchoolHostPanel";
@@ -58,6 +59,24 @@ export function AccessEntry({
   const [hostOpen, setHostOpen] = useState(false);
   const [offline, setOffline] = useState(false);
   const canHost = Boolean(window.learnaiDesktop?.schoolHost);
+  const [starting, setStarting] = useState(false);
+  async function openTeacher() {
+    const api = window.learnaiDesktop?.schoolHost;
+    if (!api) return;
+    setStarting(true);
+    try {
+      const state = await api.status();
+      if (!state.configured || state.teacherAccountNeeded) return setHostOpen(true);
+      const ready = state.running ? state : await api.start();
+      if (!ready.running) return setHostOpen(true);
+      saveServer("http://127.0.0.1:8100");
+      setServer(readServer());
+    } catch {
+      setHostOpen(true);
+    } finally {
+      setStarting(false);
+    }
+  }
   // A teacher's class code belongs to their server. Local accounts require an explicit offline choice.
   const findingSchool = role === "student" && !offline;
   // Opened from the school server's own web address: connect to it without asking.
@@ -219,7 +238,7 @@ export function AccessEntry({
       </header>
       <main className="studio-sign-in-layout">
         <section className="access-card">
-          {hostOpen ? <SchoolHostPanel onBack={() => setHostOpen(false)} onReady={session => {
+          {starting ? <p role="status">{ur ? "براہ کرم انتظار کریں…" : "Opening teacher sign-in…"}</p> : hostOpen ? <SchoolHostPanel onBack={() => { setHostOpen(false); setRole("student"); }} onReady={session => {
             setHostOpen(false); setServer(readServer()); if (session) onEnter(session);
           }}/> : server ? (
             <SchoolSignIn
@@ -263,6 +282,7 @@ export function AccessEntry({
                     aria-pressed={role === value}
                     onClick={() => {
                       setRole(value);
+                      if (value === "teacher" && canHost) void openTeacher();
                       setError("");
                       setErrorField(null);
                     }}
@@ -580,8 +600,9 @@ export function AccessMenu({
               {ur ? "استاد کا صفحہ" : "Teacher workspace"}
             </button>
           )}
+          {session.role === "student" && session.remote && <StudentClasses session={session} />}
           <button onClick={onLeave}>
-            {session.remote
+            {session.remote || session.role === "student"
               ? ur
                 ? "سائن آؤٹ"
                 : "Sign out"
