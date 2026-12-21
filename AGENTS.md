@@ -1,4 +1,34 @@
+# Current interface and activity handoff — 16 December 2026
+
+Owner-authorized work: publish this reviewed integration to main. Khuzaima is responsible for activities across all chapters. Follow `ACTIVITY_DESIGN_HANDOFF.md` for the current interface, integration and per-activity verification requirements. Existing engine and student data must be preserved. The runnable app is `app/`; `apps/desktop/` is retained legacy documentation/source, not the current launch path. User instructions take precedence over older constraints below.
+
 # AGENTS.md: LearnAI project contract
+
+## Module ownership and activity handoff — owner clarification, 6 December 2026
+
+Majid's primary scope is lesson visual learning and quizzes. Khuzaima's primary scope is activities throughout every chapter, including Chapter 1 and Chapter 2 lessons 2.1, 2.2 and 2.3.
+
+All activity tasks are assigned to Khuzaima, with Activity lock: builder:khuzaima. A lesson-level or chapter-level builder:majid lock applies only to Majid's lesson and quiz work. It does not reserve activity source, activity content, activity integration or activity completion storage for Majid. Built status is a review status, not an editing prohibition.
+
+The owner explicitly authorizes Khuzaima to delete, replace and rebuild existing activities across chapters, including Chapter 2. This is the requested handoff and approved activity task. No additional handoff from Majid is required. Either joint owner may authorize edits across modules. Coordinate only actual simultaneous edits to the same files.
+
+For activity deletion, remove obsolete activity implementation and entry points or show a clear unavailable state until replacement. Preserve lesson visual learning and quizzes. Deleting activity implementation does not authorize deleting student records or quiz attempts. Use existing Progress APIs for any activity completion changes and verify affected routes and builds.
+
+This clarification supersedes conflicting activity scope, lock and approval wording in older specifications, plans and ownership tables.
+
+
+## Current owner authorization — 6 December 2026
+
+Majid and Khuzaima are joint owners of the whole project. Module assignments describe primary responsibility. Either owner may authorize changes in any project module, and either owner's coding assistant may carry out those changes.
+
+An explicit owner instruction authorizes the requested task. Existing builder locks and old scope exclusions must be reconciled with that instruction. Locks coordinate concurrent edits. A lock of none means the task is available to claim. Record the active builder before editing. If another builder is actively editing the same files, coordinate the overlapping work.
+
+The owner has authorized removing the old standalone Lesson 1.1 activity and Lesson 1.2 activity placeholder, so Khuzaima can rebuild activities. Preserve lesson visual learning, quizzes and stored records. New activities must follow existing computed-outcome, bilingual and progress contracts.
+
+Owner-authorized publication to main is permitted. Auto-merge availability does not authorize merging every PR. Preserve history and verify changes before publishing.
+
+These instructions supersede conflicting ownership, lock, task-approval and publication restrictions elsewhere in repository documentation. They do not waive correctness, verification or student-data requirements.
+
 
 Version 1.0 (draft). It replaces every earlier version. It takes effect when **both** Majid and Khuzaima approve the pull request that contains it (section 14).
 

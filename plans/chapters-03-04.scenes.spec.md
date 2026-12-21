@@ -1,0 +1,19 @@
+# Chapters 3–4 live lesson delivery
+
+Status: owner-authorized build-first continuation, 26 November 2026.
+Owner: Majid. Lock: builder:majid. Branch/PR: build/cleanup-01 / #18.
+Paths: desktop guided-learning scene/quiz adapters; packages/stage renderer as necessary; six lesson scene/text/assets/quiz folders and chapter quiz banks. No Khuzaima provider features. No contracts edits.
+
+Use the six scenarios already published in plans/content-plan.md: sports-store ball measurements for supervised learning and held-out tests; library-book measurements for clustering; fruit inspection for accuracy/error types; garden watering for complexity. Do not use spam. Each lesson has eight narrated sections: everyday problem, measurements, simple method, one technical step, inspect the result, change one setting, explain limitations and activity handoff. Complete bilingual narration scripts live in lesson content before renderer changes. Every term has a simple first explanation.
+
+Live scene calculations: deterministic perceptron updates, seeded disjoint split with 1-nearest-neighbour classification, bounded k-means, confusion counts from real reference/prediction pairs, and k-nearest-neighbour regression with separate training/validation/test records. The technical scene and scene What-if controls call the same pure calculation functions. Never script a prediction, loss or accuracy. Show actual current inputs with computed metrics. Keep illustrative feature measurement and trained camera-model limits explicit.
+
+Presentation: consistent purple/teal neutral palette, fixed readable text contrast, 8-based spacing, responsive layout and no overlaying controls. Charts remain LTR. Teacher and Robo guide attention using clock-driven SVG actions; scene animation pauses/seeks with narration. Explain the plot axes before a point appears. A sentence-caption band and expanded explanation remain distinct. English audio may be generated from exact original scripts with the existing offline authoring tools; Urdu uses the approved source only when generated and reviewed. Missing audio uses an explicit captions path and defect record, not silent substitution or falsely claimed natural narration.
+
+Quiz is practical: scenario sorting/ordering/interpretation and questions with keyboard equivalents. Chapter assessments use the existing internal tested attempt policy without inventing shared contracts or persistence. English chapter assessment wording and 70% pass events; Quiz never writes unlock state. A Progress provider is required for durable ordering/permissions. Preserve existing preview access until that integration exists and disclose it; do not create a replacement Progress feature.
+
+Each lesson also receives canonical scene.json, strings.json and quiz.json compatible with existing schemas. Rich scene presentation settings and practical task data are separate internal content JSON, not a changed contract. Exact activity widget names/outcome IDs remain pending shared approval; expose a clear handoff placeholder without computed fake outcomes.
+
+Read-level research before this chapter drafting: repeated official Grade IX/X textbook search on 26 November; use the already inspected NBF Grade 9 introductory and STBB Grade 10 step/algorithm samples only to calibrate vocabulary. Use visible familiar examples and short procedural explanations; copy no text or illustrations.
+
+After constructing all four chapters, run all module suites/lint/typecheck/build/contracts/acceptance, compare calculation outputs with references, then verify every lesson's English/Urdu controls, captions, audio, practical quiz, navigation and error output. Native run and target hardware remain separate evidence. Mark lesson build states honestly; no finalization with missing provider integration.

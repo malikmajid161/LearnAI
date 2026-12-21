@@ -1,0 +1,22 @@
+{
+  "appId": "org.learnai.desktop.electron",
+  "directories": {
+    "app": "electron",
+    "output": "dist-electron"
+  },
+  "files": [
+    "main.cjs",
+    {
+      "from": "../dist",
+      "to": "dist"
+    }
+  ],
+  "win": {
+    "icon": "src-tauri/icons/icon.ico",
+    "target": ["nsis"],
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "artifactName": "LearnAI-Electron-Setup-${version}-${arch}.${ext}"
+  }
+}

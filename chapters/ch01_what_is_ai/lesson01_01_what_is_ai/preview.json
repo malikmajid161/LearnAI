@@ -1,0 +1,222 @@
+{
+  "preview": {
+    "en": "Design preview",
+    "ur": "ڈیزائن کا پیش منظر"
+  },
+  "home": {
+    "en": "Back to app",
+    "ur": "ایپ پر واپس جائیں"
+  },
+  "chapter": {
+    "en": "CHAPTER 01 · LESSON 1.1",
+    "ur": "باب ۱ · سبق ۱.۱"
+  },
+  "title": {
+    "en": "How does AI learn?",
+    "ur": "اے آئی کیسے سیکھتی ہے؟"
+  },
+  "subtitle": {
+    "en": "One discovery. A few examples. A new way to recognise things.",
+    "ur": "ایک نئی چیز، چند مثالیں، اور پہچاننے کا ایک نیا طریقہ۔"
+  },
+  "watch": {
+    "en": "Watch the story",
+    "ur": "کہانی دیکھیں"
+  },
+  "try": {
+    "en": "Try a change",
+    "ur": "تبدیلی کر کے دیکھیں"
+  },
+  "quiz": {
+    "en": "Put it together",
+    "ur": "ترتیب مکمل کریں"
+  },
+  "pause": {
+    "en": "Pause",
+    "ur": "روکیں"
+  },
+  "play": {
+    "en": "Play story",
+    "ur": "کہانی چلائیں"
+  },
+  "previous": {
+    "en": "Previous",
+    "ur": "پچھلا"
+  },
+  "next": {
+    "en": "Next step",
+    "ur": "اگلا حصہ"
+  },
+  "teacher": {
+    "en": "Teacher",
+    "ur": "استاد"
+  },
+  "student": {
+    "en": "Ali",
+    "ur": "علی"
+  },
+  "robot": {
+    "en": "Robo",
+    "ur": "روبو"
+  },
+  "usb": {
+    "en": "USB drive",
+    "ur": "یو ایس بی"
+  },
+  "mouse": {
+    "en": "Mouse",
+    "ur": "ماؤس"
+  },
+  "unknown": {
+    "en": "I need more examples",
+    "ur": "مجھے مزید مثالیں چاہییں"
+  },
+  "key": {
+    "en": "THE IDEA TO KEEP",
+    "ur": "یاد رکھنے کی بات"
+  },
+  "idea": {
+    "en": "Good examples help AI recognise something new.",
+    "ur": "اچھی مثالیں اے آئی کو نئی چیز پہچاننے میں مدد دیتی ہیں۔"
+  },
+  "question": {
+    "en": "What will happen if an example has the wrong name?",
+    "ur": "اگر کسی مثال کا نام غلط ہو تو کیا ہوگا؟"
+  },
+  "evidence": {
+    "en": "Examples given to Robo",
+    "ur": "روبو کو دی گئی مثالیں"
+  },
+  "add": {
+    "en": "Add a compact USB example",
+    "ur": "چھوٹی یو ایس بی کی مثال شامل کریں"
+  },
+  "wrong": {
+    "en": "Give that example the wrong name",
+    "ur": "اس مثال کو غلط نام دیں"
+  },
+  "reset": {
+    "en": "Start again",
+    "ur": "دوبارہ شروع کریں"
+  },
+  "result": {
+    "en": "Robo’s answer",
+    "ur": "روبو کا جواب"
+  },
+  "limits": {
+    "en": "In this small model, Robo compares two supplied shape measurements. It does not understand objects like a person.",
+    "ur": "اس چھوٹے ماڈل میں روبو شکل کی دو دی گئی پیمائشوں کا موازنہ کرتا ہے۔ یہ انسان کی طرح چیزوں کو نہیں سمجھتا۔"
+  },
+  "quizTitle": {
+    "en": "Help Robo follow the right steps",
+    "ur": "روبو کے کام کی درست ترتیب بنائیں"
+  },
+  "quizHelp": {
+    "en": "Drag the cards into order, or use the arrow buttons. Then check your work.",
+    "ur": "کارڈ کھینچ کر ترتیب دیں یا تیر والے بٹن استعمال کریں۔ پھر اپنا کام جانچیں۔"
+  },
+  "check": {
+    "en": "Check my work",
+    "ur": "میرا کام جانچیں"
+  },
+  "correct": {
+    "en": "That works: examples first, a new object next, then check the answer.",
+    "ur": "درست: پہلے مثالیں، پھر نئی چیز، اور آخر میں جواب کی جانچ۔"
+  },
+  "again": {
+    "en": "Start with the named examples. Robo needs these before it can compare a new object.",
+    "ur": "نام والی مثالوں سے شروع کریں۔ نئی چیز کے موازنے سے پہلے روبو کو یہ مثالیں چاہییں۔"
+  },
+  "task1": {
+    "en": "Show examples with correct names",
+    "ur": "درست نام والی مثالیں دکھائیں"
+  },
+  "task2": {
+    "en": "Show a new object",
+    "ur": "نئی چیز دکھائیں"
+  },
+  "task3": {
+    "en": "Let Robo compare it with examples",
+    "ur": "روبو کو مثالوں سے موازنہ کرنے دیں"
+  },
+  "task4": {
+    "en": "Check Robo’s answer",
+    "ur": "روبو کا جواب جانچیں"
+  },
+  "up": {
+    "en": "Move up",
+    "ur": "اوپر کریں"
+  },
+  "down": {
+    "en": "Move down",
+    "ur": "نیچے کریں"
+  },
+  "note": {
+    "en": "Temporary layout preview · full narration and lesson integration follow after review.",
+    "ur": "عارضی ڈیزائن کا پیش منظر · جائزے کے بعد مکمل آواز اور سبق جوڑا جائے گا۔"
+  },
+  "step0": {
+    "en": "A new discovery",
+    "ur": "نئی چیز"
+  },
+  "caption0": {
+    "en": "Ali finds a USB drive. He has not seen one before.",
+    "ur": "علی کو ایک یو ایس بی ملتی ہے۔ اس نے پہلے یہ چیز نہیں دیکھی۔"
+  },
+  "step1": {
+    "en": "Give it a name",
+    "ur": "اس کا نام"
+  },
+  "caption1": {
+    "en": "The teacher shows it and says: this is a USB drive.",
+    "ur": "استاد چیز دکھا کر بتاتے ہیں: یہ یو ایس بی ہے۔"
+  },
+  "step2": {
+    "en": "Different designs",
+    "ur": "مختلف شکلیں"
+  },
+  "caption2": {
+    "en": "A metal USB and a plastic USB look different. Both store files.",
+    "ur": "دھات اور پلاسٹک کی یو ایس بی الگ دکھتی ہیں۔ دونوں میں فائلیں محفوظ ہوتی ہیں۔"
+  },
+  "step3": {
+    "en": "Ali tries",
+    "ur": "علی کی باری"
+  },
+  "caption3": {
+    "en": "Ali looks at the examples, then chooses another USB.",
+    "ur": "علی مثالیں دیکھ کر ایک اور یو ایس بی پہچانتا ہے۔"
+  },
+  "step4": {
+    "en": "Meet Robo",
+    "ur": "روبو سے ملیں"
+  },
+  "caption4": {
+    "en": "We give Robo examples with correct names.",
+    "ur": "ہم روبو کو درست نام والی مثالیں دیتے ہیں۔"
+  },
+  "step5": {
+    "en": "A new object",
+    "ur": "ایک نئی چیز"
+  },
+  "caption5": {
+    "en": "Robo compares a new object with the examples it has.",
+    "ur": "روبو نئی چیز کا دی گئی مثالوں سے موازنہ کرتا ہے۔"
+  },
+  "step6": {
+    "en": "Fix the mistake",
+    "ur": "غلطی درست کریں"
+  },
+  "caption6": {
+    "en": "A wrong name can change the answer. Correct the name and test again.",
+    "ur": "غلط نام جواب بدل سکتا ہے۔ نام درست کریں اور دوبارہ جانچیں۔"
+  },
+  "step7": {
+    "en": "The big idea",
+    "ur": "اصل بات"
+  },
+  "caption7": {
+    "en": "AI can learn patterns from examples. Its answers still need checking.",
+    "ur": "اے آئی مثالوں سے طریقے سیکھ سکتی ہے۔ اس کے جواب جانچنا پھر بھی ضروری ہے۔"
+  }
+}

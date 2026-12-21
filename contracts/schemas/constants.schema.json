@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/constants.schema.json",
+  "title": "LearnAI Constants",
+  "description": "Version 1 contract for constants.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "PASS_THRESHOLD": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/score"
+    },
+    "CHAPTER_COUNT": {
+      "const": 10
+    }
+  },
+  "required": [
+    "schema_version",
+    "PASS_THRESHOLD",
+    "CHAPTER_COUNT"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "5ca49ffeeca574d42c71a27eda374c1c6b350f6affb0df8dbb913ca68ef2cf24",
+  "text": "A digital image is stored as tiny coloured squares called pixels. More pixels can show more detail, but a larger file is not automatically more useful. We still need a clear picture of the right thing.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 13.176
+}
