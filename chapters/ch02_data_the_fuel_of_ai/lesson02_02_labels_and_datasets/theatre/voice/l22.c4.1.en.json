@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "8c5c19c4f127b48ce27d6c7540905d75bd67a193193d97804f83fd7f0b635800",
+  "text": "Here is a new drawing. We know its width and height, but we hide its answer. How does our tiny model make a guess?",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 7.032
+}

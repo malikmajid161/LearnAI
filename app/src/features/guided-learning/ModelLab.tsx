@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { DataGuide } from "../dataset-builder/DataGuide";
+import { ProjectTour } from "./ProjectTour";
+import "../dataset-builder/dataset-builder.css";
 import { CourseBack } from "../../CourseBack";
 import { CourseHeader } from "../../CourseInterface";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
@@ -47,6 +50,8 @@ export function ModelLab() {
       <main className="course-main model-lab">
         <CourseBack href="#/home" />
         <h1>{t("Tutorial", "ٹیوٹوریل")}</h1>
+        <ProjectTour />
+        <DataGuide expanded />
         <h2>{t("Compare two classifiers", "دو درجہ بندی ماڈلز کا موازنہ")}</h2>
         <p>
           {t(

@@ -1,3 +1,5 @@
+import { isTeacherPreview } from "../access/teacher-preview";
+import { LessonLanguages, useLessonLanguages } from "../narrated-learning/LessonLanguages";
 // Plays a lesson as short automatic stories inside the same learning frame as the other lessons. Owner: Majid.
 import { markMedia } from "../access/learning-time";
 import { NextStepDialog } from "../narrated-learning/NextStepDialog";
@@ -52,12 +54,15 @@ export function StoryTheatre({
   onComplete: () => boolean | void;
 }) {
   const { language } = useInterfaceLanguage();
+  const mediaLanguages = useLessonLanguages();
+  const { audioLanguage, captionLanguage } = mediaLanguages;
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const host = useRef<HTMLDivElement>(null);
   const theatre = useRef<Theatre | null>(null);
   const run = useRef(0);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [checkingIn, setCheckingIn] = useState(false);
   const [started, setStarted] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [muted, setMuted] = useState(false);
@@ -70,7 +75,12 @@ export function StoryTheatre({
   const [audioMissing, setAudioMissing] = useState(false);
 
   useEffect(() => {
-    markMedia(playing);
+    if (playing) setCheckingIn(false);
+    markMedia(playing, () => {
+      theatre.current?.setPaused(true);
+      setPlaying(false);
+      setCheckingIn(true);
+    });
     return () => markMedia(false);
   }, [playing]);
 
@@ -147,6 +157,7 @@ export function StoryTheatre({
     const stage = theatre.current;
     if (!stage) return;
     stage.setLang(language);
+    stage.audioLanguage = audioLanguage;
     stage.setPaused(false);
     setStarted(true);
     setPlaying(true);
@@ -159,19 +170,20 @@ export function StoryTheatre({
     const stage = theatre.current;
     if (!stage) return;
     stage.setLang(language);
+    stage.audioLanguage = audioLanguage;
     if (started) {
       stage.setPaused(true);
       setPlaying(false);
       void play(index);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [language]);
+  }, [language, audioLanguage]);
   useEffect(() => theatre.current?.setSpeed(speed), [speed]);
   useEffect(() => theatre.current?.setMuted(muted), [muted]);
   useEffect(() => {
     if (!caption) return;
-    setAudioMissing(!audioUrls[`${caption.id}.${language}`]);
-  }, [caption, language, audioUrls]);
+    setAudioMissing(!audioUrls[`${caption.id}.${audioLanguage}`]);
+  }, [caption, audioLanguage, audioUrls]);
 
   const toggle = () => {
     const stage = theatre.current;
@@ -188,6 +200,7 @@ export function StoryTheatre({
     if (!started) {
       setStarted(true);
       stage.setLang(language);
+      stage.audioLanguage = audioLanguage;
       stage.setPaused(false);
       setPlaying(true);
       void play(0);
@@ -206,7 +219,7 @@ export function StoryTheatre({
     void play(i);
   };
 
-  const who = caption ? (names[caption.who]?.[language] ?? caption.who) : "";
+  const who = caption ? (names[caption.who]?.[captionLanguage] ?? caption.who) : "";
   const steps3 = [
     t("Examples", "مثالیں"),
     t("Pattern", "نمونہ"),
@@ -236,6 +249,13 @@ export function StoryTheatre({
         ))}
       </nav>
       <div className="story-screen theatre-screen" data-playing={playing}>
+        {checkingIn && !playing && !ended && (
+          <div className="story-check-in" role="status">
+            <button type="button" onClick={toggle}>
+              {t("Still watching? Continue story", "ابھی دیکھ رہے ہیں؟ کہانی جاری رکھیں")}
+            </button>
+          </div>
+        )}
         <div ref={host} className="theatre-host" />
         {hud && (
           <div className="theatre-hud" data-tone={hud.tone} aria-live="polite">
@@ -268,12 +288,13 @@ export function StoryTheatre({
       <div
         className="theatre-caption"
         aria-live="polite"
-        dir={language === "ur" ? "rtl" : "ltr"}
+        lang={captionLanguage}
+        dir={captionLanguage === "ur" ? "rtl" : "ltr"}
       >
         {caption ? (
           <>
             <b>{who}</b>
-            <p>{caption[language]}</p>
+            <p>{caption[captionLanguage]}</p>
           </>
         ) : (
           <p className="theatre-idle">
@@ -310,6 +331,7 @@ export function StoryTheatre({
           ))}
         </div>
         <div className="story-transport">
+          <LessonLanguages {...mediaLanguages} />
           <button
             type="button"
             disabled={index === 0}
@@ -356,7 +378,7 @@ export function StoryTheatre({
         </div>
       </div>
       <NextStepDialog show={ended && saved === true} />
-      {ended && (
+      {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">
           {saved === false
             ? t("Progress could not be saved.", "پیش رفت محفوظ نہیں ہوئی۔")
@@ -371,7 +393,7 @@ export function StoryTheatre({
           )}
         </p>
       )}
-      <details className="story-transcript">
+      <details className="story-transcript" lang={captionLanguage} dir={captionLanguage === "ur" ? "rtl" : "ltr"}>
         <summary>
           {t("Read the story transcript", "کہانی کا مکمل متن پڑھیں")}
         </summary>
@@ -383,7 +405,7 @@ export function StoryTheatre({
               .map((line) => (
                 <p key={line.id}>
                   <strong>{names[line.who]?.[language]}:</strong>{" "}
-                  {line[language]}
+                  {line[captionLanguage]}
                 </p>
               ))}
           </div>

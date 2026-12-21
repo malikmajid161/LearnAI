@@ -101,3 +101,16 @@
   #root .workspace-content .chapter-sequence .chapter-intro { grid-template-columns: minmax(0, 1fr); }
   #root .workspace-content .chapter-sequence .chapter-intro .sequence-banner { justify-self: start; max-width: 240px; }
 }
+
+.teacher-preview-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 18px 24px; margin: 20px clamp(16px,3vw,40px); background: var(--learn-tint,#edf5fb); color: var(--learn-ink,#17334b); border: 1px solid var(--learn-rule,#cbd9e7); border-radius: 16px; }
+.teacher-preview-banner p { margin: 6px 0 0; line-height: 1.6; }
+.teacher-preview-banner button { min-block-size: 44px; padding: 10px 16px; border: 1px solid #526f8d; border-radius: 12px; background: #fff; color: #17334b; font: inherit; cursor: pointer; }
+.teacher-preview-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 20px; }
+.teacher-preview-chapters article { padding: 22px; background: var(--learn-surface,#fff); border: 1px solid var(--learn-rule,#cbd9e7); border-radius: 18px; }
+.teacher-preview-chapters h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.teacher-preview-lessons { display: grid; gap: 10px; }
+.teacher-preview-lessons a { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; min-block-size: 64px; color: inherit; text-decoration: none; line-height: 1.5; }
+.teacher-preview-lessons bdi { display: grid; place-items: center; min-block-size: 52px; border-radius: 12px; background: var(--learn-tint,#edf5fb); color: var(--learn-ink,#17334b); font-weight: 750; }
+.teacher-preview-overview { display: inline-block; margin-block-start: 18px; color: inherit; }
+html[data-theme="dark"] #root .workspace-sidebar nav a:hover { background: #294762; color: #fff; }
+html[data-theme="dark"] #root .teacher-preview-banner button { background: #22384f; color: #edf4fc; }

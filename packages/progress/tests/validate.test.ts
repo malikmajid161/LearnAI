@@ -3,6 +3,9 @@ import {
   checkClassName,
   checkLoginCode,
   checkPin,
+  checkPassword,
+  checkStudentId,
+  checkClassCode,
   checkServerAddress,
   checkStudentNames,
 } from "../src/validate";
@@ -51,5 +54,23 @@ describe("classroom forms", () => {
     expect(checkStudentNames("Ali\n12345", [])).toEqual({ ok: false, error: "invalid", name: "12345" });
     expect(checkStudentNames("Ali\nali\nSara", ["Sara"])).toEqual({ ok: true, names: ["Ali", "ali", "Sara"], duplicates: ["ali", "Sara"] });
     expect(checkStudentNames(Array(201).fill("Ali").join("\n"), [])).toEqual({ ok: false, error: "too-many" });
+  });
+});
+
+describe("password, student id and class code", () => {
+  test("needs six characters for a password", () => {
+    expect(checkPassword("")).toEqual({ ok: false, error: "empty" });
+    expect(checkPassword("12345")).toEqual({ ok: false, error: "short" });
+    expect(checkPassword("abc123")).toEqual({ ok: true, value: "abc123" });
+    expect(checkPassword("x".repeat(65))).toEqual({ ok: false, error: "long" });
+  });
+  test("accepts simple student ids only", () => {
+    expect(checkStudentId(" Ali-9 ")).toEqual({ ok: true, value: "Ali-9" });
+    expect(checkStudentId("a")).toEqual({ ok: false, error: "format" });
+    expect(checkStudentId("a<b>")).toEqual({ ok: false, error: "format" });
+  });
+  test("normalises a class code", () => {
+    expect(checkClassCode("k7m2q9xb")).toEqual({ ok: true, value: "K7M2-Q9XB" });
+    expect(checkClassCode("K7M2")).toEqual({ ok: false, error: "format" });
   });
 });

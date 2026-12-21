@@ -48,7 +48,6 @@ export function GuidedPractice({
     [],
   );
   const activeLanguage = chapter ? "en" : language;
-  language = activeLanguage;
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
   const points = (task: Task) =>
@@ -189,8 +188,8 @@ export function GuidedPractice({
   return (
     <section
       className="gl-practice"
-      dir={chapter ? "ltr" : undefined}
-      lang={activeLanguage}
+      dir={language === "ur" ? "rtl" : "ltr"}
+      lang={language}
     >
       <QuizFocusNotice warnings={quizFocus.warnings} submitted={submitted}/>
       <header className="gl-card">
@@ -214,10 +213,12 @@ export function GuidedPractice({
         <GuidedTask
           key={task.id}
           task={task}
+          questionHelp={Boolean(chapter)}
           index={index}
           responses={responses}
           submitted={submitted}
-          language={language}
+          language={activeLanguage}
+          interfaceLanguage={language}
           onChange={respond}
           earned={points(task)}
           reveal={!(submitted && chapter && chapterRetake(chapter).blocked)}

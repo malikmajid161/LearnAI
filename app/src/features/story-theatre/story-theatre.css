@@ -151,3 +151,24 @@
   height: auto;
   width: 100%;
 }
+
+.story-theatre .story-check-in {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: #10203099;
+}
+#root .story-theatre .story-check-in button {
+  max-width: 90%;
+  padding: 12px 18px;
+  min-height: 44px;
+  background: white;
+  color: #16445a;
+  border: 1px solid #bad5df;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}

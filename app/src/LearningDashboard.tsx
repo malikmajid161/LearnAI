@@ -1,3 +1,6 @@
+import { ChapterTopicIcon } from "./ChapterTopicIcon";
+import "./chapter-card-colors.css";
+import { isTeacherPreview } from "./features/access/teacher-preview";
 import { useEffect, useRef, useState } from "react";
 import { ConceptArt } from "./ConceptArt";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
@@ -57,6 +60,10 @@ export function LearningDashboard() {
     }
   }
 
+  if (isTeacherPreview(session)) return <div className="app-shell learning-dashboard" dir={lang === "ur" ? "rtl" : "ltr"}><main>
+    <header className="dashboard-heading"><p>{t("Course library", "کورس کی لائبریری")}</p><h1>{t("Explore the lessons", "اسباق دیکھیں")}</h1><p>{t("Preview the available content. View your students in the teacher dashboard.", "دستیاب مواد کی جھلک دیکھیں۔ اپنے طلبہ کو استاد کے ڈیش بورڈ میں دیکھیں۔")}</p></header>
+    <section id="dashboard-course" className="teacher-preview-chapters">{chapterLessons.map((ids,index)=><article key={index}><h2><bdi>{String(index+1).padStart(2,"0")}</bdi> · {chapterTitles[index][lang]}</h2><div className="teacher-preview-lessons">{ids.map(id=><a key={id} href={`#/lesson/${id}`}><bdi>{id}</bdi><span>{titles.get(id)?.[lang]}</span></a>)}</div><a className="teacher-preview-overview" href={`#/chapter/${index+1}`}>{t("Chapter overview", "باب کی تفصیل")} →</a></article>)}</section>
+  </main></div>;
   return (
     <div className="app-shell learning-dashboard" dir={lang === "ur" ? "rtl" : "ltr"}>
       <main>
@@ -129,7 +136,7 @@ export function LearningDashboard() {
               const chapter = index + 1;
               const isOpen = expanded.has(chapter);
               return (
-                <article className="dashboard-chapter-card" data-state={count === ids.length ? "complete" : index + 1 === nextChapter && next ? "current" : "upcoming"} key={index}>
+                <article className="dashboard-chapter-card" data-chapter={chapter} data-state={count === ids.length ? "complete" : index + 1 === nextChapter && next ? "current" : "upcoming"} key={index}>
                   <div className="dashboard-chapter-row">
                   <a className="dashboard-chapter" href={`#/chapter/${chapter}`}>
                     <ConceptArt kind={concepts[index]} />
@@ -174,9 +181,9 @@ export function LearningDashboard() {
           </div>
           <div className="dashboard-chapters dashboard-future-chapters">
             {chapterTitles.slice(4).map((title, index) => (
-              <article className="dashboard-chapter-card" data-state="locked" key={title.en}>
+              <article className="dashboard-chapter-card" data-chapter={index + 5} data-state="locked" key={title.en}>
                 <div className="dashboard-locked">
-                  <span className="dashboard-lock-icon" aria-hidden="true">◇</span>
+                  <ChapterTopicIcon chapter={index + 5} />
                   <div>
                     <small>{strings.chapter[lang]} {String(index + 5).padStart(2, "0")}</small>
                     <h3>{title[lang]}</h3>

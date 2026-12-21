@@ -488,19 +488,19 @@
 /* One conversation scrollbar; header and composer never shrink or scroll away. */
 .guidance-widget .guidance-panel {
   position: fixed;
-  top: 16px;
-  bottom: 16px;
+  top: auto;
+  bottom: 20px;
   right: calc(var(--guide-rail, 80px) + 8px);
   width: min(480px, calc(100vw - var(--guide-rail, 80px) - 24px));
   height: auto;
-  max-height: none;
-  padding: 24px;
+  max-height: calc(100dvh - 40px);
+  padding: 20px;
   display: flex;
   flex-direction: column;
 }
 .guidance-panel .guidance-conversation {
   position: relative;
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
@@ -508,6 +508,7 @@
   scrollbar-gutter: stable;
   padding: 8px 8px 16px 0;
   overflow-anchor: none;
+  max-height: min(390px, 48dvh);
 }
 .guidance-turn {
   flex: none;
@@ -560,10 +561,11 @@
   .guidance-widget .guidance-panel {
     left: 8px;
     right: 8px;
-    top: 72px;
+    top: auto;
     bottom: 8px;
     width: auto;
     padding: 16px;
+    max-height: calc(100dvh - 24px);
   }
   .guidance-panel .guidance-intro {
     margin: 8px 0;
@@ -571,7 +573,7 @@
 }
 @media (max-height: 600px) {
   .guidance-widget .guidance-panel {
-    top: 8px;
+    top: auto;
     bottom: 8px;
     padding: 16px;
   }
@@ -635,6 +637,13 @@
 .guidance-panel > header h2 {
   color: #254e66;
 }
+.guidance-panel > header {
+  background: linear-gradient(110deg, #e4f5f1, #eef0fc);
+  border: 1px solid #d5e6ed;
+  border-radius: 13px;
+  padding: 12px;
+}
+.guidance-panel .guidance-kicker { color: #47788a; }
 .guidance-panel .guidance-response {
   background: #eaf4fb;
   border-color: #c9e2ed;

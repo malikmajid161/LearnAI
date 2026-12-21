@@ -1,3 +1,4 @@
+import { PUBLIC_WEB, isPublicLearner } from "./public-web";
 // Preview access implementation. Owner: Majid.
 export type AccessRole = "student" | "teacher";
 export interface LocalClass {
@@ -5,8 +6,11 @@ export interface LocalClass {
   name: string;
   code: string;
   teacher: string;
+  /** FR-ACC-004: false while the teacher has closed joining. Missing means open. */
+  open?: boolean;
 }
 export interface AccessSession {
+  guest?: true;
   role: AccessRole;
   id: string;
   name: string;
@@ -19,6 +23,11 @@ export interface LocalStudent {
   name: string;
   classId: string;
   joinedAt: string;
+  /** Salted, slow hash of the password. Missing until the student chooses one. */
+  salt?: string;
+  hash?: string;
+  fails?: number;
+  lockedUntil?: number;
 }
 const classKey = "learnai.preview.class.v1",
   studentsKey = "learnai.preview.students.v1",
@@ -146,6 +155,176 @@ export function joinClass(
     classId: group.id,
   };
 }
+const encode = (bytes: ArrayBuffer | Uint8Array) =>
+  Array.from(new Uint8Array(bytes), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+/** NFR-SEC-002: salted PBKDF2. Only where the browser has no crypto does it fall back to a weaker hash. */
+export async function passwordHash(password: string, salt: string, strict = false) {
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(password),
+      "PBKDF2",
+      false,
+      ["deriveBits"],
+    );
+    const bits = await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        hash: "SHA-256",
+        iterations: 150_000,
+        salt: new TextEncoder().encode(salt),
+      },
+      key,
+      256,
+    );
+    return encode(bits);
+  } catch {
+    if (strict) throw new Error("Secure device storage unavailable");
+    let h = 2166136261;
+    const text = salt + ":" + password;
+    for (let i = 0; i < text.length; i++)
+      h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    return "f" + (h >>> 0).toString(16);
+  }
+}
+export const newSalt = () => {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return encode(bytes);
+};
+export const PASSWORD_MIN = 6;
+const sameId = (a: string, b: string) =>
+  a.toLowerCase().replace(/[\s-]/g, "") ===
+  b.toLowerCase().replace(/[\s-]/g, "");
+/** Why a sign-in or join was refused. `seconds` is set while an account is locked. */
+export class LocalAuthError extends Error {
+  constructor(
+    public reason:
+      | "student-id"
+      | "class-code"
+      | "locked"
+      | "password"
+      | "taken"
+      | "closed"
+      | "wrong"
+      | "account-locked"
+      | "no-password",
+    public seconds = 0,
+  ) {
+    super(reason);
+  }
+}
+function guardClassCode(code: string) {
+  const group = readClass();
+  if (joinLockedSeconds())
+    throw new LocalAuthError("locked", joinLockedSeconds());
+  if (plainCode(code) !== plainCode(group.code)) {
+    noteJoinFailure();
+    throw new LocalAuthError("class-code");
+  }
+  localStorage.removeItem(joinLockKey);
+  return group;
+}
+const deviceClassId = (code: string) => "device-class:" + plainCode(code);
+const sessionFor = (s: LocalStudent): AccessSession => ({
+  role: "student",
+  id: s.id,
+  name: s.name,
+  classId: s.classId,
+});
+const saveStudents = (list: LocalStudent[]) =>
+  localStorage.setItem(studentsKey, JSON.stringify(list));
+/** FR-ACC-002/004: join with the class code, a Student ID and a password of at least six characters. */
+export async function registerLocalStudent(
+  code: string,
+  id: string,
+  password: string,
+  name = "",
+  deviceOnly = false,
+): Promise<AccessSession> {
+  const clean = id.trim().replace(/\s+/g, " ");
+  if (!/^[a-z0-9_. -]{2,30}$/i.test(clean))
+    throw new LocalAuthError("student-id");
+  const group = deviceOnly ? { id: deviceClassId(code), open: true } : guardClassCode(code);
+  if (group.open === false) throw new LocalAuthError("closed");
+  if (password.length < PASSWORD_MIN || password.length > 64)
+    throw new LocalAuthError("password");
+  const all = readStudents(),
+    existing = all.find((s) => s.classId === group.id && sameId(s.id, clean));
+  // An ID the teacher made, or one whose password was reset, has no password yet: this sets it.
+  if (existing?.hash) throw new LocalAuthError("taken");
+  const salt = newSalt(),
+    hash = await passwordHash(password, salt);
+  const student: LocalStudent = {
+    ...(existing ?? {
+      id: clean,
+      name: name.trim().slice(0, 50) || clean,
+      classId: group.id,
+      joinedAt: new Date().toISOString(),
+    }),
+    salt,
+    hash,
+    fails: 0,
+    lockedUntil: 0,
+  };
+  saveStudents(
+    existing
+      ? all.map((s) => (s === existing ? student : s))
+      : [...all, student],
+  );
+  return sessionFor(student);
+}
+/** FR-ACC-003/009: five wrong passwords in a row lock that account for 30 seconds. */
+export async function signInLocalStudent(
+  code: string,
+  id: string,
+  password: string,
+  deviceOnly = false,
+): Promise<AccessSession> {
+  const group = deviceOnly ? { id: deviceClassId(code) } : guardClassCode(code),
+    all = readStudents(),
+    student = all.find(
+      (s) => s.classId === group.id && sameId(s.id, id.trim()),
+    );
+  if (!student) throw new LocalAuthError("wrong");
+  if (!student.hash || !student.salt) throw new LocalAuthError("no-password");
+  const left = (student.lockedUntil ?? 0) - Date.now();
+  if (left > 0)
+    throw new LocalAuthError("account-locked", Math.ceil(left / 1000));
+  if ((await passwordHash(password, student.salt)) === student.hash) {
+    saveStudents(
+      all.map((s) => (s === student ? { ...s, fails: 0, lockedUntil: 0 } : s)),
+    );
+    return sessionFor(student);
+  }
+  const fails = (student.fails ?? 0) + 1,
+    locked = fails >= 5;
+  saveStudents(
+    all.map((s) =>
+      s === student
+        ? {
+            ...s,
+            fails: locked ? 0 : fails,
+            lockedUntil: locked ? Date.now() + 30_000 : 0,
+          }
+        : s,
+    ),
+  );
+  if (locked) throw new LocalAuthError("account-locked", 30);
+  throw new LocalAuthError("wrong");
+}
+/** FR-ACC-007: after a reset the student chooses a new password through "Join your class". */
+export function resetLocalPassword(classId: string, id: string) {
+  saveStudents(
+    readStudents().map((s) =>
+      s.classId === classId && s.id === id
+        ? { ...s, salt: undefined, hash: undefined, fails: 0, lockedUntil: 0 }
+        : s,
+    ),
+  );
+}
 /** Read Access Session at this module boundary. */
 export function readAccessSession(): AccessSession | null {
   try {
@@ -155,11 +334,13 @@ export function readAccessSession(): AccessSession | null {
       (s.role === "teacher" || s.role === "student") &&
       typeof s.id === "string" &&
       typeof s.name === "string" &&
-      (s.remote
+      (s.guest
+        ? PUBLIC_WEB && isPublicLearner(s)
+        : s.remote
         ? typeof s.classId === "string" &&
           typeof s.remote.token === "string" &&
           typeof s.remote.server === "string"
-        : s.classId === readClass().id)
+        : s.classId === readClass().id || (s.role === "student" && readStudents().some(student => student.id === s.id && student.classId === s.classId && student.classId.startsWith("device-class:") && student.hash)))
     )
       return s;
   } catch {

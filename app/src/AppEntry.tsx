@@ -1,4 +1,6 @@
-import { HeaderAccountContext } from "./features/access/HeaderAccount";
+import { PUBLIC_WEB, publicLearningSession } from "./features/access/public-web";
+import { PublicWebEntry, PublicWebActions } from "./features/access/PublicWebEntry";
+import { HeaderAccountContext, TeacherCourseReturnContext } from "./features/access/HeaderAccount";
 // App entry implementation. Owner: Majid.
 import {
   AccessEntry,
@@ -13,7 +15,8 @@ import {
 } from "./features/access/preview-access";
 import { SchoolTeacherHome } from "./features/access/SchoolTeacherHome";
 import { startLearningTimer } from "./features/access/learning-time";
-import { schoolLogout, watchProgress } from "./features/access/school-server";
+import { forgetLogin } from "./features/access/approved-profile";
+import { reconnectStudent, schoolLogout, watchProgress } from "./features/access/school-server";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import symbol from "./assets/brand/learnai-symbol.webp";
@@ -43,7 +46,7 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
     const reduced = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const timer = window.setTimeout(onComplete, reduced ? 150 : 2600);
+    const timer = window.setTimeout(onComplete, reduced ? 0 : 300);
     return () => {
       window.clearTimeout(timer);
     };
@@ -79,10 +82,11 @@ export function AppEntry() {
       import.meta.env.DEV && window.location.hash === "#/lesson/1.1/preview",
   );
   const [session, setSession] = useState<AccessSession | null>(
-    readAccessSession,
+    () => { const saved = readAccessSession(); return PUBLIC_WEB && saved?.guest ? null : saved; },
   );
   const [courseOpen, setCourseOpen] = useState(false);
-  useInterfaceLanguage();
+  const [browserEntry, setBrowserEntry] = useState(false);
+  const { language } = useInterfaceLanguage();
   useEffect(() => {
     const timer = window.setTimeout(() => void loadCourse().catch(() => {}), 400);
     return () => window.clearTimeout(timer);
@@ -95,6 +99,7 @@ export function AppEntry() {
   useEffect(() => {
     if (session?.remote && session.role === "student")
       return watchProgress(session, endSession);
+    if (session?.role === "student") return reconnectStudent(session, enter, endSession);
   }, [session, endSession]);
   useEffect(() => {
     if (session?.role === "student") return startLearningTimer(session);
@@ -111,42 +116,47 @@ export function AppEntry() {
   function leave() {
     // A last upload before a shared lab PC is handed on. If offline, the work
     // stays saved under this student and uploads at their next sign-in here.
+    if (session) forgetLogin(session);
     if (session?.remote) void schoolLogout(session);
     endSession();
   }
   if (preview) return course;
   if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
-  if (!session) return <AccessEntry onEnter={enter} />;
+  if (PUBLIC_WEB && !browserEntry) return <PublicWebEntry onContinue={() => setBrowserEntry(true)} />;
+  if (!session) return <AccessEntry onEnter={enter} publicActions={PUBLIC_WEB ? <PublicWebActions onStart={() => enter(publicLearningSession(language))} /> : undefined} />;
   if (session.role === "teacher" && !courseOpen && session.remote)
     return (
+      <>
       <SchoolTeacherHome
         session={session}
-        onCourse={() => setCourseOpen(true)}
+        onSessionChange={next => { saveAccessSession(next); setSession(next); }}
+        onCourse={() => { window.location.hash = "#/home"; setCourseOpen(true); }}
         onLeave={leave}
       />
+      <GuidancePanel teacher />
+      </>
     );
   if (session.role === "teacher" && !courseOpen)
     return (
       <TeacherHome
         session={session}
-        onCourse={() => setCourseOpen(true)}
+        onCourse={() => { window.location.hash = "#/home"; setCourseOpen(true); }}
         onLeave={leave}
       />
     );
   return (
     <HeaderAccountContext.Provider
       value={
-        <AccessMenu
+        <>{PUBLIC_WEB && session.guest && <button type="button" className="public-sign-in-button" onClick={leave}>{language === "ur" ? "سائن اِن" : "Sign in"}</button>}<AccessMenu
           session={session}
           onLeave={leave}
           onTeacher={
             session.role === "teacher" ? () => setCourseOpen(false) : undefined
           }
-        />
+        /></>
       }
     >
-      {course}
-      <GuidancePanel />
+      <TeacherCourseReturnContext.Provider value={session.role === "teacher" ? () => setCourseOpen(false) : null}>{course}{session.role !== "teacher" && <GuidancePanel />}</TeacherCourseReturnContext.Provider>
     </HeaderAccountContext.Provider>
   );
 }

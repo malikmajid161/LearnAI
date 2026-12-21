@@ -1,9 +1,9 @@
+import { isTeacherPreview } from "../access/teacher-preview";
 import { LectureHeading } from "../narrated-learning/LectureHeading";
 import { QuizOverview } from "./QuizOverview";
 import { useEffect, useRef, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { quizResultKey, recordCourseProgress } from "../access/course-progress";
-import { QuizFocusNotice, useQuizFocus } from "./useQuizFocus";
 import { taskScore, type MixedTask } from "./types";
 import rawBanks from "./mixed-banks.json";
 import { readAccessSession } from "../access/preview-access";
@@ -25,6 +25,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
     )
     .toString(36);
   const session = readAccessSession();
+  const teacherPreview = isTeacherPreview(session);
   const draftKey =
     "learnai.mixed-quiz.v2." +
     JSON.stringify([
@@ -46,6 +47,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
     reason?: string;
     saveError?: boolean;
   }>(() => {
+    if (teacherPreview) return {};
     try {
       return (
         JSON.parse(
@@ -71,7 +73,6 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   const [saveError, setSaveError] = useState(restored.saveError ?? false),
     [confirm, setConfirm] = useState(false),
     [savedFlash, setSavedFlash] = useState(false),
-    [warnOpen, setWarnOpen] = useState(false),
     timer = useRef<number | undefined>(undefined),
     indexRef = useRef(0),
     [reason, setReason] = useState(restored.reason ?? "student"),
@@ -79,6 +80,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   const heading = useRef<HTMLHeadingElement>(null),
     sent = useRef(restored.submitted ?? false);
   useEffect(() => {
+    if (teacherPreview) return;
     const value = JSON.stringify({
       started,
       submitted,
@@ -171,9 +173,6 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
       }),
     );
   }
-  const focus = useQuizFocus(started && !submitted, run, () =>
-    finish("focus-limit"),
-  );
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [index, started, submitted]);
@@ -207,17 +206,6 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
       else setConfirm(true);
     }, 1000);
   }
-  const lastWarnings = useRef(focus.warnings);
-  useEffect(() => {
-    if (
-      focus.warnings > lastWarnings.current &&
-      focus.warnings < 3 &&
-      started &&
-      !submitted
-    )
-      setWarnOpen(true);
-    lastWarnings.current = focus.warnings;
-  }, [focus.warnings, started, submitted]);
   function respond(value: string[]) {
     if (!sent.current) {
       setAnswers((previous) => ({ ...previous, [task.id]: value }));
@@ -252,7 +240,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
   if (!tasks.length)
     return (
       <main className="mixed-quiz">
-        <h1>{t("Quiz is being prepared", "کوئز تیار ہو رہا ہے")}</h1>
+        <h1>{t("Practice check is being prepared", "مشق کی جانچ تیار ہو رہی ہے")}</h1>
         <a href={`#/lesson/${lesson}`}>
           {t("Return to learning", "سبق پر واپس جائیں")}
         </a>
@@ -295,9 +283,8 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           </section>
           <aside className="mixed-start-card">
             <h2>{t("Before you begin", "شروع کرنے سے پہلے")}</h2>
-            <QuizFocusNotice warnings={0} />
             <button className="mixed-primary" onClick={() => setStarted(true)}>
-              {t("Start quiz", "کوئز شروع کریں")}
+              {t("Start practice check", "مشق کی جانچ شروع کریں")}
             </button>
           </aside>
         </div>
@@ -445,7 +432,6 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
             </section>
           );
         })()}
-        <QuizFocusNotice warnings={focus.warnings} submitted />
         {saveError ? (
           <div role="alert">
             {t("The result could not be saved.", "نتیجہ محفوظ نہیں ہوا۔")}{" "}
@@ -534,8 +520,6 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
         title={t("Check your understanding", "اپنی سمجھ جانچیں")}
         description={`${t("Task", "کام")} ${index + 1} / ${tasks.length} · ${t("You can revisit your answers before submitting.", "جمع کرنے سے پہلے جواب دوبارہ دیکھ سکتے ہیں۔")}`}
       />
-
-      <QuizFocusNotice warnings={focus.warnings} />
       <div className="mixed-summary">
         <span>
           {done} / {tasks.length} {t("answered", "جواب مکمل")}
@@ -821,33 +805,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           </section>
         </div>
       )}
-      {warnOpen && !submitted && (
-        <div className="mixed-modal">
-          <section
-            className="mixed-confirm mixed-warning"
-            role="alertdialog"
-            aria-modal="true"
-            aria-label={t("Warning", "وارننگ")}
-          >
-            <h2>
-              {t("Warning", "وارننگ")} {focus.warnings} / 3
-            </h2>
-            <p>
-              {t(
-                "You left the quiz. Stay on this tab and window. After warning 3, your answers are submitted automatically and empty parts get zero.",
-                "آپ نے کوئز چھوڑ دیا۔ اسی ٹیب اور ونڈو پر رہیں۔ تیسری وارننگ پر جوابات خود جمع ہو جائیں گے اور خالی حصوں کے صفر نمبر ہوں گے۔",
-              )}
-            </p>
-            <button
-              autoFocus
-              className="mixed-primary"
-              onClick={() => setWarnOpen(false)}
-            >
-              {t("I understand, continue", "سمجھ گیا، جاری رکھیں")}
-            </button>
-          </section>
-        </div>
-      )}
+
     </main>
   );
 }

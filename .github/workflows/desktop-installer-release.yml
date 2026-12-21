@@ -2,7 +2,7 @@ name: Publish update
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency: publish-update
 jobs:
   release:
@@ -10,20 +10,63 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - name: Check that publishing is set up
-        shell: pwsh
-        env:
-          TOKEN: ${{ secrets.UPDATES_TOKEN }}
-        run: |
-          if (-not $env:TOKEN) { throw "Add a repository secret named UPDATES_TOKEN with write access to LearnAI-updates." }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r services/access/requirements-build.txt
       - run: npm ci
       - run: npm test
       - name: Build and publish
         env:
-          GH_TOKEN: ${{ secrets.UPDATES_TOKEN }}
-        run: npm run electron:build --workspace @learnai/desktop -- --publish always -c.extraMetadata.version=1.0.${{ github.run_number }}
+          GH_TOKEN: ${{ github.token }}
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: "1"
+        shell: pwsh
+        run: |
+          $portableVersion = (Get-Content app/electron/package.json | ConvertFrom-Json).version
+          if ($portableVersion -ne (Get-Content app/package.json | ConvertFrom-Json).version -or $portableVersion -notmatch '^\d+\.\d+\.\d+$') { throw "Package versions must match" }
+          $tag = "v$portableVersion"
+          $existing = gh release view $tag --json isDraft 2>$null | ConvertFrom-Json
+          if ($existing -and !$existing.isDraft) { throw "Refusing to overwrite a published release" }
+          if (!$existing) {
+            gh release create $tag --draft --target $env:GITHUB_SHA --title "LearnAI $portableVersion" --notes "Public browser learning and Windows app update."
+            if ($LASTEXITCODE) { throw "Draft creation failed" }
+          }
+          npm run build --workspace @learnai/desktop
+          if ($LASTEXITCODE) { throw "Web build failed" }
+          python tools/build_school_server.py
+          if ($LASTEXITCODE) { throw "Server build failed" }
+          Push-Location app
+          npx electron-builder --win nsis portable --x64 --publish never
+          if ($LASTEXITCODE) { throw "Desktop build failed" }
+          Pop-Location
+          $portableFile = Get-Item app/dist-electron/LearnAI.exe
+          @{
+            version = $portableVersion
+            size = $portableFile.Length
+            sha256 = (Get-FileHash -LiteralPath $portableFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            url = "https://github.com/malikmajid161/LearnAI/releases/download/v$portableVersion/LearnAI.exe"
+          } | ConvertTo-Json | Set-Content -Encoding utf8 app/dist-electron/portable-update.json
+          $installer = "app/dist-electron/LearnAI-Electron-Setup-$portableVersion-x64.exe"
+          $files = @($installer, "app/dist-electron/LearnAI.exe", "$installer.blockmap", "app/dist-electron/latest.yml", "app/dist-electron/portable-update.json")
+          @($installer, "app/dist-electron/LearnAI.exe") | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path $_ -Leaf)
+          } | Set-Content -Encoding utf8 app/dist-electron/SHA256SUMS.txt
+          $files += "app/dist-electron/SHA256SUMS.txt"
+          $release = gh release view $tag --json isDraft | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$release.isDraft) { throw "Release must still be a draft" }
+          gh release upload $tag @files --clobber
+          if ($LASTEXITCODE) { throw "Asset upload failed" }
+          $assets = (gh release view $tag --json assets | ConvertFrom-Json).assets
+          foreach ($file in $files) {
+            $local = Get-Item -LiteralPath $file
+            $asset = $assets | Where-Object name -eq $local.Name
+            $digest = "sha256:" + (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            if (!$asset -or $asset.size -ne $local.Length -or $asset.digest -ne $digest) { throw "Asset verification failed: $file" }
+          }
+          gh release edit $tag --draft=false --latest --target $env:GITHUB_SHA
+          if ($LASTEXITCODE) { throw "Release publication failed" }

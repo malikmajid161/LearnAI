@@ -1,10 +1,11 @@
-# Current shared version — 17 December 2026
+# Current shared version — 20 December 2026
 
 Use the repository root (the directory containing `package.json` and `.git`).
 
 ```powershell
-git switch main
-git pull --ff-only origin main
+git status --short
+# Pull only after preserving any local work.
+git pull --ff-only
 npm ci
 npm run dev --workspace @learnai/desktop
 ```
@@ -60,3 +61,32 @@ All 13 lesson quizzes now contain four mixed tasks each (52 total). The activity
 menus and chapter overviews expose the additions; existing activities remain.
 See docs/chapter-practice-review.md for commands, verification and visual limits.
 Coordinate actual overlapping edits before changing the same activity files.
+
+
+## Guided data and model lab
+
+Use `app/` for the runnable app; `apps/desktop/` is retained legacy source.
+The Windows delivery folder contains `LearnAI.exe` and `run.bat`;
+`LearnAI/` contains the current Git checkout. Older source and executable copies
+are preserved in `.app-backups/`, outside the checkout. Student records remain
+in the existing application profile and school-server data directory.
+
+- Dataset import/preparation: `app/src/features/dataset-builder/`.
+- Real public mini-projects and optional online features: `app/src/features/training-lab/`.
+- Local numerical algorithms: `packages/widgets/dataset-builder/src/numeric.ts`
+  and `extra-classifiers.ts`.
+- Computed plots: `ResultCharts.tsx`; worker stages/loss: `TrainingTrace.tsx`.
+- Teacher-only masked-key setup: `GroqSetup.tsx`; paste, then press Connect key.
+- School-server online endpoints: `services/access/app/online.py`.
+- AI chat learning guide: `app/src/features/tools-guide/LearnWithLlms.tsx`.
+
+Run `npm test`, `npm run typecheck --workspace @learnai/desktop`,
+`npm run build --workspace @learnai/desktop`, and
+`python -m pytest services/access/tests -q`. Build a portable app with
+`npm run electron:portable --workspace @learnai/desktop`.
+
+Optional online requests require a connected school server. The teacher's Groq
+key is never committed. Synthetic examples are labelled and validated; good
+synthetic-data scores do not establish real-world accuracy. Public dataset
+imports preserve all rows and attribution. Physical multi-PC Wi-Fi and the
+4 GB target computer still require a school-hardware test.

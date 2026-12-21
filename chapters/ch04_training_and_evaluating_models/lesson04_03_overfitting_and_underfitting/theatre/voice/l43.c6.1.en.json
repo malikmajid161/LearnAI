@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "bf2ad71d3a365b8f1db7a7b57885ce5caf0faf128ea062860fe82f781ec5147c",
+  "text": "How do we score it? Take how far each guess was from the real amount. Multiply that by itself, so too much and too little both count and big misses count more. Then average. This is mean squared error. Smaller is better.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 13.944
+}

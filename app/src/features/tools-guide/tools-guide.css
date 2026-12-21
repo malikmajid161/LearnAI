@@ -29,3 +29,61 @@
   min-height: 44px;
   max-width: 100%;
 }
+
+.llm-guide { margin-block: 20px; padding: 16px; border-radius: 18px; border: 2px solid #c9d3ff; background: linear-gradient(180deg, #f4f6ff, #fff); }
+.llm-guide h3 { margin-block: 20px 6px; }
+.llm-guide h4 { margin-block: 12px 4px; }
+.llm-guide details { border: 2px solid var(--course-line); border-radius: 12px; padding: 4px 12px; margin-block: 8px; background: #fff; }
+.llm-guide summary { cursor: pointer; min-block-size: 44px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.llm-guide summary span { opacity: .75; font-size: .9rem; }
+.llm-guide details a { display: inline-flex; gap: 6px; align-items: center; min-block-size: 44px; font-weight: 700; }
+.llm-prompt { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.llm-prompt blockquote { flex: 1 1 220px; margin: 0; padding: 10px 14px; border-inline-start: 5px solid #3e63dd; background: #eef1ff; border-radius: 10px; color: #1b2340; }
+.llm-prompt button { min-block-size: 44px; min-inline-size: 88px; border-radius: 10px; border: 2px solid #3e63dd; background: #fff; color: #1b2340; font-weight: 700; padding: 6px 14px; cursor: pointer; }
+.llm-bad { color: #7a2e0b; background: #fff0e3; padding: 8px 12px; border-radius: 10px; }
+
+.tools-guide {
+  --tools-surface: var(--learn-surface, #fff);
+  --tools-line: var(--learn-rule, #d4e1ed);
+  --tools-muted: var(--learn-muted, #52697e);
+  --tools-accent: var(--learn-link, #145eb1);
+}
+.tools-guide-heading { margin-block: 1rem 2rem; }
+.tools-guide-heading p { color: var(--tools-muted); }
+.tools-guide-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.tools-guide-workflow-grid article,
+.tools-guide .llm-guide, .tools-guide .llm-guide details,
+.tools-guide .tools-guide-list details, .tools-guide .model-lab-results article {
+  background: var(--tools-surface);
+  border: 1px solid var(--tools-line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.tools-guide-workflow-grid h3 { margin-block: 0 12px; }
+.tools-guide-workflow-grid img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center top;
+  background: var(--learn-canvas, #f3f7fb);
+  border: 1px solid var(--tools-line);
+  border-radius: 8px;
+}
+.tools-guide li + li { margin-block-start: .5rem; }
+.tools-guide-workflow-grid a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.tools-guide .llm-prompt blockquote {
+  background: var(--learn-tint, #eaf3fc);
+  color: var(--learn-ink, #17334b);
+  border-inline-start-color: var(--tools-accent);
+}
+.tools-guide .llm-prompt button, .tools-guide-question select {
+  background: var(--tools-surface);
+  color: var(--learn-ink, #17334b);
+  border: 1px solid var(--tools-line);
+}
+.tools-guide :is(button,a,select,summary):focus-visible { outline: 2px solid var(--tools-accent); outline-offset: 3px; }

@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck --workspace @learnai/desktop
       - run: npm test
+      - run: node --test tools/check-multiple-teachers.test.cjs tools/check-portable-updater.test.cjs tools/check-window-close.test.cjs
       - run: npm run build --workspace @learnai/desktop
   training:
     runs-on: ubuntu-latest

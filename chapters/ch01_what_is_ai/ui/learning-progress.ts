@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "../../../app/src/features/access/teacher-preview";
 import { readAccessSession, type AccessSession } from "../../../app/src/features/access/preview-access";
 
 const lessons = ["1.1", "1.2", "1.3"] as const;
@@ -13,6 +14,7 @@ function completionKey(lesson: (typeof lessons)[number], session: AccessSession 
 }
 
 export function markChapterOneLessonComplete(lesson: (typeof lessons)[number]) {
+  if (isTeacherPreview()) return true;
   const key = completionKey(lesson, readAccessSession());
   try {
     localStorage.setItem(key, "complete");
@@ -26,6 +28,7 @@ export function markChapterOneLessonComplete(lesson: (typeof lessons)[number]) {
 }
 
 export function pendingChapterOneLessons(session = readAccessSession()) {
+  if (isTeacherPreview(session)) return [];
   return lessons.filter((lesson) => {
     const key = completionKey(lesson, session);
     if (completedInMemory.has(key)) return false;
@@ -38,6 +41,7 @@ export function pendingChapterOneLessons(session = readAccessSession()) {
 }
 
 export function clearChapterOneLearning(session = readAccessSession()) {
+  if (isTeacherPreview(session)) return;
   for (const lesson of lessons) {
     const key = completionKey(lesson, session);
     localStorage.removeItem(key);

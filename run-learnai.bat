@@ -6,6 +6,8 @@ if not "%~1"=="" (
     echo Usage: %~nx0 [--source]
     exit /b 2
 )
+rem Prefer the refreshed portable application; --source remains available for development.
+
 if exist "%~dp0LearnAI.exe" (
     start "" "%~dp0LearnAI.exe"
     exit /b

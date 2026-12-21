@@ -7,6 +7,8 @@ export type Page =
   | "locked-chapter"
   | "model-lab"
   | "training-lab"
+  | "dataset-builder"
+  | "image-training"
   | "tools-guide"
   | "my-marks"
   | "guided-course"
@@ -27,6 +29,8 @@ export function pageHash(page: Page): string {
     "locked-chapter": "#/chapter/5",
     "model-lab": "#/model-lab",
     "training-lab": "#/training-lab",
+    "dataset-builder": "#/dataset-builder",
+    "image-training": "#/image-training",
     "tools-guide": "#/ai-tools",
     "my-marks": "#/my-marks",
     "guided-course": "#/chapter/3",
@@ -50,6 +54,8 @@ export function readPage(hash: string): Page {
   if (/^#\/(?:chapter\/(?:[5-9]|10)(?:\/.*)?|lesson\/(?:[5-9]|10)\..*)$/.test(hash)) return "locked-chapter";
   if (hash === pageHash("model-lab")) return "model-lab";
   if (hash === pageHash("training-lab")) return "training-lab";
+  if (hash === pageHash("dataset-builder")) return "dataset-builder";
+  if (hash === pageHash("image-training")) return "image-training";
   if (hash === pageHash("tools-guide")) return "tools-guide";
   if (hash === pageHash("my-marks")) return "my-marks";
   if (

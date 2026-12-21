@@ -1,3 +1,5 @@
+import { isTeacherPreview } from "../access/teacher-preview";
+import { LessonLanguages, useLessonLanguages } from "./LessonLanguages";
 import {
   lazy,
   Suspense,
@@ -59,6 +61,8 @@ export function StoryPlayer({
   world?: ChapterWorld;
 }) {
   const { language } = useInterfaceLanguage();
+  const mediaLanguages = useLessonLanguages();
+  const { audioLanguage, captionLanguage } = mediaLanguages;
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const [index, setIndex] = useState(0);
   const [revision, setRevision] = useState(0);
@@ -94,24 +98,25 @@ export function StoryPlayer({
   const voices = useMemo(() => {
     const ordered = [...clips].sort(
       (a, b) =>
-        Number(b.profile === "uniform-v1") - Number(a.profile === "uniform-v1"),
+        (b.profile === "natural-microsoft-v2" ? 2 : Number(b.profile === "uniform-v1")) -
+        (a.profile === "natural-microsoft-v2" ? 2 : Number(a.profile === "uniform-v1")),
     );
     return scenes.map((scene) =>
       ordered.find(
         // A recording of older wording is never played over new text; the line falls back to timed captions.
         (clip) =>
           clip.id === scene.id &&
-          (clip.language ?? "en") === language &&
-          (!clip.text || clip.text === scene.text[language]),
+          (clip.language ?? "en") === audioLanguage &&
+          (!clip.text || clip.text === scene.text[audioLanguage]),
       ),
     );
-  }, [scenes, clips, language]);
+  }, [scenes, clips, audioLanguage]);
   const voiceFor = (i: number) => voices[i];
   const durationFor = (i: number) => {
     const clip = voiceFor(i);
     return clip
       ? clip.end - clip.start
-      : Math.max(5, scenes[i].text[language].split(/\s+/).length / 2.2);
+      : Math.max(5, scenes[i].text[audioLanguage].split(/\s+/).length / 2.2);
   };
   const voice = voiceFor(index);
   const duration = durationFor(index);
@@ -135,14 +140,14 @@ export function StoryPlayer({
     setPlaying(false);
     setElapsed(0);
     offset.current = 0;
-  }, [language]);
+  }, [audioLanguage]);
   useEffect(() => {
     const player = audio.current;
     if (!player || !voice || !src) return;
     player.currentTime = voice.start + offset.current;
     offset.current = 0;
     setError(false);
-  }, [index, language, src, revision]);
+  }, [index, audioLanguage, src, revision]);
   useEffect(() => {
     const player = audio.current;
     if (!player || !src) return;
@@ -159,7 +164,7 @@ export function StoryPlayer({
       });
     else player.pause();
     return () => player.pause();
-  }, [playing, speed, muted, src, index, language, error, revision]);
+  }, [playing, speed, muted, src, index, audioLanguage, error, revision]);
   useEffect(() => {
     if (!playing) return;
     let frame = 0,
@@ -220,14 +225,14 @@ export function StoryPlayer({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, index, language, speed, src, error, revision]);
+  }, [playing, index, audioLanguage, speed, src, error, revision]);
   const clock = elapsed * 1000;
-  const captionWords = voice?.words;
+  const captionWords = captionLanguage === audioLanguage ? voice?.words : undefined;
   const word =
     captionWords?.findIndex(
       (entry) => entry.end >= (voice?.start ?? 0) + elapsed,
     ) ?? -1;
-  const fallbackWords = beat.text[language].split(/\s+/);
+  const fallbackWords = beat.text[captionLanguage].split(/\s+/);
   const fallbackStart =
     Math.floor(
       Math.min(0.999, elapsed / duration) *
@@ -380,7 +385,7 @@ export function StoryPlayer({
             <span>{t("Robo", "روبو")}</span>
           </div>
         )}
-        <div className="story-captions" dir={language === "ur" ? "rtl" : "ltr"}>
+        <div className="story-captions" lang={captionLanguage} dir={captionLanguage === "ur" ? "rtl" : "ltr"}>
           <b>
             {beat.speaker === "sana"
               ? world
@@ -428,6 +433,7 @@ export function StoryPlayer({
           </span>
         </label>
         <div className="story-transport">
+          <LessonLanguages {...mediaLanguages} />
           <button
             type="button"
             disabled={index === 0}
@@ -480,7 +486,7 @@ export function StoryPlayer({
         </div>
       </div>
       <NextStepDialog show={ended && saved} />
-      {ended && (
+      {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">
           {saved
             ? t(
@@ -507,7 +513,7 @@ export function StoryPlayer({
           )}
         </p>
       )}
-      <details className="story-transcript">
+      <details className="story-transcript" lang={captionLanguage} dir={captionLanguage === "ur" ? "rtl" : "ltr"}>
         <summary>
           {t("Read the story transcript", "کہانی کا مکمل متن پڑھیں")}
         </summary>
@@ -521,7 +527,7 @@ export function StoryPlayer({
                   : t("Sana", "ثنا")
                 : t("Robo", "روبو")}
             </button>{" "}
-            {scene.text[language]}
+            {scene.text[captionLanguage]}
           </p>
         ))}
       </details>

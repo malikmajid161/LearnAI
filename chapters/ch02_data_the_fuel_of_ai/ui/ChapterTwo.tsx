@@ -47,7 +47,9 @@ export function ChapterTwo() {
         : "learning",
     scope = lesson?.id ?? "chapter",
     introductory = hash.startsWith("#/lesson/2.0"),
-    overview = !introductory && !lesson && mode !== "quiz";
+    overview = !introductory && !lesson && mode !== "quiz",
+    // FR-LNG-003: the chapter assessment is shown in English whatever the interface language.
+    chapterQuiz = mode === "quiz" && scope === "chapter";
   return (
     <div
       className={`app-shell c2-shell ${overview ? "chapter-overview c2-overview" : "ai-introduction c2-lesson-shell"}`}
@@ -125,7 +127,7 @@ export function ChapterTwo() {
                   : "#/chapter/2"
               }
             />
-            <LectureHeading phase={mode === "activity" ? "activity" : mode === "quiz" ? "quiz" : undefined} lesson={lesson?.id ?? "2"} title={lesson?.title[lang] ?? ui("assessment",lang)} description={lesson?.scenario[lang] ?? ""}/>
+            <LectureHeading phase={mode === "activity" ? "activity" : mode === "quiz" ? "quiz" : undefined} lesson={lesson?.id ?? "2"} title={lesson?.title[lang] ?? ui("assessment", chapterQuiz ? "en" : lang)} description={lesson?.scenario[lang] ?? ""}/>
             {mode === "quiz" ? (
               <Assessment
                 key={scope}

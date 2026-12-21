@@ -1,3 +1,4 @@
+import { AlgorithmGuide } from "../training-lab/AlgorithmGuide";
 import { LectureHeading } from "../narrated-learning/LectureHeading";
 import { CourseHeader } from "../../CourseInterface";
 import { ConceptArt } from "../../ConceptArt";
@@ -77,11 +78,13 @@ export function GuidedCourse() {
           ) : hash.endsWith("/activity") ? (
             <>
               <GuidedPlayer key={`${lesson.id}-activity`} lesson={lesson} language={language} activityOnly />
-              <section className="gl-card gl-handoff"><h2>{language === "ur" ? "اپنی سمجھ جانچیں" : "Ready to check your understanding?"}</h2><a className="gl-link-button" href={`#/lesson/${lesson.id}/quiz`}>{language === "ur" ? "سبق کا کوئز کھولیں" : "Open lesson quiz"}</a></section>
             </>
           ) : (
             <>
               <UniformLessonStory key={lesson.id} lesson={lesson.id} embedded />
+              {lesson.id === "3.1" && <AlgorithmGuide family="supervised" />}
+              {lesson.id === "3.3" && <AlgorithmGuide family="unsupervised" />}
+              {lesson.id === "4.1" && <AlgorithmGuide />}
             </>
           )
         ) : (

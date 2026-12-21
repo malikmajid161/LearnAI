@@ -638,3 +638,29 @@ html[dir="rtl"] .course-hero {
 .access-pin-field > .access-pin-toggle:focus-visible {
   outline-offset: -4px;
 }
+
+/* Put the visibility control inside its field, with a 44px keyboard/touch target. */
+#root .access-secret-field { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
+#root .access-secret-field > input, #root .access-secret-field > .access-eye-toggle { grid-area: 2 / 1; }
+#root .access-secret-field > input { width: 100%; padding-right: 52px; }
+#root .access-secret-field > .access-eye-toggle { display: grid; place-items: center; justify-self: end; align-self: center; margin-right: 2px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--learn-ink); cursor: pointer; z-index: 1; }
+#root .access-secret-field > .access-eye-toggle:hover { color: var(--learn-action); }
+#root .access-secret-field > .access-eye-toggle:focus-visible { outline: 2px solid var(--learn-action); outline-offset: -3px; }
+#root .access-secret-field > input::-ms-reveal { display: none; }
+
+#root .access-secret-field:dir(rtl) > input { padding-left: 52px; padding-right: 12px; }
+.teacher-picker-list { display: grid; gap: 12px; margin-block: 16px; }
+.teacher-picker-list button { display: grid; gap: 8px; padding: 16px; text-align: start; min-inline-size: 0; border: 1px solid #93bdd6; border-radius: 12px; background: #edf6ff; color: #14324b; }
+.teacher-picker-list strong { font-size: 1.2rem; }
+.teacher-picker-list span { overflow-wrap: anywhere; }
+.teacher-picker > button, .teacher-picker details button, .student-approval-wait button { min-block-size: 44px; margin-block: 10px; }
+.teacher-picker p, .student-approval-wait p { line-height: 1.8; }
+.student-approval-wait { padding-block: 12px; }
+
+.access-password-help { margin-block: 14px; padding: 10px 14px; border: 1px solid var(--learn-rule, #cbd9e7); border-radius: 12px; background: var(--learn-tint, #edf5fb); color: var(--learn-ink, #17334b); }
+.access-password-help summary { display: list-item; min-block-size: 32px; align-content: center; cursor: pointer; font-weight: 650; line-height: 1.6; }
+.access-password-help ol { display: grid; gap: 10px; padding-inline-start: 22px; line-height: 1.8; font-size: .9rem; }
+
+#root .access-password-help { justify-self:stretch; margin-block:0 4px; padding:0; border:0; background:transparent; }
+#root .access-password-help summary { display:block; min-block-size:44px; text-align:right; font-size:.8rem; font-weight:550; color:var(--learn-action,#24649a); text-decoration:underline; text-underline-offset:4px; }
+#root .access-password-help ol { padding:14px 24px; border:1px solid var(--learn-rule,#bbcddd); border-radius:12px; margin:0 0 12px; background:var(--learn-surface,#fff); color:var(--learn-ink,#17334b); }

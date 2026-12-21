@@ -1,3 +1,4 @@
+import { isTeacherPreview } from "./features/access/teacher-preview";
 import { LessonTwoActivity } from "../../chapters/ch01_what_is_ai/activity/LessonTwoActivity";
 import { UniformLessonStory } from "./features/narrated-learning/UniformLessonStory";
 import { ExtraActivityPage } from "./features/chapter-practice/ExtraActivityPage";
@@ -13,6 +14,8 @@ import { useEffect, useState } from "react";
 import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
 import { ModelLab } from "./features/guided-learning/ModelLab";
 import { TrainingLab } from "./features/training-lab/TrainingLab";
+import { DatasetBuilder } from "./features/dataset-builder/DatasetBuilder";
+import { ImageTraining } from "./features/image-training/ImageTraining";
 import { ToolsGuide } from "./features/tools-guide/ToolsGuide";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "../../chapters/ch02_data_the_fuel_of_ai/ui/ChapterTwo";
@@ -36,6 +39,9 @@ import { chapterBlocker, watchChapterPasses } from "./features/access/chapter-ac
 import { ChapterLocked } from "./features/access/ChapterLocked";
 import { recordCourseAttempt } from "./features/access/course-progress";
 import { MyMarks } from "./features/marks/MyMarks";
+import { GuestQuizLocked } from "./features/access/GuestQuizLocked";
+import { PUBLIC_WEB, isPublicLearner } from "./features/access/public-web";
+import { readAccessSession } from "./features/access/preview-access";
 export function App() {
   const { language: interfaceLanguage } = useInterfaceLanguage();
   const [routeHash, setRouteHash] = useState(window.location.hash);
@@ -64,8 +70,13 @@ export function App() {
   };
   const lang = interfaceLanguage;
   const gatedChapter = Number(routeHash.match(/^#\/(?:chapter\/(\d+)(?:\/|$)|lesson\/(\d+)\.)/)?.slice(1).find(Boolean) ?? 0);
-  const blocker = gatedChapter ? chapterBlocker(gatedChapter) : null;
+  const isGuestBrowser = PUBLIC_WEB && isPublicLearner(readAccessSession());
+  // A guest cannot take the scored chapter tests, so the "pass the previous test" gate would
+  // hide every later chapter. Guests explore all lessons; only the scored tests stay locked.
+  const blocker = gatedChapter && !isGuestBrowser ? chapterBlocker(gatedChapter) : null;
   if (blocker !== null) return <ChapterLocked chapter={gatedChapter} blocker={blocker} />;
+  const guestQuizChapter = isGuestBrowser ? routeHash.match(/^#\/chapter\/(\d+)\/quiz$/)?.[1] : undefined;
+  if (guestQuizChapter) return <GuestQuizLocked chapter={Number(guestQuizChapter)} />;
   const extraActivityMatch = routeHash.match(/^#\/lesson\/([1-4]\.[0-3])\/activity\/([a-z0-9-]+)$/);
   if (extraActivityMatch) {
     const activity = practiceActivities.find(item => item.id === extraActivityMatch[2] && item.lesson === extraActivityMatch[1]);
@@ -86,8 +97,10 @@ export function App() {
   if (page === "lesson-practice") return <LessonPractice onBack={() => navigate("lesson")} onContinue={() => navigate("lesson-two")} onOutcomes={(events) => window.dispatchEvent(new CustomEvent("learnai:quiz-outcomes", { detail: events }))} />;
   if (page === "model-lab") return <ModelLab />;
   if (page === "training-lab") return <TrainingLab />;
+  if (page === "dataset-builder") return <DatasetBuilder />;
+  if (page === "image-training") return <ImageTraining />;
   if (page === "tools-guide") return <ToolsGuide />;
-  if (page === "my-marks") return <MyMarks />;
+  if (page === "my-marks") return isTeacherPreview() ? <LearningDashboard /> : <MyMarks />;
   if (page === "lesson") return <UniformLessonStory lesson="1.1" />;
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;
@@ -145,7 +158,6 @@ export function App() {
         }}
         onBack={() => navigate("chapter")}
         onLesson={() => navigate("lesson")}
-        initialLang={lang}
         onOutcomes={(events) =>
           window.dispatchEvent(
             new CustomEvent("learnai:quiz-outcomes", { detail: events }),
