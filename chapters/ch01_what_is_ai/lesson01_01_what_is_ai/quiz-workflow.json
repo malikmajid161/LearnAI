@@ -1,0 +1,259 @@
+{
+  "cards": [
+    {
+      "id": "metal",
+      "art": "usb-metal",
+      "name": "metal"
+    },
+    {
+      "id": "compact",
+      "art": "usb-compact",
+      "name": "compact"
+    },
+    {
+      "id": "angled",
+      "art": "usb-angled",
+      "name": "angled"
+    },
+    {
+      "id": "mouse",
+      "art": "mouse",
+      "name": "mouse"
+    }
+  ],
+  "destinations": [
+    "usb",
+    "mouse"
+  ],
+  "placementKey": {
+    "metal": "usb",
+    "compact": "usb",
+    "angled": "usb",
+    "mouse": "mouse"
+  },
+  "orderKey": [
+    "collect",
+    "name",
+    "test"
+  ],
+  "initialOrder": [
+    "test",
+    "collect",
+    "name"
+  ],
+  "repairKey": "usb",
+  "strings": {
+    "title": {
+      "en": "Get Robo ready for a new object",
+      "ur": "روبو کو نئی چیز پہچاننے کے لیے تیار کریں"
+    },
+    "intro": {
+      "en": "Organise the examples, plan a check and repair a mistake. Then explain your decisions. Submit once to review the whole practice.",
+      "ur": "مثالیں ترتیب دیں، جانچ کا منصوبہ بنائیں اور ایک غلطی درست کریں۔ پھر اپنے فیصلوں کی وجہ بتائیں۔ پوری مشق کا جائزہ آخر میں ملے گا۔"
+    },
+    "stageLabel": {
+      "en": "Practice steps",
+      "ur": "مشق کے مراحل"
+    },
+    "stage1": {
+      "en": "Organise examples",
+      "ur": "مثالیں الگ کریں"
+    },
+    "stage2": {
+      "en": "Plan the check",
+      "ur": "جانچ ترتیب دیں"
+    },
+    "stage3": {
+      "en": "Repair an example",
+      "ur": "مثال درست کریں"
+    },
+    "stage4": {
+      "en": "Explain decisions",
+      "ur": "فیصلوں کی وجہ بتائیں"
+    },
+    "sortTitle": {
+      "en": "Which objects belong together?",
+      "ur": "کون سی چیزیں ایک قسم کی ہیں؟"
+    },
+    "sortHelp": {
+      "en": "Put every card in a group. Drag it, or select a card and then choose its group. Different USB bodies can still have the same purpose.",
+      "ur": "ہر کارڈ کو ایک گروپ میں رکھیں۔ کارڈ گھسیٹیں، یا پہلے کارڈ اور پھر اس کا گروپ منتخب کریں۔ الگ شکل والی USB ڈرائیوز کا کام ایک ہو سکتا ہے۔"
+    },
+    "cards": {
+      "en": "Object cards",
+      "ur": "چیزوں کے کارڈ"
+    },
+    "metal": {
+      "en": "Metal USB",
+      "ur": "دھاتی USB"
+    },
+    "compact": {
+      "en": "Plastic USB",
+      "ur": "پلاسٹک کی USB"
+    },
+    "angled": {
+      "en": "Angled USB",
+      "ur": "مڑی ہوئی USB"
+    },
+    "mouse": {
+      "en": "Mouse",
+      "ur": "ماؤس"
+    },
+    "usb": {
+      "en": "USB drive",
+      "ur": "USB ڈرائیو"
+    },
+    "unknown": {
+      "en": "Unknown",
+      "ur": "نامعلوم"
+    },
+    "unassigned": {
+      "en": "Choose a group",
+      "ur": "گروپ منتخب کریں"
+    },
+    "placeIn": {
+      "en": "Place selected card in {group}",
+      "ur": "منتخب کارڈ {group} میں رکھیں"
+    },
+    "remaining": {
+      "en": "Cards still to place: {count}",
+      "ur": "ابھی رکھنے والے کارڈ: {count}"
+    },
+    "next": {
+      "en": "Next step",
+      "ur": "اگلا مرحلہ"
+    },
+    "previous": {
+      "en": "Previous step",
+      "ur": "پچھلا مرحلہ"
+    },
+    "back": {
+      "en": "Back to learning",
+      "ur": "سبق پر واپس جائیں"
+    },
+    "orderTitle": {
+      "en": "Prepare a useful recognition check",
+      "ur": "پہچان کی مفید جانچ تیار کریں"
+    },
+    "orderHelp": {
+      "en": "Move the cards into a sensible order. Drag a card, or use its up and down buttons. A new test should come after the examples and their names are prepared.",
+      "ur": "کارڈ مناسب ترتیب میں رکھیں۔ کارڈ گھسیٹیں یا اوپر نیچے کرنے کے بٹن استعمال کریں۔ مثالیں اور ان کے نام تیار ہونے کے بعد نئی چیز آزمائی جاتی ہے۔"
+    },
+    "collect": {
+      "en": "Collect examples with different appearances",
+      "ur": "الگ شکل والی مثالیں جمع کریں"
+    },
+    "name": {
+      "en": "Give each example its correct name",
+      "ur": "ہر مثال کو اس کا درست نام دیں"
+    },
+    "test": {
+      "en": "Try a different object and inspect the answer",
+      "ur": "الگ چیز آزمائیں اور جواب دیکھیں"
+    },
+    "moveUp": {
+      "en": "Move {card} up",
+      "ur": "{card} کو اوپر کریں"
+    },
+    "moveDown": {
+      "en": "Move {card} down",
+      "ur": "{card} کو نیچے کریں"
+    },
+    "arrangePrompt": {
+      "en": "Arrange the cards before continuing.",
+      "ur": "آگے جانے سے پہلے کارڈ ترتیب دیں۔"
+    },
+    "repairTitle": {
+      "en": "The example has the wrong name",
+      "ur": "مثال کو غلط نام دیا گیا ہے"
+    },
+    "repairHelp": {
+      "en": "This compact USB was named Mouse. Edit the name and run the comparison. The test measurements stay the same; only the teaching name changes.",
+      "ur": "اس چھوٹی USB کو ماؤس کہا گیا ہے۔ نام بدل کر موازنہ چلائیں۔ جانچ کی پیمائش وہی رہتی ہے؛ صرف سکھانے والی مثال کا نام بدلتا ہے۔"
+    },
+    "suppliedName": {
+      "en": "Name given with the compact example",
+      "ur": "چھوٹی مثال کے ساتھ دیا گیا نام"
+    },
+    "run": {
+      "en": "Run the comparison",
+      "ur": "موازنہ چلائیں"
+    },
+    "computedAnswer": {
+      "en": "Robo's computed answer",
+      "ur": "روبو کا حساب سے نکلا جواب"
+    },
+    "runPrompt": {
+      "en": "Run the comparison after choosing the name.",
+      "ur": "نام منتخب کرنے کے بعد موازنہ چلائیں۔"
+    },
+    "modelLimit": {
+      "en": "This small model compares supplied measurements, not a real photograph.",
+      "ur": "یہ چھوٹا ماڈل دی گئی پیمائشوں کا موازنہ کرتا ہے، اصل تصویر کا نہیں۔"
+    },
+    "questions": {
+      "en": "Continue to the decision questions",
+      "ur": "فیصلوں کے سوالات کی طرف جائیں"
+    },
+    "reviewTitle": {
+      "en": "Review the whole investigation",
+      "ur": "پوری مشق کا جائزہ لیں"
+    },
+    "reviewIntro": {
+      "en": "Compare your work with the explanations. A useful answer depends on the examples and names supplied to the model.",
+      "ur": "اپنے کام کا وضاحتوں سے موازنہ کریں۔ مفید جواب کے لیے ماڈل کو دی گئی مثالیں اور نام اہم ہیں۔"
+    },
+    "correct": {
+      "en": "Matches the evidence",
+      "ur": "مثالوں کے مطابق ہے"
+    },
+    "revise": {
+      "en": "Review this part",
+      "ur": "اس حصے کو دوبارہ سمجھیں"
+    },
+    "sortWhy": {
+      "en": "The three USB designs store files. The mouse controls a pointer. Material and appearance can change without changing an object's purpose.",
+      "ur": "تینوں USB ڈیزائن فائلیں محفوظ کرتے ہیں۔ ماؤس پوائنٹر کو چلاتا ہے۔ بناوٹ اور شکل بدلنے پر بھی چیز کا کام ایک رہ سکتا ہے۔"
+    },
+    "orderWhy": {
+      "en": "First prepare varied examples and correct names. Then try a different object. A successful familiar example alone does not check a new design.",
+      "ur": "پہلے الگ مثالیں اور درست نام تیار کریں۔ پھر الگ چیز آزمائیں۔ صرف پہلے سے دیکھی ہوئی چیز کی کامیابی نئی شکل کی جانچ نہیں۔"
+    },
+    "repairWhy": {
+      "en": "A wrong supplied name can change the answer of this recognizer. Correcting the name changes the evidence used by the same comparison function.",
+      "ur": "غلط نام اس ماڈل کا جواب بدل سکتا ہے۔ نام درست کرنے سے اسی موازنہ کرنے والے حساب کو درست معلومات ملتی ہیں۔"
+    },
+    "questionReview": {
+      "en": "Review the decision questions",
+      "ur": "فیصلوں کے سوالات دیکھیں"
+    },
+    "retry": {
+      "en": "Repeat the whole investigation",
+      "ur": "پوری مشق دوبارہ کریں"
+    },
+    "selectedCard": {
+      "en": "Selected: {card}. Choose its group below.",
+      "ur": "منتخب کارڈ: {card}۔ نیچے اس کا گروپ چنیں۔"
+    },
+    "yourChoice": {
+      "en": "Your choice",
+      "ur": "آپ کا جواب"
+    },
+    "correctChoice": {
+      "en": "Correct choice",
+      "ur": "درست جواب"
+    },
+    "practiceResult": {
+      "en": "Practice result",
+      "ur": "مشق کا نتیجہ"
+    },
+    "yourOrder": {
+      "en": "Your order",
+      "ur": "آپ کی ترتیب"
+    },
+    "correctOrder": {
+      "en": "A useful order",
+      "ur": "مفید ترتیب"
+    }
+  }
+}

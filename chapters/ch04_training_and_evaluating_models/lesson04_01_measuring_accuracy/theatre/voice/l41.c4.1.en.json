@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "d7d8a0feae0b96d7f7dd27bbdac77e2cf778950aa9b1bf2dac6975ae3c0f75ae",
+  "text": "Here is how this machine decides. It looks at old fruit that measured about the same and asks how many of them were damaged. You set how many is enough to raise a flag. Change that, and its answers change.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 12.408
+}

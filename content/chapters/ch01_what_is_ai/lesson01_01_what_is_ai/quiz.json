@@ -70,7 +70,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "ai"
+        "learned_program"
       ],
       "stem": "1.1.practice.q3",
       "options": [
@@ -100,7 +100,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "ai"
+        "learned_program"
       ],
       "stem": "1.1.practice.q4",
       "options": [
@@ -130,7 +130,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "learned_program"
+        "narrow_ai"
       ],
       "stem": "1.1.practice.q5",
       "options": [
@@ -160,7 +160,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "learned_program"
+        "narrow_ai"
       ],
       "stem": "1.1.practice.q6",
       "options": [
@@ -250,7 +250,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "narrow_ai"
+        "learned_program"
       ],
       "stem": "1.1.practice.q9",
       "options": [
@@ -280,7 +280,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "narrow_ai"
+        "ai"
       ],
       "stem": "1.1.practice.q10",
       "options": [
@@ -310,7 +310,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "ai"
+        "learned_program"
       ],
       "stem": "1.1.practice.q11",
       "options": [
@@ -340,7 +340,7 @@
       "type": "mcq",
       "level": "lesson",
       "concepts": [
-        "ai"
+        "narrow_ai"
       ],
       "stem": "1.1.practice.q12",
       "options": [

@@ -1,3 +1,4 @@
+import { HeaderAccountContext } from "./features/access/HeaderAccount";
 // App entry implementation. Owner: Majid.
 import {
   AccessEntry,
@@ -13,6 +14,7 @@ import {
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { useEffect, useState } from "react";
 import { App } from "./App";
+import { LessonOnePreview } from "./features/chapter-01/visual-learning/LessonOnePreview";
 import symbol from "./assets/brand/learnai-symbol.png";
 import strings from "./shell-strings.json";
 import "./startup.css";
@@ -55,9 +57,6 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
 /** App Entry at this module boundary. */
 export function AppEntry() {
   const [intro, setIntro] = useState(true);
-  const [preview] = useState(
-    () => import.meta.env.DEV && window.location.hash === "#/lesson/1.1/preview",
-  );
   const [session, setSession] = useState<AccessSession | null>(
     readAccessSession,
   );
@@ -77,7 +76,8 @@ export function AppEntry() {
     setSession(null);
     setCourseOpen(false);
   }
-  if (preview) return <App />;
+  if (import.meta.env.DEV && window.location.hash === "#/lesson/1.1/preview")
+    return <LessonOnePreview />;
   if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
   if (!session) return <AccessEntry onEnter={enter} />;
   if (session.role === "teacher" && !courseOpen)
@@ -89,16 +89,19 @@ export function AppEntry() {
       />
     );
   return (
-    <>
+    <HeaderAccountContext.Provider
+      value={
+        <AccessMenu
+          session={session}
+          onLeave={leave}
+          onTeacher={
+            session.role === "teacher" ? () => setCourseOpen(false) : undefined
+          }
+        />
+      }
+    >
       <App />
-      <AccessMenu
-        session={session}
-        onLeave={leave}
-        onTeacher={
-          session.role === "teacher" ? () => setCourseOpen(false) : undefined
-        }
-      />
       <GuidancePanel />
-    </>
+    </HeaderAccountContext.Provider>
   );
 }

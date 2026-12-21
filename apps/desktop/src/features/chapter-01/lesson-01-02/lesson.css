@@ -12,7 +12,7 @@
 .l12 * {
   box-sizing: border-box;
 }
-.l12 main {
+.l12 main:where(:not(.lesson-two-content)) {
   max-width: 1460px;
   margin: auto;
   padding: 38px 32px 70px;
@@ -43,7 +43,7 @@
   gap: 24px;
   margin-bottom: 30px;
 }
-.l12 h1 {
+.l12 h1:where(:not(.lesson-two-content h1)) {
   font-size: clamp(30px, 3vw, 46px);
   line-height: 1.16;
   letter-spacing: -1.5px;
@@ -308,6 +308,7 @@
 .l12-timeline {
   display: grid;
   grid-template-columns: 1fr auto;
+  flex: 0 0 100%;
   gap: 10px;
   font-size: 11px;
   color: var(--muted);
@@ -444,7 +445,7 @@
   .l12-duration {
     white-space: normal;
   }
-  .l12 main {
+  .l12 main:where(:not(.lesson-two-content)) {
     padding: 24px 18px;
   }
 }
@@ -478,7 +479,7 @@
   .l12-caption {
     padding: 20px;
   }
-  .l12 h1 {
+  .l12 h1:where(:not(.lesson-two-content h1)) {
     letter-spacing: -1px;
   }
 }
@@ -1143,4 +1144,84 @@
   line-height: 1.7;
   color: #655b75;
   margin: 7px 0 0;
+}
+/* Lesson 1.2 shares Lesson 1.1's frame, introduction and transport. */
+#root .l12-matched {
+  --ink: #193c53;
+  --accent: #176e70;
+  --muted: #48667d;
+  --border: #cbdced;
+  background: #eef5ff;
+  font-family: inherit;
+}
+#root .l12-matched > main:not(.lesson-two-content) {
+  padding-block: 16px 22px;
+}
+#root .l12-matched main:not(.lesson-two-content) .ai-intro-heading h1 {
+  letter-spacing: normal;
+  font-size: clamp(1.55rem, 2.25vw, 1.85rem);
+  margin: 4px 0 6px;
+}
+#root .l12-matched .ai-intro-sections button {
+  background: #fff;
+  border-color: #d2e1f2;
+  color: #264761;
+  text-align: start;
+}
+#root .l12-matched .ai-intro-sections button[aria-current="step"] {
+  background: #d9f0f0;
+  border-color: #53a5a5;
+  color: #124f50;
+}
+#root .l12-matched .l12-stage {
+  min-height: 0;
+  padding: 16px;
+  border: 1px solid #cbdced;
+  background: #f1f7fc;
+}
+#root .l12-matched .l12-caption {
+  margin-top: 12px;
+}
+#root .l12-matched :is(.l12-activity-slot, .l12-next, .l12-transcript) {
+  background: #fff;
+  border-color: #cbdced;
+}
+#root .traffic-live-control {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 10px;
+}
+
+#root .l12-matched [data-role="controls"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--border);
+}
+
+#root .l12-matched :is(.transport-controls, .setting-controls) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#root .l12-matched [data-control="play-pause"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+#root .l12-matched .course-caption {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+}
+
+#root .l12-matched .course-caption span {
+  color: inherit;
 }

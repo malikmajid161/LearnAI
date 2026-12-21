@@ -2,11 +2,16 @@
 
 **Owner:** Majid
 
-## Open the native desktop app
+## Run or build with Electron on Windows x64
 
-Double-click root `run-desktop.bat`. It opens a local release build, the extracted executable in `apps/desktop/portable/`, or an installed LearnAI app. If none exists, it prints the download/development instructions. The GitHub Windows workflow publishes both a full installer and a smaller portable executable. A portable build needs installed WebView2, but not Rust or Node.
+From the repository root, install dependencies with `npm ci`. Then run:
 
-For live source updates, run `run-desktop.bat --dev` with Rust and Visual Studio C++ build tools installed. Portable/installed builds show their compiled snapshot until replaced with a newer build. Native execution and browser preview are separate checks.
+```powershell
+npm run electron:start --workspace @learnai/desktop
+npm run electron:build --workspace @learnai/desktop
+```
+
+The first command builds the renderer and opens it in Electron. The second creates an unsigned installer in `apps/desktop/dist-electron/`.
 
 ## Run and verify the current web shell
 
@@ -60,11 +65,7 @@ python tests/acceptance/P1-player-01/check_p1_player_01.py
 
 Manual click-through, listening review, native packaging and i3/4 GB performance are recorded separately. Never infer them from unit tests.
 
-## How to run and verify the Windows desktop app
-
-For development, install Rust using rustup and Microsoft C++ Build Tools with the Desktop development with C++ workload, then restart your terminal. Run `npm ci`, then `make run-desktop`, `python tools/dev.py run-desktop`, or double-click `run-desktop.bat` in the repository root. `npm run desktop:info --workspace @learnai/desktop` reports missing prerequisites. The dev server uses port 4330; stop another server occupying that port first.
-
-For a packaged app, open this PR's Windows desktop installer workflow, download the `LearnAI-Windows-x64-<commit>` artifact and unzip it. Run its NSIS setup EXE, then open LearnAI from the Start menu. No Node/Python/Rust installation is needed for the bundled lessons. The included WebView2 setup permits installation without a runtime download. The package is an unsigned development build, not a signed release.
+## Verify the Windows desktop app
 
 Verify the book opening, role selection, Home, both chapters, lesson narration/captions, pause, seeking, mute and keyboard navigation. Close/reopen the app and check saved preview records. Disconnect the network and verify bundled content playback. Record the Windows version and machine specification. Current passwordless preview access remains a known SRS gap, not completed login. Python model training is not yet bundled or exposed by this shell.
 

@@ -1,6 +1,8 @@
+import { CourseBack } from "../../../CourseBack";
+import introductionCover from "../../../assets/chapter-covers/chapter-01.png";
 import { HeaderAccount } from "../../access/HeaderAccount";
 // Live introductory lesson: canonical player clock, original Stage rigs, real digit model. Owner: Majid.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, lazy, Suspense } from "react";
 import {
   createPlayer,
   PlayerView,
@@ -9,54 +11,28 @@ import {
   type PlayerLabels,
 } from "@learnai/player";
 import { World } from "@learnai/stage/world";
+import { readDigit } from "@learnai/widgets-sim/everyday-ai";
 import { BrandLogo } from "../../../BrandLogo";
 import {
   useInterfaceLanguage,
   InterfaceLanguageSwitch,
 } from "../../../InterfaceLanguage";
-import { AILabFloor, SCHOOL_CARD, SCHOOL_SCANNER, labCast } from "./AILabFloor";
-import { FaceUnlockLab } from "./FaceUnlockLab";
-import "./ai-lab.css";
-import { OfflineAudio, type Clip } from "../../../audio";
+import { OfflineAudio } from "../../../audio";
 import { text } from "../../../runtime";
 import { ChapterNavigation } from "../ChapterNavigation";
-import { advanceToLessonTwo, pageHash } from "../../../navigation";
+import {
+  LearningWhatIf,
+  LessonTimeline,
+  LessonTranscript,
+} from "./LearningLayout";
+import { pageHash } from "../../../navigation";
 import content from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/introduction.json";
-const voiceDirectory =
-  "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/introduction/";
-const voiceManifests = import.meta.glob<{ clips: Clip[] }>(
-  "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/introduction/manifest.json",
-  { eager: true, import: "default" },
+import digits from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/widget-config/digit-model.json";
+const Room = lazy(() =>
+  import("@learnai/stage/room3d").then((m) => ({ default: m.LearningRoom3D })),
 );
-const bundledVoice = import.meta.glob<string>(
-  "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/introduction/*/*.wav",
-  { eager: true, query: "?url", import: "default" },
-);
-const clipUrls = Object.fromEntries(
-  Object.entries(bundledVoice).map(([path, url]) => [
-    path.slice(voiceDirectory.length),
-    url,
-  ]),
-);
-const clips = (
-  voiceManifests[voiceDirectory + "manifest.json"]?.clips ?? []
-).filter((clip) => clipUrls[clip.path]);
-const languagesWithCompleteNarration = new Set(
-  ["en", "ur"].filter((language) =>
-    content.sections.every((section) =>
-      section.lines.every((_, index) =>
-        clips.some(
-          (clip) =>
-            clip.language === language &&
-            clip.id === `intro.${section.id}.${index}`,
-        ),
-      ),
-    ),
-  ),
-);
-const workflowKeys = ["input", "task", "check"] as const;
 
-/** Move the cast between the input, task, and verification stations on the player clock. */
+/** Content supplies dialogue, not predictions. All narration IDs are new to avoid stale audio. */
 export function introductionScene(): Scene {
   return {
     schema_version: 1,
@@ -66,104 +42,74 @@ export function introductionScene(): Scene {
     introduces: ["ai", "learned_program", "narrow_ai"],
     builds_on: [],
     beats: content.sections.flatMap((section, sectionIndex) =>
-      section.lines.map((_, lineIndex) => {
-        const id = `intro.${section.id}.${lineIndex}`;
-        const arrival = labCast(lineIndex);
-        const start = labCast(
-          lineIndex === 0 && sectionIndex > 0 ? 2 : Math.max(0, lineIndex - 1),
-        );
-        if (section.id === "hallway" && lineIndex === 0) {
-          start[1].at = { x: 12, y: 40 };
-        }
-        const schoolEntrance = section.id === "hallway";
-        const walking: Scene["beats"][number]["animation"]["actions"] =
-          arrival.map((actor, index) => ({
-            at: schoolEntrance && index === 1 ? 100 : index * 90,
-            target: actor.id,
-            do: "move" as const,
-            name: "walk",
-            args: {
-              to: actor.at,
-              duration: lineIndex === 0 && sectionIndex > 0 ? 1040 : 720,
+      section.lines.map((line, lineIndex) => ({
+        id: `intro.${section.id}.${lineIndex}`,
+        type: "example" as const,
+        narration: { string: `intro.${section.id}.${lineIndex}` },
+        animation: {
+          start: {
+            characters: [
+              { id: "teacher", rig: "teacher", at: { x: 30, y: 82 } },
+              { id: "student", rig: "student", at: { x: 66, y: 82 } },
+            ],
+            objects: [],
+          },
+          actions: [
+            {
+              at: 0,
+              target: line.speaker,
+              do: "move" as const,
+              name: "react",
+              args: {},
             },
-          }));
-        if (schoolEntrance && lineIndex < 2) {
-          walking.unshift({
-            at: 0,
-            target: "student",
-            do: "move",
-            name: "pick_up",
-            args: { object: SCHOOL_CARD.id },
-          });
-        }
-        if (schoolEntrance && lineIndex === 1) {
-          walking.push({
-            at: 900,
-            target: "student",
-            do: "move",
-            name: "place",
-            args: { object: SCHOOL_CARD.id, to: SCHOOL_SCANNER, duration: 450 },
-          });
-        }
-        return {
-          id,
-          type: lineIndex === 0 ? "example" : "simple",
-          narration: {
-            string: id,
-            audio: Object.fromEntries(
-              clips
-                .filter((clip) => clip.id === id)
-                .map((clip) => [clip.language, clip.path]),
-            ),
-          },
-          animation: {
-            start: {
-              characters: start,
-              objects: schoolEntrance
-                ? [
-                    {
-                      ...SCHOOL_CARD,
-                      at:
-                        lineIndex === 2
-                          ? SCHOOL_SCANNER
-                          : { x: start[1].at.x + 4.6, y: start[1].at.y - 13 },
-                    },
-                  ]
-                : [],
-            },
-            actions: walking,
-          },
-          advance: {
-            on: "timer",
-            ms:
-              lineIndex === section.lines.length - 1
-                ? section.classSeconds * 1000
-                : 300,
-          },
-        };
-      }),
+            ...(sectionIndex === 0 && lineIndex === 0
+              ? [
+                  {
+                    at: 0,
+                    target: "student",
+                    do: "move" as const,
+                    name: "walk",
+                    args: { to: { x: 62, y: 82 }, duration: 1800 },
+                  },
+                ]
+              : []),
+          ],
+        },
+        advance: {
+          on: "timer" as const,
+          ms: 600,
+        },
+      })),
     ),
   };
 }
 
 export function AIIntroduction() {
-  const { language, setLanguage } = useInterfaceLanguage();
+  const { language } = useInterfaceLanguage();
   const [, redraw] = useState(0);
   const [started, setStarted] = useState(false);
+  const [sample, setSample] = useState(0);
   const ui = (key: keyof typeof content.ui) => content.ui[key][language];
   const runtime = useMemo(() => {
     const world = new World();
-    world.setup({ characters: labCast(0), objects: [] });
+    world.setup({
+      characters: [
+        { id: "teacher", rig: "teacher", at: { x: 30, y: 82 } },
+        { id: "student", rig: "student", at: { x: 66, y: 82 } },
+      ],
+      objects: [],
+    });
     const strings = Object.fromEntries(
       content.sections.flatMap((section) =>
         section.lines.map((line, i) => [`intro.${section.id}.${i}`, line.text]),
       ),
     );
+    const defects: unknown[] = [];
     const audio = new OfflineAudio(
-      clips,
-      clipUrls,
+      [],
+      {},
       () => player.getState().clockMs,
-      () => redraw((n) => n + 1),
+      () => {},
     );
     const player = createPlayer({
       scene: introductionScene(),
@@ -197,11 +143,9 @@ export function AIIntroduction() {
         newId: () => crypto.randomUUID(),
         now: () => new Date().toISOString(),
       },
-      log: (defect) => {
-        if (defect.code !== "audio_missing") console.warn(defect);
-      },
+      log: (defect) => defects.push(defect),
     });
-    return { world, player, audio };
+    return { world, player, audio, defects };
     // Language is updated on the existing player below, preserving position.
   }, []);
   useEffect(() => {
@@ -238,11 +182,6 @@ export function AIIntroduction() {
   }, [runtime]);
   useEffect(() => runtime.player.setLang(language), [language, runtime]);
   const state = runtime.player.getState();
-  useEffect(() => {
-    if (!state.finished) return;
-    const timer = window.setTimeout(advanceToLessonTwo, 4000);
-    return () => window.clearTimeout(timer);
-  }, [state.finished]);
   const sectionIndex = Math.max(
     0,
     content.sections.findIndex((s) =>
@@ -250,49 +189,23 @@ export function AIIntroduction() {
     ),
   );
   const section = content.sections[sectionIndex];
-  const station = Math.max(
-    0,
-    section.lines.findIndex(
-      (_, i) => state.beatId === `intro.${section.id}.${i}`,
-    ),
-  );
-  const sceneWorld = runtime.world.snapshot();
-  const scannedCard = sceneWorld.props.find(
-    (prop) =>
-      !prop.heldBy &&
-      prop.at.x === SCHOOL_SCANNER.x &&
-      prop.at.y === SCHOOL_SCANNER.y,
-  );
-  const cardOnSchoolList = scannedCard?.asset === SCHOOL_CARD.asset;
-  const speaker = section.lines[station].speaker;
-  const clipDuration = runtime.audio.durationMs(state.beatId, language);
-  const spokenMs = clipDuration ?? Math.max(2000, 55 * state.caption.length);
-  const classPrompt =
-    station === section.lines.length - 1 &&
-    state.clockMs >= spokenMs &&
-    !state.finished;
-  const secondsLeft = Math.max(
-    0,
-    Math.ceil(section.classSeconds - (state.clockMs - spokenMs) / 1000),
-  );
-  const reduceMotion =
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  const hasNarration = clipDuration !== null;
   const labels = Object.fromEntries(
-    PLAYER_LABEL_IDS.map((id) => [
-      id,
-      id === "lang.ur" ? "اردو" : text(id, language),
-    ]),
+    PLAYER_LABEL_IDS.map((id) => [id, id === "lang.ur" ? "اردو" : text(id)]),
   ) as PlayerLabels;
-  const select = (index: number) => {
+  const selected = digits.samples[sample];
+  const answer = readDigit(digits.centroids, selected.pixels);
+  const selectLine = (index: number) => {
     if (!started) {
       runtime.player.start();
       setStarted(true);
     }
+    runtime.player.seek?.(index);
+  };
+  const select = (index: number) => {
     const offset = content.sections
       .slice(0, index)
       .reduce((sum, s) => sum + s.lines.length, 0);
-    runtime.player.seek?.(offset);
+    selectLine(offset);
   };
   return (
     <div
@@ -320,11 +233,11 @@ export function AIIntroduction() {
         showCrumbs={false}
       />
       <main>
+        <CourseBack href={pageHash("chapter")} />
         <header className="ai-intro-heading">
           <p className="eyebrow">{ui("chapter")} · 1.1</p>
           <h1>{ui("title")}</h1>
           <p>{ui("subtitle")}</p>
-          <p className="ai-class-time">{ui("classTime")}</p>
         </header>
         <nav className="ai-intro-sections" aria-label={ui("sections")}>
           {content.sections.map((part, i) => (
@@ -346,177 +259,82 @@ export function AIIntroduction() {
               onHint={() =>
                 window.dispatchEvent(new Event("learnai:open-guidance"))
               }
-              captionInStage
-              onLanguageChange={setLanguage}
-              reduceMotion={reduceMotion}
-              status={
-                hasNarration ? undefined : (
-                  <p className="ai-voice-gap">{ui("voiceGap")}</p>
-                )
+              status={<p className="ai-voice-gap">{ui("voiceGap")}</p>}
+              stage={
+                <div className="ai-intro-live">
+                  <Suspense fallback={<div className="room-loading" />}>
+                    <Room
+                      state={runtime.world.snapshot()}
+                      title={section.title[language]}
+                      labels={{
+                        teacher: ui("teacher"),
+                        student: ui("student"),
+                      }}
+                      speaking={false}
+                    />
+                  </Suspense>
+                  <div className="ai-scene-title">
+                    {section.title[language]}
+                  </div>
+                </div>
               }
               activity={
-                state.finished ? (
-                  <p className="ai-class-prompt" role="status">
-                    {ui("nextLessonAuto")}
-                  </p>
-                ) : (
-                  classPrompt && (
-                    <section
-                      className="ai-class-prompt"
-                      dir={language === "ur" ? "rtl" : "ltr"}
-                    >
-                      <div>
-                        <strong>{ui("classActivity")}</strong>
-                        <p>{section.classPrompt[language]}</p>
-                      </div>
-                      <span
-                        className="ai-class-clock"
-                        aria-hidden="true"
-                        dir="ltr"
-                      >
-                        {Math.floor(secondsLeft / 60)}:
-                        {String(secondsLeft % 60).padStart(2, "0")}
-                      </span>
-                    </section>
-                  )
-                )
-              }
-              stage={
-                section.id === "face" ? (
-                  <FaceUnlockLab
-                    lessonWorld={runtime.world.snapshot()}
-                    lessonStation={station}
-                    lessonSpeaker={
-                      state.paused || classPrompt ? undefined : speaker
-                    }
-                    reducedMotion={reduceMotion}
-                    pauseLesson={() => runtime.player.pause()}
-                    autoPlay={classPrompt}
-                    lessonPaused={state.paused}
-                  />
-                ) : (
-                  <div className="ai-lab">
-                    <div className="ai-lab-room">
-                      <AILabFloor
-                        actorLabels={{
-                          teacher: ui("teacher"),
-                          student: ui("student"),
-                        }}
-                        world={sceneWorld}
-                        station={station}
-                        topic={section.id}
-                        sceneLabel={
-                          section.id === "hallway"
-                            ? ui("schoolEntrance")
-                            : undefined
-                        }
-                        speaker={
-                          (state.paused || classPrompt) &&
-                          !runtime.audio.isSpeaking()
-                            ? undefined
-                            : speaker
-                        }
-                        reducedMotion={reduceMotion}
-                        cardVerified={
-                          section.id === "hallway" && station === 2
-                            ? cardOnSchoolList
-                            : undefined
-                        }
-                      />
-                      <p
-                        className="ai-lab-speaker"
-                        dir={language === "ur" ? "rtl" : "ltr"}
-                      >
-                        {ui(speaker === "teacher" ? "teacher" : "student")}
-                      </p>
-                    </div>
-                    <section
-                      className="ai-lab-board"
-                      dir={language === "ur" ? "rtl" : "ltr"}
-                    >
-                      <h2>{section.title[language]}</h2>
-                      {section.id === "hallway" ? (
-                        <ol className="ai-hallway-transcript">
-                          <li aria-current={station === 0 ? "step" : undefined}>
-                            <div>
-                              <strong>{ui("schoolCard")}</strong>
-                              <p>{section.workflow[0][language]}</p>
-                            </div>
-                          </li>
-                          <li aria-current={station === 1 ? "step" : undefined}>
-                            <div>
-                              <strong>{ui("cardScanner")}</strong>
-                              <p>
-                                {station === 2
-                                  ? section.workflow[1][language]
-                                  : ui(
-                                      scannedCard
-                                        ? "cardScanning"
-                                        : "cardWaiting",
-                                    )}
-                              </p>
-                            </div>
-                          </li>
-                          {station === 2 && (
-                            <li
-                              aria-current="step"
-                              data-result={cardOnSchoolList ? "right" : "wrong"}
-                            >
-                              <span aria-hidden="true">
-                                {cardOnSchoolList ? "✓" : "×"}
-                              </span>
-                              <div>
-                                <strong>
-                                  {ui(
-                                    cardOnSchoolList
-                                      ? "cardVerified"
-                                      : "cardMissing",
-                                  )}
-                                </strong>
-                              </div>
-                            </li>
-                          )}
-                        </ol>
-                      ) : (
-                        <ol>
-                          {section.workflow.map((step, i) => (
-                            <li
-                              key={workflowKeys[i]}
-                              aria-current={station === i ? "step" : undefined}
-                            >
-                              <span className="ai-lab-number">{i + 1}</span>
-                              <div>
-                                <strong>{ui(workflowKeys[i])}</strong>
-                                {i <= station && <p>{step[language]}</p>}
-                              </div>
-                            </li>
-                          ))}
-                        </ol>
-                      )}
-                    </section>
+                <section className="ai-workflow">
+                  <p className="eyebrow">{ui("example")}</p>
+                  <div>
+                    {section.workflow.map((step, i) => (
+                      <article key={i}>
+                        <span>
+                          {ui((["input", "task", "check"] as const)[i])}
+                        </span>
+                        <p>{step[language]}</p>
+                      </article>
+                    ))}
                   </div>
-                )
+                  {section.id === "pictures" && (
+                    <div className="ai-digit-experiment">
+                      <svg
+                        viewBox="0 0 80 80"
+                        role="img"
+                        aria-label={ui("pictureLabel")}
+                      >
+                        {selected.pixels.map((p, i) => (
+                          <rect
+                            key={i}
+                            x={(i % 8) * 10}
+                            y={Math.floor(i / 8) * 10}
+                            width="10"
+                            height="10"
+                            fill={`rgb(${255 - p * 15},${255 - p * 15},${255 - p * 15})`}
+                          />
+                        ))}
+                      </svg>
+                      <div>
+                        <p>
+                          {ui("answer")}:{" "}
+                          <strong>{answer ?? ui("unknown")}</strong>
+                        </p>
+                        <p>
+                          {ui("actual")}: {selected.truth}
+                        </p>
+                        <button
+                          onClick={() =>
+                            setSample((sample + 1) % digits.samples.length)
+                          }
+                        >
+                          {ui("sample")}
+                        </button>
+                      </div>
+                      <p>{ui("digitLimit")}</p>
+                    </div>
+                  )}
+                  <small>{ui("note")}</small>
+                </section>
               }
             />
           ) : (
             <section className="ai-intro-cover">
-              <div className="ai-cover-floor">
-                <AILabFloor
-                  actorLabels={{
-                    teacher: ui("teacher"),
-                    student: ui("student"),
-                  }}
-                  world={runtime.world.snapshot()}
-                  station={0}
-                  topic="face"
-                  stationLabels={[
-                    ui("camera"),
-                    ui("screenCompare"),
-                    ui("actual"),
-                  ]}
-                  reducedMotion
-                />
-              </div>
+              <img src={introductionCover} alt="" width="1536" height="1024" />
               <div>
                 <p className="eyebrow">{ui("chapter")} · 1.1</p>
                 <h2>{ui("title")}</h2>
@@ -530,13 +348,21 @@ export function AIIntroduction() {
                 >
                   {ui("start")} <span aria-hidden="true">▶</span>
                 </button>
-                {!languagesWithCompleteNarration.has(language) && (
-                  <p className="ai-voice-gap">{ui("voiceGap")}</p>
-                )}
+                <p className="ai-voice-gap">{ui("voiceGap")}</p>
               </div>
             </section>
           )}
         </div>
+        {started && (
+          <LessonTimeline
+            beatId={state.beatId}
+            soundEnabled={runtime.audio.isEnabled()}
+            onSelect={selectLine}
+            onToggleSound={() =>
+              runtime.audio.setEnabled(!runtime.audio.isEnabled())
+            }
+          />
+        )}
         <nav className="ai-section-actions">
           <button
             disabled={sectionIndex === 0}
@@ -551,6 +377,8 @@ export function AIIntroduction() {
             {ui("next")}
           </button>
         </nav>
+        <LearningWhatIf onOpen={() => runtime.player.pause()} />
+        <LessonTranscript lang={language} onSelect={selectLine} />
       </main>
       <footer>
         <a href="#/lesson/1.1/practice">{ui("practice")}</a>

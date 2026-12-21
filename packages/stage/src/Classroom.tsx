@@ -1,5 +1,6 @@
 // Classroom implementation. Owner: Majid.
 import { useId, type ReactNode } from "react";
+import computerObjects from "./assets/computer-objects.webp";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
 import { walkingPose, bendJoint } from "./presentation";
@@ -11,6 +12,23 @@ export type { MouthPose } from "./Mouth";
 export function ObjectArt({ kind, size = 1 }: { kind: string; size?: number }) {
   const metalId = useId().replace(/:/g, "") + "metal";
   const plasticId = metalId + "plastic";
+  if (kind.startsWith("usb") || kind === "mouse") {
+    const column =
+      kind === "mouse" ? 2 : /plastic|compact|new-b/.test(kind) ? 1 : 0;
+    return (
+      <svg
+        x={-48 * size}
+        y={-28 * size}
+        width={96 * size}
+        height={56 * size}
+        viewBox={`${column * 724} 100 724 540`}
+        overflow="hidden"
+        aria-hidden="true"
+      >
+        <image href={computerObjects} width="2172" height="724" />
+      </svg>
+    );
+  }
   if (["phone", "paper", "book"].includes(kind))
     return (
       <g transform={`scale(${size})`}>
@@ -918,3 +936,5 @@ export function Classroom({
 }
 
 export { DiscoveryRoom } from "./DiscoveryRoom";
+
+export { CastArt } from "./CastArt";

@@ -1,4 +1,5 @@
-import { HeaderAccount } from "./features/access/HeaderAccount";
+import { LessonOneActivity } from "./features/chapter-01/activity/LessonOneActivity";
+import { LessonTwoActivity } from "./features/chapter-01/activity/LessonTwoActivity";
 import { useEffect, useState } from "react";
 import { AIIntroduction } from "./features/chapter-01/visual-learning/AIIntroduction";
 import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
@@ -6,15 +7,11 @@ import { GuidedCourse } from "./features/guided-learning/GuidedCourse";
 import { ChapterTwo } from "./features/chapter-02/ChapterTwo";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { LessonTwo } from "./features/chapter-01/lesson-01-02/LessonTwo";
-import { BrandLogo } from "./BrandLogo";
-import { LessonOneActivity } from "./features/chapter-01/activity/LessonOneActivity";
 import { CourseHome } from "./CourseHome";
 import {
   ChapterQuiz,
-  quizText,
   type QuizSession,
 } from "./features/chapter-01/quiz/ChapterQuiz";
-import { ChapterNavigation } from "./features/chapter-01/ChapterNavigation";
 import {
   readPreviewResults,
   recordPreviewResult,
@@ -22,7 +19,7 @@ import {
 } from "./features/chapter-01/quiz/preview-results";
 import { readPage, pageHash, type Page } from "./navigation";
 export function App() {
-  const { language: interfaceLanguage, setLanguage } = useInterfaceLanguage();
+  const { language: interfaceLanguage } = useInterfaceLanguage();
   const [page, setPage] = useState<Page>(() => readPage(window.location.hash));
   const [quizSummary, setQuizSummary] = useState(readPreviewResults);
   const [quizSession, setQuizSession] = useState<QuizSession | null>(null);
@@ -49,46 +46,8 @@ export function App() {
   if (page === "guided-course") return <GuidedCourse />;
   if (page === "chapter-two") return <ChapterTwo />;
   if (page === "lesson-two") return <LessonTwo />;
-  if (page === "activity")
-    return (
-      <div className="app-shell lesson-shell">
-        <header className="topbar">
-          <a
-            className="brand"
-            href="#/home"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("home");
-            }}
-          >
-            <BrandLogo />
-          </a>
-          <button onClick={() => navigate("chapter")}>
-            ← {quizText("quiz.back", lang)}
-          </button>
-          <div className="language-switch">
-            {(["en", "ur"] as const).map((value) => (
-              <button
-                key={value}
-                aria-pressed={lang === value}
-                onClick={() => setLanguage(value)}
-              >
-                {quizText(value === "en" ? "quiz.english" : "quiz.roman", lang)}
-              </button>
-            ))}
-          </div>
-          <HeaderAccount />
-        </header>
-        <ChapterNavigation
-          active="activity"
-          navigate={navigate}
-          lang={interfaceLanguage}
-        />
-        <main>
-          <LessonOneActivity />
-        </main>
-      </div>
-    );
+  if (page === "lesson-two-activity") return <LessonTwoActivity />;
+  if (page === "activity") return <LessonOneActivity />;
   if (page === "quiz")
     return (
       <ChapterQuiz

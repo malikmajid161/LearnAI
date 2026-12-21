@@ -1,4 +1,6 @@
 # Chapter 2 implementation specification
+
+Scope clarification: builder:majid applies to lesson visuals and quizzes only. All activity deletion, replacement and rebuilding is assigned and authorized to builder:khuzaima under plans/all-chapters-activity-handoff.md.
 Status: spec-approved (owner request in chat, 25 November 2026)
 Lock: builder:majid
 Scope: all three Chapter 2 lessons, scene experiments, independent learning activities, mixed assessment and local guidance integration, authorized by the owner request to complete Chapter 2. No acceptance tests or contracts are edited.

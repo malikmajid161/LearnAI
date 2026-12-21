@@ -125,7 +125,8 @@ export function startAssessment(input: {
   validateItems(input.items);
   if (!input.id || !Number.isFinite(input.now))
     throw new Error("invalid_assessment_start");
-  const scored = input.history.filter((result) => result.mode === "scored");
+  // Every chapter attempt is scored on actual marks. Retries are unlimited.
+  const scored = input.history.filter((result) => result.mode !== "practice");
   const chapterHistory = input.history.filter(
     (result) => result.mode !== "practice",
   );
@@ -134,12 +135,7 @@ export function startAssessment(input: {
     chapterHistory.some((result) => result.passed)
   )
     throw new Error("chapter_already_passed");
-  const mode =
-    input.scope === "practice"
-      ? "practice"
-      : scored.length < 3
-        ? "scored"
-        : "completion";
+  const mode = input.scope === "practice" ? "practice" : "scored";
   if (
     mode !== "practice" &&
     (!Number.isFinite(input.durationMs) || input.durationMs! <= 0)
@@ -150,9 +146,7 @@ export function startAssessment(input: {
     number:
       mode === "practice"
         ? input.history.filter((r) => r.mode === "practice").length + 1
-        : mode === "completion"
-          ? 4
-          : scored.length + 1,
+        : scored.length + 1,
     mode,
     startedAt: input.now,
     deadline: mode === "practice" ? null : input.now + input.durationMs!,
@@ -224,14 +218,7 @@ export function submitAssessment(
     (item) => session.responses[item.id] === item.correctOptionId,
   ).length;
   const actualScore = correct / session.items.length;
-  const awardedScore =
-    session.mode === "practice"
-      ? 0
-      : session.mode === "completion"
-        ? complete
-          ? constants.PASS_THRESHOLD
-          : 0
-        : actualScore;
+  const awardedScore = session.mode === "practice" ? 0 : actualScore;
   return {
     ...session,
     outcome: {
@@ -241,10 +228,7 @@ export function submitAssessment(
       actualScore,
       awardedScore,
       passed:
-        session.mode !== "practice" &&
-        (session.mode === "completion"
-          ? complete
-          : actualScore >= constants.PASS_THRESHOLD),
+        session.mode !== "practice" && actualScore >= constants.PASS_THRESHOLD,
       reason: remaining === 0 ? "timeout" : "student",
       submittedAt: now,
     },

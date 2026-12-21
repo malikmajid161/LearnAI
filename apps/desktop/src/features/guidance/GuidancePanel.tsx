@@ -1,4 +1,5 @@
 // Guidance panel implementation. Owner: Majid.
+import { CastArt } from "@learnai/stage/classroom";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { useEffect, useRef, useState } from "react";
 import { retrieveGuidance } from "@learnai/progress/guidance";
@@ -138,11 +139,7 @@ export function GuidancePanel() {
         onClick={() => setOpen(!open)}
       >
         <span className="robo-guide-icon" aria-hidden="true">
-          <span className="robo-guide-face">
-            <i />
-            <i />
-          </span>
-          <span className="robo-guide-mouth" />
+          <CastArt character="robot" portrait />
         </span>
         <span className="guidance-label-hidden">{t("open")}</span>
       </button>
@@ -181,17 +178,13 @@ export function GuidancePanel() {
                 className="guidance-conversation"
                 ref={conversation}
                 role="log"
-                aria-label="Conversation with Robo"
+                aria-label={ur ? "روبو سے گفتگو" : "Conversation with Robo"}
                 aria-live="polite"
               >
                 {turns.length === 0 ? (
                   <div className="guidance-empty">
                     <span className="robo-guide-icon" aria-hidden="true">
-                      <span className="robo-guide-face">
-                        <i />
-                        <i />
-                      </span>
-                      <span className="robo-guide-mouth" />
+                      <CastArt character="robot" portrait />
                     </span>
                     <h3>
                       {ur

@@ -131,22 +131,20 @@ test("invalid banks and impossible/duplicate coverage cannot start an assessment
   ).toThrow("invalid_assessment_duration");
 });
 
-test("three failures offer the fourth completion attempt, with actual marks kept separate", () => {
+test("a fourth attempt is scored on actual marks, with no completion credit", () => {
   expect(start().number).toBe(1);
   expect(start([failure]).number).toBe(2);
   expect(start([failure, failure]).number).toBe(3);
   const fourth = answered(2, [failure, failure, failure]);
-  expect(fourth).toMatchObject({ number: 4, mode: "completion" });
-  const submitted = submitAssessment(fourth, 3000);
-  expect(submitted.outcome).toMatchObject({
+  expect(fourth).toMatchObject({ number: 4, mode: "scored" });
+  expect(submitAssessment(fourth, 3000).outcome).toMatchObject({
     actualScore: 0.2,
-    awardedScore: 0.7,
-    passed: true,
-    mode: "completion",
+    awardedScore: 0.2,
+    passed: false,
   });
-  expect(() => start([failure, failure, failure, submitted.outcome!])).toThrow(
-    "chapter_already_passed",
-  );
+  expect(
+    submitAssessment(answered(7, [failure, failure, failure]), 3000).outcome,
+  ).toMatchObject({ actualScore: 0.7, passed: true });
 });
 
 test("an earlier pass stays passed and practice never awards chapter credit", () => {
@@ -208,7 +206,7 @@ test("interruption preserves the original deadline and expiry submits recorded p
   );
 });
 
-test("an unfinished completion attempt earns no completion credit", () => {
+test("an unfinished late attempt earns only its actual marks", () => {
   const fourth = changeAssessmentResponse(
     start([failure, failure, failure]),
     items[0].id,
@@ -217,7 +215,7 @@ test("an unfinished completion attempt earns no completion credit", () => {
   );
   expect(submitAssessment(fourth, 62000).outcome).toMatchObject({
     actualScore: 0.1,
-    awardedScore: 0,
+    awardedScore: 0.1,
     passed: false,
   });
 });

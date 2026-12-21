@@ -1,0 +1,36 @@
+const { app, BrowserWindow, Menu, dialog } = require("electron");
+const path = require("node:path");
+
+const rendererPath = app.isPackaged
+  ? path.join(__dirname, "dist", "index.html")
+  : path.join(__dirname, "..", "dist", "index.html");
+
+async function openWindow() {
+  const window = new BrowserWindow({
+    width: 1280,
+    height: 800,
+    show: false,
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+
+  window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  window.webContents.on("will-navigate", (event) => event.preventDefault());
+  window.once("ready-to-show", () => window.show());
+  await window.loadFile(rendererPath);
+}
+
+app.whenReady().then(async () => {
+  Menu.setApplicationMenu(null);
+  try {
+    await openWindow();
+  } catch (error) {
+    dialog.showErrorBox("LearnAI", String(error));
+    app.exit(1);
+  }
+});
+
+app.on("window-all-closed", () => app.quit());

@@ -6,7 +6,7 @@ Lesson content is authored sequentially. Lesson 1.1 has an implemented scene, an
 
 | Ch | Chapter | Lessons |
 |---|---|---|
-| 1 | What is AI? | 1.1 What is AI? (opens with AI around us); 1.2 AI versus ordinary software |
+| 1 | What is AI? | 1.1 What is AI? (opens with AI around us); 1.2 AI versus ordinary software; 1.3 AI in everyday life (owner-approved 16 December 2026) |
 | 2 | Data: the fuel of AI | 2.1 Types of data; 2.2 Labels and datasets; 2.3 Data quality and bias |
 | 3 | How machines learn | 3.1 Learning from examples; 3.2 Training versus testing data; 3.3 Learning without labels |
 | 4 | Training and evaluating models | 4.1 Measuring accuracy; 4.2 Reading errors; 4.3 Overfitting and underfitting |
@@ -17,7 +17,7 @@ Lesson content is authored sequentially. Lesson 1.1 has an implemented scene, an
 | 9 | Generative AI and prompt engineering | 9.1 How generative AI works; 9.2 Prompt engineering; 9.3 Text and image generation |
 | 10 | Responsible AI | 10.1 Bias and fairness; 10.2 Privacy and safety; 10.3 Misinformation and fake media |
 
-Total: 10 chapters, 27 lessons. Chapter 7 has the most lessons because it is where the dataset-to-model chain runs end to end.
+Total: 10 chapters, 28 lessons, following the owner-authorized addition of Lesson 1.3. Chapter 7 has the most lessons because it is where the dataset-to-model chain runs end to end.
 
 ## Final Project Workspace
 

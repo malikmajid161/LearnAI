@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChapterOneActivityLayout } from "./ChapterOneActivityLayout";
 import { useInterfaceLanguage } from "../../../InterfaceLanguage";
 import { pageHash } from "../../../navigation";
 import { compareDemoFace, demoFaces } from "../visual-learning/DemoFace";
@@ -7,7 +8,6 @@ import visitorPortrait from "./assets/scanner-visitor.webp";
 import "./lesson-one-activity.css";
 
 const copy = {
-  lesson: { en: "Lesson 1.1 · Activity", ur: "سبق ۱.۱ · سرگرمی" },
   title: {
     en: "Who Will the Scanner Recognize?",
     ur: "اسکینر کس کو پہچانے گا؟",
@@ -135,13 +135,12 @@ export function LessonOneActivity() {
   }
 
   return (
-    <section className="lesson-one-lab">
-      <header>
-        <p className="eyebrow">{t("lesson")}</p>
-        <h1>{t("title")}</h1>
-        <p>{t("instruction")}</p>
-      </header>
-      <div className="ai-intro-player course-player lesson-one-lab-grid">
+    <ChapterOneActivityLayout
+      lesson="1.1"
+      title={t("title")}
+      instruction={t("instruction")}
+    >
+      <div className="ai-intro-player course-player chapter-one-activity-player lesson-one-lab-grid">
         <div className="lesson-one-lab-scene">
           <div className="lesson-one-lab-device">
             <strong>{t("scanner")}</strong>
@@ -280,6 +279,6 @@ export function LessonOneActivity() {
           )}
         </div>
       </div>
-    </section>
+    </ChapterOneActivityLayout>
   );
 }

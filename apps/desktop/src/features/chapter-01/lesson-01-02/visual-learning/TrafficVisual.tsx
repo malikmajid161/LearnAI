@@ -1,5 +1,6 @@
 // Traffic visual implementation. Owner: Majid.
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { useInterfaceLanguage } from "../../../../InterfaceLanguage";
 import {
   cameraPixels,
   simulateTraffic,
@@ -30,6 +31,7 @@ function junction(
   state: TrafficState,
   x: number,
   label: string,
+  timingText: string,
 ) {
   const y = 230;
   ctx.fillStyle = "#edf1e9";
@@ -108,11 +110,7 @@ function junction(
   ctx.textAlign = "center";
   ctx.fillText(label, x, 35);
   ctx.font = "13px Segoe UI";
-  ctx.fillText(
-    `${state.green === 0 ? "East" : "North"} green · ${Math.ceil(state.remaining)}s remaining`,
-    x,
-    435,
-  );
+  ctx.fillText(`${timingText}`, x, 435);
 }
 /** Traffic Visual at this module boundary. */
 export function TrafficVisual({
@@ -126,19 +124,40 @@ export function TrafficVisual({
   traffic?: "quiet" | "rush";
   hidePrediction?: boolean;
 }) {
+  const { language } = useInterfaceLanguage();
+  const ur = language === "ur";
+  const fixedName = ur ? "مقررہ ٹائمر" : "Fixed timer";
+  const learnedName = ur ? "کیمرے سے اندازہ" : "Camera-based guess";
   const canvas = useRef<HTMLCanvasElement>(null);
-  const fixed = simulateTraffic(seconds, false, section, traffic),
-    learned = simulateTraffic(seconds, true, section, traffic);
+  const frameTime = Math.floor(seconds * 20) / 20;
+  const fixed = useMemo(
+    () => simulateTraffic(frameTime, false, section, traffic),
+    [frameTime, section, traffic],
+  );
+  const learned = useMemo(
+    () => simulateTraffic(frameTime, true, section, traffic),
+    [frameTime, section, traffic],
+  );
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx) return;
     ctx.clearRect(0, 0, 960, 470);
-    junction(ctx, fixed, 240, "Written schedule");
-    junction(ctx, learned, 720, "Camera-informed controller");
+    const timing = (s: TrafficState) => {
+      const left = Math.ceil(s.remaining);
+      return ur
+        ? `${s.green === 0 ? "مشرقی" : "شمالی"} سڑک پر سبز بتی، ${left} سیکنڈ باقی`
+        : `${s.green === 0 ? "East" : "North"} road green · ${left}s left`;
+    };
+    junction(ctx, fixed, 240, fixedName, timing(fixed));
+    junction(ctx, learned, 720, learnedName, timing(learned));
     ctx.font = "11px Segoe UI";
     ctx.textAlign = "left";
     ctx.fillStyle = "#625773";
-    ctx.fillText("Camera thumbnail · east approach", 650, 77);
+    ctx.fillText(
+      ur ? "مشرقی سڑک کی تصویر" : "Camera picture of the east road",
+      650,
+      77,
+    );
     camera(
       ctx,
       learned.cars
@@ -147,7 +166,8 @@ export function TrafficVisual({
       650,
       84,
     );
-  }, [fixed, learned]);
+  }, [fixed, learned, fixedName, learnedName, ur]);
+  const label = (en: string, urText: string) => (ur ? urText : en);
   return (
     <div className="traffic-visual">
       <canvas
@@ -155,12 +175,15 @@ export function TrafficVisual({
         width="960"
         height="470"
         role="img"
-        aria-label={`Two animated traffic junctions. Fixed controller has ${fixed.cleared} cleared cars. Camera-informed controller has ${learned.cleared} cleared cars.`}
+        aria-label={label(
+          "Two animated traffic junctions. Compare their lights and waiting cars.",
+          "دو چلتے ہوئے چوراہے۔ لائٹوں اور انتظار کرتی گاڑیوں کا موازنہ کریں۔",
+        )}
       />
       <div className="traffic-metrics">
         {[
-          ["Written schedule", fixed],
-          ["Camera-informed controller", learned],
+          [fixedName, fixed],
+          [learnedName, learned],
         ].map(([name, value]) => {
           const s = value as TrafficState;
           return (
@@ -168,15 +191,15 @@ export function TrafficVisual({
               <h3>{String(name)}</h3>
               <dl>
                 <div>
-                  <dt>Arrived</dt>
+                  <dt>{label("Arrived", "آئیں")}</dt>
                   <dd>{s.arrivals}</dd>
                 </div>
                 <div>
-                  <dt>Waiting</dt>
+                  <dt>{label("Waiting", "انتظار میں")}</dt>
                   <dd>{s.cars.filter((c) => c.position <= 33).length}</dd>
                 </div>
                 <div>
-                  <dt>Cleared</dt>
+                  <dt>{label("Crossed", "گزر گئیں")}</dt>
                   <dd>{s.cleared}</dd>
                 </div>
               </dl>
@@ -188,35 +211,42 @@ export function TrafficVisual({
         <div className="traffic-model">
           <div>
             <span className="l12-method">
-              Camera model · nearest learned average
+              {label("The camera’s guess", "کیمرے کا اندازہ")}
             </span>
             <h3>
               {hidePrediction
-                ? "Make your prediction below"
+                ? label("Make your own guess", "اپنا اندازہ لگائیں")
                 : learned.demand === "busy"
-                  ? "Busy road predicted"
-                  : "Quiet road predicted"}
+                  ? label("Looks busy", "زیادہ ٹریفک کا اندازہ")
+                  : label("Looks quiet", "کم ٹریفک کا اندازہ")}
             </h3>
             <p>
-              Measured vehicle pixels <strong>{learned.measurement}</strong> ·
-              Quiet average <strong>{learned.means.quiet}</strong> · Busy
-              average <strong>{learned.means.busy}</strong>
+              {label("Car pixels now", "اب گاڑیوں کے پکسل")}{" "}
+              <strong>{learned.measurement}</strong> ·{" "}
+              {label("Quiet example average", "کم ٹریفک کی اوسط")}{" "}
+              <strong>{learned.means.quiet}</strong> ·{" "}
+              {label("Busy example average", "زیادہ ٹریفک کی اوسط")}{" "}
+              <strong>{learned.means.busy}</strong>
             </p>
             <small>
               {section === 8
-                ? "Training labels deliberately swapped for this guided scene."
-                : "Simplified camera data. This model measures colour coverage, not real-world safety."}
+                ? label(
+                    "The example labels are swapped in this scene.",
+                    "اس حصے میں مثالوں کے نام بدل دیے گئے ہیں۔",
+                  )
+                : label(
+                    "This demo measures how much of the picture shows cars.",
+                    "یہ ڈیمو دیکھتا ہے کہ تصویر میں گاڑیاں کتنی جگہ گھیر رہی ہیں۔",
+                  )}
             </small>
           </div>
           <div className="traffic-examples">
             {trainingImages.map((e, i) => (
               <div key={i}>
                 <span>
-                  {section === 8
-                    ? e.label === "busy"
-                      ? "quiet"
-                      : "busy"
-                    : e.label}
+                  {(e.label === "busy") !== (section === 8)
+                    ? label("Busy", "زیادہ ٹریفک")
+                    : label("Quiet", "کم ٹریفک")}
                 </span>
                 <div className="camera-grid">
                   {cameraPixels(e.positions).map((v, j) => (
@@ -234,9 +264,27 @@ export function TrafficVisual({
       {section === 11 && (
         <div className="traffic-applications">
           {[
-            ["Calculator", "Numbers → written formula → total"],
-            ["Speech recognition", "Sound → learned patterns → words"],
-            ["Generative AI", "Prompt → learned model → new content"],
+            [
+              label("Calculator", "کیلکولیٹر"),
+              label(
+                "Add numbers using a fixed rule",
+                "مقررہ اصول سے نمبر جمع کریں",
+              ),
+            ],
+            [
+              label("Speech recognition", "آواز کی پہچان"),
+              label(
+                "Guess spoken words from a recording",
+                "ریکارڈنگ سے الفاظ کا اندازہ لگائیں",
+              ),
+            ],
+            [
+              label("AI writing tool", "اے آئی تحریری ٹول"),
+              label(
+                "Use a request to draft a message",
+                "درخواست سے پیغام کا مسودہ بنائیں",
+              ),
+            ],
           ].map(([name, description]) => (
             <article key={name}>
               <h3>{name}</h3>

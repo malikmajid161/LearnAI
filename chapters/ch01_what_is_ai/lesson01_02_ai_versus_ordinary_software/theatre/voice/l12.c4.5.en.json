@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "35c2dcf97aaafe2b799ffc4921b4824f465207da3be616ae5091c86b7e739ee3",
+  "text": "The model does not understand a real road. It only sees a picture.",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 4.632
+}

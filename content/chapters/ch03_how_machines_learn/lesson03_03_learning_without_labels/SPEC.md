@@ -1,5 +1,9 @@
 # Lesson 3.3: Learning without labels
 
+Activity owner: Khuzaima
+Activity lock: builder:khuzaima
+Activity authorization: plans/all-chapters-activity-handoff.md supersedes older activity exclusions and whole-lesson lock interpretations.
+
 Status: owner-authorized scene build, 26 November 2026. Owner: Majid. Lock: builder:majid.
 Branch: build/cleanup-01. PR #18. Internet: none.
 Introduces: unsupervised_learning, clustering. Builds on: feature, dataset, model, training.

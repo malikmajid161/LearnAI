@@ -4,7 +4,12 @@ import { createRoot } from "react-dom/client";
 import { expect, test, vi } from "vitest";
 import { LessonOneActivity } from "../src/features/chapter-01/activity/LessonOneActivity";
 
+vi.mock("../src/features/access/HeaderAccount", () => ({
+  HeaderAccount: () => null,
+}));
+
 vi.mock("../src/InterfaceLanguage", () => ({
+  InterfaceLanguageSwitch: () => null,
   useInterfaceLanguage: () => ({ language: "en" }),
 }));
 
@@ -40,11 +45,13 @@ test("scans a dropped visitor and a clicked student, then offers the next lesson
     expect(host.querySelector("output")?.textContent).toContain(
       "Gate stays closed",
     );
-    expect(host.querySelector("a")).toBeNull();
+    expect(host.querySelector(".lesson-one-scan-actions a")).toBeNull();
 
     act(() => student.click());
     expect(host.querySelector("output")?.textContent).toContain("Gate open");
-    expect(host.querySelector("a")?.textContent).toBe("Open Lesson 1.2");
+    expect(host.querySelector(".lesson-one-scan-actions a")?.textContent).toBe(
+      "Open Lesson 1.2",
+    );
   } finally {
     act(() => root.unmount());
     vi.unstubAllGlobals();

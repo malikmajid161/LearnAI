@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "03439fd804442c71346edf1467cbed081d859b057037f56e064f33278f1e8668",
+  "text": "That is it. Too close to the examples is overfitting. Too far from them is underfitting. A good model sits in between, and only new data can tell you where. You have finished four chapters. Next, we will look inside a neural network.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 14.76
+}

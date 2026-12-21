@@ -1,0 +1,119 @@
+{
+  "id": "3.2",
+  "chapters": [
+    {
+      "en": "Keep some examples unseen",
+      "ur": "کچھ مثالیں الگ رکھیں"
+    },
+    {
+      "en": "Two roles, no overlap",
+      "ur": "دو کام، کوئی مشترک مثال نہیں"
+    },
+    {
+      "en": "Make a repeatable split",
+      "ur": "دوبارہ ویسی تقسیم"
+    },
+    {
+      "en": "Use the training tray only",
+      "ur": "صرف تربیتی ٹرے لیں"
+    },
+    {
+      "en": "Open the test tray",
+      "ur": "جانچ کی ٹرے کھولیں"
+    },
+    {
+      "en": "Working beyond familiar examples",
+      "ur": "دیکھی ہوئی مثالوں سے آگے"
+    },
+    {
+      "en": "Do not use the test to tune",
+      "ur": "جانچ سے ترتیبات نہ بنائیں"
+    },
+    {
+      "en": "Describe a fair workflow",
+      "ur": "مناسب مراحل بتائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "3.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "split",
+      "text": {
+        "en": "Robo, if our teacher gives us the exam paper a week early and everyone gets full marks, did we learn anything? I think I should not show you all the balls before your test.",
+        "ur": "روبو، اگر استاد ہمیں امتحان کا پرچہ ایک ہفتہ پہلے دے دیں اور سب کے پورے نمبر آئیں، تو کیا ہم نے کچھ سیکھا؟ میرا خیال ہے مجھے امتحان سے پہلے تمہیں ساری گیندیں نہیں دکھانی چاہییں۔"
+      }
+    },
+    {
+      "id": "3.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "split",
+      "text": {
+        "en": "That is the idea. We make two trays. I learn from the first one: that is training data. You hide the second one from me until the end: that is test data. No ball is allowed in both.",
+        "ur": "یہی بات ہے۔ ہم دو ٹرے بناتے ہیں۔ پہلی سے میں سیکھتا ہوں: یہ ٹریننگ ڈیٹا ہے۔ دوسری تم آخر تک مجھ سے چھپا کر رکھو: یہ ٹیسٹ ڈیٹا ہے۔ کوئی گیند دونوں میں نہیں ہو سکتی۔"
+      }
+    },
+    {
+      "id": "3.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "split",
+      "text": {
+        "en": "Dividing them is called a split. If I give you more to learn from, fewer are left to test you. And the computer can shuffle them the same way every time, using a number called a seed.",
+        "ur": "انہیں بانٹنے کو اسپلٹ کہتے ہیں۔ اگر سیکھنے کے لیے زیادہ دوں تو امتحان کے لیے کم بچیں گی۔ اور کمپیوٹر انہیں ہر بار ایک ہی طرح ملا سکتا ہے، ایک نمبر کی مدد سے جسے سیڈ کہتے ہیں۔"
+      }
+    },
+    {
+      "id": "3.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "split",
+      "text": {
+        "en": "Now test me. I take a hidden ball and search my training tray for the ball most like it. Whatever that ball was, that is my answer. This is called a nearest-example classifier.",
+        "ur": "اب میرا امتحان لو۔ میں ایک چھپی ہوئی گیند لیتا ہوں اور ٹریننگ ٹرے میں اس سے سب سے ملتی گیند ڈھونڈتا ہوں۔ وہ جس قسم کی تھی، وہی میرا جواب ہے۔ اسے نیئرسٹ ایگزامپل کلاسیفائر کہتے ہیں۔"
+      }
+    },
+    {
+      "id": "3.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "split",
+      "text": {
+        "en": "You answer first, and only then do I open the real answer. Same answer means correct. Different answer means a mistake. We do this for every ball in the test tray and count.",
+        "ur": "پہلے تم جواب دو، اس کے بعد ہی میں اصل جواب کھولوں گی۔ جواب ایک جیسا تو صحیح۔ الگ تو غلطی۔ ہم ٹیسٹ ٹرے کی ہر گیند کے ساتھ یہی کرتے ہیں اور گنتے ہیں۔"
+      }
+    },
+    {
+      "id": "3.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "split",
+      "text": {
+        "en": "If I do well on balls I never saw, that is called generalisation: I learned the idea, not the balls. But if your test has only easy balls, a strange new ball can still beat me.",
+        "ur": "اگر میں ان گیندوں پر اچھا کروں جو میں نے کبھی نہیں دیکھیں، تو اسے جنرلائزیشن کہتے ہیں: میں نے بات سیکھی، گیندیں نہیں رٹیں۔ لیکن اگر امتحان میں صرف آسان گیندیں تھیں تو کوئی عجیب نئی گیند مجھے پھر بھی ہرا سکتی ہے۔"
+      }
+    },
+    {
+      "id": "3.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "split",
+      "text": {
+        "en": "So what if I test you, change your settings, test you again, change them again, twenty times? Then you are slowly learning my test. It stops being a surprise, and the score stops being honest.",
+        "ur": "تو اگر میں تمہارا امتحان لوں، تمہاری سیٹنگ بدلوں، پھر امتحان لوں، پھر بدلوں، بیس بار؟ پھر تم آہستہ آہستہ میرا امتحان ہی سیکھ رہے ہو۔ وہ نیا نہیں رہتا، اور نمبر سچے نہیں رہتے۔"
+      }
+    },
+    {
+      "id": "3.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "split",
+      "text": {
+        "en": "Right. So remember four steps. Split the data. Learn from one part. Predict the other part. Then compare with the real answers. Next, we will try something harder: learning with no answers at all.",
+        "ur": "صحیح۔ تو چار قدم یاد رکھو۔ ڈیٹا بانٹو۔ ایک حصے سے سیکھو۔ دوسرے حصے کا جواب بتاؤ۔ پھر اصل جوابوں سے ملاؤ۔ اب ہم اس سے مشکل کام کریں گے: جوابوں کے بغیر سیکھنا۔"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { HeaderAccount } from "../../access/HeaderAccount";
 // Coordinates practical quiz work, decision questions and whole-attempt review. Owner: Majid.
 import { useRef, useState } from "react";
 import {
@@ -149,6 +150,7 @@ export function LessonQuizWorkflow({
             {text("back")}
           </button>
           <InterfaceLanguageSwitch />
+          <HeaderAccount />
         </header>
         <main className="lesson-practice-main">
           <header className="lesson-practice-heading">
