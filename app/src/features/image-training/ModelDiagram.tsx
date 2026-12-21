@@ -260,10 +260,10 @@ export function ModelDiagram({
             {t("Prediction", "پیش گوئی")} ·{" "}
             {labels[g.scores[step].indexOf(Math.max(...g.scores[step]))]}
           </strong>
-          <div>
+          <div className="md-key">
             {g.scores[step].map((v, c) => (
               <span key={c} style={{ color: ink(c) }}>
-                {labels[c]} {(v * 100).toFixed(1)}%　
+                {labels[c]} {(v * 100).toFixed(1)}%
               </span>
             ))}
           </div>
