@@ -669,6 +669,7 @@ declare global {
     learnaiDesktop?: {
       groq?: { remember:(input:{key:string;token:string;server:string})=>Promise<{persistent:boolean}> };
       openStudent?: () => Promise<void>;
+      startTrainingService?: () => Promise<boolean>;
       findSchoolServer: () => Promise<string | null>;
       findSchoolServers?: () => Promise<string[]>;
       onUpdateProgress?: (callback: (update: { state: "downloading" | "ready" | "retrying"; progress: number }) => void) => () => void;

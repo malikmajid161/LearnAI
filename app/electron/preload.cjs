@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld("learnaiDesktop", {
     return () => ipcRenderer.removeListener("learnai:update-progress", listen);
   },
   openStudent: () => ipcRenderer.invoke("learnai:open-student"),
+  startTrainingService: () => ipcRenderer.invoke("learnai:start-training-service"),
   schoolHost: {
     status: () => ipcRenderer.invoke("learnai:school-host:status"),
     setup: input => ipcRenderer.invoke("learnai:school-host:setup", input),

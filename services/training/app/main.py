@@ -6,13 +6,15 @@ Owner: Majid."""
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import sklearn
 
 from .samples import router as samples_router
 
 try:  # the older synthetic lab needs PyTorch; the sample trainer below only needs scikit-learn
-    from .training import TrainRequest, TrainResponse, train
+    from .training import TrainRequest, TrainResponse, torch, train
 except ImportError:  # pragma: no cover
     train = None
+    torch = None
 
 app = FastAPI(title="LearnAI Training")
 app.add_middleware(
@@ -28,6 +30,15 @@ app.add_middleware(
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/capabilities")
+def capabilities():
+    return {
+        "service": "learnai-training",
+        "sklearn": sklearn.__version__,
+        "pytorch": str(torch.__version__) if torch is not None else None,
+    }
 
 
 app.include_router(samples_router)

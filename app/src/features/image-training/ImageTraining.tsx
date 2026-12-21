@@ -25,7 +25,7 @@ import {
   shrink,
 } from "../dataset-builder/store";
 import { readSound } from "../dataset-builder/audio";
-import { pythonServiceReady } from "./remote-trainer";
+import { startPythonService } from "./remote-trainer";
 import { DataGuide } from "../dataset-builder/DataGuide";
 import "../guided-learning/model-lab.css";
 import "../dataset-builder/dataset-builder.css";
@@ -37,7 +37,7 @@ type Settings = {
   hidden_units: number;
   neighbours: number;
   seed: number;
-  engine: "browser" | "python";
+  engine: "browser" | "python" | "pytorch";
 };
 type Result = {
   library?: string;
@@ -174,6 +174,12 @@ export function ImageTraining() {
     used.current = dataset;
     setProgress({ epoch: 0, total: 0 });
     try {
+      if (settings.engine !== "browser") {
+        const ready = await startPythonService();
+        if (token !== generation.current) return;
+        setPythonUp(ready);
+        if (!ready) throw Error("python-offline");
+      }
       let prepared = dataset;
       if (dataset.kind === "images") {
         const examples: Example[] = [];
@@ -285,12 +291,14 @@ export function ImageTraining() {
         }
       };
       active.postMessage({ type: "train", collection: prepared, settings });
-    } catch {
+    } catch (failure) {
       if (token === generation.current) {
         setBusy(false);
         running.current = false;
         setError(
-          t(
+          failure instanceof Error && failure.message === "python-offline"
+            ? t("Could not start the local training service. Use Built-in or check the Python installation.", "مقامی ٹریننگ سروس شروع نہیں ہوئی۔ اندرونی انجن آزمائیں یا پائتھن کی تنصیب دیکھیں۔")
+            : t(
             "An example could not be read. Check it in Dataset Builder.",
             "ایک مثال پڑھی نہیں گئی۔ ڈیٹا سیٹ بلڈر میں جانچیں۔",
           ),
@@ -404,10 +412,9 @@ export function ImageTraining() {
                         disabled={busy}
                         value={settings.engine}
                         onChange={(event) => {
-                          const engine = event.target.value as "browser" | "python";
-                          setSettings({ ...settings, engine });
+                          const engine = event.target.value as Settings["engine"];
+                          setSettings({ ...settings, engine, model: engine === "pytorch" ? "neural_network" : settings.model });
                           setPythonUp(null);
-                          if (engine === "python") void pythonServiceReady().then(setPythonUp);
                         }}
                       >
                         <option value="browser">
@@ -416,11 +423,15 @@ export function ImageTraining() {
                         <option value="python">
                           {t("Python service — scikit-learn", "پائتھن سروس — سائیکٹ لرن")}
                         </option>
+                        <option value="pytorch">
+                          {t("Python service — PyTorch neural network", "پائتھن سروس — PyTorch نیورل نیٹ ورک")}
+                        </option>
                       </select>
-                      {settings.engine === "python" && pythonUp !== null && (
+                      {settings.engine !== "browser" && (
                         <small data-testid="engine-status" role="status">
-                          {pythonUp
-                            ? t("Python service is running.", "پائتھن سروس چل رہی ہے۔")
+                          {pythonUp === null
+                            ? t("Press Train model to connect to the local Python service.", "مقامی پائتھن سروس سے جڑنے کے لیے ماڈل ٹرین کریں۔")
+                            : pythonUp ? t("Python service is running.", "پائتھن سروس چل رہی ہے۔")
                             : t("Python service is not running on this computer. Choose Built-in, or start it first.", "اس کمپیوٹر پر پائتھن سروس نہیں چل رہی۔ اندرونی انجن چنیں یا پہلے اسے چلائیں۔")}
                         </small>
                       )}
@@ -430,7 +441,7 @@ export function ImageTraining() {
                     {t("Model", "ماڈل")}
                     <select
                       aria-label={t("Model", "ماڈل")}
-                      disabled={busy}
+                      disabled={busy || settings.engine === "pytorch"}
                       value={settings.model}
                       onChange={(event) =>
                         setSettings({

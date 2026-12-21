@@ -17,13 +17,13 @@ const scope = self as unknown as {
 let model: Trained | null = null,
   encoder: Encoder | null = null,
   labels: string[] = [],
-  remote = false;
+  remoteId: string | null = null;
 scope.onmessage = async (event) => {
   try {
     if (event.data.type === "predict") {
-      if (!encoder || (!model && !remote)) throw Error("not-trained");
+      if (!encoder || (!model && !remoteId)) throw Error("not-trained");
       const vector = encoder.encode(event.data.example as Example);
-      const scores = remote ? await predictRemote(vector) : model!.predict(vector);
+      const scores = remoteId ? await predictRemote(vector, remoteId) : model!.predict(vector);
       if (scores.some((value) => !Number.isFinite(value)))
         throw Error("numerical");
       scope.postMessage({
@@ -38,7 +38,7 @@ scope.onmessage = async (event) => {
       settings = event.data.settings as MlSettings;
     model = null;
     encoder = null;
-    remote = false;
+    remoteId = null;
     if (collectionIssues(collection).length) throw Error("not-ready");
     if (
       (["decision_tree","random_forest","svm","naive_bayes"].includes(settings.model) && collection.examples.length > 600) ||
@@ -61,10 +61,10 @@ scope.onmessage = async (event) => {
         x: encoder.encode(example),
       });
     scope.postMessage({type:"trace",stage:"split",current:parts.train.length,total:parts.test.length});
-    if (settings.engine === "python") {
+    if (settings.engine === "python" || settings.engine === "pytorch") {
       scope.postMessage({type:"trace",stage:"python",current:parts.train.length});
       const outcome = await trainRemote(parts, labels.length, settings);
-      remote = true;
+      remoteId = outcome.modelId;
       outcome.report.loss.forEach((loss, index, all) => scope.postMessage({ type: "progress", epoch: index + 1, total: all.length, loss }));
       scope.postMessage({type:"trace",stage:"evaluated",current:parts.test.length});
       scope.postMessage({
@@ -77,6 +77,7 @@ scope.onmessage = async (event) => {
           dimensions: encoder.dimensions,
           seconds: (performance.now() - started) / 1000,
           library: outcome.library,
+          network: outcome.network,
           sizes: { train: parts.train.length, validation: parts.validation.length, test: parts.test.length },
         },
       });

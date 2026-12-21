@@ -4,7 +4,7 @@ import { trainExtra } from "./extra-classifiers";
 // on the vectors given. Vectors are flat arrays of values in 0..1. Owner: Majid.
 
 export type ModelKind = "logistic_regression" | "knn" | "neural_network" | "decision_tree" | "random_forest" | "svm" | "naive_bayes";
-export type MlSettings = { model: ModelKind; epochs: number; hidden_units: number; neighbours: number; seed: number; engine?: "browser" | "python" };
+export type MlSettings = { model: ModelKind; epochs: number; hidden_units: number; neighbours: number; seed: number; engine?: "browser" | "python" | "pytorch" };
 export type Sample = { id: string; label: number; x: Float32Array };
 export type Parts = { train: Sample[]; validation: Sample[]; test: Sample[] };
 export type NetworkDiagram = {
