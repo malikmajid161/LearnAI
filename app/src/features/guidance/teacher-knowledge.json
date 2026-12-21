@@ -1,0 +1,94 @@
+[
+  {
+    "id": "join-requests",
+    "chapter": 0,
+    "terms": [
+      "request",
+      "approve",
+      "accept",
+      "pending",
+      "منظوری",
+      "درخواست",
+      "request kaise"
+    ],
+    "question": {
+      "en": "How do I approve a join request?",
+      "ur": "درخواست کیسے منظور کروں؟"
+    },
+    "hint": {
+      "en": "Select the class and open Class setup. Under Class join requests, select Accept next to the student.",
+      "ur": "کلاس چنیں۔ کلاس کی ترتیب میں شمولیت کی درخواست کے سامنے قبول کریں دبائیں۔"
+    },
+    "explanation": {
+      "en": "Pending requests highlight automatically. Verify the student's name and ID before accepting.",
+      "ur": "زیر التوا درخواست خود نمایاں ہوتی ہے۔ منظور کرنے سے پہلے طالب علم کا نام اور آئی ڈی دیکھیں۔"
+    }
+  },
+  {
+    "id": "class-code",
+    "chapter": 0,
+    "terms": [
+      "code",
+      "invite",
+      "copy",
+      "کوڈ"
+    ],
+    "question": {
+      "en": "What do I share with students?",
+      "ur": "طلبہ کو کیا بھیجوں؟"
+    },
+    "hint": {
+      "en": "Copy the class code from Invite your class. Students enter it under Join a class.",
+      "ur": "اپنی کلاس کو دعوت دیں کے حصے سے کلاس کوڈ کاپی کریں۔ طلبہ یہ کوڈ کلاس میں شامل ہوں کے صفحے پر درج کریں۔"
+    },
+    "explanation": {
+      "en": "Students who use a browser also need the school link shown in Class setup.",
+      "ur": "براؤزر استعمال کرنے والے طلبہ کو کلاس کی ترتیب میں دیا گیا اسکول لنک بھی دیں۔"
+    }
+  },
+  {
+    "id": "progress",
+    "chapter": 0,
+    "terms": [
+      "progress",
+      "report",
+      "results",
+      "پیش رفت",
+      "نتائج"
+    ],
+    "question": {
+      "en": "Where can I see student progress?",
+      "ur": "طلبہ کی پیش رفت کہاں دیکھوں؟"
+    },
+    "hint": {
+      "en": "Select a class and open Students & progress.",
+      "ur": "کلاس منتخب کریں اور طلبہ اور پیش رفت کھولیں۔"
+    },
+    "explanation": {
+      "en": "Open a student from the roster to view their individual results, or use Class report for the whole class.",
+      "ur": "انفرادی نتائج کے لیے فہرست میں طالب علم کھولیں۔ پوری کلاس کے لیے کلاس رپورٹ استعمال کریں۔"
+    }
+  },
+  {
+    "id": "password",
+    "chapter": 0,
+    "terms": [
+      "password",
+      "reset",
+      "pin",
+      "پاس ورڈ"
+    ],
+    "question": {
+      "en": "How do I reset a student's password?",
+      "ur": "طالب علم کا پاس ورڈ کیسے بدلوں؟"
+    },
+    "hint": {
+      "en": "Open the student under Students & progress and choose Reset PIN / password.",
+      "ur": "طلبہ اور پیش رفت میں طالب علم کھولیں اور PIN یا پاس ورڈ ری سیٹ کریں۔"
+    },
+    "explanation": {
+      "en": "Give the temporary password privately to the student. They choose a new password at sign-in.",
+      "ur": "عارضی پاس ورڈ طالب علم کو الگ سے دیں۔ طالب علم سائن اِن پر نیا پاس ورڈ چنے گا۔"
+    }
+  }
+]

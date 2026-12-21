@@ -1,0 +1,677 @@
+{
+  "engine": "facebook/mms-tts-urd-script_arabic",
+  "revision": "4c4f53d52e4f0b40cb8e7f36dcef66a2a73619c5",
+  "license": "CC-BY-NC-4.0",
+  "language": "ur",
+  "voice": "single pretrained Urdu voice",
+  "human_listening_review": "Owner rejected naturalness; provisional playback only. Replacement pending.",
+  "mouth_timing": "audio-energy envelope, not phonetic alignment",
+  "clips": [
+    {
+      "id": "1.1.1",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "کیا آپ نے کبھی کوئی چیز پہلی بار دیکھی ہے؟",
+      "path": "audio/ur/1.1.1.mp3",
+      "duration_ms": 3504,
+      "audio_sha256": "0e5371df341f82106ae1cefaca92d1429e6356e9c98ccf7424bb2f819569a5fb"
+    },
+    {
+      "id": "1.1.2",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "آپ کیسے معلوم کرتے ہیں کہ یہ کیا ہے؟",
+      "path": "audio/ur/1.1.2.mp3",
+      "duration_ms": 3744,
+      "audio_sha256": "1ddbbcbd901eb69fa5a3ec83717949b8dd73e18e7b56699de67c87abc51e90d4"
+    },
+    {
+      "id": "1.1.3",
+      "language": "ur",
+      "speaker": "student",
+      "text": "مجھے اس کا نام نہیں معلوم۔",
+      "path": "audio/ur/1.1.3.mp3",
+      "duration_ms": 2288,
+      "audio_sha256": "a474df4f701bdf236ac872f74c3b5a2453b14b38ab4693bf5f219c3d4e7bf192"
+    },
+    {
+      "id": "1.1.4",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "یہ یو ایس بی ڈرائیو ہے۔",
+      "path": "audio/ur/1.1.4.mp3",
+      "duration_ms": 2528,
+      "audio_sha256": "821ddf86fb76b44f6f9531094362dad87314cb8926778b8efbc1859ce208259a"
+    },
+    {
+      "id": "1.1.5",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اس میں آپ اپنے ہوم ورک کی فائلیں رکھ سکتے ہیں۔",
+      "path": "audio/ur/1.1.5.mp3",
+      "duration_ms": 4336,
+      "audio_sha256": "60bb799afc99663b3a1e05c54b0549eb276723aad4f86fb7b90ee614b7b13c85"
+    },
+    {
+      "id": "1.1.6",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "یہ بھی یو ایس بی ڈرائیو ہے۔ اور یہ بھی۔",
+      "path": "audio/ur/1.1.6.mp3",
+      "duration_ms": 3872,
+      "audio_sha256": "59d1424b7f71461f68f3681b5cea1a525a8ac749e38247f8fed086e14b6fe98a"
+    },
+    {
+      "id": "1.1.7",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "ان کا رنگ، سائز اور کور مختلف ہو سکتا ہے۔",
+      "path": "audio/ur/1.1.7.mp3",
+      "duration_ms": 3952,
+      "audio_sha256": "da45879e463d8507d7c3e7b3f0e86400bc8e614c74bce0b5cdae41bc17c1ca29"
+    },
+    {
+      "id": "1.1.8",
+      "language": "ur",
+      "speaker": "student",
+      "text": "اچھا، اب میں سمجھ گیا!",
+      "path": "audio/ur/1.1.8.mp3",
+      "duration_ms": 2240,
+      "audio_sha256": "ab9cfdd5eb2d5817f1dc42a987eee392562c4ee582ad9fe0db485876177eaff5"
+    },
+    {
+      "id": "1.1.9",
+      "language": "ur",
+      "speaker": "student",
+      "text": "سب یو ایس بی ڈرائیو ایک جیسی نہیں دکھتیں۔",
+      "path": "audio/ur/1.1.9.mp3",
+      "duration_ms": 4304,
+      "audio_sha256": "e32ef931d9aafa0a99709bae3316471ea2f8b31952ef4352e11868f83b61ce61"
+    },
+    {
+      "id": "1.1.10",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اب ان نئی چیزوں کو دیکھو۔",
+      "path": "audio/ur/1.1.10.mp3",
+      "duration_ms": 2320,
+      "audio_sha256": "c1a43b4822dd0e129083b00847def1c869fff4081d006af3989555a46efde146"
+    },
+    {
+      "id": "1.1.11",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "تم نے ان میں سے کن چیزوں کے بارے میں سیکھا ہے؟",
+      "path": "audio/ur/1.1.11.mp3",
+      "duration_ms": 3616,
+      "audio_sha256": "675db697b9a3f09aafe907f051888ee0c7be801a6e04b27dbe5eaf928c7fe0f8"
+    },
+    {
+      "id": "1.1.12",
+      "language": "ur",
+      "speaker": "student",
+      "text": "یہ یو ایس بی ڈرائیو جیسی لگتی ہے۔",
+      "path": "audio/ur/1.1.12.mp3",
+      "duration_ms": 3648,
+      "audio_sha256": "b3f125eb9feae9fae14d50b6df9612f58f0d786f8576bcc4faec1fa861724cb8"
+    },
+    {
+      "id": "1.1.13",
+      "language": "ur",
+      "speaker": "student",
+      "text": "یہ والی بھی!",
+      "path": "audio/ur/1.1.13.mp3",
+      "duration_ms": 1360,
+      "audio_sha256": "ab2854f800219c84fc43dc9953a68fe2f57a8fd907cca52ff9668568fd6ef528"
+    },
+    {
+      "id": "1.1.14",
+      "language": "ur",
+      "speaker": "student",
+      "text": "لیکن آپ نے مجھے اس کے بارے میں ابھی نہیں بتایا۔",
+      "path": "audio/ur/1.1.14.mp3",
+      "duration_ms": 3888,
+      "audio_sha256": "56dbc07847dc1233066abd49d2f95127fe327f9d5e7dfa0ba9d59af3ba6af3ce"
+    },
+    {
+      "id": "1.1.15",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "یہ وائرلیس ماؤس ہے۔ اس سے کمپیوٹر کی سکرین پر تیر حرکت کرتا ہے۔",
+      "path": "audio/ur/1.1.15.mp3",
+      "duration_ms": 7376,
+      "audio_sha256": "917141f4963052f148f8e642f650018c7d4491f4ea0aacec6c564825a0ee27af"
+    },
+    {
+      "id": "1.1.16",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اب روبو کو یو ایس بی ڈرائیو دکھاتے ہیں اور ان کا نام بتاتے ہیں۔",
+      "path": "audio/ur/1.1.16.mp3",
+      "duration_ms": 5888,
+      "audio_sha256": "1b120fd80bfb385469b49382bdc7b9a16a7ede1802963bedbfb4fc1611fec7ff"
+    },
+    {
+      "id": "1.1.17",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ہم اسے کئی مثالیں دکھاتے ہیں، اور ہر ایک کا نام بتاتے ہیں۔",
+      "path": "audio/ur/1.1.17.mp3",
+      "duration_ms": 5104,
+      "audio_sha256": "753aadcb564c6c7102556902f40a6b149ce9f54339ec8816b8d69d530aaa9e6b"
+    },
+    {
+      "id": "1.1.18",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اس کی اے آئی ان مثالوں میں ملتی جلتی باتیں تلاش کرتی ہے۔",
+      "path": "audio/ur/1.1.18.mp3",
+      "duration_ms": 5568,
+      "audio_sha256": "644f6c89615365510036611a51db4b1f2b2709c7ed011d687afa390a3c8e0b95"
+    },
+    {
+      "id": "1.1.19",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ان تصویروں کے لیے ہم اسے شکل اور پلگ کی تفصیل دیتے ہیں۔",
+      "path": "audio/ur/1.1.19.mp3",
+      "duration_ms": 4992,
+      "audio_sha256": "9a563509fc93ce16f7d7814703263f81701d7d2246d6050146cad6982425994f"
+    },
+    {
+      "id": "1.1.20",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "انسان اس چھوٹے سے کمپیوٹر ماڈل سے بہت زیادہ سمجھتا ہے۔",
+      "path": "audio/ur/1.1.20.mp3",
+      "duration_ms": 6000,
+      "audio_sha256": "6b5c9ce4f67acccef7b7860e6c3261a6cd8098b2141811e2ab20111e1a9aeb99"
+    },
+    {
+      "id": "1.1.21",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اب روبو سے انہی چیزوں کے بارے میں پوچھتے ہیں۔",
+      "path": "audio/ur/1.1.21.mp3",
+      "duration_ms": 3152,
+      "audio_sha256": "7f2683bec61ade6e397443db20e532bb0642821fa76edbe14b7bfa6f9d857f71"
+    },
+    {
+      "id": "1.1.22",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "وہ ہر نئی چیز کا موازنہ ان مثالوں سے کرتا ہے جو ہم نے دکھائیں۔",
+      "path": "audio/ur/1.1.22.mp3",
+      "duration_ms": 5072,
+      "audio_sha256": "58b1538a9777ca1138fb6709257263f1abe34a4753b7f7576b11c3e5e03d15b1"
+    },
+    {
+      "id": "1.1.23",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اگر کوئی مثال کافی ملتی جلتی نہ ہو، تو روبو کہہ سکتا ہے، مجھے ابھی معلوم نہیں۔",
+      "path": "audio/ur/1.1.23.mp3",
+      "duration_ms": 5856,
+      "audio_sha256": "22e6b2b3e1814849b6f98686b90b65f31277b61b85fb6bdcec82a7ffd8125f58"
+    },
+    {
+      "id": "1.1.24",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اس سے غلطی بھی ہو سکتی ہے۔",
+      "path": "audio/ur/1.1.24.mp3",
+      "duration_ms": 2272,
+      "audio_sha256": "0eb95af13e9c5aa6666bf27fba3a60e71b6b4e23b76f517fdd97e94e6bb05771"
+    },
+    {
+      "id": "1.1.25",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اب کچھ جمع کے سوال کرتے ہیں۔",
+      "path": "audio/ur/1.1.25.mp3",
+      "duration_ms": 3024,
+      "audio_sha256": "f4d6982ee962da74876f88a4183eeab4e053ddc2067548c6ac6462efa7e70f6a"
+    },
+    {
+      "id": "1.1.26",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "دو جمع تین۔",
+      "path": "audio/ur/1.1.26.mp3",
+      "duration_ms": 1472,
+      "audio_sha256": "d7e8a70702511c27f9c027255f3f526ffdc6498b1b0172e3d18fde78b34122b3"
+    },
+    {
+      "id": "1.1.27",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "دونوں جلدی جواب نکال سکتے ہیں۔",
+      "path": "audio/ur/1.1.27.mp3",
+      "duration_ms": 2640,
+      "audio_sha256": "ae365f494b6bd0ab510719765932a206892b49c38e6b8cf263e96e467d914eee"
+    },
+    {
+      "id": "1.1.28",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "یہ وقت کہانی دکھانے کے لیے چنا گیا ہے۔ یہ سوچنے کا اصل وقت نہیں ہے۔",
+      "path": "audio/ur/1.1.28.mp3",
+      "duration_ms": 5504,
+      "audio_sha256": "94869d0b23160fdaf6c38795abf0c9233da82288d0f675345fc500ba7fe7a75a"
+    },
+    {
+      "id": "1.1.29",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "چار ہزار سات سو اٹھائیس جمع چھ ہزار آٹھ سو پچانوے۔",
+      "path": "audio/ur/1.1.29.mp3",
+      "duration_ms": 5424,
+      "audio_sha256": "20693fe09be030dacb95a0ff6d90d45f0c0f049f00e190144717e97de1e149b2"
+    },
+    {
+      "id": "1.1.30",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "دیکھو، علی ہر کالم کو جمع کرتا ہے اور حاصل اگلے کالم میں لے جاتا ہے۔",
+      "path": "audio/ur/1.1.30.mp3",
+      "duration_ms": 6608,
+      "audio_sha256": "0cf921b2a8b40a884644af2d5338c1130bc0ff0919f4f863fe1443b62f91be7e"
+    },
+    {
+      "id": "1.1.31",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "زیادہ مرحلوں میں ہمیں زیادہ وقت لگ سکتا ہے۔",
+      "path": "audio/ur/1.1.31.mp3",
+      "duration_ms": 3712,
+      "audio_sha256": "fb5ab12f74e2c4adcb7510b6ae6eb0a48cc2eb6092bff47a61d98635ef700752"
+    },
+    {
+      "id": "1.1.32",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "کمپیوٹر یہ مرحلے بہت تیزی سے مکمل کر سکتا ہے۔",
+      "path": "audio/ur/1.1.32.mp3",
+      "duration_ms": 4624,
+      "audio_sha256": "6439f062224685284383fcec3d6a5ea460fdaf0bbe6a4e2b3f80de865daf597c"
+    },
+    {
+      "id": "1.1.33",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اب اس صفحے پر لکھے تمام سو نمبروں کو جمع کرو۔",
+      "path": "audio/ur/1.1.33.mp3",
+      "duration_ms": 4528,
+      "audio_sha256": "ee93763838927e882a7b1f11b34be0de958ca1d136741cfe7894c5e83177ec89"
+    },
+    {
+      "id": "1.1.34",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "علی اور روبو کو ایک ہی صفحہ دیا گیا ہے۔",
+      "path": "audio/ur/1.1.34.mp3",
+      "duration_ms": 3472,
+      "audio_sha256": "c53e4817250db3d12aeab93381073b8963966ad444cae987dadcbd0b4b98b49c"
+    },
+    {
+      "id": "1.1.35",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "علی ایک وقت میں ایک لائن جمع کرتا ہے۔ کمپیوٹر پوری فہرست پر تیزی سے کام کرتا ہے۔",
+      "path": "audio/ur/1.1.35.mp3",
+      "duration_ms": 7248,
+      "audio_sha256": "a2bd9d12247abf6b993051766fb4c63de5b5c6e4d08a2e983b99d5ac91600d70"
+    },
+    {
+      "id": "1.1.36",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "یاد رکھو، یہ وقت صرف اس مثال کے لیے ہے۔",
+      "path": "audio/ur/1.1.36.mp3",
+      "duration_ms": 3696,
+      "audio_sha256": "dce2f34386df88ef80de5afa2b5e06f8ea06f04a442045b230f5362cb6533270"
+    },
+    {
+      "id": "1.1.37",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "صرف تیزی سے جمع کرنے سے کمپیوٹر اے آئی نہیں بن جاتا۔",
+      "path": "audio/ur/1.1.37.mp3",
+      "duration_ms": 4672,
+      "audio_sha256": "f2eea1ab8c22abffa552588009fd13f9cb1931fa7c8edd6aac275fe88f827a8b"
+    },
+    {
+      "id": "1.1.38",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "آج ہم نے چیزیں پہچانیں اور نمبروں کے ساتھ کام کیا۔",
+      "path": "audio/ur/1.1.38.mp3",
+      "duration_ms": 4960,
+      "audio_sha256": "4854b127737be6f383cab41dc48c0f4f77ffb327276ae3af6d5d8f67b492371f"
+    },
+    {
+      "id": "1.1.39",
+      "language": "ur",
+      "speaker": "student",
+      "text": "مثالیں دیکھنے کے بعد میں نے نئی یو ایس بی ڈرائیو پہچان لیں!",
+      "path": "audio/ur/1.1.39.mp3",
+      "duration_ms": 5872,
+      "audio_sha256": "22e5d6aebf69d733340164f90aee821a600ab8615a170e43cf76eea67488955f"
+    },
+    {
+      "id": "1.1.40",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "روبو نے ہماری دی ہوئی مثالوں سے نئی چیز کے بارے میں اندازہ لگایا۔",
+      "path": "audio/ur/1.1.40.mp3",
+      "duration_ms": 6016,
+      "audio_sha256": "be57c5243ad7533be05c723b3d97eec807125e3a599f6e4024d439e538c1484f"
+    },
+    {
+      "id": "1.1.41",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اس کا کمپیوٹر نمبروں کے ساتھ بھی تیزی سے کام کرتا ہے۔",
+      "path": "audio/ur/1.1.41.mp3",
+      "duration_ms": 4224,
+      "audio_sha256": "5a150078b21f43fd1ee9aa0294b132740179a1f1d18c992f8c51dd76460bba8f"
+    },
+    {
+      "id": "1.1.42",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "انسان اس سادہ مثال سے کہیں زیادہ سمجھتا ہے۔",
+      "path": "audio/ur/1.1.42.mp3",
+      "duration_ms": 4080,
+      "audio_sha256": "07197a5e4d5c03533ff38b2b4506704ec566ace22e035e4881a5f9d0ee5a69d7"
+    },
+    {
+      "id": "1.1.43",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اب آپ خود روبو کو ایک نئی مثال دکھا سکتے ہیں۔",
+      "path": "audio/ur/1.1.43.mp3",
+      "duration_ms": 4272,
+      "audio_sha256": "5dae4d9f2166f16dfa747531530a5f2700ef34031447e4bda9a2bcb9b57fb167"
+    },
+    {
+      "id": "reaction.usb",
+      "language": "ur",
+      "speaker": "robot",
+      "text": "یو ایس بی ڈرائیو۔",
+      "path": "audio/ur/1.1.47.mp3",
+      "duration_ms": 2000,
+      "audio_sha256": "ee986e122b54cc7179157fc916013e3ab772dfa0aa001c60305e4e7781a641de"
+    },
+    {
+      "id": "reaction.mouse",
+      "language": "ur",
+      "speaker": "robot",
+      "text": "ایک ماؤس۔",
+      "path": "audio/ur/1.1.48.mp3",
+      "duration_ms": 912,
+      "audio_sha256": "a6410df3ea61d45ddc53eedc98e8005a8e74c403e2c05a54a9bd895417ba968e"
+    },
+    {
+      "id": "reaction.unknown",
+      "language": "ur",
+      "speaker": "robot",
+      "text": "مجھے ابھی معلوم نہیں۔",
+      "path": "audio/ur/1.1.49.mp3",
+      "duration_ms": 2144,
+      "audio_sha256": "29f1d081e71e6e86dd830d64da8a9b1a0312ae63b92e31ea5268570cd4baf549"
+    },
+    {
+      "id": "1.1.44",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "روبو، یہ کیا ہے؟",
+      "path": "audio/ur/1.1.44.mp3",
+      "duration_ms": 1648,
+      "audio_sha256": "30dd826a7b372e166037ff9633dd8a973daa47e0b5a036beba004e34cd871bb8"
+    },
+    {
+      "id": "1.1.45",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "روبو، یہ کیا ہے؟",
+      "path": "audio/ur/1.1.45.mp3",
+      "duration_ms": 1600,
+      "audio_sha256": "ad9f3e08a9a437a57347c8251ea135b0631608c35b09f3bb1af38e269f539298"
+    },
+    {
+      "id": "1.1.46",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "روبو، یہ کیا ہے؟",
+      "path": "audio/ur/1.1.46.mp3",
+      "duration_ms": 1632,
+      "audio_sha256": "a7378faeea9a1c295101dd0f763bcf1c3d4cf7ebde6a04b617f60df2acc777bc"
+    },
+    {
+      "id": "1.1.50",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اے آئی صرف یو ایس بی ڈرائیو ہی نہیں پہچان سکتی۔ ہاتھ سے لکھے اس نمبر کو دیکھو۔",
+      "path": "audio/ur/1.1.50.mp3",
+      "duration_ms": 7568,
+      "audio_sha256": "1867c10a64707da5afcccaa38fa2ca28266f00006e3e60738d21e263b10ccb62"
+    },
+    {
+      "id": "1.1.51",
+      "language": "ur",
+      "speaker": "student",
+      "text": "میرا دوست تین کا ہندسہ مجھ سے مختلف لکھتا ہے۔ کیا کمپیوٹر پھر بھی اسے پڑھ سکتا ہے؟",
+      "path": "audio/ur/1.1.51.mp3",
+      "duration_ms": 7520,
+      "audio_sha256": "fa97d1d93e4b7f1aba027aa113d5e6bfa7d8b40bafb61c6ecef188445874b294"
+    },
+    {
+      "id": "1.1.52",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ہم نے اس چھوٹے ماڈل کو ہاتھ سے لکھے بہت سے نمبر دکھا کر سکھایا۔ جانچ والی تصویریں الگ رکھی گئی تھیں۔",
+      "path": "audio/ur/1.1.52.mp3",
+      "duration_ms": 8320,
+      "audio_sha256": "5459e491d123e06a01c5549a0867df4468e18555be0251cc324c2cc417ef3bd0"
+    },
+    {
+      "id": "1.1.53",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ماڈل تصویر کے روشن اور گہرے خانوں کا موازنہ سیکھے ہوئے نمونوں سے کرتا ہے۔",
+      "path": "audio/ur/1.1.53.mp3",
+      "duration_ms": 5680,
+      "audio_sha256": "d3bec524f5e2862023866b7ef62a6e7cd2450e426c475b9ed6f0c761789330a3"
+    },
+    {
+      "id": "1.1.54",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "اب لکھائی کی دوسری مثال دکھانے پر اس کا جواب بدلتے دیکھو۔",
+      "path": "audio/ur/1.1.54.mp3",
+      "duration_ms": 4960,
+      "audio_sha256": "da65b1b7d3b0fa41e0885ca8671f42af5e2ecd562dca5e867f3a7e164cc079e7"
+    },
+    {
+      "id": "1.1.55",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "روبو کی سکرین کا نمبر اسی تصویر سے حساب کر کے نکالا گیا ہے۔ یہ پہلے سے ریکارڈ کیا ہوا جواب نہیں۔",
+      "path": "audio/ur/1.1.55.mp3",
+      "duration_ms": 8576,
+      "audio_sha256": "8758f1a0673f8d745ab3a2220f2cb27d19d3f598d6027c4962df3994e1a30bc3"
+    },
+    {
+      "id": "1.1.56",
+      "language": "ur",
+      "speaker": "student",
+      "text": "یہ لکھائی صاف نہیں ہے۔ کیا روبو اسے غلط پڑھ سکتا ہے؟",
+      "path": "audio/ur/1.1.56.mp3",
+      "duration_ms": 4848,
+      "audio_sha256": "12c7cccfbc83274978de0b4f4a4822d5b0cf121896bbc3bc38f68f5e9309b129"
+    },
+    {
+      "id": "1.1.57",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "ہاں۔ ماڈل غلطیاں کر سکتا ہے، اس لیے اہم نتیجے انسان کو جانچنے چاہییں۔",
+      "path": "audio/ur/1.1.57.mp3",
+      "duration_ms": 5808,
+      "audio_sha256": "0809d7dce9a3d2a00416a2768be5075399f797f5eea2f5a28c8a3479334fbe7b"
+    },
+    {
+      "id": "1.1.58",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "فون پر پیغام لکھنے کے بارے میں سوچو۔ کبھی کی بورڈ کے اوپر لفظ نظر آتے ہیں۔",
+      "path": "audio/ur/1.1.58.mp3",
+      "duration_ms": 6848,
+      "audio_sha256": "3a7df10e5bbb50782480a579016e9a4a408a153a11c105345a1312d9f3d3440c"
+    },
+    {
+      "id": "1.1.59",
+      "language": "ur",
+      "speaker": "student",
+      "text": "وہ اندازہ لگاتا ہے کہ میں آگے کیا لکھوں گا۔ وہ کیسے چنتا ہے؟",
+      "path": "audio/ur/1.1.59.mp3",
+      "duration_ms": 5408,
+      "audio_sha256": "cbd2c308b7d30985f4d6df66a589fda89f990789fde767a5e1dabf468e3730cc"
+    },
+    {
+      "id": "1.1.60",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "بہت سے فون کی بورڈ مثالوں سے لفظوں کے نمونے سیکھتے ہیں۔ ہماری چھوٹی مثال گنتی ہے کہ ایک لفظ کے بعد کون سا لفظ آتا ہے۔",
+      "path": "audio/ur/1.1.60.mp3",
+      "duration_ms": 10784,
+      "audio_sha256": "39064c91fb69c0cab59576bbdc59a6f09d782efa35dde24f9056e2679d674a68"
+    },
+    {
+      "id": "1.1.61",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "یہ کلاس کے روزمرہ جملے ہیں۔ ہم کسی کے نجی پیغامات استعمال نہیں کر رہے۔",
+      "path": "audio/ur/1.1.61.mp3",
+      "duration_ms": 5680,
+      "audio_sha256": "1c1f689669d34cf295dc0d6a80cbd6cf6949f7f8c06cf53291e6861b278443de"
+    },
+    {
+      "id": "1.1.62",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ہماری مثالوں میں انگریزی لفظ دی کے بعد اکثر ایک لفظ آتا ہے۔ تجویز کو دیکھو۔",
+      "path": "audio/ur/1.1.62.mp3",
+      "duration_ms": 6896,
+      "audio_sha256": "10b73d50cb3163c686e2ad276b4aa9b58e1c5437aa911c9d1962028d308be29c"
+    },
+    {
+      "id": "1.1.63",
+      "language": "ur",
+      "speaker": "student",
+      "text": "اگر میں مختلف جملہ لکھوں تو کیا ہوگا؟",
+      "path": "audio/ur/1.1.63.mp3",
+      "duration_ms": 3744,
+      "audio_sha256": "75389a2aa151f59780f0073d7bf65741191e6f9c0e09b550de2bc1cf5e91e8a6"
+    },
+    {
+      "id": "1.1.64",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ہم آخری لفظ بدلتے ہیں۔ پروگرام انہی مثالوں کو جانچ کر نئی تجویز نکالتا ہے۔",
+      "path": "audio/ur/1.1.64.mp3",
+      "duration_ms": 6992,
+      "audio_sha256": "fc19cf26bbd1cea96546cee9a8e148933b1e86a6f226ac71b14be3f3f230c90b"
+    },
+    {
+      "id": "1.1.65",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "یہ ایک چھوٹی مثال ہے۔ اصلی فون کی بورڈ بہت بڑے ماڈل استعمال کرتے ہیں۔",
+      "path": "audio/ur/1.1.65.mp3",
+      "duration_ms": 6320,
+      "audio_sha256": "8e12f0ca52d8d32a86dae78511296cb793497eb48062d515b183fd374e5abb5b"
+    },
+    {
+      "id": "1.1.66",
+      "language": "ur",
+      "speaker": "student",
+      "text": "تجویز مدد کرتی ہے، لیکن کیا لکھنا ہے، یہ میں خود چنتا ہوں۔",
+      "path": "audio/ur/1.1.66.mp3",
+      "duration_ms": 5600,
+      "audio_sha256": "4755f3af8090c4eb7f91a081f6757ede4059e4d6596b2f6be689776539aa6ab6"
+    },
+    {
+      "id": "1.1.67",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "سوچو کہ تم سکول کی لائبریری سے کتاب چن رہے ہو۔ کتابیں اتنی ہیں کہ آج سب نہیں پڑھ سکتے۔",
+      "path": "audio/ur/1.1.67.mp3",
+      "duration_ms": 8256,
+      "audio_sha256": "097ae4508008f7629082cb022d6cc0cf1192229030d3132cd7cc3c65062a2ad9"
+    },
+    {
+      "id": "1.1.68",
+      "language": "ur",
+      "speaker": "student",
+      "text": "مجھے خلا کی کہانیاں پسند ہیں۔ کیا کوئی ایپ ایسی ایک اور کتاب ڈھونڈنے میں مدد کر سکتی ہے؟",
+      "path": "audio/ur/1.1.68.mp3",
+      "duration_ms": 7696,
+      "audio_sha256": "1647c9d1e5844600e4499e1b412e87457be4941c23cee41444459bdf7be91899"
+    },
+    {
+      "id": "1.1.69",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ہم اسے دو کتابیں دکھاتے ہیں جو پڑھنے والے کو پسند آئیں۔ وہ ان سے اس کی دلچسپی کا ایک چھوٹا سا اندازہ سیکھتا ہے۔",
+      "path": "audio/ur/1.1.69.mp3",
+      "duration_ms": 8880,
+      "audio_sha256": "ade750c652903ef4db6a79098545f6b68b988b8876a054f0316ea90e3fbab3c6"
+    },
+    {
+      "id": "1.1.70",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "پروگرام ان دلچسپیوں کا دوسری کتابوں سے موازنہ کرتا ہے اور ملتی جلتی کتابیں پہلے دکھاتا ہے۔",
+      "path": "audio/ur/1.1.70.mp3",
+      "duration_ms": 7840,
+      "audio_sha256": "582c29e2fe59ccce139968db2259f9301b8bbe7f4bdebcecb4caa369ec5c222d"
+    },
+    {
+      "id": "1.1.71",
+      "language": "ur",
+      "speaker": "student",
+      "text": "لیکن اگر میرے دوست کو کرکٹ اور فٹبال زیادہ پسند ہوں تو؟",
+      "path": "audio/ur/1.1.71.mp3",
+      "duration_ms": 5264,
+      "audio_sha256": "285636d966082338d99b1efd8228c4cb7ed5186049dead447cabf3e04f0c45d9"
+    },
+    {
+      "id": "1.1.72",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "ہم پسند کی گئی کتابیں بدلتے ہیں۔ اس مختلف انتخاب سے تجاویز کا حساب دوبارہ ہوتا ہے۔",
+      "path": "audio/ur/1.1.72.mp3",
+      "duration_ms": 7232,
+      "audio_sha256": "c3c8c21ec0f7f6ab2ca4f5b08365d2e0b5e6183fb982ab38d13c224ac40c04d8"
+    },
+    {
+      "id": "1.1.73",
+      "language": "ur",
+      "speaker": "teacher",
+      "text": "ایپ نے آپ کا ذہن نہیں پڑھا۔ وہ صرف دی گئی مثالیں استعمال کر رہی ہے۔",
+      "path": "audio/ur/1.1.73.mp3",
+      "duration_ms": 5888,
+      "audio_sha256": "d677e7be73df25e43498b8469e2e0310fad3317f6097211139f039d4f2fb9c02"
+    },
+    {
+      "id": "1.1.74",
+      "language": "ur",
+      "speaker": "narrator",
+      "text": "اے آئی نمونے پہچان سکتی ہے، لفظ تجویز کر سکتی ہے اور چیزیں چننے میں مدد دے سکتی ہے۔ اس کے جواب پھر بھی جانچنے چاہییں۔",
+      "path": "audio/ur/1.1.74.mp3",
+      "duration_ms": 9728,
+      "audio_sha256": "ceffe7d7dd20ee2aa491e2f41b33a332cde665929650ffeacf640ae42ffb7c15"
+    }
+  ]
+}

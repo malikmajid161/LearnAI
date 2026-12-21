@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
+import { createPlayer, PlayerView, PLAYER_LABEL_IDS } from "../src/index";
 
-test("player module can be imported", async () => {
-  const module = await import("../src/index");
-  expect(Object.keys(module)).toEqual([]);
+test("the public player API exposes the engine, view and shell label contract", () => {
+  expect(createPlayer).toBeTypeOf("function");
+  expect(PlayerView).toBeTypeOf("function");
+  expect(PLAYER_LABEL_IDS).toContain("control.pause");
 });

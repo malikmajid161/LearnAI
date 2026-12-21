@@ -1,0 +1,1698 @@
+{
+  "provider": "Microsoft Edge neural TTS",
+  "language": "en",
+  "clips": [
+    {
+      "id": "4.3.1",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 0.04000000000000001,
+      "end": 10.2675,
+      "text": "Robo, Ali memorised every sum in the book and failed when the numbers changed. Bilal never practised and failed too. Can a computer make both of these mistakes?",
+      "words": [
+        {
+          "text": "Robo",
+          "start": 0.1,
+          "end": 0.55
+        },
+        {
+          "text": "Ali",
+          "start": 0.75,
+          "end": 0.9625
+        },
+        {
+          "text": "memorised",
+          "start": 0.9875,
+          "end": 1.55
+        },
+        {
+          "text": "every",
+          "start": 1.5625,
+          "end": 1.7625
+        },
+        {
+          "text": "sum",
+          "start": 1.7875,
+          "end": 1.975
+        },
+        {
+          "text": "in",
+          "start": 2.0,
+          "end": 2.0625
+        },
+        {
+          "text": "the",
+          "start": 2.0875,
+          "end": 2.1875
+        },
+        {
+          "text": "book",
+          "start": 2.2125,
+          "end": 2.4375
+        },
+        {
+          "text": "and",
+          "start": 2.45,
+          "end": 2.55
+        },
+        {
+          "text": "failed",
+          "start": 2.575,
+          "end": 2.9375
+        },
+        {
+          "text": "when",
+          "start": 2.9625,
+          "end": 3.075
+        },
+        {
+          "text": "the",
+          "start": 3.0875,
+          "end": 3.1625
+        },
+        {
+          "text": "numbers",
+          "start": 3.1875,
+          "end": 3.5125
+        },
+        {
+          "text": "changed",
+          "start": 3.5375,
+          "end": 4.0375
+        },
+        {
+          "text": "Bilal",
+          "start": 4.925,
+          "end": 5.35
+        },
+        {
+          "text": "never",
+          "start": 5.375,
+          "end": 5.65
+        },
+        {
+          "text": "practised",
+          "start": 5.675,
+          "end": 6.1875
+        },
+        {
+          "text": "and",
+          "start": 6.2125,
+          "end": 6.3125
+        },
+        {
+          "text": "failed",
+          "start": 6.3375,
+          "end": 6.675
+        },
+        {
+          "text": "too",
+          "start": 6.7,
+          "end": 7.05
+        },
+        {
+          "text": "Can",
+          "start": 7.925,
+          "end": 8.125
+        },
+        {
+          "text": "a",
+          "start": 8.15,
+          "end": 8.2125
+        },
+        {
+          "text": "computer",
+          "start": 8.2375,
+          "end": 8.725
+        },
+        {
+          "text": "make",
+          "start": 8.7375,
+          "end": 8.9625
+        },
+        {
+          "text": "both",
+          "start": 8.975,
+          "end": 9.225
+        },
+        {
+          "text": "of",
+          "start": 9.25,
+          "end": 9.325
+        },
+        {
+          "text": "these",
+          "start": 9.35,
+          "end": 9.5375
+        },
+        {
+          "text": "mistakes",
+          "start": 9.5625,
+          "end": 10.1875
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "4.3.3",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 11.014999999999999,
+      "end": 24.2425,
+      "text": "So for a new day, you find the old days with the most similar weather and take the average of their water. How many old days you look at is called k. One day, five days, fifteen days. You get to pick.",
+      "words": [
+        {
+          "text": "So",
+          "start": 11.075,
+          "end": 11.2625
+        },
+        {
+          "text": "for",
+          "start": 11.2875,
+          "end": 11.45
+        },
+        {
+          "text": "a",
+          "start": 11.4625,
+          "end": 11.5
+        },
+        {
+          "text": "new",
+          "start": 11.525,
+          "end": 11.6625
+        },
+        {
+          "text": "day",
+          "start": 11.675,
+          "end": 11.95
+        },
+        {
+          "text": "you",
+          "start": 12.1875,
+          "end": 12.2875
+        },
+        {
+          "text": "find",
+          "start": 12.3125,
+          "end": 12.55
+        },
+        {
+          "text": "the",
+          "start": 12.575,
+          "end": 12.6625
+        },
+        {
+          "text": "old",
+          "start": 12.6875,
+          "end": 12.8875
+        },
+        {
+          "text": "days",
+          "start": 12.9125,
+          "end": 13.2
+        },
+        {
+          "text": "with",
+          "start": 13.2125,
+          "end": 13.3375
+        },
+        {
+          "text": "the",
+          "start": 13.3625,
+          "end": 13.4375
+        },
+        {
+          "text": "most",
+          "start": 13.45,
+          "end": 13.7
+        },
+        {
+          "text": "similar",
+          "start": 13.725,
+          "end": 14.125
+        },
+        {
+          "text": "weather",
+          "start": 14.15,
+          "end": 14.45
+        },
+        {
+          "text": "and",
+          "start": 14.4625,
+          "end": 14.55
+        },
+        {
+          "text": "take",
+          "start": 14.575,
+          "end": 14.775
+        },
+        {
+          "text": "the",
+          "start": 14.8,
+          "end": 14.9125
+        },
+        {
+          "text": "average",
+          "start": 14.925,
+          "end": 15.275
+        },
+        {
+          "text": "of",
+          "start": 15.3,
+          "end": 15.3875
+        },
+        {
+          "text": "their",
+          "start": 15.4125,
+          "end": 15.5625
+        },
+        {
+          "text": "water",
+          "start": 15.5875,
+          "end": 16.0
+        },
+        {
+          "text": "How",
+          "start": 16.8875,
+          "end": 17.0625
+        },
+        {
+          "text": "many",
+          "start": 17.075,
+          "end": 17.325
+        },
+        {
+          "text": "old",
+          "start": 17.35,
+          "end": 17.5375
+        },
+        {
+          "text": "days",
+          "start": 17.55,
+          "end": 17.7875
+        },
+        {
+          "text": "you",
+          "start": 17.8125,
+          "end": 17.925
+        },
+        {
+          "text": "look",
+          "start": 17.95,
+          "end": 18.1625
+        },
+        {
+          "text": "at",
+          "start": 18.175,
+          "end": 18.2625
+        },
+        {
+          "text": "is",
+          "start": 18.275,
+          "end": 18.3875
+        },
+        {
+          "text": "called",
+          "start": 18.4125,
+          "end": 18.675
+        },
+        {
+          "text": "k",
+          "start": 18.7,
+          "end": 19.1
+        },
+        {
+          "text": "One",
+          "start": 19.9875,
+          "end": 20.2625
+        },
+        {
+          "text": "day",
+          "start": 20.275,
+          "end": 20.5125
+        },
+        {
+          "text": "five",
+          "start": 20.6625,
+          "end": 20.95
+        },
+        {
+          "text": "days",
+          "start": 20.975,
+          "end": 21.3125
+        },
+        {
+          "text": "fifteen",
+          "start": 21.475,
+          "end": 21.8625
+        },
+        {
+          "text": "days",
+          "start": 21.8875,
+          "end": 22.3
+        },
+        {
+          "text": "You",
+          "start": 23.175,
+          "end": 23.3625
+        },
+        {
+          "text": "get",
+          "start": 23.3875,
+          "end": 23.575
+        },
+        {
+          "text": "to",
+          "start": 23.6,
+          "end": 23.725
+        },
+        {
+          "text": "pick",
+          "start": 23.75,
+          "end": 24.1625
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "4.3.5",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 24.977500000000003,
+      "end": 37.305,
+      "text": "And if you average nearly every day together, a burning hot day and a cool day get almost the same water. You did not learn the pattern at all. You are Bilal. This is underfitting.",
+      "words": [
+        {
+          "text": "And",
+          "start": 25.0375,
+          "end": 25.2125
+        },
+        {
+          "text": "if",
+          "start": 25.225,
+          "end": 25.3375
+        },
+        {
+          "text": "you",
+          "start": 25.3625,
+          "end": 25.5
+        },
+        {
+          "text": "average",
+          "start": 25.5125,
+          "end": 25.85
+        },
+        {
+          "text": "nearly",
+          "start": 25.875,
+          "end": 26.175
+        },
+        {
+          "text": "every",
+          "start": 26.2,
+          "end": 26.475
+        },
+        {
+          "text": "day",
+          "start": 26.4875,
+          "end": 26.6375
+        },
+        {
+          "text": "together",
+          "start": 26.6625,
+          "end": 27.0875
+        },
+        {
+          "text": "a",
+          "start": 27.325,
+          "end": 27.3875
+        },
+        {
+          "text": "burning",
+          "start": 27.4125,
+          "end": 27.7125
+        },
+        {
+          "text": "hot",
+          "start": 27.7375,
+          "end": 27.95
+        },
+        {
+          "text": "day",
+          "start": 27.975,
+          "end": 28.15
+        },
+        {
+          "text": "and",
+          "start": 28.175,
+          "end": 28.275
+        },
+        {
+          "text": "a",
+          "start": 28.3,
+          "end": 28.3625
+        },
+        {
+          "text": "cool",
+          "start": 28.3875,
+          "end": 28.6375
+        },
+        {
+          "text": "day",
+          "start": 28.65,
+          "end": 28.825
+        },
+        {
+          "text": "get",
+          "start": 28.85,
+          "end": 29.0
+        },
+        {
+          "text": "almost",
+          "start": 29.025,
+          "end": 29.375
+        },
+        {
+          "text": "the",
+          "start": 29.4,
+          "end": 29.4875
+        },
+        {
+          "text": "same",
+          "start": 29.5,
+          "end": 29.775
+        },
+        {
+          "text": "water",
+          "start": 29.8,
+          "end": 30.2375
+        },
+        {
+          "text": "You",
+          "start": 31.1125,
+          "end": 31.3
+        },
+        {
+          "text": "did",
+          "start": 31.325,
+          "end": 31.5125
+        },
+        {
+          "text": "not",
+          "start": 31.5375,
+          "end": 31.7875
+        },
+        {
+          "text": "learn",
+          "start": 31.8,
+          "end": 32.0
+        },
+        {
+          "text": "the",
+          "start": 32.025,
+          "end": 32.125
+        },
+        {
+          "text": "pattern",
+          "start": 32.1375,
+          "end": 32.5375
+        },
+        {
+          "text": "at",
+          "start": 32.5625,
+          "end": 32.6625
+        },
+        {
+          "text": "all",
+          "start": 32.6875,
+          "end": 33.0625
+        },
+        {
+          "text": "You",
+          "start": 33.95,
+          "end": 34.2
+        },
+        {
+          "text": "are",
+          "start": 34.2125,
+          "end": 34.4125
+        },
+        {
+          "text": "Bilal",
+          "start": 34.4375,
+          "end": 35.05
+        },
+        {
+          "text": "This",
+          "start": 35.925,
+          "end": 36.225
+        },
+        {
+          "text": "is",
+          "start": 36.2375,
+          "end": 36.425
+        },
+        {
+          "text": "underfitting",
+          "start": 36.4375,
+          "end": 37.225
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "4.3.7",
+      "speaker": "sana",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-sana-master.mp3",
+      "start": 38.04,
+      "end": 50.067499999999995,
+      "text": "So I try different values of k on the middle bed, pick the best one, and only then open the locked bed. Once. If I peek and then change k again, my final test is not a real test any more.",
+      "words": [
+        {
+          "text": "So",
+          "start": 38.1,
+          "end": 38.3125
+        },
+        {
+          "text": "I",
+          "start": 38.3375,
+          "end": 38.3875
+        },
+        {
+          "text": "try",
+          "start": 38.4,
+          "end": 38.6
+        },
+        {
+          "text": "different",
+          "start": 38.625,
+          "end": 39.0125
+        },
+        {
+          "text": "values",
+          "start": 39.025,
+          "end": 39.4375
+        },
+        {
+          "text": "of",
+          "start": 39.4625,
+          "end": 39.5625
+        },
+        {
+          "text": "k",
+          "start": 39.5875,
+          "end": 39.8125
+        },
+        {
+          "text": "on",
+          "start": 39.8375,
+          "end": 39.925
+        },
+        {
+          "text": "the",
+          "start": 39.9375,
+          "end": 40.0125
+        },
+        {
+          "text": "middle",
+          "start": 40.025,
+          "end": 40.325
+        },
+        {
+          "text": "bed",
+          "start": 40.35,
+          "end": 40.5875
+        },
+        {
+          "text": "pick",
+          "start": 40.7875,
+          "end": 40.9875
+        },
+        {
+          "text": "the",
+          "start": 41.0125,
+          "end": 41.1125
+        },
+        {
+          "text": "best",
+          "start": 41.125,
+          "end": 41.4
+        },
+        {
+          "text": "one",
+          "start": 41.425,
+          "end": 41.6375
+        },
+        {
+          "text": "and",
+          "start": 41.825,
+          "end": 41.925
+        },
+        {
+          "text": "only",
+          "start": 41.95,
+          "end": 42.1625
+        },
+        {
+          "text": "then",
+          "start": 42.175,
+          "end": 42.3625
+        },
+        {
+          "text": "open",
+          "start": 42.3875,
+          "end": 42.6375
+        },
+        {
+          "text": "the",
+          "start": 42.6625,
+          "end": 42.75
+        },
+        {
+          "text": "locked",
+          "start": 42.775,
+          "end": 43.0375
+        },
+        {
+          "text": "bed",
+          "start": 43.0625,
+          "end": 43.4
+        },
+        {
+          "text": "Once",
+          "start": 44.2875,
+          "end": 44.9375
+        },
+        {
+          "text": "If",
+          "start": 45.8,
+          "end": 45.975
+        },
+        {
+          "text": "I",
+          "start": 46.0,
+          "end": 46.0875
+        },
+        {
+          "text": "peek",
+          "start": 46.1125,
+          "end": 46.3875
+        },
+        {
+          "text": "and",
+          "start": 46.4,
+          "end": 46.475
+        },
+        {
+          "text": "then",
+          "start": 46.4875,
+          "end": 46.65
+        },
+        {
+          "text": "change",
+          "start": 46.675,
+          "end": 46.975
+        },
+        {
+          "text": "k",
+          "start": 47.0,
+          "end": 47.175
+        },
+        {
+          "text": "again",
+          "start": 47.2,
+          "end": 47.4875
+        },
+        {
+          "text": "my",
+          "start": 47.7125,
+          "end": 47.825
+        },
+        {
+          "text": "final",
+          "start": 47.85,
+          "end": 48.1875
+        },
+        {
+          "text": "test",
+          "start": 48.2,
+          "end": 48.5375
+        },
+        {
+          "text": "is",
+          "start": 48.5625,
+          "end": 48.6625
+        },
+        {
+          "text": "not",
+          "start": 48.6875,
+          "end": 48.8625
+        },
+        {
+          "text": "a",
+          "start": 48.875,
+          "end": 48.9
+        },
+        {
+          "text": "real",
+          "start": 48.925,
+          "end": 49.1625
+        },
+        {
+          "text": "test",
+          "start": 49.175,
+          "end": 49.4625
+        },
+        {
+          "text": "any",
+          "start": 49.4875,
+          "end": 49.625
+        },
+        {
+          "text": "more",
+          "start": 49.65,
+          "end": 49.9875
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+12Hz"
+    },
+    {
+      "id": "4.3.2",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 0.04000000000000001,
+      "end": 14.23,
+      "text": "Both. Let's catch it doing them, in the school garden. I want to guess how much water the plants need from the weather. We split our days into three beds: one to learn from, one to choose settings with, and one locked for the final test.",
+      "words": [
+        {
+          "text": "Both",
+          "start": 0.1,
+          "end": 0.6125
+        },
+        {
+          "text": "Let's",
+          "start": 1.475,
+          "end": 1.7875
+        },
+        {
+          "text": "catch",
+          "start": 1.8,
+          "end": 2.025
+        },
+        {
+          "text": "it",
+          "start": 2.05,
+          "end": 2.1625
+        },
+        {
+          "text": "doing",
+          "start": 2.1875,
+          "end": 2.475
+        },
+        {
+          "text": "them",
+          "start": 2.5,
+          "end": 2.675
+        },
+        {
+          "text": "in",
+          "start": 2.85,
+          "end": 2.9375
+        },
+        {
+          "text": "the",
+          "start": 2.9625,
+          "end": 3.0625
+        },
+        {
+          "text": "school",
+          "start": 3.075,
+          "end": 3.375
+        },
+        {
+          "text": "garden",
+          "start": 3.3875,
+          "end": 3.85
+        },
+        {
+          "text": "I",
+          "start": 4.725,
+          "end": 4.875
+        },
+        {
+          "text": "want",
+          "start": 4.9,
+          "end": 5.075
+        },
+        {
+          "text": "to",
+          "start": 5.0875,
+          "end": 5.175
+        },
+        {
+          "text": "guess",
+          "start": 5.2,
+          "end": 5.425
+        },
+        {
+          "text": "how",
+          "start": 5.45,
+          "end": 5.575
+        },
+        {
+          "text": "much",
+          "start": 5.5875,
+          "end": 5.8
+        },
+        {
+          "text": "water",
+          "start": 5.825,
+          "end": 6.15
+        },
+        {
+          "text": "the",
+          "start": 6.175,
+          "end": 6.2875
+        },
+        {
+          "text": "plants",
+          "start": 6.3,
+          "end": 6.6375
+        },
+        {
+          "text": "need",
+          "start": 6.65,
+          "end": 6.875
+        },
+        {
+          "text": "from",
+          "start": 6.9,
+          "end": 7.075
+        },
+        {
+          "text": "the",
+          "start": 7.1,
+          "end": 7.1875
+        },
+        {
+          "text": "weather",
+          "start": 7.2125,
+          "end": 7.625
+        },
+        {
+          "text": "We",
+          "start": 8.5,
+          "end": 8.65
+        },
+        {
+          "text": "split",
+          "start": 8.6625,
+          "end": 8.925
+        },
+        {
+          "text": "our",
+          "start": 8.95,
+          "end": 9.05
+        },
+        {
+          "text": "days",
+          "start": 9.0625,
+          "end": 9.3
+        },
+        {
+          "text": "into",
+          "start": 9.325,
+          "end": 9.4875
+        },
+        {
+          "text": "three",
+          "start": 9.5125,
+          "end": 9.7375
+        },
+        {
+          "text": "beds",
+          "start": 9.75,
+          "end": 10.1
+        },
+        {
+          "text": "one",
+          "start": 10.2875,
+          "end": 10.45
+        },
+        {
+          "text": "to",
+          "start": 10.475,
+          "end": 10.55
+        },
+        {
+          "text": "learn",
+          "start": 10.575,
+          "end": 10.7875
+        },
+        {
+          "text": "from",
+          "start": 10.8125,
+          "end": 11.025
+        },
+        {
+          "text": "one",
+          "start": 11.1875,
+          "end": 11.3375
+        },
+        {
+          "text": "to",
+          "start": 11.3625,
+          "end": 11.45
+        },
+        {
+          "text": "choose",
+          "start": 11.4625,
+          "end": 11.7
+        },
+        {
+          "text": "settings",
+          "start": 11.725,
+          "end": 12.1
+        },
+        {
+          "text": "with",
+          "start": 12.125,
+          "end": 12.3
+        },
+        {
+          "text": "and",
+          "start": 12.5,
+          "end": 12.6375
+        },
+        {
+          "text": "one",
+          "start": 12.6625,
+          "end": 12.85
+        },
+        {
+          "text": "locked",
+          "start": 12.875,
+          "end": 13.125
+        },
+        {
+          "text": "for",
+          "start": 13.15,
+          "end": 13.25
+        },
+        {
+          "text": "the",
+          "start": 13.2625,
+          "end": 13.35
+        },
+        {
+          "text": "final",
+          "start": 13.3625,
+          "end": 13.6875
+        },
+        {
+          "text": "test",
+          "start": 13.7125,
+          "end": 14.15
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "4.3.4",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 14.965,
+      "end": 29.842499999999998,
+      "text": "Set k to one and I just copy the single closest day. On days I have seen, I look perfect. On new days, I am off, because I copied its little accidents too. I am Ali. This is called overfitting.",
+      "words": [
+        {
+          "text": "Set",
+          "start": 15.025,
+          "end": 15.3625
+        },
+        {
+          "text": "k",
+          "start": 15.3875,
+          "end": 15.525
+        },
+        {
+          "text": "to",
+          "start": 15.5375,
+          "end": 15.625
+        },
+        {
+          "text": "one",
+          "start": 15.65,
+          "end": 15.925
+        },
+        {
+          "text": "and",
+          "start": 15.95,
+          "end": 16.0375
+        },
+        {
+          "text": "I",
+          "start": 16.0625,
+          "end": 16.1375
+        },
+        {
+          "text": "just",
+          "start": 16.1625,
+          "end": 16.4
+        },
+        {
+          "text": "copy",
+          "start": 16.425,
+          "end": 16.7125
+        },
+        {
+          "text": "the",
+          "start": 16.7375,
+          "end": 16.8625
+        },
+        {
+          "text": "single",
+          "start": 16.875,
+          "end": 17.2375
+        },
+        {
+          "text": "closest",
+          "start": 17.2625,
+          "end": 17.675
+        },
+        {
+          "text": "day",
+          "start": 17.7,
+          "end": 18.025
+        },
+        {
+          "text": "On",
+          "start": 18.9125,
+          "end": 19.075
+        },
+        {
+          "text": "days",
+          "start": 19.1,
+          "end": 19.35
+        },
+        {
+          "text": "I",
+          "start": 19.375,
+          "end": 19.4625
+        },
+        {
+          "text": "have",
+          "start": 19.4875,
+          "end": 19.6375
+        },
+        {
+          "text": "seen",
+          "start": 19.6625,
+          "end": 20.0125
+        },
+        {
+          "text": "I",
+          "start": 20.2375,
+          "end": 20.2875
+        },
+        {
+          "text": "look",
+          "start": 20.3125,
+          "end": 20.5125
+        },
+        {
+          "text": "perfect",
+          "start": 20.5375,
+          "end": 21.0375
+        },
+        {
+          "text": "On",
+          "start": 21.9125,
+          "end": 22.1125
+        },
+        {
+          "text": "new",
+          "start": 22.1375,
+          "end": 22.275
+        },
+        {
+          "text": "days",
+          "start": 22.3,
+          "end": 22.625
+        },
+        {
+          "text": "I",
+          "start": 22.8125,
+          "end": 22.925
+        },
+        {
+          "text": "am",
+          "start": 22.95,
+          "end": 23.0625
+        },
+        {
+          "text": "off",
+          "start": 23.075,
+          "end": 23.3875
+        },
+        {
+          "text": "because",
+          "start": 23.5875,
+          "end": 23.8875
+        },
+        {
+          "text": "I",
+          "start": 23.9125,
+          "end": 23.975
+        },
+        {
+          "text": "copied",
+          "start": 24.0,
+          "end": 24.375
+        },
+        {
+          "text": "its",
+          "start": 24.4,
+          "end": 24.55
+        },
+        {
+          "text": "little",
+          "start": 24.575,
+          "end": 24.8125
+        },
+        {
+          "text": "accidents",
+          "start": 24.8375,
+          "end": 25.3625
+        },
+        {
+          "text": "too",
+          "start": 25.375,
+          "end": 25.7
+        },
+        {
+          "text": "I",
+          "start": 26.575,
+          "end": 26.7875
+        },
+        {
+          "text": "am",
+          "start": 26.8,
+          "end": 26.925
+        },
+        {
+          "text": "Ali",
+          "start": 26.95,
+          "end": 27.4
+        },
+        {
+          "text": "This",
+          "start": 28.2625,
+          "end": 28.5125
+        },
+        {
+          "text": "is",
+          "start": 28.525,
+          "end": 28.6625
+        },
+        {
+          "text": "called",
+          "start": 28.6875,
+          "end": 29.0125
+        },
+        {
+          "text": "overfitting",
+          "start": 29.0375,
+          "end": 29.7625
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "4.3.6",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 30.5775,
+      "end": 46.98,
+      "text": "How do we score it? Take how far each guess was from the real amount. Multiply that by itself, so too much and too little both count and big misses count more. Then average. This is mean squared error. Smaller is better.",
+      "words": [
+        {
+          "text": "How",
+          "start": 30.6375,
+          "end": 30.8
+        },
+        {
+          "text": "do",
+          "start": 30.825,
+          "end": 30.9375
+        },
+        {
+          "text": "we",
+          "start": 30.9625,
+          "end": 31.0875
+        },
+        {
+          "text": "score",
+          "start": 31.1,
+          "end": 31.4375
+        },
+        {
+          "text": "it",
+          "start": 31.45,
+          "end": 31.6625
+        },
+        {
+          "text": "Take",
+          "start": 32.525,
+          "end": 32.775
+        },
+        {
+          "text": "how",
+          "start": 32.8,
+          "end": 32.9625
+        },
+        {
+          "text": "far",
+          "start": 32.975,
+          "end": 33.2625
+        },
+        {
+          "text": "each",
+          "start": 33.2875,
+          "end": 33.45
+        },
+        {
+          "text": "guess",
+          "start": 33.475,
+          "end": 33.7625
+        },
+        {
+          "text": "was",
+          "start": 33.775,
+          "end": 33.95
+        },
+        {
+          "text": "from",
+          "start": 33.975,
+          "end": 34.1375
+        },
+        {
+          "text": "the",
+          "start": 34.1625,
+          "end": 34.25
+        },
+        {
+          "text": "real",
+          "start": 34.2625,
+          "end": 34.525
+        },
+        {
+          "text": "amount",
+          "start": 34.55,
+          "end": 35.0125
+        },
+        {
+          "text": "Multiply",
+          "start": 35.9,
+          "end": 36.5
+        },
+        {
+          "text": "that",
+          "start": 36.525,
+          "end": 36.6875
+        },
+        {
+          "text": "by",
+          "start": 36.7125,
+          "end": 36.8875
+        },
+        {
+          "text": "itself",
+          "start": 36.9125,
+          "end": 37.3625
+        },
+        {
+          "text": "so",
+          "start": 37.6,
+          "end": 37.725
+        },
+        {
+          "text": "too",
+          "start": 37.75,
+          "end": 37.9125
+        },
+        {
+          "text": "much",
+          "start": 37.925,
+          "end": 38.1625
+        },
+        {
+          "text": "and",
+          "start": 38.1875,
+          "end": 38.275
+        },
+        {
+          "text": "too",
+          "start": 38.3,
+          "end": 38.475
+        },
+        {
+          "text": "little",
+          "start": 38.5,
+          "end": 38.7375
+        },
+        {
+          "text": "both",
+          "start": 38.7625,
+          "end": 38.975
+        },
+        {
+          "text": "count",
+          "start": 39.0,
+          "end": 39.2875
+        },
+        {
+          "text": "and",
+          "start": 39.3125,
+          "end": 39.4125
+        },
+        {
+          "text": "big",
+          "start": 39.4375,
+          "end": 39.65
+        },
+        {
+          "text": "misses",
+          "start": 39.675,
+          "end": 39.9875
+        },
+        {
+          "text": "count",
+          "start": 40.0,
+          "end": 40.2375
+        },
+        {
+          "text": "more",
+          "start": 40.25,
+          "end": 40.625
+        },
+        {
+          "text": "Then",
+          "start": 41.5125,
+          "end": 41.8625
+        },
+        {
+          "text": "average",
+          "start": 41.875,
+          "end": 42.4625
+        },
+        {
+          "text": "This",
+          "start": 43.3375,
+          "end": 43.575
+        },
+        {
+          "text": "is",
+          "start": 43.5875,
+          "end": 43.725
+        },
+        {
+          "text": "mean",
+          "start": 43.7375,
+          "end": 43.975
+        },
+        {
+          "text": "squared",
+          "start": 44.0,
+          "end": 44.4
+        },
+        {
+          "text": "error",
+          "start": 44.425,
+          "end": 44.8375
+        },
+        {
+          "text": "Smaller",
+          "start": 45.725,
+          "end": 46.275
+        },
+        {
+          "text": "is",
+          "start": 46.3,
+          "end": 46.425
+        },
+        {
+          "text": "better",
+          "start": 46.45,
+          "end": 46.9
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "4.3.8",
+      "speaker": "robo",
+      "language": "en",
+      "profile": "uniform-v1",
+      "path": "en/uniform-robo-master.mp3",
+      "start": 47.714999999999996,
+      "end": 64.905,
+      "text": "That is it. Too close to the examples is overfitting. Too far from them is underfitting. A good model sits in between, and only new data can tell you where. You have finished four chapters. Next, we will look inside a neural network.",
+      "words": [
+        {
+          "text": "That",
+          "start": 47.775,
+          "end": 48.1
+        },
+        {
+          "text": "is",
+          "start": 48.125,
+          "end": 48.275
+        },
+        {
+          "text": "it",
+          "start": 48.2875,
+          "end": 48.5375
+        },
+        {
+          "text": "Too close",
+          "start": 49.4,
+          "end": 49.925
+        },
+        {
+          "text": "to",
+          "start": 49.95,
+          "end": 50.0375
+        },
+        {
+          "text": "the",
+          "start": 50.0625,
+          "end": 50.1625
+        },
+        {
+          "text": "examples",
+          "start": 50.1875,
+          "end": 50.8375
+        },
+        {
+          "text": "is",
+          "start": 50.8625,
+          "end": 51.0375
+        },
+        {
+          "text": "overfitting",
+          "start": 51.0625,
+          "end": 51.725
+        },
+        {
+          "text": "Too",
+          "start": 52.6125,
+          "end": 52.8625
+        },
+        {
+          "text": "far",
+          "start": 52.8875,
+          "end": 53.175
+        },
+        {
+          "text": "from",
+          "start": 53.1875,
+          "end": 53.3625
+        },
+        {
+          "text": "them",
+          "start": 53.3875,
+          "end": 53.5625
+        },
+        {
+          "text": "is",
+          "start": 53.575,
+          "end": 53.7125
+        },
+        {
+          "text": "underfitting",
+          "start": 53.7375,
+          "end": 54.4125
+        },
+        {
+          "text": "A",
+          "start": 55.2875,
+          "end": 55.425
+        },
+        {
+          "text": "good",
+          "start": 55.4375,
+          "end": 55.625
+        },
+        {
+          "text": "model",
+          "start": 55.65,
+          "end": 55.975
+        },
+        {
+          "text": "sits",
+          "start": 56.0,
+          "end": 56.2625
+        },
+        {
+          "text": "in",
+          "start": 56.275,
+          "end": 56.375
+        },
+        {
+          "text": "between",
+          "start": 56.3875,
+          "end": 56.85
+        },
+        {
+          "text": "and",
+          "start": 57.075,
+          "end": 57.2
+        },
+        {
+          "text": "only",
+          "start": 57.225,
+          "end": 57.4375
+        },
+        {
+          "text": "new",
+          "start": 57.4625,
+          "end": 57.6375
+        },
+        {
+          "text": "data",
+          "start": 57.6625,
+          "end": 57.95
+        },
+        {
+          "text": "can",
+          "start": 57.975,
+          "end": 58.125
+        },
+        {
+          "text": "tell",
+          "start": 58.15,
+          "end": 58.35
+        },
+        {
+          "text": "you",
+          "start": 58.3625,
+          "end": 58.475
+        },
+        {
+          "text": "where",
+          "start": 58.5,
+          "end": 58.9125
+        },
+        {
+          "text": "You",
+          "start": 59.8,
+          "end": 59.975
+        },
+        {
+          "text": "have",
+          "start": 60.0,
+          "end": 60.15
+        },
+        {
+          "text": "finished",
+          "start": 60.175,
+          "end": 60.5625
+        },
+        {
+          "text": "four",
+          "start": 60.5875,
+          "end": 60.8125
+        },
+        {
+          "text": "chapters",
+          "start": 60.825,
+          "end": 61.4625
+        },
+        {
+          "text": "Next",
+          "start": 62.3375,
+          "end": 62.8
+        },
+        {
+          "text": "we",
+          "start": 62.975,
+          "end": 63.0875
+        },
+        {
+          "text": "will",
+          "start": 63.1,
+          "end": 63.2375
+        },
+        {
+          "text": "look",
+          "start": 63.2625,
+          "end": 63.4375
+        },
+        {
+          "text": "inside",
+          "start": 63.4625,
+          "end": 63.8875
+        },
+        {
+          "text": "a",
+          "start": 63.9125,
+          "end": 63.95
+        },
+        {
+          "text": "neural",
+          "start": 63.9625,
+          "end": 64.3
+        },
+        {
+          "text": "network",
+          "start": 64.325,
+          "end": 64.825
+        }
+      ],
+      "voice": "en-US-GuyNeural",
+      "pitch": "+0Hz"
+    }
+  ]
+}

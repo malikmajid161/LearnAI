@@ -1,0 +1,8 @@
+{
+  "name": "learnai",
+  "productName": "LearnAI",
+  "version": "0.1.0",
+  "description": "Interactive AI lessons for school labs",
+  "private": true,
+  "main": "main.cjs"
+}

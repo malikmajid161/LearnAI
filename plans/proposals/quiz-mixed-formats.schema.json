@@ -1,0 +1,1321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/quiz-bank.schema.json",
+  "title": "LearnAI Quiz bank",
+  "description": "PROPOSAL ONLY. Additive mixed tasks; existing mcq documents remain valid. Requires both owners before adoption.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "scope": {
+      "enum": [
+        "chapter",
+        "lesson"
+      ]
+    },
+    "chapter": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+    },
+    "lesson": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/legacyMcq"
+          },
+          {
+            "$ref": "#/$defs/drag_sort"
+          },
+          {
+            "$ref": "#/$defs/pair_match"
+          },
+          {
+            "$ref": "#/$defs/card_sort"
+          },
+          {
+            "$ref": "#/$defs/drag_fill"
+          },
+          {
+            "$ref": "#/$defs/tap_region"
+          },
+          {
+            "$ref": "#/$defs/slider_predict"
+          },
+          {
+            "$ref": "#/$defs/label_repair"
+          },
+          {
+            "$ref": "#/$defs/evidence_test"
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "scope",
+    "chapter",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "chapter"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "lesson"
+          ]
+        },
+        "properties": {
+          "questions": {
+            "items": {
+              "properties": {
+                "level": {
+                  "const": "chapter"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "lesson"
+        ],
+        "properties": {
+          "questions": {
+            "items": {
+              "properties": {
+                "level": {
+                  "enum": [
+                    "topic",
+                    "lesson"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "legacyMcq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "type": {
+          "const": "mcq"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f]$"
+              },
+              "text": {
+                "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 6
+        },
+        "correctOptionId": {
+          "type": "string",
+          "pattern": "^[a-f]$"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "options",
+        "correctOptionId",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "drag_sort": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "drag_sort"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "correctOrder": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "cards",
+            "correctOrder"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "pair_match": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "pair_match"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "correctPairs": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "left",
+            "right",
+            "correctPairs"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "card_sort": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "card_sort"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "correctPlacements": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "cards",
+            "groups",
+            "correctPlacements"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "drag_fill": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "drag_fill"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "sentence": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+            },
+            "tokens": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "correctBlanks": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "sentence",
+            "tokens",
+            "correctBlanks"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "tap_region": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "tap_region"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "asset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regions": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "correctRegionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "asset",
+            "regions",
+            "correctRegionIds"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "slider_predict": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "slider_predict"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "widget": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parameter": {
+              "type": "string",
+              "minLength": 1
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "config": {
+              "type": "object"
+            },
+            "criterion": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    "eq",
+                    "gte",
+                    "lte"
+                  ]
+                },
+                "target": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "metric",
+                "operator",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "widget",
+            "parameter",
+            "min",
+            "max",
+            "step",
+            "config",
+            "criterion"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "label_repair": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "label_repair"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "initialLabels": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "correctLabels": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "widget": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "cards",
+            "initialLabels",
+            "correctLabels",
+            "labels",
+            "widget",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_test": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(10|[1-9])\\.([1-9]\\.)?Q\\.[1-9][0-9]*$"
+        },
+        "lesson": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+        },
+        "level": {
+          "enum": [
+            "topic",
+            "lesson",
+            "chapter"
+          ]
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stem": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "explanation": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+        },
+        "type": {
+          "const": "evidence_test"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/stringId"
+                  },
+                  "asset": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "widget": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config": {
+              "type": "object"
+            },
+            "criterion": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    "eq",
+                    "gte",
+                    "lte"
+                  ]
+                },
+                "target": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "metric",
+                "operator",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cards",
+            "widget",
+            "config",
+            "criterion"
+          ],
+          "additionalProperties": false
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "method": {
+              "enum": [
+                "all_or_nothing",
+                "per_part"
+              ]
+            }
+          },
+          "required": [
+            "maxPoints",
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "lesson",
+        "type",
+        "level",
+        "concepts",
+        "stem",
+        "explanation",
+        "difficulty",
+        "task",
+        "rubric"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

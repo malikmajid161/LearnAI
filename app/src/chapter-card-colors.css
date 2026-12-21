@@ -1,0 +1,33 @@
+/* Owner-requested card colours; existing dashboard layout and progression stay intact. */
+.dashboard-chapter-card { --chapter-hue: 210; }
+.dashboard-chapter-card[data-chapter="2"] { --chapter-hue: 164; }
+.dashboard-chapter-card[data-chapter="3"] { --chapter-hue: 265; }
+.dashboard-chapter-card[data-chapter="4"] { --chapter-hue: 27; }
+.dashboard-chapter-card[data-chapter="5"] { --chapter-hue: 255; }
+.dashboard-chapter-card[data-chapter="6"] { --chapter-hue: 190; }
+.dashboard-chapter-card[data-chapter="7"] { --chapter-hue: 330; }
+.dashboard-chapter-card[data-chapter="8"] { --chapter-hue: 165; }
+.dashboard-chapter-card[data-chapter="9"] { --chapter-hue: 30; }
+.dashboard-chapter-card[data-chapter="10"] { --chapter-hue: 215; }
+#root .dashboard-chapter-card[data-chapter] {
+  background: linear-gradient(125deg, hsl(var(--chapter-hue) 80% 96%), #fff 85%);
+  border-color: hsl(var(--chapter-hue) 48% 82%);
+  border-inline-start: 4px solid hsl(var(--chapter-hue) 58% 62%);
+  overflow: hidden;
+}
+#root .dashboard-chapter-card[data-chapter] .concept-art,
+#root .chapter-topic-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px;
+  color: hsl(var(--chapter-hue) 56% 35%);
+  background: hsl(var(--chapter-hue) 70% 90%);
+  --art-ink: hsl(var(--chapter-hue) 56% 42%);
+  --art-alt: hsl(var(--chapter-hue) 56% 60%);
+}
+.chapter-topic-icon svg { width: 26px; height: 26px; }
+#root .dashboard-chapter-card[data-chapter] .dashboard-chapter:hover { background: hsl(var(--chapter-hue) 75% 94%); }
+#root .dashboard-chapter-card[data-chapter] .dashboard-lock-label,
+#root .dashboard-chapter-card[data-chapter] .dashboard-chapter-status { color: hsl(var(--chapter-hue) 58% 29%); background: hsl(var(--chapter-hue) 65% 90%); }
+#root .dashboard-chapter-card[data-state="current"] { box-shadow: 0 0 0 3px #e5f0fc; }
+html[data-theme="dark"] #root .dashboard-chapter-card[data-chapter] { background: linear-gradient(125deg, hsl(var(--chapter-hue) 26% 21%), #17283c); border-color: hsl(var(--chapter-hue) 30% 42%); }
+html[data-theme="dark"] #root .dashboard-chapter-card[data-chapter] :is(.concept-art, .chapter-topic-icon, .dashboard-lock-label, .dashboard-chapter-status) { background: hsl(var(--chapter-hue) 32% 29%); color: hsl(var(--chapter-hue) 75% 86%); --art-ink: hsl(var(--chapter-hue) 75% 80%); --art-alt: hsl(var(--chapter-hue) 50% 65%); }
+html[data-theme="dark"] #root .dashboard-chapter-card[data-chapter] .dashboard-chapter:hover { background: hsl(var(--chapter-hue) 25% 25%); }

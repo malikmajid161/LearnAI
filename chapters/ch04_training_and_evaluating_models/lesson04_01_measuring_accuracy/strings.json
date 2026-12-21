@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "4.1.1.n": {
+      "en": "Robo, a fruit seller says his machine can find damaged fruit. It beeps, it has lights, it looks very clever. Should I believe him?",
+      "ur": "روبو، ایک پھل والا کہتا ہے اس کی مشین خراب پھل پکڑ لیتی ہے۔ بیپ کرتی ہے، بتیاں جلتی ہیں، بہت ہوشیار لگتی ہے۔ کیا میں اس کی بات مان لوں؟"
+    },
+    "4.1.1.title": {
+      "en": "Check the fruit sorter",
+      "ur": "پھلوں کے ماڈل کی جانچ"
+    },
+    "4.1.2.n": {
+      "en": "Not because of the lights. Take fruit that a person has already checked. Let the machine guess without seeing that answer. Then put the two side by side. Same answer, one point. Different, no point.",
+      "ur": "بتیاں دیکھ کر نہیں۔ وہ پھل لو جو کوئی انسان پہلے جانچ چکا ہے۔ مشین کو وہ جواب دکھائے بغیر اندازہ لگانے دو۔ پھر دونوں کو ساتھ رکھو۔ جواب ایک جیسا تو ایک نمبر۔ الگ تو کوئی نمبر نہیں۔"
+    },
+    "4.1.2.title": {
+      "en": "Reference and prediction",
+      "ur": "اصل جواب اور پیش گوئی"
+    },
+    "4.1.3.n": {
+      "en": "So it is just like marks. If it checks twenty fruits and gets eighteen right, that is eighteen divided by twenty, which is ninety percent. That number is called accuracy.",
+      "ur": "تو یہ بالکل نمبروں جیسا ہے۔ اگر بیس پھل جانچے اور اٹھارہ صحیح بتائے، تو اٹھارہ تقسیم بیس، یعنی نوے فیصد۔ اسی نمبر کو ایکوریسی کہتے ہیں، یعنی درستگی۔"
+    },
+    "4.1.3.title": {
+      "en": "A share of correct answers",
+      "ur": "درست جوابوں کا حصہ"
+    },
+    "4.1.4.n": {
+      "en": "Here is how this machine decides. It looks at old fruit that measured about the same and asks how many of them were damaged. You set how many is enough to raise a flag. Change that, and its answers change.",
+      "ur": "یہ مشین فیصلہ ایسے کرتی ہے۔ یہ پرانے پھل دیکھتی ہے جن کی پیمائش اس جیسی تھی اور پوچھتی ہے کہ ان میں سے کتنے خراب تھے۔ کتنے خراب ہوں تو نشان لگائے، یہ تم طے کرتی ہو۔ یہ بدلو تو اس کے جواب بدل جاتے ہیں۔"
+    },
+    "4.1.4.title": {
+      "en": "How the decision is made",
+      "ur": "فیصلہ کیسے ہوتا ہے؟"
+    },
+    "4.1.5.n": {
+      "en": "Let's count together. One fruit, it said fine, and it was fine. Correct. Next one, it said fine, but it was rotten. Wrong. And the wrong ones stay in the total. We are not allowed to hide them.",
+      "ur": "چلو ساتھ گنتے ہیں۔ ایک پھل، اس نے کہا ٹھیک ہے، اور وہ ٹھیک تھا۔ صحیح۔ اگلا، اس نے کہا ٹھیک ہے، مگر وہ گلا ہوا تھا۔ غلط۔ اور غلط والے بھی کل گنتی میں رہتے ہیں۔ ہم انہیں چھپا نہیں سکتے۔"
+    },
+    "4.1.5.title": {
+      "en": "Count the current comparison",
+      "ur": "موجودہ موازنہ گنیں"
+    },
+    "4.1.6.n": {
+      "en": "Now a trick. Out of a hundred fruits, only five are bad. I switch off my brain and say fine, fine, fine to every single one. My accuracy is ninety-five percent, and I did not catch even one bad fruit.",
+      "ur": "اب ایک چال۔ سو پھلوں میں سے صرف پانچ خراب ہیں۔ میں دماغ بند کر کے ہر ایک کو کہہ دیتا ہوں: ٹھیک، ٹھیک، ٹھیک۔ میری ایکوریسی پچانوے فیصد ہے، اور میں نے ایک بھی خراب پھل نہیں پکڑا۔"
+    },
+    "4.1.6.title": {
+      "en": "A high score can hide a problem",
+      "ur": "اچھی شرح مسئلہ چھپا سکتی ہے"
+    },
+    "4.1.7.n": {
+      "en": "That is scary. So a big percentage is not enough. I have to ask: what fruit was in the test, and how many bad ones were there? And good marks on mangoes promise nothing about apples.",
+      "ur": "یہ تو خطرناک ہے۔ تو صرف بڑا فیصد کافی نہیں۔ مجھے پوچھنا ہو گا: امتحان میں کون سا پھل تھا، اور ان میں خراب کتنے تھے؟ اور آموں پر اچھے نمبر سیبوں کے بارے میں کوئی وعدہ نہیں کرتے۔"
+    },
+    "4.1.7.title": {
+      "en": "What this result means",
+      "ur": "نتیجے کا مطلب"
+    },
+    "4.1.8.n": {
+      "en": "Exactly. So remember: accuracy is correct answers divided by all answers. It tells you how often the model is right. It does not tell you what kind of mistakes it makes. That is our next lesson.",
+      "ur": "بالکل۔ تو یاد رکھو: ایکوریسی ہے صحیح جواب تقسیم سارے جواب۔ یہ بتاتی ہے ماڈل کتنی بار صحیح ہے۔ یہ نہیں بتاتی کہ غلطیاں کس قسم کی کرتا ہے۔ وہ ہمارا اگلا سبق ہے۔"
+    },
+    "4.1.8.title": {
+      "en": "Explain the fraction",
+      "ur": "کسر سمجھائیں"
+    },
+    "4.1.quiz.1": {
+      "en": "To measure accuracy, what must each fruit prediction be compared with?",
+      "ur": "درستگی ناپنے کے لیے پھل کا اندازہ کس سے ملائیں؟"
+    },
+    "4.1.quiz.1.why": {
+      "en": "Accuracy counts agreements with an independent reference. Copying predictions into the reference column would make every answer seem right without checking the fruit.",
+      "ur": "درستگی الگ جانچے جواب سے اتفاق گنتی ہے۔ اندازہ ہی جواب میں نقل کریں تو پھل جانچے بغیر ہر جواب درست نظر آئے گا۔"
+    },
+    "4.1.quiz.1.0": {
+      "en": "A checked reference condition for that fruit",
+      "ur": "اسی پھل کی جانچی ہوئی حالت"
+    },
+    "4.1.quiz.1.1": {
+      "en": "The previous animation frame",
+      "ur": "اینیمیشن کا پچھلا منظر"
+    },
+    "4.1.quiz.1.2": {
+      "en": "The model prediction copied into the answer column",
+      "ur": "جواب میں نقل کیا ماڈل کا اندازہ"
+    },
+    "4.1.quiz.2": {
+      "en": "Which calculation gives accuracy?",
+      "ur": "درستگی کا حساب کون سا ہے؟"
+    },
+    "4.1.quiz.2.why": {
+      "en": "The numerator counts correct predictions; the denominator counts all tested records. Multiplying this fraction by 100 expresses it as a percentage. Damaged-fruit count alone measures the mix, not correctness.",
+      "ur": "اوپر درست اندازے اور نیچے تمام جانچے ریکارڈ ہیں۔ اس حصے کو سو سے ضرب دیں تو فیصد ملتا ہے۔ خراب پھل کی تعداد صرف آمیزہ بتاتی ہے، درستگی نہیں۔"
+    },
+    "4.1.quiz.2.0": {
+      "en": "Correct predictions divided by all tested predictions",
+      "ur": "درست اندازے تقسیم تمام جانچے اندازے"
+    },
+    "4.1.quiz.2.1": {
+      "en": "All predictions divided by wrong predictions",
+      "ur": "تمام اندازے تقسیم غلط اندازے"
+    },
+    "4.1.quiz.2.2": {
+      "en": "Only the number of damaged fruit",
+      "ur": "صرف خراب پھل کی تعداد"
+    },
+    "4.1.quiz.3": {
+      "en": "Most test fruit is sound. A model always says sound. What should you inspect besides total accuracy?",
+      "ur": "زیادہ جانچ کے پھل ٹھیک ہیں۔ ماڈل ہمیشہ ٹھیک کہتا ہے۔ کل درستگی کے ساتھ کیا دیکھیں؟"
+    },
+    "4.1.quiz.3.why": {
+      "en": "A common class can dominate total accuracy. An always-sound model can look strong while missing all damage. Count mistakes separately for sound and damaged fruit to see this failure.",
+      "ur": "عام قسم کل درستگی پر غالب ہو سکتی ہے۔ ہمیشہ ٹھیک کہنے والا ماڈل اچھا لگ کر بھی سارا نقصان چھوڑ سکتا ہے۔ دونوں قسموں کی غلطیاں الگ گنیں۔"
+    },
+    "4.1.quiz.3.0": {
+      "en": "How many damaged fruit it misses",
+      "ur": "کتنے خراب پھل چھوٹے"
+    },
+    "4.1.quiz.3.1": {
+      "en": "Whether its button is bright",
+      "ur": "بٹن روشن ہے یا نہیں"
+    },
+    "4.1.quiz.3.2": {
+      "en": "Only how quickly the total appears",
+      "ur": "صرف کل نمبر کی رفتار"
+    }
+  }
+}

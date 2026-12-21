@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "4.1.quiz.1": {
+      "en": "To measure accuracy, what must each fruit prediction be compared with?",
+      "ur": "درستگی ناپنے کے لیے پھل کا اندازہ کس سے ملائیں؟"
+    },
+    "4.1.quiz.1.why": {
+      "en": "Accuracy counts agreements with an independent reference. Copying predictions into the reference column would make every answer seem right without checking the fruit.",
+      "ur": "درستگی الگ جانچے جواب سے اتفاق گنتی ہے۔ اندازہ ہی جواب میں نقل کریں تو پھل جانچے بغیر ہر جواب درست نظر آئے گا۔"
+    },
+    "4.1.quiz.1.0": {
+      "en": "A checked reference condition for that fruit",
+      "ur": "اسی پھل کی جانچی ہوئی حالت"
+    },
+    "4.1.quiz.1.1": {
+      "en": "The previous animation frame",
+      "ur": "اینیمیشن کا پچھلا منظر"
+    },
+    "4.1.quiz.1.2": {
+      "en": "The model prediction copied into the answer column",
+      "ur": "جواب میں نقل کیا ماڈل کا اندازہ"
+    },
+    "4.1.quiz.2": {
+      "en": "Which calculation gives accuracy?",
+      "ur": "درستگی کا حساب کون سا ہے؟"
+    },
+    "4.1.quiz.2.why": {
+      "en": "The numerator counts correct predictions; the denominator counts all tested records. Multiplying this fraction by 100 expresses it as a percentage. Damaged-fruit count alone measures the mix, not correctness.",
+      "ur": "اوپر درست اندازے اور نیچے تمام جانچے ریکارڈ ہیں۔ اس حصے کو سو سے ضرب دیں تو فیصد ملتا ہے۔ خراب پھل کی تعداد صرف آمیزہ بتاتی ہے، درستگی نہیں۔"
+    },
+    "4.1.quiz.2.0": {
+      "en": "Correct predictions divided by all tested predictions",
+      "ur": "درست اندازے تقسیم تمام جانچے اندازے"
+    },
+    "4.1.quiz.2.1": {
+      "en": "All predictions divided by wrong predictions",
+      "ur": "تمام اندازے تقسیم غلط اندازے"
+    },
+    "4.1.quiz.2.2": {
+      "en": "Only the number of damaged fruit",
+      "ur": "صرف خراب پھل کی تعداد"
+    },
+    "4.1.quiz.3": {
+      "en": "Most test fruit is sound. A model always says sound. What should you inspect besides total accuracy?",
+      "ur": "زیادہ جانچ کے پھل ٹھیک ہیں۔ ماڈل ہمیشہ ٹھیک کہتا ہے۔ کل درستگی کے ساتھ کیا دیکھیں؟"
+    },
+    "4.1.quiz.3.why": {
+      "en": "A common class can dominate total accuracy. An always-sound model can look strong while missing all damage. Count mistakes separately for sound and damaged fruit to see this failure.",
+      "ur": "عام قسم کل درستگی پر غالب ہو سکتی ہے۔ ہمیشہ ٹھیک کہنے والا ماڈل اچھا لگ کر بھی سارا نقصان چھوڑ سکتا ہے۔ دونوں قسموں کی غلطیاں الگ گنیں۔"
+    },
+    "4.1.quiz.3.0": {
+      "en": "How many damaged fruit it misses",
+      "ur": "کتنے خراب پھل چھوٹے"
+    },
+    "4.1.quiz.3.1": {
+      "en": "Whether its button is bright",
+      "ur": "بٹن روشن ہے یا نہیں"
+    },
+    "4.1.quiz.3.2": {
+      "en": "Only how quickly the total appears",
+      "ur": "صرف کل نمبر کی رفتار"
+    },
+    "4.2.quiz.1": {
+      "en": "The reference says sound but Robo flags damage. Which mistake occurred?",
+      "ur": "اصل جواب ٹھیک ہے مگر روبو خراب کہتا ہے۔ کون سی غلطی ہے؟"
+    },
+    "4.2.quiz.1.why": {
+      "en": "A false alarm sends sound fruit for an unnecessary inspection. Missed damage is the opposite: damaged fruit is allowed through as sound. Compare both the reference and prediction.",
+      "ur": "غلط خطرہ ٹھیک پھل کی غیر ضروری جانچ کرواتا ہے۔ چھوٹا نقصان الٹ ہے: خراب پھل ٹھیک کہہ کر نکلتا ہے۔ اصل اور اندازہ دونوں ملائیں۔"
+    },
+    "4.2.quiz.1.0": {
+      "en": "A false alarm",
+      "ur": "غلط خطرے کا نشان"
+    },
+    "4.2.quiz.1.1": {
+      "en": "Missed damage",
+      "ur": "چھوٹا ہوا نقصان"
+    },
+    "4.2.quiz.1.2": {
+      "en": "A correct damage detection",
+      "ur": "درست نقصان کی شناخت"
+    },
+    "4.2.quiz.2": {
+      "en": "The reference says damaged but Robo says sound. Which count increases?",
+      "ur": "اصل جواب خراب ہے مگر روبو ٹھیک کہتا ہے۔ کون سی گنتی بڑھے گی؟"
+    },
+    "4.2.quiz.2.why": {
+      "en": "This damaged fruit was not flagged, so it is a missed case. It belongs in the reference-damaged, predicted-sound cell of the table, not among correct predictions.",
+      "ur": "اس خراب پھل پر نشان نہیں لگا اس لیے نقصان چھوٹا۔ جدول میں اصل خراب اور اندازہ ٹھیک کے خانے میں جائے گا، درست اندازوں میں نہیں۔"
+    },
+    "4.2.quiz.2.0": {
+      "en": "Missed damage",
+      "ur": "چھوٹا ہوا نقصان"
+    },
+    "4.2.quiz.2.1": {
+      "en": "False alarms on sound fruit",
+      "ur": "ٹھیک پھل پر غلط خطرے"
+    },
+    "4.2.quiz.2.2": {
+      "en": "Correct predictions",
+      "ur": "درست اندازے"
+    },
+    "4.2.quiz.3": {
+      "en": "Lowering the share required to flag damage changes the errors. What should you do?",
+      "ur": "خراب کہنے کے لیے ضروری حصہ کم کرنے سے غلطیاں بدلتی ہیں۔ کیا کریں؟"
+    },
+    "4.2.quiz.3.why": {
+      "en": "A lower threshold can flag more fruit, reducing some misses while adding false alarms. Inspect the actual computed table and the cost of each mistake; changing reference answers would hide errors.",
+      "ur": "کم حد زیادہ پھل پر نشان لگا سکتی ہے؛ کچھ نقصان کم چھوٹے مگر غلط خطرے بڑھیں۔ اصل جدول اور ہر غلطی کا اثر دیکھیں؛ جواب بدلنا غلطی چھپائے گا۔"
+    },
+    "4.2.quiz.3.0": {
+      "en": "Compare missed damage and false alarms for the same test records",
+      "ur": "اسی جانچ پر چھوٹا نقصان اور غلط خطرے ملائیں"
+    },
+    "4.2.quiz.3.1": {
+      "en": "Assume a lower setting always removes every mistake",
+      "ur": "سمجھیں کم ترتیب ہر غلطی ختم کرتی ہے"
+    },
+    "4.2.quiz.3.2": {
+      "en": "Change the reference answers to match Robo",
+      "ur": "اصل جواب روبو جیسے بنا دیں"
+    },
+    "4.3.quiz.1": {
+      "en": "Which readings should choose the number of neighbours?",
+      "ur": "قریب ریکارڈ کی تعداد چننے کے لیے کون سی معلومات ہوں؟"
+    },
+    "4.3.quiz.1.why": {
+      "en": "Training fits the rule and validation compares settings. A small training error can reflect memorising noise. Keeping the final test separate preserves one later check of the selected model.",
+      "ur": "تربیت طریقہ بناتی ہے اور تصدیق ترتیبوں کا موازنہ کرتی ہے۔ کم تربیتی غلطی شور یاد کرنے سے بھی ہے۔ آخری جانچ الگ رکھیں تاکہ چنے ماڈل کو بعد میں جانچیں۔"
+    },
+    "4.3.quiz.1.0": {
+      "en": "Validation readings, after fitting on training readings",
+      "ur": "تربیت کے بعد تصدیقی ریکارڈ"
+    },
+    "4.3.quiz.1.1": {
+      "en": "Final-test readings used again after every change",
+      "ur": "ہر تبدیلی کے بعد آخری جانچ"
+    },
+    "4.3.quiz.1.2": {
+      "en": "Only the smallest training error",
+      "ur": "صرف تربیت کی سب سے کم غلطی"
+    },
+    "4.3.quiz.2": {
+      "en": "A model follows every training bump but misses the validation trend. What is the concern?",
+      "ur": "ماڈل تربیت کا ہر اتار چڑھاؤ لیتا ہے مگر تصدیق کا رجحان چھوڑتا ہے۔ مسئلہ کیا ہے؟"
+    },
+    "4.3.quiz.2.why": {
+      "en": "Overfitting means learning details that do not carry over well to other examples. Compare training and validation errors together; a very small training error alone is not enough.",
+      "ur": "حد سے زیادہ یاد کرنا ایسی تفصیل سیکھنا ہے جو نئی مثالوں پر کام نہ آئے۔ تربیت اور تصدیق دونوں غلطیاں ملائیں؛ صرف چھوٹی تربیتی غلطی کافی نہیں۔"
+    },
+    "4.3.quiz.2.0": {
+      "en": "It may be overfitting the training details",
+      "ur": "وہ تربیت کی تفصیل حد سے زیادہ یاد کر رہا ہو"
+    },
+    "4.3.quiz.2.1": {
+      "en": "It must be the best model because training error is low",
+      "ur": "کم تربیتی غلطی سے لازماً بہترین ہے"
+    },
+    "4.3.quiz.2.2": {
+      "en": "Its graph colour is wrong",
+      "ur": "گراف کا رنگ غلط ہے"
+    },
+    "4.3.quiz.3": {
+      "en": "A nearly flat model misses the trend in both training and validation. What is a sensible next step?",
+      "ur": "تقریباً سیدھا ماڈل تربیت اور تصدیق دونوں کا رجحان چھوڑتا ہے۔ اگلا قدم کیا ہو؟"
+    },
+    "4.3.quiz.3.why": {
+      "en": "Underfitting can happen when a model is too restricted to capture the useful relationship. Compare a suitable alternative using validation data, while leaving the final test untouched.",
+      "ur": "بہت محدود ماڈل مفید تعلق نہیں پکڑتا جسے کم سیکھنا کہتے ہیں۔ تصدیقی معلومات سے مناسب متبادل ملائیں، آخری جانچ الگ رہے۔"
+    },
+    "4.3.quiz.3.0": {
+      "en": "Try a less restrictive setting and compare validation error",
+      "ur": "کم پابندی والی ترتیب اور تصدیقی غلطی ملائیں"
+    },
+    "4.3.quiz.3.1": {
+      "en": "Keep it because simple always means correct",
+      "ur": "سادہ ہمیشہ درست ہے اس لیے رکھیں"
+    },
+    "4.3.quiz.3.2": {
+      "en": "Use the final-test answers as new training answers",
+      "ur": "آخری جواب تربیت میں ڈالیں"
+    }
+  }
+}
