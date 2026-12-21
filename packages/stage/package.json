@@ -1,0 +1,26 @@
+{
+  "name": "@learnai/stage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0"
+  },
+  "exports": {
+    "./world": "./src/world.ts",
+    "./classroom": "./src/Classroom.tsx",
+    "./mouth": "./src/Mouth.tsx",
+    "./room3d": "./src/LearningRoom3D.tsx"
+  }
+}

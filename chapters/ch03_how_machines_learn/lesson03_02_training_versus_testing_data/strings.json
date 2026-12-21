@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "3.2.1.n": {
+      "en": "Robo, if our teacher gives us the exam paper a week early and everyone gets full marks, did we learn anything? I think I should not show you all the balls before your test.",
+      "ur": "روبو، اگر استاد ہمیں امتحان کا پرچہ ایک ہفتہ پہلے دے دیں اور سب کے پورے نمبر آئیں، تو کیا ہم نے کچھ سیکھا؟ میرا خیال ہے مجھے امتحان سے پہلے تمہیں ساری گیندیں نہیں دکھانی چاہییں۔"
+    },
+    "3.2.1.title": {
+      "en": "Keep some examples unseen",
+      "ur": "کچھ مثالیں الگ رکھیں"
+    },
+    "3.2.2.n": {
+      "en": "That is the idea. We make two trays. I learn from the first one: that is training data. You hide the second one from me until the end: that is test data. No ball is allowed in both.",
+      "ur": "یہی بات ہے۔ ہم دو ٹرے بناتے ہیں۔ پہلی سے میں سیکھتا ہوں: یہ ٹریننگ ڈیٹا ہے۔ دوسری تم آخر تک مجھ سے چھپا کر رکھو: یہ ٹیسٹ ڈیٹا ہے۔ کوئی گیند دونوں میں نہیں ہو سکتی۔"
+    },
+    "3.2.2.title": {
+      "en": "Two roles, no overlap",
+      "ur": "دو کام، کوئی مشترک مثال نہیں"
+    },
+    "3.2.3.n": {
+      "en": "Dividing them is called a split. If I give you more to learn from, fewer are left to test you. And the computer can shuffle them the same way every time, using a number called a seed.",
+      "ur": "انہیں بانٹنے کو اسپلٹ کہتے ہیں۔ اگر سیکھنے کے لیے زیادہ دوں تو امتحان کے لیے کم بچیں گی۔ اور کمپیوٹر انہیں ہر بار ایک ہی طرح ملا سکتا ہے، ایک نمبر کی مدد سے جسے سیڈ کہتے ہیں۔"
+    },
+    "3.2.3.title": {
+      "en": "Make a repeatable split",
+      "ur": "دوبارہ ویسی تقسیم"
+    },
+    "3.2.4.n": {
+      "en": "Now test me. I take a hidden ball and search my training tray for the ball most like it. Whatever that ball was, that is my answer. This is called a nearest-example classifier.",
+      "ur": "اب میرا امتحان لو۔ میں ایک چھپی ہوئی گیند لیتا ہوں اور ٹریننگ ٹرے میں اس سے سب سے ملتی گیند ڈھونڈتا ہوں۔ وہ جس قسم کی تھی، وہی میرا جواب ہے۔ اسے نیئرسٹ ایگزامپل کلاسیفائر کہتے ہیں۔"
+    },
+    "3.2.4.title": {
+      "en": "Use the training tray only",
+      "ur": "صرف تربیتی ٹرے لیں"
+    },
+    "3.2.5.n": {
+      "en": "You answer first, and only then do I open the real answer. Same answer means correct. Different answer means a mistake. We do this for every ball in the test tray and count.",
+      "ur": "پہلے تم جواب دو، اس کے بعد ہی میں اصل جواب کھولوں گی۔ جواب ایک جیسا تو صحیح۔ الگ تو غلطی۔ ہم ٹیسٹ ٹرے کی ہر گیند کے ساتھ یہی کرتے ہیں اور گنتے ہیں۔"
+    },
+    "3.2.5.title": {
+      "en": "Open the test tray",
+      "ur": "جانچ کی ٹرے کھولیں"
+    },
+    "3.2.6.n": {
+      "en": "If I do well on balls I never saw, that is called generalisation: I learned the idea, not the balls. But if your test has only easy balls, a strange new ball can still beat me.",
+      "ur": "اگر میں ان گیندوں پر اچھا کروں جو میں نے کبھی نہیں دیکھیں، تو اسے جنرلائزیشن کہتے ہیں: میں نے بات سیکھی، گیندیں نہیں رٹیں۔ لیکن اگر امتحان میں صرف آسان گیندیں تھیں تو کوئی عجیب نئی گیند مجھے پھر بھی ہرا سکتی ہے۔"
+    },
+    "3.2.6.title": {
+      "en": "Working beyond familiar examples",
+      "ur": "دیکھی ہوئی مثالوں سے آگے"
+    },
+    "3.2.7.n": {
+      "en": "So what if I test you, change your settings, test you again, change them again, twenty times? Then you are slowly learning my test. It stops being a surprise, and the score stops being honest.",
+      "ur": "تو اگر میں تمہارا امتحان لوں، تمہاری سیٹنگ بدلوں، پھر امتحان لوں، پھر بدلوں، بیس بار؟ پھر تم آہستہ آہستہ میرا امتحان ہی سیکھ رہے ہو۔ وہ نیا نہیں رہتا، اور نمبر سچے نہیں رہتے۔"
+    },
+    "3.2.7.title": {
+      "en": "Do not use the test to tune",
+      "ur": "جانچ سے ترتیبات نہ بنائیں"
+    },
+    "3.2.8.n": {
+      "en": "Right. So remember four steps. Split the data. Learn from one part. Predict the other part. Then compare with the real answers. Next, we will try something harder: learning with no answers at all.",
+      "ur": "صحیح۔ تو چار قدم یاد رکھو۔ ڈیٹا بانٹو۔ ایک حصے سے سیکھو۔ دوسرے حصے کا جواب بتاؤ۔ پھر اصل جوابوں سے ملاؤ۔ اب ہم اس سے مشکل کام کریں گے: جوابوں کے بغیر سیکھنا۔"
+    },
+    "3.2.8.title": {
+      "en": "Describe a fair workflow",
+      "ur": "مناسب مراحل بتائیں"
+    },
+    "3.2.quiz.1": {
+      "en": "Which tray should the model learn from?",
+      "ur": "ماڈل کو کس ٹرے سے سیکھنا چاہیے؟"
+    },
+    "3.2.quiz.1.why": {
+      "en": "Training uses the training tray. The final-test tray is kept separate so it can check predictions on records that did not teach the model. Learning from both would remove that separation.",
+      "ur": "سیکھنے کے لیے تربیت کی ٹرے ہے۔ آخری جانچ الگ رہتی ہے تاکہ ان ریکارڈ پر اندازہ جانچیں جن سے ماڈل نہیں سیکھا۔ دونوں سے سیکھنا یہ فرق ختم کرتا ہے۔"
+    },
+    "3.2.quiz.1.0": {
+      "en": "The training tray",
+      "ur": "تربیت کی ٹرے"
+    },
+    "3.2.quiz.1.1": {
+      "en": "The sealed final-test tray",
+      "ur": "محفوظ آخری جانچ کی ٹرے"
+    },
+    "3.2.quiz.1.2": {
+      "en": "Both trays, then report the second tray as unseen",
+      "ur": "دونوں، پھر دوسری کو نئی جانچ کہنا"
+    },
+    "3.2.quiz.2": {
+      "en": "The same ball record appears in training and test. What should you do?",
+      "ur": "ایک ہی گیند کا ریکارڈ تربیت اور جانچ دونوں میں ہے۔ کیا کریں؟"
+    },
+    "3.2.quiz.2.why": {
+      "en": "A copied record is familiar to the model even if its filename changes. Keep copies of the same original together so the test does not reward remembering a training example.",
+      "ur": "فائل کا نام بدلنے سے نقل نئی نہیں ہوتی۔ ایک اصل کی نقلیں ایک حصے میں رکھیں تاکہ جانچ یاد کی ہوئی مثال کا انعام نہ دے۔"
+    },
+    "3.2.quiz.2.0": {
+      "en": "Keep that ball in only one partition",
+      "ur": "گیند کو صرف ایک حصے میں رکھیں"
+    },
+    "3.2.quiz.2.1": {
+      "en": "Change the test tray colour",
+      "ur": "جانچ کی ٹرے کا رنگ بدلیں"
+    },
+    "3.2.quiz.2.2": {
+      "en": "Count the copied record as new evidence",
+      "ur": "نقل کو نئی معلومات گنیں"
+    },
+    "3.2.quiz.3": {
+      "en": "You repeatedly change the model after looking at final-test mistakes. Why is the final score less reliable?",
+      "ur": "آخری جانچ کی غلطیاں دیکھ کر بار بار ماڈل بدلیں تو اس کا نمبر کم قابل بھروسا کیوں ہے؟"
+    },
+    "3.2.quiz.3.why": {
+      "en": "Repeated decisions based on final-test answers let information from that test influence the model. Use validation data for choices and save the final test for the final check.",
+      "ur": "آخری جواب دیکھ کر فیصلے کریں تو ان کی معلومات ماڈل پر اثر کرتی ہیں۔ انتخاب کے لیے تصدیقی معلومات اور آخری جانچ آخر کے لیے رکھیں۔"
+    },
+    "3.2.quiz.3.0": {
+      "en": "The final test has started guiding model choices",
+      "ur": "آخری جانچ ماڈل کے انتخاب میں استعمال ہونے لگی ہے"
+    },
+    "3.2.quiz.3.1": {
+      "en": "The test has too many button clicks",
+      "ur": "جانچ میں بٹن زیادہ دبے ہیں"
+    },
+    "3.2.quiz.3.2": {
+      "en": "Separate data can never be useful",
+      "ur": "الگ معلومات کبھی کام نہیں آتیں"
+    }
+  }
+}

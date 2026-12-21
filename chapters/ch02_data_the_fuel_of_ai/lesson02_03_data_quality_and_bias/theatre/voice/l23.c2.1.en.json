@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "339bea23183a4619a6d128a2174e45ba8feb94d80f1ba97851a277ea8ae362d8",
+  "text": "One row has a blank measurement. Should I put zero there so every row is full?",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 4.992
+}

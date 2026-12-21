@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/lesson-context.schema.json",
+  "title": "LearnAI Lesson context",
+  "description": "Version 1 contract for lesson context.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+    },
+    "chapter": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+    },
+    "lesson": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+    },
+    "beat": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/beatId"
+    },
+    "widgetState": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "chapter",
+    "lesson",
+    "beat",
+    "widgetState"
+  ],
+  "additionalProperties": false
+}

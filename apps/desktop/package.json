@@ -1,0 +1,36 @@
+{
+  "name": "@learnai/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --root .",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite --host 127.0.0.1 --port 4330 --strictPort",
+    "build": "vite build",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "desktop:info": "tauri info",
+    "electron:start": "npm run build && electron ./electron",
+    "electron:build": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@learnai/player": "0.1.0",
+    "@learnai/progress": "0.1.0",
+    "@learnai/quiz": "0.1.0",
+    "@learnai/stage": "0.1.0",
+    "@learnai/widgets-sim": "0.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "jsdom": "31.0.1",
+    "vite": "8.3.8"
+  }
+}

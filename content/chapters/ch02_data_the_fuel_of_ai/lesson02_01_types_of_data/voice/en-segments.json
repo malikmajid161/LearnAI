@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.1.1",
+    "speaker": "teacher",
+    "scene": 1,
+    "text": "Imagine you are helping at a school science fair. You have a message, a poster, a recording and a visitor list. Each tells you something different. Let us open them one at a time."
+  },
+  {
+    "id": "2.1.2",
+    "speaker": "teacher",
+    "scene": 2,
+    "text": "This invitation is text. It stores the words we type. If you add a word, the character count changes. Counting letters does not mean the computer understands the invitation."
+  },
+  {
+    "id": "2.1.3",
+    "speaker": "teacher",
+    "scene": 3,
+    "text": "Look closely at this small poster. It is made of coloured squares called pixels. Eight squares across and eight down make sixty-four pixels. Changing the grid changes the count, but a bigger picture is not always a clearer picture."
+  },
+  {
+    "id": "2.1.4",
+    "speaker": "teacher",
+    "scene": 4,
+    "text": "An audio recording stores sound as it changes over time. These bars show a simple sound pattern, not written words. Three seconds at eight thousand measurements each second gives twenty-four thousand measurements. A transcript keeps words, but may lose the tone of voice."
+  },
+  {
+    "id": "2.1.5",
+    "speaker": "teacher",
+    "scene": 5,
+    "text": "The visitor list has three counts: twenty-four, eighteen and thirty. Add them to get seventy-two visitors. Keep the word visitors with the number. Seventy-two visitors and seventy-two degrees mean very different things."
+  },
+  {
+    "id": "2.1.6",
+    "speaker": "teacher",
+    "scene": 6,
+    "text": "In this table, each row is one session. One column gives its name; another gives its visitor count. A table can hold words and numbers together. Read the column heading before using a value."
+  },
+  {
+    "id": "2.1.7",
+    "speaker": "teacher",
+    "scene": 7,
+    "text": "Now choose the evidence for your job. To count visitors, use the visitor list. To hear the announcement, use the recording. To inspect poster colours, use the picture. Open Try a change below and check one change at a time."
+  },
+  {
+    "id": "2.1.8",
+    "speaker": "teacher",
+    "scene": 8,
+    "text": "One event gives us several kinds of data. Choose the kind that helps answer your question. Next, we will put examples into a dataset and give them useful labels. First, try the activity to check that you can choose the right evidence."
+  }
+]

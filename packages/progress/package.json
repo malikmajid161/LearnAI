@@ -1,0 +1,17 @@
+{
+  "name": "@learnai/progress",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "exports": {
+    "./guidance": "./src/guidance.ts",
+    "./unlocks": "./src/unlocks.ts",
+    "./merge": "./src/merge.ts",
+    "./validate": "./src/validate.ts",
+    "./marks": "./src/marks.ts"
+  }
+}
