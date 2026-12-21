@@ -37,9 +37,11 @@ export function forgetLogin(session: AccessSession, revoked = false) {
   pending.delete(session);
   if (revoked && saved) localStorage.setItem(key, JSON.stringify(profiles().filter(p => p.salt !== saved.profile.salt)));
 }
-export async function unlockApproved(name: string, password: string) {
+export async function unlockApproved(name: string, password: string, server = "") {
   const list = profiles();
-  const matching = list.filter(p => [p.name, p.studentId].some(v => normalize(v) === normalize(name)));
+  const candidates = list.filter(p => !server || p.server === server);
+  const ids = candidates.filter(p => normalize(p.studentId) === normalize(name));
+  const matching = ids.length ? ids : candidates.filter(p => normalize(p.name) === normalize(name));
   if (matching.length > 1) return "ambiguous";
   const profile = matching[0];
   if (!profile || profile.until > Date.now()) return null;

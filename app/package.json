@@ -1,6 +1,6 @@
 {
   "name": "@learnai/desktop",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "electron:start": "npm run build && electron ./electron",
     "electron:build": "npm run build && python ../tools/build_school_server.py && electron-builder --win nsis --x64",
     "electron:portable": "npm run build && python ../tools/build_school_server.py && electron-builder --win portable --x64",
+    "electron:portable:python": "npm run build && python ../tools/build_school_server.py && python ../tools/build_training_server.py && electron-builder --config electron-training-builder.cjs --win portable --x64",
     "build:web": "vite build --mode public"
   },
   "dependencies": {

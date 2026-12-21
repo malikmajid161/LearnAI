@@ -97,6 +97,7 @@ export async function connectServer(input: string, isCurrent = () => true) {
 }
 
 type LoginAnswer = {
+  classCode?: string;
   token: string;
   role: "teacher" | "student";
   id: string;
@@ -107,9 +108,10 @@ type LoginAnswer = {
 
 async function signIn(
   body: Record<string, string>,
-): Promise<{ session: AccessSession; mustChange: boolean }> {
+): Promise<{ session: AccessSession; mustChange: boolean; classCode?: string }> {
   const server = readServer();
   const user = await request<LoginAnswer>("/login", undefined, "POST", body);
+  if (body.studentId && user.classCode) body.classCode = user.classCode;
   const session: AccessSession = {
     role: user.role,
     id: user.id,
@@ -134,19 +136,24 @@ async function signIn(
     await syncProgress(session);
     await rememberApproved(session, body.classCode, body.studentId, body.pin).catch(() => {});
   }
-  return { session, mustChange };
+  return { session, mustChange, classCode: user.classCode };
 }
 
 /** Teacher login ID (or a printed slip code) with a password. */
 export const staffSignIn = (code: string, pin: string) => signIn({ code, pin });
 export const schoolLogin = (code: string, pin: string) =>
   signIn({ code, pin }).then((r) => r.session);
-/** FR-ACC-003: class code, Student ID and password. */
+/** Class codes only disambiguate legacy accounts. Printed student slips remain valid. */
 export const studentSignIn = (
   classCode: string,
   studentId: string,
   password: string,
-) => signIn({ classCode, studentId, pin: password });
+) => signIn({ classCode, studentId, pin: password }).catch(error => {
+  if (!classCode && error instanceof ServerError && error.reason === "unknown-student-id"
+      && /^S-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(studentId))
+    return signIn({ code: studentId, pin: password });
+  throw error;
+});
 export const studentApproval = (
   classCode: string,
   studentId: string,
@@ -170,8 +177,17 @@ export const registerStudent = (
     "/register",
     undefined,
     "POST",
-    { classCode, studentId, password, teacherId, name },
+    { classCode, studentId, password, teacherId, name, schoolLogin: true },
   );
+
+export type ClassPreview = { name: string; teacher: string; grade: string; teacherId: string };
+export const previewClass = (classCode: string, server = readServer()) =>
+  request<ClassPreview>("/classes/preview", undefined, "POST", { classCode }, server);
+export type Membership = { name: string; teacher: string; state: "pending" | "approved" | "rejected" };
+export const myClasses = (s: AccessSession) =>
+  request<Membership[]>("/me/classes", s.remote!.token, "GET", undefined, s.remote!.server);
+export const joinAnother = (s: AccessSession, classCode: string) =>
+  request("/me/classes", s.remote!.token, "POST", { classCode }, s.remote!.server);
 
 export type PublicTeacher = {
   id: string;
@@ -357,8 +373,12 @@ export function reconnectStudent(session: AccessSession, connected: (next: Acces
     if (busy || stopped || !pendingLogin(session)) return;
     busy = true;
     try {
-      const user = await request<LoginAnswer>("/login", undefined, "POST",
-        { classCode: p.classCode, studentId: p.studentId, pin: password }, p.server);
+      const login = (classCode: string) => request<LoginAnswer>("/login", undefined, "POST",
+        { classCode, studentId: p.studentId, pin: password }, p.server);
+      const user = await login(p.classCode).catch(error => {
+        if (error instanceof ServerError && error.reason === "invalid-class-code") return login("");
+        throw error;
+      });
       if (stopped || !pendingLogin(session)) return;
       if (user.role !== "student" || user.id !== p.id || user.classId !== p.classId || user.mustChange) {
         forgetLogin(session, true);
@@ -425,6 +445,8 @@ export type ServerClass = {
   students: {
     id: string;
     name: string;
+    linked?: boolean;
+    studentId?: string;
     approvalState?: "pending" | "approved" | "rejected";
     summary: null | {
       lessons: number;

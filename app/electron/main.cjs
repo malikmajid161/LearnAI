@@ -3,6 +3,7 @@ const { isAllowedHelpLink } = require("./external-links.cjs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 let schoolHost;
+let trainingHost;
 let updater;
 if (!app.requestSingleInstanceLock()) app.exit(0);
 const updateRequested = args => args.some(arg => /^learnai:\/\/update\/?$/i.test(arg));
@@ -54,6 +55,18 @@ async function openWindow() {
 }
 
 app.whenReady().then(async () => {
+  trainingHost = require("./training-host.cjs").createTrainingHost({
+    runtime: app.isPackaged
+      ? path.join(process.resourcesPath, "training-server", "training-server.exe")
+      : path.join(__dirname, "..", "server-dist", "training-server", "training-server.exe"),
+    source: app.isPackaged
+      ? path.join(process.resourcesPath, "training-service")
+      : path.join(__dirname, "..", "..", "services", "training"),
+  });
+  ipcMain.handle("learnai:start-training-service", event => {
+    if (event.senderFrame?.url.split("#")[0] !== pathToFileURL(rendererPath).href) throw new Error("untrusted-window");
+    return trainingHost.start();
+  });
   const keyFile = path.join(app.getPath("userData"), "school-server", "groq-key.encrypted");
   const trusted = event => event.senderFrame?.url.split("#")[0] === pathToFileURL(rendererPath).href;
   try {
@@ -91,6 +104,11 @@ app.whenReady().then(async () => {
       return schoolHost[method](input);
     });
   }
+  ipcMain.handle("learnai:open-student", async event => {
+    if (event.senderFrame?.url.split("#")[0] !== pathToFileURL(rendererPath).href || !schoolHost.isRunning())
+      throw new Error("school-server-required");
+    await shell.openExternal("http://127.0.0.1:8100/");
+  });
   Menu.setApplicationMenu(null);
   try {
     await openWindow();
@@ -102,4 +120,7 @@ app.whenReady().then(async () => {
 
 app.on("window-all-closed", () => app.quit());
 
-app.on("before-quit", () => schoolHost?.stop());
+app.on("before-quit", () => {
+  schoolHost?.stop();
+  trainingHost?.stop();
+});
