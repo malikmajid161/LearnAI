@@ -1,3 +1,4 @@
+import NumericWorker from "./numeric-worker.ts?worker&inline";
 import { finishLab } from "./workspace-scroll";
 import "./numeric-lab.css";
 import { ResultCharts } from "./ResultCharts";
@@ -28,7 +29,7 @@ export function NumericLab({dataset,preferredKind="kmeans"}:{dataset:Collection|
   const rows=dataset.examples.map(example=>choices.map(index=>number(example.values?.[index])));
   if(kind==="linear_regression"&&target<0)throw Error("target");
   const answers=kind==="linear_regression"?dataset.examples.map(example=>number(example.values?.[target])):undefined;
-  const active=new Worker(new URL("./numeric-worker.ts",import.meta.url),{type:"module"});worker.current=active;setBusy(true);
+  const active=new NumericWorker();worker.current=active;setBusy(true);
   const failed=()=>{if(token!==revision.current)return;setBusy(false);setError(t("Could not compute. Check numeric values, non-empty columns and settings.","حساب نہیں ہوا۔ درست اعداد، خالی کالم اور ترتیبات جانچیں۔"));active.terminate();};
   active.onerror=failed;active.onmessage=event=>{if(token!==revision.current)return;if(event.data.type==="trace"){setEvents(items=>[...items,event.data].slice(-150));return;}if(event.data.type!=="done"){failed();return;}setResult(event.data.result);setBusy(false);active.terminate();};
   active.postMessage({kind,rows,options:{target:answers,clusters,epsilon,minimum,components,seed:42}});

@@ -79,6 +79,7 @@ scope.onmessage = async (event) => {
       type: "done",
       result: {
         ...trained.report,
+        network: trained.model.network,
         mistakes: trained.report.mistakes.slice(0, 30),
         mistakeCount: trained.report.mistakes.length,
         labels,

@@ -1,3 +1,6 @@
+import { NetworkGraph } from "../training-lab/NetworkGraph";
+import type { NetworkDiagram } from "../../../../packages/widgets/dataset-builder/src/ml";
+import TrainingWorker from "./training-worker.ts?worker&inline";
 import { TrainingTrace, type TrainingEvent } from "../training-lab/TrainingTrace";
 import { chooseTrainingMode, selectedTrainingMode, type TrainingMode } from "../dataset-builder/store";
 import { NumericLab } from "../training-lab/NumericLab";
@@ -48,6 +51,7 @@ type Result = {
   loss: number[];
   seconds: number;
   dimensions: number;
+  network?: NetworkDiagram;
   sizes: { train: number; validation: number; test: number };
 };
 type Run = {
@@ -184,10 +188,7 @@ export function ImageTraining() {
         prepared = { ...dataset, examples };
       }
       if (token !== generation.current) return;
-      const active = new Worker(
-        new URL("./training-worker.ts", import.meta.url),
-        { type: "module" },
-      );
+      const active = new TrainingWorker();
       worker.current = active;
       active.onerror = () => {
         if (token !== generation.current) return;
@@ -541,6 +542,7 @@ export function ImageTraining() {
               </section>
               <section className="dataset-panel" aria-live="polite">
                 <TrainingTrace events={events} busy={busy} />
+                {result?.network && <NetworkGraph network={result.network} labels={result.labels} loss={result.loss} />}
                 <div className="dataset-panel-heading">
                   <span className="dataset-step-number">2</span>
                   <h2>

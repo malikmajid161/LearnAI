@@ -7,9 +7,18 @@ export type ModelKind = "logistic_regression" | "knn" | "neural_network" | "deci
 export type MlSettings = { model: ModelKind; epochs: number; hidden_units: number; neighbours: number; seed: number };
 export type Sample = { id: string; label: number; x: Float32Array };
 export type Parts = { train: Sample[]; validation: Sample[]; test: Sample[] };
+export type NetworkDiagram = {
+  inputs: number;
+  hidden: number;
+  outputs: number;
+  inputWeights: number[][];
+  outputWeights: number[][];
+};
+
 export type Trained = {
   kind: ModelKind;
   classes: number;
+  network?: NetworkDiagram;
   predict: (x: Float32Array) => number[]; // probabilities per class
 };
 export type Report = {
@@ -78,16 +87,15 @@ export async function train(
 
   // Centre the pixels (-0.5..0.5) so a white background does not dominate the first step.
   const centre = (x: Float32Array) => Float32Array.from(x, (v) => v - 0.5);
-  const forward = (raw: Float32Array) => {
-    const x = centre(raw);
+  const forward = (x: Float32Array) => {
     let h: Float64Array | Float32Array = x;
     if (hidden) {
-      const a = new Float64Array(hidden);
-      for (let j = 0; j < hidden; j++) {
-        let s = b1[j];
-        for (let i = 0; i < dim; i++) s += x[i] * w1[i * hidden + j];
-        a[j] = s > 0 ? s : 0;
+      const a = b1.slice();
+      for (let i = 0; i < dim; i++) {
+        const offset = i * hidden;
+        for (let j = 0; j < hidden; j++) a[j] += x[i] * w1[offset + j];
       }
+      for (let j = 0; j < hidden; j++) a[j] = Math.max(0, a[j]);
       h = a;
     }
     const z = new Float64Array(classes);
@@ -100,12 +108,14 @@ export async function train(
   };
 
   const order = samples.map((_, i) => i);
+  const centred = samples.map(sample => centre(sample.x));
   for (let pass = 0; pass < passes; pass++) {
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     let total = 0;
     for (const index of order) {
       const s = samples[index];
-      const { h, p } = forward(s.x);
+      const x = centred[index];
+      const { h, p } = forward(x);
       total += -Math.log(Math.max(p[s.label], 1e-12));
       const dz = Float64Array.from(p); dz[s.label] -= 1;
       const dh = hidden ? new Float64Array(hidden) : null;
@@ -116,10 +126,12 @@ export async function train(
       for (let c = 0; c < classes; c++) b2[c] -= rate * dz[c];
       if (dh) {
         for (let j = 0; j < hidden; j++) {
-          if (h[j] <= 0) continue;
-          const g = dh[j] * rate;
-          for (let i = 0; i < dim; i++) w1[i * hidden + j] -= g * (s.x[i] - 0.5);
-          b1[j] -= g;
+          dh[j] = h[j] > 0 ? dh[j] * rate : 0;
+          b1[j] -= dh[j];
+        }
+        for (let i = 0; i < dim; i++) {
+          const offset = i * hidden;
+          for (let j = 0; j < hidden; j++) w1[offset + j] -= dh[j] * x[i];
         }
       }
     }
@@ -127,7 +139,14 @@ export async function train(
     progress(pass + 1, passes, loss[loss.length - 1]);
     if (pass % 2 === 1) await pause(); // let the screen update
   }
-  return { model: { kind: settings.model, classes, predict: (x) => Array.from(forward(x).p) }, loss };
+  const network = hidden ? {
+    inputs: dim, hidden, outputs: classes,
+    inputWeights: Array.from({ length: Math.min(dim, 5) }, (_, i) =>
+      Array.from(w1.subarray(i * hidden, i * hidden + Math.min(hidden, 8)))),
+    outputWeights: Array.from({ length: Math.min(hidden, 8) }, (_, i) =>
+      Array.from(w2.subarray(i * classes, i * classes + Math.min(classes, 6)))),
+  } : undefined;
+  return { model: { kind: settings.model, classes, network, predict: (x) => Array.from(forward(centre(x)).p) }, loss };
 }
 
 export function score(model: Trained, samples: Sample[]) {

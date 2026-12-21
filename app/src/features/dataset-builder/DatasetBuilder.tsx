@@ -1,3 +1,4 @@
+import CsvWorker from "./csv-worker.ts?worker&inline";
 import { ProjectLibrary } from "../training-lab/ProjectLibrary";
 import { GroqLab } from "../training-lab/GroqLab";
 import { DatasetFlow } from "./DatasetFlow";
@@ -435,10 +436,7 @@ export function DatasetBuilder() {
           columns: string[];
           rows: string[][];
         }>((resolve, reject) => {
-          const worker = new Worker(
-            new URL("./csv-worker.ts", import.meta.url),
-            { type: "module" },
-          );
+          const worker = new CsvWorker();
           parser.current = worker;
           worker.onmessage = (event) => {
             worker.terminate();
@@ -928,7 +926,7 @@ export function DatasetBuilder() {
                 )}
               </p>
               {kind === "images" && (
-                <details className="dataset-samples" open>
+                <details className="dataset-samples">
                   <summary>
                     {t(
                       "Just exploring? Try generated practice pictures",
