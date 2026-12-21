@@ -31,6 +31,21 @@ def test_every_model_trains_and_reports_measured_numbers():
         r = client.post("/train-samples", json=_body(model, epochs=30))
         assert r.status_code == 200, (model, r.text)
         d = r.json()
+        if model == "neural_network":
+            assert d["network"] and d["graph"] is None
+        else:
+            graph = d["graph"]
+            assert graph["kind"] == model
+            if "trees" in graph:
+                assert len(graph["trees"]) == (60 if model == "random_forest" else 1)
+                assert all(tree[0][2] > 0 for tree in graph["trees"])
+            if "scores" in graph:
+                assert len(graph["scores"]) == 51
+                assert np.allclose(np.sum(graph["scores"], axis=1), 1)
+            if "near" in graph:
+                assert all(label == 0 for _, label in graph["near"])
+            if "stats" in graph:
+                assert all(sd > 0 for _, _, sd in graph["stats"])
         assert d["library"].startswith("scikit-learn")
         assert d["accuracy"]["test"] >= 0.9, model
         assert sum(sum(row) for row in d["confusion"]) == 20

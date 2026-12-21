@@ -1,3 +1,4 @@
+import { ModelDiagram } from "./ModelDiagram";
 import { NetworkGraph } from "../training-lab/NetworkGraph";
 import type { NetworkDiagram } from "../../../../packages/widgets/dataset-builder/src/ml";
 import TrainingWorker from "./training-worker.ts?worker&inline";
@@ -54,6 +55,8 @@ type Result = {
   loss: number[];
   seconds: number;
   dimensions: number;
+  graphFeatures?: import("../dataset-builder/encoding").GraphFeature[];
+  graph?: import("../../../../packages/widgets/dataset-builder/src/model-graph").ModelGraph;
   network?: NetworkDiagram;
   sizes: { train: number; validation: number; test: number };
 };
@@ -474,7 +477,7 @@ export function ImageTraining() {
                         })
                       }
                     >
-                      {algorithms.filter(item => ["decision_tree","random_forest","svm","naive_bayes"].includes(item.id)).map(item => <option key={item.id} value={item.id} disabled={dataset.examples.length > 600}>{item.name[language]}</option>)}
+                      {algorithms.filter(item => ["decision_tree","random_forest","svm","naive_bayes"].includes(item.id)).map(item => <option key={item.id} value={item.id} disabled={dataset.examples.length > 600}>{item.id === "svm" && settings.engine === "python" ? t("Support vector machine (RBF)", "سپورٹ ویکٹر مشین (RBF)") : item.name[language]}</option>)}
                       <option value="logistic_regression">
                         {t(
                           "Logistic regression — learn patterns",
@@ -623,6 +626,7 @@ export function ImageTraining() {
               </section>
               <section className="dataset-panel" aria-live="polite">
                 <TrainingTrace events={events} busy={busy} />
+                {result?.graph && <ModelDiagram features={result.graphFeatures} graph={result.graph} labels={result.labels} ur={ur} />}
                 {result?.network && <NetworkGraph network={result.network} labels={result.labels} loss={result.loss} />}
                 <div className="dataset-panel-heading">
                   <span className="dataset-step-number">2</span>

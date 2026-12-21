@@ -11,7 +11,14 @@ export function trainExtra(samples:Sample[],classes:number,settings:MlSettings,p
   for(const sample of samples)for(let j=0;j<dimensions;j++)variances[sample.label][j]+=(sample.x[j]-means[sample.label][j])**2;
   for(let c=0;c<classes;c++)for(let j=0;j<dimensions;j++)variances[c][j]=Math.max(1e-5,variances[c][j]/Math.max(1,counts[c]));
   progress(classes,classes);
-  return {kind,classes,predict:x=>probabilities(counts.map((count,c)=>{let value=Math.log((count+1)/(samples.length+classes));for(let j=0;j<dimensions;j++)value-=.5*(Math.log(2*Math.PI*variances[c][j])+(x[j]-means[c][j])**2/variances[c][j]);return value;}))};
+  const active = means.map((_,c)=>c).filter(c=>counts[c]);
+  let feature = 0, spread = -1;
+  for(let j=0;j<dimensions;j++){
+    const values = active.map(c=>means[c][j]);
+    const range = Math.max(...values)-Math.min(...values);
+    if(range>spread){feature=j;spread=range;}
+  }
+  return {kind,classes,graph:{kind,feature,stats:active.map(c=>[c,means[c][feature],Math.sqrt(variances[c][feature])])},predict:x=>probabilities(counts.map((count,c)=>{let value=Math.log((count+1)/(samples.length+classes));for(let j=0;j<dimensions;j++)value-=.5*(Math.log(2*Math.PI*variances[c][j])+(x[j]-means[c][j])**2/variances[c][j]);return value;}))};
  }
  if(kind==="svm") {
   const weights=Array.from({length:classes},()=>new Float64Array(dimensions)),bias=Array(classes).fill(0);const passes=Math.max(40,Math.min(300,settings.epochs));
@@ -45,5 +52,19 @@ export function trainExtra(samples:Sample[],classes:number,settings:MlSettings,p
  };
  const treeCount=kind==="random_forest"?11:1;
  const trees=Array.from({length:treeCount},(_,index)=>{const tree=build(kind==="random_forest"?samples.map(()=>samples[Math.floor(random()*samples.length)]):samples,0);progress(index+1,treeCount);return tree;});
- return {kind,classes,predict:x=>{const sum=Array(classes).fill(0);for(let node of trees){while(node.feature!==undefined)node=x[node.feature]<=node.threshold!?node.left!:node.right!;node.distribution.forEach((value,c)=>sum[c]+=value/trees.length);}return sum;}};
+ const diagram = trees.map(root=>{
+   const rows: import("./model-graph").TreeRow[]=[];
+   function visit(node:Node):number {
+     const index=rows.length;
+     rows.push([node.feature??-1,node.threshold??0,-1,-1,node.distribution.indexOf(Math.max(...node.distribution))]);
+     if(node.left && node.right){
+       rows[index][2]=visit(node.left);
+       rows[index][3]=visit(node.right);
+     }
+     return index;
+   }
+   visit(root);
+   return rows;
+ });
+ return {kind,classes,graph:{kind:kind==="random_forest"?kind:"decision_tree",trees:diagram},predict:x=>{const sum=Array(classes).fill(0);for(let node of trees){while(node.feature!==undefined)node=x[node.feature]<=node.threshold!?node.left!:node.right!;node.distribution.forEach((value,c)=>sum[c]+=value/trees.length);}return sum;}};
 }

@@ -1,3 +1,4 @@
+import { modelGraph } from "../../../../packages/widgets/dataset-builder/src/model-graph";
 import {
   trainAndReport,
   type MlSettings,
@@ -74,10 +75,10 @@ scope.onmessage = async (event) => {
           mistakes: outcome.report.mistakes.slice(0, 30),
           mistakeCount: outcome.report.mistakes.length,
           labels,
-          dimensions: encoder.dimensions,
+          dimensions: encoder.dimensions, graphFeatures: encoder.graphFeatures,
           seconds: (performance.now() - started) / 1000,
           library: outcome.library,
-          network: outcome.network,
+          network: outcome.network, graph: outcome.graph,
           sizes: { train: parts.train.length, validation: parts.validation.length, test: parts.test.length },
         },
       });
@@ -103,11 +104,11 @@ scope.onmessage = async (event) => {
       type: "done",
       result: {
         ...trained.report,
-        network: trained.model.network,
+        network: trained.model.network, graph: modelGraph(trained.model, parts),
         mistakes: trained.report.mistakes.slice(0, 30),
         mistakeCount: trained.report.mistakes.length,
         labels,
-        dimensions: encoder.dimensions,
+        dimensions: encoder.dimensions, graphFeatures: encoder.graphFeatures,
         seconds: (performance.now() - started) / 1000,
         sizes: {
           train: parts.train.length,

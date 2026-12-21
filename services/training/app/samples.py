@@ -70,6 +70,7 @@ class NetworkDiagram(BaseModel):
 class SampleResponse(BaseModel):
     model_id: str
     network: NetworkDiagram | None = None
+    graph: dict | None = None
     library: str
     accuracy: dict[str, float | None]
     confusion: list[list[int]]
@@ -177,6 +178,40 @@ def _probabilities(model, x: np.ndarray, classes: int) -> np.ndarray:
     return out
 
 
+def _graph(model, req, x, y, test):
+    """Small, serializable view of the fitted classifier in encoded feature space."""
+    kind = req.model
+    if kind == "neural_network":
+        return None
+    if kind in ("decision_tree", "random_forest"):
+        def nodes(estimator):
+            tree = estimator.tree_
+            return [
+                [int(tree.feature[i]), float(tree.threshold[i]),
+                 int(tree.children_left[i]), int(tree.children_right[i]),
+                 int(model.classes_[tree.value[i, 0].argmax()])]
+                for i in range(tree.node_count)
+            ]
+        forest = [model] if kind == "decision_tree" else model.estimators_
+        return {"kind": kind, "trees": [nodes(t) for t in forest]}
+    if kind == "knn":
+        distances, indices = model.kneighbors(test[:1])
+        return {"kind": kind, "near": [
+            [float(dist), int(y[j])] for dist, j in zip(distances[0], indices[0])
+        ]}
+    if kind == "naive_bayes":
+        j = int(np.ptp(model.theta_, axis=0).argmax())
+        return {"kind": kind, "feature": j, "stats": [
+            [int(c), float(mu), float(np.sqrt(var))]
+            for c, mu, var in zip(model.classes_, model.theta_[:, j], model.var_[:, j])
+        ]}
+    end = int(np.flatnonzero(y != y[0])[0])
+    line = np.linspace(x[0], x[end], 51)
+    return {"kind": kind, "ends": [int(y[0]), int(y[end])],
+            "scores": _probabilities(model, line, req.classes).tolist(),
+            "rbf": kind == "svm"}
+
+
 def _score(model, x: np.ndarray, y: np.ndarray, classes: int):
     if not len(x):
         return None, [[0] * classes for _ in range(classes)], [], None
@@ -238,6 +273,7 @@ def train_samples(req: SampleRequest) -> SampleResponse:
         network = _network(*model.coefs_)
     return SampleResponse(
         model_id=model_id, network=network,
+        graph=_graph(model, req, x_train, y_train, x_test),
         library=getattr(model, "library", f"scikit-learn {sklearn.__version__}"),
         accuracy={"train": train_acc, "validation": val_acc, "test": test_acc},
         confusion=confusion, mistakes=mistakes, loss=loss,

@@ -1,5 +1,7 @@
 import type { Collection, Example } from "./collection";
+export type GraphFeature = { name: string; minimum?: number; scale?: number };
 export type Encoder = {
+  graphFeatures?: GraphFeature[];
   encode: (example: Example) => Float32Array;
   description: string;
   dimensions: number;
@@ -43,6 +45,7 @@ export function fitEncoder(collection: Collection): Encoder {
       .map(([word]) => word);
     if (!vocabulary.length) throw Error("empty-text");
     return {
+      graphFeatures: vocabulary.map((name) => ({ name })),
       dimensions: vocabulary.length,
       description: "text",
       encode: (example) => {
@@ -57,6 +60,7 @@ export function fitEncoder(collection: Collection): Encoder {
   if (!selected.length || selected.includes(collection.target!))
     throw Error("features");
   const transforms = selected.map((column) => {
+    const name = collection.columns?.[column] ?? "F" + (column + 1);
     const values = training.map(
       (example) => example.values?.[column]?.trim() ?? "",
     );
@@ -70,6 +74,7 @@ export function fitEncoder(collection: Collection): Encoder {
         maximum = Math.max(maximum, Number(value));
       }
       return {
+        features: [{ name, minimum, scale: maximum - minimum || 1 }],
         size: 1,
         encode: (example: Example) => {
           const value = example.values?.[column]?.trim();
@@ -86,6 +91,9 @@ export function fitEncoder(collection: Collection): Encoder {
     }
     const categories = [...new Set(values)].slice(0, 15);
     return {
+      features: [...categories, "…"].map((value) => ({
+        name: name + " = " + value,
+      })),
       size: categories.length + 1,
       encode: (example: Example) => {
         const index = categories.indexOf(
@@ -100,6 +108,9 @@ export function fitEncoder(collection: Collection): Encoder {
   return {
     dimensions: transforms.reduce((sum, transform) => sum + transform.size, 0),
     description: "table",
+    graphFeatures: transforms.flatMap<GraphFeature>(
+      (transform) => transform.features,
+    ),
     encode: (example) =>
       Float32Array.from(
         transforms.flatMap((transform) => transform.encode(example)),

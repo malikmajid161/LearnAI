@@ -1,0 +1,100 @@
+.md-plot {
+  background: linear-gradient(160deg, #f2f8ff, #fff);
+  border: 1px solid #c9def5;
+  border-radius: 18px;
+  padding: clamp(12px, 3%, 22px);
+  margin: 16px 0;
+  color: #183552;
+  overflow-wrap: anywhere;
+}
+.md-plot h3 {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+}
+.md-plot p,
+.md-plot label {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #385675;
+}
+.md-plot svg {
+  display: block;
+  width: 100%;
+  font: 12px system-ui;
+  fill: #345373;
+}
+.md-plot input[type="range"],
+.md-plot select {
+  width: 100%;
+  accent-color: #1464cc;
+  margin: 8px 0;
+}
+.md-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.md-plot button,
+.md-root {
+  background: white;
+  border: 1px solid #b5cce4;
+  color: #19446b;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.md-plot button:hover,
+.md-plot button[aria-pressed="true"] {
+  background: #e6f2ff;
+  border-color: currentColor;
+}
+.md-root,
+.md-fork button {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+  justify-items: center;
+  min-width: 0;
+}
+.md-root {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  cursor: default;
+  border: 2px solid #4483cf;
+}
+.md-fork {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.md-fork b {
+  color: #137157;
+}
+.md-fork button + button b {
+  color: #984927;
+}
+.md-dist {
+  max-height: 260px;
+  overflow: auto;
+}
+.md-dist > div {
+  display: grid;
+  grid-template-columns: 30% 1fr 5em;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+.md-dist > div > div {
+  background: #e5eff9;
+  border-radius: 8px;
+}
+.md-dist i {
+  display: block;
+  height: 12px;
+  border-radius: 8px;
+}

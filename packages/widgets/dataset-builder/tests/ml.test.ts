@@ -1,3 +1,4 @@
+import { modelGraph } from "../src/model-graph";
 import { describe, expect, test } from "vitest";
 import { argmax, trainAndReport, type MlSettings, type Parts, type Sample } from "../src/ml";
 
@@ -20,6 +21,21 @@ describe("in-app image models", () => {
   for (const model of ["logistic_regression", "knn", "neural_network", "decision_tree", "random_forest", "svm", "naive_bayes"] as const) {
     test(`${model} learns two easy colours and reports measured numbers`, async () => {
       const { report, model: trained } = await trainAndReport(parts(), 2, { ...base, model });
+      const graph = modelGraph(trained, parts());
+      if (model === "neural_network") expect(trained.network).toBeDefined();
+      else expect(graph?.kind).toBe(model);
+      if (graph && "trees" in graph) {
+        expect(graph.trees).toHaveLength(model === "random_forest" ? 11 : 1);
+        for (const tree of graph.trees) {
+          for (const [feature,,left,right] of tree) if(feature>=0) {
+            expect(tree[left]).toBeDefined();
+            expect(tree[right]).toBeDefined();
+          }
+        }
+      }
+      if (graph && "near" in graph) expect(graph.near.map(n=>n[1])).toEqual([0,0,0]);
+      if (graph && "scores" in graph) expect(graph.scores[0]).toEqual(trained.predict(parts().train[0].x));
+      if (graph && "stats" in graph) expect(graph.stats.every(([,m,s])=>Number.isFinite(m)&&s>0)).toBe(true);
       expect(report.accuracy.test).toBe(1);
       expect(report.accuracy.train).toBe(1);
       expect(report.confusion).toEqual([[3, 0], [0, 3]]);

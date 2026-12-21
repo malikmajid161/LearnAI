@@ -19,6 +19,8 @@ export type Trained = {
   kind: ModelKind;
   classes: number;
   network?: NetworkDiagram;
+  graph?: import("./model-graph").ModelGraph;
+  nearest?: (x: Float32Array) => { d: number; label: number }[];
   predict: (x: Float32Array) => number[]; // probabilities per class
 };
 export type Report = {
@@ -60,12 +62,13 @@ export async function train(
   const loss: number[] = [];
   if (settings.model === "knn") {
     const k = Math.min(settings.neighbours, samples.length);
-    const model: Trained = {
-      kind: "knn", classes,
-      predict: (x) => {
-        const near = samples
+    const nearest = (x: Float32Array) => samples
           .map((s) => { let d = 0; for (let i = 0; i < dim; i++) { const e = s.x[i] - x[i]; d += e * e; } return { d, label: s.label }; })
           .sort((a, b) => a.d - b.d).slice(0, k);
+    const model: Trained = {
+      kind: "knn", classes, nearest,
+      predict: (x) => {
+        const near = nearest(x);
         const votes = new Array(classes).fill(0);
         for (const n of near) votes[n.label] += 1 / k;
         return votes;

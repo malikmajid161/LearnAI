@@ -5,7 +5,7 @@ import type { MlSettings, NetworkDiagram, Parts, Report, Sample } from "../../..
 
 export const PYTHON_SERVICE = "http://127.0.0.1:8000";
 
-export type RemoteResult = { library: string; report: Report; modelId: string; network?: NetworkDiagram };
+export type RemoteResult = { library: string; report: Report; modelId: string; graph?: import("../../../../packages/widgets/dataset-builder/src/model-graph").ModelGraph; network?: NetworkDiagram };
 
 const plain = (samples: Sample[]) => samples.map((s) => ({ id: s.id, label: s.label, x: Array.from(s.x) }));
 
@@ -68,6 +68,7 @@ export async function trainRemote(parts: Parts, classes: number, settings: MlSet
   return {
     library: String(data.library),
     modelId: data.model_id,
+    graph: data.graph,
     network: data.network ?? undefined,
     report: { accuracy: data.accuracy, confusion: data.confusion, mistakes: data.mistakes, loss: data.loss },
   };

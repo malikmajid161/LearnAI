@@ -1,3 +1,4 @@
+import { ModelDiagram } from "../image-training/ModelDiagram";
 import DemoWorker from "./demo-worker.ts?worker&inline";
 import { NetworkGraph } from "./NetworkGraph";
 import type { NetworkDiagram } from "../../../../packages/widgets/dataset-builder/src/ml";
@@ -6,7 +7,7 @@ import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { algorithms, type AlgorithmId } from "./algorithms";
 import type { NumericResult } from "../../../../packages/widgets/dataset-builder/src/numeric";
 import "./algorithm-lab.css";
-type Demo={numeric?:NumericResult;accuracy?:number;scores?:number[];network?:NetworkDiagram;loss?:number[]};
+type Demo={graph?:import("../../../../packages/widgets/dataset-builder/src/model-graph").ModelGraph;numeric?:NumericResult;accuracy?:number;scores?:number[];network?:NetworkDiagram;loss?:number[]};
 export function AlgorithmGuide({family}:{family?:"supervised"|"unsupervised"}){
  const {language}=useInterfaceLanguage();const t=(en:string,ur:string)=>language==="ur"?ur:en;
  const shown=algorithms.filter(item=>!family||(family==="supervised"?item.family!=="unsupervised":item.family==="unsupervised"));
@@ -61,6 +62,7 @@ export function AlgorithmGuide({family}:{family?:"supervised"|"unsupervised"}){
  <p>{t("Predict the result first. Then run it, change the measurement and run again. For numeric algorithms this changes the first data row; for classifiers it changes the new example to predict.","پہلے نتیجے کا اندازہ لگائیں۔ پھر چلائیں، پیمائش بدلیں اور دوبارہ چلائیں۔ عددی الگورتھم میں پہلی قطار بدلتی ہے؛ درجہ بندی میں نئی مثال بدلتی ہے۔")}</p>
  <button type="button" disabled={busy} onClick={()=>compute(id)}>{busy?t("Computing…","حساب ہو رہا ہے…"):t("Run real example","اصل مثال چلائیں")}</button>
  {failed&&<p role="alert">{t("Computation failed. Try again.","حساب نہیں ہوا۔ دوبارہ کوشش کریں۔")}</p>}
+ {result?.graph && <ModelDiagram graph={result.graph} labels={["A","B"]} ur={language==="ur"} features={[{name:t("Input","ان پٹ"),minimum:0,scale:10}]} />}
  {result?.network && <NetworkGraph network={result.network} labels={["A", "B"]} loss={result.loss} />}
  {result&&<div role="status">{result.scores?<><p>{t("New example prediction","نئی مثال کی پیش گوئی")}: {result.scores[0]>=result.scores[1]?"A":"B"}</p><p>{t("Model scores (not guarantees)","ماڈل اسکور (ضمانت نہیں)")}: A {fmt(result.scores[0])} · B {fmt(result.scores[1])}</p><p>{t("Measured accuracy on two unseen examples","دو نئی مثالوں پر ناپی گئی درستگی")}: {((result.accuracy??0)*100).toFixed(0)}%</p></>:result.numeric?.kind==="linear_regression"?<><p>MAE {fmt(result.numeric.mae)} · R² {fmt(result.numeric.r2)}</p><p>{t("First held-out actual / predicted answer","پہلا ٹیسٹ جواب / پیش گوئی")}: {fmt(result.numeric.actual?.[0])} / {fmt(result.numeric.predictions?.[0])}</p></>:result.numeric?.kind==="pca"?<><p>{t("Explained variance","وضاحت شدہ تغیر")}: {result.numeric.explained?.map(value=>(value*100).toFixed(2)+"%").join(" · ")}</p><p>{t("First row projection","پہلی قطار کے نئے نقاط")}: {result.numeric.projection?.[0].map(value=>fmt(value)).join(", ")}</p></>:<><p>{t("Groups found","ملنے والے گروہ")}: {new Set(result.numeric?.labels?.filter(value=>value>=0)).size} · {t("Noise rows","شور والی قطاریں")}: {result.numeric?.noise??0}</p><p>Silhouette: {fmt(result.numeric?.silhouette)}</p><p>{t("First row group (−1 means noise)","پہلی قطار کا گروہ (−۱ شور ہے)")}: {result.numeric?.labels?.[0]}</p></>}</div>}
  <a href="#/image-training">{t("Train with your own dataset","اپنے ڈیٹا سیٹ پر ٹرین کریں")}</a></section></details>;
