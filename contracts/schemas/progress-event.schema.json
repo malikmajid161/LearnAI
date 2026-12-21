@@ -1,0 +1,605 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/progress-event.schema.json",
+  "title": "LearnAI Progress event",
+  "description": "Version 1 contract for progress event.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "lesson_started"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "lesson": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+            }
+          },
+          "required": [
+            "lesson"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "beat_completed"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "lesson": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+            },
+            "beat": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/beatId"
+            }
+          },
+          "required": [
+            "lesson",
+            "beat"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "activity_completed"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "lesson": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+            },
+            "beat": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/beatId"
+            },
+            "score": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/score"
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "lesson",
+            "beat",
+            "score",
+            "attempts"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "quiz_submitted"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "chapter": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+            },
+            "scope": {
+              "enum": [
+                "chapter",
+                "lesson"
+              ]
+            },
+            "score": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/score"
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "lesson": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/lessonId"
+            }
+          },
+          "required": [
+            "chapter",
+            "scope",
+            "score",
+            "attempts"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "scope": {
+                    "const": "lesson"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "lesson"
+                ]
+              }
+            }
+          ]
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "chapter_passed"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "chapter": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+            }
+          },
+          "required": [
+            "chapter"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "chapter_unlocked"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "chapter": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+            },
+            "via": {
+              "const": "sequence"
+            },
+            "scope": {
+              "const": "student"
+            }
+          },
+          "required": [
+            "chapter",
+            "via",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "chapter_unlocked"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "chapter": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+            },
+            "via": {
+              "const": "teacher"
+            },
+            "scope": {
+              "const": "student"
+            },
+            "teacherId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "chapter",
+            "via",
+            "scope",
+            "teacherId"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "chapter_unlocked"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "chapter": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/chapter"
+            },
+            "via": {
+              "const": "teacher"
+            },
+            "scope": {
+              "const": "class"
+            },
+            "teacherId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "classId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "chapter",
+            "via",
+            "scope",
+            "teacherId",
+            "classId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "concept_mastered"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "concept": {
+              "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/conceptId"
+            }
+          },
+          "required": [
+            "concept"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "final_project_started"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/schemaVersion"
+        },
+        "id": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "const": "final_project_submitted"
+        },
+        "at": {
+          "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/timestamp"
+        },
+        "pcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "result": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "at",
+        "pcId",
+        "data",
+        "studentId"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

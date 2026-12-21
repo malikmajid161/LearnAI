@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnai.example/contracts/widget-result.schema.json",
+  "title": "LearnAI Widget result",
+  "description": "Version 1 contract for widget result.",
+  "type": "object",
+  "properties": {
+    "score": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/score"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "details": {
+      "type": "object"
+    },
+    "outcomeId": {
+      "$ref": "https://learnai.example/contracts/common.schema.json#/$defs/outcomeId"
+    }
+  },
+  "required": [
+    "score",
+    "attempts",
+    "details"
+  ],
+  "additionalProperties": false
+}

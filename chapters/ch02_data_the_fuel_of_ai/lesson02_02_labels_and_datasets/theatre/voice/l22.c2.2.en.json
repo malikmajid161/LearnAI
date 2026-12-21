@@ -1,0 +1,9 @@
+{
+  "profile": "natural-microsoft-v2",
+  "fingerprint": "d7b4be6b3370b22ab59b2ebb4480cc7daf1e12068f7886d0eba6a102797abc8b",
+  "text": "For this simple drawing model, we measure width and height. These measurements are features: information about the example. The row code is only an identifier. It does not tell us the shape.",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "pitch": "+0Hz",
+  "duration": 11.712
+}

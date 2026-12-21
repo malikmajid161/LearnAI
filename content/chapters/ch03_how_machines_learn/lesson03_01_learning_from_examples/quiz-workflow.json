@@ -1,0 +1,216 @@
+{
+  "lesson": "3.1",
+  "tasks": [
+    {
+      "id": "3.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Collect ball measurements with checked group names",
+            "ur": "گیندوں کی پیمائش اور جانچے گروپ لیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Train the rule using these examples",
+            "ur": "ان مثالوں سے طریقہ سکھائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Use the trained rule for a new ball",
+            "ur": "نئی گیند پر سکھایا طریقہ چلائیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "3.1.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Separate information used to teach Robo from a prediction request.",
+        "ur": "روبو کو سکھانے کی معلومات اور اندازے کی درخواست الگ کریں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Teaching example",
+            "ur": "سکھانے کی مثال"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "New prediction request",
+            "ur": "نئے اندازے کی درخواست"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Ball width and mass with its checked group",
+          "ur": "گیند کی چوڑائی، وزن اور جانچا گروپ"
+        },
+        {
+          "en": "A new ball with no group supplied",
+          "ur": "نئی گیند جس کا گروپ نہیں دیا"
+        },
+        {
+          "en": "Another measured ball with a verified group",
+          "ur": "ایک اور ناپی گیند اور تصدیق شدہ گروپ"
+        },
+        {
+          "en": "A ball whose group Robo must suggest",
+          "ur": "گیند جس کا گروپ روبو بتائے گا"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "3.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "easy",
+      "stem": {
+        "en": "What information teaches the ball model which group a ball belongs to?",
+        "ur": "گیند کے ماڈل کو گروپ سکھانے کے لیے کون سی معلومات چاہیے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Measurements together with the correct group",
+            "ur": "پیمائش کے ساتھ درست گروپ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Measurements without any correct groups",
+            "ur": "درست گروپ کے بغیر پیمائش"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "The colour of the app buttons",
+            "ur": "ایپ کے بٹنوں کا رنگ"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A labelled example pairs measurements with a known answer. During training, the model compares its prediction with that answer and adjusts its rule. Button colour is unrelated to the ball.",
+        "ur": "نام والی مثال میں پیمائش اور درست جواب ساتھ ہیں۔ تربیت میں ماڈل اپنا اندازہ جواب سے ملا کر طریقہ بدلتا ہے۔ بٹن کا رنگ گیند سے متعلق نہیں۔"
+      }
+    },
+    {
+      "id": "3.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Robo gets one training ball wrong. What should the training step use?",
+        "ur": "روبو تربیت کی ایک گیند غلط بتاتا ہے۔ تربیتی مرحلہ کیا استعمال کرے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The difference between the prediction and known group",
+            "ur": "اندازے اور معلوم گروپ کا فرق"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "A random group chosen by the animation",
+            "ur": "اینیمیشن کا بے ترتیب گروپ"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "The answer from an untouched final test",
+            "ur": "محفوظ آخری جانچ کا جواب"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "The known training label tells the update which way to correct the mistake. A final test must remain separate from these updates, or it stops being a fair test.",
+        "ur": "تربیت کا معلوم نام بتاتا ہے کہ غلطی کس طرف درست کرنی ہے۔ آخری جانچ کو اس تبدیلی سے الگ رکھیں ورنہ وہ مناسب جانچ نہیں رہے گی۔"
+      }
+    },
+    {
+      "id": "3.1.quiz.3",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "The training examples are all small balls. What would make the lesson evidence more useful?",
+        "ur": "تربیتی مثالیں سب چھوٹی گیندیں ہیں۔ معلومات بہتر کیسے ہوں گی؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Add varied ball measurements with checked group names",
+            "ur": "مختلف گیندوں کی پیمائش اور جانچے ہوئے نام شامل کریں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Repeat only the same small ball many times",
+            "ur": "صرف اسی چھوٹی گیند کو بار بار دہرائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Make Robo move faster",
+            "ur": "روبو کی حرکت تیز کریں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Different valid examples cover more of the task. Repetition alone does not show a larger ball, and animation speed does not change the information used for training.",
+        "ur": "مختلف درست مثالیں کام کے زیادہ حالات دکھاتی ہیں۔ صرف تکرار بڑی گیند نہیں دکھاتی اور حرکت کی رفتار تربیت کی معلومات نہیں بدلتی۔"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "voices": {
+    "sana": "330290724a1b470fb63153f34d4c0183",
+    "robo": "80b17a1be1594e578b92c0ddf4a37fc8"
+  },
+  "sources": {
+    "sana": "https://resource2.heygen.ai/text_to_speech/5157d00febfc4248ada35a79a5587f60/330290724a1b470fb63153f34d4c0183/id=3a3695429fde4039b69898476070b548.wav",
+    "robo": "https://resource2.heygen.ai/text_to_speech/5157d00febfc4248ada35a79a5587f60/80b17a1be1594e578b92c0ddf4a37fc8/id=6eca6385bbd14b33bd40073f160a79a9.wav"
+  },
+  "notes": "Original masters; phrase bounds come from returned character alignment. English recording review pending. Urdu voice availability pending."
+}

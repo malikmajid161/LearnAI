@@ -1,21 +1,56 @@
-# One command per job, the same for humans and AI helpers (AGENTS.md 9.7).
-# Only `lint` and `check-layout` are real today. The test targets are created by task P0-02.
-
-.PHONY: help lint check-layout test-contracts slice
+.PHONY: help lint typecheck test test-contracts slice test-training test-desktop test-player test-stage test-quiz test-tools-guide test-progress test-final-project test-widgets-sim test-widgets-dataset-builder
 
 help:
-	@echo "make lint            check the repository layout (real)"
-	@echo "make test-<module>   run a module's tests (not set up yet, task P0-02)"
-	@echo "make test-contracts  validate schemas and lesson files (not set up yet, task P0-02)"
-	@echo "make slice           run the vertical slice (not set up yet, task P0-02)"
+	python tools/dev.py help
 
-lint: check-layout
+.PHONY: run-desktop build-desktop
+run-desktop:
+	python tools/dev.py run-desktop
 
-check-layout:
-	python3 tools/check_layout.py
+build-desktop:
+	python tools/dev.py build-desktop
 
-test-contracts slice:
-	@echo "$@: not set up yet (task P0-02). Nothing was run."; exit 1
+lint:
+	python tools/dev.py lint
 
-test-%:
-	@echo "$@: not set up yet (task P0-02). Nothing was run."; exit 1
+typecheck:
+	python tools/dev.py typecheck
+
+test:
+	python tools/dev.py test
+
+test-contracts:
+	python tools/dev.py test-contracts
+
+slice:
+	python tools/dev.py slice
+
+test-training:
+	python tools/dev.py test-training
+
+test-desktop:
+	python tools/dev.py test-desktop
+
+test-player:
+	python tools/dev.py test-player
+
+test-stage:
+	python tools/dev.py test-stage
+
+test-quiz:
+	python tools/dev.py test-quiz
+
+test-tools-guide:
+	python tools/dev.py test-tools-guide
+
+test-progress:
+	python tools/dev.py test-progress
+
+test-final-project:
+	python tools/dev.py test-final-project
+
+test-widgets-sim:
+	python tools/dev.py test-widgets-sim
+
+test-widgets-dataset-builder:
+	python tools/dev.py test-widgets-dataset-builder
