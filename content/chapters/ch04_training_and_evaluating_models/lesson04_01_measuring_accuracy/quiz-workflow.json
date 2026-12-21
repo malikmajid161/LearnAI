@@ -1,0 +1,216 @@
+{
+  "lesson": "4.1",
+  "tasks": [
+    {
+      "id": "4.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the investigation in a useful order.",
+        "ur": "جانچ کے مراحل مفید ترتیب میں لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Record each reference condition",
+            "ur": "ہر اصل حالت لکھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Compare each prediction with its reference",
+            "ur": "ہر اندازہ اصل سے ملائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Divide correct predictions by all tested records",
+            "ur": "درست اندازے تمام جانچ پر تقسیم کریں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "Prepare the evidence before fitting or checking a model. Each step uses the work from the step before it. The final check follows the teaching or choice step; it cannot replace it.",
+        "ur": "ماڈل سکھانے یا جانچنے سے پہلے معلومات تیار کریں۔ ہر مرحلہ پچھلے کام پر بنتا ہے۔ آخری جانچ سکھانے یا انتخاب کے بعد ہے؛ اس کی جگہ نہیں۔"
+      }
+    },
+    {
+      "id": "4.1.sort",
+      "kind": "sort",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Decide which records count as correct predictions.",
+        "ur": "فیصلہ کریں کون سے ریکارڈ درست اندازے ہیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Correct prediction",
+            "ur": "درست اندازہ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Incorrect prediction",
+            "ur": "غلط اندازہ"
+          }
+        }
+      ],
+      "items": [
+        {
+          "en": "Reference: sound. Prediction: sound.",
+          "ur": "اصل: ٹھیک۔ اندازہ: ٹھیک۔"
+        },
+        {
+          "en": "Reference: damaged. Prediction: sound.",
+          "ur": "اصل: خراب۔ اندازہ: ٹھیک۔"
+        },
+        {
+          "en": "Reference: damaged. Prediction: damaged.",
+          "ur": "اصل: خراب۔ اندازہ: خراب۔"
+        },
+        {
+          "en": "Reference: sound. Prediction: damaged.",
+          "ur": "اصل: ٹھیک۔ اندازہ: خراب۔"
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "explanation": {
+        "en": "Read what is known and what the model is doing in each card. Compare it with the definitions from this lesson. The reference placement is shown in the same row order, so you can trace every choice.",
+        "ur": "ہر کارڈ میں معلوم معلومات اور ماڈل کا کام پڑھیں۔ سبق کی تعریف سے ملائیں۔ درست جگہیں اسی قطار کی ترتیب میں ہیں تاکہ ہر انتخاب دیکھ سکیں۔"
+      }
+    },
+    {
+      "id": "4.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "easy",
+      "stem": {
+        "en": "To measure accuracy, what must each fruit prediction be compared with?",
+        "ur": "درستگی ناپنے کے لیے پھل کا اندازہ کس سے ملائیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "A checked reference condition for that fruit",
+            "ur": "اسی پھل کی جانچی ہوئی حالت"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The previous animation frame",
+            "ur": "اینیمیشن کا پچھلا منظر"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "The model prediction copied into the answer column",
+            "ur": "جواب میں نقل کیا ماڈل کا اندازہ"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Accuracy counts agreements with an independent reference. Copying predictions into the reference column would make every answer seem right without checking the fruit.",
+        "ur": "درستگی الگ جانچے جواب سے اتفاق گنتی ہے۔ اندازہ ہی جواب میں نقل کریں تو پھل جانچے بغیر ہر جواب درست نظر آئے گا۔"
+      }
+    },
+    {
+      "id": "4.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Which calculation gives accuracy?",
+        "ur": "درستگی کا حساب کون سا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Correct predictions divided by all tested predictions",
+            "ur": "درست اندازے تقسیم تمام جانچے اندازے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "All predictions divided by wrong predictions",
+            "ur": "تمام اندازے تقسیم غلط اندازے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Only the number of damaged fruit",
+            "ur": "صرف خراب پھل کی تعداد"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "The numerator counts correct predictions; the denominator counts all tested records. Multiplying this fraction by 100 expresses it as a percentage. Damaged-fruit count alone measures the mix, not correctness.",
+        "ur": "اوپر درست اندازے اور نیچے تمام جانچے ریکارڈ ہیں۔ اس حصے کو سو سے ضرب دیں تو فیصد ملتا ہے۔ خراب پھل کی تعداد صرف آمیزہ بتاتی ہے، درستگی نہیں۔"
+      }
+    },
+    {
+      "id": "4.1.quiz.3",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Most test fruit is sound. A model always says sound. What should you inspect besides total accuracy?",
+        "ur": "زیادہ جانچ کے پھل ٹھیک ہیں۔ ماڈل ہمیشہ ٹھیک کہتا ہے۔ کل درستگی کے ساتھ کیا دیکھیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "How many damaged fruit it misses",
+            "ur": "کتنے خراب پھل چھوٹے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Whether its button is bright",
+            "ur": "بٹن روشن ہے یا نہیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Only how quickly the total appears",
+            "ur": "صرف کل نمبر کی رفتار"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A common class can dominate total accuracy. An always-sound model can look strong while missing all damage. Count mistakes separately for sound and damaged fruit to see this failure.",
+        "ur": "عام قسم کل درستگی پر غالب ہو سکتی ہے۔ ہمیشہ ٹھیک کہنے والا ماڈل اچھا لگ کر بھی سارا نقصان چھوڑ سکتا ہے۔ دونوں قسموں کی غلطیاں الگ گنیں۔"
+      }
+    }
+  ]
+}

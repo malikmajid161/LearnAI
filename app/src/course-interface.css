@@ -1,0 +1,196 @@
+#root .course-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px clamp(12px, 3vw, 32px);
+  background: #fff;
+  color: #193c53;
+  border-bottom: 1px solid #cbdced;
+}
+.course-header nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.course-header nav a {
+  color: #24598a;
+}
+.course-header .language-switch {
+  margin-inline-start: auto;
+}
+.course-topic-opening,
+#root .course-player {
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #cbdced;
+  border-radius: 14px;
+  background-color: #fff;
+  color: #193c53;
+}
+.course-topic-opening {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.course-topic-opening h2,
+.course-topic-copy {
+  margin: 0;
+}
+.course-topic-copy {
+  max-width: 66ch;
+  line-height: 1.65;
+}
+.course-topic-opening button {
+  min-height: 44px;
+}
+#root .course-stage {
+  border-radius: 12px;
+  overflow: hidden;
+}
+#root .course-caption {
+  background-color: #193c53;
+  color: #fff;
+  padding: 10px 14px;
+  line-height: 1.6;
+}
+#root .course-caption :is(p, span) {
+  color: inherit;
+}
+#root .course-controls {
+  row-gap: 8px;
+  font-size: 0.9rem;
+}
+#root .course-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#root .course-speed select {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid #a9c0d5;
+  border-radius: 8px;
+  background: #fff;
+  color: #193c53;
+  font: inherit;
+}
+#root .course-panel {
+  border: 1px solid #cbdced;
+  border-radius: 14px;
+  background-color: #fff;
+  color: #193c53;
+}
+.chapter-one-activity > main {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: 20px 24px;
+}
+.chapter-one-activity h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+#root .course-player .course-video-transport,
+#root .data-walkthrough-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#root .course-player :is(.course-video-transport, .data-walkthrough-steps) > button,
+#root .data-walkthrough-heading > button,
+#root .ai-voice-gap > button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+#root .course-player .course-video-transport button[data-control="play-pause"]:not(:disabled) {
+  background: var(--learn-action);
+  color: var(--learn-surface);
+  border-color: var(--learn-action);
+}
+
+.course-player .course-transcript {
+  margin-block-start: 12px;
+}
+
+.course-player .course-transcript summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+#root .data-walkthrough {
+  margin-block-end: 16px;
+  background: var(--learn-surface);
+  border-color: var(--learn-rule);
+}
+
+.data-walkthrough-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.data-walkthrough-heading h2 {
+  margin: 0;
+}
+
+.data-walkthrough-stage {
+  position: relative;
+}
+
+.data-walkthrough-stage > .concept-art {
+  aspect-ratio: auto;
+  height: clamp(155px, 23vw, 270px);
+}
+
+.data-walkthrough-stage .concept-object {
+  max-width: 260px;
+}
+
+.data-walkthrough-stage p {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-end: 12px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--learn-surface);
+  color: var(--learn-ink);
+  font-weight: 700;
+}
+
+#root .data-walkthrough-caption {
+  margin: 8px 0 12px;
+  border-radius: 8px;
+}
+
+.data-walkthrough-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.data-walkthrough-controls audio {
+  width: min(100%, 350px);
+}
+
+#root .data-walkthrough-steps button[aria-current="step"] {
+  border-color: var(--learn-action);
+  color: var(--learn-action);
+  background: var(--learn-tint);
+}

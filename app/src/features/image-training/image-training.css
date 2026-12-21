@@ -1,0 +1,120 @@
+.image-training progress {
+  inline-size: 100%;
+  block-size: 14px;
+}
+.image-training-table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  margin-block: 10px;
+}
+.image-training-table th,
+.image-training-table td {
+  border: 1px solid var(--course-line);
+  padding: 6px 10px;
+  text-align: center;
+}
+.image-training-table td.right {
+  background: #dff3e1;
+  color: #14301a;
+  font-weight: 700;
+}
+.image-training-table td.wrong {
+  background: #fbdcdc;
+  color: #4a1212;
+  font-weight: 700;
+}
+.image-training-mistakes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.image-training-mistakes li,
+.image-training-pick {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.image-training-mistakes img,
+.image-training-pick img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+.image-training figure {
+  margin: 10px 0;
+}
+.image-training figure svg {
+  max-inline-size: 360px;
+}
+.dataset-training-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: start;
+}
+.dataset-training-form {
+  display: grid;
+  gap: 18px;
+}
+.dataset-training-form p {
+  margin: 0;
+}
+.dataset-training-form select {
+  inline-size: 100%;
+}
+.dataset-training-form input[type="range"] {
+  inline-size: 100%;
+}
+.dataset-prediction form {
+  display: grid;
+  gap: 16px;
+}
+.dataset-predict-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+}
+.dataset-prediction textarea {
+  inline-size: 100%;
+  resize: vertical;
+}
+.dataset-prediction-result {
+  margin-block: 24px;
+  border: 1px solid var(--course-line);
+  border-radius: 16px;
+  background: var(--learn-tint);
+  padding: 22px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.dataset-prediction-result h3 {
+  font-size: 1.7rem;
+  margin-block: 6px 12px;
+  overflow-wrap: anywhere;
+}
+.dataset-prediction-result img {
+  border-radius: 14px;
+  object-fit: cover;
+}
+.dataset-prediction-result audio {
+  max-inline-size: 100%;
+}
+.dataset-prediction-result ul {
+  padding-inline-start: 22px;
+  line-height: 1.9;
+}
+@media (max-width: 900px) {
+  .dataset-training-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.dataset-predict-fields small { display: block; margin-block: 6px 14px; font-weight: 400; }
+.dataset-predict-fields [aria-invalid=true] { border-color: #c64a39; }
+.dataset-predict-fields strong[role=alert] { display: block; color: light-dark(#a22b20,#ffa89d); }
+.dataset-prediction-result > div { flex: 1 1 320px; min-width: 0; }
+.dataset-prediction-result p bdi { display: inline-block; margin-inline-end: 14px; }
+.dataset-prediction form button[type=submit] { background: #155eb1; color: white; font-weight: 700; cursor: pointer; }
+.dataset-prediction form button:disabled { opacity: .7; cursor: progress; }

@@ -1,3 +1,6 @@
+// Connects Lesson 1.1 content, player, stage, audio and computed scene state. Owner: Majid.
+import { getInterfaceLanguage } from "./InterfaceLanguage";
+import interfaceUrdu from "./interface-urdu.json";
 import urManifest from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/ur-manifest.json";
 const urMouthData = import(
   "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/voice/ur-mouth-energy.json"
@@ -30,10 +33,14 @@ export const lessonStrings = {
   ...stringData,
   strings: { ...stringData.strings, ...activityStrings.strings },
 } as Strings;
-export function text(key: string, lang: "en" | "ur" = "en") {
+/** Text at this module boundary. */
+export function text(key: string, lang?: "en" | "ur") {
   const value = lessonStrings.strings[key];
-  return value?.[lang] ?? value?.en ?? key;
+  if (lang === undefined && getInterfaceLanguage() === "ur")
+    return (interfaceUrdu as Record<string, string>)[key] ?? value?.en ?? key;
+  return value?.[lang ?? "en"] ?? value?.en ?? key;
 }
+/** Make Runtime at this module boundary. */
 export function makeRuntime(changed: () => void) {
   const world = new World(),
     lab = new LessonLab();
@@ -123,9 +130,9 @@ export function makeRuntime(changed: () => void) {
     },
     log: (defect) => defects.push(defect),
   });
+  const unsubscribePlayer = player.subscribe(changed);
   let frame = 0,
     last = 0,
-    lastPaint = 0,
     dead = false;
   const tick = (now: number) => {
     if (dead) return;
@@ -142,10 +149,6 @@ export function makeRuntime(changed: () => void) {
       lab.tick(world.snapshot().clock);
       player.tick(delta);
       audio.sync(player.getState().clockMs);
-    }
-    if (now - lastPaint >= 1000 / 30) {
-      changed();
-      lastPaint = now;
     }
     frame = requestAnimationFrame(tick);
   };
@@ -190,6 +193,7 @@ export function makeRuntime(changed: () => void) {
       dead = true;
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", onVisibility);
+      unsubscribePlayer();
       player.destroy();
       audio.destroy();
     },

@@ -1,6 +1,8 @@
+// Reasoning lab implementation. Owner: Majid.
 import { useState } from "react";
 import content from "../../../../../../content/chapters/ch01_what_is_ai/quiz/practice.json";
 
+/** Evaluate Arrangement at this module boundary. */
 export function evaluateArrangement(
   placements: Record<string, string | undefined>,
   solution: Record<string, string | undefined>,
@@ -12,6 +14,7 @@ export function evaluateArrangement(
   );
 }
 
+/** Reasoning Lab at this module boundary. */
 export function ReasoningLab({ lang }: { lang: "en" | "ur" }) {
   const t = (id: string) =>
     (content.strings as Record<string, Record<string, string>>)[id]?.[lang] ??
@@ -150,4 +153,3 @@ export function ReasoningLab({ lang }: { lang: "en" | "ur" }) {
     </section>
   );
 }
-

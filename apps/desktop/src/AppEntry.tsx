@@ -1,10 +1,26 @@
+import { HeaderAccountContext } from "./features/access/HeaderAccount";
+// App entry implementation. Owner: Majid.
+import {
+  AccessEntry,
+  AccessMenu,
+  TeacherHome,
+} from "./features/access/AccessEntry";
+import {
+  clearAccessSession,
+  readAccessSession,
+  saveAccessSession,
+  type AccessSession,
+} from "./features/access/preview-access";
+import { useInterfaceLanguage } from "./InterfaceLanguage";
 import { useEffect, useState } from "react";
 import { App } from "./App";
+import { LessonOnePreview } from "./features/chapter-01/visual-learning/LessonOnePreview";
 import symbol from "./assets/brand/learnai-symbol.png";
 import strings from "./shell-strings.json";
 import "./startup.css";
 import { GuidancePanel } from "./features/guidance/GuidancePanel";
 
+/** Startup Intro at this module boundary. */
 export function StartupIntro({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
     const reduced = window.matchMedia?.(
@@ -38,14 +54,54 @@ export function StartupIntro({ onComplete }: { onComplete: () => void }) {
     </main>
   );
 }
+/** App Entry at this module boundary. */
 export function AppEntry() {
   const [intro, setIntro] = useState(true);
-  return intro ? (
-    <StartupIntro onComplete={() => setIntro(false)} />
-  ) : (
-    <>
+  const [session, setSession] = useState<AccessSession | null>(
+    readAccessSession,
+  );
+  const [courseOpen, setCourseOpen] = useState(false);
+  useInterfaceLanguage();
+  function enter(next: AccessSession) {
+    try {
+      saveAccessSession(next);
+    } catch {
+      /* Continue with an in-memory preview session. */
+    }
+    setSession(next);
+    setCourseOpen(false);
+  }
+  function leave() {
+    clearAccessSession();
+    setSession(null);
+    setCourseOpen(false);
+  }
+  if (import.meta.env.DEV && window.location.hash === "#/lesson/1.1/preview")
+    return <LessonOnePreview />;
+  if (intro) return <StartupIntro onComplete={() => setIntro(false)} />;
+  if (!session) return <AccessEntry onEnter={enter} />;
+  if (session.role === "teacher" && !courseOpen)
+    return (
+      <TeacherHome
+        session={session}
+        onCourse={() => setCourseOpen(true)}
+        onLeave={leave}
+      />
+    );
+  return (
+    <HeaderAccountContext.Provider
+      value={
+        <AccessMenu
+          session={session}
+          onLeave={leave}
+          onTeacher={
+            session.role === "teacher" ? () => setCourseOpen(false) : undefined
+          }
+        />
+      }
+    >
       <App />
       <GuidancePanel />
-    </>
+    </HeaderAccountContext.Provider>
   );
 }

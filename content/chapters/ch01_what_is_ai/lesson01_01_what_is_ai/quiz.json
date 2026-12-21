@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "scope": "lesson",
+  "chapter": 1,
+  "lesson": "1.1",
+  "questions": [
+    {
+      "id": "1.1.Q.1",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "ai"
+      ],
+      "stem": "1.1.practice.q1",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q1.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q1.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q1.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q1.d"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "1.1.practice.q1.why"
+    },
+    {
+      "id": "1.1.Q.2",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "ai"
+      ],
+      "stem": "1.1.practice.q2",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q2.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q2.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q2.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q2.d"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "1.1.practice.q2.why"
+    },
+    {
+      "id": "1.1.Q.3",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "learned_program"
+      ],
+      "stem": "1.1.practice.q3",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q3.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q3.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q3.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q3.d"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "1.1.practice.q3.why"
+    },
+    {
+      "id": "1.1.Q.4",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "learned_program"
+      ],
+      "stem": "1.1.practice.q4",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q4.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q4.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q4.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q4.d"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "1.1.practice.q4.why"
+    },
+    {
+      "id": "1.1.Q.5",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "narrow_ai"
+      ],
+      "stem": "1.1.practice.q5",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q5.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q5.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q5.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q5.d"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "1.1.practice.q5.why"
+    },
+    {
+      "id": "1.1.Q.6",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "narrow_ai"
+      ],
+      "stem": "1.1.practice.q6",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q6.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q6.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q6.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q6.d"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "1.1.practice.q6.why"
+    },
+    {
+      "id": "1.1.Q.7",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "learned_program"
+      ],
+      "stem": "1.1.practice.q7",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q7.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q7.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q7.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q7.d"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "1.1.practice.q7.why"
+    },
+    {
+      "id": "1.1.Q.8",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "narrow_ai"
+      ],
+      "stem": "1.1.practice.q8",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q8.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q8.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q8.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q8.d"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "1.1.practice.q8.why"
+    },
+    {
+      "id": "1.1.Q.9",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "learned_program"
+      ],
+      "stem": "1.1.practice.q9",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q9.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q9.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q9.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q9.d"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "1.1.practice.q9.why"
+    },
+    {
+      "id": "1.1.Q.10",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "ai"
+      ],
+      "stem": "1.1.practice.q10",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q10.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q10.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q10.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q10.d"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "1.1.practice.q10.why"
+    },
+    {
+      "id": "1.1.Q.11",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "learned_program"
+      ],
+      "stem": "1.1.practice.q11",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q11.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q11.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q11.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q11.d"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "1.1.practice.q11.why"
+    },
+    {
+      "id": "1.1.Q.12",
+      "lesson": "1.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "narrow_ai"
+      ],
+      "stem": "1.1.practice.q12",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1.practice.q12.a"
+        },
+        {
+          "id": "b",
+          "text": "1.1.practice.q12.b"
+        },
+        {
+          "id": "c",
+          "text": "1.1.practice.q12.c"
+        },
+        {
+          "id": "d",
+          "text": "1.1.practice.q12.d"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "1.1.practice.q12.why"
+    }
+  ]
+}

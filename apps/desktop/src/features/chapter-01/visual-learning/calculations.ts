@@ -1,3 +1,4 @@
+// Calculations implementation. Owner: Majid.
 export interface ColumnStep {
   column: number;
   left: number;
@@ -6,6 +7,7 @@ export interface ColumnStep {
   digit: number;
   carryOut: number;
 }
+/** Add Columns at this module boundary. */
 export function addColumns(a: number, b: number) {
   if (![a, b].every((n) => Number.isSafeInteger(n) && n >= 0))
     throw new Error("Expected nonnegative safe integers");
@@ -40,6 +42,7 @@ export const numberList = Array.from(
   { length: 100 },
   (_, i) => ((i * 37 + 13) % 89) + 11,
 );
+/** Sum Rows at this module boundary. */
 export function sumRows(values: readonly number[], processed: number) {
   return values
     .slice(0, Math.max(0, Math.min(values.length, Math.floor(processed))))
@@ -50,6 +53,7 @@ export const DEMO_PACING = {
   columns: { child: 14000, robot: 1400 },
   list: { child: 16000, robot: 1800 },
 } as const;
+/** Processed Rows at this module boundary. */
 export function processedRows(
   elapsed: number,
   duration: number,

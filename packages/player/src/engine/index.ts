@@ -1,3 +1,4 @@
+// Runs the deterministic lesson lifecycle, action dispatch and widget handoff. Owner: Majid.
 import { captionDuration, copy, interpolate, validResult } from "./text";
 import type {
   Beat,
@@ -23,6 +24,7 @@ const MOVES = new Set([
   "react",
 ]);
 
+/** Create Player at this module boundary. */
 export function createPlayer(options: PlayerOptions): Player {
   const { stage, audio, widgets, identity, progress, context, log } = options;
   const scene = copy(options.scene),

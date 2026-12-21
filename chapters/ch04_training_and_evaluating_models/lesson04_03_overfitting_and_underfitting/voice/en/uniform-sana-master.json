@@ -1,0 +1,737 @@
+{
+  "text": "Robo, Ali memorised every sum in the book and failed when the numbers changed. Bilal never practised and failed too. Can a computer make both of these mistakes? So for a new day, you find the old days with the most similar weather and take the average of their water. How many old days you look at is called k. One day, five days, fifteen days. You get to pick. And if you average nearly every day together, a burning hot day and a cool day get almost the same water. You did not learn the pattern at all. You are Bilal. This is underfitting. So I try different values of k on the middle bed, pick the best one, and only then open the locked bed. Once. If I peek and then change k again, my final test is not a real test any more.",
+  "voice": "en-US-GuyNeural",
+  "pitch": "+12Hz",
+  "words": [
+    {
+      "text": "Robo",
+      "start": 0.1,
+      "end": 0.55
+    },
+    {
+      "text": "Ali",
+      "start": 0.75,
+      "end": 0.9625
+    },
+    {
+      "text": "memorised",
+      "start": 0.9875,
+      "end": 1.55
+    },
+    {
+      "text": "every",
+      "start": 1.5625,
+      "end": 1.7625
+    },
+    {
+      "text": "sum",
+      "start": 1.7875,
+      "end": 1.975
+    },
+    {
+      "text": "in",
+      "start": 2.0,
+      "end": 2.0625
+    },
+    {
+      "text": "the",
+      "start": 2.0875,
+      "end": 2.1875
+    },
+    {
+      "text": "book",
+      "start": 2.2125,
+      "end": 2.4375
+    },
+    {
+      "text": "and",
+      "start": 2.45,
+      "end": 2.55
+    },
+    {
+      "text": "failed",
+      "start": 2.575,
+      "end": 2.9375
+    },
+    {
+      "text": "when",
+      "start": 2.9625,
+      "end": 3.075
+    },
+    {
+      "text": "the",
+      "start": 3.0875,
+      "end": 3.1625
+    },
+    {
+      "text": "numbers",
+      "start": 3.1875,
+      "end": 3.5125
+    },
+    {
+      "text": "changed",
+      "start": 3.5375,
+      "end": 4.0375
+    },
+    {
+      "text": "Bilal",
+      "start": 4.925,
+      "end": 5.35
+    },
+    {
+      "text": "never",
+      "start": 5.375,
+      "end": 5.65
+    },
+    {
+      "text": "practised",
+      "start": 5.675,
+      "end": 6.1875
+    },
+    {
+      "text": "and",
+      "start": 6.2125,
+      "end": 6.3125
+    },
+    {
+      "text": "failed",
+      "start": 6.3375,
+      "end": 6.675
+    },
+    {
+      "text": "too",
+      "start": 6.7,
+      "end": 7.05
+    },
+    {
+      "text": "Can",
+      "start": 7.925,
+      "end": 8.125
+    },
+    {
+      "text": "a",
+      "start": 8.15,
+      "end": 8.2125
+    },
+    {
+      "text": "computer",
+      "start": 8.2375,
+      "end": 8.725
+    },
+    {
+      "text": "make",
+      "start": 8.7375,
+      "end": 8.9625
+    },
+    {
+      "text": "both",
+      "start": 8.975,
+      "end": 9.225
+    },
+    {
+      "text": "of",
+      "start": 9.25,
+      "end": 9.325
+    },
+    {
+      "text": "these",
+      "start": 9.35,
+      "end": 9.5375
+    },
+    {
+      "text": "mistakes",
+      "start": 9.5625,
+      "end": 10.1875
+    },
+    {
+      "text": "So",
+      "start": 11.075,
+      "end": 11.2625
+    },
+    {
+      "text": "for",
+      "start": 11.2875,
+      "end": 11.45
+    },
+    {
+      "text": "a",
+      "start": 11.4625,
+      "end": 11.5
+    },
+    {
+      "text": "new",
+      "start": 11.525,
+      "end": 11.6625
+    },
+    {
+      "text": "day",
+      "start": 11.675,
+      "end": 11.95
+    },
+    {
+      "text": "you",
+      "start": 12.1875,
+      "end": 12.2875
+    },
+    {
+      "text": "find",
+      "start": 12.3125,
+      "end": 12.55
+    },
+    {
+      "text": "the",
+      "start": 12.575,
+      "end": 12.6625
+    },
+    {
+      "text": "old",
+      "start": 12.6875,
+      "end": 12.8875
+    },
+    {
+      "text": "days",
+      "start": 12.9125,
+      "end": 13.2
+    },
+    {
+      "text": "with",
+      "start": 13.2125,
+      "end": 13.3375
+    },
+    {
+      "text": "the",
+      "start": 13.3625,
+      "end": 13.4375
+    },
+    {
+      "text": "most",
+      "start": 13.45,
+      "end": 13.7
+    },
+    {
+      "text": "similar",
+      "start": 13.725,
+      "end": 14.125
+    },
+    {
+      "text": "weather",
+      "start": 14.15,
+      "end": 14.45
+    },
+    {
+      "text": "and",
+      "start": 14.4625,
+      "end": 14.55
+    },
+    {
+      "text": "take",
+      "start": 14.575,
+      "end": 14.775
+    },
+    {
+      "text": "the",
+      "start": 14.8,
+      "end": 14.9125
+    },
+    {
+      "text": "average",
+      "start": 14.925,
+      "end": 15.275
+    },
+    {
+      "text": "of",
+      "start": 15.3,
+      "end": 15.3875
+    },
+    {
+      "text": "their",
+      "start": 15.4125,
+      "end": 15.5625
+    },
+    {
+      "text": "water",
+      "start": 15.5875,
+      "end": 16.0
+    },
+    {
+      "text": "How",
+      "start": 16.8875,
+      "end": 17.0625
+    },
+    {
+      "text": "many",
+      "start": 17.075,
+      "end": 17.325
+    },
+    {
+      "text": "old",
+      "start": 17.35,
+      "end": 17.5375
+    },
+    {
+      "text": "days",
+      "start": 17.55,
+      "end": 17.7875
+    },
+    {
+      "text": "you",
+      "start": 17.8125,
+      "end": 17.925
+    },
+    {
+      "text": "look",
+      "start": 17.95,
+      "end": 18.1625
+    },
+    {
+      "text": "at",
+      "start": 18.175,
+      "end": 18.2625
+    },
+    {
+      "text": "is",
+      "start": 18.275,
+      "end": 18.3875
+    },
+    {
+      "text": "called",
+      "start": 18.4125,
+      "end": 18.675
+    },
+    {
+      "text": "k",
+      "start": 18.7,
+      "end": 19.1
+    },
+    {
+      "text": "One",
+      "start": 19.9875,
+      "end": 20.2625
+    },
+    {
+      "text": "day",
+      "start": 20.275,
+      "end": 20.5125
+    },
+    {
+      "text": "five",
+      "start": 20.6625,
+      "end": 20.95
+    },
+    {
+      "text": "days",
+      "start": 20.975,
+      "end": 21.3125
+    },
+    {
+      "text": "fifteen",
+      "start": 21.475,
+      "end": 21.8625
+    },
+    {
+      "text": "days",
+      "start": 21.8875,
+      "end": 22.3
+    },
+    {
+      "text": "You",
+      "start": 23.175,
+      "end": 23.3625
+    },
+    {
+      "text": "get",
+      "start": 23.3875,
+      "end": 23.575
+    },
+    {
+      "text": "to",
+      "start": 23.6,
+      "end": 23.725
+    },
+    {
+      "text": "pick",
+      "start": 23.75,
+      "end": 24.1625
+    },
+    {
+      "text": "And",
+      "start": 25.0375,
+      "end": 25.2125
+    },
+    {
+      "text": "if",
+      "start": 25.225,
+      "end": 25.3375
+    },
+    {
+      "text": "you",
+      "start": 25.3625,
+      "end": 25.5
+    },
+    {
+      "text": "average",
+      "start": 25.5125,
+      "end": 25.85
+    },
+    {
+      "text": "nearly",
+      "start": 25.875,
+      "end": 26.175
+    },
+    {
+      "text": "every",
+      "start": 26.2,
+      "end": 26.475
+    },
+    {
+      "text": "day",
+      "start": 26.4875,
+      "end": 26.6375
+    },
+    {
+      "text": "together",
+      "start": 26.6625,
+      "end": 27.0875
+    },
+    {
+      "text": "a",
+      "start": 27.325,
+      "end": 27.3875
+    },
+    {
+      "text": "burning",
+      "start": 27.4125,
+      "end": 27.7125
+    },
+    {
+      "text": "hot",
+      "start": 27.7375,
+      "end": 27.95
+    },
+    {
+      "text": "day",
+      "start": 27.975,
+      "end": 28.15
+    },
+    {
+      "text": "and",
+      "start": 28.175,
+      "end": 28.275
+    },
+    {
+      "text": "a",
+      "start": 28.3,
+      "end": 28.3625
+    },
+    {
+      "text": "cool",
+      "start": 28.3875,
+      "end": 28.6375
+    },
+    {
+      "text": "day",
+      "start": 28.65,
+      "end": 28.825
+    },
+    {
+      "text": "get",
+      "start": 28.85,
+      "end": 29.0
+    },
+    {
+      "text": "almost",
+      "start": 29.025,
+      "end": 29.375
+    },
+    {
+      "text": "the",
+      "start": 29.4,
+      "end": 29.4875
+    },
+    {
+      "text": "same",
+      "start": 29.5,
+      "end": 29.775
+    },
+    {
+      "text": "water",
+      "start": 29.8,
+      "end": 30.2375
+    },
+    {
+      "text": "You",
+      "start": 31.1125,
+      "end": 31.3
+    },
+    {
+      "text": "did",
+      "start": 31.325,
+      "end": 31.5125
+    },
+    {
+      "text": "not",
+      "start": 31.5375,
+      "end": 31.7875
+    },
+    {
+      "text": "learn",
+      "start": 31.8,
+      "end": 32.0
+    },
+    {
+      "text": "the",
+      "start": 32.025,
+      "end": 32.125
+    },
+    {
+      "text": "pattern",
+      "start": 32.1375,
+      "end": 32.5375
+    },
+    {
+      "text": "at",
+      "start": 32.5625,
+      "end": 32.6625
+    },
+    {
+      "text": "all",
+      "start": 32.6875,
+      "end": 33.0625
+    },
+    {
+      "text": "You",
+      "start": 33.95,
+      "end": 34.2
+    },
+    {
+      "text": "are",
+      "start": 34.2125,
+      "end": 34.4125
+    },
+    {
+      "text": "Bilal",
+      "start": 34.4375,
+      "end": 35.05
+    },
+    {
+      "text": "This",
+      "start": 35.925,
+      "end": 36.225
+    },
+    {
+      "text": "is",
+      "start": 36.2375,
+      "end": 36.425
+    },
+    {
+      "text": "underfitting",
+      "start": 36.4375,
+      "end": 37.225
+    },
+    {
+      "text": "So",
+      "start": 38.1,
+      "end": 38.3125
+    },
+    {
+      "text": "I",
+      "start": 38.3375,
+      "end": 38.3875
+    },
+    {
+      "text": "try",
+      "start": 38.4,
+      "end": 38.6
+    },
+    {
+      "text": "different",
+      "start": 38.625,
+      "end": 39.0125
+    },
+    {
+      "text": "values",
+      "start": 39.025,
+      "end": 39.4375
+    },
+    {
+      "text": "of",
+      "start": 39.4625,
+      "end": 39.5625
+    },
+    {
+      "text": "k",
+      "start": 39.5875,
+      "end": 39.8125
+    },
+    {
+      "text": "on",
+      "start": 39.8375,
+      "end": 39.925
+    },
+    {
+      "text": "the",
+      "start": 39.9375,
+      "end": 40.0125
+    },
+    {
+      "text": "middle",
+      "start": 40.025,
+      "end": 40.325
+    },
+    {
+      "text": "bed",
+      "start": 40.35,
+      "end": 40.5875
+    },
+    {
+      "text": "pick",
+      "start": 40.7875,
+      "end": 40.9875
+    },
+    {
+      "text": "the",
+      "start": 41.0125,
+      "end": 41.1125
+    },
+    {
+      "text": "best",
+      "start": 41.125,
+      "end": 41.4
+    },
+    {
+      "text": "one",
+      "start": 41.425,
+      "end": 41.6375
+    },
+    {
+      "text": "and",
+      "start": 41.825,
+      "end": 41.925
+    },
+    {
+      "text": "only",
+      "start": 41.95,
+      "end": 42.1625
+    },
+    {
+      "text": "then",
+      "start": 42.175,
+      "end": 42.3625
+    },
+    {
+      "text": "open",
+      "start": 42.3875,
+      "end": 42.6375
+    },
+    {
+      "text": "the",
+      "start": 42.6625,
+      "end": 42.75
+    },
+    {
+      "text": "locked",
+      "start": 42.775,
+      "end": 43.0375
+    },
+    {
+      "text": "bed",
+      "start": 43.0625,
+      "end": 43.4
+    },
+    {
+      "text": "Once",
+      "start": 44.2875,
+      "end": 44.9375
+    },
+    {
+      "text": "If",
+      "start": 45.8,
+      "end": 45.975
+    },
+    {
+      "text": "I",
+      "start": 46.0,
+      "end": 46.0875
+    },
+    {
+      "text": "peek",
+      "start": 46.1125,
+      "end": 46.3875
+    },
+    {
+      "text": "and",
+      "start": 46.4,
+      "end": 46.475
+    },
+    {
+      "text": "then",
+      "start": 46.4875,
+      "end": 46.65
+    },
+    {
+      "text": "change",
+      "start": 46.675,
+      "end": 46.975
+    },
+    {
+      "text": "k",
+      "start": 47.0,
+      "end": 47.175
+    },
+    {
+      "text": "again",
+      "start": 47.2,
+      "end": 47.4875
+    },
+    {
+      "text": "my",
+      "start": 47.7125,
+      "end": 47.825
+    },
+    {
+      "text": "final",
+      "start": 47.85,
+      "end": 48.1875
+    },
+    {
+      "text": "test",
+      "start": 48.2,
+      "end": 48.5375
+    },
+    {
+      "text": "is",
+      "start": 48.5625,
+      "end": 48.6625
+    },
+    {
+      "text": "not",
+      "start": 48.6875,
+      "end": 48.8625
+    },
+    {
+      "text": "a",
+      "start": 48.875,
+      "end": 48.9
+    },
+    {
+      "text": "real",
+      "start": 48.925,
+      "end": 49.1625
+    },
+    {
+      "text": "test",
+      "start": 49.175,
+      "end": 49.4625
+    },
+    {
+      "text": "any",
+      "start": 49.4875,
+      "end": 49.625
+    },
+    {
+      "text": "more",
+      "start": 49.65,
+      "end": 49.9875
+    }
+  ]
+}

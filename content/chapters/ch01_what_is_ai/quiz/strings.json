@@ -483,27 +483,27 @@
     },
     "quiz.title": {
       "en": "Chapter 1 quiz",
-      "ur": "باب ۱ کا کوئز"
+      "ur": "باب ۱ کی جانچ"
     },
     "quiz.subtitle": {
       "en": "Put the ideas into practice. Think through each example.",
-      "ur": "Har misaal par socho aur apni samajh check karo."
+      "ur": "ہر مثال پر غور کریں اور سیکھے ہوئے خیالات استعمال کریں۔"
     },
     "quiz.intro": {
       "en": "20 questions about people learning, Robo, everyday AI and fixed rules. You can revisit answers before submitting.",
-      "ur": "Insani seekhne, Robo, rozmarra AI aur tay-shuda rules par 20 sawal. Submit se pehle jawab badal sakte ho."
+      "ur": "انسانوں کے سیکھنے، روبو، روزمرہ AI اور مقررہ قواعد کے بارے میں ۲۰ سوالات۔ جمع کرنے سے پہلے جوابات دیکھ سکتے ہیں۔"
     },
     "quiz.rule": {
       "en": "Pass with 14 out of 20 correct answers (70%). There is no timer, and you can try again.",
-      "ur": "Pass ke liye 20 mein se 14 jawab sahi chahiye (70%). Waqt ki pabandi nahin, dobara koshish bhi kar sakte ho."
+      "ur": "کامیابی کے لیے ۲۰ میں سے ۱۴ درست جواب یعنی ۷۰ فیصد درکار ہیں۔ اس موجودہ جانچ میں ٹائمر شامل نہیں ہے۔"
     },
     "quiz.start": {
       "en": "Start quiz",
-      "ur": "کوئز شروع کریں"
+      "ur": "جانچ شروع کریں"
     },
     "quiz.back": {
       "en": "Back to Chapter 1",
-      "ur": "Chapter 1 par wapas"
+      "ur": "باب ۱ پر واپس جائیں"
     },
     "quiz.english": {
       "en": "English",
@@ -511,122 +511,122 @@
     },
     "quiz.roman": {
       "en": "Roman Urdu",
-      "ur": "Roman Urdu"
+      "ur": "اردو"
     },
     "quiz.question": {
       "en": "Question",
-      "ur": "Sawal"
+      "ur": "سوال"
     },
     "quiz.of": {
       "en": "of",
-      "ur": "mein se"
+      "ur": "از"
     },
     "quiz.answered": {
       "en": "answered",
-      "ur": "jawab diye"
+      "ur": "جواب دیے گئے"
     },
     "quiz.previous": {
       "en": "Previous",
-      "ur": "Pichhla"
+      "ur": "پیچھے"
     },
     "quiz.next": {
       "en": "Next question",
-      "ur": "Agla sawal"
+      "ur": "اگلا سوال"
     },
     "quiz.review": {
       "en": "Review answers",
-      "ur": "Jawab dekho"
+      "ur": "جوابات دیکھیں"
     },
     "quiz.review_title": {
       "en": "Ready to submit?",
-      "ur": "Submit karne ke liye tayyar?"
+      "ur": "کیا آپ جمع کرنے کے لیے تیار ہیں؟"
     },
     "quiz.review_body": {
       "en": "Check your answers below. Select a question number to change it.",
-      "ur": "Neeche jawab dekho. Badalne ke liye sawal ka number chuno."
+      "ur": "نیچے جوابات دیکھیں۔ تبدیلی کے لیے سوال کا نمبر منتخب کریں۔"
     },
     "quiz.submit": {
       "en": "Submit quiz",
-      "ur": "Quiz submit karo"
+      "ur": "جانچ جمع کریں"
     },
     "quiz.missing": {
       "en": "Answer every question before submitting.",
-      "ur": "Submit se pehle har sawal ka jawab do."
+      "ur": "جمع کرنے سے پہلے ہر سوال کا جواب دیں۔"
     },
     "quiz.unanswered": {
       "en": "Not answered yet",
-      "ur": "Abhi jawab nahin diya"
+      "ur": "ابھی جواب نہیں دیا"
     },
     "quiz.passed": {
       "en": "Well done — you passed!",
-      "ur": "کامیاب"
+      "ur": "بہت خوب، آپ کامیاب ہوئے!"
     },
     "quiz.retry_title": {
       "en": "Good effort. Let’s build on it.",
-      "ur": "دوبارہ کوشش کریں"
+      "ur": "اچھی کوشش، مزید سمجھنے کی مشق کریں۔"
     },
     "quiz.result_intro": {
       "en": "Review the explanations, revisit the lesson and try again when you are ready.",
-      "ur": "Wazahat parho, lesson dobara dekho aur tayyar ho kar phir koshish karo."
+      "ur": "وضاحتیں پڑھیں، سبق دوبارہ دیکھیں اور تیاری کے بعد نئی کوشش کریں۔"
     },
     "quiz.correct": {
       "en": "Correct",
-      "ur": "Sahi"
+      "ur": "درست"
     },
     "quiz.incorrect": {
       "en": "Needs another look",
-      "ur": "Dobara samjho"
+      "ur": "دوبارہ سمجھنے کی ضرورت ہے"
     },
     "quiz.your_answer": {
       "en": "Your answer",
-      "ur": "Tumhara jawab"
+      "ur": "آپ کا جواب"
     },
     "quiz.right_answer": {
       "en": "Correct answer",
-      "ur": "Sahi jawab"
+      "ur": "درست جواب"
     },
     "quiz.retry": {
       "en": "Try a new attempt",
-      "ur": "Nayi koshish karo"
+      "ur": "نئی کوشش شروع کریں"
     },
     "quiz.lesson": {
       "en": "Revisit the lesson",
-      "ur": "Lesson dobara dekho"
+      "ur": "سبق دوبارہ دیکھیں"
     },
     "quiz.attempt": {
       "en": "Attempt",
-      "ur": "Koshish"
+      "ur": "کوشش"
     },
     "quiz.local": {
-      "en": "Your latest and best scores are kept on this browser for the preview. Student accounts and school progress are not connected yet.",
-      "ur": "Preview ke liye aakhri aur behtareen score is browser par rehte hain. Student accounts aur school progress abhi connect nahin hain."
+      "en": "Your latest and best scores are stored on this browser. Persistent student-specific progress is not connected yet.",
+      "ur": "ابتدائی نتیجہ اس براؤزر پر محفوظ ہوتا ہے۔ طالب علم کی مستقل پیش رفت ابھی منسلک نہیں ہے۔"
     },
     "quiz.history": {
       "en": "This session’s attempts",
-      "ur": "Is session ki koshishein"
+      "ur": "اس نشست کی کوششیں"
     },
     "quiz.map": {
       "en": "Question navigator",
-      "ur": "Sawalon ki fehrist"
+      "ur": "سوالات کی رہنمائی"
     },
     "quiz.selected": {
       "en": "Selected answer",
-      "ur": "Chuna hua jawab"
+      "ur": "منتخب جواب"
     },
     "quiz.card_title": {
       "en": "Check your understanding",
       "ur": "اپنی سمجھ کو جانچیں"
     },
     "quiz.card_body": {
-      "en": "20 real-world questions, clear explanations and unlimited retries.",
-      "ur": "حقیقی زندگی سے ۲۰ سوالات، واضح وضاحتیں اور دوبارہ کوشش کی سہولت۔"
+      "en": "20 real-world questions with explanations after submission.",
+      "ur": "۲۰ سوالات اور جمع کرنے کے بعد واضح وضاحتیں۔"
     },
     "quiz.leave": {
       "en": "Leave this attempt? Your current answers will be cleared.",
-      "ur": "Kya yeh koshish chhorni hai? Abhi ke jawab mit jayein ge."
+      "ur": "کیا آپ یہ کوشش چھوڑنا چاہتے ہیں؟"
     },
     "quiz.no_attempt": {
-      "ur": "ابھی کوشش نہیں کی گئی",
+      "ur": "ابھی کوشش نہیں کی",
       "en": "Not attempted yet"
     },
     "quiz.percentage": {
@@ -634,7 +634,7 @@
       "en": "Percentage"
     },
     "quiz.status": {
-      "ur": "حالت",
+      "ur": "نتیجہ",
       "en": "Result"
     },
     "quiz.best_result": {
@@ -642,7 +642,7 @@
       "en": "Best score"
     },
     "quiz.browser_result": {
-      "ur": "یہ نتیجہ صرف اسی براؤزر میں محفوظ ہے۔",
+      "ur": "اس براؤزر کا ابتدائی نتیجہ",
       "en": "Preview result on this browser"
     },
     "quiz.marks": {
@@ -650,23 +650,23 @@
       "en": "marks"
     },
     "quiz.questions": {
-      "ur": "sawal",
+      "ur": "سوالات",
       "en": "questions"
     },
     "quiz.last_result": {
-      "ur": "آخری نتیجہ",
+      "ur": "آخری کوشش",
       "en": "Last attempt"
     },
     "quiz.retry_status": {
-      "ur": "Mazeed mashq karo",
+      "ur": "مشق جاری رکھیں",
       "en": "Keep practising"
     },
     "quiz.pass_status": {
-      "ur": "Pass",
+      "ur": "کامیاب",
       "en": "Passed"
     },
     "quiz.activity_card_body": {
-      "ur": "چار سرگرمیاں مکمل کریں۔ مثالیں بدلیں اور روبو کے حقیقی جوابات کا موازنہ کریں۔",
+      "ur": "چار چیلنجز میں مثالیں بدلیں اور روبو کی اصل پیش گوئی کا موازنہ کریں۔",
       "en": "Work through four challenges. Change the examples and compare what Robo actually predicts."
     },
     "quiz.nav.home": {
@@ -678,7 +678,7 @@
       "en": "Open activity"
     },
     "quiz.nav.quiz": {
-      "ur": "کوئز",
+      "ur": "جانچ",
       "en": "Quiz"
     },
     "quiz.nav.lesson": {
@@ -686,7 +686,7 @@
       "en": "Learning"
     },
     "quiz.loading": {
-      "ur": "Mashq khul rahi hai…",
+      "ur": "سرگرمی کھل رہی ہے",
       "en": "Opening the activity…"
     },
     "quiz.nav.chapter": {
@@ -702,7 +702,7 @@
       "en": "Activity"
     },
     "quiz.nav.location": {
-      "ur": "موجودہ مقام",
+      "ur": "آپ کی جگہ",
       "en": "Your location"
     },
     "quiz.nav.modules": {

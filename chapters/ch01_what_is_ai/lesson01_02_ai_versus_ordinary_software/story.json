@@ -1,0 +1,203 @@
+{
+  "id": "1.2",
+  "chapters": [
+    {
+      "en": "Fixed instructions",
+      "ur": "مقررہ ہدایات"
+    },
+    {
+      "en": "Learning from examples",
+      "ur": "مثالوں سے سیکھنا"
+    },
+    {
+      "en": "Two traffic lights",
+      "ur": "دو ٹریفک لائٹیں"
+    },
+    {
+      "en": "A fixed timer",
+      "ur": "مقررہ ٹائمر"
+    },
+    {
+      "en": "More cars arrive",
+      "ur": "زیادہ گاڑیاں آتی ہیں"
+    },
+    {
+      "en": "The camera gives a clue",
+      "ur": "کیمرہ ایک اشارہ دیتا ہے"
+    },
+    {
+      "en": "Show it examples",
+      "ur": "اسے مثالیں دکھائیں"
+    },
+    {
+      "en": "Look at a new picture",
+      "ur": "نئی تصویر دیکھیں"
+    },
+    {
+      "en": "Use the guess safely",
+      "ur": "اندازے کو احتیاط سے استعمال کریں"
+    },
+    {
+      "en": "Wrong labels",
+      "ur": "غلط نام"
+    },
+    {
+      "en": "What can the camera miss?",
+      "ur": "کیمرے سے کیا رہ سکتا ہے؟"
+    },
+    {
+      "en": "Count the cars",
+      "ur": "گاڑیاں گنیں"
+    },
+    {
+      "en": "Look for the decision",
+      "ur": "فیصلہ کیسے ہوا؟"
+    },
+    {
+      "en": "Say it in your own words",
+      "ur": "اپنے الفاظ میں سمجھائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "compare.0",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "rule",
+      "text": {
+        "en": "Ordinary software follows instructions written by people. A calculator adds two and three using a fixed rule. The result is five.",
+        "ur": "عام سافٹ ویئر انسان کی لکھی ہدایات پر چلتا ہے۔ کیلکولیٹر مقررہ اصول سے دو اور تین جمع کرتا ہے۔ جواب پانچ ہے۔"
+      }
+    },
+    {
+      "id": "compare.1",
+      "speaker": "sana",
+      "chapter": 1,
+      "visual": "learn",
+      "text": {
+        "en": "A trained AI model uses patterns learned from examples to predict an answer for a new input. Its prediction can be wrong, so we check it.",
+        "ur": "سکھایا ہوا اے آئی ماڈل مثالوں سے سیکھی پہچان سے نئی چیز کا اندازہ لگاتا ہے۔ اندازہ غلط ہو سکتا ہے، اس لیے جانچتے ہیں۔"
+      }
+    },
+    {
+      "id": "1.2.1",
+      "speaker": "robo",
+      "chapter": 2,
+      "visual": "traffic",
+      "text": {
+        "en": "Why does one road have to wait? On the left, the lights use a timer. On the right, a small AI model looks at traffic.",
+        "ur": "ایک سڑک کو انتظار کیوں کرنا پڑتا ہے؟ بائیں طرف لائٹ ٹائمر سے چلتی ہے۔ دائیں طرف ایک چھوٹا اے آئی ماڈل ٹریفک دیکھتا ہے۔"
+      }
+    },
+    {
+      "id": "1.2.2",
+      "speaker": "sana",
+      "chapter": 3,
+      "visual": "traffic",
+      "text": {
+        "en": "The timer gives each road twelve seconds of green, then switches. It follows the same rule even if a road is empty.",
+        "ur": "ٹائمر ہر سڑک کو بارہ سیکنڈ تک سبز بتی دیتا ہے، پھر باری بدل دیتا ہے۔ سڑک خالی ہو تب بھی اصول وہی رہتا ہے۔"
+      }
+    },
+    {
+      "id": "1.2.3",
+      "speaker": "robo",
+      "chapter": 4,
+      "visual": "traffic",
+      "text": {
+        "en": "More cars are waiting on one road. The timer still gives both roads the same amount of green time.",
+        "ur": "ایک سڑک پر زیادہ گاڑیاں انتظار کر رہی ہیں۔ ٹائمر اب بھی دونوں سڑکوں کو سبز بتی کے لیے برابر وقت دیتا ہے۔"
+      }
+    },
+    {
+      "id": "1.2.4",
+      "speaker": "sana",
+      "chapter": 5,
+      "visual": "traffic",
+      "text": {
+        "en": "The camera gives the computer a small picture of the road. The AI uses that picture to guess whether traffic is quiet or busy.",
+        "ur": "کیمرہ کمپیوٹر کو سڑک کی ایک چھوٹی تصویر دیتا ہے۔ اے آئی اس تصویر سے اندازہ لگاتی ہے کہ ٹریفک کم ہے یا زیادہ۔"
+      }
+    },
+    {
+      "id": "1.2.5",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "traffic",
+      "text": {
+        "en": "We show the model pictures with labels. Few cars means quiet. More cars means busy. The labels tell it what each example shows.",
+        "ur": "ہم ماڈل کو ایسی تصویریں دکھاتے ہیں جن پر نام لکھے ہیں۔ کم گاڑیاں یعنی کم ٹریفک۔ زیادہ گاڑیاں یعنی زیادہ ٹریفک۔"
+      }
+    },
+    {
+      "id": "1.2.6",
+      "speaker": "sana",
+      "chapter": 7,
+      "visual": "traffic",
+      "text": {
+        "en": "Now the model gets a picture it has never seen. It checks whether the picture looks more like its quiet examples or its busy examples.",
+        "ur": "اب ماڈل کو ایک نئی تصویر ملتی ہے۔ یہ دیکھتا ہے کہ تصویر کم ٹریفک والی مثالوں سے زیادہ ملتی ہے یا زیادہ ٹریفک والی مثالوں سے۔"
+      }
+    },
+    {
+      "id": "1.2.7",
+      "speaker": "sana",
+      "chapter": 8,
+      "visual": "traffic",
+      "text": {
+        "en": "A busy guess can give a road more green time in the demo. A separate rule still stops both roads from getting green together.",
+        "ur": "ڈیمو میں زیادہ ٹریفک کے اندازے پر سڑک کو سبز بتی کے لیے زیادہ وقت مل سکتا ہے۔ الگ اصول دونوں سڑکوں کو ایک ساتھ سبز بتی نہیں ملنے دیتا۔"
+      }
+    },
+    {
+      "id": "1.2.8",
+      "speaker": "robo",
+      "chapter": 9,
+      "visual": "traffic",
+      "text": {
+        "en": "If we label busy pictures quiet, the model can learn the opposite. An AI guess can be wrong because of the examples it learned from.",
+        "ur": "اگر زیادہ ٹریفک والی تصویروں پر کم ٹریفک لکھ دیں تو ماڈل الٹا سیکھ سکتا ہے۔ غلط مثالوں کی وجہ سے اے آئی کا اندازہ بھی غلط ہو سکتا ہے۔"
+      }
+    },
+    {
+      "id": "1.2.9",
+      "speaker": "sana",
+      "chapter": 10,
+      "visual": "traffic",
+      "text": {
+        "en": "A blocked camera might miss cars. Our small model does not understand a real road. We need people and safety rules to check what happens.",
+        "ur": "اگر کیمرے کے سامنے رکاوٹ ہو تو اسے گاڑیاں نظر نہیں آئیں گی۔ ہمارا چھوٹا ماڈل اصل سڑک کو نہیں سمجھتا۔ ہمیں جانچ اور حفاظت کے اصول چاہیے۔"
+      }
+    },
+    {
+      "id": "1.2.10",
+      "speaker": "robo",
+      "chapter": 11,
+      "visual": "traffic",
+      "text": {
+        "en": "I can count cars still waiting and cars that crossed. That tells me more than just saying the AI light looks better.",
+        "ur": "میں انتظار کرنے والی اور گزر جانے والی گاڑیاں گن سکتا ہوں۔ اس سے صرف یہ کہنے کے مقابلے میں زیادہ معلوم ہوتا ہے کہ اے آئی والی لائٹ بہتر لگتی ہے۔"
+      }
+    },
+    {
+      "id": "1.2.11",
+      "speaker": "sana",
+      "chapter": 12,
+      "visual": "traffic",
+      "text": {
+        "en": "A calculator adds by following rules. A keyboard can suggest a word by using patterns it learned. Ask how each tool reached its answer.",
+        "ur": "کیلکولیٹر جمع کرنے کے اصول استعمال کرتا ہے۔ کی بورڈ سیکھے ہوئے نمونوں سے لفظ تجویز کر سکتا ہے۔ پوچھیں کہ ہر آلے نے جواب کیسے نکالا۔"
+      }
+    },
+    {
+      "id": "1.2.12",
+      "speaker": "robo",
+      "chapter": 13,
+      "visual": "traffic",
+      "text": {
+        "en": "The timer follows a fixed rule. The AI uses examples to make a guess. I can check either one by looking at what actually happens.",
+        "ur": "ٹائمر مقررہ اصول استعمال کرتا ہے۔ اے آئی مثالوں سے اندازہ لگاتی ہے۔ میں اصل نتیجہ دیکھ کر دونوں کو جانچ سکتا ہوں۔"
+      }
+    }
+  ]
+}

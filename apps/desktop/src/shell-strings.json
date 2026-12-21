@@ -5,23 +5,23 @@
   },
   "course": {
     "en": "Your AI learning journey",
-    "ur": "مصنوعی ذہانت سیکھنے کا سفر"
+    "ur": "AI سیکھنے کا سفر"
   },
   "welcome": {
     "en": "Your first step into AI.",
-    "ur": "مصنوعی ذہانت کی دنیا میں پہلا قدم۔"
+    "ur": "AI کی دنیا میں آپ کا پہلا قدم۔"
   },
   "intro": {
-    "en": "Learn through classroom stories, real examples and hands-on challenges. Start with how people learn.",
-    "ur": "کلاس روم کی کہانیوں، حقیقی مثالوں اور عملی سرگرمیوں سے سیکھیں۔ آغاز اس بات سے کریں کہ انسان کیسے سیکھتا ہے۔"
+    "en": "Discover what AI does through live visual lessons, everyday examples and practical challenges.",
+    "ur": "متحرک بصری اسباق، روزمرہ مثالوں اور عملی مشقوں سے جانیں کہ اے آئی کیا کام کرتی ہے۔"
   },
   "open": {
     "en": "Explore Chapter 1",
-    "ur": "باب ۱ دیکھیں"
+    "ur": "باب ۱ کھولیں"
   },
   "chapters": {
     "en": "Explore the course",
-    "ur": "کورس دریافت کریں"
+    "ur": "کورس کے ابواب"
   },
   "available": {
     "en": "Ready to explore",
@@ -40,8 +40,8 @@
     "ur": "ہوم پر واپس جائیں"
   },
   "chapter_intro": {
-    "en": "Start with a familiar classroom story. See how Ali learns about a new object, then explore how Robo learns from examples.",
-    "ur": "کلاس روم کی ایک مانوس کہانی سے آغاز کریں۔ دیکھیں کہ علی نئی چیز کے بارے میں کیسے سیکھتا ہے، پھر جانیں کہ روبو مثالوں سے کیسے سیکھتا ہے۔"
+    "en": "Discover what AI is, where it is used and how it differs from ordinary software.",
+    "ur": "جانیں کہ اے آئی کیا ہے، کہاں استعمال ہوتی ہے اور عام سافٹ ویئر سے کیسے مختلف ہے۔"
   },
   "lesson": {
     "en": "Lesson",
@@ -53,15 +53,15 @@
   },
   "lesson_one": {
     "en": "What is AI?",
-    "ur": "مصنوعی ذہانت کیا ہے؟"
+    "ur": "AI کیا ہے؟"
   },
   "lesson_two": {
-    "en": "AI vs ordinary software",
-    "ur": "مصنوعی ذہانت بمقابلہ عام سافٹ ویئر"
+    "en": "AI vs Ordinary Software",
+    "ur": "AI اور عام سافٹ ویئر"
   },
   "detail": {
-    "en": "6-minute story + hands-on challenges",
-    "ur": "۶ منٹ کی کہانی اور عملی سرگرمیاں"
+    "en": "AI explained step by step · live visual learning",
+    "ur": "اے آئی کی مرحلہ وار وضاحت · متحرک بصری تعلیم"
   },
   "watch": {
     "en": "Watch a story",
@@ -69,7 +69,7 @@
   },
   "try": {
     "en": "Try real examples",
-    "ur": "حقیقی مثالیں آزمائیں"
+    "ur": "مثالیں آزمائیں"
   },
   "learn": {
     "en": "Learn at your pace",
@@ -77,11 +77,11 @@
   },
   "c1": {
     "en": "What is AI?",
-    "ur": "مصنوعی ذہانت کیا ہے؟"
+    "ur": "AI کیا ہے؟"
   },
   "c2": {
     "en": "Data: the fuel of AI",
-    "ur": "ڈیٹا: مصنوعی ذہانت کی بنیاد"
+    "ur": "ڈیٹا — AI کی بنیاد"
   },
   "c3": {
     "en": "How machines learn",
@@ -101,19 +101,19 @@
   },
   "c7": {
     "en": "Build an image classifier",
-    "ur": "تصاویر پہچاننے والا ماڈل بنائیں"
+    "ur": "تصاویر کی درجہ بندی کا ماڈل بنائیں"
   },
   "c8": {
     "en": "Language AI and chatbots",
-    "ur": "زبان کی مصنوعی ذہانت اور چیٹ بوٹس"
+    "ur": "زبان کی AI اور چیٹ بوٹس"
   },
   "c9": {
     "en": "Generative AI and prompt engineering",
-    "ur": "تخلیقی مصنوعی ذہانت اور پرامپٹ انجینئرنگ"
+    "ur": "جنریٹو AI اور پرامپٹ انجینئرنگ"
   },
   "c10": {
     "en": "Responsible AI",
-    "ur": "مصنوعی ذہانت کا ذمہ دارانہ استعمال"
+    "ur": "ذمہ دارانہ AI"
   },
   "brand": {
     "en": "LearnAI",
@@ -128,19 +128,95 @@
     "ur": "English"
   },
   "roman": {
-    "en": "اردو",
+    "en": "Roman Urdu",
     "ur": "اردو"
   },
   "splash_tagline": {
     "en": "Learn. Explore. Discover.",
-    "ur": "سیکھیں۔ آزمائیں۔ دریافت کریں۔"
+    "ur": "سیکھیں۔ آزمائیں۔ سمجھیں۔"
   },
   "welcome_line1": {
     "en": "Your first step",
-    "ur": "مصنوعی ذہانت کی دنیا میں"
+    "ur": "AI کی دنیا میں"
   },
   "welcome_line2": {
     "en": "into AI.",
-    "ur": "پہلا قدم۔"
+    "ur": "آپ کا پہلا قدم۔"
+  },
+  "lesson_two_detail": {
+    "en": "Compare explicit rules and learned patterns",
+    "ur": "لکھے ہوئے قواعد اور سیکھے ہوئے نمونوں کا فرق سمجھیں۔"
+  },
+  "interfaceLanguage": {
+    "en": "Interface language",
+    "ur": "انٹرفیس کی زبان"
+  },
+  "englishLanguage": {
+    "en": "English",
+    "ur": "English"
+  },
+  "urduLanguage": {
+    "en": "اردو",
+    "ur": "اردو"
+  },
+  "hero_visual_title": {
+    "en": "A space for discovery",
+    "ur": "نئی باتیں جاننے کی جگہ"
+  },
+  "hero_visual_badge": {
+    "en": "Learn by trying",
+    "ur": "آزما کر سیکھیں"
+  },
+  "hero_visual_heading": {
+    "en": "Watch. Explore. Create.",
+    "ur": "دیکھیں۔ آزمائیں۔ بنائیں۔"
+  },
+  "hero_visual_detail": {
+    "en": "Visual lessons, live simulations and practical challenges.",
+    "ur": "بصری اسباق، متحرک سیمولیشن اور عملی مشقیں۔"
+  },
+  "home_intro": {
+    "en": "Discover AI through visual lessons, everyday examples, and hands-on challenges.",
+    "ur": "بصری اسباق، روزمرہ مثالوں اور عملی مشقوں سے مصنوعی ذہانت سیکھیں۔"
+  },
+  "home_languages": {
+    "en": "English & Urdu",
+    "ur": "انگریزی اور اردو"
+  },
+  "home_no_code": {
+    "en": "No coding needed",
+    "ur": "کوڈنگ ضروری نہیں"
+  },
+  "home_doing": {
+    "en": "Learn by doing",
+    "ur": "عمل کر کے سیکھیں"
+  },
+  "home_watch": {
+    "en": "Watch it come to life",
+    "ur": "اسے عمل میں دیکھیں"
+  },
+  "home_watch_detail": {
+    "en": "See AI ideas through animated lessons.",
+    "ur": "متحرک اسباق میں مصنوعی ذہانت کے تصورات دیکھیں۔"
+  },
+  "home_try": {
+    "en": "Try it yourself",
+    "ur": "خود آزمائیں"
+  },
+  "home_try_detail": {
+    "en": "Explore examples and interactive activities.",
+    "ur": "مثالیں اور انٹرایکٹو سرگرمیاں آزمائیں۔"
+  },
+  "home_understand": {
+    "en": "Build your understanding",
+    "ur": "اپنی سمجھ بڑھائیں"
+  },
+  "home_understand_detail": {
+    "en": "Check what you learn with a short quiz.",
+    "ur": "مختصر کوئز سے اپنی سمجھ جانچیں۔"
+  },
+  "home_footer": {
+    "en": "Learn. Experiment. Discover.",
+    "ur": "سیکھیں۔ آزمائیں۔ دریافت کریں۔"
   }
 }

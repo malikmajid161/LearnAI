@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "ui": {
+    "title": {
+      "en": "What is AI?",
+      "ur": "اے آئی کیا ہے؟"
+    },
+    "subtitle": {
+      "en": "Explore where AI is used, what it does and why its answers need checking.",
+      "ur": "دیکھیں کہ اے آئی کہاں استعمال ہوتی ہے، کیا کام کرتی ہے اور اس کے جواب جانچنا کیوں ضروری ہے۔"
+    },
+    "home": {
+      "en": "Home",
+      "ur": "مرکزی صفحہ"
+    },
+    "chapter": {
+      "en": "Chapter 1",
+      "ur": "باب ۱"
+    },
+    "sections": {
+      "en": "In this lesson",
+      "ur": "اس سبق میں"
+    },
+    "start": {
+      "en": "Start the lesson",
+      "ur": "سبق شروع کریں"
+    },
+    "teacher": {
+      "en": "Teacher",
+      "ur": "استاد"
+    },
+    "student": {
+      "en": "Student",
+      "ur": "طالب علم"
+    },
+    "voiceGap": {
+      "en": "New narration is not recorded yet. This revision currently uses timed captions.",
+      "ur": "نئی آواز ابھی ریکارڈ نہیں ہوئی۔ اس ترمیم میں فی الحال وقت کے مطابق کیپشن چلتے ہیں۔"
+    },
+    "example": {
+      "en": "Illustrated real-world use",
+      "ur": "حقیقی استعمال کی وضاحتی مثال"
+    },
+    "input": {
+      "en": "Information in",
+      "ur": "دی جانے والی معلومات"
+    },
+    "task": {
+      "en": "AI task",
+      "ur": "اے آئی کا کام"
+    },
+    "check": {
+      "en": "Human check",
+      "ur": "انسان کی جانچ"
+    },
+    "previous": {
+      "en": "Previous section",
+      "ur": "پچھلا حصہ"
+    },
+    "next": {
+      "en": "Next section",
+      "ur": "اگلا حصہ"
+    },
+    "practice": {
+      "en": "Lesson practice",
+      "ur": "سبق کی مشق"
+    },
+    "continue": {
+      "en": "Continue to Lesson 1.2",
+      "ur": "سبق ۱.۲ پر جائیں"
+    },
+    "digitLimit": {
+      "en": "This small digit model reads 8 × 8 picture pixels. It is not a general picture recognizer.",
+      "ur": "یہ چھوٹا ماڈل ۸ × ۸ پکسل والی ہندسوں کی تصویریں پڑھتا ہے۔ یہ ہر قسم کی تصویر پہچاننے والا نظام نہیں۔"
+    },
+    "sample": {
+      "en": "Change the picture",
+      "ur": "تصویر بدلیں"
+    },
+    "answer": {
+      "en": "Model answer",
+      "ur": "ماڈل کا جواب"
+    },
+    "actual": {
+      "en": "Written digit",
+      "ur": "اصل لکھا ہندسہ"
+    },
+    "unknown": {
+      "en": "No answer",
+      "ur": "جواب نہیں"
+    },
+    "pictureLabel": {
+      "en": "Handwritten digit picture",
+      "ur": "ہاتھ سے لکھے ہندسے کی تصویر"
+    },
+    "captionOnly": {
+      "en": "Captions",
+      "ur": "کیپشن"
+    },
+    "note": {
+      "en": "These examples explain uses of AI. The road and field illustrations do not run driving or crop-diagnosis models.",
+      "ur": "یہ مثالیں اے آئی کے استعمال سمجھاتی ہیں۔ سڑک اور کھیت کے مناظر ڈرائیونگ یا فصل کی تشخیص کے ماڈل نہیں چلاتے۔"
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": {
+        "en": "A useful question",
+        "ur": "ایک اہم سوال"
+      },
+      "workflow": [
+        {
+          "en": "Spoken words",
+          "ur": "بولے ہوئے الفاظ"
+        },
+        {
+          "en": "Recognise speech",
+          "ur": "آواز پہچاننا"
+        },
+        {
+          "en": "Read the transcript",
+          "ur": "تحریر پڑھ کر جانچنا"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "student",
+          "text": {
+            "en": "My phone can turn speech into written words. Is that AI?",
+            "ur": "میرا فون بولی ہوئی بات کو لکھے ہوئے الفاظ میں بدل سکتا ہے۔ کیا یہ اے آئی ہے؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "It can be. AI means artificial intelligence. It is used in computer systems that do tasks such as recognising speech, working with pictures and producing language.",
+            "ur": "ہو سکتی ہے۔ اے آئی کا مطلب مصنوعی ذہانت ہے۔ یہ ایسے کمپیوٹر نظاموں میں استعمال ہوتی ہے جو آواز پہچاننے، تصویروں سے معلومات لینے اور زبان میں جواب بنانے جیسے کام کرتے ہیں۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": {
+        "en": "AI is more than a robot",
+        "ur": "اے آئی صرف روبوٹ نہیں"
+      },
+      "workflow": [
+        {
+          "en": "A task and relevant information",
+          "ur": "کام اور متعلقہ معلومات"
+        },
+        {
+          "en": "A system for that task",
+          "ur": "اس کام کے لیے نظام"
+        },
+        {
+          "en": "Check what it can and cannot do",
+          "ur": "اس کی صلاحیت اور حد جانچنا"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "student",
+          "text": {
+            "en": "Does AI have to look like a person or a robot?",
+            "ur": "کیا اے آئی کا انسان یا روبوٹ جیسا دکھنا ضروری ہے؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "No. AI is usually software inside a device or an app. A robot is a physical machine. It may use AI, but not every robot does.",
+            "ur": "نہیں۔ اے آئی عموماً کسی آلے یا ایپ کے اندر سافٹ ویئر کی صورت میں ہوتی ہے۔ روبوٹ ایک جسمانی مشین ہے۔ وہ اے آئی استعمال کر سکتا ہے، لیکن ہر روبوٹ ایسا نہیں کرتا۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pictures",
+      "title": {
+        "en": "Reading a picture",
+        "ur": "تصویر سے معلومات لینا"
+      },
+      "workflow": [
+        {
+          "en": "Picture pixels",
+          "ur": "تصویر کے پکسل"
+        },
+        {
+          "en": "Suggest a digit",
+          "ur": "ہندسہ تجویز کرنا"
+        },
+        {
+          "en": "Compare with the written digit",
+          "ur": "اصل ہندسے سے موازنہ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "Consider a phone reading a handwritten number. The picture is the input. A recognition model uses the picture to suggest a digit. That suggestion is its output.",
+            "ur": "فون کے ہاتھ سے لکھا ہوا ہندسہ پڑھنے کی مثال لیں۔ تصویر نظام کو دی جانے والی معلومات ہے۔ پہچاننے والا ماڈل اس تصویر سے ایک ہندسہ تجویز کرتا ہے۔ یہ تجویز اس کا نتیجہ ہے۔"
+          }
+        },
+        {
+          "speaker": "student",
+          "text": {
+            "en": "What happens if I show it a different number?",
+            "ur": "اگر میں اسے دوسرا ہندسہ دکھاؤں تو کیا ہوگا؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "Try another picture below. The small model calculates a new answer. Check the answer against the actual written digit. It can make a mistake.",
+            "ur": "نیچے دوسری تصویر آزمائیں۔ چھوٹا ماڈل نیا جواب حساب سے نکالتا ہے۔ اصل لکھے ہوئے ہندسے سے اس جواب کو جانچیں۔ یہ غلطی بھی کر سکتا ہے۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "title": {
+        "en": "AI on a phone",
+        "ur": "فون میں اے آئی"
+      },
+      "workflow": [
+        {
+          "en": "Sound and language",
+          "ur": "آواز اور زبان"
+        },
+        {
+          "en": "Speech recognition or translation",
+          "ur": "آواز کی پہچان یا ترجمہ"
+        },
+        {
+          "en": "Check words and meaning",
+          "ur": "الفاظ اور مطلب جانچنا"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "Speech recognition helps turn spoken words into text. Translation systems can help turn one language into another. These are different tasks, even when one app offers both.",
+            "ur": "آواز کی پہچان بولے ہوئے الفاظ کو تحریر میں بدلنے میں مدد دیتی ہے۔ ترجمے کے نظام ایک زبان کو دوسری زبان میں بدلنے میں مدد کر سکتے ہیں۔ ایک ہی ایپ میں ہونے کے باوجود یہ الگ کام ہیں۔"
+          }
+        },
+        {
+          "speaker": "student",
+          "text": {
+            "en": "Can it understand every word correctly?",
+            "ur": "کیا یہ ہر لفظ درست سمجھ سکتی ہے؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "Not always. Noise, pronunciation and the language being used can affect the result. Read the text before sending it.",
+            "ur": "ہمیشہ نہیں۔ شور، تلفظ اور استعمال ہونے والی زبان نتیجے پر اثر ڈال سکتے ہیں۔ تحریر بھیجنے سے پہلے اسے پڑھیں۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": {
+        "en": "On the road",
+        "ur": "سڑک پر"
+      },
+      "workflow": [
+        {
+          "en": "Camera and sensor information",
+          "ur": "کیمرے اور سینسر کی معلومات"
+        },
+        {
+          "en": "Recognise lanes or obstacles",
+          "ur": "لین یا رکاوٹ پہچاننا"
+        },
+        {
+          "en": "Driver observes the road",
+          "ur": "ڈرائیور سڑک پر توجہ رکھتا ہے"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "In some vehicles, cameras and other sensors collect information about the road. AI can help recognise a lane or an obstacle. Driver assistance may warn the driver or help with a particular driving task.",
+            "ur": "کچھ گاڑیوں میں کیمرے اور دوسرے سینسر سڑک کی معلومات جمع کرتے ہیں۔ اے آئی لین یا رکاوٹ پہچاننے میں مدد دے سکتی ہے۔ ڈرائیور کی مدد کا نظام خبردار کر سکتا ہے یا ڈرائیونگ کے کسی خاص کام میں مدد دے سکتا ہے۔"
+          }
+        },
+        {
+          "speaker": "student",
+          "text": {
+            "en": "Does that mean every car can drive itself?",
+            "ur": "کیا اس کا مطلب ہے کہ ہر گاڑی خود چل سکتی ہے؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "No. Driver assistance and fully automated driving are different. A driver must understand the system and remain responsible when using driver assistance.",
+            "ur": "نہیں۔ ڈرائیور کی مدد اور مکمل خودکار ڈرائیونگ الگ چیزیں ہیں۔ مدد کا نظام استعمال کرتے وقت ڈرائیور کو اس کی حد سمجھنی اور اپنی ذمہ داری ادا کرنی ہوتی ہے۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "farming",
+      "title": {
+        "en": "In a field",
+        "ur": "کھیت میں"
+      },
+      "workflow": [
+        {
+          "en": "Field pictures, weather and soil",
+          "ur": "کھیت کی تصویریں، موسم اور مٹی"
+        },
+        {
+          "en": "Flag an area for inspection",
+          "ur": "جانچ کے لیے حصہ نشان زد کرنا"
+        },
+        {
+          "en": "Farmer checks the plants",
+          "ur": "کسان پودے جانچتا ہے"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "On a farm, pictures and information about weather and soil can help an AI system flag a crop area that needs checking. The farmer examines the evidence before deciding what to do.",
+            "ur": "کھیت میں تصویریں، موسم اور مٹی کی معلومات اے آئی کو ایسا حصہ نشان زد کرنے میں مدد دے سکتی ہیں جسے جانچنے کی ضرورت ہو۔ کسان فیصلہ کرنے سے پہلے شواہد دیکھتا ہے۔"
+          }
+        },
+        {
+          "speaker": "student",
+          "text": {
+            "en": "So it helps the farmer look in the right place?",
+            "ur": "یعنی یہ کسان کو متعلقہ جگہ دیکھنے میں مدد دیتی ہے؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "Yes. A flag is a reason to inspect, not proof of a disease. Local conditions and human judgement still matter.",
+            "ur": "جی ہاں۔ نشان لگنا جانچ کرنے کی وجہ ہے، بیماری کا ثبوت نہیں۔ مقامی حالات اور انسان کی سمجھ بھی اہم ہیں۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "title": {
+        "en": "Suggestions and new content",
+        "ur": "تجاویز اور نیا مواد"
+      },
+      "workflow": [
+        {
+          "en": "Request or preferences",
+          "ur": "درخواست یا پسند"
+        },
+        {
+          "en": "Suggest an item or generate content",
+          "ur": "چیز تجویز کرنا یا مواد بنانا"
+        },
+        {
+          "en": "Verify facts and suitability",
+          "ur": "حقائق اور موزونیت جانچنا"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "AI can suggest an existing book or video. Some AI systems can also create new text or pictures from a request. Choosing an existing item and creating new content are different tasks.",
+            "ur": "اے آئی کوئی موجود کتاب یا ویڈیو تجویز کر سکتی ہے۔ کچھ نظام درخواست کے مطابق نئی تحریر یا تصویر بھی بنا سکتے ہیں۔ موجود چیز چننا اور نیا مواد بنانا دو مختلف کام ہیں۔"
+          }
+        },
+        {
+          "speaker": "student",
+          "text": {
+            "en": "Does a convincing answer mean the answer is true?",
+            "ur": "کیا پُراعتماد جواب لازماً درست ہوتا ہے؟"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "No. AI can produce incorrect information. Check important claims with a reliable source or your teacher. Do not share private information in a request.",
+            "ur": "نہیں۔ اے آئی غلط معلومات دے سکتی ہے۔ اہم بات کسی معتبر ذریعے یا اپنے استاد سے جانچیں۔ درخواست میں اپنی ذاتی معلومات شامل نہ کریں۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "title": {
+        "en": "The idea to remember",
+        "ur": "یاد رکھنے کی بات"
+      },
+      "workflow": [
+        {
+          "en": "Relevant information",
+          "ur": "متعلقہ معلومات"
+        },
+        {
+          "en": "A specific useful task",
+          "ur": "ایک خاص مفید کام"
+        },
+        {
+          "en": "Evidence and human judgement",
+          "ur": "شواہد اور انسانی سمجھ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "AI helps computer systems perform tasks involving pictures, speech, language and decisions. Different systems do different tasks. They do not understand everything as a person does.",
+            "ur": "اے آئی کمپیوٹر نظاموں کو تصویر، آواز، زبان اور فیصلوں سے متعلق کاموں میں مدد دیتی ہے۔ مختلف نظام مختلف کام کرتے ہیں۔ وہ انسان کی طرح ہر بات نہیں سمجھتے۔"
+          }
+        },
+        {
+          "speaker": "student",
+          "text": {
+            "en": "I should ask what task it does, what information it uses, and how I can check its answer.",
+            "ur": "مجھے دیکھنا چاہیے کہ یہ کون سا کام کرتی ہے، کون سی معلومات استعمال کرتی ہے اور میں اس کا جواب کیسے جانچ سکتا ہوں۔"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "text": {
+            "en": "In Lesson 1.2, we will compare AI with ordinary software.",
+            "ur": "سبق ۱.۲ میں ہم اے آئی اور عام سافٹ ویئر کا موازنہ کریں گے۔"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies",
+    "https://www.worldbank.org/ext/en/agriconnect/faq",
+    "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+  ]
+}

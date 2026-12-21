@@ -1,4 +1,6 @@
-"""Optional authoring job: encode paired WAV/viseme output into local lesson assets."""
+"""Optional authoring job: encode paired WAV/viseme output into local lesson assets.
+
+Owner: Majid."""
 import argparse
 import hashlib
 import json

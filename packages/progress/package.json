@@ -4,10 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "exports": {
-    "./guidance": "./src/guidance.ts"
+    "./guidance": "./src/guidance.ts",
+    "./unlocks": "./src/unlocks.ts",
+    "./merge": "./src/merge.ts",
+    "./validate": "./src/validate.ts",
+    "./marks": "./src/marks.ts"
   }
 }

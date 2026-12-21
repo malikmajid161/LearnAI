@@ -12,17 +12,18 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | built | builder:majid | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
-| 1.2 | AI versus ordinary software | planned | none | |
-| 2.1 | Types of data | planned | none | |
-| 2.2 | Labels and datasets | planned | none | |
-| 2.3 | Data quality and bias | planned | none | |
-| 3.1 | Learning from examples | planned | none | |
-| 3.2 | Training versus testing data | planned | none | |
-| 3.3 | Learning without labels | planned | none | |
-| 4.1 | Measuring accuracy | planned | none | |
-| 4.2 | Reading errors | planned | none | |
-| 4.3 | Overfitting and underfitting | planned | none | |
+| 1.1 | What is AI? | building | builder:khuzaima | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
+| 1.2 | AI vs Ordinary Software | building | builder:majid | Owner-requested simple explanation and step-by-step traffic revision, 16 December 2026; review pending |
+| 1.3 | AI in everyday life | building | builder:majid | Owner-authorized topic, original character artwork, computed recommendations and lesson quiz; 16 December 2026 |
+| 2.1 | Types of data | building | builder:majid | Owner-requested new Sana/Robo story and data visuals, 16 December 2026; complete bilingual narration and 3D male guide/cute Robo; human review pending |
+| 2.2 | Labels and datasets | building | builder:majid | Owner-requested new recycling story with actual nearest-example calculations, 16 December 2026; complete bilingual narration and live 3D characters; human review pending |
+| 2.3 | Data quality and bias | building | builder:majid | Owner-requested new garden story with computed quality/group results, 16 December 2026; complete bilingual narration and live 3D characters; human review pending |
+| 3.1 | Learning from examples | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
+| 3.2 | Training versus testing data | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
+| 3.3 | Learning without labels | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
+| 4.1 | Measuring accuracy | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
+| 4.2 | Reading errors | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
+| 4.3 | Overfitting and underfitting | building | builder:majid | PR #18; eight bilingual sections, English audio and live scene; full verification and approved Urdu recordings pending |
 | 5.1 | Neurons, layers and weights | planned | none | |
 | 5.2 | How a network learns | planned | none | |
 | 6.1 | Images as numbers | planned | none | |
@@ -44,11 +45,12 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 
 | Lesson | Title | Status | Lock | Notes |
 |---|---|---|---|---|
-| 1.1 | What is AI? | built | builder:majid | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
+| 1.1 | What is AI? | building | builder:khuzaima | Six-minute AI guide, speech animation and four challenges; PR #13; review pending |
 | 1.2 | AI versus ordinary software | planned | none | |
-| 2.1 | Types of data | planned | none | |
-| 2.2 | Labels and datasets | planned | none | |
-| 2.3 | Data quality and bias | planned | none | |
+| 1.3 | AI in everyday life | building | builder:khuzaima | Separate recommendation challenges and four-question practice implemented, 16 December 2026; verification in progress |
+| 2.1 | Types of data | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 2.2 | Labels and datasets | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
+| 2.3 | Data quality and bias | built | builder:majid | PR #17; narrated learning, live evidence, activity and mixed assessment; manual/independent review pending |
 | 3.1 | Learning from examples | planned | none | |
 | 3.2 | Training versus testing data | planned | none | |
 | 3.3 | Learning without labels | planned | none | |
@@ -107,3 +109,7 @@ Lock values: `none`, `planner`, `builder:<member>`, `finalized`. Only the holder
 ## Log
 
 - 2026-11-21: one status file replaces 27 `STATUS.md` files. All lessons are `planned`; no spec is written. Lesson 1.1 was retitled "What is AI?" (opens with AI around us); nothing was locked.
+
+## Activity ownership across all chapters
+
+Every activity part is assigned to Khuzaima with Activity lock: builder:khuzaima. Lesson and quiz locks in earlier rows apply to those parts only. Activity deletion and rebuilding is authorized by plans/all-chapters-activity-handoff.md.

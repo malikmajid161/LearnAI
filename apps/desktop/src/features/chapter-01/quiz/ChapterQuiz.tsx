@@ -1,3 +1,5 @@
+import { HeaderAccount } from "../../access/HeaderAccount";
+// Chapter quiz implementation. Owner: Majid.
 import { useEffect, useRef, useState } from "react";
 import {
   answerQuestion,
@@ -22,12 +24,17 @@ export interface QuizSession {
   index: number;
   history: ReturnType<typeof gradeAttempt>[];
 }
-export const quizText = (id: string, lang: Lang) =>
-  (dictionary.strings as Record<string, Record<Lang, string>>)[id]?.[lang] ??
-  id;
+export const quizText = (id: string, lang: Lang) => {
+  const entry = (dictionary.strings as Record<string, Record<Lang, string>>)[
+    id
+  ];
+  return entry?.[lang === "ur" && !id.startsWith("quiz.") ? "en" : lang] ?? id;
+};
+/** Chapter Quiz at this module boundary. */
 export function ChapterQuiz({
   onBack,
   onLesson,
+  initialLang = "en",
   onOutcomes,
   onResult,
   initialAttempt = 1,
@@ -45,7 +52,7 @@ export function ChapterQuiz({
   onSessionChange?: (session: QuizSession) => void;
   onNavigate?: (page: Page) => void;
 }) {
-  const lang: Lang = "en";
+  const [lang, setLang] = useState<Lang>(initialSession?.lang ?? initialLang);
   const [mode, setMode] = useState<
     "welcome" | "question" | "review" | "result"
   >(initialSession?.mode ?? "welcome");
@@ -115,6 +122,23 @@ export function ChapterQuiz({
         <button className="quiz-back" onClick={() => leave(onBack)}>
           ← {t("back")}
         </button>
+        <div
+          className="language-switch"
+          role="group"
+          aria-label={t("english") + " / " + t("roman")}
+        >
+          {(["en", "ur"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={lang === value}
+              onClick={() => setLang(value)}
+            >
+              {t(value === "en" ? "english" : "roman")}
+            </button>
+          ))}
+        </div>
+        <HeaderAccount />
       </header>
       <ChapterNavigation
         active="quiz"
@@ -127,7 +151,7 @@ export function ChapterQuiz({
               : onBack()
         }
       />
-      <main className="quiz-main" lang="en">
+      <main className="quiz-main" lang={lang === "ur" ? "ur-Latn" : "en"}>
         <div className="quiz-heading">
           <div>
             <span className="eyebrow">

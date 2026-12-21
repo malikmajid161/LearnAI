@@ -9,8 +9,18 @@ vi.mock("../src/App", () => ({
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  sessionStorage.clear();
 });
 async function launch(reduced = false) {
+  sessionStorage.setItem(
+    "learnai.preview.access.v1",
+    JSON.stringify({
+      role: "student",
+      id: "student01",
+      name: "Student",
+      classId: "local-class-1",
+    }),
+  );
   vi.useFakeTimers();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("matchMedia", () => ({ matches: reduced }));

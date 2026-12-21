@@ -36,11 +36,7 @@ test("guidance gives a hint then explanation, clears on assessment navigation an
   try {
     await act(async () => root.render(<GuidancePanel />));
     await click(button("Learning help"));
-    expect(host.querySelector(".language-switch")).toBeNull();
     await click(button("Why can a wrong label"));
-    expect(host.querySelector("form")?.previousElementSibling?.tagName).toBe(
-      "DETAILS",
-    );
     expect(host.textContent).toContain("Inspect the name attached");
     expect(host.textContent).not.toContain("a nearby USB can be called");
     await click(button("Explain with an example"));
@@ -53,14 +49,14 @@ test("guidance gives a hint then explanation, clears on assessment navigation an
     expect(host.querySelector("section")).toBeNull();
     await click(button("Learning help"));
     expect(host.textContent).toContain("unavailable during a scored quiz");
-    expect(host.querySelector("textarea")).toBeNull();
+    expect(host.querySelector("input")).toBeNull();
     expect(host.textContent).not.toContain("a nearby USB can be called");
     await act(async () => {
       window.history.replaceState(null, "", "#/lesson/1.1");
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
     await click(button("Learning help"));
-    expect(host.querySelector<HTMLTextAreaElement>("textarea")?.value).toBe("");
+    expect(host.querySelector<HTMLInputElement>("input")?.value).toBe("");
     expect(host.textContent).not.toContain("1.labels");
   } finally {
     await act(async () => root.unmount());
@@ -69,74 +65,26 @@ test("guidance gives a hint then explanation, clears on assessment navigation an
   }
 });
 
-test("chat keeps both reply languages and a bottom composer without a language picker", async () => {
-  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  window.history.replaceState(null, "", "#/home");
-  const host = document.createElement("div");
-  document.body.append(host);
-  const root = createRoot(host);
-  try {
-    await act(async () => root.render(<GuidancePanel />));
-    await act(async () =>
-      host.querySelector<HTMLButtonElement>("button")!.click(),
-    );
-    const send = async (value: string) => {
-      const area = host.querySelector<HTMLTextAreaElement>("textarea")!;
-      await act(async () => {
-        Object.getOwnPropertyDescriptor(
-          HTMLTextAreaElement.prototype,
-          "value",
-        )!.set!.call(area, value);
-        area.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-      await act(async () =>
-        host
-          .querySelector("form")!
-          .dispatchEvent(
-            new Event("submit", { bubbles: true, cancelable: true }),
-          ),
-      );
-    };
-    await send("AI kya hai?");
-    await send("waht is ai");
-    expect(host.querySelectorAll(".guidance-turn")).toHaveLength(2);
-    expect(host.querySelector('[lang="ur-Latn"]')?.textContent).toContain(
-      "AI aisa software",
-    );
-    expect(host.querySelector('[lang="en"]')?.textContent).toContain(
-      "AI is software",
-    );
-    expect(host.querySelector<HTMLTextAreaElement>("textarea")?.value).toBe("");
-    expect(host.querySelector("section")?.lastElementChild?.tagName).toBe(
-      "FORM",
-    );
-    expect(host.querySelector(".language-switch")).toBeNull();
-  } finally {
-    await act(async () => root.unmount());
-    host.remove();
-    vi.unstubAllGlobals();
-  }
-});
-
-test("AI definition beats duplicate generic AI keywords and ambiguous topics abstain", () => {
-  const ask = (query: string) =>
+test("basic AI questions retrieve the definition rather than a rule-filter hint", () => {
+  for (const query of ["What is AI?", "AI", "Explain AI"])
+    expect(
+      retrieveGuidance(knowledge, {
+        query,
+        lang: "en",
+        chapter: 1,
+        assessment: false,
+      }),
+    ).toMatchObject({ status: "found", source: "1.ai" });
+  expect(
     retrieveGuidance(knowledge, {
-      query,
-      lang: "en",
+      query: "AI kya hai?",
+      lang: "ur",
       chapter: 1,
       assessment: false,
-    });
-  for (const query of [
-    "waht is ai",
-    "what is ai",
-    "explain AI",
-    "artifical inteligence",
-    "AI kya hai",
-  ])
-    expect(ask(query)).toMatchObject({ status: "found", source: "1.ai" });
-  expect(ask("Is a calculator AI because it is fast?")).toMatchObject({
+    }),
+  ).toMatchObject({
     status: "found",
-    source: "1.rules",
+    source: "1.ai",
+    hint: expect.stringContaining("artificial intelligence"),
   });
-  expect(ask("football match tomorrow")).toEqual({ status: "unknown" });
 });

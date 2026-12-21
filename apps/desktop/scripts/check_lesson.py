@@ -1,4 +1,6 @@
-"""Check the authored lesson and its local assets without remote retrieval."""
+"""Check the authored lesson and its local assets without remote retrieval.
+
+Owner: Majid."""
 import hashlib
 import json
 from pathlib import Path

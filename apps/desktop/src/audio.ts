@@ -1,3 +1,4 @@
+// Plays bundled narration with pause, seek and timing coordination. Owner: Majid.
 import type { AudioPort, Language } from "@learnai/player";
 import { mouthAt, type MouthCue } from "./lip-sync";
 export interface Clip {

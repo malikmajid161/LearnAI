@@ -1,3 +1,4 @@
+// Board implementation. Owner: Majid.
 import { ObjectArt } from "@learnai/stage/classroom";
 import type { WorldState } from "@learnai/stage/world";
 import type { LabState } from "./lab";
@@ -19,6 +20,7 @@ const label = (value: string) =>
         : "stage.usb",
   );
 export { label };
+/** Board at this module boundary. */
 export function Board({ lab, world }: { lab: LabState; world: WorldState }) {
   const scene = lab.scene,
     calc = lab.calculation;

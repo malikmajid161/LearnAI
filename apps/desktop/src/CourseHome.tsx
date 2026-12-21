@@ -1,14 +1,23 @@
-import chapterOneIcon from "./assets/chapter-icons/chapter-01-robot.png";
-import classroomBackground from "../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/assets/classroom-natural.png";
+import { CourseBack } from "./CourseBack";
+import { HeaderAccount } from "./features/access/HeaderAccount";
+// Course home implementation. Owner: Majid.
+const chapterCovers = import.meta.glob("./assets/chapter-covers/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
 import { BrandLogo } from "./BrandLogo";
 import { quizText } from "./features/chapter-01/quiz/ChapterQuiz";
 import type { PreviewSummary } from "./features/chapter-01/quiz/preview-results";
 import { ChapterNavigation } from "./features/chapter-01/ChapterNavigation";
-import { useState } from "react";
-import { Classroom } from "@learnai/stage/classroom";
+import {
+  InterfaceLanguageSwitch,
+  useInterfaceLanguage,
+} from "./InterfaceLanguage";
 import strings from "./shell-strings.json";
 import type { Page } from "./navigation";
 
+/** Course Home at this module boundary. */
 export function CourseHome({
   page,
   navigate,
@@ -18,13 +27,11 @@ export function CourseHome({
   navigate: (page: Page) => void;
   quizSummary?: PreviewSummary | null;
 }) {
-  const [lang, setLang] = useState<"en" | "ur">("en");
+  const { language: lang } = useInterfaceLanguage();
   const text = (id: keyof typeof strings) => strings[id][lang];
   return (
     <div
-      className="app-shell course-shell"
-      lang={lang}
-      dir={lang === "ur" ? "rtl" : "ltr"}
+      className={`app-shell course-shell learning-home${page === "home" ? " course-landing" : " chapter-overview"}`}
     >
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
@@ -37,22 +44,8 @@ export function CourseHome({
         >
           {text("home")}
         </a>
-        <div
-          className="language-switch"
-          role="group"
-          aria-label={text("language")}
-        >
-          {(["en", "ur"] as const).map((value) => (
-            <button
-              type="button"
-              key={value}
-              aria-pressed={lang === value}
-              onClick={() => setLang(value)}
-            >
-              {text(value === "en" ? "english" : "roman")}
-            </button>
-          ))}
-        </div>
+        <InterfaceLanguageSwitch />
+        <HeaderAccount />
       </header>
       <main className="course-main">
         {page === "home" ? (
@@ -64,118 +57,104 @@ export function CourseHome({
                   <span>{text("welcome_line1")}</span>{" "}
                   <span>{text("welcome_line2")}</span>
                 </h1>
-                <p>{text("intro")}</p>
-                <button className="primary" onClick={() => navigate("chapter")}>
-                  {text("open")}
+                <p>{text("home_intro")}</p>
+                <button
+                  className="primary"
+                  onClick={() =>
+                    document.getElementById("chapters-title")?.scrollIntoView({
+                      behavior: window.matchMedia(
+                        "(prefers-reduced-motion: reduce)",
+                      ).matches
+                        ? "auto"
+                        : "smooth",
+                      block: "start",
+                    })
+                  }
+                >
+                  {text("chapters")}
                   <span aria-hidden="true">→</span>
                 </button>
+                <ul className="home-hero-facts">
+                  <li>
+                    <span aria-hidden="true">◎</span>
+                    {text("home_languages")}
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✧</span>
+                    {text("home_no_code")}
+                  </li>
+                </ul>
               </div>
-              <div className="course-preview">
-                <div className="preview-label">
-                  <span>{text("chapter")} 01</span>
-                  <span className="preview-live">{text("available")}</span>
-                </div>
-                <Classroom
-                  backgroundUrl={classroomBackground}
-                  state={{
-                    clock: 0,
-                    actors: [
-                      {
-                        id: "teacher",
-                        rig: "teacher",
-                        at: { x: 26, y: 82 },
-                        move: "idle",
-                        since: 0,
-                      },
-                      {
-                        id: "student",
-                        rig: "student",
-                        at: { x: 45, y: 82 },
-                        move: "listen",
-                        since: 0,
-                      },
-                      {
-                        id: "robot",
-                        rig: "robot",
-                        at: { x: 73, y: 82 },
-                        move: "idle",
-                        since: 0,
-                      },
-                    ],
-                    props: [
-                      { id: "usb", asset: "usb-metal", at: { x: 40, y: 66.5 } },
-                    ],
-                  }}
-                  title={text("c1")}
-                  covers={2}
-                  labels={{}}
+              <figure className="home-hero-photo">
+                <img
+                  src={chapterCovers["./assets/chapter-covers/chapter-03.png"]}
+                  alt=""
+                  width="1536"
+                  height="1024"
                 />
-                <div className="preview-copy">
-                  <strong>{text("c1")}</strong>
-                  <small>{text("detail")}</small>
-                </div>
-              </div>
+                <figcaption>
+                  <span aria-hidden="true">📖</span>
+                  {text("home_doing")}
+                </figcaption>
+              </figure>
             </section>
-            <div className="course-benefits">
-              {["watch", "try", "learn"].map((id, i) => (
-                <span key={id}>
-                  <b aria-hidden="true">{["1", "2", "3"][i]}</b>
-                  {text(id as "watch")}
-                </span>
+            <ul className="home-learning-features">
+              {(
+                [
+                  ["▷", "home_watch", "home_watch_detail"],
+                  ["◇", "home_try", "home_try_detail"],
+                  ["✧", "home_understand", "home_understand_detail"],
+                ] as const
+              ).map(([icon, title, detail]) => (
+                <li key={title}>
+                  <span aria-hidden="true">{icon}</span>
+                  <div>
+                    <h2>{text(title)}</h2>
+                    <p>{text(detail)}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
+            <p className="home-landing-footer">{text("home_footer")}</p>
             <section aria-labelledby="chapters-title">
               <h2 id="chapters-title">{text("chapters")}</h2>
               <div className="chapter-grid">
                 {Array.from({ length: 10 }, (_, i) => (
                   <article
                     className={
-                      i === 0
-                        ? "chapter-card available-chapter"
-                        : "chapter-card"
+                      i <= 3 ? "chapter-card available-chapter" : "chapter-card"
                     }
                     key={i}
                   >
                     <span className="chapter-number">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <div className="chapter-symbol" aria-hidden="true">
-                      {i === 0 ? (
-                        <img src={chapterOneIcon} alt="" />
-                      ) : (
-                        <svg
-                          viewBox="0 0 32 32"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path
-                            d={
-                              [
-                                "M9 10h14a4 4 0 014 4v8a4 4 0 01-4 4H9a4 4 0 01-4-4v-8a4 4 0 014-4ZM16 5v5M12 17h.1M20 17h.1M12 22h8",
-                                "M6 8c0-5 20-5 20 0s-20 5-20 0Zm0 0v16c0 5 20 5 20 0V8M6 16c0 5 20 5 20 0",
-                                "M6 24l6-8 7 3 7-12M20 7h6v6",
-                                "M7 6h18v21H7ZM11 12l2 2 4-4M11 20h10",
-                                "M7 8l9 8 9-8M7 24l9-8 9 8M7 5v6M16 13v6M25 5v6M7 21v6M25 21v6",
-                                "M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16Zm17 0a4 4 0 11-8 0 4 4 0 018 0Z",
-                                "M5 6h22v21H5ZM9 21l5-6 4 4 3-3 6 7M20 11h.1",
-                                "M5 6h22v17H15l-7 5v-5H5ZM10 12h12M10 17h8",
-                                "M7 5h13l5 5v17H7ZM19 5v7h6M11 22l3-6 3 6M12 20h4M20 17v5",
-                                "M16 3l11 5v8c0 7-11 13-11 13S5 23 5 16V8ZM11 16l4 4 7-8",
-                              ][i]
-                            }
-                          />
-                        </svg>
-                      )}
+                    <div className="chapter-cover" aria-hidden="true">
+                      <img
+                        src={
+                          chapterCovers[
+                            `./assets/chapter-covers/chapter-${String(i + 1).padStart(2, "0")}.png`
+                          ]
+                        }
+                        alt=""
+                        loading={i === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                        width="1536"
+                        height="1024"
+                      />
                     </div>
                     <small>
                       {text("chapter")} {i + 1}
                     </small>
                     <h3>{text(`c${i + 1}` as "c1")}</h3>
-                    {i === 0 ? (
-                      <button onClick={() => navigate("chapter")}>
+                    {i <= 3 ? (
+                      <button
+                        onClick={() =>
+                          i < 2
+                            ? navigate(i === 0 ? "chapter" : "chapter-two")
+                            : (window.location.hash = `#/chapter/${i + 1}`)
+                        }
+                      >
                         {text("available")} →
                       </button>
                     ) : (
@@ -188,9 +167,7 @@ export function CourseHome({
           </>
         ) : (
           <>
-            <button className="course-back" onClick={() => navigate("home")}>
-              ← {text("back")}
-            </button>
+            <CourseBack href="#/home" />
             <section className="chapter-intro">
               <span className="eyebrow">{text("chapter")} 1</span>
               <h1>{text("c1")}</h1>
@@ -210,18 +187,16 @@ export function CourseHome({
                       {text("lesson")} 1.{n}
                     </small>
                     <h2>{text(n === 1 ? "lesson_one" : "lesson_two")}</h2>
-                    <p>{text(n === 1 ? "detail" : "soon")}</p>
+                    <p>
+                      {n === 1 ? text("detail") : text("lesson_two_detail")}
+                    </p>
                   </div>
-                  {n === 1 ? (
-                    <button
-                      className="primary"
-                      onClick={() => navigate("lesson")}
-                    >
-                      {text("enter")} →
-                    </button>
-                  ) : (
-                    <span className="coming-soon">{text("soon")}</span>
-                  )}
+                  <button
+                    className="primary"
+                    onClick={() => navigate(n === 1 ? "lesson" : "lesson-two")}
+                  >
+                    {text("enter")} →
+                  </button>
                 </article>
               ))}
             </div>

@@ -1,0 +1,254 @@
+[
+ {
+  "id": "l11.c1.1",
+  "who": "rabia",
+  "en": "Computers do two kinds of jobs. Some follow a rule. Some make a guess.",
+  "ur": "کمپیوٹر دو طرح کے کام کرتے ہیں۔ کچھ اصول پر چلتے ہیں۔ کچھ اندازہ لگاتے ہیں۔"
+ },
+ {
+  "id": "l11.c1.2",
+  "who": "sana",
+  "en": "Watch. On a calculator, two plus three is always five. That is a rule.",
+  "ur": "دیکھو۔ کیلکولیٹر پر دو جمع تین ہر بار پانچ ہوتے ہیں۔ یہ اصول ہے۔"
+ },
+ {
+  "id": "l11.c1.3",
+  "who": "robo",
+  "en": "A school card is a rule too. The number is on the list, or it is not.",
+  "ur": "اسکول کارڈ بھی اصول ہے۔ نمبر فہرست میں ہوتا ہے، یا نہیں ہوتا۔"
+ },
+ {
+  "id": "l11.c1.4",
+  "who": "robo",
+  "en": "My face looks a little different every day. No simple rule can list every look.",
+  "ur": "میرا چہرہ روز تھوڑا مختلف لگتا ہے۔ کوئی سادہ اصول ہر روپ نہیں لکھ سکتا۔"
+ },
+ {
+  "id": "l11.c1.5",
+  "who": "sana",
+  "en": "So face unlock looks at examples and makes a guess. A guess is not always right.",
+  "ur": "اس لیے چہرے سے فون کھولنے والا نظام مثالیں دیکھ کر اندازہ لگاتا ہے۔ اندازہ ہمیشہ ٹھیک نہیں ہوتا۔"
+ },
+ {
+  "id": "l11.c1.6",
+  "who": "sana",
+  "en": "Is this a cat? Hmm. Cats look different in every photo. A rule cannot list them all.",
+  "ur": "کیا یہ بلی ہے؟ ہمم۔ ہر تصویر میں بلی مختلف لگتی ہے۔ اصول سب کی فہرست نہیں بنا سکتا۔"
+ },
+ {
+  "id": "l11.c1.7",
+  "who": "sana",
+  "en": "So this one is a guess job too.",
+  "ur": "تو یہ بھی اندازے کا کام ہے۔"
+ },
+ {
+  "id": "l11.c1.8",
+  "who": "rabia",
+  "en": "Remember: a rule is always the same. A guess comes from examples.",
+  "ur": "یاد رکھیں: اصول ہمیشہ ایک جیسا ہوتا ہے۔ اندازہ مثالوں سے بنتا ہے۔"
+ },
+ {
+  "id": "l11.c2.1",
+  "who": "robo",
+  "en": "My phone will not open for me!",
+  "ur": "میرا فون میرے لیے نہیں کھل رہا!"
+ },
+ {
+  "id": "l11.c2.2",
+  "who": "sana",
+  "en": "It has not seen your face yet. We must teach it with photos.",
+  "ur": "اس نے ابھی تمہارا چہرہ نہیں دیکھا۔ ہمیں اسے تصویروں سے سکھانا ہے۔"
+ },
+ {
+  "id": "l11.c2.3",
+  "who": "rabia",
+  "en": "Photos like these are called examples. A phone learns from examples.",
+  "ur": "ایسی تصویروں کو مثالیں کہتے ہیں۔ فون مثالوں سے سیکھتا ہے۔"
+ },
+ {
+  "id": "l11.c2.4",
+  "who": "sana",
+  "en": "I pick a photo of Robo. The phone learns: this is Robo.",
+  "ur": "میں روبو کی تصویر اٹھاتی ہوں۔ فون سیکھتا ہے: یہ روبو ہے۔"
+ },
+ {
+  "id": "l11.c2.5",
+  "who": "sana",
+  "en": "Next photo. Wait, this is a cat. It is not Robo, so I throw it away.",
+  "ur": "اگلی تصویر۔ رکو، یہ تو بلی ہے۔ یہ روبو نہیں ہے، اس لیے میں اسے پھینک دیتی ہوں۔"
+ },
+ {
+  "id": "l11.c2.6",
+  "who": "robo",
+  "en": "Good. Only correct examples help the phone learn.",
+  "ur": "بہت اچھا۔ صرف درست مثالیں فون کو سیکھنے میں مدد دیتی ہیں۔"
+ },
+ {
+  "id": "l11.c2.7",
+  "who": "sana",
+  "en": "Two more photos of Robo, from different sides.",
+  "ur": "روبو کی دو اور تصویریں، مختلف طرف سے۔"
+ },
+ {
+  "id": "l11.c2.8",
+  "who": "sana",
+  "en": "Three examples. Now the phone can find a pattern in Robo's face.",
+  "ur": "تین مثالیں۔ اب فون کو روبو کے چہرے میں ایک نمونہ مل سکتا ہے۔"
+ },
+ {
+  "id": "l11.c2.9",
+  "who": "sana",
+  "en": "Let us test it with something new. Catch this cap!",
+  "ur": "اب کچھ نیا آزماتے ہیں۔ یہ ٹوپی پکڑو!"
+ },
+ {
+  "id": "l11.c2.10",
+  "who": "robo",
+  "en": "The phone says: Robo, ninety-four percent sure. It opened!",
+  "ur": "فون کہتا ہے: روبو، چورانوے فیصد یقین۔ کھل گیا!"
+ },
+ {
+  "id": "l11.c2.11",
+  "who": "ali",
+  "en": "My turn! Let me try.",
+  "ur": "اب میری باری! مجھے آزمانے دو۔"
+ },
+ {
+  "id": "l11.c2.12",
+  "who": "ali",
+  "en": "No match. The phone has no examples of me.",
+  "ur": "ملاپ نہیں۔ فون کے پاس میری کوئی مثال نہیں۔"
+ },
+ {
+  "id": "l11.c2.13",
+  "who": "sana",
+  "en": "Examples, then a pattern, then a guess. That is how AI learns.",
+  "ur": "مثالیں، پھر نمونہ، پھر اندازہ۔ اے آئی ایسے سیکھتی ہے۔"
+ },
+ {
+  "id": "l11.c2.14",
+  "who": "rabia",
+  "en": "But a guess can be wrong. So we always check.",
+  "ur": "لیکن اندازہ غلط بھی ہو سکتا ہے۔ اس لیے ہم ہمیشہ جانچتے ہیں۔"
+ },
+ {
+  "id": "l11.c3.1",
+  "who": "sana",
+  "en": "AI is not only in robots. It is inside your phone today.",
+  "ur": "اے آئی صرف روبوٹ میں نہیں ہوتی۔ آج یہ آپ کے فون کے اندر ہے۔"
+ },
+ {
+  "id": "l11.c3.2",
+  "who": "sana",
+  "en": "The camera finds faces so it can focus. It learned from many faces. That is AI.",
+  "ur": "کیمرہ چہرے ڈھونڈتا ہے تاکہ فوکس کر سکے۔ اس نے بہت سے چہروں سے سیکھا ہے۔ یہ اے آئی ہے۔"
+ },
+ {
+  "id": "l11.c3.3",
+  "who": "sana",
+  "en": "The keyboard guesses your next word from examples. AI again.",
+  "ur": "کی بورڈ مثالوں سے آپ کا اگلا لفظ سوچتا ہے۔ پھر اے آئی۔"
+ },
+ {
+  "id": "l11.c3.4",
+  "who": "sana",
+  "en": "The torch: press, and the light comes on. Always the same. That is just a rule.",
+  "ur": "ٹارچ: دباؤ تو روشنی جل جاتی ہے۔ ہر بار ایک جیسا۔ یہ صرف اصول ہے۔"
+ },
+ {
+  "id": "l11.c3.5",
+  "who": "sana",
+  "en": "The voice helper listens and guesses your words. That is AI.",
+  "ur": "آواز والا مددگار سنتا ہے اور آپ کے الفاظ کا اندازہ لگاتا ہے۔ یہ اے آئی ہے۔"
+ },
+ {
+  "id": "l11.c3.6",
+  "who": "sana",
+  "en": "The calculator follows the same rule every time. No AI.",
+  "ur": "کیلکولیٹر ہر بار وہی اصول استعمال کرتا ہے۔ اے آئی نہیں۔"
+ },
+ {
+  "id": "l11.c3.7",
+  "who": "ali",
+  "en": "So AI is where the phone must guess, not just follow a rule.",
+  "ur": "تو اے آئی وہاں ہے جہاں فون کو اندازہ لگانا پڑتا ہے، صرف اصول پر نہیں چلنا ہوتا۔"
+ },
+ {
+  "id": "l11.c3.8",
+  "who": "rabia",
+  "en": "Ask yourself: is it following a rule, or guessing from examples?",
+  "ur": "خود سے پوچھیں: یہ اصول پر چل رہا ہے، یا مثالوں سے اندازہ لگا رہا ہے؟"
+ },
+ {
+  "id": "l11.c4.1",
+  "who": "sana",
+  "en": "Robo's phone looks at this photo.",
+  "ur": "روبو کا فون اس تصویر کو دیکھتا ہے۔"
+ },
+ {
+  "id": "l11.c4.2",
+  "who": "robo",
+  "en": "The phone says: cat, eighty percent sure.",
+  "ur": "فون کہتا ہے: بلی، اسی فیصد یقین۔"
+ },
+ {
+  "id": "l11.c4.3",
+  "who": "sana",
+  "en": "Eighty percent is not one hundred. I will check the real photo.",
+  "ur": "اسی فیصد، سو فیصد نہیں ہوتا۔ میں اصل تصویر سے جانچتی ہوں۔"
+ },
+ {
+  "id": "l11.c4.4",
+  "who": "ali",
+  "en": "I took this photo. It is a fox, not a cat!",
+  "ur": "یہ تصویر میں نے لی تھی۔ یہ لومڑی ہے، بلی نہیں!"
+ },
+ {
+  "id": "l11.c4.5",
+  "who": "robo",
+  "en": "The AI guessed wrong. It is good that we checked.",
+  "ur": "اے آئی نے غلط اندازہ لگایا۔ اچھا ہوا ہم نے جانچ لیا۔"
+ },
+ {
+  "id": "l11.c4.6",
+  "who": "rabia",
+  "en": "AI gives a fast guess. A person checks it with the real source.",
+  "ur": "اے آئی تیز اندازہ دیتی ہے۔ انسان اسے اصل ذریعے سے جانچتا ہے۔"
+ },
+ {
+  "id": "l11.c5.1",
+  "who": "rabia",
+  "en": "Let us remember how AI learns, in three steps.",
+  "ur": "آئیں اے آئی کے سیکھنے کے تین مراحل یاد کریں۔"
+ },
+ {
+  "id": "l11.c5.2",
+  "who": "sana",
+  "en": "Step one: give many good examples.",
+  "ur": "پہلا مرحلہ: بہت سی اچھی مثالیں دینا۔"
+ },
+ {
+  "id": "l11.c5.3",
+  "who": "sana",
+  "en": "Step two: the computer finds a pattern in the examples.",
+  "ur": "دوسرا مرحلہ: کمپیوٹر مثالوں میں نمونہ ڈھونڈتا ہے۔"
+ },
+ {
+  "id": "l11.c5.4",
+  "who": "sana",
+  "en": "Step three: it makes a guess about something new.",
+  "ur": "تیسرا مرحلہ: وہ کسی نئی چیز کے بارے میں اندازہ لگاتا ہے۔"
+ },
+ {
+  "id": "l11.c5.5",
+  "who": "robo",
+  "en": "And we always check the guess.",
+  "ur": "اور ہم اندازے کو ہمیشہ جانچتے ہیں۔"
+ },
+ {
+  "id": "l11.c5.6",
+  "who": "rabia",
+  "en": "Now you can explain AI. Next, try the activity!",
+  "ur": "اب آپ اے آئی کو سمجھا سکتے ہیں۔ اگلا قدم: سرگرمی آزمائیں!"
+ }
+]

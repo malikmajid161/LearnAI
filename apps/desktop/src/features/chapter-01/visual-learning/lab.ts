@@ -1,3 +1,4 @@
+// Computes the existing Chapter 1 scene state and action results. Owner: Majid.
 import {
   act,
   type ModelAction,

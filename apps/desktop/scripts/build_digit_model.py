@@ -1,4 +1,6 @@
-"""Optional authoring job. Requires scikit-learn; not needed to run/build the app."""
+"""Optional authoring job. Requires scikit-learn; not needed to run/build the app.
+
+Owner: Majid."""
 import json
 from pathlib import Path
 
