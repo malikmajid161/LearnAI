@@ -1,0 +1,1132 @@
+{
+  "provider": "HeyGen Voice",
+  "language": "en",
+  "clips": [
+    {
+      "id": "data-answer",
+      "speaker": "robo",
+      "language": "en",
+      "path": "en/robo.mp3",
+      "start": 0.21899999999999997,
+      "end": 10.027,
+      "text": "Yes. Data is information we record and use. It does not have to be a spreadsheet or a big collection of numbers. Each of your examples gives us a different kind of information.",
+      "words": [
+        {
+          "text": "Yes.",
+          "start": 0.299,
+          "end": 0.768
+        },
+        {
+          "text": "Data",
+          "start": 1.067,
+          "end": 1.408
+        },
+        {
+          "text": "is",
+          "start": 1.493,
+          "end": 1.5787
+        },
+        {
+          "text": "information",
+          "start": 1.621,
+          "end": 2.048
+        },
+        {
+          "text": "we",
+          "start": 2.261,
+          "end": 2.389
+        },
+        {
+          "text": "record",
+          "start": 2.432,
+          "end": 2.56
+        },
+        {
+          "text": "and",
+          "start": 2.944,
+          "end": 3.072
+        },
+        {
+          "text": "use.",
+          "start": 3.115,
+          "end": 3.627
+        },
+        {
+          "text": "It",
+          "start": 3.925,
+          "end": 4.0107
+        },
+        {
+          "text": "does",
+          "start": 4.053,
+          "end": 4.1387
+        },
+        {
+          "text": "not",
+          "start": 4.181,
+          "end": 4.309
+        },
+        {
+          "text": "have",
+          "start": 4.352,
+          "end": 4.3947
+        },
+        {
+          "text": "to",
+          "start": 4.437,
+          "end": 4.5227
+        },
+        {
+          "text": "be",
+          "start": 4.565,
+          "end": 4.651
+        },
+        {
+          "text": "a",
+          "start": 4.693,
+          "end": 4.736
+        },
+        {
+          "text": "spreadsheet",
+          "start": 4.779,
+          "end": 5.248
+        },
+        {
+          "text": "or",
+          "start": 5.419,
+          "end": 5.461
+        },
+        {
+          "text": "a",
+          "start": 5.504,
+          "end": 5.5467
+        },
+        {
+          "text": "big",
+          "start": 5.589,
+          "end": 5.717
+        },
+        {
+          "text": "collection",
+          "start": 5.803,
+          "end": 6.016
+        },
+        {
+          "text": "of",
+          "start": 6.187,
+          "end": 6.229
+        },
+        {
+          "text": "numbers.",
+          "start": 6.272,
+          "end": 6.784
+        },
+        {
+          "text": "Each",
+          "start": 7.125,
+          "end": 7.296
+        },
+        {
+          "text": "of",
+          "start": 7.381,
+          "end": 7.424
+        },
+        {
+          "text": "your",
+          "start": 7.467,
+          "end": 7.552
+        },
+        {
+          "text": "examples",
+          "start": 7.637,
+          "end": 8.1067
+        },
+        {
+          "text": "gives",
+          "start": 8.192,
+          "end": 8.32
+        },
+        {
+          "text": "us",
+          "start": 8.405,
+          "end": 8.448
+        },
+        {
+          "text": "a",
+          "start": 8.533,
+          "end": 8.576
+        },
+        {
+          "text": "different",
+          "start": 8.619,
+          "end": 8.789
+        },
+        {
+          "text": "kind",
+          "start": 9.003,
+          "end": 9.216
+        },
+        {
+          "text": "of",
+          "start": 9.259,
+          "end": 9.301
+        },
+        {
+          "text": "information.",
+          "start": 9.344,
+          "end": 10.027
+        }
+      ]
+    },
+    {
+      "id": "text-meaning",
+      "speaker": "robo",
+      "language": "en",
+      "path": "en/robo.mp3",
+      "start": 10.288,
+      "end": 22.934,
+      "text": "That is text data. Letters, words and sentences carry meaning. A computer can count the characters, but counting alone does not explain the message. Even a number written inside a sentence can be part of text.",
+      "words": [
+        {
+          "text": "That",
+          "start": 10.368,
+          "end": 10.5387
+        },
+        {
+          "text": "is",
+          "start": 10.795,
+          "end": 11.008
+        },
+        {
+          "text": "text",
+          "start": 11.051,
+          "end": 11.264
+        },
+        {
+          "text": "data.",
+          "start": 11.435,
+          "end": 11.772
+        },
+        {
+          "text": "Letters,",
+          "start": 11.981,
+          "end": 12.599
+        },
+        {
+          "text": "words",
+          "start": 12.791,
+          "end": 13.047
+        },
+        {
+          "text": "and",
+          "start": 13.389,
+          "end": 13.474
+        },
+        {
+          "text": "sentences",
+          "start": 13.517,
+          "end": 13.943
+        },
+        {
+          "text": "carry",
+          "start": 14.199,
+          "end": 14.37
+        },
+        {
+          "text": "meaning.",
+          "start": 14.498,
+          "end": 15.01
+        },
+        {
+          "text": "A",
+          "start": 15.351,
+          "end": 15.479
+        },
+        {
+          "text": "computer",
+          "start": 15.522,
+          "end": 15.778
+        },
+        {
+          "text": "can",
+          "start": 15.906,
+          "end": 16.034
+        },
+        {
+          "text": "count",
+          "start": 16.077,
+          "end": 16.247
+        },
+        {
+          "text": "the",
+          "start": 16.29,
+          "end": 16.375
+        },
+        {
+          "text": "characters,",
+          "start": 16.418,
+          "end": 17.058
+        },
+        {
+          "text": "but",
+          "start": 17.271,
+          "end": 17.3568
+        },
+        {
+          "text": "counting",
+          "start": 17.399,
+          "end": 17.655
+        },
+        {
+          "text": "alone",
+          "start": 17.783,
+          "end": 17.9968
+        },
+        {
+          "text": "does",
+          "start": 18.167,
+          "end": 18.2528
+        },
+        {
+          "text": "not",
+          "start": 18.295,
+          "end": 18.466
+        },
+        {
+          "text": "explain",
+          "start": 18.594,
+          "end": 18.679
+        },
+        {
+          "text": "the",
+          "start": 18.893,
+          "end": 18.978
+        },
+        {
+          "text": "message.",
+          "start": 19.021,
+          "end": 19.447
+        },
+        {
+          "text": "Even",
+          "start": 19.746,
+          "end": 20.002
+        },
+        {
+          "text": "a",
+          "start": 20.087,
+          "end": 20.1728
+        },
+        {
+          "text": "number",
+          "start": 20.215,
+          "end": 20.4288
+        },
+        {
+          "text": "written",
+          "start": 20.642,
+          "end": 20.77
+        },
+        {
+          "text": "inside",
+          "start": 20.898,
+          "end": 21.026
+        },
+        {
+          "text": "a",
+          "start": 21.197,
+          "end": 21.282
+        },
+        {
+          "text": "sentence",
+          "start": 21.325,
+          "end": 21.7088
+        },
+        {
+          "text": "can",
+          "start": 21.837,
+          "end": 21.965
+        },
+        {
+          "text": "be",
+          "start": 22.007,
+          "end": 22.05
+        },
+        {
+          "text": "part",
+          "start": 22.093,
+          "end": 22.263
+        },
+        {
+          "text": "of",
+          "start": 22.306,
+          "end": 22.3488
+        },
+        {
+          "text": "text.",
+          "start": 22.391,
+          "end": 22.934
+        }
+      ]
+    },
+    {
+      "id": "pixels",
+      "speaker": "robo",
+      "language": "en",
+      "path": "en/robo.mp3",
+      "start": 23.183000000000003,
+      "end": 34.676,
+      "text": "A digital image is stored as tiny coloured squares called pixels. More pixels can show more detail, but a larger file is not automatically more useful. We still need a clear picture of the right thing.",
+      "words": [
+        {
+          "text": "A",
+          "start": 23.263,
+          "end": 23.3909
+        },
+        {
+          "text": "digital",
+          "start": 23.434,
+          "end": 23.6896
+        },
+        {
+          "text": "image",
+          "start": 23.818,
+          "end": 23.988
+        },
+        {
+          "text": "is",
+          "start": 24.202,
+          "end": 24.244
+        },
+        {
+          "text": "stored",
+          "start": 24.287,
+          "end": 24.5856
+        },
+        {
+          "text": "as",
+          "start": 24.671,
+          "end": 24.756
+        },
+        {
+          "text": "tiny",
+          "start": 24.799,
+          "end": 25.0976
+        },
+        {
+          "text": "coloured",
+          "start": 25.268,
+          "end": 25.524
+        },
+        {
+          "text": "squares",
+          "start": 25.61,
+          "end": 25.9936
+        },
+        {
+          "text": "called",
+          "start": 26.122,
+          "end": 26.292
+        },
+        {
+          "text": "pixels.",
+          "start": 26.378,
+          "end": 27.167
+        },
+        {
+          "text": "More",
+          "start": 27.615,
+          "end": 27.7429
+        },
+        {
+          "text": "pixels",
+          "start": 27.786,
+          "end": 28.1696
+        },
+        {
+          "text": "can",
+          "start": 28.298,
+          "end": 28.4256
+        },
+        {
+          "text": "show",
+          "start": 28.468,
+          "end": 28.6389
+        },
+        {
+          "text": "more",
+          "start": 28.682,
+          "end": 28.8096
+        },
+        {
+          "text": "detail,",
+          "start": 28.852,
+          "end": 29.386
+        },
+        {
+          "text": "but",
+          "start": 29.748,
+          "end": 29.876
+        },
+        {
+          "text": "a",
+          "start": 29.919,
+          "end": 30.004
+        },
+        {
+          "text": "larger",
+          "start": 30.047,
+          "end": 30.3456
+        },
+        {
+          "text": "file",
+          "start": 30.388,
+          "end": 30.644
+        },
+        {
+          "text": "is",
+          "start": 30.772,
+          "end": 30.8576
+        },
+        {
+          "text": "not",
+          "start": 30.9,
+          "end": 31.028
+        },
+        {
+          "text": "automatically",
+          "start": 31.114,
+          "end": 31.5829
+        },
+        {
+          "text": "more",
+          "start": 31.754,
+          "end": 31.8816
+        },
+        {
+          "text": "useful.",
+          "start": 31.924,
+          "end": 32.458
+        },
+        {
+          "text": "We",
+          "start": 32.692,
+          "end": 32.82
+        },
+        {
+          "text": "still",
+          "start": 32.863,
+          "end": 32.9909
+        },
+        {
+          "text": "need",
+          "start": 33.034,
+          "end": 33.119
+        },
+        {
+          "text": "a",
+          "start": 33.162,
+          "end": 33.204
+        },
+        {
+          "text": "clear",
+          "start": 33.247,
+          "end": 33.46
+        },
+        {
+          "text": "picture",
+          "start": 33.546,
+          "end": 33.716
+        },
+        {
+          "text": "of",
+          "start": 33.887,
+          "end": 33.9296
+        },
+        {
+          "text": "the",
+          "start": 33.972,
+          "end": 34.0576
+        },
+        {
+          "text": "right",
+          "start": 34.1,
+          "end": 34.1856
+        },
+        {
+          "text": "thing.",
+          "start": 34.271,
+          "end": 34.676
+        }
+      ]
+    },
+    {
+      "id": "audio-answer",
+      "speaker": "robo",
+      "language": "en",
+      "path": "en/robo.mp3",
+      "start": 34.831,
+      "end": 47.11,
+      "text": "That is audio data. It records sound over time. A transcript records the words as text, but it may lose tone or background sounds. A written sentence and a recording are different forms of information.",
+      "words": [
+        {
+          "text": "That",
+          "start": 34.911,
+          "end": 35.082
+        },
+        {
+          "text": "is",
+          "start": 35.295,
+          "end": 35.508
+        },
+        {
+          "text": "audio",
+          "start": 35.594,
+          "end": 35.892
+        },
+        {
+          "text": "data.",
+          "start": 35.978,
+          "end": 36.434
+        },
+        {
+          "text": "It",
+          "start": 36.72,
+          "end": 36.8056
+        },
+        {
+          "text": "records",
+          "start": 36.848,
+          "end": 37.1469
+        },
+        {
+          "text": "sound",
+          "start": 37.318,
+          "end": 37.5736
+        },
+        {
+          "text": "over",
+          "start": 37.744,
+          "end": 37.872
+        },
+        {
+          "text": "time.",
+          "start": 37.958,
+          "end": 38.427
+        },
+        {
+          "text": "A",
+          "start": 38.683,
+          "end": 38.8109
+        },
+        {
+          "text": "transcript",
+          "start": 38.854,
+          "end": 39.3229
+        },
+        {
+          "text": "records",
+          "start": 39.451,
+          "end": 39.7069
+        },
+        {
+          "text": "the",
+          "start": 39.835,
+          "end": 39.8776
+        },
+        {
+          "text": "words",
+          "start": 39.92,
+          "end": 40.0909
+        },
+        {
+          "text": "as",
+          "start": 40.219,
+          "end": 40.2616
+        },
+        {
+          "text": "text,",
+          "start": 40.304,
+          "end": 40.816
+        },
+        {
+          "text": "but",
+          "start": 41.072,
+          "end": 41.158
+        },
+        {
+          "text": "it",
+          "start": 41.2,
+          "end": 41.2429
+        },
+        {
+          "text": "may",
+          "start": 41.286,
+          "end": 41.3709
+        },
+        {
+          "text": "lose",
+          "start": 41.414,
+          "end": 41.584
+        },
+        {
+          "text": "tone",
+          "start": 41.67,
+          "end": 41.9256
+        },
+        {
+          "text": "or",
+          "start": 42.139,
+          "end": 42.224
+        },
+        {
+          "text": "background",
+          "start": 42.267,
+          "end": 42.6936
+        },
+        {
+          "text": "sounds.",
+          "start": 42.779,
+          "end": 43.419
+        },
+        {
+          "text": "A",
+          "start": 43.803,
+          "end": 43.8456
+        },
+        {
+          "text": "written",
+          "start": 43.888,
+          "end": 44.0589
+        },
+        {
+          "text": "sentence",
+          "start": 44.144,
+          "end": 44.614
+        },
+        {
+          "text": "and",
+          "start": 44.742,
+          "end": 44.784
+        },
+        {
+          "text": "a",
+          "start": 44.827,
+          "end": 44.8696
+        },
+        {
+          "text": "recording",
+          "start": 44.912,
+          "end": 45.2536
+        },
+        {
+          "text": "are",
+          "start": 45.424,
+          "end": 45.552
+        },
+        {
+          "text": "different",
+          "start": 45.595,
+          "end": 45.808
+        },
+        {
+          "text": "forms",
+          "start": 46.022,
+          "end": 46.2349
+        },
+        {
+          "text": "of",
+          "start": 46.363,
+          "end": 46.448
+        },
+        {
+          "text": "information.",
+          "start": 46.491,
+          "end": 47.11
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "speaker": "robo",
+      "language": "en",
+      "path": "en/robo.mp3",
+      "start": 47.307,
+      "end": 58.64,
+      "text": "Write what you measured and its unit. Twelve visitors is a count. Twelve centimetres is a length. The number twelve alone does not tell us which one you mean. Keep time and place with a measurement when they matter.",
+      "words": [
+        {
+          "text": "Write",
+          "start": 47.387,
+          "end": 47.6
+        },
+        {
+          "text": "what",
+          "start": 47.686,
+          "end": 47.7709
+        },
+        {
+          "text": "you",
+          "start": 47.814,
+          "end": 47.8989
+        },
+        {
+          "text": "measured",
+          "start": 47.942,
+          "end": 48.24
+        },
+        {
+          "text": "and",
+          "start": 48.326,
+          "end": 48.539
+        },
+        {
+          "text": "its",
+          "start": 48.582,
+          "end": 48.624
+        },
+        {
+          "text": "unit.",
+          "start": 48.71,
+          "end": 49.206
+        },
+        {
+          "text": "Twelve",
+          "start": 49.531,
+          "end": 49.8725
+        },
+        {
+          "text": "visitors",
+          "start": 49.915,
+          "end": 50.299
+        },
+        {
+          "text": "is",
+          "start": 50.385,
+          "end": 50.513
+        },
+        {
+          "text": "a",
+          "start": 50.555,
+          "end": 50.5978
+        },
+        {
+          "text": "count.",
+          "start": 50.641,
+          "end": 51.11
+        },
+        {
+          "text": "Twelve",
+          "start": 51.408,
+          "end": 51.664
+        },
+        {
+          "text": "centimetres",
+          "start": 51.707,
+          "end": 52.2618
+        },
+        {
+          "text": "is",
+          "start": 52.39,
+          "end": 52.518
+        },
+        {
+          "text": "a",
+          "start": 52.56,
+          "end": 52.6458
+        },
+        {
+          "text": "length.",
+          "start": 52.688,
+          "end": 53.115
+        },
+        {
+          "text": "The",
+          "start": 53.371,
+          "end": 53.4138
+        },
+        {
+          "text": "number",
+          "start": 53.456,
+          "end": 53.584
+        },
+        {
+          "text": "twelve",
+          "start": 53.712,
+          "end": 54.011
+        },
+        {
+          "text": "alone",
+          "start": 54.096,
+          "end": 54.267
+        },
+        {
+          "text": "does",
+          "start": 54.395,
+          "end": 54.48
+        },
+        {
+          "text": "not",
+          "start": 54.523,
+          "end": 54.736
+        },
+        {
+          "text": "tell",
+          "start": 54.822,
+          "end": 54.95
+        },
+        {
+          "text": "us",
+          "start": 54.992,
+          "end": 55.035
+        },
+        {
+          "text": "which",
+          "start": 55.12,
+          "end": 55.2058
+        },
+        {
+          "text": "one",
+          "start": 55.291,
+          "end": 55.419
+        },
+        {
+          "text": "you",
+          "start": 55.462,
+          "end": 55.547
+        },
+        {
+          "text": "mean.",
+          "start": 55.59,
+          "end": 55.995
+        },
+        {
+          "text": "Keep",
+          "start": 56.273,
+          "end": 56.443
+        },
+        {
+          "text": "time",
+          "start": 56.529,
+          "end": 56.7418
+        },
+        {
+          "text": "and",
+          "start": 56.827,
+          "end": 56.9125
+        },
+        {
+          "text": "place",
+          "start": 56.955,
+          "end": 57.1258
+        },
+        {
+          "text": "with",
+          "start": 57.297,
+          "end": 57.382
+        },
+        {
+          "text": "a",
+          "start": 57.425,
+          "end": 57.467
+        },
+        {
+          "text": "measurement",
+          "start": 57.51,
+          "end": 57.723
+        },
+        {
+          "text": "when",
+          "start": 57.851,
+          "end": 57.937
+        },
+        {
+          "text": "they",
+          "start": 57.979,
+          "end": 58.0645
+        },
+        {
+          "text": "matter.",
+          "start": 58.107,
+          "end": 58.64
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "speaker": "robo",
+      "language": "en",
+      "path": "en/robo.mp3",
+      "start": 58.923,
+      "end": 72.05984126984127,
+      "text": "Exactly. Text, images, audio and numbers can all be data. Ask what was recorded, what it means, and whether it helps with your task. Next, we will organise examples and give them labels.",
+      "words": [
+        {
+          "text": "Exactly.",
+          "start": 59.003,
+          "end": 59.717
+        },
+        {
+          "text": "Text,",
+          "start": 60.09,
+          "end": 60.538
+        },
+        {
+          "text": "images,",
+          "start": 60.73,
+          "end": 61.37
+        },
+        {
+          "text": "audio",
+          "start": 61.626,
+          "end": 62.0097
+        },
+        {
+          "text": "and",
+          "start": 62.18,
+          "end": 62.351
+        },
+        {
+          "text": "numbers",
+          "start": 62.394,
+          "end": 62.564
+        },
+        {
+          "text": "can",
+          "start": 62.906,
+          "end": 63.29
+        },
+        {
+          "text": "all",
+          "start": 63.332,
+          "end": 63.418
+        },
+        {
+          "text": "be",
+          "start": 63.503,
+          "end": 63.588
+        },
+        {
+          "text": "data.",
+          "start": 63.631,
+          "end": 64.143
+        },
+        {
+          "text": "Ask",
+          "start": 64.484,
+          "end": 64.6977
+        },
+        {
+          "text": "what",
+          "start": 64.826,
+          "end": 64.911
+        },
+        {
+          "text": "was",
+          "start": 64.954,
+          "end": 64.996
+        },
+        {
+          "text": "recorded,",
+          "start": 65.039,
+          "end": 65.658
+        },
+        {
+          "text": "what",
+          "start": 65.892,
+          "end": 65.978
+        },
+        {
+          "text": "it",
+          "start": 66.02,
+          "end": 66.063
+        },
+        {
+          "text": "means,",
+          "start": 66.106,
+          "end": 66.49
+        },
+        {
+          "text": "and",
+          "start": 66.703,
+          "end": 67.002
+        },
+        {
+          "text": "whether",
+          "start": 67.044,
+          "end": 67.1297
+        },
+        {
+          "text": "it",
+          "start": 67.258,
+          "end": 67.3
+        },
+        {
+          "text": "helps",
+          "start": 67.343,
+          "end": 67.5137
+        },
+        {
+          "text": "with",
+          "start": 67.642,
+          "end": 67.727
+        },
+        {
+          "text": "your",
+          "start": 67.77,
+          "end": 67.855
+        },
+        {
+          "text": "task.",
+          "start": 67.898,
+          "end": 68.41
+        },
+        {
+          "text": "Next,",
+          "start": 68.708,
+          "end": 69.156
+        },
+        {
+          "text": "we",
+          "start": 69.391,
+          "end": 69.519
+        },
+        {
+          "text": "will",
+          "start": 69.562,
+          "end": 69.647
+        },
+        {
+          "text": "organise",
+          "start": 69.69,
+          "end": 70.031
+        },
+        {
+          "text": "examples",
+          "start": 70.202,
+          "end": 70.671
+        },
+        {
+          "text": "and",
+          "start": 70.842,
+          "end": 70.9697
+        },
+        {
+          "text": "give",
+          "start": 71.012,
+          "end": 71.14
+        },
+        {
+          "text": "them",
+          "start": 71.183,
+          "end": 71.311
+        },
+        {
+          "text": "labels.",
+          "start": 71.354,
+          "end": 72.05984126984127
+        }
+      ]
+    }
+  ]
+}

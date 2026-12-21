@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ObjectArt } from "@learnai/stage/classroom";
 import { predict, type Example } from "@learnai/widgets-sim/recognizer";
 import scene from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/scene.json";
+import introduction from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/introduction.json";
 import { text } from "../../../runtime";
 import { useInterfaceLanguage } from "../../../InterfaceLanguage";
 import dictionary from "../../../../../../content/chapters/ch01_what_is_ai/lesson01_01_what_is_ai/interface.json";
@@ -52,7 +53,53 @@ export function LessonSections({
     </aside>
   );
 }
-/** Lesson Transcript at this module boundary. */
+const introductionLines = introduction.sections.flatMap((section) =>
+  section.lines.map((line, index) => ({
+    id: `intro.${section.id}.${index}`,
+    text: line.text,
+  })),
+);
+
+export function LessonTimeline({
+  beatId,
+  soundEnabled,
+  onSelect,
+  onToggleSound,
+}: {
+  beatId: string;
+  soundEnabled: boolean;
+  onSelect: (index: number) => void;
+  onToggleSound: () => void;
+}) {
+  const ui = useLessonInterface();
+  const index = Math.max(
+    0,
+    introductionLines.findIndex((line) => line.id === beatId),
+  );
+  return (
+    <div className="introduction-timeline">
+      <label>
+        <span>{ui("timeline")}</span>
+        <span>
+          {index + 1} / {introductionLines.length}
+        </span>
+        <input
+          aria-label={ui("timeline")}
+          type="range"
+          min={1}
+          max={introductionLines.length}
+          value={index + 1}
+          onChange={(event) => onSelect(Number(event.target.value) - 1)}
+        />
+      </label>
+      <button type="button" aria-pressed={soundEnabled} onClick={onToggleSound}>
+        {ui(soundEnabled ? "soundOn" : "soundOff")}
+      </button>
+    </div>
+  );
+}
+
+/** Transcript for the dialogue played by the introduction player. */
 export function LessonTranscript({
   onSelect,
   lang,
@@ -64,8 +111,8 @@ export function LessonTranscript({
   return (
     <details className="lesson-transcript">
       <summary>{ui("transcript")}</summary>
-      {scene.beats.map((beat, index) => (
-        <p key={beat.id}>
+      {introductionLines.map((line, index) => (
+        <p key={line.id}>
           <button
             onClick={() => onSelect(index)}
             aria-label={ui("goToNarration").replace(
@@ -75,7 +122,7 @@ export function LessonTranscript({
           >
             {index + 1}
           </button>
-          <span>{text(beat.narration.string, lang)}</span>
+          <span>{line.text[lang]}</span>
         </p>
       ))}
     </details>

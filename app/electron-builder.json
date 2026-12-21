@@ -1,0 +1,59 @@
+{
+  "appId": "org.learnai.desktop.electron",
+  "directories": {
+    "app": "electron",
+    "output": "dist-electron"
+  },
+  "files": [
+    "main.cjs",
+    "confirm-close.cjs",
+    "preload.cjs",
+    "find-server.cjs",
+    "external-links.cjs",
+    "school-host.cjs",
+    "training-host.cjs",
+    "updater.cjs",
+    "portable-updater.cjs",
+    "portable-update-core.cjs",
+    "apply-portable-update.ps1",
+    {
+      "from": "../src/assets/brand/learnai.ico",
+      "to": "learnai.ico"
+    }
+  ],
+  "publish": {
+    "provider": "github",
+    "owner": "malikmajid161",
+    "repo": "LearnAI",
+    "releaseType": "release"
+  },
+  "win": {
+    "icon": "src/assets/brand/learnai.ico",
+    "target": [
+      "nsis"
+    ],
+    "signExecutable": false
+  },
+  "portable": {
+    "artifactName": "LearnAI.exe",
+    "unpackDirName": true
+  },
+  "nsis": {
+    "artifactName": "LearnAI-Electron-Setup-${version}-${arch}.${ext}"
+  },
+  "extraResources": [
+    {
+      "from": "server-dist/school-server",
+      "to": "school-server"
+    },
+    {
+      "from": "dist",
+      "to": "web-app"
+    },
+    {
+      "from": "../services/training",
+      "to": "training-service",
+      "filter": ["desktop_server.py", "requirements.txt", "app/*.py"]
+    }
+  ]
+}

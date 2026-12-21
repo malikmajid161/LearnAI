@@ -11,6 +11,18 @@
     "en": "Read the lesson transcript",
     "ur": "سبق کا مکمل متن پڑھیں"
   },
+  "timeline": {
+    "en": "Lesson timeline",
+    "ur": "سبق کی ٹائم لائن"
+  },
+  "soundOn": {
+    "en": "Sound on",
+    "ur": "آواز آن"
+  },
+  "soundOff": {
+    "en": "Sound off",
+    "ur": "آواز بند"
+  },
   "goToNarration": {
     "en": "Go to narration {number}",
     "ur": "وضاحت نمبر {number} پر جائیں"

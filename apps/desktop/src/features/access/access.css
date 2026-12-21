@@ -979,3 +979,374 @@ html[dir="rtl"] .course-hero {
     padding: 16px;
   }
 }
+
+.teacher-screen {
+  background: #faf7f1;
+  color: #162640;
+}
+
+.teacher-screen > header {
+  padding-block: 8px;
+  background: #faf7f1;
+}
+
+.teacher-screen .brand-wordmark {
+  width: 136px;
+  height: 42px;
+}
+
+.teacher-screen main {
+  max-width: 1184px;
+  padding: 20px 24px 14px;
+}
+
+.teacher-screen .teacher-avatar,
+.teacher-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding-inline: 6px;
+  border-radius: 100px;
+  background: #d9eee8;
+  color: #155f58;
+  font-size: 14px;
+}
+
+.teacher-screen .teacher-avatar {
+  background: #e9e1f7;
+  color: #473470;
+}
+
+.teacher-screen .teacher-heading {
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.teacher-screen .teacher-heading h1 {
+  margin: 4px 0;
+  color: inherit;
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.teacher-heading p,
+.teacher-screen .access-card p {
+  margin: 0;
+  color: #4b5a70;
+}
+
+.teacher-screen .access-primary,
+.teacher-screen .teacher-outline {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.teacher-screen .teacher-outline {
+  border: 1px solid #3d827b;
+  background: #fff;
+  color: #12635d;
+}
+
+.teacher-screen .teacher-outline:disabled {
+  opacity: .55;
+}
+
+.teacher-banner {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #e1f1ec;
+  color: #174f50;
+  font-size: 14px;
+}
+
+.teacher-screen .teacher-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 14px;
+}
+
+.teacher-screen .access-card {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #dedfe5;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #20294508;
+}
+
+.teacher-screen .access-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #162640;
+  font-size: 20px;
+}
+
+.teacher-school {
+  font: 32px/1 "Segoe UI Emoji", sans-serif;
+}
+
+.teacher-screen .access-card label {
+  gap: 4px;
+  font-size: 14px;
+}
+
+.teacher-screen .access-card input {
+  height: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.teacher-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block: 4px;
+}
+
+.teacher-screen .teacher-code input {
+  background: #edf7f3;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.teacher-code-field small,
+.teacher-screen .access-card .teacher-local {
+  font-size: 13px;
+  color: #4b5a70;
+}
+
+.teacher-screen .teacher-students {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.teacher-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border-top: 1px solid #e3e5eb;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.teacher-empty h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.teacher-profiles {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+}
+
+.teacher-profiles span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  width: 31px;
+  height: 38px;
+  border-radius: 6px;
+  background: #d9eee8;
+  color: #489282;
+  transform: rotate(-9deg);
+}
+
+.teacher-profiles span:nth-child(2) {
+  background: #e9e1f7;
+  color: #896caf;
+  transform: translateY(-3px);
+}
+
+.teacher-profiles span:last-child {
+  transform: rotate(9deg);
+}
+
+.teacher-profiles span::before,
+.teacher-profiles span::after {
+  content: "";
+  background: currentColor;
+}
+
+.teacher-profiles span::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.teacher-profiles span::after {
+  width: 15px;
+  height: 8px;
+  border-radius: 8px 8px 2px 2px;
+}
+
+.teacher-screen .access-card .teacher-tip {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #faf3e6;
+  font-size: 13px;
+}
+
+.teacher-screen footer {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #4b5a70;
+}
+
+@media (max-width: 720px) {
+  .teacher-screen .teacher-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teacher-screen main {
+    padding-inline: 16px;
+  }
+}
+
+.sign-in-screen {
+  background: #faf7f1;
+  color: #162640;
+}
+
+.sign-in-screen > header {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sign-in-screen .access-layout {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(24px, 5vw, 58px);
+}
+
+.sign-in-screen .access-intro h1 {
+  margin: 12px 0 10px;
+  color: #121f38;
+  font-size: clamp(29px, 4vw, 49px);
+}
+
+.sign-in-eyebrow {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #d6eee8;
+  color: #085c54;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.sign-in-screen .access-intro > p {
+  max-width: 42ch;
+  color: #405268;
+}
+
+.sign-in-artwork {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 29vh, 280px);
+  margin-block: 8px;
+  object-fit: contain;
+}
+
+.sign-in-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sign-in-steps li {
+  padding-inline: 10px;
+}
+
+.sign-in-steps li:first-child {
+  padding-inline-start: 0;
+}
+
+.sign-in-steps li + li {
+  border-inline-start: 1px solid #d0d9d9;
+}
+
+.sign-in-steps span,
+.sign-in-screen .access-preview-note span {
+  margin-inline-end: 6px;
+  color: #006e65;
+}
+
+.sign-in-screen .access-card {
+  padding: clamp(16px, 2.6vw, 30px);
+  border-color: #dedfe2;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px #26395310;
+}
+
+.sign-in-screen .access-card h2,
+.sign-in-screen .access-card label {
+  color: #121f38;
+}
+
+.sign-in-screen .access-card input {
+  background: #f7f8f9;
+  border-color: #becbd5;
+}
+
+.sign-in-screen .access-roles {
+  background: #eaf3f1;
+  border-color: #d8e9e6;
+}
+
+.sign-in-screen .access-roles button span {
+  margin-inline-end: 6px;
+}
+
+.sign-in-screen .access-roles button[aria-pressed="true"],
+.sign-in-screen .access-roles button[aria-pressed="true"]:hover {
+  background: #08736a;
+}
+
+.sign-in-screen .access-preview-note,
+.sign-in-footer {
+  text-align: center;
+}
+
+.sign-in-footer {
+  padding: 0 12px 12px;
+  color: #405268;
+  font-size: 13px;
+  font-style: italic;
+}
+
+@media (max-height: 620px) and (min-width: 701px) {
+  .sign-in-screen .access-layout {
+    padding-block: 8px;
+  }
+  .sign-in-screen .access-card {
+    padding-block: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sign-in-screen .access-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

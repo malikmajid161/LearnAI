@@ -1,4 +1,8 @@
 # Chapter 2 implementation specification
+
+Activity owner: Khuzaima
+Activity lock: builder:khuzaima
+Activity authorization: plans/all-chapters-activity-handoff.md supersedes older activity exclusions and whole-lesson lock interpretations.
 Status: spec-approved (owner request in chat, 25 November 2026)
 Lock: builder:majid
 Scope: all three Chapter 2 lessons, scene experiments, independent learning activities, mixed assessment and local guidance integration, authorized by the owner request to complete Chapter 2. No acceptance tests or contracts are edited.

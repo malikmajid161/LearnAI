@@ -1,6 +1,6 @@
 // Access entry implementation. Owner: Majid.
 import { useState } from "react";
-import accessPhoto from "../../assets/chapter-covers/chapter-03.png";
+import accessArtwork from "../../assets/sign-in-book.png";
 import { BrandLogo } from "../../BrandLogo";
 import {
   InterfaceLanguageSwitch,
@@ -62,24 +62,41 @@ export function AccessEntry({
       </header>
       <main className="access-layout">
         <section className="access-intro">
+          <span className="sign-in-eyebrow">
+            {ur ? "مصنوعی ذہانت سیکھنے کا سفر" : "Your AI learning journey"}
+          </span>
           <h1>
-            {ur ? "آئیے، مل کر AI سیکھیں۔" : "A new way to understand AI."}
+            {ur ? "بڑے خیال۔" : "Big ideas."}
+            <br />
+            {ur ? "چھوٹی دریافتیں۔" : "Small discoveries."}
           </h1>
           <p>
             {ur
-              ? "کہانیاں دیکھیں، مثالیں آزمائیں اور اپنے نتائج سمجھیں۔ اپنا کردار منتخب کر کے آغاز کریں۔"
-              : "Explore animated lessons, try examples and explain what you discover. Choose your role to begin."}
+              ? "انٹرایکٹو اسباق، تخلیقی تجربات اور عملی سرگرمیوں کے ذریعے مصنوعی ذہانت سمجھیں۔"
+              : "Understand AI through interactive lessons, creative experiments, and hands-on learning."}
           </p>
-          <div className="access-cast">
-            <img src={accessPhoto} alt="" width="1536" height="1024" />
-          </div>
+          <img className="sign-in-artwork" src={accessArtwork} alt="" />
+          <ul className="sign-in-steps">
+            <li>
+              <span aria-hidden="true">▷</span>
+              {ur ? "دیکھیں" : "Watch"}
+            </li>
+            <li>
+              <span aria-hidden="true">◇</span>
+              {ur ? "کھوجیں" : "Explore"}
+            </li>
+            <li>
+              <span aria-hidden="true">✧</span>
+              {ur ? "سمجھیں" : "Understand"}
+            </li>
+          </ul>
         </section>
         <section className="access-card">
           <h2>{ur ? "LearnAI میں خوش آمدید" : "Welcome to LearnAI"}</h2>
           <p>
             {ur
               ? "جاری رکھنے کے لیے اپنا کردار منتخب کریں۔"
-              : "Choose how you would like to continue."}
+              : "Choose your role to get started."}
           </p>
           <div
             className="access-roles"
@@ -95,6 +112,9 @@ export function AccessEntry({
                   setError("");
                 }}
               >
+                <span aria-hidden="true">
+                  {value === "student" ? "🎓" : "▣"}
+                </span>
                 {value === "student"
                   ? ur
                     ? "طالب علم"
@@ -115,6 +135,7 @@ export function AccessEntry({
               {ur ? "نام" : "Name"}
               <input
                 value={name}
+                placeholder={ur ? "اپنا نام درج کریں" : "Enter your name"}
                 maxLength={50}
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="off"
@@ -131,7 +152,7 @@ export function AccessEntry({
                     onChange={(e) => setId(e.target.value)}
                     autoComplete="off"
                     dir="ltr"
-                    placeholder="student01"
+                    placeholder="e.g. student01"
                   />
                 </label>
                 <label>
@@ -143,12 +164,12 @@ export function AccessEntry({
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
                     autoComplete="off"
                     dir="ltr"
-                    placeholder={group.code}
+                    placeholder={`e.g. ${group.code}`}
                   />
                   <small>
                     {ur
                       ? "اپنے استاد کا دیا ہوا کوڈ درج کریں۔"
-                      : "Enter the code provided by your teacher."}
+                      : "Your teacher will share your class code."}
                   </small>
                 </label>
               </>
@@ -175,12 +196,16 @@ export function AccessEntry({
             </button>
           </form>
           <p className="access-preview-note">
+            <span aria-hidden="true">🔒</span>
             {ur
               ? "ابتدائی رسائی — اس مرحلے میں پاس ورڈ درکار نہیں۔"
-              : "Preview access · Passwords are not required at this stage."}
+              : "Preview access · No password required"}
           </p>
         </section>
       </main>
+      <footer className="sign-in-footer">
+        {ur ? "سیکھیں۔ آزمائیں۔ دریافت کریں۔" : "Learn. Experiment. Discover."}
+      </footer>
     </div>
   );
 }
@@ -230,6 +255,19 @@ export function TeacherHome({
       );
     }
   }
+  async function copyClassCode() {
+    try {
+      await navigator.clipboard.writeText(group.code);
+      setMessage(ur ? "کلاس کوڈ کاپی ہو گیا۔" : "Class code copied.");
+    } catch {
+      setMessage(
+        ur
+          ? "کوڈ منتخب کر کے کاپی کریں۔"
+          : "Select the saved code and copy it manually.",
+      );
+    }
+  }
+
   return (
     <div className="access-screen teacher-screen">
       <header>
@@ -239,6 +277,13 @@ export function TeacherHome({
           <button onClick={onLeave}>
             {ur ? "کردار تبدیل کریں" : "Switch role"}
           </button>
+          <span
+            className="teacher-avatar"
+            title={session.name}
+            aria-hidden="true"
+          >
+            {session.name.slice(0, 1).toUpperCase()}
+          </span>
         </div>
       </header>
       <main>
@@ -248,68 +293,147 @@ export function TeacherHome({
               {ur ? "استاد کی جگہ" : "Teacher workspace"}
             </p>
             <h1>
-              {ur ? `خوش آمدید، ${session.name}` : `Welcome, ${session.name}.`}
+              {ur
+                ? "ایک اچھا سبق یہاں سے شروع ہوتا ہے۔"
+                : "A great lesson starts here."}
             </h1>
             <p>
               {ur
-                ? "کلاس کوڈ شیئر کریں اور سیکھنے کا مواد کھولیں۔"
-                : "Share a class code and explore the learning materials."}
+                ? "اپنی کلاس بنائیں اور طلبہ کو مصنوعی ذہانت سیکھنے میں مدد دیں۔"
+                : "Set up your classroom and help your students discover AI."}
             </p>
           </div>
           <button className="access-primary" onClick={onCourse}>
-            {ur ? "کورس کھولیں" : "Open course"} →
+            {ur ? "کورس کھولیں" : "Open course"}{" "}
+            <span aria-hidden="true">→</span>
           </button>
         </div>
+        <aside className="teacher-banner">
+          <span aria-hidden="true">📖</span>
+          <strong>
+            {ur ? "تجسس جگانے کے لیے تیار ہیں؟" : "Ready to inspire curiosity?"}
+          </strong>
+          <span>
+            {ur
+              ? "اپنی کلاس کے ساتھ انٹرایکٹو اسباق اور عملی سرگرمیاں آزمائیں۔"
+              : "Explore interactive lessons and hands-on activities with your class."}
+          </span>
+        </aside>
         <div className="teacher-grid">
-          <section className="access-card">
-            <h2>{ur ? "آپ کی کلاس" : "Your classroom"}</h2>
+          <form
+            className="access-card teacher-classroom"
+            onSubmit={(event) => {
+              event.preventDefault();
+              save();
+            }}
+          >
+            <h2>
+              <span className="teacher-school" aria-hidden="true">
+                🏫
+              </span>
+              {ur ? "آپ کی کلاس" : "Your classroom"}
+            </h2>
             <label>
               {ur ? "کلاس کا نام" : "Class name"}
               <input
                 value={name}
                 maxLength={50}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(event) => setName(event.target.value)}
               />
             </label>
-            <label>
-              {ur ? "کلاس کوڈ" : "Class code"}
-              <input
-                value={code}
-                maxLength={12}
-                dir="ltr"
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-              />
-            </label>
-            <button className="access-primary" onClick={save}>
+            <div className="teacher-code-field">
+              <label htmlFor="teacher-class-code">
+                {ur ? "کلاس کوڈ" : "Class code"}
+              </label>
+              <div className="teacher-code">
+                <input
+                  id="teacher-class-code"
+                  aria-describedby="teacher-code-help"
+                  value={code}
+                  maxLength={12}
+                  dir="ltr"
+                  onChange={(event) =>
+                    setCode(event.target.value.toUpperCase())
+                  }
+                />
+                <button
+                  type="button"
+                  className="teacher-outline"
+                  onClick={copyClassCode}
+                  disabled={code.trim() !== group.code}
+                >
+                  {ur ? "کاپی کریں" : "Copy"}
+                </button>
+              </div>
+              <small id="teacher-code-help">
+                {ur
+                  ? "یہ کوڈ طلبہ کو دیں تاکہ وہ کلاس میں شامل ہو سکیں۔"
+                  : "Share this code so students can join your class."}
+              </small>
+            </div>
+            <button className="access-primary" type="submit">
               {ur ? "تبدیلیاں محفوظ کریں" : "Save changes"}
             </button>
-            {message && <p role="status">{message}</p>}
-            <p className="access-preview-note">
+            <p className="teacher-local">
               {ur
-                ? "یہ ابتدائی کلاس اس ڈیوائس پر محفوظ ہے۔"
-                : "This preview classroom is saved on this device."}
+                ? "کلاس کی تفصیلات اس ڈیوائس پر محفوظ ہیں۔"
+                : "Classroom details are saved on this device."}
             </p>
-          </section>
-          <section className="access-card">
-            <h2>{ur ? "کلاس میں شامل طلبہ" : "Students who joined"}</h2>
+            {message && <p role="status">{message}</p>}
+          </form>
+          <section className="access-card teacher-roster">
+            <h2>
+              {ur ? "آپ کے طلبہ" : "Your students"}{" "}
+              <span className="teacher-count">{students.length}</span>
+            </h2>
+            <p>
+              {ur
+                ? "آپ کے ساتھ سیکھنے والے تمام طلبہ ایک جگہ۔"
+                : "Everyone learning with you, in one place."}
+            </p>
             {students.length ? (
               <ul className="teacher-students">
-                {students.map((s) => (
-                  <li key={s.id}>
-                    <strong>{s.name}</strong>
-                    <span>{s.id}</span>
+                {students.map((student) => (
+                  <li key={student.id}>
+                    <strong>{student.name}</strong>
+                    <span>{student.id}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p>
-                {ur
-                  ? "ابھی کوئی طالب علم شامل نہیں ہوا۔ کلاس کوڈ شیئر کریں۔"
-                  : "No students have joined yet. Share the class code to get started."}
-              </p>
+              <div className="teacher-empty">
+                <div className="teacher-profiles" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <h3>
+                  {ur
+                    ? "آپ کی کلاس اپنے پہلے طالب علم کے لیے تیار ہے"
+                    : "Your classroom is ready for its first student"}
+                </h3>
+                <p>
+                  {ur
+                    ? "طلبہ سے کہیں کہ طالب علم منتخب کریں اور کلاس کوڈ درج کریں۔"
+                    : "Ask students to choose Student and enter your class code."}
+                </p>
+                <button className="teacher-outline" onClick={copyClassCode}>
+                  {ur ? "کلاس کوڈ کاپی کریں" : "Copy class code"}
+                </button>
+              </div>
             )}
+            <p className="teacher-tip">
+              {ur
+                ? "مشورہ: سبق شروع کرنے سے پہلے کلاس کوڈ دکھائیں۔"
+                : "Tip: Display your class code before starting a lesson."}
+            </p>
           </section>
         </div>
+        <footer>
+          {ur
+            ? "سیکھیں۔ آزمائیں۔ دریافت کریں۔"
+            : "Learn. Experiment. Discover."}
+        </footer>
       </main>
     </div>
   );

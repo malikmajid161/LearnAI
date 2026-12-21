@@ -1,3 +1,4 @@
+import { CourseBack } from "./CourseBack";
 import { HeaderAccount } from "./features/access/HeaderAccount";
 // Course home implementation. Owner: Majid.
 const chapterCovers = import.meta.glob("./assets/chapter-covers/*.png", {
@@ -29,7 +30,9 @@ export function CourseHome({
   const { language: lang } = useInterfaceLanguage();
   const text = (id: keyof typeof strings) => strings[id][lang];
   return (
-    <div className="app-shell course-shell learning-home">
+    <div
+      className={`app-shell course-shell learning-home${page === "home" ? " course-landing" : " chapter-overview"}`}
+    >
       <header className="topbar">
         <a className="brand" href="#/home" onClick={() => navigate("home")}>
           <BrandLogo />
@@ -54,7 +57,7 @@ export function CourseHome({
                   <span>{text("welcome_line1")}</span>{" "}
                   <span>{text("welcome_line2")}</span>
                 </h1>
-                <p>{text("intro")}</p>
+                <p>{text("home_intro")}</p>
                 <button
                   className="primary"
                   onClick={() =>
@@ -71,8 +74,48 @@ export function CourseHome({
                   {text("chapters")}
                   <span aria-hidden="true">→</span>
                 </button>
+                <ul className="home-hero-facts">
+                  <li>
+                    <span aria-hidden="true">◎</span>
+                    {text("home_languages")}
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✧</span>
+                    {text("home_no_code")}
+                  </li>
+                </ul>
               </div>
+              <figure className="home-hero-photo">
+                <img
+                  src={chapterCovers["./assets/chapter-covers/chapter-03.png"]}
+                  alt=""
+                  width="1536"
+                  height="1024"
+                />
+                <figcaption>
+                  <span aria-hidden="true">📖</span>
+                  {text("home_doing")}
+                </figcaption>
+              </figure>
             </section>
+            <ul className="home-learning-features">
+              {(
+                [
+                  ["▷", "home_watch", "home_watch_detail"],
+                  ["◇", "home_try", "home_try_detail"],
+                  ["✧", "home_understand", "home_understand_detail"],
+                ] as const
+              ).map(([icon, title, detail]) => (
+                <li key={title}>
+                  <span aria-hidden="true">{icon}</span>
+                  <div>
+                    <h2>{text(title)}</h2>
+                    <p>{text(detail)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="home-landing-footer">{text("home_footer")}</p>
             <section aria-labelledby="chapters-title">
               <h2 id="chapters-title">{text("chapters")}</h2>
               <div className="chapter-grid">
@@ -124,9 +167,7 @@ export function CourseHome({
           </>
         ) : (
           <>
-            <button className="course-back" onClick={() => navigate("home")}>
-              ← {text("back")}
-            </button>
+            <CourseBack href="#/home" />
             <section className="chapter-intro">
               <span className="eyebrow">{text("chapter")} 1</span>
               <h1>{text("c1")}</h1>

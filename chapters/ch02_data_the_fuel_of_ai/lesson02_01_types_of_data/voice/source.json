@@ -1,0 +1,9 @@
+{
+  "voices": {
+    "robo": "80b17a1be1594e578b92c0ddf4a37fc8"
+  },
+  "sources": {
+    "robo": "https://resource2.heygen.ai/text_to_speech/5157d00febfc4248ada35a79a5587f60/80b17a1be1594e578b92c0ddf4a37fc8/id=99ba387f410d449a87354fdb59d31038.wav"
+  },
+  "note": "Sana request declined due to monthly speech allowance. No retry submitted."
+}

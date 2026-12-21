@@ -1,6 +1,6 @@
 // Classroom implementation. Owner: Majid.
 import { useId, type ReactNode } from "react";
-import computerObjects from "./assets/computer-objects.png";
+import computerObjects from "./assets/computer-objects.webp";
 import { actorHand, type Actor, type WorldState } from "./world";
 import { Mouth, type MouthPose } from "./Mouth";
 import { walkingPose, bendJoint } from "./presentation";

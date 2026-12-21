@@ -513,3 +513,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+#root .gl-overview {
+  background: #faf8f4;
+}
+#root .gl-overview > main {
+  width: 100%;
+  max-width: 1180px;
+  padding: 18px clamp(16px, 3vw, 32px) 32px;
+}

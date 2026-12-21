@@ -1,5 +1,7 @@
 # Chapters 1–4 delivery contract
 
+Scope clarification: builder:majid applies to lesson visuals and quizzes only. All activity deletion, replacement and rebuilding is assigned and authorized to builder:khuzaima under plans/all-chapters-activity-handoff.md.
+
 Status: implementation authorized by Majid's direct continuation instruction, 26 November 2026.
 Owner: Majid. Lock: builder:majid. Branch: build/cleanup-01. Review channel: draft PR #18.
 

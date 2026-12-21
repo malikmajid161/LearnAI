@@ -711,3 +711,185 @@ html[lang="ur"] .course-shell.learning-home .course-hero::before {
     margin: 8px 0 16px;
   }
 }
+
+.course-shell.course-landing {
+  background: #faf7f1;
+  color: #162640;
+}
+
+.course-landing > .topbar {
+  min-height: 60px;
+  padding-block: 6px;
+  background: #faf7f1;
+}
+
+.course-landing .brand-wordmark {
+  width: 136px;
+  height: 42px;
+}
+
+.course-shell.course-landing .course-main {
+  max-width: 1240px;
+  padding: 16px 24px 32px;
+}
+
+.course-shell.course-landing .course-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  gap: 12px;
+  align-items: stretch;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid #e1ebe5;
+  border-radius: 24px;
+  background: #edf5ef;
+}
+
+.course-shell.course-landing .course-hero::before,
+.course-shell.course-landing .course-hero::after {
+  content: none;
+}
+
+.course-shell.course-landing .course-hero > div:first-child {
+  width: auto;
+  max-width: none;
+  align-self: center;
+  padding: clamp(12px, 3vw, 34px);
+}
+
+.course-shell.course-landing .course-hero h1 {
+  color: #162640;
+  margin: 10px 0;
+  font-size: clamp(30px, 4.5vw, 58px);
+}
+
+.course-shell.course-landing .course-hero h1 span {
+  display: block;
+}
+
+.course-shell.course-landing .course-hero h1 span:last-child {
+  color: #0b7069;
+}
+
+.course-shell.course-landing .course-hero p {
+  color: #405268;
+  font-size: clamp(14px, 1.5vw, 17px);
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.course-landing .course-hero .primary {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.home-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  color: #36526a;
+  font-size: 13px;
+}
+
+.home-hero-facts span,
+.home-hero-photo figcaption span {
+  margin-inline-end: 6px;
+  color: #08756f;
+}
+
+.home-hero-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 17px;
+  min-height: 220px;
+}
+
+.home-hero-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.home-hero-photo figcaption {
+  position: absolute;
+  inset-inline-start: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #162640;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.home-learning-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.home-learning-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #cfe5df;
+  border-radius: 12px;
+  background: #eef7f2;
+}
+
+.home-learning-features li:nth-child(2) {
+  background: #f5f0f9;
+  border-color: #e3d9ef;
+}
+
+.home-learning-features li:nth-child(3) {
+  background: #fcf3e9;
+  border-color: #eedcc9;
+}
+
+.home-learning-features li > span {
+  flex: 0 0 28px;
+  text-align: center;
+  color: #086e68;
+  font-size: 24px;
+}
+
+.home-learning-features h2,
+.home-learning-features p {
+  margin: 0;
+}
+
+.home-learning-features h2 {
+  color: #162640;
+  font-size: 15px;
+}
+
+.home-learning-features p,
+.home-landing-footer {
+  color: #405268;
+  font-size: 13px;
+}
+
+.home-landing-footer {
+  margin: 12px 0 20px;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .course-shell.course-landing .course-hero,
+  .home-learning-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
