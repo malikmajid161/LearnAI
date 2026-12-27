@@ -1,0 +1,77 @@
+{
+  "id": "8.1",
+  "chapter": 8,
+  "lesson": 1,
+  "title": {
+    "en": "How text models work",
+    "ur": "ٹیکسٹ ماڈل کیسے کام کرتے ہیں"
+  },
+  "scenario": {
+    "en": "The library notice",
+    "ur": "لائبریری کا نوٹس"
+  },
+  "kind": "language",
+  "internet": "none",
+  "audio_status": {
+    "en": "to be generated offline with Microsoft Edge neural voices; listening review pending",
+    "ur": "to be generated offline; Urdu wording needs human review"
+  },
+  "sections": [
+    {
+      "id": "8.1.1",
+      "title": "8.1.1.title",
+      "narration": "8.1.1.n",
+      "view": "language",
+      "stage": "example"
+    },
+    {
+      "id": "8.1.2",
+      "title": "8.1.2.title",
+      "narration": "8.1.2.n",
+      "view": "language",
+      "stage": "example"
+    },
+    {
+      "id": "8.1.3",
+      "title": "8.1.3.title",
+      "narration": "8.1.3.n",
+      "view": "language",
+      "stage": "simple"
+    },
+    {
+      "id": "8.1.4",
+      "title": "8.1.4.title",
+      "narration": "8.1.4.n",
+      "view": "language",
+      "stage": "technical"
+    },
+    {
+      "id": "8.1.5",
+      "title": "8.1.5.title",
+      "narration": "8.1.5.n",
+      "view": "language",
+      "stage": "technical"
+    },
+    {
+      "id": "8.1.6",
+      "title": "8.1.6.title",
+      "narration": "8.1.6.n",
+      "view": "language",
+      "stage": "technical"
+    },
+    {
+      "id": "8.1.7",
+      "title": "8.1.7.title",
+      "narration": "8.1.7.n",
+      "view": "language",
+      "stage": "example"
+    },
+    {
+      "id": "8.1.8",
+      "title": "8.1.8.title",
+      "narration": "8.1.8.n",
+      "view": "language",
+      "stage": "activity"
+    }
+  ]
+}

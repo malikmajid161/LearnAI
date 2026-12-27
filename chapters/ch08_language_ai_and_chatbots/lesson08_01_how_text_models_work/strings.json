@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "8.1.1.title": {
+      "en": "A computer cannot read",
+      "ur": "کمپیوٹر پڑھ نہیں سکتا"
+    },
+    "8.1.1.n": {
+      "en": "Robo, here is a library notice: the library opens at nine. You read words. A model cannot. It needs numbers, so first we cut the text into pieces.",
+      "ur": "روبو، یہ لائبریری کا ایک نوٹس ہے: the library opens at nine۔ تم الفاظ پڑھ لیتے ہو۔ ماڈل نہیں پڑھ سکتا، اسے اعداد چاہییں، اس لیے پہلے ہم متن کو ٹکڑوں میں کاٹتے ہیں۔"
+    },
+    "8.1.2.title": {
+      "en": "Tokens",
+      "ur": "ٹوکن"
+    },
+    "8.1.2.n": {
+      "en": "Each piece is a token. Our notice has five tokens: the, library, opens, at, nine. A token is a piece of text the model works with. Sometimes it is a whole word, sometimes only part of one.",
+      "ur": "ہر ٹکڑا ایک ٹوکن ہے۔ ہمارے نوٹس میں پانچ ٹوکن ہیں: the، library، opens، at، nine۔ ٹوکن متن کا وہ حصہ ہے جس پر ماڈل کام کرتا ہے۔ کبھی ٹوکن پورا لفظ ہوتا ہے اور کبھی لفظ کا صرف ایک حصہ۔"
+    },
+    "8.1.3.title": {
+      "en": "Token IDs",
+      "ur": "ٹوکن آئی ڈی"
+    },
+    "8.1.3.n": {
+      "en": "Next, every token gets an ID number from a list. In our list the is zero, library is one, opens is two, at is three and nine is four. So the notice becomes zero, one, two, three, four.",
+      "ur": "اب ہر ٹوکن کو فہرست سے ایک آئی ڈی نمبر ملتا ہے۔ ہماری فہرست میں the صفر ہے، library ایک، opens دو، at تین اور nine چار۔ یوں نوٹس بن جاتا ہے: صفر، ایک، دو، تین، چار۔"
+    },
+    "8.1.4.title": {
+      "en": "IDs are not meanings",
+      "ur": "آئی ڈی معنی نہیں"
+    },
+    "8.1.4.n": {
+      "en": "Careful: an ID is only a label. The ID of nine is four, but that does not make nine a small number, and it does not mean nine is close to the word at. The list just numbers words in the order they first appeared.",
+      "ur": "احتیاط: آئی ڈی صرف ایک لیبل ہے۔ nine کی آئی ڈی چار ہے، مگر اس سے نو کوئی چھوٹا عدد نہیں بن جاتا، اور نہ یہ مطلب نکلتا ہے کہ nine لفظ at کے قریب ہے۔ فہرست بس الفاظ کو اسی ترتیب سے نمبر دیتی ہے جس ترتیب سے وہ پہلی بار آئے۔"
+    },
+    "8.1.5.title": {
+      "en": "Counting what follows",
+      "ur": "گنیں کہ آگے کیا آتا ہے"
+    },
+    "8.1.5.n": {
+      "en": "Now we teach the model by counting. In our eight library and canteen notices, the word library is followed by opens three times, closes two times and is once. That is six times in all.",
+      "ur": "اب ہم گنتی سے ماڈل کو سکھاتے ہیں۔ ہمارے آٹھ لائبریری اور کینٹین کے نوٹسز میں لفظ library کے بعد opens تین بار آتا ہے، closes دو بار اور is ایک بار۔ کل چھ بار۔"
+    },
+    "8.1.6.title": {
+      "en": "Next-word probabilities",
+      "ur": "اگلے لفظ کے امکانات"
+    },
+    "8.1.6.n": {
+      "en": "Divide each count by six. Opens gets fifty percent, closes about thirty three percent, and is about seventeen percent. To predict the next token, the model picks from these probabilities. This is next word prediction.",
+      "ur": "ہر گنتی کو چھ سے تقسیم کرو۔ opens کو پچاس فیصد ملتا ہے، closes کو تقریباً تینتیس فیصد، اور is کو تقریباً سترہ فیصد۔ اگلے ٹوکن کی پیش گوئی کے لیے ماڈل انہی امکانات میں سے چنتا ہے۔ اسے اگلے لفظ کی پیش گوئی کہتے ہیں۔"
+    },
+    "8.1.7.title": {
+      "en": "Likely is not true",
+      "ur": "ممکن اور سچ میں فرق"
+    },
+    "8.1.7.n": {
+      "en": "After the word at, nine is the most likely token, about forty three percent. But in our notices the library opens at eight on Fridays. The model only counted patterns. A likely continuation is not the same as a true one.",
+      "ur": "لفظ at کے بعد nine سب سے ممکن ٹوکن ہے، تقریباً تینتالیس فیصد۔ لیکن ہمارے نوٹسز میں لائبریری جمعے کو آٹھ بجے کھلتی ہے۔ ماڈل نے صرف انداز گنے ہیں۔ ممکنہ جواب اور سچا جواب ایک چیز نہیں۔"
+    },
+    "8.1.8.title": {
+      "en": "Try it and predict",
+      "ur": "آزمائیں اور اندازہ لگائیں"
+    },
+    "8.1.8.n": {
+      "en": "Your turn. Pick a word and predict what usually follows it before you see the counts. In short: tokens, IDs, counts, probabilities. Next we see how a chatbot uses this to answer questions, and why it must check its sources.",
+      "ur": "اب تمہاری باری۔ کوئی لفظ چنو اور گنتی دیکھنے سے پہلے اندازہ لگاؤ کہ اس کے بعد عموماً کیا آتا ہے۔ مختصر یہ کہ: ٹوکن، آئی ڈی، گنتی، امکانات۔ اگلی بار دیکھیں گے کہ چیٹ بوٹ سوالوں کے جواب دینے کے لیے یہ کیسے استعمال کرتا ہے، اور اسے اپنے ماخذ کیوں جانچنے چاہییں۔"
+    },
+    "8.1.quiz.1": {
+      "en": "What is a token?",
+      "ur": "ٹوکن کیا ہے؟"
+    },
+    "8.1.quiz.1.0": {
+      "en": "A piece of text the model works with",
+      "ur": "متن کا وہ حصہ جس پر ماڈل کام کرتا ہے"
+    },
+    "8.1.quiz.1.1": {
+      "en": "A password for the model",
+      "ur": "ماڈل کا پاس ورڈ"
+    },
+    "8.1.quiz.1.2": {
+      "en": "A picture of a word",
+      "ur": "لفظ کی تصویر"
+    },
+    "8.1.quiz.1.why": {
+      "en": "A token is a piece of text, often a word or part of a word, that the model handles.",
+      "ur": "ٹوکن متن کا ایک حصہ ہوتا ہے، اکثر پورا لفظ یا لفظ کا ٹکڑا، جسے ماڈل سنبھالتا ہے۔"
+    },
+    "8.1.quiz.2": {
+      "en": "In our list the ID of nine is 4. What does that tell us?",
+      "ur": "ہماری فہرست میں nine کی آئی ڈی 4 ہے۔ اس سے ہمیں کیا پتا چلتا ہے؟"
+    },
+    "8.1.quiz.2.0": {
+      "en": "Only its label in the list, not its meaning",
+      "ur": "صرف فہرست میں اس کا لیبل، معنی نہیں"
+    },
+    "8.1.quiz.2.1": {
+      "en": "That nine is a small number",
+      "ur": "کہ نو ایک چھوٹا عدد ہے"
+    },
+    "8.1.quiz.2.2": {
+      "en": "That nine is close to the word at",
+      "ur": "کہ nine لفظ at کے قریب ہے"
+    },
+    "8.1.quiz.2.why": {
+      "en": "IDs are handed out in order of first appearance, so they are labels and carry no meaning.",
+      "ur": "آئی ڈی پہلی بار آنے کی ترتیب سے دی جاتی ہیں، اس لیے وہ لیبل ہیں اور ان میں کوئی معنی نہیں۔"
+    },
+    "8.1.quiz.3": {
+      "en": "The word library is followed by opens 3 times out of 6. What is the probability of opens?",
+      "ur": "لفظ library کے بعد opens چھ میں سے 3 بار آتا ہے۔ opens کا امکان کیا ہے؟"
+    },
+    "8.1.quiz.3.0": {
+      "en": "50%",
+      "ur": "50%"
+    },
+    "8.1.quiz.3.1": {
+      "en": "30%",
+      "ur": "30%"
+    },
+    "8.1.quiz.3.2": {
+      "en": "3%",
+      "ur": "3%"
+    },
+    "8.1.quiz.3.why": {
+      "en": "3 ÷ 6 = 0.5, which is 50%.",
+      "ur": "3 ÷ 6 = 0.5، یعنی 50%۔"
+    }
+  }
+}

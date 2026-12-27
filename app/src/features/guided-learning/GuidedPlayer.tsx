@@ -1,3 +1,4 @@
+import type { ChapterWorld } from "../narrated-learning/chapter-motion";
 // Plays canonical narrated sections and calculated Chapter 3–4 visual scenes. Owner: Majid.
 import {
   courseProgress,
@@ -20,12 +21,12 @@ import { focusLessonArea } from "../../lesson-focus";
 import { elevenLabsNarration } from "../../elevenlabs-narration";
 
 const speechAssets = import.meta.glob(
-  "../../../../chapters/ch0[3456]*/lesson*/audio/*/mouth-energy.json",
+  "../../../../chapters/ch{0[3-9],10}*/lesson*/audio/*/mouth-energy.json",
   { eager: true, import: "default" },
 ) as Record<string, { step_ms: number; clips: Record<string, number[]> }>;
 
 const narrationAssets = import.meta.glob(
-  "../../../../chapters/ch0[3456]*/lesson*/audio/*/*.mp3",
+  "../../../../chapters/ch{0[3-9],10}*/lesson*/audio/*/*.mp3",
   { eager: true, query: "?url", import: "default" },
 ) as Record<string, string>;
 const displayTime = (value: number) =>
@@ -263,7 +264,7 @@ export function GuidedPlayer({
             </span>
           </div>
           <ChapterStage
-            chapter={(lesson.chapter >= 3 && lesson.chapter <= 6 ? lesson.chapter : 3) as 3 | 4 | 5 | 6}
+            chapter={(lesson.chapter >= 3 && lesson.chapter <= 10 && lesson.chapter !== 7 ? lesson.chapter : 3) as ChapterWorld}
             state={calculated}
             kind={lesson.kind}
             lessonId={lesson.id}
@@ -299,7 +300,7 @@ export function GuidedPlayer({
               >
                 <span>{i + 1}</span>
                 {
-                  chapterWorlds[(lesson.chapter >= 3 && lesson.chapter <= 6 ? lesson.chapter : 3) as 3 | 4 | 5 | 6].method[i][
+                  chapterWorlds[(lesson.chapter >= 3 && lesson.chapter <= 10 && lesson.chapter !== 7 ? lesson.chapter : 3) as ChapterWorld].method[i][
                     language
                   ]
                 }

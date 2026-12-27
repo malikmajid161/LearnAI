@@ -1,3 +1,4 @@
+import type { ChapterWorld } from "./chapter-motion";
 import { LectureHeading } from "./LectureHeading";
 import { LectureFooter } from "./LectureFooter";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
@@ -276,7 +277,7 @@ export function UniformLessonStory({
             chapters={story.chapters}
             clips={clips}
             urls={urls}
-            world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : guided?.chapter === 5 ? 5 : guided?.chapter === 6 ? 6 : 1}
+            world={([3, 4, 5, 6, 8, 9, 10].includes(guided?.chapter ?? 0) ? guided?.chapter : 1) as ChapterWorld}
             renderBoard={board}
             onBeatComplete={(i) => {
               if (guided) recordCourseProgress("section." + story.scenes[i].id);

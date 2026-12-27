@@ -1,0 +1,132 @@
+{
+  "lesson": "8.2",
+  "tasks": [
+    {
+      "id": "8.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange how a careful chatbot answers.",
+        "ur": "ایک محتاط چیٹ بوٹ کے جواب دینے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Find what the student wants",
+            "ur": "پتا کریں کہ طالب علم کیا چاہتا ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Retrieve the best matching notice",
+            "ur": "بہترین ملتا جلتا نوٹس ڈھونڈیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Write an answer from that notice",
+            "ur": "اسی نوٹس سے جواب لکھیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check every claim against the notice",
+            "ur": "ہر دعوے کو نوٹس سے جانچیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Intent, retrieval, answer, then a support check.",
+        "ur": "ارادہ، بازیافت، جواب، پھر بنیاد کی جانچ۔"
+      }
+    },
+    {
+      "id": "8.2.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why not simply trust a fluent answer?",
+        "ur": "روانی سے دیے گئے جواب پر بھروسہ کیوں نہ کیا جائے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Fluent text can still have no support in any source",
+            "ur": "روانی والے متن کی کسی ماخذ میں بنیاد پھر بھی نہ ہو سکتی ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Fluent text is always short",
+            "ur": "روانی والا متن ہمیشہ چھوٹا ہوتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Chatbots never write fluently",
+            "ur": "چیٹ بوٹ کبھی روانی سے نہیں لکھتے"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Fluency describes how the words read; support describes whether a source backs them.",
+        "ur": "روانی بتاتی ہے الفاظ کیسے پڑھے جاتے ہیں؛ بنیاد بتاتی ہے کہ کوئی ماخذ انہیں سہارا دیتا ہے یا نہیں۔"
+      }
+    },
+    {
+      "id": "8.2.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "The scores are hours 2, canteen 1, rules 1, lost 0. Which notice should support the answer?",
+        "ur": "نمبر یہ ہیں: اوقات 2، کینٹین 1، قواعد 1، گمشدہ 0۔ جواب کی بنیاد کون سا نوٹس بنے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Library hours",
+            "ur": "لائبریری کے اوقات"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Canteen menu",
+            "ur": "کینٹین کا مینو"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Lost and found",
+            "ur": "گمشدہ اشیاء"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "The highest score, and clearly above the rest, is the notice to use.",
+        "ur": "سب سے زیادہ نمبر، اور باقیوں سے واضح طور پر اوپر، والا نوٹس استعمال کریں۔"
+      }
+    }
+  ]
+}

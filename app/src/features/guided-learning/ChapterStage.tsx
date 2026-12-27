@@ -28,7 +28,7 @@ export function ChapterStage({
   lessonId,
 }: {
   lessonId?: string;
-  chapter: 3 | 4 | 5 | 6;
+  chapter: number;
   state: CalculatedScene;
   kind: string;
   clock: number;
@@ -46,7 +46,7 @@ export function ChapterStage({
       ? "book"
       : kind === "complexity"
         ? "leaf"
-        : kind === "neural" || kind === "vision"
+        : ["neural", "vision", "language", "generative", "responsible"].includes(kind)
           ? "card"
         : chapter === 4
           ? "fruit"
@@ -83,7 +83,7 @@ export function ChapterStage({
       </div>
       <Suspense fallback={null}>
         <ThreeCharacterScene
-          chapter={chapter}
+          chapter={chapter as ChapterWorld}
           clock={clock}
           duration={duration}
           speaking={speaking}

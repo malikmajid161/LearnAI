@@ -29,6 +29,12 @@ import c61 from "../../../../chapters/ch06_how_computers_see/lesson06_01_images_
 import l62 from "../../../../chapters/ch06_how_computers_see/lesson06_02_what_a_model_sees/learning.json";
 import s62 from "../../../../chapters/ch06_how_computers_see/lesson06_02_what_a_model_sees/strings.json";
 import c62 from "../../../../chapters/ch06_how_computers_see/lesson06_02_what_a_model_sees/scene.json";
+import l81 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_01_how_text_models_work/learning.json";
+import s81 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_01_how_text_models_work/strings.json";
+import c81 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_01_how_text_models_work/scene.json";
+import l82 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_02_how_a_chatbot_responds/learning.json";
+import s82 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_02_how_a_chatbot_responds/strings.json";
+import c82 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_02_how_a_chatbot_responds/scene.json";
 import interfaceStrings from "./strings.json";
 
 export type Language = "en" | "ur";
@@ -70,6 +76,8 @@ export const guidedLessons = [
   register(l52 as unknown as typeof l31, s52, c52),
   register(l61 as unknown as typeof l31, s61, c61),
   register(l62 as unknown as typeof l31, s62, c62),
+  register(l81 as unknown as typeof l31, s81, c81),
+  register(l82 as unknown as typeof l31, s82, c82),
 ];
 export const guideText = (
   key: keyof typeof interfaceStrings,

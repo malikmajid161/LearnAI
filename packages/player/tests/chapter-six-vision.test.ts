@@ -41,8 +41,8 @@ test("lessons 6.1 and 6.2 are registered and locked by default", () => {
   }
   expect(readPage("#/lesson/6.1")).toBe("locked-lesson");
   expect(readPage("#/chapter/6")).toBe("locked-chapter");
-  expect(readPage("#/lesson/6.2", false, true)).toBe("guided-course");
-  expect(readPage("#/lesson/6.3", false, true)).toBe("locked-lesson");
+  expect(readPage("#/lesson/6.2", [6])).toBe("guided-course");
+  expect(readPage("#/lesson/6.3", [6])).toBe("locked-lesson");
   const metrics = calculateScene("vision", initialSettings).metrics;
   expect(metrics.map((m) => m.value)).toEqual(["64", "720"]);
 });

@@ -21,9 +21,9 @@ test("lessons 5.1 and 5.2 are registered with matching strings and durations", (
 test("Chapter 5 stays locked by default and opens on request", () => {
   expect(readPage("#/lesson/5.1")).toBe("locked-lesson");
   expect(readPage("#/chapter/5")).toBe("locked-chapter");
-  expect(readPage("#/lesson/5.1", true)).toBe("guided-course");
-  expect(readPage("#/chapter/5/quiz", true)).toBe("guided-course");
-  expect(readPage("#/lesson/5.3", true)).toBe("locked-lesson");
+  expect(readPage("#/lesson/5.1", [5])).toBe("guided-course");
+  expect(readPage("#/chapter/5/quiz", [5])).toBe("guided-course");
+  expect(readPage("#/lesson/5.3", [5])).toBe("locked-lesson");
 });
 
 test("the narrated numbers match the computed network", () => {

@@ -1,0 +1,132 @@
+{
+  "lesson": "8.1",
+  "tasks": [
+    {
+      "id": "8.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange how text becomes a prediction.",
+        "ur": "متن سے پیش گوئی بننے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Cut the text into tokens",
+            "ur": "متن کو ٹوکنز میں کاٹیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Give each token an ID",
+            "ur": "ہر ٹوکن کو آئی ڈی دیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Count what follows each token",
+            "ur": "گنیں کہ ہر ٹوکن کے بعد کیا آتا ہے"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Turn the counts into probabilities",
+            "ur": "گنتیوں کو امکانات میں بدلیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Tokens first, then IDs, then counts, then probabilities.",
+        "ur": "پہلے ٹوکن، پھر آئی ڈی، پھر گنتی، پھر امکانات۔"
+      }
+    },
+    {
+      "id": "8.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why can the most likely next word still be wrong?",
+        "ur": "سب سے ممکن اگلا لفظ پھر بھی غلط کیوں ہو سکتا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The model only counted patterns in its examples",
+            "ur": "ماڈل نے صرف اپنی مثالوں کے انداز گنے ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Probabilities are chosen at random",
+            "ur": "امکانات بے ترتیب چنے جاتے ہیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Counting never works",
+            "ur": "گنتی کبھی کام نہیں کرتی"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A likely continuation reflects the examples, not a check against the facts.",
+        "ur": "ممکنہ جواب مثالوں کی عکاسی کرتا ہے، حقائق سے جانچ نہیں۔"
+      }
+    },
+    {
+      "id": "8.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "After the word at, nine follows 3 times out of 7. About what is its probability?",
+        "ur": "لفظ at کے بعد nine سات میں سے 3 بار آتا ہے۔ اس کا امکان تقریباً کتنا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "43%",
+            "ur": "43%"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "30%",
+            "ur": "30%"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "70%",
+            "ur": "70%"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "3 ÷ 7 is about 0.43.",
+        "ur": "3 ÷ 7 تقریباً 0.43 بنتا ہے۔"
+      }
+    }
+  ]
+}
