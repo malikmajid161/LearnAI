@@ -1,0 +1,140 @@
+{
+  "lesson": "9.2",
+  "tasks": [
+    {
+      "id": "9.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the revisions from first to last.",
+        "ur": "نظرثانیوں کو پہلے سے آخر تک ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "make a poster",
+            "ur": "make a poster"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "add the audience: class 9 students",
+            "ur": "سامعین شامل کریں: نویں جماعت کے طلبہ"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "add the purpose: invite them to the science fair",
+            "ur": "مقصد شامل کریں: انہیں سائنس میلے میں بلانا"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "add the format: A4 portrait, a title, three short lines",
+            "ur": "شکل شامل کریں: اے فور عمودی، عنوان، تین چھوٹی سطریں"
+          }
+        },
+        {
+          "id": "4",
+          "text": {
+            "en": "add the limits: under 30 words, no student names",
+            "ur": "حدود شامل کریں: تیس الفاظ سے کم، طلبہ کے نام نہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "explanation": {
+        "en": "Each revision adds one part, so the score rises from 0 to 4 step by step.",
+        "ur": "ہر نظرثانی ایک حصہ بڑھاتی ہے، اس لیے اسکور 0 سے 4 تک قدم بہ قدم بڑھتا ہے۔"
+      }
+    },
+    {
+      "id": "9.2.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why change one thing at a time?",
+        "ur": "ایک وقت میں ایک چیز کیوں بدلیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "So we can tell which change made the difference",
+            "ur": "تاکہ پتا چلے کس تبدیلی نے فرق ڈالا"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Because tools allow only one change",
+            "ur": "کیونکہ ٹول ایک ہی تبدیلی مانتے ہیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "To make the prompt shorter",
+            "ur": "پرامپٹ چھوٹا کرنے کے لیے"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "With one change per step, any better or worse result can be traced to that change.",
+        "ur": "ہر قدم پر ایک تبدیلی ہو تو بہتر یا بدتر نتیجے کو اسی تبدیلی سے جوڑا جا سکتا ہے۔"
+      }
+    },
+    {
+      "id": "9.2.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "A prompt contains a classmate's phone number. What should you do?",
+        "ur": "ایک پرامپٹ میں ہم جماعت کا فون نمبر ہے۔ آپ کو کیا کرنا چاہیے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Remove it, because the tool does not need it",
+            "ur": "اسے ہٹا دیں، کیونکہ ٹول کو اس کی ضرورت نہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Keep it to be precise",
+            "ur": "درست رہنے کے لیے رکھیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Add her address too",
+            "ur": "اس کا پتا بھی شامل کر دیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Share only what the task needs; a poster does not need anyone's phone number.",
+        "ur": "صرف وہ شیئر کریں جو کام کو چاہیے؛ پوسٹر کو کسی کا فون نمبر نہیں چاہیے۔"
+      }
+    }
+  ]
+}

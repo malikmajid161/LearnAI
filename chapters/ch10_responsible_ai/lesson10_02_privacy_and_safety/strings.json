@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "10.2.1.title": {
+      "en": "A request with extra details",
+      "ur": "اضافی تفصیلات والی درخواست"
+    },
+    "10.2.1.n": {
+      "en": "Robo, a student writes a request for the poster tool. It includes a name, a class, a roll number and a phone number, and then says: wants a poster for the science fair. This is a fictional record, but we treat it as if it were real.",
+      "ur": "روبو، ایک طالب علم پوسٹر ٹول کے لیے درخواست لکھتا ہے۔ اس میں ایک نام، ایک جماعت، ایک رول نمبر اور ایک فون نمبر ہے، اور پھر لکھا ہے: wants a poster for the science fair۔ یہ فرضی ریکارڈ ہے، مگر ہم اسے ایسے لیتے ہیں جیسے وہ اصل ہو۔"
+    },
+    "10.2.2.title": {
+      "en": "Personal data",
+      "ur": "ذاتی معلومات"
+    },
+    "10.2.2.n": {
+      "en": "Personal data is information that can point to a real person: a name, a face, a roll number, a phone number, an address. Put together, even a name and a class can find one student.",
+      "ur": "ذاتی معلومات وہ ہیں جو کسی اصل شخص تک پہنچا سکیں: نام، چہرہ، رول نمبر، فون نمبر، پتا۔ مل کر تو نام اور جماعت بھی ایک طالب علم کو ڈھونڈ سکتے ہیں۔"
+    },
+    "10.2.3.title": {
+      "en": "Find it",
+      "ur": "اسے ڈھونڈیں"
+    },
+    "10.2.3.n": {
+      "en": "Let us find the details in the request. We find four: a name, a class, a roll number and a phone number. The poster needs none of them.",
+      "ur": "آؤ درخواست میں تفصیلات ڈھونڈیں۔ ہمیں چار ملتی ہیں: ایک نام، ایک جماعت، ایک رول نمبر اور ایک فون نمبر۔ پوسٹر کو ان میں سے کسی کی ضرورت نہیں۔"
+    },
+    "10.2.4.title": {
+      "en": "Remove what is not needed",
+      "ur": "غیر ضروری ہٹائیں"
+    },
+    "10.2.4.n": {
+      "en": "Remove what the task does not need. What is left is: wants a poster for the science fair. Four details gone, and the task is just as clear. Share only the information needed for the task.",
+      "ur": "جس کی کام کو ضرورت نہیں اسے ہٹا دو۔ باقی بچتا ہے: wants a poster for the science fair۔ چار تفصیلات ہٹ گئیں اور کام اتنا ہی واضح ہے۔ صرف وہ معلومات شیئر کریں جو کام کے لیے ضروری ہوں۔"
+    },
+    "10.2.5.title": {
+      "en": "Faces and photos",
+      "ur": "چہرے اور تصویریں"
+    },
+    "10.2.5.n": {
+      "en": "Photos need the same care. A student's face is personal data. For a poster, use a drawing, a licensed sample picture, or a photo of someone who gave clear permission.",
+      "ur": "تصویروں میں بھی یہی احتیاط ہے۔ طالب علم کا چہرہ ذاتی معلومات ہے۔ پوسٹر کے لیے ڈرائنگ، لائسنس والی نمونہ تصویر، یا ایسے شخص کی تصویر استعمال کرو جس نے صاف اجازت دی ہو۔"
+    },
+    "10.2.6.title": {
+      "en": "Online tools",
+      "ur": "آن لائن ٹولز"
+    },
+    "10.2.6.n": {
+      "en": "Online tools may store what you type. So never paste real student information into one. Use fictional records for practice, like the one in this lesson.",
+      "ur": "آن لائن ٹولز آپ کا لکھا ہوا محفوظ رکھ سکتے ہیں۔ اس لیے کسی میں اصل طلبہ کی معلومات کبھی مت ڈالو۔ مشق کے لیے فرضی ریکارڈ استعمال کرو، جیسا اس سبق میں ہے۔"
+    },
+    "10.2.7.title": {
+      "en": "When unsure, ask",
+      "ur": "یقین نہ ہو تو پوچھیں"
+    },
+    "10.2.7.n": {
+      "en": "If you are not sure a detail is needed, ask your teacher before sharing it. And if you must keep a record, keep it where only the right people can open it.",
+      "ur": "اگر یقین نہ ہو کہ کوئی تفصیل ضروری ہے تو شیئر کرنے سے پہلے اپنے استاد سے پوچھو۔ اور اگر ریکارڈ رکھنا ہی پڑے تو ایسی جگہ رکھو جہاں صرف مناسب لوگ اسے کھول سکیں۔"
+    },
+    "10.2.8.title": {
+      "en": "Try it and rewrite",
+      "ur": "آزمائیں اور دوبارہ لکھیں"
+    },
+    "10.2.8.n": {
+      "en": "Your turn. Take the request, underline each personal detail, and rewrite it safely. In short: find personal data, remove what the task does not need, and use fictional or permitted material. Next we look at misinformation.",
+      "ur": "اب تمہاری باری۔ درخواست لو، ہر ذاتی تفصیل کے نیچے لکیر لگاؤ، اور اسے محفوظ طریقے سے دوبارہ لکھو۔ مختصر یہ کہ: ذاتی معلومات پہچانو، جس کی کام کو ضرورت نہیں اسے ہٹاؤ، اور فرضی یا اجازت شدہ مواد استعمال کرو۔ اگلی بار غلط معلومات دیکھیں گے۔"
+    },
+    "10.2.quiz.1": {
+      "en": "Which of these is personal data?",
+      "ur": "ان میں سے کون سی ذاتی معلومات ہے؟"
+    },
+    "10.2.quiz.1.0": {
+      "en": "A student's roll number",
+      "ur": "طالب علم کا رول نمبر"
+    },
+    "10.2.quiz.1.1": {
+      "en": "The word poster",
+      "ur": "لفظ پوسٹر"
+    },
+    "10.2.quiz.1.2": {
+      "en": "The name of the science fair",
+      "ur": "سائنس میلے کا نام"
+    },
+    "10.2.quiz.1.why": {
+      "en": "A roll number can point to one real student.",
+      "ur": "رول نمبر ایک اصل طالب علم تک پہنچا سکتا ہے۔"
+    },
+    "10.2.quiz.2": {
+      "en": "How many personal details are in: a name, a class, a roll number, a phone number, wants a poster?",
+      "ur": "ان میں کتنی ذاتی تفصیلات ہیں: ایک نام، ایک جماعت، ایک رول نمبر، ایک فون نمبر، پوسٹر چاہیے؟"
+    },
+    "10.2.quiz.2.0": {
+      "en": "4",
+      "ur": "4"
+    },
+    "10.2.quiz.2.1": {
+      "en": "2",
+      "ur": "2"
+    },
+    "10.2.quiz.2.2": {
+      "en": "1",
+      "ur": "1"
+    },
+    "10.2.quiz.2.why": {
+      "en": "Name, class, roll number and phone number are four details; wanting a poster is the task.",
+      "ur": "نام، جماعت، رول نمبر اور فون نمبر چار تفصیلات ہیں؛ پوسٹر چاہنا کام ہے۔"
+    },
+    "10.2.quiz.3": {
+      "en": "What should you share with an online tool?",
+      "ur": "آن لائن ٹول کے ساتھ آپ کو کیا شیئر کرنا چاہیے؟"
+    },
+    "10.2.quiz.3.0": {
+      "en": "Only what the task needs",
+      "ur": "صرف وہ جو کام کو چاہیے"
+    },
+    "10.2.quiz.3.1": {
+      "en": "Everything, to be safe",
+      "ur": "سب کچھ، احتیاطاً"
+    },
+    "10.2.quiz.3.2": {
+      "en": "Real student records for practice",
+      "ur": "مشق کے لیے اصل طلبہ کے ریکارڈ"
+    },
+    "10.2.quiz.3.why": {
+      "en": "Sharing less lowers the risk if the tool stores what you type.",
+      "ur": "کم شیئر کرنے سے خطرہ کم ہوتا ہے اگر ٹول آپ کا لکھا محفوظ رکھے۔"
+    }
+  }
+}

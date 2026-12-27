@@ -18,6 +18,8 @@ import {
 } from "./computation";
 import { forward, wateringNetwork } from "./neural";
 import { nextProbabilities, tokenize } from "./language";
+import { factProblems, generate, promptScore, promptSteps } from "./generative";
+import { checked, confidencePoints, groupGap, leafBefore } from "./responsible";
 import { badge, convolve, gridSize, verticalEdge } from "./vision";
 
 export interface SceneSettings {
@@ -89,6 +91,24 @@ export function calculateScene(
   settings: SceneSettings,
   phase = 1,
 ): CalculatedScene {
+  if (kind === "generative") {
+    return {
+      points: [],
+      metrics: [
+        { key: "factProblems", value: String(new Set(factProblems(generate(8))).size) },
+        { key: "promptScore", value: String(promptScore(promptSteps[promptSteps.length - 1])) },
+      ],
+    };
+  }
+  if (kind === "responsible") {
+    return {
+      points: [],
+      metrics: [
+        { key: "groupGap", value: `${Math.round(groupGap(leafBefore) * 100)}` },
+        { key: "evidencePoints", value: String(confidencePoints(checked)) },
+      ],
+    };
+  }
   if (kind === "language") {
     return {
       points: [],

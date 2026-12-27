@@ -1,0 +1,50 @@
+[
+  {
+    "id": "l92.c1.1",
+    "who": "sana",
+    "en": "Robo, a student types: make a poster. The tool must guess everything: for whom, for what, in what shape. A prompt tells the tool the task and useful context. This one tells it almost nothing.",
+    "ur": "روبو، ایک طالب علم لکھتا ہے: make a poster۔ ٹول کو سب کچھ اندازے سے طے کرنا پڑتا ہے: کس کے لیے، کس مقصد سے، کس شکل میں۔ پرامپٹ ٹول کو کام اور ضروری پس منظر بتاتا ہے۔ یہ پرامپٹ تقریباً کچھ نہیں بتاتا۔"
+  },
+  {
+    "id": "l92.c2.1",
+    "who": "robo",
+    "en": "A good brief has four parts: the audience, the purpose, the format and the limits. We can check the prompt, not the result, by asking whether each part is stated. Our first prompt states none of the four.",
+    "ur": "اچھی ہدایت کے چار حصے ہوتے ہیں: سامعین، مقصد، شکل اور حدود۔ ہم نتیجہ نہیں، پرامپٹ کو جانچ سکتے ہیں، یہ پوچھ کر کہ ہر حصہ بیان ہوا ہے یا نہیں۔ ہمارے پہلے پرامپٹ میں چاروں میں سے کوئی حصہ نہیں۔"
+  },
+  {
+    "id": "l92.c3.1",
+    "who": "sana",
+    "en": "Change one thing: add the audience. Make a poster for class nine students. The checklist score moves from zero to one. We changed only one part, so we know which change did it.",
+    "ur": "صرف ایک چیز بدلو: سامعین شامل کرو۔ نویں جماعت کے طلبہ کے لیے پوسٹر بناؤ۔ چیک لسٹ کا اسکور صفر سے ایک ہو جاتا ہے۔ ہم نے صرف ایک حصہ بدلا، اس لیے پتا ہے کہ کس تبدیلی نے فرق ڈالا۔"
+  },
+  {
+    "id": "l92.c4.1",
+    "who": "robo",
+    "en": "Add the purpose: to invite them to the science fair. The score is now two. The tool now knows what the poster should make people do.",
+    "ur": "مقصد شامل کرو: انہیں سائنس میلے میں بلانا۔ اسکور اب دو ہے۔ اب ٹول کو معلوم ہے کہ پوسٹر لوگوں سے کیا کروانا چاہتا ہے۔"
+  },
+  {
+    "id": "l92.c5.1",
+    "who": "sana",
+    "en": "Add the format: A4 portrait, a title and three short lines. The score is three. Then add the limits: under thirty words and no student names. The score is four, all four parts stated.",
+    "ur": "شکل شامل کرو: اے فور عمودی، ایک عنوان اور تین چھوٹی سطریں۔ اسکور تین ہوتا ہے۔ پھر حدود شامل کرو: تیس الفاظ سے کم اور طلبہ کے نام نہیں۔ اسکور چار ہو جاتا ہے، چاروں حصے بیان ہو گئے۔"
+  },
+  {
+    "id": "l92.c6.1",
+    "who": "robo",
+    "en": "Careful what you paste in. If a prompt contains a phone number or an email address, remove it. The tool does not need it for a poster.",
+    "ur": "جو کچھ پرامپٹ میں ڈالو اس کا خیال رکھو۔ اگر اس میں فون نمبر یا ای میل ایڈریس ہو تو اسے نکال دو۔ پوسٹر کے لیے ٹول کو اس کی ضرورت نہیں۔"
+  },
+  {
+    "id": "l92.c7.1",
+    "who": "sana",
+    "en": "A full score means the prompt is complete. It does not mean the poster is good. To judge the result, we must read it against the brief: does it say science fair and Thursday, and does it stay under thirty words?",
+    "ur": "مکمل اسکور کا مطلب ہے کہ پرامپٹ مکمل ہے۔ اس کا یہ مطلب نہیں کہ پوسٹر اچھا ہے۔ نتیجے کو جانچنے کے لیے اسے ہدایت سے ملانا ہوگا: کیا اس میں سائنس میلہ اور جمعرات لکھا ہے، اور کیا وہ تیس الفاظ سے کم ہے؟"
+  },
+  {
+    "id": "l92.c8.1",
+    "who": "robo",
+    "en": "Your turn. Take a short request and add one part at a time, checking the score each time. In short: task, audience, purpose, format, limits, and never private details. Next we make a text and an image together and inspect them.",
+    "ur": "اب تمہاری باری۔ ایک مختصر درخواست لو اور ایک وقت میں ایک حصہ بڑھاتے جاؤ، ہر بار اسکور دیکھو۔ مختصر یہ کہ: کام، سامعین، مقصد، شکل، حدود، اور کبھی نجی معلومات نہیں۔ اگلی بار ہم متن اور تصویر ساتھ بنا کر ان کا معائنہ کریں گے۔"
+  }
+]

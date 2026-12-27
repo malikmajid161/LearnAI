@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "10.3.1.title": {
+      "en": "A message arrives",
+      "ur": "ایک پیغام آتا ہے"
+    },
+    "10.3.1.n": {
+      "en": "Robo, a message in a class chat says: school is closed tomorrow because of a storm. It comes with a picture of dark clouds. This is a fictional message made for practice. Should we share it?",
+      "ur": "روبو، کلاس کے چیٹ میں ایک پیغام آتا ہے: کل طوفان کی وجہ سے اسکول بند ہے۔ ساتھ کالے بادلوں کی تصویر ہے۔ یہ مشق کے لیے بنایا گیا فرضی پیغام ہے۔ کیا ہمیں اسے آگے بھیجنا چاہیے؟"
+    },
+    "10.3.2.title": {
+      "en": "Convincing is not proof",
+      "ur": "قائل کرنا ثبوت نہیں"
+    },
+    "10.3.2.n": {
+      "en": "A convincing picture is not enough evidence. Dark clouds can be from any day and any city. Misinformation is false or misleading information, and it spreads fastest when it feels urgent.",
+      "ur": "قائل کرنے والی تصویر کافی ثبوت نہیں۔ کالے بادل کسی بھی دن، کسی بھی شہر کے ہو سکتے ہیں۔ غلط معلومات وہ ہیں جو جھوٹی یا گمراہ کن ہوں، اور جب وہ فوری لگیں تو سب سے تیزی سے پھیلتی ہیں۔"
+    },
+    "10.3.3.title": {
+      "en": "Check the source",
+      "ur": "ماخذ جانچیں"
+    },
+    "10.3.3.n": {
+      "en": "First, who sent it? An unknown number is a weak source. The school's official notice board is a strong one. Our message came from an unknown sender, so it has zero points so far. Confidence: low.",
+      "ur": "پہلے، کس نے بھیجا؟ نامعلوم نمبر کمزور ماخذ ہے۔ اسکول کا سرکاری نوٹس بورڈ مضبوط ماخذ ہے۔ ہمارا پیغام نامعلوم بھیجنے والے سے آیا، اس لیے ابھی تک صفر پوائنٹ۔ اعتماد: کم۔"
+    },
+    "10.3.4.title": {
+      "en": "Check the date and context",
+      "ur": "تاریخ اور پس منظر جانچیں"
+    },
+    "10.3.4.n": {
+      "en": "Second, when was it written? The message has no date, and the picture could be old. We ask where the picture was taken. With no answer, we cannot count it.",
+      "ur": "دوسرے، یہ کب لکھا گیا؟ پیغام پر کوئی تاریخ نہیں، اور تصویر پرانی ہو سکتی ہے۔ ہم پوچھتے ہیں کہ تصویر کہاں لی گئی۔ جواب نہ ملے تو ہم اسے شمار نہیں کر سکتے۔"
+    },
+    "10.3.5.title": {
+      "en": "Find confirmation",
+      "ur": "تصدیق ڈھونڈیں"
+    },
+    "10.3.5.n": {
+      "en": "Third, look for confirmation that did not come from the same chat. The school notice board has a dated notice that school is closed tomorrow, and a teacher confirms it. That is an official source, a date, and one independent confirmation.",
+      "ur": "تیسرے، ایسی تصدیق ڈھونڈو جو اسی چیٹ سے نہ آئی ہو۔ اسکول کے نوٹس بورڈ پر تاریخ والا نوٹس ہے کہ کل اسکول بند ہے، اور ایک استاد بھی تصدیق کرتا ہے۔ یہ سرکاری ماخذ ہے، ایک تاریخ ہے، اور ایک آزاد تصدیق۔"
+    },
+    "10.3.6.title": {
+      "en": "Count the points",
+      "ur": "پوائنٹ گنیں"
+    },
+    "10.3.6.n": {
+      "en": "Our points: official source two, dated one, confirmation one. Four points, confidence high. The score is a teaching aid, not proof, and a fake can still slip through. But what was zero is now four, because we did the checks.",
+      "ur": "ہمارے پوائنٹ: سرکاری ماخذ دو، تاریخ ایک، تصدیق ایک۔ چار پوائنٹ، اعتماد زیادہ۔ یہ اسکور سیکھنے کا ذریعہ ہے، ثبوت نہیں، اور جعلی چیز پھر بھی نکل سکتی ہے۔ لیکن جو صفر تھا وہ اب چار ہے، کیونکہ ہم نے جانچیں کیں۔"
+    },
+    "10.3.7.title": {
+      "en": "Fake media",
+      "ur": "جعلی میڈیا"
+    },
+    "10.3.7.n": {
+      "en": "Some fake media is made with tools, like a made-up picture or a cloned voice. A deepfake is a fake video or audio of a real person. Do not decide from one visual clue, such as odd hands. Check the source and the context instead.",
+      "ur": "کچھ جعلی میڈیا ٹولز سے بنتا ہے، جیسے گھڑی ہوئی تصویر یا نقل کی ہوئی آواز۔ ڈیپ فیک کسی اصل شخص کی جعلی ویڈیو یا آڈیو ہے۔ صرف ایک نظر آنے والے اشارے پر فیصلہ مت کرو، جیسے عجیب ہاتھ۔ اس کے بجائے ماخذ اور پس منظر جانچو۔"
+    },
+    "10.3.8.title": {
+      "en": "Try it and decide",
+      "ur": "آزمائیں اور فیصلہ کریں"
+    },
+    "10.3.8.n": {
+      "en": "Your turn. Take a message, check its source, date and confirmation, and decide: share, ask, or do not share. In short: pause, find the source, find confirmation, share responsibly. That finishes our course on how AI works and how to use it well.",
+      "ur": "اب تمہاری باری۔ ایک پیغام لو، اس کا ماخذ، تاریخ اور تصدیق جانچو، اور فیصلہ کرو: شیئر کرو، پوچھو، یا شیئر مت کرو۔ مختصر یہ کہ: رکو، ماخذ ڈھونڈو، تصدیق ڈھونڈو، اور ذمہ داری سے شیئر کرو۔ یوں اس کورس میں ہم نے دیکھ لیا کہ اے آئی کیسے کام کرتی ہے اور اسے اچھی طرح کیسے استعمال کیا جائے۔"
+    },
+    "10.3.quiz.1": {
+      "en": "Why is a convincing picture not enough evidence?",
+      "ur": "قائل کرنے والی تصویر کافی ثبوت کیوں نہیں؟"
+    },
+    "10.3.quiz.1.0": {
+      "en": "It can come from any day or place",
+      "ur": "وہ کسی بھی دن یا جگہ کی ہو سکتی ہے"
+    },
+    "10.3.quiz.1.1": {
+      "en": "Pictures are always fake",
+      "ur": "تصویریں ہمیشہ جعلی ہوتی ہیں"
+    },
+    "10.3.quiz.1.2": {
+      "en": "Pictures cannot show weather",
+      "ur": "تصویریں موسم نہیں دکھا سکتیں"
+    },
+    "10.3.quiz.1.why": {
+      "en": "A picture shows how something looked, not when or where; the source and context supply that.",
+      "ur": "تصویر بتاتی ہے کہ چیز کیسی لگی، کب یا کہاں نہیں؛ وہ ماخذ اور پس منظر بتاتے ہیں۔"
+    },
+    "10.3.quiz.2": {
+      "en": "A message has an unknown sender, no date and no confirmation. How many points and what confidence?",
+      "ur": "ایک پیغام کا بھیجنے والا نامعلوم ہے، تاریخ نہیں اور تصدیق نہیں۔ کتنے پوائنٹ اور کون سا اعتماد؟"
+    },
+    "10.3.quiz.2.0": {
+      "en": "0 points, low",
+      "ur": "0 پوائنٹ، کم"
+    },
+    "10.3.quiz.2.1": {
+      "en": "4 points, high",
+      "ur": "4 پوائنٹ، زیادہ"
+    },
+    "10.3.quiz.2.2": {
+      "en": "2 points, medium",
+      "ur": "2 پوائنٹ، درمیانہ"
+    },
+    "10.3.quiz.2.why": {
+      "en": "None of the three checks has been done, so the score is 0.",
+      "ur": "تینوں میں سے کوئی جانچ نہیں ہوئی، اس لیے اسکور 0 ہے۔"
+    },
+    "10.3.quiz.3": {
+      "en": "What is the best thing to share about the school closure?",
+      "ur": "اسکول بند ہونے کے بارے میں سب سے بہتر چیز کیا شیئر کی جائے؟"
+    },
+    "10.3.quiz.3.0": {
+      "en": "The dated official notice",
+      "ur": "تاریخ والا سرکاری نوٹس"
+    },
+    "10.3.quiz.3.1": {
+      "en": "The cloud picture",
+      "ur": "بادلوں کی تصویر"
+    },
+    "10.3.quiz.3.2": {
+      "en": "Nothing ever",
+      "ur": "کبھی کچھ نہیں"
+    },
+    "10.3.quiz.3.why": {
+      "en": "The dated notice from the official source is the evidence; the picture is not.",
+      "ur": "سرکاری ماخذ کا تاریخ والا نوٹس ثبوت ہے؛ تصویر نہیں۔"
+    }
+  }
+}

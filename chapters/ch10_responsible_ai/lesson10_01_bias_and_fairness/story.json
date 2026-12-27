@@ -1,0 +1,119 @@
+{
+  "id": "10.1",
+  "chapters": [
+    {
+      "en": "A good score hides something",
+      "ur": "اچھا اسکور کچھ چھپاتا ہے"
+    },
+    {
+      "en": "Two groups",
+      "ur": "دو گروہ"
+    },
+    {
+      "en": "Compare group errors",
+      "ur": "گروہوں کی غلطیاں ملائیں"
+    },
+    {
+      "en": "Who is left out?",
+      "ur": "کون رہ گیا؟"
+    },
+    {
+      "en": "Improve coverage",
+      "ur": "کوریج بہتر کریں"
+    },
+    {
+      "en": "The overall number",
+      "ur": "مجموعی عدد"
+    },
+    {
+      "en": "The limits",
+      "ur": "حدود"
+    },
+    {
+      "en": "Try it and calculate",
+      "ur": "آزمائیں اور حساب کریں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "10.1.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "responsible",
+      "text": {
+        "en": "Robo, our leaf classifier scored seventy seven percent on thirty test photos. That sounds fine. But where did the mistakes happen? An average can hide who or what gets the mistakes.",
+        "ur": "روبو، ہمارے پتوں کے کلاسیفائر نے تیس ٹیسٹ تصویروں پر ستتر فیصد حاصل کیا۔ یہ ٹھیک لگتا ہے۔ لیکن غلطیاں کہاں ہوئیں؟ اوسط یہ چھپا سکتی ہے کہ غلطیاں کس کے حصے میں آ رہی ہیں۔"
+      }
+    },
+    {
+      "id": "10.1.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "responsible",
+      "text": {
+        "en": "We split the photos by where they were taken: twenty in sunny mornings and ten in shaded evenings. This is a constructed example, made to practise the idea, not a measurement of a real model.",
+        "ur": "ہم تصویروں کو اس بنیاد پر بانٹتے ہیں کہ وہ کہاں لی گئیں: بیس دھوپ والی صبحوں میں اور دس سایے والی شاموں میں۔ یہ ایک بنائی ہوئی مثال ہے جو خیال کی مشق کے لیے ہے، کسی اصل ماڈل کی پیمائش نہیں۔"
+      }
+    },
+    {
+      "id": "10.1.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "responsible",
+      "text": {
+        "en": "In sunny photos, eighteen of twenty are correct: ninety percent. In shaded photos, only five of ten: fifty percent. The gap is forty points. The model works much worse for the shaded group.",
+        "ur": "دھوپ والی تصویروں میں بیس میں سے اٹھارہ درست ہیں: نوے فیصد۔ سایے والی تصویروں میں دس میں سے صرف پانچ: پچاس فیصد۔ فرق چالیس پوائنٹ کا ہے۔ ماڈل سایے والے گروہ کے لیے بہت بدتر چلتا ہے۔"
+      }
+    },
+    {
+      "id": "10.1.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "responsible",
+      "text": {
+        "en": "Why? Look at who the examples leave out. If most training photos were taken on sunny mornings, the model rarely saw shade. That is sampling bias, which we met in Chapter 2. The problem is in the coverage of the data, not in the leaves.",
+        "ur": "کیوں؟ دیکھو کہ مثالوں میں کون شامل نہیں۔ اگر زیادہ تر تربیتی تصویریں دھوپ والی صبحوں کی ہوں تو ماڈل نے سایہ شاذ ہی دیکھا ہوگا۔ یہ نمونے کا تعصب ہے جو ہم نے دوسرے باب میں دیکھا تھا۔ خرابی ڈیٹا کی کوریج میں ہے، پتوں میں نہیں۔"
+      }
+    },
+    {
+      "id": "10.1.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "responsible",
+      "text": {
+        "en": "We add shaded photos to the training examples and test again under the same conditions. Shaded accuracy rises from five of ten to eight of ten: eighty percent. Sunny stays at ninety. The gap is now ten points.",
+        "ur": "ہم تربیتی مثالوں میں سایے والی تصویریں شامل کرتے ہیں اور انہی شرائط پر دوبارہ جانچتے ہیں۔ سایے والی درستگی دس میں سے پانچ سے بڑھ کر دس میں سے آٹھ ہو جاتی ہے: اسی فیصد۔ دھوپ والی نوے پر رہتی ہے۔ اب فرق دس پوائنٹ ہے۔"
+      }
+    },
+    {
+      "id": "10.1.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "responsible",
+      "text": {
+        "en": "The overall score also moved, from seventy seven to eighty seven percent. Notice that the overall number hid the problem before, and it does not show the gap now. We needed the group numbers.",
+        "ur": "مجموعی اسکور بھی ستتر سے بڑھ کر ستاسی فیصد ہو گیا۔ دیکھو کہ مجموعی عدد نے پہلے مسئلہ چھپایا تھا اور اب بھی فرق نہیں دکھاتا۔ ہمیں گروہ وار اعداد کی ضرورت تھی۔"
+      }
+    },
+    {
+      "id": "10.1.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "responsible",
+      "text": {
+        "en": "Careful, Robo. A smaller gap does not prove the model is fair. Ten photos per group is a small test. Other groups, like rainy days or old leaves, may still be missing. Fairness means we keep checking who is left out and where mistakes happen.",
+        "ur": "احتیاط، روبو۔ چھوٹا فرق یہ ثابت نہیں کرتا کہ ماڈل منصفانہ ہے۔ ہر گروہ میں دس تصویریں چھوٹا ٹیسٹ ہے۔ بارش والے دن یا پرانے پتے جیسے دوسرے گروہ اب بھی غائب ہو سکتے ہیں۔ انصاف کا مطلب ہے کہ ہم دیکھتے رہیں کہ مثالوں میں کون شامل نہیں اور غلطیاں کہاں ہوتی ہیں۔"
+      }
+    },
+    {
+      "id": "10.1.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "responsible",
+      "text": {
+        "en": "Your turn. Pick a group, count its correct and total photos, and calculate its accuracy before you see the result. In short: split by group, compare errors, check coverage, retest, stay humble. Next we look at privacy.",
+        "ur": "اب تمہاری باری۔ ایک گروہ چنو، اس کی درست اور کل تصویریں گنو، اور نتیجہ دیکھنے سے پہلے اس کی درستگی نکالو۔ مختصر یہ کہ: گروہ کے لحاظ سے بانٹو، غلطیاں ملاؤ، کوریج جانچو، دوبارہ ٹیسٹ کرو، اور عاجز رہو۔ اگلی بار رازداری دیکھیں گے۔"
+      }
+    }
+  ]
+}

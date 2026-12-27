@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "9.3.1.title": {
+      "en": "From brief to draft",
+      "ur": "ہدایت سے مسودے تک"
+    },
+    "9.3.1.n": {
+      "en": "Robo, we need an invitation for the science fair. The brief says: science fair, Thursday, ten a m, main hall. A tool will write the text and draw a picture. Here we use a saved example, not a fresh generation, so every step can be checked.",
+      "ur": "روبو، ہمیں سائنس میلے کا دعوت نامہ چاہیے۔ ہدایت میں لکھا ہے: سائنس میلہ، جمعرات، صبح دس بجے، مین ہال۔ ایک ٹول متن لکھے گا اور تصویر بنائے گا۔ یہاں ہم ایک محفوظ مثال استعمال کر رہے ہیں، نئی جنریشن نہیں، تاکہ ہر قدم جانچا جا سکے۔"
+    },
+    "9.3.2.title": {
+      "en": "Read the draft",
+      "ur": "مسودہ پڑھیں"
+    },
+    "9.3.2.n": {
+      "en": "The saved draft says: Science Fair, Thursday, 10 a m, Main Hall. Free entry for all. We compare it with the brief, field by field.",
+      "ur": "محفوظ مسودے میں لکھا ہے: Science Fair, Thursday, 10 am, Main Hall. Free entry for all۔ ہم اسے ہدایت سے خانہ بہ خانہ ملاتے ہیں۔"
+    },
+    "9.3.3.title": {
+      "en": "Find the problem",
+      "ur": "مسئلہ ڈھونڈیں"
+    },
+    "9.3.3.n": {
+      "en": "Event, day, time and place all match the brief. But free entry for all is not in the brief. Nobody told the tool that. It is an unsupported claim, so we remove it.",
+      "ur": "تقریب، دن، وقت اور جگہ سب ہدایت سے ملتے ہیں۔ لیکن سب کے لیے مفت داخلہ ہدایت میں نہیں ہے۔ ٹول کو کسی نے یہ نہیں بتایا۔ یہ بے بنیاد دعویٰ ہے، اس لیے ہم اسے ہٹا دیتے ہیں۔"
+    },
+    "9.3.4.title": {
+      "en": "Inspect the picture",
+      "ur": "تصویر کا معائنہ"
+    },
+    "9.3.4.n": {
+      "en": "Now the illustration. Check it like a proofreader: is any text in the picture spelled wrongly, are parts extra or missing, does it show a real person's face? In our saved picture, the word science is spelled wrongly on a banner. That is a defect.",
+      "ur": "اب تصویر۔ اسے پروف ریڈر کی طرح جانچو: کیا تصویر کے اندر کوئی لفظ غلط لکھا ہے، کوئی حصہ زیادہ یا کم ہے، کیا کسی اصل شخص کا چہرہ دکھایا گیا ہے؟ ہماری محفوظ تصویر میں بینر پر لفظ science غلط لکھا ہوا ہے۔ یہ ایک خامی ہے۔"
+    },
+    "9.3.5.title": {
+      "en": "Revise one thing",
+      "ur": "ایک چیز بدلیں"
+    },
+    "9.3.5.n": {
+      "en": "We revise: remove the free entry line, and ask for a picture with no words in it, so we add our own text. We change one thing at a time and keep each version.",
+      "ur": "ہم نظرثانی کرتے ہیں: مفت داخلے والی سطر ہٹاتے ہیں، اور ایسی تصویر مانگتے ہیں جس میں کوئی لفظ نہ ہو، تاکہ اپنا متن خود ڈالیں۔ ہم ایک وقت میں ایک چیز بدلتے ہیں اور ہر ورژن محفوظ رکھتے ہیں۔"
+    },
+    "9.3.6.title": {
+      "en": "Record the provenance",
+      "ur": "ماخذ کا ریکارڈ"
+    },
+    "9.3.6.n": {
+      "en": "Write down where it came from: the tool, the prompt version, the date, what we changed and who checked it. That record is called provenance. Without it, nobody can tell a real photo from a generated picture later.",
+      "ur": "لکھ لو کہ یہ کہاں سے آیا: کون سا ٹول، پرامپٹ کا کون سا ورژن، تاریخ، ہم نے کیا بدلا اور کس نے جانچا۔ اس ریکارڈ کو ماخذ کی تاریخ کہتے ہیں۔ اس کے بغیر بعد میں کوئی اصل تصویر اور بنی ہوئی تصویر میں فرق نہیں کر سکتا۔"
+    },
+    "9.3.7.title": {
+      "en": "Check before sharing",
+      "ur": "شیئر سے پہلے جانچیں"
+    },
+    "9.3.7.n": {
+      "en": "Before you share, check the result against the task. Is every fact in the brief? Is anything invented? Is it labelled as made with a tool? A good looking invitation is not yet a correct one.",
+      "ur": "شیئر کرنے سے پہلے نتیجے کو کام کی ضرورت سے ملا کر دیکھو۔ کیا ہر حقیقت ہدایت میں ہے؟ کیا کچھ گھڑا گیا ہے؟ کیا اس پر لکھا ہے کہ یہ ٹول سے بنا؟ خوبصورت نظر آنے والا دعوت نامہ ابھی درست دعوت نامہ نہیں۔"
+    },
+    "9.3.8.title": {
+      "en": "Try it and record",
+      "ur": "آزمائیں اور ریکارڈ لکھیں"
+    },
+    "9.3.8.n": {
+      "en": "Your turn. Take the draft, list what matches and what does not, then write the provenance record. In short: draft, check the facts, inspect the picture, revise, record. Next we look at bias, privacy and fake media.",
+      "ur": "اب تمہاری باری۔ مسودہ لو، لکھو کیا ملتا ہے اور کیا نہیں، پھر ماخذ کا ریکارڈ لکھو۔ مختصر یہ کہ: مسودہ، حقائق کی جانچ، تصویر کا معائنہ، نظرثانی، ریکارڈ۔ اگلے باب میں ہم تعصب، رازداری اور جعلی میڈیا دیکھیں گے۔"
+    },
+    "9.3.quiz.1": {
+      "en": "A draft invitation says free entry for all, but the brief never says so. What is this?",
+      "ur": "ایک دعوت نامے کے مسودے میں سب کے لیے مفت داخلہ لکھا ہے، مگر ہدایت میں ایسا نہیں۔ یہ کیا ہے؟"
+    },
+    "9.3.quiz.1.0": {
+      "en": "An unsupported claim to remove",
+      "ur": "بے بنیاد دعویٰ جسے ہٹانا چاہیے"
+    },
+    "9.3.quiz.1.1": {
+      "en": "A correct detail",
+      "ur": "درست تفصیل"
+    },
+    "9.3.quiz.1.2": {
+      "en": "A formatting choice",
+      "ur": "فارمیٹنگ کا انتخاب"
+    },
+    "9.3.quiz.1.why": {
+      "en": "The brief does not support it, so it is an invented claim.",
+      "ur": "ہدایت اس کی تائید نہیں کرتی، اس لیے یہ گھڑا ہوا دعویٰ ہے۔"
+    },
+    "9.3.quiz.2": {
+      "en": "What is provenance?",
+      "ur": "ماخذ کی تاریخ (پروویننس) کیا ہے؟"
+    },
+    "9.3.quiz.2.0": {
+      "en": "A record of where the output came from and what was changed",
+      "ur": "اس بات کا ریکارڈ کہ نتیجہ کہاں سے آیا اور کیا بدلا گیا"
+    },
+    "9.3.quiz.2.1": {
+      "en": "The colour of the picture",
+      "ur": "تصویر کا رنگ"
+    },
+    "9.3.quiz.2.2": {
+      "en": "A type of prompt",
+      "ur": "پرامپٹ کی ایک قسم"
+    },
+    "9.3.quiz.2.why": {
+      "en": "Provenance records the tool, prompt version, date, changes and who checked it.",
+      "ur": "پروویننس میں ٹول، پرامپٹ کا ورژن، تاریخ، تبدیلیاں اور جانچنے والا درج ہوتے ہیں۔"
+    },
+    "9.3.quiz.3": {
+      "en": "A generated picture has a misspelled word on a banner. What should you do before sharing?",
+      "ur": "ایک بنی ہوئی تصویر میں بینر پر غلط لکھا لفظ ہے۔ شیئر سے پہلے کیا کرنا چاہیے؟"
+    },
+    "9.3.quiz.3.0": {
+      "en": "Revise or remove it, then check again",
+      "ur": "اسے درست یا حذف کریں، پھر دوبارہ جانچیں"
+    },
+    "9.3.quiz.3.1": {
+      "en": "Share it, nobody reads banners",
+      "ur": "شیئر کر دیں، بینر کوئی نہیں پڑھتا"
+    },
+    "9.3.quiz.3.2": {
+      "en": "Delete the brief",
+      "ur": "ہدایت مٹا دیں"
+    },
+    "9.3.quiz.3.why": {
+      "en": "Defects found in an inspection should be fixed and the result checked again.",
+      "ur": "معائنے میں ملنے والی خامیاں درست کی جائیں اور نتیجہ دوبارہ جانچا جائے۔"
+    }
+  }
+}

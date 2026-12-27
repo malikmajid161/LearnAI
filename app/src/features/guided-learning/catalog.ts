@@ -35,6 +35,24 @@ import c81 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_01_
 import l82 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_02_how_a_chatbot_responds/learning.json";
 import s82 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_02_how_a_chatbot_responds/strings.json";
 import c82 from "../../../../chapters/ch08_language_ai_and_chatbots/lesson08_02_how_a_chatbot_responds/scene.json";
+import l91 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_01_how_generative_ai_works/learning.json";
+import s91 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_01_how_generative_ai_works/strings.json";
+import c91 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_01_how_generative_ai_works/scene.json";
+import l92 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_02_prompt_engineering/learning.json";
+import s92 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_02_prompt_engineering/strings.json";
+import c92 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_02_prompt_engineering/scene.json";
+import l93 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_03_text_and_image_generation/learning.json";
+import s93 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_03_text_and_image_generation/strings.json";
+import c93 from "../../../../chapters/ch09_generative_ai_and_prompt_engineering/lesson09_03_text_and_image_generation/scene.json";
+import l101 from "../../../../chapters/ch10_responsible_ai/lesson10_01_bias_and_fairness/learning.json";
+import s101 from "../../../../chapters/ch10_responsible_ai/lesson10_01_bias_and_fairness/strings.json";
+import c101 from "../../../../chapters/ch10_responsible_ai/lesson10_01_bias_and_fairness/scene.json";
+import l102 from "../../../../chapters/ch10_responsible_ai/lesson10_02_privacy_and_safety/learning.json";
+import s102 from "../../../../chapters/ch10_responsible_ai/lesson10_02_privacy_and_safety/strings.json";
+import c102 from "../../../../chapters/ch10_responsible_ai/lesson10_02_privacy_and_safety/scene.json";
+import l103 from "../../../../chapters/ch10_responsible_ai/lesson10_03_misinformation_and_fake_media/learning.json";
+import s103 from "../../../../chapters/ch10_responsible_ai/lesson10_03_misinformation_and_fake_media/strings.json";
+import c103 from "../../../../chapters/ch10_responsible_ai/lesson10_03_misinformation_and_fake_media/scene.json";
 import interfaceStrings from "./strings.json";
 
 export type Language = "en" | "ur";
@@ -78,6 +96,12 @@ export const guidedLessons = [
   register(l62 as unknown as typeof l31, s62, c62),
   register(l81 as unknown as typeof l31, s81, c81),
   register(l82 as unknown as typeof l31, s82, c82),
+  register(l91 as unknown as typeof l31, s91, c91),
+  register(l92 as unknown as typeof l31, s92, c92),
+  register(l93 as unknown as typeof l31, s93, c93),
+  register(l101 as unknown as typeof l31, s101, c101),
+  register(l102 as unknown as typeof l31, s102, c102),
+  register(l103 as unknown as typeof l31, s103, c103),
 ];
 export const guideText = (
   key: keyof typeof interfaceStrings,

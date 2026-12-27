@@ -1,0 +1,132 @@
+{
+  "lesson": "10.3",
+  "tasks": [
+    {
+      "id": "10.3.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the checks before sharing.",
+        "ur": "شیئر کرنے سے پہلے کی جانچوں کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Pause before sharing",
+            "ur": "شیئر کرنے سے پہلے رکیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Check who sent it",
+            "ur": "دیکھیں کس نے بھیجا"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Check the date and context",
+            "ur": "تاریخ اور پس منظر جانچیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Look for independent confirmation",
+            "ur": "آزاد تصدیق ڈھونڈیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Pause first, then source, date and confirmation.",
+        "ur": "پہلے رکیں، پھر ماخذ، تاریخ اور تصدیق۔"
+      }
+    },
+    {
+      "id": "10.3.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why should you not judge a fake from one visual clue?",
+        "ur": "ایک نظر آنے والے اشارے سے جعلی ہونے کا فیصلہ کیوں نہ کیا جائے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Clues can be wrong or missing; source and context matter",
+            "ur": "اشارے غلط یا غائب ہو سکتے ہیں؛ ماخذ اور پس منظر اہم ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Fakes never have clues",
+            "ur": "جعلی چیزوں میں اشارے کبھی نہیں ہوتے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Clues are always right",
+            "ur": "اشارے ہمیشہ درست ہوتے ہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A clue can mislead either way, so check where the item came from.",
+        "ur": "اشارہ دونوں طرف گمراہ کر سکتا ہے، اس لیے دیکھیں کہ چیز کہاں سے آئی۔"
+      }
+    },
+    {
+      "id": "10.3.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Official source 2 points, dated 1 point, one confirmation 1 point. What is the total?",
+        "ur": "سرکاری ماخذ 2 پوائنٹ، تاریخ 1 پوائنٹ، ایک تصدیق 1 پوائنٹ۔ کل کتنے ہوئے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "4",
+            "ur": "4"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "3",
+            "ur": "3"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "2",
+            "ur": "2"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "2 + 1 + 1 = 4.",
+        "ur": "2 + 1 + 1 = 4۔"
+      }
+    }
+  ]
+}

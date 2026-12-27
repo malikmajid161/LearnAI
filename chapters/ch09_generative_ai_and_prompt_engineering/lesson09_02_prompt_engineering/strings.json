@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "9.2.1.title": {
+      "en": "A first request",
+      "ur": "پہلی درخواست"
+    },
+    "9.2.1.n": {
+      "en": "Robo, a student types: make a poster. The tool must guess everything: for whom, for what, in what shape. A prompt tells the tool the task and useful context. This one tells it almost nothing.",
+      "ur": "روبو، ایک طالب علم لکھتا ہے: make a poster۔ ٹول کو سب کچھ اندازے سے طے کرنا پڑتا ہے: کس کے لیے، کس مقصد سے، کس شکل میں۔ پرامپٹ ٹول کو کام اور ضروری پس منظر بتاتا ہے۔ یہ پرامپٹ تقریباً کچھ نہیں بتاتا۔"
+    },
+    "9.2.2.title": {
+      "en": "Four parts",
+      "ur": "چار حصے"
+    },
+    "9.2.2.n": {
+      "en": "A good brief has four parts: the audience, the purpose, the format and the limits. We can check the prompt, not the result, by asking whether each part is stated. Our first prompt states none of the four.",
+      "ur": "اچھی ہدایت کے چار حصے ہوتے ہیں: سامعین، مقصد، شکل اور حدود۔ ہم نتیجہ نہیں، پرامپٹ کو جانچ سکتے ہیں، یہ پوچھ کر کہ ہر حصہ بیان ہوا ہے یا نہیں۔ ہمارے پہلے پرامپٹ میں چاروں میں سے کوئی حصہ نہیں۔"
+    },
+    "9.2.3.title": {
+      "en": "Add the audience",
+      "ur": "سامعین شامل کریں"
+    },
+    "9.2.3.n": {
+      "en": "Change one thing: add the audience. Make a poster for class nine students. The checklist score moves from zero to one. We changed only one part, so we know which change did it.",
+      "ur": "صرف ایک چیز بدلو: سامعین شامل کرو۔ نویں جماعت کے طلبہ کے لیے پوسٹر بناؤ۔ چیک لسٹ کا اسکور صفر سے ایک ہو جاتا ہے۔ ہم نے صرف ایک حصہ بدلا، اس لیے پتا ہے کہ کس تبدیلی نے فرق ڈالا۔"
+    },
+    "9.2.4.title": {
+      "en": "Add the purpose",
+      "ur": "مقصد شامل کریں"
+    },
+    "9.2.4.n": {
+      "en": "Add the purpose: to invite them to the science fair. The score is now two. The tool now knows what the poster should make people do.",
+      "ur": "مقصد شامل کرو: انہیں سائنس میلے میں بلانا۔ اسکور اب دو ہے۔ اب ٹول کو معلوم ہے کہ پوسٹر لوگوں سے کیا کروانا چاہتا ہے۔"
+    },
+    "9.2.5.title": {
+      "en": "Format and limits",
+      "ur": "شکل اور حدود"
+    },
+    "9.2.5.n": {
+      "en": "Add the format: A4 portrait, a title and three short lines. The score is three. Then add the limits: under thirty words and no student names. The score is four, all four parts stated.",
+      "ur": "شکل شامل کرو: اے فور عمودی، ایک عنوان اور تین چھوٹی سطریں۔ اسکور تین ہوتا ہے۔ پھر حدود شامل کرو: تیس الفاظ سے کم اور طلبہ کے نام نہیں۔ اسکور چار ہو جاتا ہے، چاروں حصے بیان ہو گئے۔"
+    },
+    "9.2.6.title": {
+      "en": "Keep private details out",
+      "ur": "نجی معلومات باہر رکھیں"
+    },
+    "9.2.6.n": {
+      "en": "Careful what you paste in. If a prompt contains a phone number or an email address, remove it. The tool does not need it for a poster.",
+      "ur": "جو کچھ پرامپٹ میں ڈالو اس کا خیال رکھو۔ اگر اس میں فون نمبر یا ای میل ایڈریس ہو تو اسے نکال دو۔ پوسٹر کے لیے ٹول کو اس کی ضرورت نہیں۔"
+    },
+    "9.2.7.title": {
+      "en": "A rubric is not the result",
+      "ur": "چیک لسٹ نتیجہ نہیں"
+    },
+    "9.2.7.n": {
+      "en": "A full score means the prompt is complete. It does not mean the poster is good. To judge the result, we must read it against the brief: does it say science fair and Thursday, and does it stay under thirty words?",
+      "ur": "مکمل اسکور کا مطلب ہے کہ پرامپٹ مکمل ہے۔ اس کا یہ مطلب نہیں کہ پوسٹر اچھا ہے۔ نتیجے کو جانچنے کے لیے اسے ہدایت سے ملانا ہوگا: کیا اس میں سائنس میلہ اور جمعرات لکھا ہے، اور کیا وہ تیس الفاظ سے کم ہے؟"
+    },
+    "9.2.8.title": {
+      "en": "Try it and score",
+      "ur": "آزمائیں اور اسکور دیکھیں"
+    },
+    "9.2.8.n": {
+      "en": "Your turn. Take a short request and add one part at a time, checking the score each time. In short: task, audience, purpose, format, limits, and never private details. Next we make a text and an image together and inspect them.",
+      "ur": "اب تمہاری باری۔ ایک مختصر درخواست لو اور ایک وقت میں ایک حصہ بڑھاتے جاؤ، ہر بار اسکور دیکھو۔ مختصر یہ کہ: کام، سامعین، مقصد، شکل، حدود، اور کبھی نجی معلومات نہیں۔ اگلی بار ہم متن اور تصویر ساتھ بنا کر ان کا معائنہ کریں گے۔"
+    },
+    "9.2.quiz.1": {
+      "en": "What does a prompt tell the tool?",
+      "ur": "پرامپٹ ٹول کو کیا بتاتا ہے؟"
+    },
+    "9.2.quiz.1.0": {
+      "en": "The task and useful context",
+      "ur": "کام اور ضروری پس منظر"
+    },
+    "9.2.quiz.1.1": {
+      "en": "The tool's password",
+      "ur": "ٹول کا پاس ورڈ"
+    },
+    "9.2.quiz.1.2": {
+      "en": "How many people are online",
+      "ur": "کتنے لوگ آن لائن ہیں"
+    },
+    "9.2.quiz.1.why": {
+      "en": "A prompt states the task and the context the tool needs to do it well.",
+      "ur": "پرامپٹ کام اور وہ پس منظر بتاتا ہے جو ٹول کو اچھا کام کرنے کے لیے چاہیے۔"
+    },
+    "9.2.quiz.2": {
+      "en": "The prompt make a poster for class 9 students to invite them to the science fair states which parts?",
+      "ur": "پرامپٹ make a poster for class 9 students to invite them to the science fair کون سے حصے بتاتا ہے؟"
+    },
+    "9.2.quiz.2.0": {
+      "en": "Audience and purpose",
+      "ur": "سامعین اور مقصد"
+    },
+    "9.2.quiz.2.1": {
+      "en": "Format and limits",
+      "ur": "شکل اور حدود"
+    },
+    "9.2.quiz.2.2": {
+      "en": "All four parts",
+      "ur": "چاروں حصے"
+    },
+    "9.2.quiz.2.why": {
+      "en": "It names the audience (class 9 students) and the purpose (invite them), but no format or limits.",
+      "ur": "اس میں سامعین (نویں جماعت کے طلبہ) اور مقصد (انہیں بلانا) ہے، شکل اور حدود نہیں۔"
+    },
+    "9.2.quiz.3": {
+      "en": "A prompt scores four out of four. What does that show?",
+      "ur": "ایک پرامپٹ چار میں سے چار اسکور لیتا ہے۔ اس سے کیا ثابت ہوتا ہے؟"
+    },
+    "9.2.quiz.3.0": {
+      "en": "The prompt is complete, not that the result is good",
+      "ur": "پرامپٹ مکمل ہے، یہ نہیں کہ نتیجہ اچھا ہے"
+    },
+    "9.2.quiz.3.1": {
+      "en": "The poster is perfect",
+      "ur": "پوسٹر بہترین ہے"
+    },
+    "9.2.quiz.3.2": {
+      "en": "The tool is correct",
+      "ur": "ٹول درست ہے"
+    },
+    "9.2.quiz.3.why": {
+      "en": "The checklist looks at the prompt; the result must still be read against the brief.",
+      "ur": "چیک لسٹ پرامپٹ کو دیکھتی ہے؛ نتیجے کو پھر بھی ہدایت سے ملا کر پڑھنا ہوگا۔"
+    }
+  }
+}

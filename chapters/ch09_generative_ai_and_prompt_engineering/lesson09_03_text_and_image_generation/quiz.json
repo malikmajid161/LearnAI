@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "lesson",
+  "chapter": 9,
+  "lesson": "9.3",
+  "questions": [
+    {
+      "id": "9.3.Q.1",
+      "lesson": "9.3",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "image_generation"
+      ],
+      "stem": "9.3.quiz.1",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.3.quiz.1.0"
+        },
+        {
+          "id": "b",
+          "text": "9.3.quiz.1.1"
+        },
+        {
+          "id": "c",
+          "text": "9.3.quiz.1.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "9.3.quiz.1.why"
+    },
+    {
+      "id": "9.3.Q.2",
+      "lesson": "9.3",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "image_generation"
+      ],
+      "stem": "9.3.quiz.2",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.3.quiz.2.0"
+        },
+        {
+          "id": "b",
+          "text": "9.3.quiz.2.1"
+        },
+        {
+          "id": "c",
+          "text": "9.3.quiz.2.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "9.3.quiz.2.why"
+    },
+    {
+      "id": "9.3.Q.3",
+      "lesson": "9.3",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "prompt_iteration"
+      ],
+      "stem": "9.3.quiz.3",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.3.quiz.3.0"
+        },
+        {
+          "id": "b",
+          "text": "9.3.quiz.3.1"
+        },
+        {
+          "id": "c",
+          "text": "9.3.quiz.3.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "9.3.quiz.3.why"
+    }
+  ]
+}

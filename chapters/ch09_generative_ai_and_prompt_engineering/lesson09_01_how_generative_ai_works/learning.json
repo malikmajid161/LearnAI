@@ -1,0 +1,77 @@
+{
+  "id": "9.1",
+  "chapter": 9,
+  "lesson": 1,
+  "title": {
+    "en": "How generative AI works",
+    "ur": "جنریٹو اے آئی کیسے کام کرتی ہے"
+  },
+  "scenario": {
+    "en": "The school event line",
+    "ur": "اسکول کی تقریب کی سطر"
+  },
+  "kind": "generative",
+  "internet": "none",
+  "audio_status": {
+    "en": "to be generated offline with Microsoft Edge neural voices; listening review pending",
+    "ur": "to be generated offline; Urdu wording needs human review"
+  },
+  "sections": [
+    {
+      "id": "9.1.1",
+      "title": "9.1.1.title",
+      "narration": "9.1.1.n",
+      "view": "generative",
+      "stage": "example"
+    },
+    {
+      "id": "9.1.2",
+      "title": "9.1.2.title",
+      "narration": "9.1.2.n",
+      "view": "generative",
+      "stage": "simple"
+    },
+    {
+      "id": "9.1.3",
+      "title": "9.1.3.title",
+      "narration": "9.1.3.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.1.4",
+      "title": "9.1.4.title",
+      "narration": "9.1.4.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.1.5",
+      "title": "9.1.5.title",
+      "narration": "9.1.5.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.1.6",
+      "title": "9.1.6.title",
+      "narration": "9.1.6.n",
+      "view": "generative",
+      "stage": "example"
+    },
+    {
+      "id": "9.1.7",
+      "title": "9.1.7.title",
+      "narration": "9.1.7.n",
+      "view": "generative",
+      "stage": "simple"
+    },
+    {
+      "id": "9.1.8",
+      "title": "9.1.8.title",
+      "narration": "9.1.8.n",
+      "view": "generative",
+      "stage": "activity"
+    }
+  ]
+}

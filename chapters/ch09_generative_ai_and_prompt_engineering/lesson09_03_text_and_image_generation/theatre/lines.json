@@ -1,0 +1,50 @@
+[
+  {
+    "id": "l93.c1.1",
+    "who": "sana",
+    "en": "Robo, we need an invitation for the science fair. The brief says: science fair, Thursday, ten a m, main hall. A tool will write the text and draw a picture. Here we use a saved example, not a fresh generation, so every step can be checked.",
+    "ur": "روبو، ہمیں سائنس میلے کا دعوت نامہ چاہیے۔ ہدایت میں لکھا ہے: سائنس میلہ، جمعرات، صبح دس بجے، مین ہال۔ ایک ٹول متن لکھے گا اور تصویر بنائے گا۔ یہاں ہم ایک محفوظ مثال استعمال کر رہے ہیں، نئی جنریشن نہیں، تاکہ ہر قدم جانچا جا سکے۔"
+  },
+  {
+    "id": "l93.c2.1",
+    "who": "robo",
+    "en": "The saved draft says: Science Fair, Thursday, 10 a m, Main Hall. Free entry for all. We compare it with the brief, field by field.",
+    "ur": "محفوظ مسودے میں لکھا ہے: Science Fair, Thursday, 10 am, Main Hall. Free entry for all۔ ہم اسے ہدایت سے خانہ بہ خانہ ملاتے ہیں۔"
+  },
+  {
+    "id": "l93.c3.1",
+    "who": "sana",
+    "en": "Event, day, time and place all match the brief. But free entry for all is not in the brief. Nobody told the tool that. It is an unsupported claim, so we remove it.",
+    "ur": "تقریب، دن، وقت اور جگہ سب ہدایت سے ملتے ہیں۔ لیکن سب کے لیے مفت داخلہ ہدایت میں نہیں ہے۔ ٹول کو کسی نے یہ نہیں بتایا۔ یہ بے بنیاد دعویٰ ہے، اس لیے ہم اسے ہٹا دیتے ہیں۔"
+  },
+  {
+    "id": "l93.c4.1",
+    "who": "robo",
+    "en": "Now the illustration. Check it like a proofreader: is any text in the picture spelled wrongly, are parts extra or missing, does it show a real person's face? In our saved picture, the word science is spelled wrongly on a banner. That is a defect.",
+    "ur": "اب تصویر۔ اسے پروف ریڈر کی طرح جانچو: کیا تصویر کے اندر کوئی لفظ غلط لکھا ہے، کوئی حصہ زیادہ یا کم ہے، کیا کسی اصل شخص کا چہرہ دکھایا گیا ہے؟ ہماری محفوظ تصویر میں بینر پر لفظ science غلط لکھا ہوا ہے۔ یہ ایک خامی ہے۔"
+  },
+  {
+    "id": "l93.c5.1",
+    "who": "sana",
+    "en": "We revise: remove the free entry line, and ask for a picture with no words in it, so we add our own text. We change one thing at a time and keep each version.",
+    "ur": "ہم نظرثانی کرتے ہیں: مفت داخلے والی سطر ہٹاتے ہیں، اور ایسی تصویر مانگتے ہیں جس میں کوئی لفظ نہ ہو، تاکہ اپنا متن خود ڈالیں۔ ہم ایک وقت میں ایک چیز بدلتے ہیں اور ہر ورژن محفوظ رکھتے ہیں۔"
+  },
+  {
+    "id": "l93.c6.1",
+    "who": "robo",
+    "en": "Write down where it came from: the tool, the prompt version, the date, what we changed and who checked it. That record is called provenance. Without it, nobody can tell a real photo from a generated picture later.",
+    "ur": "لکھ لو کہ یہ کہاں سے آیا: کون سا ٹول، پرامپٹ کا کون سا ورژن، تاریخ، ہم نے کیا بدلا اور کس نے جانچا۔ اس ریکارڈ کو ماخذ کی تاریخ کہتے ہیں۔ اس کے بغیر بعد میں کوئی اصل تصویر اور بنی ہوئی تصویر میں فرق نہیں کر سکتا۔"
+  },
+  {
+    "id": "l93.c7.1",
+    "who": "sana",
+    "en": "Before you share, check the result against the task. Is every fact in the brief? Is anything invented? Is it labelled as made with a tool? A good looking invitation is not yet a correct one.",
+    "ur": "شیئر کرنے سے پہلے نتیجے کو کام کی ضرورت سے ملا کر دیکھو۔ کیا ہر حقیقت ہدایت میں ہے؟ کیا کچھ گھڑا گیا ہے؟ کیا اس پر لکھا ہے کہ یہ ٹول سے بنا؟ خوبصورت نظر آنے والا دعوت نامہ ابھی درست دعوت نامہ نہیں۔"
+  },
+  {
+    "id": "l93.c8.1",
+    "who": "robo",
+    "en": "Your turn. Take the draft, list what matches and what does not, then write the provenance record. In short: draft, check the facts, inspect the picture, revise, record. Next we look at bias, privacy and fake media.",
+    "ur": "اب تمہاری باری۔ مسودہ لو، لکھو کیا ملتا ہے اور کیا نہیں، پھر ماخذ کا ریکارڈ لکھو۔ مختصر یہ کہ: مسودہ، حقائق کی جانچ، تصویر کا معائنہ، نظرثانی، ریکارڈ۔ اگلے باب میں ہم تعصب، رازداری اور جعلی میڈیا دیکھیں گے۔"
+  }
+]

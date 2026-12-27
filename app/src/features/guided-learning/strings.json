@@ -634,5 +634,37 @@
   "topChoice": {
     "en": "Most likely next word",
     "ur": "سب سے ممکن اگلا لفظ"
+  },
+  "chapter9": {
+    "en": "Generative AI and prompts",
+    "ur": "جنریٹو اے آئی اور پرامپٹس"
+  },
+  "overview9": {
+    "en": "See how a model writes new text, how to ask it clearly, and how to check what it makes before you share it.",
+    "ur": "دیکھیں کہ ماڈل نیا متن کیسے لکھتا ہے، اس سے صاف طریقے سے کیسے مانگا جائے، اور شیئر کرنے سے پہلے اس کے بنائے ہوئے کو کیسے جانچا جائے۔"
+  },
+  "chapter10": {
+    "en": "Responsible AI",
+    "ur": "ذمہ دار اے آئی"
+  },
+  "overview10": {
+    "en": "Check who a model fails, keep private details out, and test a message before you trust or share it.",
+    "ur": "دیکھیں کہ ماڈل کس کے لیے ناکام ہوتا ہے، نجی معلومات باہر رکھیں، اور کسی پیغام پر بھروسا یا شیئر کرنے سے پہلے اسے جانچیں۔"
+  },
+  "factProblems": {
+    "en": "Facts that disagree",
+    "ur": "جو حقائق نہیں ملتے"
+  },
+  "promptScore": {
+    "en": "Prompt checklist score",
+    "ur": "پرامپٹ چیک لسٹ کا اسکور"
+  },
+  "groupGap": {
+    "en": "Gap between groups",
+    "ur": "گروہوں کے درمیان فرق"
+  },
+  "evidencePoints": {
+    "en": "Evidence points",
+    "ur": "ثبوت کے پوائنٹ"
   }
 }

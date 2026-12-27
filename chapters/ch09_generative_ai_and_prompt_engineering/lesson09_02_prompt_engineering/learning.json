@@ -1,0 +1,77 @@
+{
+  "id": "9.2",
+  "chapter": 9,
+  "lesson": 2,
+  "title": {
+    "en": "Prompt engineering",
+    "ur": "پرامپٹ انجینئرنگ"
+  },
+  "scenario": {
+    "en": "The exhibition poster",
+    "ur": "نمائش کا پوسٹر"
+  },
+  "kind": "generative",
+  "internet": "none",
+  "audio_status": {
+    "en": "to be generated offline with Microsoft Edge neural voices; listening review pending",
+    "ur": "to be generated offline; Urdu wording needs human review"
+  },
+  "sections": [
+    {
+      "id": "9.2.1",
+      "title": "9.2.1.title",
+      "narration": "9.2.1.n",
+      "view": "generative",
+      "stage": "example"
+    },
+    {
+      "id": "9.2.2",
+      "title": "9.2.2.title",
+      "narration": "9.2.2.n",
+      "view": "generative",
+      "stage": "simple"
+    },
+    {
+      "id": "9.2.3",
+      "title": "9.2.3.title",
+      "narration": "9.2.3.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.2.4",
+      "title": "9.2.4.title",
+      "narration": "9.2.4.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.2.5",
+      "title": "9.2.5.title",
+      "narration": "9.2.5.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.2.6",
+      "title": "9.2.6.title",
+      "narration": "9.2.6.n",
+      "view": "generative",
+      "stage": "technical"
+    },
+    {
+      "id": "9.2.7",
+      "title": "9.2.7.title",
+      "narration": "9.2.7.n",
+      "view": "generative",
+      "stage": "example"
+    },
+    {
+      "id": "9.2.8",
+      "title": "9.2.8.title",
+      "narration": "9.2.8.n",
+      "view": "generative",
+      "stage": "activity"
+    }
+  ]
+}

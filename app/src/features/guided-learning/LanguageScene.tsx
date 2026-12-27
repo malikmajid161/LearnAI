@@ -15,7 +15,7 @@ const L = {
 };
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
-function Bars({ rows, x, y, highlight, lw = 90 }: { rows: { label: string; value: number; text: string }[]; x: number; y: number; highlight?: string; lw?: number }) {
+export function Bars({ rows, x, y, highlight, lw = 90 }: { rows: { label: string; value: number; text: string }[]; x: number; y: number; highlight?: string; lw?: number }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
     <g>
@@ -30,7 +30,7 @@ function Bars({ rows, x, y, highlight, lw = 90 }: { rows: { label: string; value
     </g>
   );
 }
-function Chip({ x, y, w, text, sub, tone = tint }: { x: number; y: number; w: number; text: string; sub?: string; tone?: string }) {
+export function Chip({ x, y, w, text, sub, tone = tint }: { x: number; y: number; w: number; text: string; sub?: string; tone?: string }) {
   return (
     <g>
       <rect x={x} y={y} width={w} height="44" rx="12" fill={tone} stroke={action} strokeWidth="1.5" />

@@ -1,0 +1,119 @@
+{
+  "id": "10.3",
+  "chapters": [
+    {
+      "en": "A message arrives",
+      "ur": "ایک پیغام آتا ہے"
+    },
+    {
+      "en": "Convincing is not proof",
+      "ur": "قائل کرنا ثبوت نہیں"
+    },
+    {
+      "en": "Check the source",
+      "ur": "ماخذ جانچیں"
+    },
+    {
+      "en": "Check the date and context",
+      "ur": "تاریخ اور پس منظر جانچیں"
+    },
+    {
+      "en": "Find confirmation",
+      "ur": "تصدیق ڈھونڈیں"
+    },
+    {
+      "en": "Count the points",
+      "ur": "پوائنٹ گنیں"
+    },
+    {
+      "en": "Fake media",
+      "ur": "جعلی میڈیا"
+    },
+    {
+      "en": "Try it and decide",
+      "ur": "آزمائیں اور فیصلہ کریں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "10.3.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "responsible",
+      "text": {
+        "en": "Robo, a message in a class chat says: school is closed tomorrow because of a storm. It comes with a picture of dark clouds. This is a fictional message made for practice. Should we share it?",
+        "ur": "روبو، کلاس کے چیٹ میں ایک پیغام آتا ہے: کل طوفان کی وجہ سے اسکول بند ہے۔ ساتھ کالے بادلوں کی تصویر ہے۔ یہ مشق کے لیے بنایا گیا فرضی پیغام ہے۔ کیا ہمیں اسے آگے بھیجنا چاہیے؟"
+      }
+    },
+    {
+      "id": "10.3.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "responsible",
+      "text": {
+        "en": "A convincing picture is not enough evidence. Dark clouds can be from any day and any city. Misinformation is false or misleading information, and it spreads fastest when it feels urgent.",
+        "ur": "قائل کرنے والی تصویر کافی ثبوت نہیں۔ کالے بادل کسی بھی دن، کسی بھی شہر کے ہو سکتے ہیں۔ غلط معلومات وہ ہیں جو جھوٹی یا گمراہ کن ہوں، اور جب وہ فوری لگیں تو سب سے تیزی سے پھیلتی ہیں۔"
+      }
+    },
+    {
+      "id": "10.3.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "responsible",
+      "text": {
+        "en": "First, who sent it? An unknown number is a weak source. The school's official notice board is a strong one. Our message came from an unknown sender, so it has zero points so far. Confidence: low.",
+        "ur": "پہلے، کس نے بھیجا؟ نامعلوم نمبر کمزور ماخذ ہے۔ اسکول کا سرکاری نوٹس بورڈ مضبوط ماخذ ہے۔ ہمارا پیغام نامعلوم بھیجنے والے سے آیا، اس لیے ابھی تک صفر پوائنٹ۔ اعتماد: کم۔"
+      }
+    },
+    {
+      "id": "10.3.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "responsible",
+      "text": {
+        "en": "Second, when was it written? The message has no date, and the picture could be old. We ask where the picture was taken. With no answer, we cannot count it.",
+        "ur": "دوسرے، یہ کب لکھا گیا؟ پیغام پر کوئی تاریخ نہیں، اور تصویر پرانی ہو سکتی ہے۔ ہم پوچھتے ہیں کہ تصویر کہاں لی گئی۔ جواب نہ ملے تو ہم اسے شمار نہیں کر سکتے۔"
+      }
+    },
+    {
+      "id": "10.3.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "responsible",
+      "text": {
+        "en": "Third, look for confirmation that did not come from the same chat. The school notice board has a dated notice that school is closed tomorrow, and a teacher confirms it. That is an official source, a date, and one independent confirmation.",
+        "ur": "تیسرے، ایسی تصدیق ڈھونڈو جو اسی چیٹ سے نہ آئی ہو۔ اسکول کے نوٹس بورڈ پر تاریخ والا نوٹس ہے کہ کل اسکول بند ہے، اور ایک استاد بھی تصدیق کرتا ہے۔ یہ سرکاری ماخذ ہے، ایک تاریخ ہے، اور ایک آزاد تصدیق۔"
+      }
+    },
+    {
+      "id": "10.3.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "responsible",
+      "text": {
+        "en": "Our points: official source two, dated one, confirmation one. Four points, confidence high. The score is a teaching aid, not proof, and a fake can still slip through. But what was zero is now four, because we did the checks.",
+        "ur": "ہمارے پوائنٹ: سرکاری ماخذ دو، تاریخ ایک، تصدیق ایک۔ چار پوائنٹ، اعتماد زیادہ۔ یہ اسکور سیکھنے کا ذریعہ ہے، ثبوت نہیں، اور جعلی چیز پھر بھی نکل سکتی ہے۔ لیکن جو صفر تھا وہ اب چار ہے، کیونکہ ہم نے جانچیں کیں۔"
+      }
+    },
+    {
+      "id": "10.3.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "responsible",
+      "text": {
+        "en": "Some fake media is made with tools, like a made-up picture or a cloned voice. A deepfake is a fake video or audio of a real person. Do not decide from one visual clue, such as odd hands. Check the source and the context instead.",
+        "ur": "کچھ جعلی میڈیا ٹولز سے بنتا ہے، جیسے گھڑی ہوئی تصویر یا نقل کی ہوئی آواز۔ ڈیپ فیک کسی اصل شخص کی جعلی ویڈیو یا آڈیو ہے۔ صرف ایک نظر آنے والے اشارے پر فیصلہ مت کرو، جیسے عجیب ہاتھ۔ اس کے بجائے ماخذ اور پس منظر جانچو۔"
+      }
+    },
+    {
+      "id": "10.3.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "responsible",
+      "text": {
+        "en": "Your turn. Take a message, check its source, date and confirmation, and decide: share, ask, or do not share. In short: pause, find the source, find confirmation, share responsibly. That finishes our course on how AI works and how to use it well.",
+        "ur": "اب تمہاری باری۔ ایک پیغام لو، اس کا ماخذ، تاریخ اور تصدیق جانچو، اور فیصلہ کرو: شیئر کرو، پوچھو، یا شیئر مت کرو۔ مختصر یہ کہ: رکو، ماخذ ڈھونڈو، تصدیق ڈھونڈو، اور ذمہ داری سے شیئر کرو۔ یوں اس کورس میں ہم نے دیکھ لیا کہ اے آئی کیسے کام کرتی ہے اور اسے اچھی طرح کیسے استعمال کیا جائے۔"
+      }
+    }
+  ]
+}
