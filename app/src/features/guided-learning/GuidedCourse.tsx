@@ -27,10 +27,10 @@ export function GuidedCourse() {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  const match = hash.match(/lesson\/([345]\.\d)/);
+  const match = hash.match(/lesson\/([3456]\.\d)/);
   const lesson = guidedLessons.find((item) => item.id === match?.[1]);
   const chapter =
-    lesson?.chapter ?? Number(hash.match(/chapter\/([345])/)?.[1] ?? 3);
+    lesson?.chapter ?? Number(hash.match(/chapter\/([3456])/)?.[1] ?? 3);
   const text = (key: Parameters<typeof guideText>[0]) =>
     guideText(key, language);
   const lessons = guidedLessons.filter((item) => item.chapter === chapter);
@@ -91,8 +91,8 @@ export function GuidedCourse() {
           <ChapterSequence
             chapter={chapter}
             language={language}
-            title={text(chapter === 3 ? "chapter3" : chapter === 5 ? "chapter5" : "chapter4")}
-            description={text(chapter === 3 ? "overview3" : chapter === 5 ? "overview5" : "overview4")}
+            title={text(chapter === 3 ? "chapter3" : chapter === 5 ? "chapter5" : chapter === 6 ? "chapter6" : "chapter4")}
+            description={text(chapter === 3 ? "overview3" : chapter === 5 ? "overview5" : chapter === 6 ? "overview6" : "overview4")}
             banner={<ConceptArt kind={chapter === 4 ? "evaluate" : "learn"} />}
             lessons={lessons.map((item, index) => ({
               id: item.id,

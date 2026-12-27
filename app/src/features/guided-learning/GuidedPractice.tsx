@@ -10,7 +10,7 @@ import constants from "../../../../contracts/constants.json";
 import { guideText, type Language } from "./catalog";
 
 const banks = import.meta.glob(
-  "../../../../chapters/ch0[345]*/lesson*/quiz-workflow.json",
+  "../../../../chapters/ch0[3456]*/lesson*/quiz-workflow.json",
   { eager: true, import: "default" },
 ) as Record<string, { lesson: string; tasks: Task[] }>;
 

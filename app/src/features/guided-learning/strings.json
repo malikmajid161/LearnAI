@@ -602,5 +602,21 @@
   "hiddenUnit": {
     "en": "Hidden unit",
     "ur": "چھپا یونٹ"
+  },
+  "chapter6": {
+    "en": "How computers see",
+    "ur": "کمپیوٹر کیسے دیکھتے ہیں"
+  },
+  "overview6": {
+    "en": "Turn a school badge into numbers, then slide a small filter over it to find edges.",
+    "ur": "اسکول کے بیج کو اعداد میں بدلیں، پھر ایک چھوٹا فلٹر سرکا کر کنارے ڈھونڈیں۔"
+  },
+  "gridValues": {
+    "en": "Numbers in the image",
+    "ur": "تصویر کے اعداد"
+  },
+  "edgeStrength": {
+    "en": "Strongest edge",
+    "ur": "سب سے مضبوط کنارہ"
   }
 }

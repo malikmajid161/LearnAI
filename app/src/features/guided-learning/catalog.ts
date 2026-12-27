@@ -23,6 +23,12 @@ import c51 from "../../../../chapters/ch05_neural_networks/lesson05_01_neurons_l
 import l52 from "../../../../chapters/ch05_neural_networks/lesson05_02_how_a_network_learns/learning.json";
 import s52 from "../../../../chapters/ch05_neural_networks/lesson05_02_how_a_network_learns/strings.json";
 import c52 from "../../../../chapters/ch05_neural_networks/lesson05_02_how_a_network_learns/scene.json";
+import l61 from "../../../../chapters/ch06_how_computers_see/lesson06_01_images_as_numbers/learning.json";
+import s61 from "../../../../chapters/ch06_how_computers_see/lesson06_01_images_as_numbers/strings.json";
+import c61 from "../../../../chapters/ch06_how_computers_see/lesson06_01_images_as_numbers/scene.json";
+import l62 from "../../../../chapters/ch06_how_computers_see/lesson06_02_what_a_model_sees/learning.json";
+import s62 from "../../../../chapters/ch06_how_computers_see/lesson06_02_what_a_model_sees/strings.json";
+import c62 from "../../../../chapters/ch06_how_computers_see/lesson06_02_what_a_model_sees/scene.json";
 import interfaceStrings from "./strings.json";
 
 export type Language = "en" | "ur";
@@ -62,6 +68,8 @@ export const guidedLessons = [
   register(l43, s43, c43),
   register(l51 as unknown as typeof l31, s51, c51),
   register(l52 as unknown as typeof l31, s52, c52),
+  register(l61 as unknown as typeof l31, s61, c61),
+  register(l62 as unknown as typeof l31, s62, c62),
 ];
 export const guideText = (
   key: keyof typeof interfaceStrings,

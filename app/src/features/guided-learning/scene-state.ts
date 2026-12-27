@@ -17,6 +17,7 @@ import {
   type XY,
 } from "./computation";
 import { forward, wateringNetwork } from "./neural";
+import { badge, convolve, gridSize, verticalEdge } from "./vision";
 
 export interface SceneSettings {
   steps: number;
@@ -87,6 +88,16 @@ export function calculateScene(
   settings: SceneSettings,
   phase = 1,
 ): CalculatedScene {
+  if (kind === "vision") {
+    const grid = badge();
+    return {
+      points: [],
+      metrics: [
+        { key: "gridValues", value: String(gridSize(grid)) },
+        { key: "edgeStrength", value: String(Math.max(...convolve(grid, verticalEdge).flat())) },
+      ],
+    };
+  }
   if (kind === "neural") {
     const pass = forward(wateringNetwork(), [0.8, 0.5]);
     return {

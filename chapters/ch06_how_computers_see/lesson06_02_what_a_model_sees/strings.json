@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "6.2.1.title": {
+      "en": "Where is the edge?",
+      "ur": "کنارہ کہاں ہے؟"
+    },
+    "6.2.1.n": {
+      "en": "Robo, look at one row across our badge: forty, forty, two hundred twenty. Somewhere there the picture jumps. That jump is an edge, and edges tell a model where shapes are.",
+      "ur": "روبو، ہمارے بیج کی ایک قطار دیکھو: چالیس، چالیس، دو سو بیس۔ کہیں یہاں تصویر اچانک بدلتی ہے۔ یہ چھلانگ ایک کنارہ ہے، اور کنارے ماڈل کو بتاتے ہیں کہ شکلیں کہاں ہیں۔"
+    },
+    "6.2.2.title": {
+      "en": "A small filter",
+      "ur": "ایک چھوٹا فلٹر"
+    },
+    "6.2.2.n": {
+      "en": "A filter is a small grid of weights, here three by three. It looks at a patch of nearby pixels, multiplies each pixel by its weight and adds everything up. This one has minus one on the left and plus one on the right, so it reacts when the right side is brighter.",
+      "ur": "فلٹر وزنوں کی ایک چھوٹی گرڈ ہے، یہاں تین ضرب تین۔ وہ پاس پاس کے پکسلز کے ایک ٹکڑے کو دیکھتا ہے، ہر پکسل کو اس کے وزن سے ضرب دیتا ہے اور سب جمع کر دیتا ہے۔ اس میں بائیں طرف منفی ایک اور دائیں طرف جمع ایک ہے، اس لیے جب دائیں طرف زیادہ روشنی ہو تو یہ ردعمل دیتا ہے۔"
+    },
+    "6.2.3.title": {
+      "en": "One patch by hand",
+      "ur": "ایک ٹکڑا ہاتھ سے"
+    },
+    "6.2.3.n": {
+      "en": "Take the patch where the dark background meets the bright square. Each row is forty, forty, two hundred twenty. Each row gives minus forty plus two hundred twenty, which is one hundred eighty. The middle row counts double, so the total is one hundred eighty times four, seven hundred twenty.",
+      "ur": "وہ ٹکڑا لو جہاں گہرا پس منظر چمکدار چوکور سے ملتا ہے۔ ہر قطار چالیس، چالیس، دو سو بیس ہے۔ ہر قطار منفی چالیس جمع دو سو بیس دیتی ہے، یعنی ایک سو اسّی۔ درمیانی قطار دگنی گنی جاتی ہے، اس لیے کل ایک سو اسّی ضرب چار، سات سو بیس۔"
+    },
+    "6.2.4.title": {
+      "en": "A flat patch",
+      "ur": "ہموار ٹکڑا"
+    },
+    "6.2.4.n": {
+      "en": "Now a patch inside the bright square. Every pixel is two hundred twenty, so the minus and plus parts cancel and the answer is zero. Zero means: no edge here.",
+      "ur": "اب چمکدار چوکور کے اندر ایک ٹکڑا۔ ہر پکسل دو سو بیس ہے، اس لیے منفی اور جمع حصے ایک دوسرے کو کاٹ دیتے ہیں اور جواب صفر آتا ہے۔ صفر کا مطلب ہے: یہاں کوئی کنارہ نہیں۔"
+    },
+    "6.2.5.title": {
+      "en": "The whole map",
+      "ur": "پورا نقشہ"
+    },
+    "6.2.5.n": {
+      "en": "Slide the filter over every patch and we get a new grid, six by six. The left edge of the square lights up with positive numbers, up to seven hundred twenty. The right edge gives negative numbers, down to minus seven hundred twenty.",
+      "ur": "فلٹر کو ہر ٹکڑے پر سرکاؤ تو ایک نئی گرڈ بنتی ہے، چھ ضرب چھ۔ چوکور کا بایاں کنارہ مثبت اعداد سے چمکتا ہے، سات سو بیس تک۔ دایاں کنارہ منفی اعداد دیتا ہے، منفی سات سو بیس تک۔"
+    },
+    "6.2.6.title": {
+      "en": "Filters are weights",
+      "ur": "فلٹر وزن ہیں"
+    },
+    "6.2.6.n": {
+      "en": "These nine filter numbers are weights, just like the weights in our watering network. A vision network is not handed them. It learns them the way it learned weights last time: compare, measure the loss, update, repeat.",
+      "ur": "یہ نو فلٹر نمبر وزن ہیں، بالکل ہمارے پانی دینے والے نیٹ ورک کے وزن کی طرح۔ تصویر دیکھنے والے نیٹ ورک کو یہ لکھ کر نہیں دیے جاتے۔ وہ انہیں خود سیکھتا ہے، اسی طرح جیسے پچھلی بار وزن سیکھے تھے: موازنہ، لاس ناپو، اصلاح کرو، دہراؤ۔"
+    },
+    "6.2.7.title": {
+      "en": "The limits",
+      "ur": "حدود"
+    },
+    "6.2.7.n": {
+      "en": "Be careful, Robo. This filter only finds vertical edges, where left and right differ. It does not know what a badge is. A model combines many filters, and even then it finds patterns in numbers, not meaning.",
+      "ur": "احتیاط، روبو۔ یہ فلٹر صرف عمودی کنارے ڈھونڈتا ہے، یعنی جہاں بائیں اور دائیں میں فرق ہو۔ اسے نہیں پتا کہ بیج کیا ہوتا ہے۔ ماڈل کئی فلٹر ملاتا ہے، پھر بھی وہ اعداد میں انداز ڈھونڈتا ہے، مطلب نہیں سمجھتا۔"
+    },
+    "6.2.8.title": {
+      "en": "Try it and check",
+      "ur": "آزمائیں اور جانچیں"
+    },
+    "6.2.8.n": {
+      "en": "Your turn. Pick a patch and calculate the filter by hand, then check it against the map. In short: pixels are numbers, a filter combines nearby pixels, and edges become large numbers. In the next chapter we train a classifier on real images.",
+      "ur": "اب تمہاری باری۔ ایک ٹکڑا چنو اور فلٹر کا حساب ہاتھ سے کرو، پھر نقشے سے ملاؤ۔ مختصر یہ کہ: پکسل اعداد ہیں، فلٹر پاس کے پکسلز کو ملاتا ہے، اور کنارے بڑے اعداد بن جاتے ہیں۔ اگلے باب میں ہم اصل تصویروں پر ایک کلاسیفائر تربیت دیں گے۔"
+    },
+    "6.2.quiz.1": {
+      "en": "What does a filter do?",
+      "ur": "فلٹر کیا کرتا ہے؟"
+    },
+    "6.2.quiz.1.0": {
+      "en": "It combines nearby pixel values to reveal a pattern",
+      "ur": "پاس پاس کے پکسلز کی قدریں ملا کر کوئی انداز نمایاں کرتا ہے"
+    },
+    "6.2.quiz.1.1": {
+      "en": "It deletes the dark pixels",
+      "ur": "گہرے پکسل مٹا دیتا ہے"
+    },
+    "6.2.quiz.1.2": {
+      "en": "It renames the picture file",
+      "ur": "تصویر کی فائل کا نام بدل دیتا ہے"
+    },
+    "6.2.quiz.1.why": {
+      "en": "A filter multiplies nearby pixels by weights and adds them, which makes patterns such as edges stand out.",
+      "ur": "فلٹر پاس کے پکسلز کو وزن سے ضرب دے کر جمع کرتا ہے، جس سے کنارے جیسے انداز نمایاں ہوتے ہیں۔"
+    },
+    "6.2.quiz.2": {
+      "en": "The vertical-edge filter is applied to a 3 × 3 patch where every pixel is 220. What is the result?",
+      "ur": "عمودی کنارے والا فلٹر ایک 3 × 3 ٹکڑے پر لگایا جاتا ہے جس کا ہر پکسل 220 ہے۔ نتیجہ کیا ہے؟"
+    },
+    "6.2.quiz.2.0": {
+      "en": "0",
+      "ur": "0"
+    },
+    "6.2.quiz.2.1": {
+      "en": "720",
+      "ur": "720"
+    },
+    "6.2.quiz.2.2": {
+      "en": "220",
+      "ur": "220"
+    },
+    "6.2.quiz.2.why": {
+      "en": "The minus and plus weights cancel on equal pixels, so the result is 0: no edge.",
+      "ur": "برابر پکسلز پر منفی اور جمع وزن ایک دوسرے کو کاٹ دیتے ہیں، اس لیے نتیجہ 0 ہے: کوئی کنارہ نہیں۔"
+    },
+    "6.2.quiz.3": {
+      "en": "Where do the filter values of a vision network come from?",
+      "ur": "تصویر دیکھنے والے نیٹ ورک کے فلٹر کی قدریں کہاں سے آتی ہیں؟"
+    },
+    "6.2.quiz.3.0": {
+      "en": "They are learned by training, like other weights",
+      "ur": "وہ دوسرے وزن کی طرح تربیت سے سیکھی جاتی ہیں"
+    },
+    "6.2.quiz.3.1": {
+      "en": "They are typed in by hand every time",
+      "ur": "انہیں ہر بار ہاتھ سے لکھا جاتا ہے"
+    },
+    "6.2.quiz.3.2": {
+      "en": "They are copied from the badge",
+      "ur": "انہیں بیج سے نقل کیا جاتا ہے"
+    },
+    "6.2.quiz.3.why": {
+      "en": "Filter numbers are weights, and a network learns weights by comparing, measuring loss and updating.",
+      "ur": "فلٹر کے نمبر وزن ہیں، اور نیٹ ورک وزن موازنہ، لاس اور اصلاح سے سیکھتا ہے۔"
+    }
+  }
+}

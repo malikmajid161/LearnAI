@@ -1,0 +1,132 @@
+{
+  "lesson": "6.1",
+  "tasks": [
+    {
+      "id": "6.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange how a picture becomes numbers.",
+        "ur": "تصویر کے اعداد بننے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Split the picture into tiny squares called pixels",
+            "ur": "تصویر کو پکسل نامی چھوٹے خانوں میں بانٹیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Measure the brightness of each pixel",
+            "ur": "ہر پکسل کی روشنی ناپیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Store each brightness as a number from 0 to 255",
+            "ur": "ہر روشنی کو 0 سے 255 کے عدد کے طور پر محفوظ کریں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Read the numbers row by row",
+            "ur": "اعداد کو قطار بہ قطار پڑھیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "A picture is cut into pixels, each pixel is measured, and the numbers are stored in order.",
+        "ur": "تصویر پکسلز میں کٹتی ہے، ہر پکسل ناپا جاتا ہے، اور اعداد ترتیب سے محفوظ ہوتے ہیں۔"
+      }
+    },
+    {
+      "id": "6.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why can a pixel not become 260 when we brighten it?",
+        "ur": "روشن کرنے پر پکسل 260 کیوں نہیں بن سکتا؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The largest allowed value is 255",
+            "ur": "سب سے بڑی جائز قدر 255 ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Brightening only works on dark pixels",
+            "ur": "روشنی بڑھانا صرف گہرے پکسل پر چلتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Numbers above 200 are deleted",
+            "ur": "200 سے اوپر کے اعداد مٹ جاتے ہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Each pixel is stored in the range 0 to 255, so larger results are clamped to 255.",
+        "ur": "ہر پکسل 0 سے 255 کی حد میں محفوظ ہوتا ہے، اس لیے بڑا نتیجہ 255 پر روک دیا جاتا ہے۔"
+      }
+    },
+    {
+      "id": "6.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "A 1000 × 1000 colour photo has three channels. How many numbers does it hold?",
+        "ur": "1000 × 1000 کی رنگین تصویر میں تین چینل ہیں۔ اس میں کتنے اعداد ہیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "3,000,000",
+            "ur": "30 لاکھ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "1,000,000",
+            "ur": "10 لاکھ"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "3,000",
+            "ur": "3,000"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "1000 × 1000 × 3 = 3,000,000.",
+        "ur": "1000 × 1000 × 3 = 30 لاکھ۔"
+      }
+    }
+  ]
+}
