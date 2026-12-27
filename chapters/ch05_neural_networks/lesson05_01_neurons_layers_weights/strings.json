@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "5.1.1.title": {
+      "en": "A robot that decides",
+      "ur": "فیصلہ کرنے والا روبوٹ"
+    },
+    "5.1.1.n": {
+      "en": "Robo, imagine a robot that waters the school plants. Should it follow rules we typed in, or can it learn when a plant is thirsty? Today we open it up and see how it decides.",
+      "ur": "روبو، سوچو ایک ایسا روبوٹ جو اسکول کے پودوں کو پانی دیتا ہے۔ کیا وہ ہمارے لکھے ہوئے اصولوں پر چلے، یا خود سیکھ سکتا ہے کہ پودا کب پیاسا ہے؟ آج ہم اسے کھول کر دیکھیں گے کہ وہ فیصلہ کیسے کرتا ہے۔"
+    },
+    "5.1.2.title": {
+      "en": "Two readings",
+      "ur": "دو پیمائشیں"
+    },
+    "5.1.2.n": {
+      "en": "It looks at two readings: how hot the day is, and how dry the soil is. We scale both between zero and one. Zero point eight hot, zero point five dry. These are its inputs, and they are just numbers.",
+      "ur": "وہ دو پیمائشیں دیکھتا ہے: دن کتنا گرم ہے اور مٹی کتنی خشک ہے۔ ہم دونوں کو صفر اور ایک کے درمیان لے آتے ہیں۔ صفر اعشاریہ آٹھ گرمی، صفر اعشاریہ پانچ خشکی۔ یہ اس کے ان پٹ ہیں، اور یہ صرف اعداد ہیں۔"
+    },
+    "5.1.3.title": {
+      "en": "One neuron",
+      "ur": "ایک نیورون"
+    },
+    "5.1.3.n": {
+      "en": "A neuron is like a small committee. Every input gets a vote, but some votes count more. That importance is called a weight. The neuron adds the weighted votes, adds a small bias, and squeezes the total into a number between zero and one.",
+      "ur": "نیورون ایک چھوٹی کمیٹی کی طرح ہے۔ ہر ان پٹ ایک ووٹ دیتا ہے، لیکن کچھ ووٹوں کی اہمیت زیادہ ہوتی ہے۔ اس اہمیت کو وزن کہتے ہیں۔ نیورون وزن والے ووٹ جمع کرتا ہے، تھوڑا سا بائس ملاتا ہے، اور کل کو صفر اور ایک کے درمیان کے عدد میں سمیٹ دیتا ہے۔"
+    },
+    "5.1.4.title": {
+      "en": "Calculate one neuron",
+      "ur": "ایک نیورون کا حساب"
+    },
+    "5.1.4.n": {
+      "en": "Let me calculate the first unit. Zero point five times zero point eight, minus zero point four times zero point five, plus a bias of zero point one, gives zero point three. Squeezing it gives zero point five seven. I computed this, nobody typed it in.",
+      "ur": "میں پہلا یونٹ حساب کر کے دکھاتا ہوں۔ صفر اعشاریہ پانچ ضرب صفر اعشاریہ آٹھ، منفی صفر اعشاریہ چار ضرب صفر اعشاریہ پانچ، جمع صفر اعشاریہ ایک بائس، جواب صفر اعشاریہ تین۔ سمیٹنے پر تقریباً صفر اعشاریہ ستاون بنتا ہے۔ یہ میں نے نکالا ہے، کسی نے لکھ کر نہیں دیا۔"
+    },
+    "5.1.5.title": {
+      "en": "Change one weight",
+      "ur": "ایک وزن بدلیں"
+    },
+    "5.1.5.n": {
+      "en": "A weight changes how much one input affects a unit. Watch. If we raise one weight from zero point six to one point six, the final answer moves from about zero point five five to about zero point six nine. Same inputs, different weight, different decision.",
+      "ur": "وزن یہ بدلتا ہے کہ ایک معلومات کا یونٹ پر کتنا اثر ہو۔ دیکھو۔ اگر ہم ایک وزن صفر اعشاریہ چھ سے بڑھا کر ایک اعشاریہ چھ کر دیں تو آخری جواب تقریباً صفر اعشاریہ پچپن سے بڑھ کر تقریباً صفر اعشاریہ انہتر ہو جاتا ہے۔ ان پٹ وہی، وزن مختلف، فیصلہ مختلف۔"
+    },
+    "5.1.6.title": {
+      "en": "A layer of neurons",
+      "ur": "نیورونز کی ایک پرت"
+    },
+    "5.1.6.n": {
+      "en": "One neuron sees only one pattern. So we place several side by side. That row is called a layer. Both of our hidden units look at the same two readings, but each uses its own weights, so each notices something different.",
+      "ur": "ایک نیورون صرف ایک انداز دیکھتا ہے۔ اس لیے ہم کئی نیورون ساتھ ساتھ رکھتے ہیں۔ اس قطار کو پرت کہتے ہیں۔ ہمارے دونوں چھپے یونٹ انہی دو پیمائشوں کو دیکھتے ہیں، لیکن ہر ایک کے وزن الگ ہیں، اس لیے ہر ایک کو کچھ مختلف نظر آتا ہے۔"
+    },
+    "5.1.7.title": {
+      "en": "The whole network",
+      "ur": "پورا نیٹ ورک"
+    },
+    "5.1.7.n": {
+      "en": "Now chain them. Inputs feed a hidden layer, and the hidden layer feeds one output neuron. Layers connected by weights make a neural network. It is a model: it turns features into a prediction, just like the models you met before.",
+      "ur": "اب انہیں جوڑو۔ ان پٹ چھپی پرت کو دیتے ہیں، اور چھپی پرت ایک آؤٹ پٹ نیورون کو۔ وزن سے جڑی ہوئی پرتوں کو نیورل نیٹ ورک کہتے ہیں۔ یہ ایک ماڈل ہے: یہ فیچرز کو پیش گوئی میں بدلتا ہے، بالکل ان ماڈلز کی طرح جو تم پہلے دیکھ چکے ہو۔"
+    },
+    "5.1.8.title": {
+      "en": "Try it and predict",
+      "ur": "آزمائیں اور اندازہ لگائیں"
+    },
+    "5.1.8.n": {
+      "en": "Your turn. Change a weight and, before you look, predict whether the watering answer goes up or down. Then check the number. In short: inputs, weights, layers, one answer. Next time we see how the weights are learned.",
+      "ur": "اب تمہاری باری۔ کوئی وزن بدلو اور دیکھنے سے پہلے اندازہ لگاؤ کہ پانی کا جواب بڑھے گا یا گھٹے گا۔ پھر عدد دیکھو۔ مختصر یہ کہ: ان پٹ، وزن، پرتیں، اور ایک جواب۔ اگلی بار دیکھیں گے کہ وزن کیسے سیکھے جاتے ہیں۔"
+    },
+    "5.1.quiz.1": {
+      "en": "What does a weight do?",
+      "ur": "ایک وزن کیا کرتا ہے؟"
+    },
+    "5.1.quiz.1.0": {
+      "en": "It sets how much one input affects a unit",
+      "ur": "یہ طے کرتا ہے کہ ایک ان پٹ کا یونٹ پر کتنا اثر ہو"
+    },
+    "5.1.quiz.1.1": {
+      "en": "It stores the name of the plant",
+      "ur": "یہ پودے کا نام محفوظ کرتا ہے"
+    },
+    "5.1.quiz.1.2": {
+      "en": "It makes the screen brighter",
+      "ur": "یہ اسکرین کو روشن کرتا ہے"
+    },
+    "5.1.quiz.1.why": {
+      "en": "A weight scales one input, so a bigger weight gives that input more influence.",
+      "ur": "وزن ایک ان پٹ کو گھٹاتا یا بڑھاتا ہے، اس لیے بڑا وزن اس ان پٹ کو زیادہ اثر دیتا ہے۔"
+    },
+    "5.1.quiz.2": {
+      "en": "A row of neurons side by side is called…",
+      "ur": "ساتھ ساتھ رکھے نیورونز کی قطار کو کہتے ہیں…"
+    },
+    "5.1.quiz.2.0": {
+      "en": "a layer",
+      "ur": "پرت"
+    },
+    "5.1.quiz.2.1": {
+      "en": "a weight",
+      "ur": "وزن"
+    },
+    "5.1.quiz.2.2": {
+      "en": "a reading",
+      "ur": "پیمائش"
+    },
+    "5.1.quiz.2.why": {
+      "en": "Neurons placed side by side that look at the same inputs form a layer.",
+      "ur": "ساتھ ساتھ رکھے نیورونز جو ایک ہی ان پٹ دیکھیں ایک پرت بناتے ہیں۔"
+    },
+    "5.1.quiz.3": {
+      "en": "A neuron receives 0.8 and 0.5 with weights 0.5 and −0.4 and bias 0.1. Before squeezing, its total is…",
+      "ur": "ایک نیورون کو 0.8 اور 0.5 ملتے ہیں، وزن 0.5 اور −0.4، بائس 0.1۔ سمیٹنے سے پہلے اس کا کل کیا ہے؟"
+    },
+    "5.1.quiz.3.0": {
+      "en": "0.3",
+      "ur": "0.3"
+    },
+    "5.1.quiz.3.1": {
+      "en": "0.9",
+      "ur": "0.9"
+    },
+    "5.1.quiz.3.2": {
+      "en": "1.3",
+      "ur": "1.3"
+    },
+    "5.1.quiz.3.why": {
+      "en": "0.5×0.8 = 0.4; −0.4×0.5 = −0.2; 0.4 − 0.2 + 0.1 = 0.3.",
+      "ur": "0.5×0.8 = 0.4؛ −0.4×0.5 = −0.2؛ 0.4 − 0.2 + 0.1 = 0.3۔"
+    }
+  }
+}
