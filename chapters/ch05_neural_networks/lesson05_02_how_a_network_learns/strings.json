@@ -39,7 +39,7 @@
     },
     "5.2.5.n": {
       "en": "When the network has seen every training day once and updated after each one, that is one epoch. An epoch is one pass through the training examples. We repeat the pass again and again, and measure the loss after every epoch.",
-      "ur": "جب نیٹ ورک ہر تربیتی دن کو ایک بار دیکھ لے اور ہر ایک کے بعد اصلاح کر لے، تو یہ ایک ایپک ہے۔ ایپک تربیتی مثالوں پر ایک مکمل بار کام کرنے کو کہتے ہیں۔ ہم یہ دور بار بار دہراتے ہیں اور ہر ایپک کے بعد لاس ناپتے ہیں۔"
+      "ur": "جب نیٹ ورک ہر تربیتی دن کو ایک بار دیکھ لے اور ہر ایک کے بعد اصلاح کر لے، تو یہ ایک ایپک ہے۔ ایپک تربیتی مثالوں پر ایک مکمل بار کام کرنے کو کہتے ہیں۔ ہم یہ چکر بار بار دہراتے ہیں اور ہر ایپک کے بعد لاس ناپتے ہیں۔"
     },
     "5.2.6.title": {
       "en": "The measured curve",
@@ -63,7 +63,7 @@
     },
     "5.2.8.n": {
       "en": "Your turn. Pick a learning rate and a number of epochs, then watch the loss curve. Try a very large rate and see what goes wrong. In short: compare, measure the loss, update, repeat. Next we use this to teach a network to see.",
-      "ur": "اب تمہاری باری۔ لرننگ ریٹ اور ایپک کی تعداد چنو، پھر لاس کا گراف دیکھو۔ بہت بڑا ریٹ آزما کر دیکھو کیا خرابی ہوتی ہے۔ مختصر یہ کہ: موازنہ، لاس ناپو، اصلاح کرو، دہراؤ۔ اگلے باب میں ہم اسی سے نیٹ ورک کو دیکھنا سکھائیں گے۔"
+      "ur": "اب تمہاری باری۔ لرننگ ریٹ اور ایپک کی تعداد چنو، پھر لاس کا گراف دیکھو۔ بہت بڑا ریٹ آزما کر دیکھو کیا خرابی ہوتی ہے۔ مختصر یہ کہ: موازنہ، لاس ناپو، اصلاح کرو، دہراؤ۔ اگلے باب میں ہم اسی طریقے سے نیٹ ورک کو تصویریں دیکھنا سکھائیں گے۔"
     },
     "5.2.quiz.1": {
       "en": "An epoch is…",
