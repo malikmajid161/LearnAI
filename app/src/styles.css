@@ -1,15 +1,15 @@
 /* Styles implementation. Owner: Majid. */
 :root {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #25434a;
-  background: #f3f1e9;
+  color: #0d4a8b;
+  background: #f3f7fb;
   font-synthesis: none;
   font-weight: 400;
-  --ink: #25434a;
+  --ink: #0d4a8b;
   --muted: #72817b;
   --line: #dce2d6;
-  --teal: #245f60;
-  --paper: #fffdf5;
+  --teal: #1263b7;
+  --paper: #f3f7fb;
   --gold: #dfb669;
 }
 * {
@@ -32,9 +32,9 @@ input {
 button {
   cursor: pointer;
   border: 1px solid #d5ddd2;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 10px 16px;
-  background: #fffef9;
+  background: #f3f7fb;
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
@@ -66,13 +66,13 @@ button[aria-pressed="true"] {
   gap: 32px;
   background: var(--teal);
   border-color: var(--teal);
-  color: #fff8e7;
+  color: #f3f7fb;
   padding: 14px 21px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 :where(.primary):hover:where(:not(:disabled)) {
-  background: #174b4e;
-  border-color: #174b4e;
+  background: #0d4a8b;
+  border-color: #0d4a8b;
 }
 .primary span {
   font-size: 22px;
@@ -163,7 +163,7 @@ p {
 }
 .intro-card {
   border: 1px solid var(--line);
-  border-radius: 19px;
+  border-radius: 20px;
   overflow: hidden;
   background: var(--paper);
   display: grid;
@@ -208,7 +208,7 @@ p {
   width: 100%;
   height: auto;
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: 12px;
 }
 .lesson-mode {
   display: flex;
@@ -221,7 +221,7 @@ p {
   gap: 3px;
   background: #e7e9df;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .lesson-mode button {
   padding: 8px 16px;
@@ -246,7 +246,7 @@ p {
 .lesson-surface {
   background: var(--paper);
   border: 1px solid #dce3d8;
-  border-radius: 17px;
+  border-radius: 16px;
   padding: 14px;
   box-shadow: 0 10px 30px #39514706;
   position: relative;
@@ -265,7 +265,7 @@ p {
   height: 3px;
   flex: 1;
   background: #e1e6d9;
-  border-radius: 3px;
+  border-radius: 8px;
 }
 [data-role="beat-strip"] > span[data-done="true"] {
   background: #8ba88b;
@@ -316,9 +316,9 @@ p {
   white-space: nowrap;
 }
 [data-control="play-pause"] {
-  background: #286264;
-  color: #fff9e9;
-  border-color: #286264;
+  background: #1263b7;
+  color: #f3f7fb;
+  border-color: #1263b7;
   min-width: 59px;
 }
 [data-control="hint"] {
@@ -334,7 +334,7 @@ p {
   padding: 14px;
   text-align: center;
   background: #ecf0e4;
-  border-radius: 9px;
+  border-radius: 8px;
   font-size: 13px;
 }
 [data-role="widget-error"] {
@@ -409,9 +409,9 @@ p {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #fdfbf0;
+  background: #f3f7fb;
   border: 1px solid #dde2d4;
-  border-radius: 11px;
+  border-radius: 12px;
   padding: 8px;
   margin-bottom: 8px;
   box-shadow: 0 3px 8px #364e3f03;
@@ -443,7 +443,7 @@ p {
   font-size: 11px;
   color: #9ca38f;
   border: 1px dashed #d1d9c9;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 17px;
   line-height: 1.7;
 }
@@ -481,7 +481,7 @@ p {
   margin-left: auto;
   font-size: 9px;
   background: #e4ebdc;
-  border-radius: 15px;
+  border-radius: 16px;
   padding: 5px 7px;
   font-weight: 500;
 }
@@ -534,7 +534,7 @@ p {
   align-items: center;
 }
 .lesson-settings input {
-  accent-color: #367a73;
+  accent-color: #1263b7;
 }
 .lesson-settings button:last-child {
   margin-left: auto;
@@ -568,7 +568,7 @@ footer {
 .hint-card {
   padding: 15px;
   background: #f4efdb;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 12px;
   margin-top: 14px;
 }
@@ -600,7 +600,7 @@ footer {
 }
 .explore {
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: 16px;
   background: var(--paper);
   padding: 30px;
 }
@@ -648,7 +648,7 @@ footer {
 .experiment-controls input[type="range"] {
   display: block;
   width: 100%;
-  accent-color: #32776d;
+  accent-color: #1263b7;
   margin: 10px 0;
 }
 .select-label {
@@ -659,7 +659,7 @@ footer {
   width: 100%;
   padding: 11px;
   border: 1px solid #d4dfd0;
-  background: #fffef8;
+  background: #f3f7fb;
   border-radius: 8px;
   color: var(--ink);
   font-size: 12px;
@@ -686,7 +686,7 @@ footer {
 .experiment-results {
   background: #f3f5e9;
   border: 1px solid #e1e5d6;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 15px;
 }
 .feature-plot {
@@ -731,7 +731,7 @@ footer {
   margin-left: 8px;
   background: #e6eddf;
   padding: 3px 7px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 11px;
 }
 .training-heading button {
@@ -749,7 +749,7 @@ footer {
   gap: 7px;
   align-items: center;
   border: 1px solid #dce4d6;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 10px;
 }
 .training-item > span {
@@ -765,10 +765,10 @@ footer {
 .training-item select {
   font-size: 11px;
   border: 1px solid #d4dfd0;
-  border-radius: 5px;
+  border-radius: 8px;
   padding: 6px;
   color: var(--ink);
-  background: #fffef8;
+  background: #f3f7fb;
 }
 .training-item button {
   font-size: 18px;
@@ -1002,15 +1002,15 @@ footer {
 .known-examples {
   margin: 26px 0 30px;
   padding: 20px 24px;
-  background: #f3f3e8;
-  border-radius: 13px;
+  background: #f3f7fb;
+  border-radius: 12px;
 }
 .known-examples h3,
 .picture-choice legend,
 .guess-choice legend {
   font-size: 13px;
   font-weight: 650;
-  color: #53716a;
+  color: #1263b7;
   margin: 0 0 15px;
 }
 .known-pictures {
@@ -1022,9 +1022,9 @@ footer {
   display: flex;
   gap: 7px;
   align-items: center;
-  background: #fffdf5;
+  background: #f3f7fb;
   border: 1px solid #e0e4d5;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   font-size: 12px;
 }
@@ -1054,7 +1054,7 @@ footer {
   border-radius: 12px;
 }
 .picture-choice button[aria-pressed="true"] {
-  border: 2px solid #5c9184;
+  border: 2px solid #1263b7;
   background: #edf2e6;
   padding: 11px 9px;
 }
@@ -1082,7 +1082,7 @@ footer {
 }
 .robo-answer {
   background: #eaf0e4;
-  border-radius: 15px;
+  border-radius: 16px;
   border: 1px solid #d7e2d0;
   padding: 20px 25px;
   display: flex;
@@ -1118,9 +1118,9 @@ footer {
 .robo-answer button {
   margin-top: 18px;
   font-size: 12px;
-  color: #fff9eb;
-  background: #356e64;
-  border-color: #356e64;
+  color: #f3f7fb;
+  background: #1263b7;
+  border-color: #1263b7;
 }
 .practice-footer {
   display: flex;
@@ -1180,7 +1180,7 @@ footer {
 }
 /* Material cards and a clear, readable first-lesson answer panel. */
 .simple-practice {
-  background: #fffef8;
+  background: #f3f7fb;
   border-color: #dbe3d7;
   padding: 34px 36px;
   box-shadow: 0 10px 34px #33504407;
@@ -1190,7 +1190,7 @@ footer {
   letter-spacing: -0.65px;
 }
 .known-examples {
-  background: #f4f3e9;
+  background: #f3f7fb;
   border: 1px solid #e6e8db;
   padding: 18px 21px;
 }
@@ -1206,9 +1206,9 @@ footer {
 }
 .picture-choice button {
   position: relative;
-  background: #fffefb;
+  background: #f3f7fb;
   border: 2px solid #e0e5da;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 16px 8px 14px;
   box-shadow: 0 3px 8px #344e3e03;
   transition:
@@ -1218,16 +1218,16 @@ footer {
 .picture-choice button[aria-pressed="true"] {
   padding: 16px 8px 14px;
   background: #eff4e9;
-  border-color: #63978b;
-  box-shadow: 0 0 0 3px #63978b0a;
+  border-color: #1263b7;
+  box-shadow: 0 0 0 3px #1263b70a;
 }
 .picture-choice button[aria-pressed="true"]::after {
   content: "✓";
   position: absolute;
   top: 9px;
   right: 9px;
-  background: #609084;
-  color: #fffef0;
+  background: #1263b7;
+  color: #f3f7fb;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -1252,20 +1252,20 @@ footer {
   min-height: 27px;
 }
 .guess-choice button {
-  border-radius: 9px;
-  background: #fffefa;
+  border-radius: 8px;
+  background: #f3f7fb;
   padding: 11px 13px;
 }
 .guess-choice button[aria-pressed="true"] {
   background: #e5eee1;
   border-color: #94b59e;
-  color: #2c6156;
+  color: #1263b7;
 }
 .simple-practice-grid > div > .primary {
   width: 100%;
   padding: 15px 20px;
   font-size: 14px;
-  border-radius: 11px;
+  border-radius: 12px;
   margin-top: 6px;
 }
 .robo-answer {
@@ -1273,7 +1273,7 @@ footer {
   background: linear-gradient(155deg, #f0f4e9, #e7eee1);
   border: 1px solid #d6e2ce;
   box-shadow: inset 0 1px 0 #fff8;
-  border-radius: 18px;
+  border-radius: 16px;
   justify-content: center;
 }
 .robo-answer > svg {
@@ -1284,7 +1284,7 @@ footer {
 .robo-answer strong {
   font-size: 26px;
   margin-top: 11px;
-  color: #2b5353;
+  color: #1263b7;
 }
 .robo-answer p {
   font-size: 12px;
@@ -1301,16 +1301,16 @@ footer {
 .robo-answer button {
   font-size: 12px;
   padding: 13px 16px;
-  border-radius: 9px;
+  border-radius: 8px;
   line-height: 1.4;
-  background: #356e64;
-  border-color: #356e64;
-  color: #fffbea;
+  background: #1263b7;
+  border-color: #1263b7;
+  color: #f3f7fb;
 }
 .robo-answer button:hover:not(:disabled) {
-  background: #25574f;
-  border-color: #25574f;
-  color: #fffbea;
+  background: #1263b7;
+  border-color: #1263b7;
+  color: #f3f7fb;
 }
 .robo-answer .learned-badge {
   display: flex;
@@ -1400,9 +1400,9 @@ footer {
   font-weight: 500;
 }
 .challenge-workspace {
-  background: #fffef7;
+  background: #f3f7fb;
   border: 1px solid #dce4d7;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 28px;
   box-shadow: 0 10px 32px #36523c06;
 }
@@ -1428,7 +1428,7 @@ footer {
   background: #edf1e6;
   border: 1px solid #dce5d3;
   padding: 13px 18px;
-  border-radius: 13px;
+  border-radius: 12px;
   font-size: 24px;
   font-weight: 650;
   white-space: nowrap;
@@ -1453,7 +1453,7 @@ footer {
   text-align: left;
   padding: 12px;
   border-color: #e0e5d9;
-  background: #f8f8ef;
+  background: #f3f7fb;
 }
 .mission-rail button > span {
   display: grid;
@@ -1475,9 +1475,9 @@ footer {
   background: #eaf1e4;
 }
 .mission-rail button[aria-current="step"] > span {
-  background: #427b6d;
-  border-color: #427b6d;
-  color: #fff9e6;
+  background: #1263b7;
+  border-color: #1263b7;
+  color: #f3f7fb;
 }
 .mission-intro {
   display: flex;
@@ -1531,7 +1531,7 @@ footer {
   margin-left: 8px;
   background: #e9efdf;
   padding: 3px 7px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .tray-heading button {
   font-size: 10px;
@@ -1547,7 +1547,7 @@ footer {
   line-height: 1.8;
   padding: 18px;
   border: 1px dashed #d2dfc9;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #f8f9f0;
   color: #8a977f;
 }
@@ -1561,7 +1561,7 @@ footer {
   padding: 12px 7px 10px;
   background: #f6f7ed;
   border: 1px solid #dfe6d7;
-  border-radius: 10px;
+  border-radius: 12px;
   text-align: center;
 }
 .editable-examples svg {
@@ -1580,16 +1580,16 @@ footer {
   display: block;
   font-weight: 600;
   background: #e6eddd;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 5px;
 }
 .editable-examples select {
   font-size: 10px;
   padding: 6px 3px;
-  color: #325b56;
-  background: #fffef6;
+  color: #1263b7;
+  background: #f3f7fb;
   border: 1px solid #bccfba;
-  border-radius: 6px;
+  border-radius: 8px;
   width: 100%;
 }
 .remove-example {
@@ -1607,7 +1607,7 @@ footer {
   font-size: 11px;
   padding: 10px 12px;
   background: #f3ecd7;
-  border-radius: 7px;
+  border-radius: 8px;
   color: #958454;
 }
 .coverage-controls {
@@ -1632,8 +1632,8 @@ footer {
 }
 .teaching-pictures button {
   padding: 8px 4px;
-  background: #fffef7;
-  border-radius: 9px;
+  background: #f3f7fb;
+  border-radius: 8px;
   font-size: 9px;
   min-width: 0;
   line-height: 1.5;
@@ -1662,26 +1662,26 @@ footer {
   width: 100%;
   padding: 9px;
   border: 1px solid #ccd9c3;
-  border-radius: 7px;
-  background: #fffdf4;
+  border-radius: 8px;
+  background: #f3f7fb;
   font-size: 12px;
-  color: #35554b;
+  color: #1263b7;
   display: block;
   margin-top: 5px;
 }
 .name-and-teach button {
   font-size: 11px;
-  background: #3e7868;
-  border-color: #3e7868;
-  color: #fff8e3;
+  background: #1263b7;
+  border-color: #1263b7;
+  color: #f3f7fb;
   padding: 11px 14px;
   display: flex;
   gap: 15px;
 }
 .name-and-teach button:hover:not(:disabled) {
-  background: #2d5f53;
-  border-color: #2d5f53;
-  color: #fff8e3;
+  background: #1263b7;
+  border-color: #1263b7;
+  color: #f3f7fb;
 }
 .challenge-objects {
   display: grid;
@@ -1692,11 +1692,11 @@ footer {
 .challenge-objects button {
   position: relative;
   padding: 13px 8px;
-  background: #fffef9;
+  background: #f3f7fb;
   min-width: 0;
   font-size: 10px;
   font-weight: 500;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 .challenge-objects button[aria-pressed="true"] {
   border-color: #6c9b87;
@@ -1760,13 +1760,13 @@ footer {
   text-align: center;
   background: linear-gradient(145deg, #edf3e6, #e4eddc);
   border: 1px solid #d8e3ce;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 21px 16px;
   margin-top: 17px;
 }
 .robo-avatar {
   font-size: 38px;
-  color: #5d9384;
+  color: #1263b7;
   line-height: 1.2;
   margin-bottom: 12px;
 }
@@ -1827,7 +1827,7 @@ footer {
 }
 .before-after {
   border: 1px solid #e1e6d6;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 15px;
   margin-top: 16px;
 }
@@ -1862,7 +1862,7 @@ footer {
   display: block;
   font-size: 35px;
   font-weight: 550;
-  color: #396b5d;
+  color: #1263b7;
   margin: 12px 0 4px;
   letter-spacing: -1px;
 }
@@ -1879,7 +1879,7 @@ footer {
 .test-progress {
   height: 4px;
   background: #e0e7d5;
-  border-radius: 3px;
+  border-radius: 8px;
   overflow: hidden;
   margin: 17px 0 6px;
 }
@@ -1901,7 +1901,7 @@ footer {
 .score-card .challenge-success {
   color: #5f8a58;
   background: #e5eed9;
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 10px;
 }
 .challenge-footer {
@@ -2113,9 +2113,9 @@ footer {
   display: block;
   width: 100%;
   padding: 9px;
-  background: #fffdf2;
+  background: #f3f7fb;
   border: 1px solid #d6dfca;
-  border-radius: 7px;
+  border-radius: 8px;
   color: #456457;
   font-size: 12px;
   margin: 7px 0 12px;
@@ -2191,7 +2191,7 @@ footer {
 .language-switch button[aria-pressed="true"] {
   background: var(--teal);
   color: white;
-  box-shadow: 0 2px 5px #163e3d18;
+  box-shadow: 0 2px 5px #0d4a8b18;
 }
 .course-main {
   max-width: 1200px;
@@ -2205,7 +2205,7 @@ footer {
   gap: 36px;
   padding: 36px;
   border: 1px solid #dce3d7;
-  border-radius: 22px;
+  border-radius: 20px;
   background: #eaf0e4;
 }
 .course-hero h1 {
@@ -2216,7 +2216,7 @@ footer {
 }
 .course-hero p,
 .chapter-intro p {
-  color: #5b706b;
+  color: #1263b7;
   font-size: 16px;
   line-height: 1.7;
   max-width: 570px;
@@ -2226,10 +2226,10 @@ footer {
 }
 .course-preview {
   overflow: hidden;
-  background: #fffef8;
+  background: #f3f7fb;
   border: 1px solid #d2ddce;
   border-radius: 16px;
-  box-shadow: 0 12px 28px #264d4110;
+  box-shadow: 0 12px 28px #1263b710;
 }
 .preview-label {
   padding: 14px 18px;
@@ -2291,7 +2291,7 @@ footer {
   position: relative;
   padding: 24px;
   border: 1px solid #dce3d7;
-  border-radius: 15px;
+  border-radius: 16px;
   background: #edf1f8;
   min-height: 205px;
   display: flex;
@@ -2319,8 +2319,8 @@ footer {
   font-weight: 700;
 }
 .available-chapter {
-  border-color: #649387;
-  border-top: 4px solid #2e7068;
+  border-color: #1263b7;
+  border-top: 4px solid #1263b7;
   padding-top: 21px;
 }
 .coming-soon {
@@ -2395,7 +2395,7 @@ footer {
 .course-shell .course-hero {
   background: linear-gradient(120deg, #dce6f8, #e6eaf6 65%, #d8e6f5);
   border-color: #dfe7f6;
-  border-radius: 24px;
+  border-radius: 20px;
   padding: 36px;
 }
 .course-shell .eyebrow {
@@ -2408,7 +2408,7 @@ footer {
 .course-shell .primary {
   background: #3563d9;
   border-color: #3563d9;
-  border-radius: 11px;
+  border-radius: 12px;
   box-shadow: 0 4px 10px #3563d91a;
 }
 .course-shell .primary:hover {
@@ -2441,7 +2441,7 @@ footer {
   padding: 26px;
   background: #edf1f8;
   border: 1px solid #e2e8f1;
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 0 3px 12px #203d6505;
   transition:
     box-shadow 0.15s,
@@ -2465,7 +2465,7 @@ footer {
   font-size: 15px;
   background: #eef3fb;
   color: #7792be;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 10px;
   right: 20px;
   top: 19px;
@@ -2487,7 +2487,7 @@ footer {
   color: #3563d9;
   background: #eaf0ff;
   padding: 10px 14px;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 .course-shell .coming-soon {
   background: #f0f3f8;
@@ -2505,7 +2505,7 @@ footer {
 .course-shell .chapter-symbol {
   width: 42px;
   height: 42px;
-  border-radius: 13px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   background: #eef3ff;
@@ -2661,7 +2661,7 @@ footer {
   grid-template-columns: 1.15fr 1fr;
   background: #edf1f8;
   border: 1px solid #e0e7f1;
-  border-radius: 22px;
+  border-radius: 20px;
   box-shadow: 0 10px 30px #27446808;
   overflow: hidden;
 }
@@ -2692,7 +2692,7 @@ footer {
   background: #3563d9;
   border-color: #3563d9;
   color: #fff;
-  border-radius: 11px;
+  border-radius: 12px;
   box-shadow: 0 4px 12px #3563d91a;
 }
 .lesson-shell .primary:hover {
@@ -2845,7 +2845,7 @@ footer {
 .notes-grid > section {
   background: #e4ebf6;
   border: 1px solid #ced9e9;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 22px;
 }
 .notes-grid h3 {
@@ -2861,10 +2861,10 @@ footer {
   margin-top: 14px;
 }
 .notes-reminder {
-  background: #dceae6;
+  background: #cfe2f7;
   border-radius: 12px;
   padding: 16px;
-  color: #365b53;
+  color: #1263b7;
   font-weight: 600;
 }
 @media (max-width: 700px) {
@@ -2884,7 +2884,7 @@ footer {
 .demo-comparison > div {
   background: #dce6f6;
   border: 1px solid #c5d4ec;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px;
   display: block;
 }
@@ -2909,17 +2909,17 @@ footer {
   color: #7b7b98;
 }
 .lesson-breadcrumbs a {
-  color: #5e5480;
+  color: #1263b7;
   text-decoration: none;
   padding: 9px 10px;
   border-radius: 8px;
 }
 .lesson-breadcrumbs a:hover {
   background: #dddff0;
-  color: #40247d;
+  color: #1263b7;
 }
 .lesson-breadcrumbs [aria-current="page"] {
-  color: #42345f;
+  color: #1263b7;
   font-weight: 650;
 }
 .lesson-shell > main {
@@ -2940,16 +2940,16 @@ footer {
   grid-template-columns: 1.22fr 1fr;
   border-color: #cfd7e6;
   align-items: stretch;
-  box-shadow: 0 8px 25px #43307508;
+  box-shadow: 0 8px 25px #1263b708;
 }
 .lesson-shell .intro-art {
   align-self: stretch;
   padding: 18px;
-  background: linear-gradient(135deg, #dedeee, #d7e6e5);
+  background: linear-gradient(135deg, #dedeee, #cfe2f7);
   border-right: 1px solid #ccd5e2;
 }
 .lesson-shell .intro-art .classroom {
-  border-radius: 13px;
+  border-radius: 12px;
   box-shadow: 0 4px 16px #2b385d12;
 }
 .lesson-shell .intro-copy {
@@ -2975,7 +2975,7 @@ footer {
 }
 .lesson-shell .intro-steps li > span {
   background: #dedff3;
-  color: #5a388f;
+  color: #1263b7;
   width: 24px;
   height: 24px;
 }
@@ -2983,7 +2983,7 @@ footer {
   padding: 13px 19px;
   font-size: 13px;
   min-width: 210px;
-  background: linear-gradient(110deg, #4b2a92, #365fc5);
+  background: linear-gradient(110deg, #1263b7, #365fc5);
   border-color: transparent;
 }
 .lesson-shell .intro-copy small {

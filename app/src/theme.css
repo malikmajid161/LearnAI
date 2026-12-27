@@ -4,7 +4,7 @@
 .lesson-shell {
   --brand-primary: #276ac8;
   --brand-primary-hover: #1c529c;
-  --brand-accent: #006f68;
+  --brand-accent: #0d4a8b;
   --brand-bg: #eef5ff;
   --brand-surface: #ffffff;
   --brand-inset: #e6f0fa;
@@ -28,7 +28,7 @@
   color: var(--brand-primary);
 }
 .course-shell .language-switch {
-  background: #e4e0ec;
+  background: #d4e1ed;
   border-color: var(--brand-border);
 }
 .course-shell .language-switch button {
@@ -39,7 +39,7 @@
   color: #fff;
 }
 .course-shell .course-hero {
-  background: linear-gradient(120deg, #e1f0ff, #e2f5f2);
+  background: linear-gradient(120deg, #e1f0ff, #e5f0fc);
   border-color: var(--brand-border);
   padding: 36px 40px;
   gap: 40px;
@@ -62,7 +62,7 @@
 }
 .course-shell .eyebrow,
 .lesson-shell .eyebrow {
-  color: #725780;
+  color: #1263b7;
   font-size: 10px;
   letter-spacing: 1.8px;
 }
@@ -71,7 +71,7 @@
 .lesson-shell .intro-copy .primary {
   background: var(--brand-primary);
   border-color: var(--brand-primary);
-  box-shadow: 0 4px 12px #56329415;
+  box-shadow: 0 4px 12px #1263b715;
   color: #fff;
 }
 .course-shell .primary:hover,
@@ -82,7 +82,7 @@
   background: var(--brand-surface);
   border-color: var(--brand-border);
   transform: none;
-  box-shadow: 0 10px 28px #3b265c0b;
+  box-shadow: 0 10px 28px #18213b0b;
 }
 .course-shell .preview-live {
   color: var(--brand-accent);
@@ -125,35 +125,35 @@
 .course-shell .chapter-card:nth-child(n) .chapter-symbol {
   width: 36px;
   height: 36px;
-  background: #e7e1f0;
-  color: #78618f;
+  background: #d4e1ed;
+  color: #1263b7;
   margin-bottom: 12px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .course-shell .chapter-symbol svg {
   width: 23px;
   height: 23px;
 }
 .course-shell .chapter-number {
-  color: #776286;
-  background: #eae5f0;
+  color: #1263b7;
+  background: #d4e1ed;
   font-size: 12px;
 }
 .course-shell .chapter-card.available-chapter {
-  background: #e9e3f3;
-  border-color: #b7a1d4;
+  background: #d4e1ed;
+  border-color: #b9cbdc;
 }
 .course-shell .available-chapter .chapter-number {
   background: var(--brand-primary);
   color: white;
 }
 .course-shell .chapter-card button {
-  background: #ded2ef;
+  background: #d4e1ed;
   color: var(--brand-primary);
 }
 .course-shell .coming-soon {
-  background: #e9e5ef;
-  color: #71617c;
+  background: #d4e1ed;
+  color: #1263b7;
 }
 .course-shell .lesson-card {
   background: var(--brand-surface);
@@ -174,21 +174,21 @@
 }
 .lesson-shell .duration-badge {
   background: var(--brand-inset);
-  color: #77608e;
+  color: #1263b7;
   border-color: var(--brand-border);
 }
 .lesson-shell .intro-card {
   border-color: var(--brand-border);
 }
 .lesson-shell .intro-art {
-  background: #e3e0eb;
+  background: #d4e1ed;
   border-color: var(--brand-border);
 }
 .lesson-shell .intro-copy {
   background: var(--brand-surface);
 }
 .lesson-shell .intro-steps li {
-  color: #6a5b7c;
+  color: #1263b7;
 }
 .lesson-shell .intro-steps li > span {
   background: var(--brand-inset);
@@ -213,8 +213,8 @@
 }
 .lesson-shell [data-role="controls"] button {
   background: var(--brand-inset);
-  border-color: #c7bad9;
-  color: #624b7b;
+  border-color: #b9cbdc;
+  color: #1263b7;
 }
 .lesson-shell [data-role="controls"] button[aria-pressed="true"],
 .lesson-shell [data-role="controls"] [data-control="play-pause"],
@@ -224,14 +224,14 @@
   border-color: var(--brand-primary);
 }
 .lesson-shell [data-role="controls"] button:disabled {
-  background: #e5e0eb;
-  color: #897c95;
+  background: #d4e1ed;
+  color: #52617a;
   border-color: var(--brand-border);
 }
 .lesson-shell .lesson-timeline,
 .lesson-shell .notes-grid > section,
 .lesson-shell .everyday-controls {
-  background: #e8e2f1;
+  background: #d4e1ed;
   border-color: var(--brand-border);
 }
 .lesson-shell .lesson-timeline input {
@@ -239,18 +239,18 @@
 }
 .lesson-shell .lesson-timeline > div,
 .lesson-shell .revision-notes {
-  color: #6a597e;
+  color: #1263b7;
 }
 .lesson-shell .notes-grid h3 {
   color: var(--brand-primary);
 }
 .lesson-shell .notes-example {
-  background: #dfd6ed;
-  border-color: #a58bbf;
+  background: #d4e1ed;
+  border-color: #52617a;
 }
 .lesson-shell .demo-comparison > div {
-  background: #e0d8ec;
-  border-color: #cdbedf;
+  background: #d4e1ed;
+  border-color: #b9cbdc;
 }
 @media (max-width: 760px) {
   .course-shell .course-hero {
@@ -281,9 +281,9 @@
   height: 50px;
   display: grid;
   place-items: center;
-  background: #e5dcef;
-  color: #684787;
-  border-radius: 13px;
+  background: #d4e1ed;
+  color: #1263b7;
+  border-radius: 12px;
   margin-bottom: 16px;
 }
 .course-shell .chapter-symbol svg {

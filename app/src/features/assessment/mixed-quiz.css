@@ -36,7 +36,7 @@
   border: 1px solid var(--learn-rule);
   background: var(--learn-surface);
   color: var(--learn-ink);
-  border-radius: 10px;
+  border-radius: 12px;
   font: inherit;
 }
 .mixed-quiz button {
@@ -77,7 +77,7 @@
 .mixed-review li {
   padding: clamp(16px, 3vw, 28px);
   border: 1px solid var(--learn-rule);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--learn-surface);
 }
 .quiz-focus-notice {
@@ -86,7 +86,7 @@
   padding: 14px 18px;
   border: 1px solid var(--learn-rule);
   border-inline-start: 4px solid var(--learn-action);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--learn-tint);
   color: var(--learn-ink);
 }
@@ -106,7 +106,7 @@
   gap: 8px;
   padding: 10px;
   border: 1px solid var(--learn-rule);
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .mixed-order li > span {
   flex: 1;
@@ -283,13 +283,13 @@
 .mixed-skills meter::-webkit-meter-bar {
   background: #e2e8f0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
 }
 .mixed-skills meter::-webkit-meter-optimum-value,
 .mixed-skills meter::-webkit-meter-suboptimum-value,
 .mixed-skills meter::-webkit-meter-even-less-good-value {
   background: var(--bar);
-  border-radius: 7px;
+  border-radius: 8px;
 }
 .mixed-review li {
   border-inline-start: 6px solid #94a3b8;
@@ -300,7 +300,7 @@
 }
 .mixed-review li[data-result="partial"] {
   border-inline-start-color: #ea580c;
-  background: #fff7ed;
+  background: #f3f7fb;
 }
 .mixed-review li[data-result="miss"] {
   border-inline-start-color: #dc2626;
@@ -321,6 +321,6 @@ li[data-result="miss"] .mixed-verdict {
 }
 .mixed-why {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.75);
 }

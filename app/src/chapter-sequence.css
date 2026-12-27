@@ -7,7 +7,7 @@
   margin-bottom: 12px;
   padding: 5px 8px;
   border: 1px solid #cbdced;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #fff;
   font-size: 0.82rem;
   text-decoration: none;
@@ -49,8 +49,8 @@
 }
 #root .chapter-sequence .chapter-facts li {
   padding: 5px 9px;
-  border: 1px solid #c5dbd4;
-  border-radius: 7px;
+  border: 1px solid #cfe2f7;
+  border-radius: 8px;
   background: #f4faf7;
   font-size: 0.8rem;
 }
@@ -61,8 +61,8 @@
   width: min(100%, 300px);
   margin: 0;
   overflow: hidden;
-  border-radius: 10px;
-  color: #176e70;
+  border-radius: 12px;
+  color: #1263b7;
 }
 .chapter-sequence :is(.sequence-banner, .sequence-practice-art) img {
   width: 100%;
@@ -105,10 +105,10 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: #e1f0eb;
-  color: #176e70;
+  color: #1263b7;
 }
 .chapter-sequence .lesson-symbol img {
   width: 100%;
@@ -123,9 +123,9 @@
   width: auto;
   height: auto;
   padding: 4px 7px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #e1f0eb;
-  color: #176e70;
+  color: #1263b7;
   font-size: 0.95rem;
 }
 .chapter-sequence .sequence-lesson-copy {
@@ -146,12 +146,12 @@
   letter-spacing: normal;
 }
 #root .chapter-sequence .chapter-quiz-card {
-  border-color: #dfd3ed;
-  background: #f1eafa;
+  border-color: #d4e1ed;
+  background: #e5f0fc;
 }
 #root .chapter-sequence .chapter-activity-card {
-  border-color: #c0ded8;
-  background: #e3f3ee;
+  border-color: #cfe2f7;
+  background: #e5f0fc;
 }
 #root .chapter-sequence .chapter-quiz-card h3 {
   margin: 6px 0;
@@ -163,15 +163,15 @@
   width: fit-content;
   min-height: 37px;
   padding: 6px 11px;
-  border: 1px solid #176e70;
-  border-radius: 7px;
-  background: #176e70;
+  border: 1px solid #1263b7;
+  border-radius: 8px;
+  background: #1263b7;
   color: #fff;
   font-size: 0.85rem;
   text-decoration: none;
 }
 #root .chapter-sequence a.sequence-action:hover {
-  background: #105658;
+  background: #0d4a8b;
 }
 #root .chapter-sequence .chapter-quiz-card .sequence-action {
   margin-top: 10px;

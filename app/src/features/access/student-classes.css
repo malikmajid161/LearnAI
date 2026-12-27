@@ -2,7 +2,7 @@
   width: min(26rem, 88vw);
   max-height: 85vh;
   border: 0;
-  border-radius: 18px;
+  border-radius: 16px;
   color: #162b45;
   background: white;
   padding: 1.5rem;
@@ -17,7 +17,7 @@
 }
 .student-classes h2, .student-classes ul { margin: 0; padding: 0; }
 .student-classes li { padding-block: 1rem; border-bottom: 1px solid #dbe4ef; overflow-wrap: anywhere; }
-.student-classes li span { color: #226057; }
+.student-classes li span { color: #1263b7; }
 .student-classes form, .student-classes label { display: grid; gap: .75rem; }
 .student-classes form { margin-top: 1.25rem; }
 .student-classes input, .student-classes button {

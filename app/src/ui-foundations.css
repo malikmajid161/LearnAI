@@ -1,9 +1,9 @@
 /* Ui foundations implementation. Owner: Majid. */
 :root {
   --ui-ink: #233e4b;
-  --ui-muted: #56706f;
-  --ui-action: #176e70;
-  --ui-action-hover: #105658;
+  --ui-muted: #1263b7;
+  --ui-action: #1263b7;
+  --ui-action-hover: #0d4a8b;
   --ui-surface: #ffffff;
   --ui-background: #eef5ff;
   --ui-border: #d4e2d7;
@@ -44,7 +44,7 @@ body {
 }
 .app-shell button:focus-visible,
 .l12 button:focus-visible {
-  outline: 3px solid #9c7abd;
+  outline: 3px solid #52617a;
   outline-offset: 3px;
 }
 .app-shell .quiz-actions,
@@ -92,7 +92,7 @@ body {
   line-height: 1.5;
 }
 .app-shell .lesson-breadcrumbs > span[aria-hidden] {
-  color: #a18bae;
+  color: #52617a;
 }
 .l12-buttons,
 .what-if-options,
@@ -118,7 +118,7 @@ body {
 .l12 .scenario-card,
 .c2-shell .c2-card,
 .c2-shell .c2-player {
-  border: 1px solid #d6c9e7;
+  border: 1px solid #d4e1ed;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(43, 28, 66, 0.06);
 }
@@ -255,9 +255,9 @@ body {
   min-width: 48px;
   padding: 8px;
   border-radius: 50%;
-  color: #176e70;
-  border-color: #b8d9df;
-  background: #e1f2f3;
+  color: #1263b7;
+  border-color: #cfe2f7;
+  background: #e5f0fc;
 }
 #root .app-shell > .topbar,
 #root .l12 > .l12-header,
@@ -350,7 +350,7 @@ body {
   color: #38536e;
 }
 #root .app-shell > .topbar nav a:hover {
-  color: #176e70;
+  color: #1263b7;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -374,9 +374,9 @@ body {
   border-radius: 12px;
 }
 #root .app-shell .language-switch button[aria-pressed="true"] {
-  background: #176e70;
+  background: #1263b7;
   color: #ffffff;
-  box-shadow: 0 2px 8px #176e7020;
+  box-shadow: 0 2px 8px #1263b720;
 }
 #root .app-shell .chapter-navigation {
   padding: 16px 32px;
@@ -474,8 +474,8 @@ body {
 }
 #root .app-shell [data-role="controls"] [data-control="play-pause"] {
   min-width: 96px;
-  background: #176e70;
-  border-color: #176e70;
+  background: #1263b7;
+  border-color: #1263b7;
   color: white;
   font-weight: 700;
 }
@@ -483,7 +483,7 @@ body {
   .app-shell
   [data-role="controls"]
   [data-control="play-pause"]:hover:not(:disabled) {
-  background: #105658;
+  background: #0d4a8b;
   color: #fff;
 }
 #root
@@ -583,7 +583,7 @@ html {
   gap: 16px;
   min-height: 64px;
   padding: 8px clamp(20px, 4vw, 64px);
-  background: #faf8f4;
+  background: #f3f7fb;
   border-bottom: 1px solid #e5e7e7;
   box-sizing: border-box;
 }
@@ -610,7 +610,7 @@ html {
   padding: 7px 12px;
   border-radius: 8px;
   background: #e5f0ec;
-  color: #125e58;
+  color: #0d4a8b;
   font-size: 14px;
   line-height: 1.4;
   text-decoration: none;
@@ -637,8 +637,8 @@ html {
   flex: 0 0 auto;
   gap: 2px;
   padding: 3px;
-  border: 1px solid #d7e3df;
-  border-radius: 10px;
+  border: 1px solid #cfe2f7;
+  border-radius: 12px;
   background: #eef3f1;
 }
 
@@ -646,7 +646,7 @@ html {
 #root .access-screen > header .language-switch button {
   min-height: 30px;
   padding: 4px 10px;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 0;
   font-size: 13px;
   line-height: 1.4;
@@ -659,14 +659,14 @@ html {
   padding: 0;
   border-radius: 50%;
   background: #dceee8;
-  color: #125e58;
+  color: #0d4a8b;
   font-size: 14px !important;
 }
 
 #root .course-shell,
 #root .access-screen {
   color: #17283e;
-  background: #faf8f4;
+  background: #f3f7fb;
 }
 
 #root .course-shell .course-main {
@@ -728,7 +728,7 @@ html {
 }
 
 #root .chapter-overview {
-  background: #faf8f4;
+  background: #f3f7fb;
 }
 #root .chapter-overview .chapter-intro {
   position: relative;
@@ -766,7 +766,7 @@ html {
 .chapter-facts li {
   padding: 6px 10px;
   border: 1px solid #cde4dc;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #f4faf7;
   font-size: 14px;
 }
@@ -798,7 +798,7 @@ html {
   gap: 18px;
   padding: 18px;
   border: 1px solid #d9dfe3;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
 }
 #root .chapter-overview .lesson-card > div {
@@ -819,12 +819,12 @@ html {
   height: 54px;
   border-radius: 12px;
   background: #dff2eb;
-  color: #08766e;
+  color: #1263b7;
   font-size: 34px;
 }
 #root .chapter-overview .lesson-card:nth-of-type(2) .lesson-symbol {
-  background: #eee3fa;
-  color: #7545a8;
+  background: #e5f0fc;
+  color: #1263b7;
 }
 #root .chapter-overview .chapter-quiz-card {
   display: flex;
@@ -836,8 +836,8 @@ html {
   padding: 24px;
   padding-inline-end: 38%;
   overflow: hidden;
-  border-radius: 18px;
-  background: #f1eafa;
+  border-radius: 16px;
+  background: #e5f0fc;
 }
 #root .chapter-overview .chapter-activity-card {
   background: #e5f5ee;
@@ -864,7 +864,7 @@ html {
 #root .chapter-overview .primary {
   min-height: 38px;
   padding: 7px 14px;
-  border-radius: 9px;
+  border-radius: 8px;
   font-size: 14px;
 }
 @media (max-width: 680px) {
@@ -893,7 +893,7 @@ html {
   min-height: 195px;
   background: #e9f4ef;
   border: 0;
-  border-radius: 18px;
+  border-radius: 16px;
 }
 #root .chapter-overview .chapter-intro .eyebrow {
   font-size: 12px;
@@ -952,8 +952,8 @@ html {
   box-shadow: none;
 }
 #root .chapter-overview .chapter-module-tabs a:first-child {
-  color: #08766e;
-  border-bottom: 3px solid #08766e;
+  color: #1263b7;
+  border-bottom: 3px solid #1263b7;
 }
 #root .chapter-overview .chapter-section-heading {
   margin: 22px 0 16px;
@@ -987,9 +987,9 @@ html {
   height: auto;
   min-width: 44px;
   padding: 6px 9px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #e3f2ec;
-  color: #08736b;
+  color: #1263b7;
   font-size: 18px;
   line-height: 1.4;
 }

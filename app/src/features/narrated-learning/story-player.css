@@ -26,7 +26,7 @@
   min-height: 44px;
   padding: 10px 14px;
   border: 1px solid var(--learn-rule);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--learn-surface);
   color: var(--learn-ink);
   cursor: pointer;
@@ -51,7 +51,7 @@
   aspect-ratio: 16/9;
   min-height: 420px;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 20px;
   border: 1px solid #c3d3df;
   isolation: isolate;
   background: #e6eee9;
@@ -63,13 +63,13 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, #dcece8, #faf3e7 48%, #e4eee7);
+  background: linear-gradient(110deg, #cfe2f7, #f3f7fb 48%, #e4eee7);
 }
 .story-window {
   position: absolute;
   inset: 6% auto 30% 3%;
   width: 18%;
-  border: 8px solid #fcf8ec;
+  border: 8px solid #f3f7fb;
   border-radius: 40px 40px 0 0;
   background: linear-gradient(#b9dded, #e4f0e1 65%, #82ae96);
   box-shadow: 5px 10px 20px #25465316;
@@ -79,8 +79,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, transparent 47%, #fcf8ec 48% 52%, transparent 53%),
-    linear-gradient(transparent 48%, #fcf8ec 49% 53%, transparent 54%);
+    linear-gradient(90deg, transparent 47%, #f3f7fb 48% 52%, transparent 53%),
+    linear-gradient(transparent 48%, #f3f7fb 49% 53%, transparent 54%);
 }
 .story-shelf {
   position: absolute;
@@ -89,7 +89,7 @@
   border: 10px solid #c6a77c;
   background: repeating-linear-gradient(
     90deg,
-    #6e9b96 0 9px,
+    #1263b7 0 9px,
     #efc478 9px 17px,
     #ecdfcb 17px 21px,
     #89a6b6 21px 32px
@@ -148,7 +148,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: #ffffffed;
-  border: 1px solid #d0e2e7;
+  border: 1px solid #cfe2f7;
   border-radius: 20px;
   padding: 5px 14px;
   font-size: 0.8rem;
@@ -168,12 +168,12 @@
   align-content: center;
   gap: 14px;
   padding: clamp(14px, 2vw, 28px);
-  background: #fffdf8ed;
-  border: 5px solid #a1beb6;
-  border-radius: 18px;
+  background: #f3f7fbed;
+  border: 5px solid #1263b7;
+  border-radius: 16px;
   box-shadow:
     0 8px 0 #75968b30,
-    0 16px 30px #19454b13;
+    0 16px 30px #0d4a8b13;
   overflow: hidden;
   text-align: center;
 }
@@ -216,7 +216,7 @@ html[data-theme]
 }
 .story-captions b {
   font-size: 0.75rem;
-  color: #95d9df;
+  color: #1263b7;
 }
 .story-captions p {
   margin: 0;
@@ -318,7 +318,7 @@ html[data-theme]
 }
 .story-board-bars meter {
   width: 100%;
-  accent-color: #248d85;
+  accent-color: #1263b7;
 }
 .story-board-flow {
   display: grid;
@@ -326,8 +326,8 @@ html[data-theme]
 }
 .story-board-flow span {
   padding: 9px 12px;
-  border: 1px solid #bad3d2;
-  border-radius: 9px;
+  border: 1px solid #cfe2f7;
+  border-radius: 8px;
   color: #24556c;
   font-weight: 650;
   background: #edf6f2;
@@ -385,7 +385,7 @@ html[data-theme]
 .story-screen[data-world] .story-board {
   inset: 9% 25% 29%;
   z-index: 1;
-  background: #fffdf6f2;
+  background: #f3f7fbf2;
   border-color: #a8bdb0;
 }
 .story-screen[data-world] .story-scene-label {
@@ -406,8 +406,8 @@ html[data-theme]
 .story-world-method span {
   padding: 5px 10px;
   border: 1px solid #afc8bf;
-  border-radius: 7px;
-  color: #204f53;
+  border-radius: 8px;
+  color: #1263b7;
   background: #f8fcf4ed;
   font-size: 0.7rem;
   font-weight: 650;

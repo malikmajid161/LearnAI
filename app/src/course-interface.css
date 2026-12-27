@@ -28,7 +28,7 @@
 #root .course-player {
   padding: clamp(12px, 2vw, 22px);
   border: 1px solid #cbdced;
-  border-radius: 14px;
+  border-radius: 16px;
   background-color: #fff;
   color: #193c53;
 }
@@ -81,7 +81,7 @@
 }
 #root .course-panel {
   border: 1px solid #cbdced;
-  border-radius: 14px;
+  border-radius: 16px;
   background-color: #fff;
   color: #193c53;
 }
@@ -108,7 +108,7 @@
 #root .ai-voice-gap > button {
   min-width: 44px;
   min-height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 #root .course-player .course-video-transport button[data-control="play-pause"]:not(:disabled) {
