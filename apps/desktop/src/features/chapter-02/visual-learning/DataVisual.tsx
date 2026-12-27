@@ -302,10 +302,15 @@ export function EvidenceLab({
             />
           </svg>
           <p>
-            {t(
-              "X: width · Y: height. Leaf axes are synthetic drawing measurements.",
-              "افقی: چوڑائی · عمودی: اونچائی۔ پتے کی پیمائشیں فرضی تصویر کی ہیں۔",
-            )}
+            {lesson === 2
+              ? t(
+                  "X: width · Y: height. Can and bottle sizes are made-up drawing measurements.",
+                  "افقی: چوڑائی · عمودی: اونچائی۔ کین اور بوتل کی پیمائشیں فرضی تصویر کی ہیں۔",
+                )
+              : t(
+                  "X: width · Y: height. Leaf axes are synthetic drawing measurements.",
+                  "افقی: چوڑائی · عمودی: اونچائی۔ پتے کی پیمائشیں فرضی تصویر کی ہیں۔",
+                )}
           </p>
           <div className="c2-two-controls">
             {[
