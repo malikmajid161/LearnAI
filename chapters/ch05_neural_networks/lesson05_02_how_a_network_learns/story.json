@@ -1,0 +1,119 @@
+{
+  "id": "5.2",
+  "chapters": [
+    {
+      "en": "Right or wrong?",
+      "ur": "صحیح یا غلط؟"
+    },
+    {
+      "en": "One example",
+      "ur": "ایک مثال"
+    },
+    {
+      "en": "Loss: one number for wrongness",
+      "ur": "نقصان: غلطی کا ایک عدد"
+    },
+    {
+      "en": "A small update",
+      "ur": "چھوٹی اصلاح"
+    },
+    {
+      "en": "One epoch",
+      "ur": "ایک ایپک"
+    },
+    {
+      "en": "The measured curve",
+      "ur": "ناپا ہوا گراف"
+    },
+    {
+      "en": "Training is not proof",
+      "ur": "تربیت ثبوت نہیں"
+    },
+    {
+      "en": "Train it yourself",
+      "ur": "خود تربیت دیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "5.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "neural",
+      "text": {
+        "en": "Robo, last time your network gave an answer. But how does it know if the answer is good? It compares its answer with the known answer, and the gap between them is how wrong it was.",
+        "ur": "روبو، پچھلی بار تمہارے نیٹ ورک نے ایک جواب دیا۔ لیکن اسے کیسے پتا چلے کہ جواب اچھا ہے؟ وہ اپنے جواب کا موازنہ معلوم جواب سے کرتا ہے، اور دونوں کے بیچ کا فرق بتاتا ہے کہ وہ کتنا غلط تھا۔"
+      }
+    },
+    {
+      "id": "5.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "neural",
+      "text": {
+        "en": "Take one day: warm, very dry soil, and the correct answer is water the plant. My network says zero point five four, not very sure. The right answer is one. So I was wrong by about zero point four six.",
+        "ur": "ایک دن لو: گرمی، مٹی بہت خشک، اور درست جواب ہے پودے کو پانی دو۔ میرا نیٹ ورک صفر اعشاریہ چون کہتا ہے، زیادہ یقین نہیں۔ صحیح جواب ایک ہے۔ یعنی میں تقریباً صفر اعشاریہ چھیالیس غلط تھا۔"
+      }
+    },
+    {
+      "id": "5.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "neural",
+      "text": {
+        "en": "We square each gap so it is never negative, and take the average over all the days. That single number is called the loss. A big loss means the network is often wrong. A small loss means it is close to the known answers.",
+        "ur": "ہم ہر فرق کا مربع لیتے ہیں تاکہ وہ منفی نہ ہو، اور سب دنوں کا اوسط نکالتے ہیں۔ اس ایک عدد کو لاس یعنی نقصان کہتے ہیں۔ بڑا لاس مطلب نیٹ ورک اکثر غلط ہے۔ چھوٹا لاس مطلب وہ معلوم جوابوں کے قریب ہے۔"
+      }
+    },
+    {
+      "id": "5.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "neural",
+      "text": {
+        "en": "After each day, I nudge every weight a tiny step in the direction that makes that day's error smaller. The size of the step is the learning rate. Too big and I jump past the answer. Too small and I learn very slowly.",
+        "ur": "ہر دن کے بعد میں ہر وزن کو بہت چھوٹے قدم سے اس طرف دھکیلتا ہوں جس سے اس دن کی غلطی کم ہو۔ قدم کے سائز کو لرننگ ریٹ کہتے ہیں۔ بہت بڑا ہو تو میں جواب سے آگے نکل جاتا ہوں۔ بہت چھوٹا ہو تو سیکھنا بہت سست ہو جاتا ہے۔"
+      }
+    },
+    {
+      "id": "5.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "neural",
+      "text": {
+        "en": "When the network has seen every training day once and updated after each one, that is one epoch. An epoch is one pass through the training examples. We repeat the pass again and again, and measure the loss after every epoch.",
+        "ur": "جب نیٹ ورک ہر تربیتی دن کو ایک بار دیکھ لے اور ہر ایک کے بعد اصلاح کر لے، تو یہ ایک ایپک ہے۔ ایپک تربیتی مثالوں پر ایک مکمل بار کام کرنے کو کہتے ہیں۔ ہم یہ دور بار بار دہراتے ہیں اور ہر ایپک کے بعد لاس ناپتے ہیں۔"
+      }
+    },
+    {
+      "id": "5.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "neural",
+      "text": {
+        "en": "Here is my measured loss. It starts near zero point two six. It wobbles at first, because each small update fixes one day and can hurt another. After fifty epochs it is about zero point zero four, and after three hundred about zero point zero zero one five.",
+        "ur": "یہ میرا ناپا ہوا لاس ہے۔ یہ صفر اعشاریہ دو چھ کے قریب سے شروع ہوتا ہے۔ شروع میں تھوڑا ہلتا ہے، کیونکہ ہر چھوٹی اصلاح ایک دن ٹھیک کرتی ہے اور دوسرے کو بگاڑ سکتی ہے۔ پچاس ایپک بعد یہ تقریباً صفر اعشاریہ صفر چار ہے، اور تین سو کے بعد تقریباً صفر اعشاریہ صفر صفر ایک پانچ۔"
+      }
+    },
+    {
+      "id": "5.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "neural",
+      "text": {
+        "en": "Careful, Robo. A falling loss only shows you fit the days you practised on. Remember Ali, who memorised the book. To know if you really learned, we must check on days you have never seen. That is the test.",
+        "ur": "احتیاط، روبو۔ گرتا ہوا لاس صرف یہ بتاتا ہے کہ تم ان دنوں پر ٹھیک بیٹھے جن پر مشق کی۔ علی کو یاد کرو جس نے کتاب رٹ لی تھی۔ یہ جاننے کے لیے کہ واقعی سیکھا ہے، ہمیں ان دنوں پر جانچنا ہوگا جو تم نے کبھی نہیں دیکھے۔ یہی ٹیسٹ ہے۔"
+      }
+    },
+    {
+      "id": "5.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "neural",
+      "text": {
+        "en": "Your turn. Pick a learning rate and a number of epochs, then watch the loss curve. Try a very large rate and see what goes wrong. In short: compare, measure the loss, update, repeat. Next we use this to teach a network to see.",
+        "ur": "اب تمہاری باری۔ لرننگ ریٹ اور ایپک کی تعداد چنو، پھر لاس کا گراف دیکھو۔ بہت بڑا ریٹ آزما کر دیکھو کیا خرابی ہوتی ہے۔ مختصر یہ کہ: موازنہ، لاس ناپو، اصلاح کرو، دہراؤ۔ اگلے باب میں ہم اسی سے نیٹ ورک کو دیکھنا سکھائیں گے۔"
+      }
+    }
+  ]
+}

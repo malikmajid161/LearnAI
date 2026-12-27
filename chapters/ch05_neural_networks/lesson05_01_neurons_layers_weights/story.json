@@ -1,0 +1,119 @@
+{
+  "id": "5.1",
+  "chapters": [
+    {
+      "en": "A robot that decides",
+      "ur": "فیصلہ کرنے والا روبوٹ"
+    },
+    {
+      "en": "Two readings",
+      "ur": "دو پیمائشیں"
+    },
+    {
+      "en": "One neuron",
+      "ur": "ایک نیورون"
+    },
+    {
+      "en": "Calculate one neuron",
+      "ur": "ایک نیورون کا حساب"
+    },
+    {
+      "en": "Change one weight",
+      "ur": "ایک وزن بدلیں"
+    },
+    {
+      "en": "A layer of neurons",
+      "ur": "نیورونز کی ایک پرت"
+    },
+    {
+      "en": "The whole network",
+      "ur": "پورا نیٹ ورک"
+    },
+    {
+      "en": "Try it and predict",
+      "ur": "آزمائیں اور اندازہ لگائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "5.1.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "neural",
+      "text": {
+        "en": "Robo, imagine a robot that waters the school plants. Should it follow rules we typed in, or can it learn when a plant is thirsty? Today we open it up and see how it decides.",
+        "ur": "روبو، سوچو ایک ایسا روبوٹ جو اسکول کے پودوں کو پانی دیتا ہے۔ کیا وہ ہمارے لکھے ہوئے اصولوں پر چلے، یا خود سیکھ سکتا ہے کہ پودا کب پیاسا ہے؟ آج ہم اسے کھول کر دیکھیں گے کہ وہ فیصلہ کیسے کرتا ہے۔"
+      }
+    },
+    {
+      "id": "5.1.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "neural",
+      "text": {
+        "en": "It looks at two readings: how hot the day is, and how dry the soil is. We scale both between zero and one. Zero point eight hot, zero point five dry. These are its inputs, and they are just numbers.",
+        "ur": "وہ دو پیمائشیں دیکھتا ہے: دن کتنا گرم ہے اور مٹی کتنی خشک ہے۔ ہم دونوں کو صفر اور ایک کے درمیان لے آتے ہیں۔ صفر اعشاریہ آٹھ گرمی، صفر اعشاریہ پانچ خشکی۔ یہ اس کے ان پٹ ہیں، اور یہ صرف اعداد ہیں۔"
+      }
+    },
+    {
+      "id": "5.1.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "neural",
+      "text": {
+        "en": "A neuron is like a small committee. Every input gets a vote, but some votes count more. That importance is called a weight. The neuron adds the weighted votes, adds a small bias, and squeezes the total into a number between zero and one.",
+        "ur": "نیورون ایک چھوٹی کمیٹی کی طرح ہے۔ ہر ان پٹ ایک ووٹ دیتا ہے، لیکن کچھ ووٹوں کی اہمیت زیادہ ہوتی ہے۔ اس اہمیت کو وزن کہتے ہیں۔ نیورون وزن والے ووٹ جمع کرتا ہے، تھوڑا سا بائس ملاتا ہے، اور کل کو صفر اور ایک کے درمیان کے عدد میں سمیٹ دیتا ہے۔"
+      }
+    },
+    {
+      "id": "5.1.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "neural",
+      "text": {
+        "en": "Let me calculate the first unit. Zero point five times zero point eight, minus zero point four times zero point five, plus a bias of zero point one, gives zero point three. Squeezing it gives zero point five seven. I computed this, nobody typed it in.",
+        "ur": "میں پہلا یونٹ حساب کر کے دکھاتا ہوں۔ صفر اعشاریہ پانچ ضرب صفر اعشاریہ آٹھ، منفی صفر اعشاریہ چار ضرب صفر اعشاریہ پانچ، جمع صفر اعشاریہ ایک بائس، جواب صفر اعشاریہ تین۔ سمیٹنے پر تقریباً صفر اعشاریہ ستاون بنتا ہے۔ یہ میں نے نکالا ہے، کسی نے لکھ کر نہیں دیا۔"
+      }
+    },
+    {
+      "id": "5.1.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "neural",
+      "text": {
+        "en": "A weight changes how much one input affects a unit. Watch. If we raise one weight from zero point six to one point six, the final answer moves from about zero point five five to about zero point six nine. Same inputs, different weight, different decision.",
+        "ur": "وزن یہ بدلتا ہے کہ ایک معلومات کا یونٹ پر کتنا اثر ہو۔ دیکھو۔ اگر ہم ایک وزن صفر اعشاریہ چھ سے بڑھا کر ایک اعشاریہ چھ کر دیں تو آخری جواب تقریباً صفر اعشاریہ پچپن سے بڑھ کر تقریباً صفر اعشاریہ انہتر ہو جاتا ہے۔ ان پٹ وہی، وزن مختلف، فیصلہ مختلف۔"
+      }
+    },
+    {
+      "id": "5.1.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "neural",
+      "text": {
+        "en": "One neuron sees only one pattern. So we place several side by side. That row is called a layer. Both of our hidden units look at the same two readings, but each uses its own weights, so each notices something different.",
+        "ur": "ایک نیورون صرف ایک انداز دیکھتا ہے۔ اس لیے ہم کئی نیورون ساتھ ساتھ رکھتے ہیں۔ اس قطار کو پرت کہتے ہیں۔ ہمارے دونوں چھپے یونٹ انہی دو پیمائشوں کو دیکھتے ہیں، لیکن ہر ایک کے وزن الگ ہیں، اس لیے ہر ایک کو کچھ مختلف نظر آتا ہے۔"
+      }
+    },
+    {
+      "id": "5.1.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "neural",
+      "text": {
+        "en": "Now chain them. Inputs feed a hidden layer, and the hidden layer feeds one output neuron. Layers connected by weights make a neural network. It is a model: it turns features into a prediction, just like the models you met before.",
+        "ur": "اب انہیں جوڑو۔ ان پٹ چھپی پرت کو دیتے ہیں، اور چھپی پرت ایک آؤٹ پٹ نیورون کو۔ وزن سے جڑی ہوئی پرتوں کو نیورل نیٹ ورک کہتے ہیں۔ یہ ایک ماڈل ہے: یہ فیچرز کو پیش گوئی میں بدلتا ہے، بالکل ان ماڈلز کی طرح جو تم پہلے دیکھ چکے ہو۔"
+      }
+    },
+    {
+      "id": "5.1.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "neural",
+      "text": {
+        "en": "Your turn. Change a weight and, before you look, predict whether the watering answer goes up or down. Then check the number. In short: inputs, weights, layers, one answer. Next time we see how the weights are learned.",
+        "ur": "اب تمہاری باری۔ کوئی وزن بدلو اور دیکھنے سے پہلے اندازہ لگاؤ کہ پانی کا جواب بڑھے گا یا گھٹے گا۔ پھر عدد دیکھو۔ مختصر یہ کہ: ان پٹ، وزن، پرتیں، اور ایک جواب۔ اگلی بار دیکھیں گے کہ وزن کیسے سیکھے جاتے ہیں۔"
+      }
+    }
+  ]
+}

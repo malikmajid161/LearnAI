@@ -1,0 +1,77 @@
+{
+  "id": "5.1",
+  "chapter": 5,
+  "lesson": 1,
+  "title": {
+    "en": "Neurons, layers and weights",
+    "ur": "نیورون، پرتیں اور وزن"
+  },
+  "scenario": {
+    "en": "The plant-watering robot",
+    "ur": "پودوں کو پانی دینے والا روبوٹ"
+  },
+  "kind": "neural",
+  "internet": "none",
+  "audio_status": {
+    "en": "to be generated offline with Microsoft Edge neural voices; listening review pending",
+    "ur": "to be generated offline; Urdu wording needs human review"
+  },
+  "sections": [
+    {
+      "id": "5.1.1",
+      "title": "5.1.1.title",
+      "narration": "5.1.1.n",
+      "view": "neural",
+      "stage": "example"
+    },
+    {
+      "id": "5.1.2",
+      "title": "5.1.2.title",
+      "narration": "5.1.2.n",
+      "view": "neural",
+      "stage": "example"
+    },
+    {
+      "id": "5.1.3",
+      "title": "5.1.3.title",
+      "narration": "5.1.3.n",
+      "view": "neural",
+      "stage": "simple"
+    },
+    {
+      "id": "5.1.4",
+      "title": "5.1.4.title",
+      "narration": "5.1.4.n",
+      "view": "neural",
+      "stage": "technical"
+    },
+    {
+      "id": "5.1.5",
+      "title": "5.1.5.title",
+      "narration": "5.1.5.n",
+      "view": "neural",
+      "stage": "technical"
+    },
+    {
+      "id": "5.1.6",
+      "title": "5.1.6.title",
+      "narration": "5.1.6.n",
+      "view": "neural",
+      "stage": "technical"
+    },
+    {
+      "id": "5.1.7",
+      "title": "5.1.7.title",
+      "narration": "5.1.7.n",
+      "view": "neural",
+      "stage": "example"
+    },
+    {
+      "id": "5.1.8",
+      "title": "5.1.8.title",
+      "narration": "5.1.8.n",
+      "view": "neural",
+      "stage": "activity"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "lesson",
+  "chapter": 5,
+  "lesson": "5.1",
+  "questions": [
+    {
+      "id": "5.1.Q.1",
+      "lesson": "5.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "weight"
+      ],
+      "stem": "5.1.quiz.1",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.1.quiz.1.0"
+        },
+        {
+          "id": "b",
+          "text": "5.1.quiz.1.1"
+        },
+        {
+          "id": "c",
+          "text": "5.1.quiz.1.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "5.1.quiz.1.why"
+    },
+    {
+      "id": "5.1.Q.2",
+      "lesson": "5.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "neural_network"
+      ],
+      "stem": "5.1.quiz.2",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.1.quiz.2.0"
+        },
+        {
+          "id": "b",
+          "text": "5.1.quiz.2.1"
+        },
+        {
+          "id": "c",
+          "text": "5.1.quiz.2.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "5.1.quiz.2.why"
+    },
+    {
+      "id": "5.1.Q.3",
+      "lesson": "5.1",
+      "type": "mcq",
+      "level": "lesson",
+      "concepts": [
+        "weight"
+      ],
+      "stem": "5.1.quiz.3",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.1.quiz.3.0"
+        },
+        {
+          "id": "b",
+          "text": "5.1.quiz.3.1"
+        },
+        {
+          "id": "c",
+          "text": "5.1.quiz.3.2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "5.1.quiz.3.why"
+    }
+  ]
+}
