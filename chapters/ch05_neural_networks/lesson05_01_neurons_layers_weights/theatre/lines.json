@@ -15,7 +15,7 @@
     "id": "l51.c3.1",
     "who": "sana",
     "en": "A neuron is like a small committee. Every input gets a vote, but some votes count more. That importance is called a weight. The neuron adds the weighted votes, adds a small bias, and squeezes the total into a number between zero and one.",
-    "ur": "نیورون ایک چھوٹی کمیٹی کی طرح ہے۔ ہر ان پٹ ایک ووٹ دیتا ہے، لیکن کچھ ووٹوں کی اہمیت زیادہ ہوتی ہے۔ اس اہمیت کو وزن کہتے ہیں۔ نیورون وزن والے ووٹ جمع کرتا ہے، تھوڑا سا بائس ملاتا ہے، اور کل کو صفر اور ایک کے درمیان کے عدد میں سمیٹ دیتا ہے۔"
+    "ur": "نیورون ایک چھوٹی کمیٹی کی طرح ہے۔ ہر ان پٹ ایک ووٹ دیتا ہے، لیکن کچھ ووٹوں کی اہمیت زیادہ ہوتی ہے۔ اس اہمیت کو وزن کہتے ہیں۔ نیورون وزن والے ووٹ جمع کرتا ہے، تھوڑا سا بائس (ایک چھوٹا مستقل اضافہ) ملاتا ہے، اور کل کو صفر اور ایک کے درمیان کے عدد میں سمیٹ دیتا ہے۔"
   },
   {
     "id": "l51.c4.1",
@@ -27,7 +27,7 @@
     "id": "l51.c5.1",
     "who": "sana",
     "en": "A weight changes how much one input affects a unit. Watch. If we raise one weight from zero point six to one point six, the final answer moves from about zero point five five to about zero point six nine. Same inputs, different weight, different decision.",
-    "ur": "وزن یہ بدلتا ہے کہ ایک معلومات کا یونٹ پر کتنا اثر ہو۔ دیکھو۔ اگر ہم ایک وزن صفر اعشاریہ چھ سے بڑھا کر ایک اعشاریہ چھ کر دیں تو آخری جواب تقریباً صفر اعشاریہ پچپن سے بڑھ کر تقریباً صفر اعشاریہ انہتر ہو جاتا ہے۔ ان پٹ وہی، وزن مختلف، فیصلہ مختلف۔"
+    "ur": "وزن طے کرتا ہے کہ ایک ان پٹ کا یونٹ پر کتنا اثر ہو۔ دیکھو۔ اگر ہم ایک وزن صفر اعشاریہ چھ سے بڑھا کر ایک اعشاریہ چھ کر دیں تو آخری جواب تقریباً صفر اعشاریہ پچپن سے بڑھ کر تقریباً صفر اعشاریہ انہتر ہو جاتا ہے۔ ان پٹ وہی، وزن مختلف، فیصلہ مختلف۔"
   },
   {
     "id": "l51.c6.1",
