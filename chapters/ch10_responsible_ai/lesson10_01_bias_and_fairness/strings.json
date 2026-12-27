@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "10.1.1.title": {
+      "en": "A good score hides something",
+      "ur": "اچھا اسکور کچھ چھپاتا ہے"
+    },
+    "10.1.1.n": {
+      "en": "Robo, our leaf classifier scored seventy seven percent on thirty test photos. That sounds fine. But where did the mistakes happen? An average can hide who or what gets the mistakes.",
+      "ur": "روبو، ہمارے پتوں کے کلاسیفائر نے تیس ٹیسٹ تصویروں پر ستتر فیصد حاصل کیا۔ یہ ٹھیک لگتا ہے۔ لیکن غلطیاں کہاں ہوئیں؟ اوسط یہ چھپا سکتی ہے کہ غلطیاں کس کے حصے میں آ رہی ہیں۔"
+    },
+    "10.1.2.title": {
+      "en": "Two groups",
+      "ur": "دو گروہ"
+    },
+    "10.1.2.n": {
+      "en": "We split the photos by where they were taken: twenty in sunny mornings and ten in shaded evenings. This is a constructed example, made to practise the idea, not a measurement of a real model.",
+      "ur": "ہم تصویروں کو اس بنیاد پر بانٹتے ہیں کہ وہ کہاں لی گئیں: بیس دھوپ والی صبحوں میں اور دس سایے والی شاموں میں۔ یہ ایک بنائی ہوئی مثال ہے جو خیال کی مشق کے لیے ہے، کسی اصل ماڈل کی پیمائش نہیں۔"
+    },
+    "10.1.3.title": {
+      "en": "Compare group errors",
+      "ur": "گروہوں کی غلطیاں ملائیں"
+    },
+    "10.1.3.n": {
+      "en": "In sunny photos, eighteen of twenty are correct: ninety percent. In shaded photos, only five of ten: fifty percent. The gap is forty points. The model works much worse for the shaded group.",
+      "ur": "دھوپ والی تصویروں میں بیس میں سے اٹھارہ درست ہیں: نوے فیصد۔ سایے والی تصویروں میں دس میں سے صرف پانچ: پچاس فیصد۔ فرق چالیس پوائنٹ کا ہے۔ ماڈل سایے والے گروہ کے لیے بہت بدتر چلتا ہے۔"
+    },
+    "10.1.4.title": {
+      "en": "Who is left out?",
+      "ur": "کون رہ گیا؟"
+    },
+    "10.1.4.n": {
+      "en": "Why? Look at who the examples leave out. If most training photos were taken on sunny mornings, the model rarely saw shade. That is sampling bias, which we met in Chapter 2. The problem is in the coverage of the data, not in the leaves.",
+      "ur": "کیوں؟ دیکھو کہ مثالوں میں کون شامل نہیں۔ اگر زیادہ تر تربیتی تصویریں دھوپ والی صبحوں کی ہوں تو ماڈل نے سایہ شاذ ہی دیکھا ہوگا۔ یہ نمونے کا تعصب ہے جو ہم نے دوسرے باب میں دیکھا تھا۔ خرابی ڈیٹا کی کوریج میں ہے، پتوں میں نہیں۔"
+    },
+    "10.1.5.title": {
+      "en": "Improve coverage",
+      "ur": "کوریج بہتر کریں"
+    },
+    "10.1.5.n": {
+      "en": "We add shaded photos to the training examples and test again under the same conditions. Shaded accuracy rises from five of ten to eight of ten: eighty percent. Sunny stays at ninety. The gap is now ten points.",
+      "ur": "ہم تربیتی مثالوں میں سایے والی تصویریں شامل کرتے ہیں اور انہی شرائط پر دوبارہ جانچتے ہیں۔ سایے والی درستگی دس میں سے پانچ سے بڑھ کر دس میں سے آٹھ ہو جاتی ہے: اسی فیصد۔ دھوپ والی نوے پر رہتی ہے۔ اب فرق دس پوائنٹ ہے۔"
+    },
+    "10.1.6.title": {
+      "en": "The overall number",
+      "ur": "مجموعی عدد"
+    },
+    "10.1.6.n": {
+      "en": "The overall score also moved, from seventy seven to eighty seven percent. Notice that the overall number hid the problem before, and it does not show the gap now. We needed the group numbers.",
+      "ur": "مجموعی اسکور بھی ستتر سے بڑھ کر ستاسی فیصد ہو گیا۔ دیکھو کہ مجموعی عدد نے پہلے مسئلہ چھپایا تھا اور اب بھی فرق نہیں دکھاتا۔ ہمیں گروہ وار اعداد کی ضرورت تھی۔"
+    },
+    "10.1.7.title": {
+      "en": "The limits",
+      "ur": "حدود"
+    },
+    "10.1.7.n": {
+      "en": "Careful, Robo. A smaller gap does not prove the model is fair. Ten photos per group is a small test. Other groups, like rainy days or old leaves, may still be missing. Fairness means we keep checking who is left out and where mistakes happen.",
+      "ur": "احتیاط، روبو۔ چھوٹا فرق یہ ثابت نہیں کرتا کہ ماڈل منصفانہ ہے۔ ہر گروہ میں دس تصویریں چھوٹا ٹیسٹ ہے۔ بارش والے دن یا پرانے پتے جیسے دوسرے گروہ اب بھی غائب ہو سکتے ہیں۔ انصاف کا مطلب ہے کہ ہم دیکھتے رہیں کہ مثالوں میں کون شامل نہیں اور غلطیاں کہاں ہوتی ہیں۔"
+    },
+    "10.1.8.title": {
+      "en": "Try it and calculate",
+      "ur": "آزمائیں اور حساب کریں"
+    },
+    "10.1.8.n": {
+      "en": "Your turn. Pick a group, count its correct and total photos, and calculate its accuracy before you see the result. In short: split by group, compare errors, check coverage, retest, stay humble. Next we look at privacy.",
+      "ur": "اب تمہاری باری۔ ایک گروہ چنو، اس کی درست اور کل تصویریں گنو، اور نتیجہ دیکھنے سے پہلے اس کی درستگی نکالو۔ مختصر یہ کہ: گروہ کے لحاظ سے بانٹو، غلطیاں ملاؤ، کوریج جانچو، دوبارہ ٹیسٹ کرو، اور عاجز رہو۔ اگلی بار رازداری دیکھیں گے۔"
+    },
+    "10.1.quiz.1": {
+      "en": "5 of 10 shaded photos are correct. What is the shaded accuracy?",
+      "ur": "سایے والی 10 تصویروں میں سے 5 درست ہیں۔ سایے والی درستگی کیا ہے؟"
+    },
+    "10.1.quiz.1.0": {
+      "en": "50%",
+      "ur": "50%"
+    },
+    "10.1.quiz.1.1": {
+      "en": "5%",
+      "ur": "5%"
+    },
+    "10.1.quiz.1.2": {
+      "en": "10%",
+      "ur": "10%"
+    },
+    "10.1.quiz.1.why": {
+      "en": "5 ÷ 10 = 0.5, which is 50%.",
+      "ur": "5 ÷ 10 = 0.5، یعنی 50%۔"
+    },
+    "10.1.quiz.2": {
+      "en": "Overall accuracy is 77% but shaded accuracy is 50%. What does this show?",
+      "ur": "مجموعی درستگی 77% ہے مگر سایے والی 50%۔ اس سے کیا ظاہر ہوتا ہے؟"
+    },
+    "10.1.quiz.2.0": {
+      "en": "An overall average can hide a group with many mistakes",
+      "ur": "مجموعی اوسط زیادہ غلطیوں والے گروہ کو چھپا سکتی ہے"
+    },
+    "10.1.quiz.2.1": {
+      "en": "The model is perfect",
+      "ur": "ماڈل بہترین ہے"
+    },
+    "10.1.quiz.2.2": {
+      "en": "Shade changes the leaf species",
+      "ur": "سایہ پتوں کی قسم بدل دیتا ہے"
+    },
+    "10.1.quiz.2.why": {
+      "en": "The average mixes a strong group with a weak one, so the weak group needs its own number.",
+      "ur": "اوسط مضبوط اور کمزور گروہ کو ملا دیتی ہے، اس لیے کمزور گروہ کا اپنا عدد چاہیے۔"
+    },
+    "10.1.quiz.3": {
+      "en": "After adding shaded photos the gap shrinks to 10 points. What can we say?",
+      "ur": "سایے والی تصویریں شامل کرنے کے بعد فرق 10 پوائنٹ رہ جاتا ہے۔ ہم کیا کہہ سکتے ہیں؟"
+    },
+    "10.1.quiz.3.0": {
+      "en": "The gap is smaller, but this small test does not prove fairness",
+      "ur": "فرق کم ہوا ہے، مگر یہ چھوٹا ٹیسٹ انصاف ثابت نہیں کرتا"
+    },
+    "10.1.quiz.3.1": {
+      "en": "The model is now fair",
+      "ur": "ماڈل اب منصفانہ ہے"
+    },
+    "10.1.quiz.3.2": {
+      "en": "The test is useless",
+      "ur": "ٹیسٹ بے کار ہے"
+    },
+    "10.1.quiz.3.why": {
+      "en": "A smaller gap on a small test is progress, not proof; other groups may still be missing.",
+      "ur": "چھوٹے ٹیسٹ پر کم فرق پیش رفت ہے، ثبوت نہیں؛ دوسرے گروہ اب بھی غائب ہو سکتے ہیں۔"
+    }
+  }
+}

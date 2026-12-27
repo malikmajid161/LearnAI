@@ -1,0 +1,132 @@
+{
+  "lesson": "9.1",
+  "tasks": [
+    {
+      "id": "9.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange how the model writes a line.",
+        "ur": "ماڈل کے سطر لکھنے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Learn which words follow which",
+            "ur": "سیکھیں کہ کن الفاظ کے بعد کون سے الفاظ آتے ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Start with the word the",
+            "ur": "لفظ the سے آغاز کریں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Pick each next word using the seed",
+            "ur": "سیڈ کے ذریعے ہر اگلا لفظ چنیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check the line against the facts",
+            "ur": "سطر کو حقائق سے جانچیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Learn patterns, start, sample with a seed, then check the facts.",
+        "ur": "انداز سیکھیں، آغاز کریں، سیڈ سے چنیں، پھر حقائق جانچیں۔"
+      }
+    },
+    {
+      "id": "9.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why can a generator offer alternatives?",
+        "ur": "جنریٹر متبادل کیوں پیش کر سکتا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Different seeds make different random choices",
+            "ur": "مختلف سیڈ مختلف بے ترتیب انتخاب کرتے ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "It knows many facts",
+            "ur": "وہ بہت سے حقائق جانتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "It never repeats a word",
+            "ur": "وہ کوئی لفظ نہیں دہراتا"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "The seed steers the random choices, so changing it changes the line.",
+        "ur": "سیڈ بے ترتیب انتخاب کو چلاتا ہے، اس لیے اسے بدلنے سے سطر بدل جاتی ہے۔"
+      }
+    },
+    {
+      "id": "9.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Seeds 7, 4 and 8 give three lines. Which line matches the fact card in every fact?",
+        "ur": "سیڈ 7، 4 اور 8 تین سطریں دیتے ہیں۔ کون سی سطر ہر حقیقت میں فیکٹ کارڈ سے ملتی ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Seed 7: the science fair is in the main hall",
+            "ur": "سیڈ 7: the science fair is in the main hall"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Seed 4: the book fair starts on thursday at ten",
+            "ur": "سیڈ 4: the book fair starts on thursday at ten"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Seed 8: the science fair starts on friday at nine",
+            "ur": "سیڈ 8: the science fair starts on friday at nine"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Only the seed 7 line contradicts nothing on the fact card.",
+        "ur": "صرف سیڈ 7 والی سطر فیکٹ کارڈ کی کسی بات سے نہیں ٹکراتی۔"
+      }
+    }
+  ]
+}

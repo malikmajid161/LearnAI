@@ -14,6 +14,8 @@ import { directionAt } from "./direction";
 import { NeuralScene } from "./NeuralScene";
 import { VisionScene } from "./VisionScene";
 import { LanguageScene } from "./LanguageScene";
+import { GenerativeScene } from "./GenerativeScene";
+import { ResponsibleScene } from "./ResponsibleScene";
 
 /** Scene props use one narration clock; the surrounding Urdu layout never mirrors the stage. */
 export function LessonStage({
@@ -92,7 +94,11 @@ export function LessonStage({
       >
         {title}
       </text>
-      {kind === "language" ? (
+      {kind === "generative" ? (
+        <GenerativeScene lesson={lessonId} part={part} language={language} clock={direction.motionClock} />
+      ) : kind === "responsible" ? (
+        <ResponsibleScene lesson={lessonId} part={part} language={language} clock={direction.motionClock} />
+      ) : kind === "language" ? (
         <LanguageScene lesson={lessonId} part={part} language={language} clock={direction.motionClock} />
       ) : kind === "vision" ? (
         <VisionScene lesson={lessonId} part={part} language={language} clock={direction.motionClock} />

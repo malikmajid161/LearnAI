@@ -1,0 +1,119 @@
+{
+  "id": "10.2",
+  "chapters": [
+    {
+      "en": "A request with extra details",
+      "ur": "اضافی تفصیلات والی درخواست"
+    },
+    {
+      "en": "Personal data",
+      "ur": "ذاتی معلومات"
+    },
+    {
+      "en": "Find it",
+      "ur": "اسے ڈھونڈیں"
+    },
+    {
+      "en": "Remove what is not needed",
+      "ur": "غیر ضروری ہٹائیں"
+    },
+    {
+      "en": "Faces and photos",
+      "ur": "چہرے اور تصویریں"
+    },
+    {
+      "en": "Online tools",
+      "ur": "آن لائن ٹولز"
+    },
+    {
+      "en": "When unsure, ask",
+      "ur": "یقین نہ ہو تو پوچھیں"
+    },
+    {
+      "en": "Try it and rewrite",
+      "ur": "آزمائیں اور دوبارہ لکھیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "10.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "responsible",
+      "text": {
+        "en": "Robo, a student writes a request for the poster tool. It includes a name, a class, a roll number and a phone number, and then says: wants a poster for the science fair. This is a fictional record, but we treat it as if it were real.",
+        "ur": "روبو، ایک طالب علم پوسٹر ٹول کے لیے درخواست لکھتا ہے۔ اس میں ایک نام، ایک جماعت، ایک رول نمبر اور ایک فون نمبر ہے، اور پھر لکھا ہے: wants a poster for the science fair۔ یہ فرضی ریکارڈ ہے، مگر ہم اسے ایسے لیتے ہیں جیسے وہ اصل ہو۔"
+      }
+    },
+    {
+      "id": "10.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "responsible",
+      "text": {
+        "en": "Personal data is information that can point to a real person: a name, a face, a roll number, a phone number, an address. Put together, even a name and a class can find one student.",
+        "ur": "ذاتی معلومات وہ ہیں جو کسی اصل شخص تک پہنچا سکیں: نام، چہرہ، رول نمبر، فون نمبر، پتا۔ مل کر تو نام اور جماعت بھی ایک طالب علم کو ڈھونڈ سکتے ہیں۔"
+      }
+    },
+    {
+      "id": "10.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "responsible",
+      "text": {
+        "en": "Let us find the details in the request. We find four: a name, a class, a roll number and a phone number. The poster needs none of them.",
+        "ur": "آؤ درخواست میں تفصیلات ڈھونڈیں۔ ہمیں چار ملتی ہیں: ایک نام، ایک جماعت، ایک رول نمبر اور ایک فون نمبر۔ پوسٹر کو ان میں سے کسی کی ضرورت نہیں۔"
+      }
+    },
+    {
+      "id": "10.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "responsible",
+      "text": {
+        "en": "Remove what the task does not need. What is left is: wants a poster for the science fair. Four details gone, and the task is just as clear. Share only the information needed for the task.",
+        "ur": "جس کی کام کو ضرورت نہیں اسے ہٹا دو۔ باقی بچتا ہے: wants a poster for the science fair۔ چار تفصیلات ہٹ گئیں اور کام اتنا ہی واضح ہے۔ صرف وہ معلومات شیئر کریں جو کام کے لیے ضروری ہوں۔"
+      }
+    },
+    {
+      "id": "10.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "responsible",
+      "text": {
+        "en": "Photos need the same care. A student's face is personal data. For a poster, use a drawing, a licensed sample picture, or a photo of someone who gave clear permission.",
+        "ur": "تصویروں میں بھی یہی احتیاط ہے۔ طالب علم کا چہرہ ذاتی معلومات ہے۔ پوسٹر کے لیے ڈرائنگ، لائسنس والی نمونہ تصویر، یا ایسے شخص کی تصویر استعمال کرو جس نے صاف اجازت دی ہو۔"
+      }
+    },
+    {
+      "id": "10.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "responsible",
+      "text": {
+        "en": "Online tools may store what you type. So never paste real student information into one. Use fictional records for practice, like the one in this lesson.",
+        "ur": "آن لائن ٹولز آپ کا لکھا ہوا محفوظ رکھ سکتے ہیں۔ اس لیے کسی میں اصل طلبہ کی معلومات کبھی مت ڈالو۔ مشق کے لیے فرضی ریکارڈ استعمال کرو، جیسا اس سبق میں ہے۔"
+      }
+    },
+    {
+      "id": "10.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "responsible",
+      "text": {
+        "en": "If you are not sure a detail is needed, ask your teacher before sharing it. And if you must keep a record, keep it where only the right people can open it.",
+        "ur": "اگر یقین نہ ہو کہ کوئی تفصیل ضروری ہے تو شیئر کرنے سے پہلے اپنے استاد سے پوچھو۔ اور اگر ریکارڈ رکھنا ہی پڑے تو ایسی جگہ رکھو جہاں صرف مناسب لوگ اسے کھول سکیں۔"
+      }
+    },
+    {
+      "id": "10.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "responsible",
+      "text": {
+        "en": "Your turn. Take the request, underline each personal detail, and rewrite it safely. In short: find personal data, remove what the task does not need, and use fictional or permitted material. Next we look at misinformation.",
+        "ur": "اب تمہاری باری۔ درخواست لو، ہر ذاتی تفصیل کے نیچے لکیر لگاؤ، اور اسے محفوظ طریقے سے دوبارہ لکھو۔ مختصر یہ کہ: ذاتی معلومات پہچانو، جس کی کام کو ضرورت نہیں اسے ہٹاؤ، اور فرضی یا اجازت شدہ مواد استعمال کرو۔ اگلی بار غلط معلومات دیکھیں گے۔"
+      }
+    }
+  ]
+}

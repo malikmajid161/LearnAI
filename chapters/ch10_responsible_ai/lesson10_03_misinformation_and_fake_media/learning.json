@@ -1,0 +1,77 @@
+{
+  "id": "10.3",
+  "chapter": 10,
+  "lesson": 3,
+  "title": {
+    "en": "Misinformation and fake media",
+    "ur": "غلط معلومات اور جعلی میڈیا"
+  },
+  "scenario": {
+    "en": "The storm notice",
+    "ur": "طوفان کا نوٹس"
+  },
+  "kind": "responsible",
+  "internet": "none",
+  "audio_status": {
+    "en": "to be generated offline with Microsoft Edge neural voices; listening review pending",
+    "ur": "to be generated offline; Urdu wording needs human review"
+  },
+  "sections": [
+    {
+      "id": "10.3.1",
+      "title": "10.3.1.title",
+      "narration": "10.3.1.n",
+      "view": "responsible",
+      "stage": "example"
+    },
+    {
+      "id": "10.3.2",
+      "title": "10.3.2.title",
+      "narration": "10.3.2.n",
+      "view": "responsible",
+      "stage": "simple"
+    },
+    {
+      "id": "10.3.3",
+      "title": "10.3.3.title",
+      "narration": "10.3.3.n",
+      "view": "responsible",
+      "stage": "technical"
+    },
+    {
+      "id": "10.3.4",
+      "title": "10.3.4.title",
+      "narration": "10.3.4.n",
+      "view": "responsible",
+      "stage": "technical"
+    },
+    {
+      "id": "10.3.5",
+      "title": "10.3.5.title",
+      "narration": "10.3.5.n",
+      "view": "responsible",
+      "stage": "technical"
+    },
+    {
+      "id": "10.3.6",
+      "title": "10.3.6.title",
+      "narration": "10.3.6.n",
+      "view": "responsible",
+      "stage": "technical"
+    },
+    {
+      "id": "10.3.7",
+      "title": "10.3.7.title",
+      "narration": "10.3.7.n",
+      "view": "responsible",
+      "stage": "example"
+    },
+    {
+      "id": "10.3.8",
+      "title": "10.3.8.title",
+      "narration": "10.3.8.n",
+      "view": "responsible",
+      "stage": "activity"
+    }
+  ]
+}

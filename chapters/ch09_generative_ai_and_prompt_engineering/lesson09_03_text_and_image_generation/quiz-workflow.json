@@ -1,0 +1,132 @@
+{
+  "lesson": "9.3",
+  "tasks": [
+    {
+      "id": "9.3.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the steps before sharing generated work.",
+        "ur": "بنائے ہوئے کام کو شیئر کرنے سے پہلے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Compare the draft with the brief",
+            "ur": "مسودے کو ہدایت سے ملائیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Inspect the picture for defects",
+            "ur": "تصویر میں خامیاں دیکھیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Revise one thing at a time",
+            "ur": "ایک وقت میں ایک چیز بدلیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Record the provenance",
+            "ur": "ماخذ کی تاریخ لکھیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Check, inspect, revise, then record what you did.",
+        "ur": "جانچیں، معائنہ کریں، درست کریں، پھر جو کیا وہ لکھ لیں۔"
+      }
+    },
+    {
+      "id": "9.3.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why does this lesson use a saved example?",
+        "ur": "یہ سبق محفوظ مثال کیوں استعمال کرتا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "So each step can be checked, and it is not shown as a fresh generation",
+            "ur": "تاکہ ہر قدم جانچا جا سکے، اور اسے نئی جنریشن کے طور پر نہ دکھایا جائے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Because tools are broken",
+            "ur": "کیونکہ ٹول خراب ہیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Because copying is faster",
+            "ur": "کیونکہ نقل کرنا تیز ہے"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A saved example is labelled as such, so no one mistakes it for a live result.",
+        "ur": "محفوظ مثال پر یہی لکھا ہوتا ہے، اس لیے اسے کوئی لائیو نتیجہ نہیں سمجھتا۔"
+      }
+    },
+    {
+      "id": "9.3.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "The draft matches event, day, time and place but adds free entry. How many problems does it have against the brief?",
+        "ur": "مسودہ تقریب، دن، وقت اور جگہ سے ملتا ہے مگر مفت داخلہ بھی لکھتا ہے۔ ہدایت کے مقابلے میں اس میں کتنے مسئلے ہیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "One: the unsupported claim",
+            "ur": "ایک: بے بنیاد دعویٰ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Four",
+            "ur": "چار"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "None",
+            "ur": "کوئی نہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Only the free entry line is missing from the brief.",
+        "ur": "صرف مفت داخلے والی سطر ہدایت میں نہیں۔"
+      }
+    }
+  ]
+}

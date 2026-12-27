@@ -1,0 +1,119 @@
+{
+  "id": "9.1",
+  "chapters": [
+    {
+      "en": "A generator makes something new",
+      "ur": "جنریٹر کچھ نیا بناتا ہے"
+    },
+    {
+      "en": "Learned patterns",
+      "ur": "سیکھے ہوئے انداز"
+    },
+    {
+      "en": "Sample with a seed",
+      "ur": "سیڈ کے ساتھ نمونہ"
+    },
+    {
+      "en": "Change the seed",
+      "ur": "سیڈ بدلیں"
+    },
+    {
+      "en": "Check the facts",
+      "ur": "حقائق جانچیں"
+    },
+    {
+      "en": "Fluent is not true",
+      "ur": "روانی سچ نہیں"
+    },
+    {
+      "en": "Classify or generate",
+      "ur": "کلاسیفائی یا جنریٹ"
+    },
+    {
+      "en": "Try it and check",
+      "ur": "آزمائیں اور جانچیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "9.1.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "generative",
+      "text": {
+        "en": "Robo, last time a model chose the next token. A generative model does that again and again to build a whole new line. Today our model has read six lines about school events: the science fair, the sports day and the book fair.",
+        "ur": "روبو، پچھلی بار ایک ماڈل نے اگلا ٹوکن چنا تھا۔ جنریٹو ماڈل یہی کام بار بار کر کے پوری نئی سطر بناتا ہے۔ آج ہمارے ماڈل نے اسکول کی تقریبات کی چھ سطریں پڑھی ہیں: سائنس میلہ، کھیلوں کا دن اور کتاب میلہ۔"
+      }
+    },
+    {
+      "id": "9.1.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "generative",
+      "text": {
+        "en": "From those lines it learned patterns, such as: the science fair starts on, or the book fair is in. It does not store a plan of the school. It stores which words tend to follow which.",
+        "ur": "ان سطروں سے اس نے انداز سیکھے ہیں، جیسے: the science fair starts on، یا the book fair is in۔ وہ اسکول کا کوئی منصوبہ محفوظ نہیں کرتا۔ وہ صرف یہ محفوظ کرتا ہے کہ کون سے الفاظ کے بعد کون سے الفاظ آتے ہیں۔"
+      }
+    },
+    {
+      "id": "9.1.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "generative",
+      "text": {
+        "en": "Now we generate. A seed is a starting number for the random choices. With seed seven the model writes: the science fair is in the main hall. Same seed, same line, every time.",
+        "ur": "اب ہم جنریٹ کرتے ہیں۔ سیڈ بے ترتیب انتخاب کا ابتدائی عدد ہے۔ سیڈ سات کے ساتھ ماڈل لکھتا ہے: the science fair is in the main hall۔ وہی سیڈ، وہی سطر، ہر بار۔"
+      }
+    },
+    {
+      "id": "9.1.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "generative",
+      "text": {
+        "en": "With seed four it writes: the book fair starts on thursday at ten. With seed eight: the science fair starts on friday at nine. Different seeds give different lines, so a generator can offer many alternatives.",
+        "ur": "سیڈ چار کے ساتھ وہ لکھتا ہے: the book fair starts on thursday at ten۔ سیڈ آٹھ کے ساتھ: the science fair starts on friday at nine۔ مختلف سیڈ مختلف سطریں دیتے ہیں، اس لیے جنریٹر کئی متبادل پیش کر سکتا ہے۔"
+      }
+    },
+    {
+      "id": "9.1.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "generative",
+      "text": {
+        "en": "Now the fact card for our event says: science fair, Thursday, ten, main hall. Seed seven matches every fact. Seed four names the wrong event. Seed eight has the wrong day and the wrong time.",
+        "ur": "اب ہماری تقریب کے فیکٹ کارڈ میں لکھا ہے: سائنس میلہ، جمعرات، دس بجے، مین ہال۔ سیڈ سات ہر حقیقت سے ملتا ہے۔ سیڈ چار غلط تقریب کا نام لیتا ہے۔ سیڈ آٹھ میں دن بھی غلط ہے اور وقت بھی۔"
+      }
+    },
+    {
+      "id": "9.1.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "generative",
+      "text": {
+        "en": "All three lines read smoothly. Variation is not truth: the model has no way to know which line matches the real event. A generator creates an output from learned patterns, and it does not guarantee facts.",
+        "ur": "تینوں سطریں روانی سے پڑھی جاتی ہیں۔ فرق ہونا سچ ہونا نہیں: ماڈل کو پتا ہی نہیں کہ اصل تقریب سے کون سی سطر ملتی ہے۔ جنریٹر سیکھے ہوئے انداز سے نیا جواب بناتا ہے؛ اس سے حقائق کی ضمانت نہیں ملتی۔"
+      }
+    },
+    {
+      "id": "9.1.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "generative",
+      "text": {
+        "en": "Compare with a classifier from Chapter 4. A classifier picks one label from a fixed list. A generator builds new text that is not in the list. That is why we must check its output before we use it.",
+        "ur": "چوتھے باب کے کلاسیفائر سے موازنہ کرو۔ کلاسیفائر طے شدہ فہرست میں سے ایک لیبل چنتا ہے۔ جنریٹر ایسا نیا متن بناتا ہے جو فہرست میں نہیں ہوتا۔ اسی لیے استعمال سے پہلے اس کا نتیجہ جانچنا ضروری ہے۔"
+      }
+    },
+    {
+      "id": "9.1.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "generative",
+      "text": {
+        "en": "Your turn. Pick a seed, read the line, and check it against the fact card before you trust it. In short: learned patterns, a seed, a new line, a fact check. Next we learn how to ask a generator for what we need.",
+        "ur": "اب تمہاری باری۔ ایک سیڈ چنو، سطر پڑھو، اور بھروسا کرنے سے پہلے اسے فیکٹ کارڈ سے ملاؤ۔ مختصر یہ کہ: سیکھے ہوئے انداز، ایک سیڈ، نئی سطر، حقائق کی جانچ۔ اگلی بار سیکھیں گے کہ جنریٹر سے اپنی ضرورت کیسے مانگی جائے۔"
+      }
+    }
+  ]
+}

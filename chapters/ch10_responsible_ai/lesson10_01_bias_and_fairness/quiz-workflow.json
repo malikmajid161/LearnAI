@@ -1,0 +1,132 @@
+{
+  "lesson": "10.1",
+  "tasks": [
+    {
+      "id": "10.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange a fairness check.",
+        "ur": "انصاف کی جانچ کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Split the test results by group",
+            "ur": "ٹیسٹ کے نتائج کو گروہ کے لحاظ سے بانٹیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Compare each group's accuracy",
+            "ur": "ہر گروہ کی درستگی ملائیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Look for who the examples leave out",
+            "ur": "دیکھیں کہ مثالوں میں کون شامل نہیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Improve coverage and retest",
+            "ur": "کوریج بہتر کریں اور دوبارہ ٹیسٹ کریں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Split, compare, find who is left out, then fix and retest.",
+        "ur": "بانٹیں، ملائیں، دیکھیں کون رہ گیا، پھر بہتر کریں اور دوبارہ ٹیسٹ کریں۔"
+      }
+    },
+    {
+      "id": "10.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why report accuracy for each group?",
+        "ur": "ہر گروہ کی درستگی الگ کیوں بتائی جائے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The overall number can hide where mistakes happen",
+            "ur": "مجموعی عدد چھپا سکتا ہے کہ غلطیاں کہاں ہوتی ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "It makes the score higher",
+            "ur": "اس سے اسکور بڑھ جاتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Groups are always equal",
+            "ur": "گروہ ہمیشہ برابر ہوتے ہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Group numbers show where the model is weaker.",
+        "ur": "گروہ وار اعداد دکھاتے ہیں کہ ماڈل کہاں کمزور ہے۔"
+      }
+    },
+    {
+      "id": "10.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Group A is 18 of 20 correct and group B is 8 of 10 correct. What is the gap in points?",
+        "ur": "گروہ اے میں 20 میں سے 18 اور گروہ بی میں 10 میں سے 8 درست ہیں۔ فرق کتنے پوائنٹ ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "10",
+            "ur": "10"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "18",
+            "ur": "18"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "2",
+            "ur": "2"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Group A is 90% and group B is 80%, so the gap is 10 points.",
+        "ur": "گروہ اے 90% اور گروہ بی 80% ہے، اس لیے فرق 10 پوائنٹ ہے۔"
+      }
+    }
+  ]
+}

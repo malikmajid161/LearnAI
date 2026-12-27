@@ -1,0 +1,132 @@
+{
+  "lesson": "10.2",
+  "tasks": [
+    {
+      "id": "10.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange how to make a request safe.",
+        "ur": "درخواست کو محفوظ بنانے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Read the request",
+            "ur": "درخواست پڑھیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Find the personal details",
+            "ur": "ذاتی تفصیلات ڈھونڈیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Remove what the task does not need",
+            "ur": "جس کی کام کو ضرورت نہیں اسے ہٹائیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Check the safe request still works",
+            "ur": "دیکھیں کہ محفوظ درخواست اب بھی کام کرتی ہے"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "Find the details, remove the unneeded ones, then check the task is still clear.",
+        "ur": "تفصیلات ڈھونڈیں، غیر ضروری ہٹائیں، پھر دیکھیں کہ کام اب بھی واضح ہے۔"
+      }
+    },
+    {
+      "id": "10.2.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why not paste real student records into an online tool?",
+        "ur": "آن لائن ٹول میں اصل طلبہ کے ریکارڈ کیوں نہ ڈالے جائیں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The tool may store what you type",
+            "ur": "ٹول آپ کا لکھا محفوظ رکھ سکتا ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "It is slower",
+            "ur": "وہ سست ہوتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "It cannot read names",
+            "ur": "وہ نام نہیں پڑھ سکتا"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Stored records can be seen or reused later, so real data should stay out.",
+        "ur": "محفوظ ریکارڈ بعد میں دیکھے یا دوبارہ استعمال ہو سکتے ہیں، اس لیے اصل ڈیٹا باہر رکھیں۔"
+      }
+    },
+    {
+      "id": "10.2.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Which request is safest?",
+        "ur": "کون سی درخواست سب سے محفوظ ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Make a poster for the science fair",
+            "ur": "سائنس میلے کا پوسٹر بناؤ"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Make a poster for Hira Malik of class 9B",
+            "ur": "ہیرا ملک جماعت 9 بی کے لیے پوسٹر بناؤ"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Make a poster for the student with roll no 4471",
+            "ur": "رول نمبر 4471 والے طالب علم کے لیے پوسٹر بناؤ"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "It contains no personal details and the task is still clear.",
+        "ur": "اس میں کوئی ذاتی تفصیل نہیں اور کام پھر بھی واضح ہے۔"
+      }
+    }
+  ]
+}
