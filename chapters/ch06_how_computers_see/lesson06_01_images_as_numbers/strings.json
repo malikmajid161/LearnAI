@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "strings": {
+    "6.1.1.title": {
+      "en": "A picture is a grid",
+      "ur": "تصویر ایک گرڈ ہے"
+    },
+    "6.1.1.n": {
+      "en": "Robo, here is our school badge. Zoom in far enough and it breaks into tiny squares. Each square is a pixel. To you it is a picture. To a computer it is a grid of numbers.",
+      "ur": "روبو، یہ ہمارے اسکول کا بیج ہے۔ اسے خوب بڑا کرو تو یہ چھوٹے چھوٹے چوکور خانوں میں ٹوٹ جاتا ہے۔ ہر خانہ ایک پکسل ہے۔ تمہیں یہ تصویر لگتی ہے، کمپیوٹر کے لیے یہ اعداد کی گرڈ ہے۔"
+    },
+    "6.1.2.title": {
+      "en": "One pixel, one number",
+      "ur": "ایک پکسل، ایک عدد"
+    },
+    "6.1.2.n": {
+      "en": "In a grayscale image each pixel is one number from zero to two hundred fifty five. Zero is black and two hundred fifty five is white. The dark background of our badge is forty, and the bright square is two hundred twenty.",
+      "ur": "سرمئی تصویر میں ہر پکسل صفر سے دو سو پچپن کے درمیان ایک عدد ہے۔ صفر کالا ہے اور دو سو پچپن سفید۔ ہمارے بیج کا گہرا پس منظر چالیس ہے اور چمکدار چوکور دو سو بیس۔"
+    },
+    "6.1.3.title": {
+      "en": "The badge as numbers",
+      "ur": "بیج بطور اعداد"
+    },
+    "6.1.3.n": {
+      "en": "Our badge is eight pixels wide and eight pixels tall. Eight times eight is sixty four numbers. Read them row by row and you have the whole picture.",
+      "ur": "ہمارا بیج آٹھ پکسل چوڑا اور آٹھ پکسل اونچا ہے۔ آٹھ ضرب آٹھ، چونسٹھ اعداد۔ انہیں قطار بہ قطار پڑھ لو تو پوری تصویر مل گئی۔"
+    },
+    "6.1.4.title": {
+      "en": "Count the grid",
+      "ur": "گرڈ گنیں"
+    },
+    "6.1.4.n": {
+      "en": "Size is just multiplication. A small photo of one thousand by one thousand pixels holds one million numbers in grayscale. That is why bigger pictures need more memory and more time.",
+      "ur": "سائز بس ضرب کا حساب ہے۔ ایک ہزار ضرب ایک ہزار پکسل کی چھوٹی تصویر میں سرمئی حالت میں دس لاکھ اعداد ہوتے ہیں۔ اسی لیے بڑی تصویروں کو زیادہ میموری اور زیادہ وقت چاہیے۔"
+    },
+    "6.1.5.title": {
+      "en": "Change the brightness",
+      "ur": "روشنی بدلیں"
+    },
+    "6.1.5.n": {
+      "en": "To brighten the badge, add forty to every pixel. The dark forty becomes eighty. The bright two hundred twenty would become two hundred sixty, but a pixel cannot go above two hundred fifty five, so it stops there.",
+      "ur": "بیج کو روشن کرنے کے لیے ہر پکسل میں چالیس جمع کرو۔ گہرا چالیس اسّی بن جاتا ہے۔ چمکدار دو سو بیس دو سو ساٹھ بنتا، لیکن پکسل دو سو پچپن سے اوپر نہیں جا سکتا، اس لیے وہیں رک جاتا ہے۔"
+    },
+    "6.1.6.title": {
+      "en": "Colour channels",
+      "ur": "رنگ کے چینل"
+    },
+    "6.1.6.n": {
+      "en": "A colour image keeps three numbers in each pixel: red, green and blue. Our eight by eight badge in colour holds eight times eight times three, which is one hundred ninety two numbers.",
+      "ur": "رنگین تصویر میں ہر پکسل تین اعداد رکھتا ہے: سرخ، سبز اور نیلا۔ ہمارا آٹھ ضرب آٹھ کا رنگین بیج آٹھ ضرب آٹھ ضرب تین، یعنی ایک سو بانوے اعداد رکھتا ہے۔"
+    },
+    "6.1.7.title": {
+      "en": "Mixing colours",
+      "ur": "رنگ ملانا"
+    },
+    "6.1.7.n": {
+      "en": "Mixing colour is numbers too. Red two hundred fifty five, green two hundred and blue zero make a golden yellow. Change one channel and the colour changes.",
+      "ur": "رنگ ملانا بھی اعداد کا کھیل ہے۔ سرخ دو سو پچپن، سبز دو سو اور نیلا صفر ہو تو سنہری پیلا رنگ بنتا ہے۔ ایک چینل بدلو تو رنگ بدل جاتا ہے۔"
+    },
+    "6.1.8.title": {
+      "en": "Try it and predict",
+      "ur": "آزمائیں اور اندازہ لگائیں"
+    },
+    "6.1.8.n": {
+      "en": "Your turn. Pick a pixel and change its number, then predict how the picture changes before you look. In short: pictures are grids, pixels are numbers, and colour has three channels. Next we see how a model finds patterns in those numbers.",
+      "ur": "اب تمہاری باری۔ ایک پکسل کا عدد بدلو اور دیکھنے سے پہلے اندازہ لگاؤ کہ تصویر کیسے بدلے گی۔ مختصر یہ کہ: تصویر گرڈ ہے، پکسل عدد ہے، اور رنگ کے تین چینل ہیں۔ اگلی بار دیکھیں گے کہ ماڈل ان اعداد میں انداز کیسے ڈھونڈتا ہے۔"
+    },
+    "6.1.quiz.1": {
+      "en": "What does one pixel store in a grayscale image?",
+      "ur": "سرمئی تصویر میں ایک پکسل کیا محفوظ کرتا ہے؟"
+    },
+    "6.1.quiz.1.0": {
+      "en": "One number from 0 to 255",
+      "ur": "0 سے 255 کے درمیان ایک عدد"
+    },
+    "6.1.quiz.1.1": {
+      "en": "A tiny photograph",
+      "ur": "ایک چھوٹی سی تصویر"
+    },
+    "6.1.quiz.1.2": {
+      "en": "A letter of the alphabet",
+      "ur": "حروف تہجی کا ایک حرف"
+    },
+    "6.1.quiz.1.why": {
+      "en": "A grayscale pixel is a single brightness number: 0 is black and 255 is white.",
+      "ur": "سرمئی پکسل روشنی کا ایک عدد ہے: 0 کالا اور 255 سفید۔"
+    },
+    "6.1.quiz.2": {
+      "en": "How many numbers does an 8 × 8 colour image with 3 channels hold?",
+      "ur": "3 چینل والی 8 × 8 رنگین تصویر میں کتنے اعداد ہوتے ہیں؟"
+    },
+    "6.1.quiz.2.0": {
+      "en": "192",
+      "ur": "192"
+    },
+    "6.1.quiz.2.1": {
+      "en": "64",
+      "ur": "64"
+    },
+    "6.1.quiz.2.2": {
+      "en": "24",
+      "ur": "24"
+    },
+    "6.1.quiz.2.why": {
+      "en": "8 × 8 × 3 = 192.",
+      "ur": "8 × 8 × 3 = 192۔"
+    },
+    "6.1.quiz.3": {
+      "en": "A pixel of 220 gets 40 added to brighten it. What value does it end up with?",
+      "ur": "روشن کرنے کے لیے 220 والے پکسل میں 40 جمع کیا جاتا ہے۔ آخر میں اس کی قدر کیا ہوگی؟"
+    },
+    "6.1.quiz.3.0": {
+      "en": "255",
+      "ur": "255"
+    },
+    "6.1.quiz.3.1": {
+      "en": "260",
+      "ur": "260"
+    },
+    "6.1.quiz.3.2": {
+      "en": "180",
+      "ur": "180"
+    },
+    "6.1.quiz.3.why": {
+      "en": "220 + 40 = 260, but a pixel cannot exceed 255, so it stops at 255.",
+      "ur": "220 + 40 = 260 بنتا ہے، مگر پکسل 255 سے اوپر نہیں جا سکتا، اس لیے وہ 255 پر رک جاتا ہے۔"
+    }
+  }
+}

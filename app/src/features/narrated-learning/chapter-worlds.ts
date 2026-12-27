@@ -56,4 +56,15 @@ export const chapterWorlds = {
       { en: "Read the answer", ur: "جواب پڑھیں" },
     ],
   },
+  6: {
+    room: workshop,
+    human: { en: "Vision guide", ur: "بصارت کی رہنما" },
+    title: { en: "The computer vision lab", ur: "کمپیوٹر ویژن لیب" },
+    method: [
+      { en: "Split into pixels", ur: "پکسلز میں بانٹیں" },
+      { en: "Read the numbers", ur: "اعداد پڑھیں" },
+      { en: "Slide a filter", ur: "فلٹر سرکائیں" },
+      { en: "Find the pattern", ur: "انداز ڈھونڈیں" },
+    ],
+  },
 } as const;

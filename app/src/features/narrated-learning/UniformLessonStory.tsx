@@ -93,6 +93,7 @@ export function UniformLessonStory({
               Math.min(1, elapsed / Math.max(1, duration * 0.55)),
             )}
             kind={guided.kind}
+            lessonId={guided.id}
             clock={elapsed * 1000}
             duration={duration * 1000}
             title={guided.strings[guided.sections[part].title][language]}
@@ -275,7 +276,7 @@ export function UniformLessonStory({
             chapters={story.chapters}
             clips={clips}
             urls={urls}
-            world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : guided?.chapter === 5 ? 5 : 1}
+            world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : guided?.chapter === 5 ? 5 : guided?.chapter === 6 ? 6 : 1}
             renderBoard={board}
             onBeatComplete={(i) => {
               if (guided) recordCourseProgress("section." + story.scenes[i].id);

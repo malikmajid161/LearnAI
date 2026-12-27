@@ -1,0 +1,119 @@
+{
+  "id": "6.2",
+  "chapters": [
+    {
+      "en": "Where is the edge?",
+      "ur": "کنارہ کہاں ہے؟"
+    },
+    {
+      "en": "A small filter",
+      "ur": "ایک چھوٹا فلٹر"
+    },
+    {
+      "en": "One patch by hand",
+      "ur": "ایک ٹکڑا ہاتھ سے"
+    },
+    {
+      "en": "A flat patch",
+      "ur": "ہموار ٹکڑا"
+    },
+    {
+      "en": "The whole map",
+      "ur": "پورا نقشہ"
+    },
+    {
+      "en": "Filters are weights",
+      "ur": "فلٹر وزن ہیں"
+    },
+    {
+      "en": "The limits",
+      "ur": "حدود"
+    },
+    {
+      "en": "Try it and check",
+      "ur": "آزمائیں اور جانچیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "6.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "vision",
+      "text": {
+        "en": "Robo, look at one row across our badge: forty, forty, two hundred twenty. Somewhere there the picture jumps. That jump is an edge, and edges tell a model where shapes are.",
+        "ur": "روبو، ہمارے بیج کی ایک قطار دیکھو: چالیس، چالیس، دو سو بیس۔ کہیں یہاں تصویر اچانک بدلتی ہے۔ یہ چھلانگ ایک کنارہ ہے، اور کنارے ماڈل کو بتاتے ہیں کہ شکلیں کہاں ہیں۔"
+      }
+    },
+    {
+      "id": "6.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "vision",
+      "text": {
+        "en": "A filter is a small grid of weights, here three by three. It looks at a patch of nearby pixels, multiplies each pixel by its weight and adds everything up. This one has minus one on the left and plus one on the right, so it reacts when the right side is brighter.",
+        "ur": "فلٹر وزنوں کی ایک چھوٹی گرڈ ہے، یہاں تین ضرب تین۔ وہ پاس پاس کے پکسلز کے ایک ٹکڑے کو دیکھتا ہے، ہر پکسل کو اس کے وزن سے ضرب دیتا ہے اور سب جمع کر دیتا ہے۔ اس میں بائیں طرف منفی ایک اور دائیں طرف جمع ایک ہے، اس لیے جب دائیں طرف زیادہ روشنی ہو تو یہ ردعمل دیتا ہے۔"
+      }
+    },
+    {
+      "id": "6.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "vision",
+      "text": {
+        "en": "Take the patch where the dark background meets the bright square. Each row is forty, forty, two hundred twenty. Each row gives minus forty plus two hundred twenty, which is one hundred eighty. The middle row counts double, so the total is one hundred eighty times four, seven hundred twenty.",
+        "ur": "وہ ٹکڑا لو جہاں گہرا پس منظر چمکدار چوکور سے ملتا ہے۔ ہر قطار چالیس، چالیس، دو سو بیس ہے۔ ہر قطار منفی چالیس جمع دو سو بیس دیتی ہے، یعنی ایک سو اسّی۔ درمیانی قطار دگنی گنی جاتی ہے، اس لیے کل ایک سو اسّی ضرب چار، سات سو بیس۔"
+      }
+    },
+    {
+      "id": "6.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "vision",
+      "text": {
+        "en": "Now a patch inside the bright square. Every pixel is two hundred twenty, so the minus and plus parts cancel and the answer is zero. Zero means: no edge here.",
+        "ur": "اب چمکدار چوکور کے اندر ایک ٹکڑا۔ ہر پکسل دو سو بیس ہے، اس لیے منفی اور جمع حصے ایک دوسرے کو کاٹ دیتے ہیں اور جواب صفر آتا ہے۔ صفر کا مطلب ہے: یہاں کوئی کنارہ نہیں۔"
+      }
+    },
+    {
+      "id": "6.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "vision",
+      "text": {
+        "en": "Slide the filter over every patch and we get a new grid, six by six. The left edge of the square lights up with positive numbers, up to seven hundred twenty. The right edge gives negative numbers, down to minus seven hundred twenty.",
+        "ur": "فلٹر کو ہر ٹکڑے پر سرکاؤ تو ایک نئی گرڈ بنتی ہے، چھ ضرب چھ۔ چوکور کا بایاں کنارہ مثبت اعداد سے چمکتا ہے، سات سو بیس تک۔ دایاں کنارہ منفی اعداد دیتا ہے، منفی سات سو بیس تک۔"
+      }
+    },
+    {
+      "id": "6.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "vision",
+      "text": {
+        "en": "These nine filter numbers are weights, just like the weights in our watering network. A vision network is not handed them. It learns them the way it learned weights last time: compare, measure the loss, update, repeat.",
+        "ur": "یہ نو فلٹر نمبر وزن ہیں، بالکل ہمارے پانی دینے والے نیٹ ورک کے وزن کی طرح۔ تصویر دیکھنے والے نیٹ ورک کو یہ لکھ کر نہیں دیے جاتے۔ وہ انہیں خود سیکھتا ہے، اسی طرح جیسے پچھلی بار وزن سیکھے تھے: موازنہ، لاس ناپو، اصلاح کرو، دہراؤ۔"
+      }
+    },
+    {
+      "id": "6.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "vision",
+      "text": {
+        "en": "Be careful, Robo. This filter only finds vertical edges, where left and right differ. It does not know what a badge is. A model combines many filters, and even then it finds patterns in numbers, not meaning.",
+        "ur": "احتیاط، روبو۔ یہ فلٹر صرف عمودی کنارے ڈھونڈتا ہے، یعنی جہاں بائیں اور دائیں میں فرق ہو۔ اسے نہیں پتا کہ بیج کیا ہوتا ہے۔ ماڈل کئی فلٹر ملاتا ہے، پھر بھی وہ اعداد میں انداز ڈھونڈتا ہے، مطلب نہیں سمجھتا۔"
+      }
+    },
+    {
+      "id": "6.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "vision",
+      "text": {
+        "en": "Your turn. Pick a patch and calculate the filter by hand, then check it against the map. In short: pixels are numbers, a filter combines nearby pixels, and edges become large numbers. In the next chapter we train a classifier on real images.",
+        "ur": "اب تمہاری باری۔ ایک ٹکڑا چنو اور فلٹر کا حساب ہاتھ سے کرو، پھر نقشے سے ملاؤ۔ مختصر یہ کہ: پکسل اعداد ہیں، فلٹر پاس کے پکسلز کو ملاتا ہے، اور کنارے بڑے اعداد بن جاتے ہیں۔ اگلے باب میں ہم اصل تصویروں پر ایک کلاسیفائر تربیت دیں گے۔"
+      }
+    }
+  ]
+}

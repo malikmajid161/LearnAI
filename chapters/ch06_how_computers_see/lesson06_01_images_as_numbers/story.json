@@ -1,0 +1,119 @@
+{
+  "id": "6.1",
+  "chapters": [
+    {
+      "en": "A picture is a grid",
+      "ur": "تصویر ایک گرڈ ہے"
+    },
+    {
+      "en": "One pixel, one number",
+      "ur": "ایک پکسل، ایک عدد"
+    },
+    {
+      "en": "The badge as numbers",
+      "ur": "بیج بطور اعداد"
+    },
+    {
+      "en": "Count the grid",
+      "ur": "گرڈ گنیں"
+    },
+    {
+      "en": "Change the brightness",
+      "ur": "روشنی بدلیں"
+    },
+    {
+      "en": "Colour channels",
+      "ur": "رنگ کے چینل"
+    },
+    {
+      "en": "Mixing colours",
+      "ur": "رنگ ملانا"
+    },
+    {
+      "en": "Try it and predict",
+      "ur": "آزمائیں اور اندازہ لگائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "6.1.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "vision",
+      "text": {
+        "en": "Robo, here is our school badge. Zoom in far enough and it breaks into tiny squares. Each square is a pixel. To you it is a picture. To a computer it is a grid of numbers.",
+        "ur": "روبو، یہ ہمارے اسکول کا بیج ہے۔ اسے خوب بڑا کرو تو یہ چھوٹے چھوٹے چوکور خانوں میں ٹوٹ جاتا ہے۔ ہر خانہ ایک پکسل ہے۔ تمہیں یہ تصویر لگتی ہے، کمپیوٹر کے لیے یہ اعداد کی گرڈ ہے۔"
+      }
+    },
+    {
+      "id": "6.1.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "vision",
+      "text": {
+        "en": "In a grayscale image each pixel is one number from zero to two hundred fifty five. Zero is black and two hundred fifty five is white. The dark background of our badge is forty, and the bright square is two hundred twenty.",
+        "ur": "سرمئی تصویر میں ہر پکسل صفر سے دو سو پچپن کے درمیان ایک عدد ہے۔ صفر کالا ہے اور دو سو پچپن سفید۔ ہمارے بیج کا گہرا پس منظر چالیس ہے اور چمکدار چوکور دو سو بیس۔"
+      }
+    },
+    {
+      "id": "6.1.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "vision",
+      "text": {
+        "en": "Our badge is eight pixels wide and eight pixels tall. Eight times eight is sixty four numbers. Read them row by row and you have the whole picture.",
+        "ur": "ہمارا بیج آٹھ پکسل چوڑا اور آٹھ پکسل اونچا ہے۔ آٹھ ضرب آٹھ، چونسٹھ اعداد۔ انہیں قطار بہ قطار پڑھ لو تو پوری تصویر مل گئی۔"
+      }
+    },
+    {
+      "id": "6.1.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "vision",
+      "text": {
+        "en": "Size is just multiplication. A small photo of one thousand by one thousand pixels holds one million numbers in grayscale. That is why bigger pictures need more memory and more time.",
+        "ur": "سائز بس ضرب کا حساب ہے۔ ایک ہزار ضرب ایک ہزار پکسل کی چھوٹی تصویر میں سرمئی حالت میں دس لاکھ اعداد ہوتے ہیں۔ اسی لیے بڑی تصویروں کو زیادہ میموری اور زیادہ وقت چاہیے۔"
+      }
+    },
+    {
+      "id": "6.1.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "vision",
+      "text": {
+        "en": "To brighten the badge, add forty to every pixel. The dark forty becomes eighty. The bright two hundred twenty would become two hundred sixty, but a pixel cannot go above two hundred fifty five, so it stops there.",
+        "ur": "بیج کو روشن کرنے کے لیے ہر پکسل میں چالیس جمع کرو۔ گہرا چالیس اسّی بن جاتا ہے۔ چمکدار دو سو بیس دو سو ساٹھ بنتا، لیکن پکسل دو سو پچپن سے اوپر نہیں جا سکتا، اس لیے وہیں رک جاتا ہے۔"
+      }
+    },
+    {
+      "id": "6.1.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "vision",
+      "text": {
+        "en": "A colour image keeps three numbers in each pixel: red, green and blue. Our eight by eight badge in colour holds eight times eight times three, which is one hundred ninety two numbers.",
+        "ur": "رنگین تصویر میں ہر پکسل تین اعداد رکھتا ہے: سرخ، سبز اور نیلا۔ ہمارا آٹھ ضرب آٹھ کا رنگین بیج آٹھ ضرب آٹھ ضرب تین، یعنی ایک سو بانوے اعداد رکھتا ہے۔"
+      }
+    },
+    {
+      "id": "6.1.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "vision",
+      "text": {
+        "en": "Mixing colour is numbers too. Red two hundred fifty five, green two hundred and blue zero make a golden yellow. Change one channel and the colour changes.",
+        "ur": "رنگ ملانا بھی اعداد کا کھیل ہے۔ سرخ دو سو پچپن، سبز دو سو اور نیلا صفر ہو تو سنہری پیلا رنگ بنتا ہے۔ ایک چینل بدلو تو رنگ بدل جاتا ہے۔"
+      }
+    },
+    {
+      "id": "6.1.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "vision",
+      "text": {
+        "en": "Your turn. Pick a pixel and change its number, then predict how the picture changes before you look. In short: pictures are grids, pixels are numbers, and colour has three channels. Next we see how a model finds patterns in those numbers.",
+        "ur": "اب تمہاری باری۔ ایک پکسل کا عدد بدلو اور دیکھنے سے پہلے اندازہ لگاؤ کہ تصویر کیسے بدلے گی۔ مختصر یہ کہ: تصویر گرڈ ہے، پکسل عدد ہے، اور رنگ کے تین چینل ہیں۔ اگلی بار دیکھیں گے کہ ماڈل ان اعداد میں انداز کیسے ڈھونڈتا ہے۔"
+      }
+    }
+  ]
+}

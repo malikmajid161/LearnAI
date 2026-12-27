@@ -1,0 +1,132 @@
+{
+  "lesson": "6.2",
+  "tasks": [
+    {
+      "id": "6.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange the steps of applying a filter to one patch.",
+        "ur": "ایک ٹکڑے پر فلٹر لگانے کے مراحل کو ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Pick a 3 × 3 patch of pixels",
+            "ur": "پکسلز کا 3 × 3 ٹکڑا چنیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Multiply each pixel by its weight",
+            "ur": "ہر پکسل کو اس کے وزن سے ضرب دیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Add all the results together",
+            "ur": "تمام نتائج جمع کریں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Write the total in the new grid",
+            "ur": "کل کو نئی گرڈ میں لکھیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "The filter reads a patch, multiplies, adds, and records one number.",
+        "ur": "فلٹر ایک ٹکڑا پڑھتا ہے، ضرب دیتا ہے، جمع کرتا ہے اور ایک عدد لکھ دیتا ہے۔"
+      }
+    },
+    {
+      "id": "6.2.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Why is the result 0 inside the bright square?",
+        "ur": "چمکدار چوکور کے اندر نتیجہ 0 کیوں ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "All pixels are equal, so left and right cancel",
+            "ur": "تمام پکسل برابر ہیں، اس لیے بایاں اور دایاں کٹ جاتے ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The filter is switched off there",
+            "ur": "وہاں فلٹر بند ہو جاتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Bright pixels are always counted as zero",
+            "ur": "چمکدار پکسل ہمیشہ صفر گنے جاتے ہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "With equal pixels, the minus weights and plus weights cancel, so there is no edge.",
+        "ur": "برابر پکسلز پر منفی اور جمع وزن کٹ جاتے ہیں، اس لیے کنارہ نہیں ملتا۔"
+      }
+    },
+    {
+      "id": "6.2.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "This filter finds left-right differences. Which edge would it miss?",
+        "ur": "یہ فلٹر بائیں اور دائیں کا فرق ڈھونڈتا ہے۔ یہ کون سا کنارہ چھوڑ دے گا؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "A horizontal edge, where only top and bottom differ",
+            "ur": "افقی کنارہ، جہاں صرف اوپر اور نیچے میں فرق ہو"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "A vertical edge",
+            "ur": "عمودی کنارہ"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Every edge",
+            "ur": "ہر کنارہ"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "On a horizontal edge each row is constant, so the left and right weights cancel and the result is 0.",
+        "ur": "افقی کنارے پر ہر قطار یکساں ہوتی ہے، اس لیے بائیں اور دائیں وزن کٹ جاتے ہیں اور نتیجہ 0 آتا ہے۔"
+      }
+    }
+  ]
+}

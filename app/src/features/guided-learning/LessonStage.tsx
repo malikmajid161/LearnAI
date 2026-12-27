@@ -12,6 +12,7 @@ import { BallScene, BookScene } from "./ObjectScenes";
 import { FruitScene, GardenScene } from "./InspectionScenes";
 import { directionAt } from "./direction";
 import { NeuralScene } from "./NeuralScene";
+import { VisionScene } from "./VisionScene";
 
 /** Scene props use one narration clock; the surrounding Urdu layout never mirrors the stage. */
 export function LessonStage({
@@ -26,6 +27,7 @@ export function LessonStage({
   mouth = "rest",
   duration = 10000,
   boardOnly = false,
+  lessonId = "6.1",
 }: {
   state: CalculatedScene;
   kind: string;
@@ -38,6 +40,7 @@ export function LessonStage({
   mouth?: MouthPose;
   duration?: number;
   boardOnly?: boolean;
+  lessonId?: string;
 }) {
   const text = (key: string) =>
     guideText(key as Parameters<typeof guideText>[0], language);
@@ -88,7 +91,9 @@ export function LessonStage({
       >
         {title}
       </text>
-      {kind === "neural" ? (
+      {kind === "vision" ? (
+        <VisionScene lesson={lessonId} part={part} language={language} clock={direction.motionClock} />
+      ) : kind === "neural" ? (
         <NeuralScene part={part} language={language} clock={direction.motionClock} />
       ) : kind === "perceptron" ? (
         <BallScene {...props} />
