@@ -66,7 +66,7 @@
   text-align: start;
   background: var(--learn-surface);
   border: 2px solid var(--learn-rule);
-  border-radius: 14px;
+  border-radius: 16px;
   color: var(--learn-ink);
   line-height: 1.7;
   font-size: 1rem;
@@ -82,7 +82,7 @@
   color: var(--learn-action);
 }
 #root .easy-ai-answer[data-feedback="correct"] {
-  border-color: #278469;
+  border-color: #1263b7;
   background: var(--learn-tint);
 }
 #root .easy-ai-answer[data-feedback="retry"] {
@@ -147,7 +147,7 @@ html[data-theme="dark"]
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--learn-rule);
   background: var(--learn-surface);
   color: var(--learn-muted);
@@ -157,7 +157,7 @@ html[data-theme="dark"]
   height: 30px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 12px;
   flex: none;
   background: var(--learn-tint);
   color: var(--learn-action);
@@ -193,7 +193,7 @@ html[data-theme="dark"]
   place-items: center;
   width: 60px;
   height: 60px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--learn-tint);
   color: var(--learn-action);
   font-size: 2rem;
@@ -378,7 +378,7 @@ html[data-theme="dark"] #root .activity-page-footer a:not(.activity-next-quiz) {
   place-items: center;
   flex: 0 0 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--learn-tint);
   color: var(--learn-action);
 }
@@ -401,7 +401,7 @@ html[data-theme="dark"] #root .activity-page-footer a:not(.activity-next-quiz) {
   border-top: 1px solid var(--learn-rule);
 }
 .mixed-intro-card .mixed-summary span {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   background: var(--learn-tint);
   color: var(--learn-ink);

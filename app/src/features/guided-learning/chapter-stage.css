@@ -5,7 +5,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--learn-rule);
-  border-radius: 22px;
+  border-radius: 20px;
   color: #1f3b50;
   direction: ltr;
 }
@@ -24,15 +24,15 @@
   font-size: 0.8rem;
   font-weight: 700;
   padding: 5px 9px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #f7fcf4e8;
   color: #24485b;
 }
 .chapter-stage-board {
   position: absolute;
   inset: 9% 23% 30%;
-  background: #fffdf5f2;
-  border: 4px solid #a7c6bc;
+  background: #f3f7fbf2;
+  border: 4px solid #1263b7;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px #1c3e591a;
@@ -41,7 +41,7 @@
 .chapter-stage-4 .chapter-stage-board {
   border-color: #c7a575;
   border-radius: 8px;
-  background: #fff8eaf5;
+  background: #f3f7fbf5;
 }
 .chapter-stage-4 .chapter-stage-title {
   background: #24364be8;
@@ -62,8 +62,8 @@
 }
 .chapter-stage-cast span {
   padding: 4px 9px;
-  border-radius: 15px;
-  background: #fff9eee8;
+  border-radius: 16px;
+  background: #f3f7fbe8;
   color: #2b4a5f;
   font-size: 0.7rem;
   font-weight: 650;
@@ -81,9 +81,9 @@
 .chapter-stage-metrics > span {
   padding: 7px 12px;
   border: 1px solid #b1c4cb;
-  border-radius: 9px;
+  border-radius: 8px;
   color: #24485b;
-  background: #fffdf5ee;
+  background: #f3f7fbee;
   font-size: 0.8rem;
 }
 .chapter-stage-4 .chapter-stage-metrics > span {

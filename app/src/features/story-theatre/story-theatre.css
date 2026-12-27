@@ -23,7 +23,7 @@
   align-items: center;
   max-width: 46%;
   padding: 8px 14px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #ffffff;
   border: 2px solid #c3d3df;
   color: #18374b;
@@ -83,7 +83,7 @@
 .theatre-caption {
   margin: 10px 0 0;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #12283b;
   color: #fff;
   min-height: 4.2em;
@@ -112,7 +112,7 @@
 .theatre-progress i {
   width: 34px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 8px;
   background: #cfd9e0;
 }
 .theatre-progress i[data-on="true"] {

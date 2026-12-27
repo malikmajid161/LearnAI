@@ -1,10 +1,10 @@
 :root {
   --course-ink: #172d36;
-  --course-muted: #455d65;
-  --course-line: #d3dfdf;
+  --course-muted: #1263b7;
+  --course-line: #cfe2f7;
   --course-surface: #fff;
-  --course-canvas: #f3f7f6;
-  --course-action: #165a53;
+  --course-canvas: #e5f0fc;
+  --course-action: #0d4a8b;
 }
 
 .course-landing,
@@ -52,7 +52,7 @@
 }
 
 :is(.course-shell, .chapter-overview, .gl-shell, .chapter-one-activity-content) :is(a, button, select, input):focus-visible {
-  outline: 2px solid #165a53;
+  outline: 2px solid #0d4a8b;
   outline-offset: 3px;
 }
 
@@ -72,7 +72,7 @@
   box-sizing: border-box;
   margin-block: 8px 16px;
   padding: 8px 12px;
-  border: 1px solid #9fb6b5;
+  border: 1px solid #1263b7;
   border-radius: 8px;
 }
 .object-lab select { min-height: 44px; }

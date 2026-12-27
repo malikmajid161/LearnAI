@@ -17,7 +17,7 @@
 }
 #root .dashboard-chapter-card[data-chapter] .concept-art,
 #root .chapter-topic-icon {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
   color: hsl(var(--chapter-hue) 56% 35%);
   background: hsl(var(--chapter-hue) 70% 90%);
   --art-ink: hsl(var(--chapter-hue) 56% 42%);

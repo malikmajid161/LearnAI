@@ -37,7 +37,7 @@
 }
 .image-training-mistakes img,
 .image-training-pick img {
-  border-radius: 6px;
+  border-radius: 8px;
   object-fit: cover;
 }
 .image-training figure {
@@ -95,7 +95,7 @@
   overflow-wrap: anywhere;
 }
 .dataset-prediction-result img {
-  border-radius: 14px;
+  border-radius: 16px;
   object-fit: cover;
 }
 .dataset-prediction-result audio {

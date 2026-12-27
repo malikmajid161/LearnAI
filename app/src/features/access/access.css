@@ -48,7 +48,7 @@
   background: transparent;
 }
 .access-screen .language-switch button[aria-pressed="true"] {
-  background: #176e70;
+  background: #1263b7;
   color: #fff;
 }
 .access-screen .brand-wordmark {
@@ -61,7 +61,7 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   font-weight: 650;
-  color: #79588e;
+  color: #1263b7;
 }
 .access-journey {
   display: flex;
@@ -70,17 +70,17 @@
   gap: 16px;
   margin-top: 32px;
   font-size: 14px;
-  color: #6b4b87;
+  color: #1263b7;
 }
 .access-journey > span {
   padding: 8px 16px;
-  border: 1px solid #d9cce6;
-  background: #e9e1f2;
+  border: 1px solid #d4e1ed;
+  background: #d4e1ed;
   border-radius: 16px;
 }
 .access-journey i {
   font-style: normal;
-  color: #a28caf;
+  color: #52617a;
 }
 .access-card {
   background: #ffffff;
@@ -97,7 +97,7 @@
 }
 .access-card > p {
   font-size: 14px;
-  color: #776382;
+  color: #1263b7;
   line-height: 1.7;
 }
 .access-roles {
@@ -121,7 +121,7 @@
   min-height: 46px;
 }
 .access-roles button[aria-pressed="true"] {
-  background: #176e70;
+  background: #1263b7;
   color: #fff;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
 }
@@ -154,7 +154,7 @@
   font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
-  color: #9c87a7;
+  color: #52617a;
 }
 .access-primary {
   display: flex;
@@ -163,16 +163,16 @@
   gap: 16px;
   min-height: 48px;
   padding: 16px 16px;
-  border: 1px solid #176e70;
+  border: 1px solid #1263b7;
   border-radius: 16px;
-  background: #176e70;
+  background: #1263b7;
   color: #fff;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.5;
 }
 .access-primary:hover {
-  background: #105658;
+  background: #0d4a8b;
   color: #fff;
 }
 .access-card .access-primary {
@@ -182,14 +182,14 @@
 .access-preview-note {
   font-size: 14px !important;
   line-height: 1.6 !important;
-  color: #a08aac !important;
+  color: #52617a !important;
   margin: 16px 0 0;
 }
 .access-teacher-note {
   padding: 16px;
   background: #e5f2f7;
   border-radius: 16px;
-  color: #796284;
+  color: #1263b7;
   font-size: 14px;
   line-height: 1.75;
 }
@@ -206,7 +206,7 @@
 .access-screen button:focus-visible,
 .access-screen input:focus-visible,
 .access-menu button:focus-visible {
-  outline: 3px solid #9a79b9;
+  outline: 3px solid #52617a;
   outline-offset: 3px;
 }
 .access-menu {
@@ -218,10 +218,10 @@
 .access-avatar {
   width: 58px;
   height: 48px;
-  background: #d9c9eb;
-  border: 1px solid #c9b1dd;
+  background: #d4e1ed;
+  border: 1px solid #b9cbdc;
   border-radius: 16px;
-  color: #5b387a;
+  color: #1263b7;
   font-weight: 700 !important;
   font-size: 16px !important;
 }
@@ -231,7 +231,7 @@
   top: 60px;
   width: 250px;
   background: #ffffff;
-  border: 1px solid #d5c5e3;
+  border: 1px solid #b9cbdc;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
   padding: 16px;
@@ -244,14 +244,14 @@
 }
 .access-menu > section > small {
   font-size: 14px;
-  color: #8d769a;
+  color: #52617a;
 }
 .access-menu > section > button {
   font-size: 14px;
   min-height: 40px;
   padding: 8px 16px;
   background: #e5f2f7;
-  color: #5d3b7b;
+  color: #1263b7;
   border: 1px solid #d1e2ed;
   border-radius: 16px;
   text-align: start;
@@ -270,10 +270,10 @@
   border: 0;
   border-radius: 16px;
   background: transparent;
-  color: #776185;
+  color: #1263b7;
 }
 .access-menu .language-switch button[aria-pressed="true"] {
-  background: #176e70;
+  background: #1263b7;
   color: #fff;
 }
 html[lang="ur"] body {
@@ -340,25 +340,25 @@ html[dir="rtl"] .course-hero {
 
 /* Access actions own both foreground and background in every state. */
 .access-screen .access-primary:not(:disabled) {
-  background: #176e70;
-  border-color: #176e70;
+  background: #1263b7;
+  border-color: #1263b7;
   color: #fff;
 }
 .access-screen .access-primary:hover:not(:disabled),
 .access-screen .access-primary:focus-visible:not(:disabled) {
-  background: #105658;
-  border-color: #105658;
+  background: #0d4a8b;
+  border-color: #0d4a8b;
   color: #fff;
 }
 .access-screen .access-primary:active:not(:disabled) {
-  background: #0d494b;
-  border-color: #0d494b;
+  background: #0d4a8b;
+  border-color: #0d4a8b;
   color: #fff;
 }
 .access-screen button:disabled,
 .access-menu button:disabled {
   background: #e5edf5;
-  border-color: #cbbbdc;
+  border-color: #b9cbdc;
   color: #5a7588;
   opacity: 1;
   cursor: not-allowed;
@@ -372,7 +372,7 @@ html[dir="rtl"] .course-hero {
 .access-roles button[aria-pressed="true"]:hover,
 .access-screen .language-switch button[aria-pressed="true"]:hover,
 .access-menu .language-switch button[aria-pressed="true"]:hover {
-  background: #105658;
+  background: #0d4a8b;
   color: #fff;
 }
 
@@ -393,7 +393,7 @@ html[dir="rtl"] .course-hero {
 .access-preview-note {
   font-size: 14px !important;
   line-height: 1.4 !important;
-  color: #6b557c !important;
+  color: #1263b7 !important;
 }
 .access-card {
   padding: 32px;
@@ -452,10 +452,10 @@ html[dir="rtl"] .course-hero {
   }
 }
 .access-kicker {
-  color: #3f8790;
+  color: #1263b7;
 }
 .access-journey > span {
-  background: #dff1f6;
+  background: #e5f0fc;
   border-color: #c5e0eb;
   color: #366c81;
 }
@@ -478,11 +478,11 @@ html[dir="rtl"] .course-hero {
 /* Entry screen: calm photographic welcome and a compact functional form. */
 .access-screen {
   background:
-    radial-gradient(ellipse at 15% 20%, #dcf1f1, transparent 60%), #eef5ff;
+    radial-gradient(ellipse at 15% 20%, #e5f0fc, transparent 60%), #eef5ff;
 }
 .access-card {
   padding: 32px;
-  border-radius: 24px;
+  border-radius: 20px;
   background: #ffffff;
   box-shadow: 0 8px 32px #214b6710;
 }
@@ -510,13 +510,13 @@ html[dir="rtl"] .course-hero {
 .access-card .access-primary {
   min-height: 48px;
   padding: 8px 16px;
-  background: #176e70;
+  background: #1263b7;
   color: #fff;
-  border-color: #176e70;
+  border-color: #1263b7;
   border-radius: 12px;
 }
 .access-card .access-primary:hover {
-  background: #105658;
+  background: #0d4a8b;
   color: #fff;
 }
 .access-roles {

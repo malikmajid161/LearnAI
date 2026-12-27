@@ -1,7 +1,7 @@
 .md-plot {
   background: linear-gradient(160deg, #f2f8ff, #fff);
   border: 1px solid #c9def5;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: clamp(12px, 3%, 22px);
   margin: 16px 0;
   color: #183552;
@@ -72,7 +72,7 @@
   gap: 12px;
 }
 .md-fork b {
-  color: #137157;
+  color: #1263b7;
 }
 .md-fork button + button b {
   color: #984927;

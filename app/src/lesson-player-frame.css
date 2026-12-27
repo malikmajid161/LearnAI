@@ -7,7 +7,7 @@
 .story-expanded-diagram::backdrop { background: #10273ac4; }
 .story-expanded-diagram > header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
 .story-expanded-diagram h2 { margin: 0; font-size: 1.5rem; }
-.story-expanded-board { padding: 20px; border-radius: 16px; background: #fffdf8; color: #173e56; text-align: center; }
+.story-expanded-board { padding: 20px; border-radius: 16px; background: #f3f7fb; color: #173e56; text-align: center; }
 .story-expanded-board svg { display: block; max-height: 65dvh; width: 100%; margin-inline: auto; }
 .story-expanded-board .uniform-model-board > svg { max-height: none; }
 #root .workspace-content .story-player button {
@@ -105,7 +105,7 @@
   outline-offset: 3px;
 }
 #root .workspace-content .story-player .story-chapters button {
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 10px 14px;
   min-height: 44px;
   text-align: start;
