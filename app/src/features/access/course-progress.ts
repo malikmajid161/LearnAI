@@ -1,4 +1,4 @@
-import { CHAPTER_FIVE_OPEN, CHAPTER_SIX_OPEN } from "../../navigation";
+import { OPEN_BUILT_CHAPTERS } from "../../navigation";
 import { isTeacherPreview } from "./teacher-preview";
 import { readAccessSession, type AccessSession } from "./preview-access";
 import { pendingChapterOneLessons, clearChapterOneLearning } from "../../../../chapters/ch01_what_is_ai/ui/learning-progress";
@@ -13,13 +13,11 @@ export const chapterLessons = [
   ["2.0", ...lessons.map(({ id }) => id)],
   guidedLessons.filter(({ chapter }) => chapter === 3).map(({ id }) => id),
   guidedLessons.filter(({ chapter }) => chapter === 4).map(({ id }) => id),
-  // Chapter 5 counts toward progress only once it is opened (see navigation.ts).
-  ...(CHAPTER_FIVE_OPEN
-    ? [guidedLessons.filter(({ chapter }) => chapter === 5).map(({ id }) => id)]
-    : []),
-  ...(CHAPTER_SIX_OPEN
-    ? [guidedLessons.filter(({ chapter }) => chapter === 6).map(({ id }) => id)]
-    : []),
+  // Built chapters count toward progress only once they are opened (see navigation.ts).
+  // Chapter 7 is a joint gate, so opening 8+ also needs its slot added to keep list positions aligned.
+  ...OPEN_BUILT_CHAPTERS.map((chapter) =>
+    guidedLessons.filter((lesson) => lesson.chapter === chapter).map(({ id }) => id),
+  ),
 ];
 export const lessonCount = chapterLessons.flat().length;
 type Entry = { score?: number; at: number };

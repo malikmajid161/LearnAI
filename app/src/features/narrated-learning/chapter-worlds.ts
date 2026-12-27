@@ -67,4 +67,37 @@ export const chapterWorlds = {
       { en: "Find the pattern", ur: "انداز ڈھونڈیں" },
     ],
   },
+  8: {
+    room: workshop,
+    human: { en: "Language guide", ur: "زبان کی رہنما" },
+    title: { en: "The language lab", ur: "زبان کی لیب" },
+    method: [
+      { en: "Split into tokens", ur: "ٹوکنز میں بانٹیں" },
+      { en: "Count patterns", ur: "انداز گنیں" },
+      { en: "Retrieve a source", ur: "ماخذ ڈھونڈیں" },
+      { en: "Check the support", ur: "بنیاد جانچیں" },
+    ],
+  },
+  9: {
+    room: workshop,
+    human: { en: "Prompt guide", ur: "پرامپٹ کی رہنما" },
+    title: { en: "The prompt workshop", ur: "پرامپٹ ورکشاپ" },
+    method: [
+      { en: "State the task", ur: "کام بتائیں" },
+      { en: "Add context", ur: "پس منظر دیں" },
+      { en: "Change one thing", ur: "ایک چیز بدلیں" },
+      { en: "Check the result", ur: "نتیجہ جانچیں" },
+    ],
+  },
+  10: {
+    room: workshop,
+    human: { en: "Ethics guide", ur: "ذمہ داری کی رہنما" },
+    title: { en: "The responsible AI desk", ur: "ذمہ دار اے آئی ڈیسک" },
+    method: [
+      { en: "Look at who is missing", ur: "دیکھیں کون رہ گیا" },
+      { en: "Protect personal data", ur: "ذاتی معلومات بچائیں" },
+      { en: "Find the source", ur: "ماخذ ڈھونڈیں" },
+      { en: "Share carefully", ur: "احتیاط سے شیئر کریں" },
+    ],
+  },
 } as const;

@@ -1,0 +1,119 @@
+{
+  "id": "8.1",
+  "chapters": [
+    {
+      "en": "A computer cannot read",
+      "ur": "کمپیوٹر پڑھ نہیں سکتا"
+    },
+    {
+      "en": "Tokens",
+      "ur": "ٹوکن"
+    },
+    {
+      "en": "Token IDs",
+      "ur": "ٹوکن آئی ڈی"
+    },
+    {
+      "en": "IDs are not meanings",
+      "ur": "آئی ڈی معنی نہیں"
+    },
+    {
+      "en": "Counting what follows",
+      "ur": "گنیں کہ آگے کیا آتا ہے"
+    },
+    {
+      "en": "Next-word probabilities",
+      "ur": "اگلے لفظ کے امکانات"
+    },
+    {
+      "en": "Likely is not true",
+      "ur": "ممکن اور سچ میں فرق"
+    },
+    {
+      "en": "Try it and predict",
+      "ur": "آزمائیں اور اندازہ لگائیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "8.1.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "language",
+      "text": {
+        "en": "Robo, here is a library notice: the library opens at nine. You read words. A model cannot. It needs numbers, so first we cut the text into pieces.",
+        "ur": "روبو، یہ لائبریری کا ایک نوٹس ہے: the library opens at nine۔ تم الفاظ پڑھ لیتے ہو۔ ماڈل نہیں پڑھ سکتا، اسے اعداد چاہییں، اس لیے پہلے ہم متن کو ٹکڑوں میں کاٹتے ہیں۔"
+      }
+    },
+    {
+      "id": "8.1.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "language",
+      "text": {
+        "en": "Each piece is a token. Our notice has five tokens: the, library, opens, at, nine. A token is a piece of text the model works with. Sometimes it is a whole word, sometimes only part of one.",
+        "ur": "ہر ٹکڑا ایک ٹوکن ہے۔ ہمارے نوٹس میں پانچ ٹوکن ہیں: the، library، opens، at، nine۔ ٹوکن متن کا وہ حصہ ہے جس پر ماڈل کام کرتا ہے۔ کبھی ٹوکن پورا لفظ ہوتا ہے اور کبھی لفظ کا صرف ایک حصہ۔"
+      }
+    },
+    {
+      "id": "8.1.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "language",
+      "text": {
+        "en": "Next, every token gets an ID number from a list. In our list the is zero, library is one, opens is two, at is three and nine is four. So the notice becomes zero, one, two, three, four.",
+        "ur": "اب ہر ٹوکن کو فہرست سے ایک آئی ڈی نمبر ملتا ہے۔ ہماری فہرست میں the صفر ہے، library ایک، opens دو، at تین اور nine چار۔ یوں نوٹس بن جاتا ہے: صفر، ایک، دو، تین، چار۔"
+      }
+    },
+    {
+      "id": "8.1.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "language",
+      "text": {
+        "en": "Careful: an ID is only a label. The ID of nine is four, but that does not make nine a small number, and it does not mean nine is close to the word at. The list just numbers words in the order they first appeared.",
+        "ur": "احتیاط: آئی ڈی صرف ایک لیبل ہے۔ nine کی آئی ڈی چار ہے، مگر اس سے نو کوئی چھوٹا عدد نہیں بن جاتا، اور نہ یہ مطلب نکلتا ہے کہ nine لفظ at کے قریب ہے۔ فہرست بس الفاظ کو اسی ترتیب سے نمبر دیتی ہے جس ترتیب سے وہ پہلی بار آئے۔"
+      }
+    },
+    {
+      "id": "8.1.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "language",
+      "text": {
+        "en": "Now we teach the model by counting. In our eight library and canteen notices, the word library is followed by opens three times, closes two times and is once. That is six times in all.",
+        "ur": "اب ہم گنتی سے ماڈل کو سکھاتے ہیں۔ ہمارے آٹھ لائبریری اور کینٹین کے نوٹسز میں لفظ library کے بعد opens تین بار آتا ہے، closes دو بار اور is ایک بار۔ کل چھ بار۔"
+      }
+    },
+    {
+      "id": "8.1.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "language",
+      "text": {
+        "en": "Divide each count by six. Opens gets fifty percent, closes about thirty three percent, and is about seventeen percent. To predict the next token, the model picks from these probabilities. This is next word prediction.",
+        "ur": "ہر گنتی کو چھ سے تقسیم کرو۔ opens کو پچاس فیصد ملتا ہے، closes کو تقریباً تینتیس فیصد، اور is کو تقریباً سترہ فیصد۔ اگلے ٹوکن کی پیش گوئی کے لیے ماڈل انہی امکانات میں سے چنتا ہے۔ اسے اگلے لفظ کی پیش گوئی کہتے ہیں۔"
+      }
+    },
+    {
+      "id": "8.1.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "language",
+      "text": {
+        "en": "After the word at, nine is the most likely token, about forty three percent. But in our notices the library opens at eight on Fridays. The model only counted patterns. A likely continuation is not the same as a true one.",
+        "ur": "لفظ at کے بعد nine سب سے ممکن ٹوکن ہے، تقریباً تینتالیس فیصد۔ لیکن ہمارے نوٹسز میں لائبریری جمعے کو آٹھ بجے کھلتی ہے۔ ماڈل نے صرف انداز گنے ہیں۔ ممکنہ جواب اور سچا جواب ایک چیز نہیں۔"
+      }
+    },
+    {
+      "id": "8.1.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "language",
+      "text": {
+        "en": "Your turn. Pick a word and predict what usually follows it before you see the counts. In short: tokens, IDs, counts, probabilities. Next we see how a chatbot uses this to answer questions, and why it must check its sources.",
+        "ur": "اب تمہاری باری۔ کوئی لفظ چنو اور گنتی دیکھنے سے پہلے اندازہ لگاؤ کہ اس کے بعد عموماً کیا آتا ہے۔ مختصر یہ کہ: ٹوکن، آئی ڈی، گنتی، امکانات۔ اگلی بار دیکھیں گے کہ چیٹ بوٹ سوالوں کے جواب دینے کے لیے یہ کیسے استعمال کرتا ہے، اور اسے اپنے ماخذ کیوں جانچنے چاہییں۔"
+      }
+    }
+  ]
+}

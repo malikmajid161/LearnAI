@@ -17,6 +17,7 @@ import {
   type XY,
 } from "./computation";
 import { forward, wateringNetwork } from "./neural";
+import { nextProbabilities, tokenize } from "./language";
 import { badge, convolve, gridSize, verticalEdge } from "./vision";
 
 export interface SceneSettings {
@@ -88,6 +89,15 @@ export function calculateScene(
   settings: SceneSettings,
   phase = 1,
 ): CalculatedScene {
+  if (kind === "language") {
+    return {
+      points: [],
+      metrics: [
+        { key: "tokenCount", value: String(tokenize("the library opens at nine").length) },
+        { key: "topChoice", value: nextProbabilities("at")[0].next },
+      ],
+    };
+  }
   if (kind === "vision") {
     const grid = badge();
     return {

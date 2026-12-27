@@ -1,0 +1,119 @@
+{
+  "id": "8.2",
+  "chapters": [
+    {
+      "en": "Ask a question",
+      "ur": "سوال پوچھیں"
+    },
+    {
+      "en": "Pick the useful words",
+      "ur": "کام کے الفاظ چنیں"
+    },
+    {
+      "en": "Retrieve a source",
+      "ur": "ماخذ ڈھونڈیں"
+    },
+    {
+      "en": "A supported answer",
+      "ur": "بنیاد والا جواب"
+    },
+    {
+      "en": "Fluent but unsupported",
+      "ur": "روانی مگر بنیاد نہیں"
+    },
+    {
+      "en": "When the question is weak",
+      "ur": "جب سوال کمزور ہو"
+    },
+    {
+      "en": "Retrieve or generate",
+      "ur": "بازیافت یا جنریشن"
+    },
+    {
+      "en": "Try it and check",
+      "ur": "آزمائیں اور جانچیں"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "8.2.1",
+      "speaker": "sana",
+      "chapter": 0,
+      "visual": "language",
+      "text": {
+        "en": "A student asks the library chatbot: when does the library open on Friday? Before it answers, the bot must work out what the student wants. That is the intent: the Friday opening time of the library.",
+        "ur": "ایک طالب علم لائبریری کے چیٹ بوٹ سے پوچھتا ہے: جمعے کو لائبریری کب کھلتی ہے؟ جواب دینے سے پہلے بوٹ کو سمجھنا ہوتا ہے کہ طالب علم کیا چاہتا ہے۔ اسے ارادہ کہتے ہیں: جمعے کو لائبریری کھلنے کا وقت۔"
+      }
+    },
+    {
+      "id": "8.2.2",
+      "speaker": "robo",
+      "chapter": 1,
+      "visual": "language",
+      "text": {
+        "en": "I pick out the useful words: library, open, Friday. Small words like the, does and on carry little meaning for searching, so I set them aside.",
+        "ur": "میں کام کے الفاظ نکالتا ہوں: library، open، Friday۔ the، does اور on جیسے چھوٹے الفاظ تلاش میں زیادہ کام نہیں آتے، اس لیے میں انہیں ایک طرف رکھ دیتا ہوں۔"
+      }
+    },
+    {
+      "id": "8.2.3",
+      "speaker": "sana",
+      "chapter": 2,
+      "visual": "language",
+      "text": {
+        "en": "Now retrieval: I score each notice by how many of those words it contains. Library hours scores two, library and Friday. The canteen menu scores one, open. The rules notice scores one, library. Lost and found scores zero. Retrieval is searching, not writing.",
+        "ur": "اب بازیافت: میں ہر نوٹس کو اس بنیاد پر نمبر دیتا ہوں کہ اس میں ان میں سے کتنے الفاظ ہیں۔ لائبریری کے اوقات کو دو ملتے ہیں، library اور Friday۔ کینٹین کے مینو کو ایک، open۔ قواعد کے نوٹس کو ایک، library۔ گمشدہ اشیاء کو صفر۔ بازیافت تلاش ہے، تحریر نہیں۔"
+      }
+    },
+    {
+      "id": "8.2.4",
+      "speaker": "robo",
+      "chapter": 3,
+      "visual": "language",
+      "text": {
+        "en": "The best notice says: Friday 8 to 12. So the answer is: the library opens at eight on Friday and closes at twelve. Every part of it can be pointed to in the notice. That is a supported answer.",
+        "ur": "بہترین نوٹس میں لکھا ہے: جمعہ 8 سے 12۔ تو جواب ہے: لائبریری جمعے کو آٹھ بجے کھلتی ہے اور بارہ بجے بند ہوتی ہے۔ اس کی ہر بات نوٹس میں دکھائی جا سکتی ہے۔ یہ ایک بنیاد والا جواب ہے۔"
+      }
+    },
+    {
+      "id": "8.2.5",
+      "speaker": "sana",
+      "chapter": 4,
+      "visual": "language",
+      "text": {
+        "en": "Now a different bot answers: the library is open until five on Fridays. It sounds smooth. But the number five does not appear in the notice. An answer that sounds right but has no support is called a hallucination.",
+        "ur": "اب ایک اور بوٹ جواب دیتا ہے: لائبریری جمعے کو پانچ بجے تک کھلی رہتی ہے۔ یہ سلیقے سے کہا گیا ہے۔ مگر نوٹس میں عدد پانچ کہیں نہیں۔ جو جواب درست لگے مگر جس کی کوئی بنیاد نہ ہو اسے ہیلوسینیشن کہتے ہیں۔"
+      }
+    },
+    {
+      "id": "8.2.6",
+      "speaker": "robo",
+      "chapter": 5,
+      "visual": "language",
+      "text": {
+        "en": "Now a weak question: when does it open? The only useful word is open, and the best score is just one, for the canteen. If I guessed, I could tell a student the canteen hours for a library question. So the bot should ask: which place do you mean?",
+        "ur": "اب ایک کمزور سوال: یہ کب کھلتا ہے؟ کام کا لفظ صرف open ہے اور بہترین نمبر بس ایک ہے، کینٹین کے لیے۔ اگر میں اندازہ لگاؤں تو لائبریری کے سوال پر طالب علم کو کینٹین کے اوقات بتا سکتا ہوں۔ اس لیے بوٹ کو پوچھنا چاہیے: آپ کس جگہ کی بات کر رہے ہیں؟"
+      }
+    },
+    {
+      "id": "8.2.7",
+      "speaker": "sana",
+      "chapter": 6,
+      "visual": "language",
+      "text": {
+        "en": "Remember the difference. Retrieval finds a source. Generation writes new words, one likely token after another, just like last lesson. A good chatbot may do both, so we must check that the written answer matches the source it found.",
+        "ur": "فرق یاد رکھو۔ بازیافت ماخذ ڈھونڈتی ہے۔ جنریشن نئے الفاظ لکھتی ہے، ایک کے بعد ایک ممکنہ ٹوکن، بالکل پچھلے سبق کی طرح۔ اچھا چیٹ بوٹ دونوں کام کر سکتا ہے، اس لیے ہمیں جانچنا ہوگا کہ لکھا ہوا جواب اسی ماخذ سے ملتا ہے جو اسے ملا۔"
+      }
+    },
+    {
+      "id": "8.2.8",
+      "speaker": "robo",
+      "chapter": 7,
+      "visual": "language",
+      "text": {
+        "en": "Your turn. Ask a question, find which notice scores highest, then check each claim in the answer against it. In short: find the intent, retrieve a source, check the support, ask when unsure. Next we look at tools that generate new text and images.",
+        "ur": "اب تمہاری باری۔ ایک سوال پوچھو، دیکھو کون سا نوٹس سب سے زیادہ نمبر لیتا ہے، پھر جواب کی ہر بات کو اس سے ملا کر دیکھو۔ مختصر یہ کہ: ارادہ پہچانو، ماخذ ڈھونڈو، بنیاد جانچو، اور شک ہو تو پوچھو۔ اگلے باب میں ہم نیا متن اور تصویریں بنانے والے ٹولز دیکھیں گے۔"
+      }
+    }
+  ]
+}

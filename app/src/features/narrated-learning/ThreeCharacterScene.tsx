@@ -58,6 +58,27 @@ const schemes = {
     trim: "#e8683a",
     hair: "#2b2b33",
   },
+  8: {
+    shirt: "#1263b7",
+    trousers: "#18213b",
+    robot: "#e5f0fc",
+    trim: "#1263b7",
+    hair: "#2b2b33",
+  },
+  9: {
+    shirt: "#1263b7",
+    trousers: "#18213b",
+    robot: "#e5f0fc",
+    trim: "#8a5fd0",
+    hair: "#2b2b33",
+  },
+  10: {
+    shirt: "#1263b7",
+    trousers: "#18213b",
+    robot: "#e5f0fc",
+    trim: "#2f9e55",
+    hair: "#2b2b33",
+  },
   4: {
     shirt: "#765a89",
     trousers: "#394558",

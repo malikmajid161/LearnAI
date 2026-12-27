@@ -618,5 +618,21 @@
   "edgeStrength": {
     "en": "Strongest edge",
     "ur": "سب سے مضبوط کنارہ"
+  },
+  "chapter8": {
+    "en": "Language AI and chatbots",
+    "ur": "زبان کی اے آئی اور چیٹ بوٹس"
+  },
+  "overview8": {
+    "en": "See how text becomes numbers, how a model guesses the next word, and why a chatbot must check its sources.",
+    "ur": "دیکھیں کہ متن اعداد کیسے بنتا ہے، ماڈل اگلا لفظ کیسے بوجھتا ہے، اور چیٹ بوٹ کو اپنے ماخذ کیوں جانچنے چاہییں۔"
+  },
+  "tokenCount": {
+    "en": "Tokens",
+    "ur": "ٹوکنز"
+  },
+  "topChoice": {
+    "en": "Most likely next word",
+    "ur": "سب سے ممکن اگلا لفظ"
   }
 }

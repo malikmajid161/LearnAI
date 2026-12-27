@@ -45,23 +45,23 @@ export function pageHash(page: Page): string {
     quiz: "#/chapter/1/quiz",
   }[page];
 }
-/** Chapter 5 content is built but stays locked until narration is recorded and Urdu is reviewed. */
-export const CHAPTER_FIVE_OPEN = false;
-/** Chapter 6 is built the same way and stays locked for the same reasons. */
-export const CHAPTER_SIX_OPEN = false;
+/** Lessons that are built; a chapter listed here still needs narration recorded and Urdu reviewed before it opens. */
+export const BUILT_LESSONS: Readonly<Record<number, number>> = { 5: 2, 6: 2, 8: 2, 9: 3, 10: 3 };
+/** Built chapters that are currently open to learners. Keep empty until a chapter passes review. */
+export const OPEN_BUILT_CHAPTERS: readonly number[] = [];
 /** Read Page at this module boundary. */
-export function readPage(hash: string, openFive = CHAPTER_FIVE_OPEN, openSix = CHAPTER_SIX_OPEN): Page {
+export function readPage(hash: string, open: readonly number[] = OPEN_BUILT_CHAPTERS): Page {
   hash = hash.replace(/(\/activity)\/[a-z0-9-]+$/, "$1");
-  if (
-    openFive &&
-    /^#\/(?:chapter\/5(?:\/quiz)?|lesson\/5\.[12](?:\/(?:practice|activity|quiz))?)$/.test(hash)
-  )
-    return "guided-course";
-  if (
-    openSix &&
-    /^#\/(?:chapter\/6(?:\/quiz)?|lesson\/6\.[12](?:\/(?:practice|activity|quiz))?)$/.test(hash)
-  )
-    return "guided-course";
+  for (const chapter of open) {
+    const lessons = BUILT_LESSONS[chapter] ?? 0;
+    if (
+      lessons &&
+      new RegExp(
+        `^#/(?:chapter/${chapter}(?:/quiz)?|lesson/${chapter}\\.[1-${lessons}](?:/(?:practice|activity|quiz))?)$`,
+      ).test(hash)
+    )
+      return "guided-course";
+  }
   if (/^#\/lesson\/1\.3(?:\/(?:activity|quiz|practice))?$/.test(hash)) return "lesson-three";
   if (/^#\/lesson\/(?:[5-9]|10)\.[123](?:\/(?:activity|quiz|practice))?$/.test(hash)) return "locked-lesson";
   if (hash === "#/lesson/1.1/quiz") return "lesson-practice";
