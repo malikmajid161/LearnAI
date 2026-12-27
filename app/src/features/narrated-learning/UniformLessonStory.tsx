@@ -275,7 +275,7 @@ export function UniformLessonStory({
             chapters={story.chapters}
             clips={clips}
             urls={urls}
-            world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : 1}
+            world={guided?.chapter === 3 ? 3 : guided?.chapter === 4 ? 4 : guided?.chapter === 5 ? 5 : 1}
             renderBoard={board}
             onBeatComplete={(i) => {
               if (guided) recordCourseProgress("section." + story.scenes[i].id);

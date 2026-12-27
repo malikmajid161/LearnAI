@@ -16,6 +16,7 @@ import {
   meanSquaredError,
   type XY,
 } from "./computation";
+import { forward, wateringNetwork } from "./neural";
 
 export interface SceneSettings {
   steps: number;
@@ -86,6 +87,16 @@ export function calculateScene(
   settings: SceneSettings,
   phase = 1,
 ): CalculatedScene {
+  if (kind === "neural") {
+    const pass = forward(wateringNetwork(), [0.8, 0.5]);
+    return {
+      points: [],
+      metrics: [
+        { key: "networkOutput", value: pass.outputs[2][0].toFixed(2) },
+        { key: "hiddenUnit", value: pass.outputs[1][0].toFixed(2) },
+      ],
+    };
+  }
   if (kind === "perceptron") {
     const steps = Math.round(settings.steps * phase),
       model = fitPerceptron(ballSamples, steps);

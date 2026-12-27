@@ -11,6 +11,7 @@ import { guideText, type Language } from "./catalog";
 import { BallScene, BookScene } from "./ObjectScenes";
 import { FruitScene, GardenScene } from "./InspectionScenes";
 import { directionAt } from "./direction";
+import { NeuralScene } from "./NeuralScene";
 
 /** Scene props use one narration clock; the surrounding Urdu layout never mirrors the stage. */
 export function LessonStage({
@@ -87,7 +88,9 @@ export function LessonStage({
       >
         {title}
       </text>
-      {kind === "perceptron" ? (
+      {kind === "neural" ? (
+        <NeuralScene part={part} language={language} clock={direction.motionClock} />
+      ) : kind === "perceptron" ? (
         <BallScene {...props} />
       ) : kind === "split" ? (
         <BallScene {...props} split />

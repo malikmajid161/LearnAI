@@ -26,7 +26,7 @@ export function ChapterStage({
   experiment,
   mouth,
 }: {
-  chapter: 3 | 4;
+  chapter: 3 | 4 | 5;
   state: CalculatedScene;
   kind: string;
   clock: number;
@@ -44,6 +44,8 @@ export function ChapterStage({
       ? "book"
       : kind === "complexity"
         ? "leaf"
+        : kind === "neural"
+          ? "card"
         : chapter === 4
           ? "fruit"
           : "ball";

@@ -586,5 +586,21 @@
   "inspectAction": {
     "en": "Inspect the result",
     "ur": "نتیجہ جانچیں"
+  },
+  "chapter5": {
+    "en": "Neural networks",
+    "ur": "نیورل نیٹ ورکس"
+  },
+  "overview5": {
+    "en": "Open a small network, calculate what each neuron does, then watch it learn from its mistakes.",
+    "ur": "ایک چھوٹا نیٹ ورک کھولیں، ہر نیورون کا حساب دیکھیں، پھر دیکھیں کہ وہ اپنی غلطیوں سے کیسے سیکھتا ہے۔"
+  },
+  "networkOutput": {
+    "en": "Network answer",
+    "ur": "نیٹ ورک کا جواب"
+  },
+  "hiddenUnit": {
+    "en": "Hidden unit",
+    "ur": "چھپا یونٹ"
   }
 }

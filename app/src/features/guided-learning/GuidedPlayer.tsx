@@ -20,12 +20,12 @@ import { focusLessonArea } from "../../lesson-focus";
 import { elevenLabsNarration } from "../../elevenlabs-narration";
 
 const speechAssets = import.meta.glob(
-  "../../../../chapters/ch0[34]*/lesson*/audio/*/mouth-energy.json",
+  "../../../../chapters/ch0[345]*/lesson*/audio/*/mouth-energy.json",
   { eager: true, import: "default" },
 ) as Record<string, { step_ms: number; clips: Record<string, number[]> }>;
 
 const narrationAssets = import.meta.glob(
-  "../../../../chapters/ch0[34]*/lesson*/audio/*/*.mp3",
+  "../../../../chapters/ch0[345]*/lesson*/audio/*/*.mp3",
   { eager: true, query: "?url", import: "default" },
 ) as Record<string, string>;
 const displayTime = (value: number) =>
@@ -263,7 +263,7 @@ export function GuidedPlayer({
             </span>
           </div>
           <ChapterStage
-            chapter={lesson.chapter === 4 ? 4 : 3}
+            chapter={(lesson.chapter >= 3 && lesson.chapter <= 5 ? lesson.chapter : 3) as 3 | 4 | 5}
             state={calculated}
             kind={lesson.kind}
             clock={open ? simulationClock : clock}
@@ -298,7 +298,7 @@ export function GuidedPlayer({
               >
                 <span>{i + 1}</span>
                 {
-                  chapterWorlds[lesson.chapter === 4 ? 4 : 3].method[i][
+                  chapterWorlds[(lesson.chapter >= 3 && lesson.chapter <= 5 ? lesson.chapter : 3) as 3 | 4 | 5].method[i][
                     language
                   ]
                 }

@@ -1,0 +1,132 @@
+{
+  "lesson": "5.2",
+  "tasks": [
+    {
+      "id": "5.2.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange how a network learns from one pass.",
+        "ur": "ایک دور میں نیٹ ورک کے سیکھنے کی ترتیب لگائیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Compare its answer with the known answer",
+            "ur": "اپنے جواب کا معلوم جواب سے موازنہ کریں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Measure the loss",
+            "ur": "لاس ناپیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Nudge the weights a small step",
+            "ur": "وزن کو چھوٹا قدم دھکیلیں"
+          }
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Repeat for the next example",
+            "ur": "اگلی مثال کے لیے دہرائیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": {
+        "en": "The network must see how wrong it was before it can change its weights.",
+        "ur": "وزن بدلنے سے پہلے نیٹ ورک کو دیکھنا ہوگا کہ وہ کتنا غلط تھا۔"
+      }
+    },
+    {
+      "id": "5.2.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "The learning rate is far too large. What is likely to happen?",
+        "ur": "لرننگ ریٹ بہت زیادہ بڑا ہے۔ کیا ہونے کا امکان ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "The loss jumps around instead of settling",
+            "ur": "لاس ٹھہرنے کے بجائے اچھلتا رہتا ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The network learns faster and always better",
+            "ur": "نیٹ ورک تیز اور ہمیشہ بہتر سیکھتا ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "The loss becomes exactly zero",
+            "ur": "لاس بالکل صفر ہو جاتا ہے"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Big steps can jump past good weights, so the measured loss wobbles or rises.",
+        "ur": "بڑے قدم اچھے وزن سے آگے نکل سکتے ہیں، اس لیے ناپا ہوا لاس ہلتا یا بڑھتا ہے۔"
+      }
+    },
+    {
+      "id": "5.2.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Training loss is tiny after 300 epochs. What should you do before trusting the network?",
+        "ur": "300 ایپک بعد تربیتی لاس بہت چھوٹا ہے۔ نیٹ ورک پر بھروسا کرنے سے پہلے کیا کریں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Check it on examples it never trained on",
+            "ur": "ایسی مثالوں پر جانچیں جن پر یہ کبھی نہیں سیکھا"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Train for 300 more epochs on the same days",
+            "ur": "انہی دنوں پر 300 ایپک اور تربیت دیں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Nothing, a tiny loss proves it is correct",
+            "ur": "کچھ نہیں، چھوٹا لاس درستگی کا ثبوت ہے"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Low training loss shows a good fit to practice data; only unseen data shows real learning.",
+        "ur": "چھوٹا تربیتی لاس مشق کے ڈیٹا پر اچھا بیٹھنا دکھاتا ہے؛ اصل سیکھنا صرف ان دیکھے ڈیٹا سے ظاہر ہوتا ہے۔"
+      }
+    }
+  ]
+}
