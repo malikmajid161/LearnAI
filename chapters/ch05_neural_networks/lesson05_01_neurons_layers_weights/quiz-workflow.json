@@ -1,0 +1,124 @@
+{
+  "lesson": "5.1",
+  "tasks": [
+    {
+      "id": "5.1.order",
+      "kind": "order",
+      "difficulty": "easy",
+      "stem": {
+        "en": "Arrange what one neuron does with its inputs.",
+        "ur": "ایک نیورون اپنے ان پٹ کے ساتھ جو کرتا ہے اسے ترتیب دیں۔"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Multiply each input by its weight",
+            "ur": "ہر ان پٹ کو اس کے وزن سے ضرب دیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Add the results and the bias",
+            "ur": "نتائج اور بائس جمع کریں"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Squeeze the total between 0 and 1",
+            "ur": "کل کو 0 اور 1 کے درمیان سمیٹیں"
+          }
+        }
+      ],
+      "answer": [
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": {
+        "en": "The weights act first, then the total is formed, then it is squeezed into one answer.",
+        "ur": "پہلے وزن لگتے ہیں، پھر کل بنتا ہے، پھر اسے ایک جواب میں سمیٹا جاتا ہے۔"
+      }
+    },
+    {
+      "id": "5.1.quiz.1",
+      "kind": "choice",
+      "difficulty": "medium",
+      "stem": {
+        "en": "Raising one weight on an input does what?",
+        "ur": "کسی ان پٹ کا وزن بڑھانے سے کیا ہوتا ہے؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "That input gets more influence on the unit",
+            "ur": "اس ان پٹ کا یونٹ پر اثر بڑھ جاتا ہے"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The input value itself changes",
+            "ur": "ان پٹ کی اپنی قدر بدل جاتی ہے"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "The network forgets its layers",
+            "ur": "نیٹ ورک اپنی پرتیں بھول جاتا ہے"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "A weight scales an input's vote; the input itself stays the same.",
+        "ur": "وزن ایک ان پٹ کے ووٹ کو گھٹاتا بڑھاتا ہے؛ ان پٹ خود وہی رہتا ہے۔"
+      }
+    },
+    {
+      "id": "5.1.quiz.2",
+      "kind": "choice",
+      "difficulty": "hard",
+      "stem": {
+        "en": "Two hidden units see the same two readings but give different answers. Why?",
+        "ur": "دو چھپے یونٹ ایک ہی دو پیمائشیں دیکھتے ہیں مگر جواب مختلف دیتے ہیں۔ کیوں؟"
+      },
+      "options": [
+        {
+          "id": "0",
+          "text": {
+            "en": "Each unit has its own weights and bias",
+            "ur": "ہر یونٹ کے اپنے وزن اور بائس ہیں"
+          }
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "One of them cannot see the readings",
+            "ur": "ان میں سے ایک پیمائشیں نہیں دیکھ سکتا"
+          }
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Layers always disagree by design",
+            "ur": "پرتیں ہمیشہ جان بوجھ کر اختلاف کرتی ہیں"
+          }
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": {
+        "en": "Same inputs with different weights produce different totals, so each unit notices a different pattern.",
+        "ur": "ایک ہی ان پٹ مگر مختلف وزن سے مختلف کل بنتے ہیں، اس لیے ہر یونٹ کو الگ انداز نظر آتا ہے۔"
+      }
+    }
+  ]
+}

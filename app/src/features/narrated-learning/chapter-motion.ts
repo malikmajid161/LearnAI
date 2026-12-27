@@ -1,4 +1,4 @@
-export type ChapterWorld = 1 | 2 | 3 | 4;
+export type ChapterWorld = 1 | 2 | 3 | 4 | 5;
 export type SceneProp = "card" | "bottle" | "leaf" | "ball" | "fruit" | "book";
 export type ChapterMotion = {
   phase: number;

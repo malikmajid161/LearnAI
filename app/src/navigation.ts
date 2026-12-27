@@ -45,9 +45,16 @@ export function pageHash(page: Page): string {
     quiz: "#/chapter/1/quiz",
   }[page];
 }
+/** Chapter 5 content is built but stays locked until narration is recorded and Urdu is reviewed. */
+export const CHAPTER_FIVE_OPEN = false;
 /** Read Page at this module boundary. */
-export function readPage(hash: string): Page {
+export function readPage(hash: string, openFive = CHAPTER_FIVE_OPEN): Page {
   hash = hash.replace(/(\/activity)\/[a-z0-9-]+$/, "$1");
+  if (
+    openFive &&
+    /^#\/(?:chapter\/5(?:\/quiz)?|lesson\/5\.[12](?:\/(?:practice|activity|quiz))?)$/.test(hash)
+  )
+    return "guided-course";
   if (/^#\/lesson\/1\.3(?:\/(?:activity|quiz|practice))?$/.test(hash)) return "lesson-three";
   if (/^#\/lesson\/(?:[5-9]|10)\.[123](?:\/(?:activity|quiz|practice))?$/.test(hash)) return "locked-lesson";
   if (hash === "#/lesson/1.1/quiz") return "lesson-practice";

@@ -45,4 +45,15 @@ export const chapterWorlds = {
       { en: "Review the errors", ur: "غلطیاں دیکھیں" },
     ],
   },
+  5: {
+    room: workshop,
+    human: { en: "Network guide", ur: "نیٹ ورک کی رہنما" },
+    title: { en: "The neural network lab", ur: "نیورل نیٹ ورک کی لیب" },
+    method: [
+      { en: "Give it inputs", ur: "ان پٹ دیں" },
+      { en: "Apply the weights", ur: "وزن لگائیں" },
+      { en: "Add and squeeze", ur: "جمع کریں اور سمیٹیں" },
+      { en: "Read the answer", ur: "جواب پڑھیں" },
+    ],
+  },
 } as const;

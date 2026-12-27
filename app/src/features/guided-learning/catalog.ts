@@ -1,4 +1,4 @@
-// Registers canonical Chapter 3–4 lessons and their resolved content. Owner: Majid.
+// Registers canonical Chapter 3–5 lessons and their resolved content. Owner: Majid.
 import l31 from "../../../../chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/learning.json";
 import s31 from "../../../../chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/strings.json";
 import c31 from "../../../../chapters/ch03_how_machines_learn/lesson03_01_learning_from_examples/scene.json";
@@ -17,6 +17,12 @@ import c42 from "../../../../chapters/ch04_training_and_evaluating_models/lesson
 import l43 from "../../../../chapters/ch04_training_and_evaluating_models/lesson04_03_overfitting_and_underfitting/learning.json";
 import s43 from "../../../../chapters/ch04_training_and_evaluating_models/lesson04_03_overfitting_and_underfitting/strings.json";
 import c43 from "../../../../chapters/ch04_training_and_evaluating_models/lesson04_03_overfitting_and_underfitting/scene.json";
+import l51 from "../../../../chapters/ch05_neural_networks/lesson05_01_neurons_layers_weights/learning.json";
+import s51 from "../../../../chapters/ch05_neural_networks/lesson05_01_neurons_layers_weights/strings.json";
+import c51 from "../../../../chapters/ch05_neural_networks/lesson05_01_neurons_layers_weights/scene.json";
+import l52 from "../../../../chapters/ch05_neural_networks/lesson05_02_how_a_network_learns/learning.json";
+import s52 from "../../../../chapters/ch05_neural_networks/lesson05_02_how_a_network_learns/strings.json";
+import c52 from "../../../../chapters/ch05_neural_networks/lesson05_02_how_a_network_learns/scene.json";
 import interfaceStrings from "./strings.json";
 
 export type Language = "en" | "ur";
@@ -54,6 +60,8 @@ export const guidedLessons = [
   register(l41, s41, c41),
   register(l42, s42, c42),
   register(l43, s43, c43),
+  register(l51 as unknown as typeof l31, s51, c51),
+  register(l52 as unknown as typeof l31, s52, c52),
 ];
 export const guideText = (
   key: keyof typeof interfaceStrings,

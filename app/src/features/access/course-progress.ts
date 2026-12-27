@@ -1,3 +1,4 @@
+import { CHAPTER_FIVE_OPEN } from "../../navigation";
 import { isTeacherPreview } from "./teacher-preview";
 import { readAccessSession, type AccessSession } from "./preview-access";
 import { pendingChapterOneLessons, clearChapterOneLearning } from "../../../../chapters/ch01_what_is_ai/ui/learning-progress";
@@ -12,6 +13,10 @@ export const chapterLessons = [
   ["2.0", ...lessons.map(({ id }) => id)],
   guidedLessons.filter(({ chapter }) => chapter === 3).map(({ id }) => id),
   guidedLessons.filter(({ chapter }) => chapter === 4).map(({ id }) => id),
+  // Chapter 5 counts toward progress only once it is opened (see navigation.ts).
+  ...(CHAPTER_FIVE_OPEN
+    ? [guidedLessons.filter(({ chapter }) => chapter === 5).map(({ id }) => id)]
+    : []),
 ];
 export const lessonCount = chapterLessons.flat().length;
 type Entry = { score?: number; at: number };
