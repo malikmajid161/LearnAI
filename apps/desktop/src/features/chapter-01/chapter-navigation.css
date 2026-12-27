@@ -17,7 +17,7 @@
   flex-wrap: wrap;
 }
 .chapter-crumbs a {
-  color: #593584;
+  color: #2b5fe8;
   text-decoration: none;
 }
 .chapter-crumbs a:hover {
@@ -27,27 +27,27 @@
   display: flex;
   gap: 6px;
   padding: 5px;
-  border: 1px solid #d3c6e2;
-  border-radius: 14px;
-  background: #e8e1f0;
+  border: 1px solid #cfd8e8;
+  border-radius: 16px;
+  background: #e3e8f2;
 }
 .chapter-module-tabs a {
   padding: 11px 20px;
-  border-radius: 10px;
+  border-radius: 12px;
   text-decoration: none;
-  color: #4b395d;
+  color: #2b5fe8;
   font-weight: 600;
 }
 .chapter-module-tabs a[aria-current="page"] {
   color: white;
-  background: #58328d;
+  background: #2b5fe8;
 }
 .chapter-module-tabs a:hover:not([aria-current]) {
-  background: #f5f1f9;
+  background: #e8effd;
 }
 .chapter-module-tabs a:focus-visible,
 .chapter-crumbs a:focus-visible {
-  outline: 3px solid #9876b8;
+  outline: 3px solid #5b6b88;
   outline-offset: 3px;
 }
 @media (max-width: 600px) {
@@ -96,11 +96,11 @@
   box-shadow: none;
 }
 #root .app-shell.chapter-overview .chapter-module-tabs a:hover {
-  background: #e7f3f2;
-  color: #08766e;
+  background: #e8effd;
+  color: #2b5fe8;
 }
 #root .app-shell.chapter-overview .chapter-module-tabs a:first-child {
   background: transparent;
-  color: #08766e;
-  border-bottom-color: #08766e;
+  color: #2b5fe8;
+  border-bottom-color: #2b5fe8;
 }

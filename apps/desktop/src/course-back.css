@@ -6,15 +6,15 @@
   height: 44px;
   margin-block-end: 12px;
   border: 1px solid #cbdced;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
-  color: #176e70;
+  color: #2b5fe8;
   font-size: 1.2rem;
   line-height: 1;
   text-decoration: none;
 }
 #root .app-shell a.course-back-arrow:hover,
 #root .gl-shell a.course-back-arrow:hover {
-  border-color: #7ab1b1;
-  background: #e7f3f2;
+  border-color: #2b5fe8;
+  background: #e8effd;
 }

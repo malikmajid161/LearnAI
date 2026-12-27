@@ -37,7 +37,7 @@
 }
 .lesson-practice button:hover:not(:disabled) {
   color: var(--ui-action);
-  background: #e8dff3;
+  background: #e3e8f2;
   border-color: var(--ui-action);
 }
 .lesson-practice button.primary:hover:not(:disabled) {
@@ -62,7 +62,7 @@
 .lesson-practice button:disabled {
   opacity: 1;
   color: var(--ui-muted);
-  background: #eee8f5;
+  background: #e8effd;
   cursor: default;
 }
 .lesson-practice button[aria-pressed="true"]:disabled {
@@ -71,7 +71,7 @@
 }
 .app-shell.lesson-practice button.primary:disabled {
   color: var(--ui-muted);
-  background: #eee8f5;
+  background: #e8effd;
   border-color: var(--ui-border);
 }
 .lesson-practice button[aria-disabled="true"] {
@@ -120,7 +120,7 @@
   padding: 24px;
   margin-block-start: 24px;
   border-inline-start: 4px solid var(--ui-action);
-  background: #eee8f5;
+  background: #e8effd;
   border-radius: 16px;
 }
 @media (max-width: 600px) {

@@ -1,9 +1,9 @@
 /* Shared Chapter 3–4 visual rhythm and accessible control states. Owner: Majid. */
 .gl-shell {
-  --gl-ink: #291c46;
-  --gl-accent: #58368f;
-  --gl-border: #d6c9e7;
-  background: #eeebf5;
+  --gl-ink: #14213d;
+  --gl-accent: #2b5fe8;
+  --gl-border: #e3e8f2;
+  background: #e8effd;
   color: var(--gl-ink);
   min-height: 100vh;
   font-size: 16px;
@@ -62,7 +62,7 @@
   margin: 8px 0 16px;
 }
 .gl-title > p:first-child {
-  color: #725293;
+  color: #2b5fe8;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -79,7 +79,7 @@
   font-size: 14px;
 }
 .gl-shell a {
-  color: #4c2b83;
+  color: #2b5fe8;
 }
 .gl-shell button,
 .gl-shell select,
@@ -89,15 +89,15 @@
   border: 1px solid var(--gl-border);
   border-radius: 16px;
   padding: 8px 16px;
-  background: #f8f6fc;
+  background: #f7f9fc;
   color: var(--gl-ink);
   text-decoration: none;
   cursor: pointer;
 }
 .gl-shell button:hover,
 .gl-shell a.gl-link-button:hover {
-  background: #e3daf1;
-  color: #321b58;
+  background: #e3e8f2;
+  color: #14213d;
 }
 .gl-shell button.primary,
 .gl-link-button {
@@ -105,16 +105,16 @@
   color: #fff;
 }
 .gl-shell button.primary:hover {
-  background: #402368;
+  background: #2b5fe8;
   color: #fff;
 }
 .gl-shell button:disabled {
-  background: #e5e1ed;
-  color: #655b76;
+  background: #e3e8f2;
+  color: #2b5fe8;
   cursor: default;
 }
 .gl-shell :focus-visible {
-  outline: 3px solid #087d78;
+  outline: 3px solid #2b5fe8;
   outline-offset: 4px;
 }
 .gl-card,
@@ -122,7 +122,7 @@
 .gl-section-nav {
   border: 1px solid var(--gl-border);
   border-radius: 16px;
-  background: #f8f6fc;
+  background: #f7f9fc;
   padding: 24px;
   box-shadow: 0 4px 16px rgba(43, 28, 66, 0.06);
 }
@@ -141,8 +141,8 @@
 .gl-lesson-number {
   font-size: 32px;
   font-weight: 700;
-  color: #58368f;
-  background: #e9e0f5;
+  color: #2b5fe8;
+  background: #e3e8f2;
   padding: 16px;
   border-radius: 16px;
 }
@@ -170,7 +170,7 @@
   border-color: transparent;
 }
 .gl-section-nav button[aria-current] {
-  background: #58368f;
+  background: #2b5fe8;
   color: white;
 }
 .gl-section-nav button span {
@@ -181,17 +181,17 @@
   min-width: 32px;
   min-height: 32px;
   border-radius: 8px;
-  background: #e9e0f3;
-  color: #58368f;
+  background: #e3e8f2;
+  color: #2b5fe8;
 }
 .gl-section-nav button[aria-current] span {
-  background: #f4edf9;
-  color: #43266f;
+  background: #e8effd;
+  color: #2b5fe8;
 }
 .gl-player {
   min-width: 0;
   padding: 16px;
-  border-color: #c8b6dc;
+  border-color: #cfd8e8;
 }
 .gl-player-heading {
   display: flex;
@@ -211,7 +211,7 @@
 }
 .gl-caption {
   padding: 16px 24px;
-  background: #ebe4f5;
+  background: #e3e8f2;
   border-radius: 16px;
   margin-top: 16px;
   min-height: 120px;
@@ -219,7 +219,7 @@
 .gl-caption span,
 .gl-caption-note {
   font-size: 14px;
-  color: #594d6b;
+  color: #2b5fe8;
 }
 .gl-caption > span {
   display: inline-flex;
@@ -227,7 +227,7 @@
   gap: 8px;
   padding: 4px 8px;
   background: #dcebe5;
-  color: #285e55;
+  color: #2b5fe8;
   border-radius: 8px;
   font-weight: 700;
 }
@@ -248,7 +248,7 @@
 .gl-timeline input {
   grid-column: 1/-1;
   width: 100%;
-  accent-color: #58368f;
+  accent-color: #2b5fe8;
 }
 .gl-media-settings label {
   display: grid;
@@ -262,7 +262,7 @@
   margin-top: 32px;
 }
 .gl-explanation {
-  border-inline-start: 4px solid #7d5aa7;
+  border-inline-start: 4px solid #5b6b88;
 }
 .gl-experiment {
   background: #f0f5f1;
@@ -295,7 +295,7 @@
 }
 .gl-control input {
   width: 100%;
-  accent-color: #58368f;
+  accent-color: #2b5fe8;
 }
 .gl-check {
   display: flex;
@@ -310,10 +310,10 @@
 }
 .gl-metrics > div {
   padding: 16px;
-  background: #e9e3f2;
+  background: #e3e8f2;
   border-radius: 16px;
   min-width: 160px;
-  border: 1px solid #d6c9e7;
+  border: 1px solid #e3e8f2;
 }
 .gl-metrics dt {
   font-size: 14px;
@@ -401,12 +401,12 @@
   cursor: pointer;
 }
 .gl-options label:has(input:checked) {
-  background: #e4daf2;
-  border-color: #58368f;
+  background: #e3e8f2;
+  border-color: #2b5fe8;
 }
 .gl-options input {
   margin-top: 8px;
-  accent-color: #58368f;
+  accent-color: #2b5fe8;
   flex: none;
 }
 .gl-order {
@@ -419,7 +419,7 @@
   align-items: center;
   gap: 16px;
   padding: 16px;
-  background: #eee8f6;
+  background: #e8effd;
   border-radius: 16px;
 }
 .gl-order li > span {
@@ -428,7 +428,7 @@
 .gl-feedback {
   margin-top: 24px;
   padding: 16px;
-  background: #e2eeeb;
+  background: #e8effd;
   border-radius: 16px;
 }
 .gl-handoff {
@@ -458,8 +458,8 @@
 }
 .gl-sort-token {
   padding: 16px;
-  background: #e5dcef;
-  border: 1px solid #b49aca;
+  background: #e3e8f2;
+  border: 1px solid #5b6b88;
   border-radius: 16px;
   cursor: grab;
 }
@@ -488,14 +488,14 @@
   gap: 8px;
   padding: 8px;
   border-radius: 8px;
-  background: #eee8f4;
-  color: #5d4a72;
+  background: #e8effd;
+  color: #2b5fe8;
   font-size: 14px;
   line-height: 1.4;
 }
 .gl-action-strip li[aria-current] {
   background: #d9eae3;
-  color: #245c50;
+  color: #2b5fe8;
   box-shadow: inset 0 0 0 1px #81b4a1;
 }
 .gl-action-strip li > span {
@@ -504,7 +504,7 @@
   flex: none;
   width: 24px;
   height: 24px;
-  background: #faf8fc;
+  background: #f7f9fc;
   border-radius: 8px;
   font-weight: 700;
 }
@@ -515,7 +515,7 @@
 }
 
 #root .gl-overview {
-  background: #faf8f4;
+  background: #f7f9fc;
 }
 #root .gl-overview > main {
   width: 100%;

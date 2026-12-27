@@ -1,10 +1,10 @@
 /* Lesson implementation. Owner: Majid. */
 .l12 {
-  --ink: #24153e;
-  --accent: #56318f;
-  --muted: #655b75;
-  --border: #d8cfea;
-  background: #f2eef8;
+  --ink: #14213d;
+  --accent: #2b5fe8;
+  --muted: #2b5fe8;
+  --border: #e3e8f2;
+  background: #e8effd;
   color: var(--ink);
   min-height: 100vh;
   font-family: Inter, "Segoe UI", sans-serif;
@@ -23,7 +23,7 @@
   align-items: center;
   padding: 22px 4%;
   border-bottom: 1px solid var(--border);
-  background: #faf8fd;
+  background: #f7f9fc;
 }
 .l12-header img {
   max-width: 180px;
@@ -69,7 +69,7 @@
 .l12-duration {
   font-size: 13px;
   white-space: nowrap;
-  background: #e5dbf3;
+  background: #e3e8f2;
   border-radius: 30px;
   padding: 12px 18px;
 }
@@ -80,10 +80,10 @@
   align-items: start;
 }
 .l12 aside {
-  background: #faf8fd;
+  background: #f7f9fc;
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 16px;
 }
 .l12 aside h2 {
   font-size: 14px;
@@ -93,8 +93,8 @@
   font: inherit;
   cursor: pointer;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #faf8fd;
+  border-radius: 12px;
+  background: #f7f9fc;
   color: var(--ink);
   padding: 12px 16px;
   font-weight: 600;
@@ -103,13 +103,13 @@
     box-shadow 0.15s;
 }
 .l12 button:hover {
-  background: #e8dff4;
-  color: #24153e;
+  background: #e3e8f2;
+  color: #14213d;
 }
 .l12 button:focus-visible,
 .l12 a:focus-visible,
 .l12 input:focus-visible {
-  outline: 3px solid #8a65b7;
+  outline: 3px solid #5b6b88;
   outline-offset: 3px;
 }
 .l12 button:disabled {
@@ -122,7 +122,7 @@
   border-color: var(--accent);
 }
 .l12 button.l12-primary:hover {
-  background: #412168;
+  background: #14213d;
   color: #fff;
 }
 .l12 aside button {
@@ -140,23 +140,23 @@
 }
 .l12 aside button span {
   font-variant-numeric: tabular-nums;
-  color: #817092;
+  color: #5b6b88;
 }
 .l12 aside button[aria-current] {
-  background: #e7ddf3;
-  color: #412168;
+  background: #e3e8f2;
+  color: #14213d;
   font-weight: 700;
 }
 .l12-player {
-  background: #faf8fd;
+  background: #f7f9fc;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 12px 35px #3520490a;
+  box-shadow: 0 12px 35px #14213d0a;
 }
 .l12-stage {
   padding: 32px;
-  background: linear-gradient(135deg, #e7dff3, #f4f0f9);
+  background: linear-gradient(135deg, #e3e8f2, #e8effd);
   min-height: 540px;
 }
 .l12-scene-heading > span {
@@ -170,7 +170,7 @@
   margin: 10px 0 24px;
 }
 .l12-inbox {
-  background: #fffaf2;
+  background: #f7f9fc;
   border: 1px solid #dac9a8;
   border-radius: 12px;
   display: flex;
@@ -200,9 +200,9 @@
   margin-top: 24px;
 }
 .l12-path {
-  background: #faf8fd;
-  border: 1px solid #d3c6e4;
-  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1px solid #cfd8e8;
+  border-radius: 16px;
   padding: 20px;
   min-width: 0;
 }
@@ -210,7 +210,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: #756087;
+  color: #2b5fe8;
 }
 .l12-path h3 {
   font-size: 18px;
@@ -218,7 +218,7 @@
 }
 .l12-code {
   font-family: "Courier New", monospace;
-  background: #eee7f5;
+  background: #e8effd;
   padding: 15px;
   border-radius: 8px;
   font-size: 13px;
@@ -235,16 +235,16 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 12px;
-  border-bottom: 1px solid #e5dded;
+  border-bottom: 1px solid #e3e8f2;
   padding-bottom: 6px;
 }
 .l12-examples b {
   font-size: 10px;
-  color: #655078;
+  color: #2b5fe8;
 }
 .l12-signal {
   height: 3px;
-  background: #d8cbe8;
+  background: #e3e8f2;
   margin: 18px 0;
   position: relative;
   overflow: hidden;
@@ -254,7 +254,7 @@
   position: absolute;
   width: 30%;
   height: 100%;
-  background: #744aab;
+  background: #2b5fe8;
   animation: l12-flow 2.2s linear infinite;
 }
 .l12.is-paused .l12-signal:after,
@@ -282,7 +282,7 @@
 }
 .l12-takeaway {
   font-size: 14px;
-  color: #51425f;
+  color: #2b5fe8;
   margin: 22px 0 0;
 }
 .l12-caption {
@@ -303,7 +303,7 @@
 .l12-controls {
   padding: 20px 24px;
   border-top: 1px solid var(--border);
-  background: #f2edf8;
+  background: #e8effd;
 }
 .l12-timeline {
   display: grid;
@@ -339,7 +339,7 @@
   margin-left: auto;
 }
 .l12 select {
-  background: #faf8fd;
+  background: #f7f9fc;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 9px;
@@ -350,9 +350,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #e7ddf3;
-  border: 1px solid #d6c8e8;
-  border-radius: 18px;
+  background: #e3e8f2;
+  border: 1px solid #e3e8f2;
+  border-radius: 16px;
   padding: 25px 30px;
   margin-top: 28px;
 }
@@ -390,7 +390,7 @@
   margin: 28px 0;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #faf8fd;
+  background: #f7f9fc;
 }
 .l12-quiz legend {
   font-weight: 700;
@@ -403,25 +403,25 @@
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   margin: 10px 0;
   line-height: 1.5;
   cursor: pointer;
 }
 .l12-quiz label.selected {
-  background: #e7ddf3;
-  border-color: #916db7;
+  background: #e3e8f2;
+  border-color: #5b6b88;
 }
 .l12-feedback {
-  background: #eee7f5;
+  background: #e8effd;
   padding: 16px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 14px;
 }
 .l12-result {
   padding: 24px;
-  background: #e6dcf1;
-  border-radius: 14px;
+  background: #e3e8f2;
+  border-radius: 16px;
 }
 @media (max-width: 1000px) {
   .l12-layout {
@@ -497,14 +497,14 @@
   gap: 18px;
 }
 .l12-capabilities article {
-  background: #faf8fd;
-  border: 1px solid #d3c6e4;
-  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1px solid #cfd8e8;
+  border-radius: 16px;
   padding: 24px;
 }
 .l12-capabilities article > span {
   font-size: 12px;
-  color: #69458e;
+  color: #2b5fe8;
 }
 .l12-capabilities h3 {
   font-size: 20px;
@@ -512,13 +512,13 @@
 }
 .l12-capabilities p {
   font-size: 14px;
-  color: #655b75;
+  color: #2b5fe8;
 }
 .l12-comparison {
   margin-top: 22px;
   width: 100%;
   border-collapse: collapse;
-  background: #faf8fd;
+  background: #f7f9fc;
   font-size: 12px;
 }
 .l12-comparison caption {
@@ -530,7 +530,7 @@
 .l12-comparison td {
   text-align: left;
   padding: 10px;
-  border: 1px solid #d3c6e4;
+  border: 1px solid #cfd8e8;
 }
 @media (max-width: 650px) {
   .l12-capabilities {
@@ -540,16 +540,16 @@
 /* Traffic control room */
 .l12-stage {
   padding: 28px 24px;
-  background: #e9e3f1;
+  background: #e3e8f2;
   min-height: 0;
 }
 .traffic-visual canvas {
   display: block;
   width: 100%;
   height: auto;
-  background: #f6f5ee;
-  border: 1px solid #d8d3df;
-  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1px solid #e3e8f2;
+  border-radius: 16px;
 }
 .traffic-metrics {
   display: grid;
@@ -559,7 +559,7 @@
 }
 .traffic-metrics section {
   padding: 16px 20px;
-  background: #faf8fd;
+  background: #f7f9fc;
   border: 1px solid var(--border);
   border-radius: 12px;
 }
@@ -589,7 +589,7 @@
   grid-template-columns: 1.3fr 1fr;
   gap: 24px;
   margin-top: 18px;
-  background: #faf8fd;
+  background: #f7f9fc;
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -623,7 +623,7 @@
   aspect-ratio: 4;
   background: #263e48;
   border: 5px solid #263e48;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
 }
 .camera-grid i {
@@ -636,7 +636,7 @@
   margin-top: 18px;
 }
 .traffic-applications article {
-  background: #faf8fd;
+  background: #f7f9fc;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
@@ -669,12 +669,12 @@
 }
 .scenario-steps button {
   padding: 12px 6px;
-  background: #faf8fd;
+  background: #f7f9fc;
   font-variant-numeric: tabular-nums;
 }
 .scenario-steps button[aria-current] {
   border-color: var(--accent);
-  background: #e7ddf3;
+  background: #e3e8f2;
 }
 .scenario-steps span {
   font-size: 9px;
@@ -685,10 +685,10 @@
 }
 .scenario-card {
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 32px;
-  background: #faf8fd;
-  box-shadow: 0 12px 36px #35204908;
+  background: #f7f9fc;
+  box-shadow: 0 12px 36px #14213d08;
 }
 .scenario-card > header {
   margin-bottom: 26px;
@@ -724,14 +724,14 @@
   min-height: 64px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #f4f0f9;
+  background: #e8effd;
   cursor: pointer;
   line-height: 1.6;
   font-size: 15px;
 }
 .scenario-choices label.selected {
-  border-color: #8960b3;
-  background: #e8def4;
+  border-color: #5b6b88;
+  background: #e3e8f2;
 }
 .scenario-choices input {
   margin: 5px 0 0;
@@ -770,7 +770,7 @@
   align-items: center;
   gap: 24px;
   padding: 18px 20px;
-  background: #f1ecf7;
+  background: #e8effd;
   border: 1px solid var(--border);
   border-radius: 12px;
   font-size: 14px;
@@ -792,7 +792,7 @@
   padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #f2edf8;
+  background: #e8effd;
   cursor: grab;
 }
 .scenario-order strong {
@@ -813,7 +813,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #dfd1ee;
+  background: #e3e8f2;
   width: 30px;
   height: 30px;
   flex-shrink: 0;
@@ -830,7 +830,7 @@
   padding: 12px;
   width: 120px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   font: inherit;
   background: #fff;
   color: var(--ink);
@@ -839,8 +839,8 @@
   max-width: 500px;
   padding: 24px;
   margin: auto;
-  background: #ede6f4;
-  border-radius: 14px;
+  background: #e3e8f2;
+  border-radius: 16px;
 }
 .quiz-camera p {
   font-size: 12px;
@@ -849,9 +849,9 @@
 .scenario-explanation,
 .scenario-result {
   padding: 22px 24px;
-  background: #e9e1f3;
-  border: 1px solid #d3c4e5;
-  border-radius: 14px;
+  background: #e3e8f2;
+  border: 1px solid #cfd8e8;
+  border-radius: 16px;
   margin: 24px 0;
   line-height: 1.7;
   font-size: 14px;
@@ -930,9 +930,9 @@
 .what-if,
 .l12-activity-slot {
   margin: 30px 0;
-  background: #faf8fd;
+  background: #f7f9fc;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 28px;
 }
 .what-if > header {
@@ -965,8 +965,8 @@
   margin: 22px 0 16px;
 }
 .what-if-options button[aria-pressed="true"] {
-  background: #e5daf1;
-  border-color: #865db0;
+  background: #e3e8f2;
+  border-color: #5b6b88;
 }
 .what-if-description {
   font-size: 14px;
@@ -996,7 +996,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: #ede7f5;
+  background: #e8effd;
 }
 .l12-activity-slot p {
   font-size: 14px;
@@ -1056,12 +1056,12 @@
   display: inline-flex;
   align-items: center;
   padding: 10px 14px;
-  background: #e5daf1;
-  border: 1px solid #cdb9e1;
-  border-radius: 10px;
+  background: #e3e8f2;
+  border: 1px solid #cfd8e8;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 650;
-  color: #4b2870;
+  color: #2b5fe8;
   font-variant-numeric: tabular-nums;
   margin-bottom: 14px;
 }
@@ -1100,9 +1100,9 @@
 .what-if-question {
   margin-top: 22px;
   padding: 20px;
-  border: 1px solid #d8cfea;
+  border: 1px solid #e3e8f2;
   border-radius: 12px;
-  background: #f1ebf7;
+  background: #e8effd;
 }
 .what-if-question h3 {
   font-size: 19px;
@@ -1112,7 +1112,7 @@
 .what-if-question p {
   font-size: 13px;
   line-height: 1.7;
-  color: #655b75;
+  color: #2b5fe8;
 }
 .what-if-answer-buttons {
   display: flex;
@@ -1129,26 +1129,26 @@
 .lesson-bridge {
   padding: 18px 22px;
   margin: 0 0 26px;
-  border: 1px solid #d8cfea;
-  border-left: 4px solid #8e6ab0;
+  border: 1px solid #e3e8f2;
+  border-left: 4px solid #5b6b88;
   border-radius: 12px;
-  background: #faf8fd;
+  background: #f7f9fc;
   max-width: 100%;
 }
 .lesson-bridge strong {
   font-size: 12px;
-  color: #684787;
+  color: #2b5fe8;
 }
 .lesson-bridge p {
   font-size: 13px;
   line-height: 1.7;
-  color: #655b75;
+  color: #2b5fe8;
   margin: 7px 0 0;
 }
 /* Lesson 1.2 shares Lesson 1.1's frame, introduction and transport. */
 #root .l12-matched {
   --ink: #193c53;
-  --accent: #176e70;
+  --accent: #2b5fe8;
   --muted: #48667d;
   --border: #cbdced;
   background: #eef5ff;
@@ -1169,9 +1169,9 @@
   text-align: start;
 }
 #root .l12-matched .ai-intro-sections button[aria-current="step"] {
-  background: #d9f0f0;
-  border-color: #53a5a5;
-  color: #124f50;
+  background: #d6e2fb;
+  border-color: #2b5fe8;
+  color: #1e47bf;
 }
 #root .l12-matched .l12-stage {
   min-height: 0;
@@ -1217,7 +1217,7 @@
 
 #root .l12-matched .course-caption {
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--ink);
   color: #fff;
 }

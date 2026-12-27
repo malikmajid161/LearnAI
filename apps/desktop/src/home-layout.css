@@ -48,7 +48,7 @@
   min-height: 40px;
 }
 .course-shell .language-switch button[aria-pressed="true"] {
-  background: #176e70;
+  background: #2b5fe8;
   color: white;
 }
 .course-main {
@@ -64,7 +64,7 @@
   padding: 40px;
   border: 1px solid #cbdff0;
   border-radius: 24px;
-  background: linear-gradient(125deg, #e2f0ff, #e5f5f5);
+  background: linear-gradient(125deg, #e2f0ff, #e8effd);
   box-shadow: 0 8px 32px #22567a08;
 }
 .course-hero > div:first-child {
@@ -74,7 +74,7 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #387886;
+  color: #2b5fe8;
 }
 .course-hero h1 {
   font-size: 48px;
@@ -88,7 +88,7 @@
   display: block;
 }
 .course-hero h1 > span:last-child {
-  color: #0c7c80;
+  color: #2b5fe8;
 }
 .course-hero p {
   font-size: 16px;
@@ -107,20 +107,20 @@
   font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
-  background: #176e70;
+  background: #2b5fe8;
   color: #fff;
-  border: 1px solid #176e70;
+  border: 1px solid #2b5fe8;
   border-radius: 12px;
   text-decoration: none;
 }
 .course-shell .primary:hover {
-  background: #105658;
+  background: #1e47bf;
   color: white;
 }
 .course-preview {
   background: #fff;
   border: 1px solid #d3e5ef;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 8px 24px #285f7610;
   min-width: 0;
@@ -138,7 +138,7 @@
 }
 .preview-live {
   background: #dbf2e8;
-  color: #286b56;
+  color: #2b5fe8;
   border-radius: 8px;
   padding: 4px 8px;
   font-size: 14px;
@@ -194,14 +194,14 @@
   overflow: hidden;
 }
 .course-shell .available-chapter {
-  border-color: #a9d3df;
+  border-color: #d6e2fb;
 }
 .course-shell .available-chapter::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
-  background: linear-gradient(90deg, #1c9999, #72cbbb);
+  background: linear-gradient(90deg, #2b5fe8, #2b5fe8);
 }
 .course-shell .chapter-number {
   position: absolute;
@@ -220,8 +220,8 @@
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: #e6f5f5;
-  color: #26777c;
+  background: #e8effd;
+  color: #2b5fe8;
   margin-bottom: 16px;
 }
 .course-shell .chapter-symbol svg {
@@ -254,16 +254,16 @@
   margin-top: auto;
   min-height: 40px;
   padding: 8px 16px;
-  background: #e0f2ee;
-  border: 1px solid #b6dcd2;
+  background: #e8effd;
+  border: 1px solid #d6e2fb;
   border-radius: 8px;
-  color: #25665d;
+  color: #2b5fe8;
   font-size: 14px;
   font-weight: 600;
 }
 .course-shell .chapter-card > button:hover {
-  background: #c7e9df;
-  color: #194d45;
+  background: #d6e2fb;
+  color: #1e47bf;
 }
 .course-shell .coming-soon {
   margin-top: auto;
@@ -287,7 +287,7 @@
   padding: 32px 0;
 }
 .chapter-intro .eyebrow {
-  color: #44838b;
+  color: #2b5fe8;
   font-size: 14px;
   letter-spacing: 0.08em;
 }
@@ -322,9 +322,9 @@
   place-items: center;
   min-width: 72px;
   height: 72px;
-  background: #dff1f7;
+  background: #e8effd;
   border-radius: 16px;
-  color: #277481;
+  color: #2b5fe8;
   font-size: 24px;
   font-weight: 700;
 }
@@ -375,8 +375,8 @@
   color: #54788c;
 }
 .chapter-activity-card {
-  background: #e3f4ef !important;
-  border-color: #bcdcd2 !important;
+  background: #e8effd !important;
+  border-color: #d6e2fb !important;
 }
 .chapter-quiz-card > button {
   flex: none;
@@ -384,7 +384,7 @@
 }
 .course-shell button:focus-visible,
 .course-shell a:focus-visible {
-  outline: 3px solid #55a8b4;
+  outline: 3px solid #2b5fe8;
   outline-offset: 3px;
 }
 @media (max-width: 1100px) {
@@ -496,7 +496,7 @@ html[lang="ur"] .chapter-intro h1 {
   gap: 32px;
   border-radius: 24px;
   border: 1px solid #c9deed;
-  background: linear-gradient(125deg, #e2f0ff 10%, #e5f6f1);
+  background: linear-gradient(125deg, #e2f0ff 10%, #e8effd);
 }
 .course-shell.learning-home .course-hero h1 {
   font-size: clamp(32px, 3.5vw, 48px);
@@ -506,7 +506,7 @@ html[lang="ur"] .chapter-intro h1 {
   letter-spacing: -0.03em;
 }
 .course-shell.learning-home .course-hero h1 > span:last-child {
-  color: #117e83;
+  color: #2b5fe8;
 }
 .course-shell.learning-home .course-hero p {
   color: #486b82;
@@ -530,8 +530,8 @@ html[lang="ur"] .chapter-intro h1 {
 }
 .course-shell.learning-home .home-cast {
   background:
-    radial-gradient(ellipse at 50% 85%, #bbdcd7 0, transparent 48%),
-    linear-gradient(135deg, #eef8ff, #e3f4f3);
+    radial-gradient(ellipse at 50% 85%, #d6e2fb 0, transparent 48%),
+    linear-gradient(135deg, #eef8ff, #e8effd);
 }
 .course-shell.learning-home .home-cast .cast-art {
   height: 224px;
@@ -713,14 +713,14 @@ html[lang="ur"] .course-shell.learning-home .course-hero::before {
 }
 
 .course-shell.course-landing {
-  background: #faf7f1;
+  background: #f7f9fc;
   color: #162640;
 }
 
 .course-landing > .topbar {
   min-height: 60px;
   padding-block: 6px;
-  background: #faf7f1;
+  background: #f7f9fc;
 }
 
 .course-landing .brand-wordmark {
@@ -768,7 +768,7 @@ html[lang="ur"] .course-shell.learning-home .course-hero::before {
 }
 
 .course-shell.course-landing .course-hero h1 span:last-child {
-  color: #0b7069;
+  color: #2b5fe8;
 }
 
 .course-shell.course-landing .course-hero p {
@@ -781,7 +781,7 @@ html[lang="ur"] .course-shell.learning-home .course-hero::before {
 .course-landing .course-hero .primary {
   min-height: 38px;
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 14px;
 }
 
@@ -799,14 +799,14 @@ html[lang="ur"] .course-shell.learning-home .course-hero::before {
 .home-hero-facts span,
 .home-hero-photo figcaption span {
   margin-inline-end: 6px;
-  color: #08756f;
+  color: #2b5fe8;
 }
 
 .home-hero-photo {
   position: relative;
   margin: 0;
   overflow: hidden;
-  border-radius: 17px;
+  border-radius: 16px;
   min-height: 220px;
 }
 
@@ -844,25 +844,25 @@ html[lang="ur"] .course-shell.learning-home .course-hero::before {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid #cfe5df;
+  border: 1px solid #d6e2fb;
   border-radius: 12px;
   background: #eef7f2;
 }
 
 .home-learning-features li:nth-child(2) {
-  background: #f5f0f9;
-  border-color: #e3d9ef;
+  background: #e8effd;
+  border-color: #e3e8f2;
 }
 
 .home-learning-features li:nth-child(3) {
-  background: #fcf3e9;
+  background: #f7f9fc;
   border-color: #eedcc9;
 }
 
 .home-learning-features li > span {
   flex: 0 0 28px;
   text-align: center;
-  color: #086e68;
+  color: #2b5fe8;
   font-size: 24px;
 }
 

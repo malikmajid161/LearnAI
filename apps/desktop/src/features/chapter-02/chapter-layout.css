@@ -1,12 +1,12 @@
 #root .app-shell.c2-shell {
   --c2-ink: #193c53;
-  --c2-accent: #176e70;
+  --c2-accent: #2b5fe8;
   --c2-border: #cbdced;
   background: #eef5ff;
   color: var(--c2-ink);
 }
 #root .app-shell.c2-overview {
-  background: #faf8f4;
+  background: #f7f9fc;
 }
 #root .c2-shell > main {
   width: 100%;
@@ -29,7 +29,7 @@
   min-height: 0;
   padding: clamp(14px, 2vw, 24px);
   border: 1px solid #d4e7de;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #e9f4ef;
   overflow: hidden;
 }
@@ -60,7 +60,7 @@
   box-shadow: none;
 }
 #root .c2-shell :is(button.primary, a.primary):hover:not(:disabled) {
-  background: #105658;
+  background: #1e47bf;
 }
 #root .c2-shell .c2-module-tabs {
   display: flex;
@@ -86,11 +86,11 @@
   text-decoration: none;
 }
 #root .c2-shell .c2-module-tabs a:hover {
-  background: #e7f3f4;
+  background: #e8effd;
 }
 #root .c2-shell .c2-module-tabs a[aria-current="page"] {
-  background: #d9eeee;
-  color: #124f50;
+  background: #d6e2fb;
+  color: #1e47bf;
   font-weight: 700;
 }
 #root .c2-overview .c2-lesson-row h2,
@@ -130,7 +130,7 @@
   margin: 0;
   padding: 8px;
   border: 1px solid var(--c2-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   color: var(--c2-ink);
 }
@@ -138,9 +138,9 @@
   color: var(--c2-accent);
 }
 #root .c2-lesson-shell .c2-section-nav button[aria-current="step"] {
-  background: #d9eeee;
-  border-color: #53a5a5;
-  color: #124f50;
+  background: #d6e2fb;
+  border-color: #2b5fe8;
+  color: #1e47bf;
 }
 #root .c2-lesson-shell .c2-caption {
   background: #193c53;
@@ -149,7 +149,7 @@
 #root .c2-lesson-shell .c2-caption summary {
   width: fit-content;
   padding-block: 4px;
-  color: #a8e7df;
+  color: #d6e2fb;
   font-weight: 650;
   text-underline-offset: 3px;
 }

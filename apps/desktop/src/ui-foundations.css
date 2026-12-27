@@ -1,9 +1,9 @@
 /* Ui foundations implementation. Owner: Majid. */
 :root {
   --ui-ink: #233e4b;
-  --ui-muted: #56706f;
-  --ui-action: #176e70;
-  --ui-action-hover: #105658;
+  --ui-muted: #2b5fe8;
+  --ui-action: #2b5fe8;
+  --ui-action-hover: #1e47bf;
   --ui-surface: #ffffff;
   --ui-background: #eef5ff;
   --ui-border: #d4e2d7;
@@ -44,7 +44,7 @@ body {
 }
 .app-shell button:focus-visible,
 .l12 button:focus-visible {
-  outline: 3px solid #9c7abd;
+  outline: 3px solid #5b6b88;
   outline-offset: 3px;
 }
 .app-shell .quiz-actions,
@@ -92,7 +92,7 @@ body {
   line-height: 1.5;
 }
 .app-shell .lesson-breadcrumbs > span[aria-hidden] {
-  color: #a18bae;
+  color: #5b6b88;
 }
 .l12-buttons,
 .what-if-options,
@@ -118,7 +118,7 @@ body {
 .l12 .scenario-card,
 .c2-shell .c2-card,
 .c2-shell .c2-player {
-  border: 1px solid #d6c9e7;
+  border: 1px solid #e3e8f2;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(43, 28, 66, 0.06);
 }
@@ -255,9 +255,9 @@ body {
   min-width: 48px;
   padding: 8px;
   border-radius: 50%;
-  color: #176e70;
-  border-color: #b8d9df;
-  background: #e1f2f3;
+  color: #2b5fe8;
+  border-color: #d6e2fb;
+  background: #e8effd;
 }
 #root .app-shell > .topbar,
 #root .l12 > .l12-header,
@@ -350,7 +350,7 @@ body {
   color: #38536e;
 }
 #root .app-shell > .topbar nav a:hover {
-  color: #176e70;
+  color: #2b5fe8;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -374,9 +374,9 @@ body {
   border-radius: 12px;
 }
 #root .app-shell .language-switch button[aria-pressed="true"] {
-  background: #176e70;
+  background: #2b5fe8;
   color: #ffffff;
-  box-shadow: 0 2px 8px #176e7020;
+  box-shadow: 0 2px 8px #2b5fe820;
 }
 #root .app-shell .chapter-navigation {
   padding: 16px 32px;
@@ -474,8 +474,8 @@ body {
 }
 #root .app-shell [data-role="controls"] [data-control="play-pause"] {
   min-width: 96px;
-  background: #176e70;
-  border-color: #176e70;
+  background: #2b5fe8;
+  border-color: #2b5fe8;
   color: white;
   font-weight: 700;
 }
@@ -483,7 +483,7 @@ body {
   .app-shell
   [data-role="controls"]
   [data-control="play-pause"]:hover:not(:disabled) {
-  background: #105658;
+  background: #1e47bf;
   color: #fff;
 }
 #root
@@ -583,7 +583,7 @@ html {
   gap: 16px;
   min-height: 64px;
   padding: 8px clamp(20px, 4vw, 64px);
-  background: #faf8f4;
+  background: #f7f9fc;
   border-bottom: 1px solid #e5e7e7;
   box-sizing: border-box;
 }
@@ -611,7 +611,7 @@ html {
   padding: 7px 12px;
   border-radius: 8px;
   background: #e5f0ec;
-  color: #125e58;
+  color: #1e47bf;
   font-size: 14px;
   line-height: 1.4;
   text-decoration: none;
@@ -638,8 +638,8 @@ html {
   flex: 0 0 auto;
   gap: 2px;
   padding: 3px;
-  border: 1px solid #d7e3df;
-  border-radius: 10px;
+  border: 1px solid #d6e2fb;
+  border-radius: 12px;
   background: #eef3f1;
 }
 
@@ -647,7 +647,7 @@ html {
 #root .access-screen > header .language-switch button {
   min-height: 30px;
   padding: 4px 10px;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 0;
   font-size: 13px;
   line-height: 1.4;
@@ -660,14 +660,14 @@ html {
   padding: 0;
   border-radius: 50%;
   background: #dceee8;
-  color: #125e58;
+  color: #1e47bf;
   font-size: 14px !important;
 }
 
 #root .course-shell,
 #root .access-screen {
   color: #17283e;
-  background: #faf8f4;
+  background: #f7f9fc;
 }
 
 #root .sign-in-screen .access-layout {
@@ -704,7 +704,7 @@ html {
   max-width: 440px;
   justify-self: end;
   padding: 26px;
-  border-radius: 18px;
+  border-radius: 16px;
 }
 
 #root .sign-in-screen .access-card h2 {

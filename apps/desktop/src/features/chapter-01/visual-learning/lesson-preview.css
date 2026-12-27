@@ -1,7 +1,7 @@
 /* Scoped, temporary Chapter 1 amber design. Owner: Majid. */
 .l11-preview {
-  --pv-ink: #233c42;
-  --pv-muted: #5d706f;
+  --pv-ink: #1e47bf;
+  --pv-muted: #2b5fe8;
   --pv-line: #dce3dc;
   --pv-accent: #efb84e;
   min-height: 100dvh;
@@ -53,14 +53,14 @@
   border: 1px solid #d6ddd5;
   border-radius: 8px;
   background: #fafbf6;
-  color: #294248;
+  color: #2b5fe8;
   padding: 8px 16px;
   min-height: 40px;
   cursor: pointer;
 }
 .l11-preview button:hover {
   background: #e2ebe1;
-  color: #1d373c;
+  color: #1e47bf;
 }
 .l11-preview button:disabled {
   color: #71827a;
@@ -70,16 +70,16 @@
 .l11-preview button:focus-visible,
 .l11-preview a:focus-visible,
 .l11-preview input:focus-visible {
-  outline: 3px solid #6d9d8d;
+  outline: 3px solid #2b5fe8;
   outline-offset: 3px;
 }
 .l11-preview .pv-primary {
-  background: #284e4d;
+  background: #2b5fe8;
   color: #fff;
-  border-color: #284e4d;
+  border-color: #2b5fe8;
 }
 .l11-preview .pv-primary:hover {
-  background: #183b3a;
+  background: #1e47bf;
   color: #fff;
 }
 .l11-preview main {
@@ -134,11 +134,11 @@
 }
 .pv-main {
   min-width: 0;
-  background: #fcfcf7;
+  background: #f7f9fc;
   border: 1px solid #d6dfd7;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 16px #253e3c09;
+  box-shadow: 0 4px 16px #1e47bf09;
 }
 .pv-stage-heading {
   display: flex;
@@ -166,7 +166,7 @@
 }
 .pv-caption {
   padding: 16px 24px;
-  background: #fcfcf7;
+  background: #f7f9fc;
 }
 .pv-caption > span {
   font-size: 14px;
@@ -184,7 +184,7 @@
 }
 .pv-playback > input {
   width: 100%;
-  accent-color: #3f6b5d;
+  accent-color: #2b5fe8;
   height: 16px;
   margin: 0 0 8px;
 }
@@ -287,7 +287,7 @@
   margin-top: 16px;
 }
 .pv-result strong {
-  color: #28584c;
+  color: #2b5fe8;
 }
 .pv-limit {
   font-size: 14px;

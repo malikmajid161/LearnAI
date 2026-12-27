@@ -7,9 +7,9 @@
   color: #294d63;
 }
 .guidance-trigger {
-  background: #176e70;
+  background: #2b5fe8;
   color: #fff;
-  border: 1px solid #176e70;
+  border: 1px solid #2b5fe8;
   border-radius: 30px;
   padding: 15px 22px;
   box-shadow: 0 5px 20px #294d6322;
@@ -25,7 +25,7 @@
   overscroll-behavior: contain;
   background: #ffffff;
   border: 1px solid #c7dce9;
-  border-radius: 20px;
+  border-radius: 24px;
   box-shadow: 0 18px 65px #294d6326;
   padding: 22px;
 }
@@ -53,14 +53,14 @@
 .guidance-panel input {
   min-width: 0;
   border: 1px solid #b4cedf;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
   background: #fff;
   color: #294d63;
   font: inherit;
 }
 .guidance-response {
-  background: #eee7f6;
+  background: #e8effd;
   border-radius: 12px;
   padding: 16px;
   margin: 18px 0;
@@ -84,7 +84,7 @@
 }
 .guidance-panel button:focus-visible,
 .guidance-panel input:focus-visible {
-  outline: 3px solid #966ebd;
+  outline: 3px solid #5b6b88;
   outline-offset: 3px;
 }
 @media (max-width: 600px) {
@@ -102,14 +102,14 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border-radius: 19px;
-  background: #176e70;
+  border-radius: 24px;
+  background: #2b5fe8;
   color: #fff;
-  border: 1px solid #176e70;
+  border: 1px solid #2b5fe8;
   box-shadow: 0 6px 20px #294d6326;
 }
 .guidance-trigger:hover {
-  background: #412168;
+  background: #14213d;
 }
 .guidance-label-hidden {
   position: absolute;
@@ -125,10 +125,10 @@
 .robo-guide-icon {
   width: 34px;
   height: 27px;
-  border: 2px solid #dfd2f1;
-  border-radius: 9px;
+  border: 2px solid #e3e8f2;
+  border-radius: 8px;
   position: relative;
-  background: #eee7f6;
+  background: #e8effd;
   display: block;
 }
 .robo-guide-icon:before {
@@ -138,7 +138,7 @@
   top: -8px;
   width: 2px;
   height: 6px;
-  background: #dfd2f1;
+  background: #e3e8f2;
 }
 .robo-guide-icon:after {
   content: "";
@@ -147,14 +147,14 @@
   top: -11px;
   width: 6px;
   height: 6px;
-  background: #9bd8c5;
+  background: #2b5fe8;
   border-radius: 50%;
 }
 .robo-guide-face {
   position: absolute;
   inset: 4px 4px 7px;
-  background: #45276d;
-  border-radius: 5px;
+  background: #2b5fe8;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -164,7 +164,7 @@
   display: block;
   width: 5px;
   height: 5px;
-  background: #a5e1cd;
+  background: #d6e2fb;
   border-radius: 50%;
 }
 .robo-guide-mouth {
@@ -173,14 +173,14 @@
   left: 11px;
   width: 9px;
   height: 2px;
-  background: #745393;
-  border-radius: 2px;
+  background: #2b5fe8;
+  border-radius: 8px;
 }
 .lesson-next-link {
   padding: 20px 0;
 }
 .lesson-next-link a {
-  color: #176e70;
+  color: #2b5fe8;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -196,10 +196,10 @@
   padding: 22px;
   gap: 0;
   background: #ffffff;
-  border: 1px solid #d0bfe1;
-  border-radius: 20px;
+  border: 1px solid #cfd8e8;
+  border-radius: 24px;
   color: #294d63;
-  --teal: #176e70;
+  --teal: #2b5fe8;
   --ink: #294d63;
   --line: #c9ddeb;
   box-shadow: 0 20px 70px #294d6329;
@@ -210,7 +210,7 @@
   justify-content: space-between;
   gap: 18px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e3daec;
+  border-bottom: 1px solid #e3e8f2;
   flex-shrink: 0;
 }
 .guidance-panel > header h2 {
@@ -223,7 +223,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: #856b9a;
+  color: #5b6b88;
   font-weight: 650;
 }
 .guidance-panel > header > button {
@@ -231,9 +231,9 @@
   height: 38px;
   min-width: 38px;
   border: 1px solid #c9ddeb;
-  border-radius: 10px;
-  background: #f0e9f7;
-  color: #5e3c7c;
+  border-radius: 12px;
+  background: #e8effd;
+  color: #2b5fe8;
   padding: 0;
   font-size: 22px;
   line-height: 1;
@@ -241,7 +241,7 @@
 .guidance-panel .guidance-intro {
   font-size: 12px;
   line-height: 1.6;
-  color: #74627e;
+  color: #2b5fe8;
   margin: 15px 0;
   flex-shrink: 0;
 }
@@ -275,7 +275,7 @@
 }
 .guidance-empty p {
   font-size: 12px;
-  color: #83708d;
+  color: #2b5fe8;
   margin: 0;
 }
 .guidance-turn {
@@ -286,7 +286,7 @@
 .guidance-user-message {
   justify-self: end;
   max-width: 88%;
-  background: #176e70;
+  background: #2b5fe8;
   color: #fff;
   border-radius: 14px 14px 4px 14px;
   padding: 12px 16px;
@@ -297,8 +297,8 @@
 }
 .guidance-panel .guidance-response {
   max-width: 96%;
-  background: #eee7f6;
-  border: 1px solid #e0d5eb;
+  background: #e8effd;
+  border: 1px solid #e3e8f2;
   border-radius: 14px 14px 14px 4px;
   padding: 15px 17px;
   margin: 0;
@@ -316,24 +316,24 @@
   padding: 9px 12px;
   min-height: 38px;
   font-size: 12px;
-  border: 1px solid #c9b4de;
-  border-radius: 9px;
-  color: #58347b;
+  border: 1px solid #cfd8e8;
+  border-radius: 8px;
+  color: #2b5fe8;
   background: #ffffff;
   margin: 5px 0 0;
 }
 .guidance-response small {
   font-size: 10px;
   line-height: 1.5;
-  color: #8a7597;
+  color: #5b6b88;
   margin-top: 13px;
 }
 .guidance-suggested {
   flex-shrink: 0;
-  border-top: 1px solid #e3daec;
+  border-top: 1px solid #e3e8f2;
   padding: 13px 0;
   font-size: 12px;
-  color: #6f5486;
+  color: #2b5fe8;
 }
 .guidance-suggested summary {
   cursor: pointer;
@@ -347,10 +347,10 @@
   margin-top: 12px;
 }
 .guidance-suggestions button {
-  border: 1px solid #d9cce7;
+  border: 1px solid #e3e8f2;
   border-radius: 8px;
-  background: #f4eef9;
-  color: #65467f;
+  background: #e8effd;
+  color: #2b5fe8;
   padding: 9px 11px;
   font-size: 11px;
   line-height: 1.55;
@@ -358,7 +358,7 @@
 .guidance-panel .guidance-composer {
   display: block;
   flex-shrink: 0;
-  border-top: 1px solid #ded2e9;
+  border-top: 1px solid #e3e8f2;
   padding-top: 15px;
   margin: 0;
 }
@@ -366,7 +366,7 @@
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: #765c8a;
+  color: #2b5fe8;
   margin-bottom: 8px;
 }
 .guidance-composer > div {
@@ -379,8 +379,8 @@
   width: 100%;
   min-width: 0;
   height: 46px;
-  border: 1px solid #c8b5dc;
-  border-radius: 10px;
+  border: 1px solid #cfd8e8;
+  border-radius: 12px;
   padding: 11px 12px;
   background: #fff;
   color: #294d63;
@@ -392,10 +392,10 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #176e70;
+  background: #2b5fe8;
   color: #fff;
-  border: 1px solid #176e70;
-  border-radius: 10px;
+  border: 1px solid #2b5fe8;
+  border-radius: 12px;
   padding: 10px 12px;
   font-size: 12px;
   font-weight: 650;
@@ -404,27 +404,27 @@
   box-shadow: none;
 }
 .guidance-composer .primary:hover {
-  background: #105658;
+  background: #1e47bf;
   color: #fff;
 }
 .guidance-composer .primary:disabled {
-  background: #e5ddee;
-  color: #8d799b;
-  border-color: #ded1e9;
+  background: #e3e8f2;
+  color: #5b6b88;
+  border-color: #e3e8f2;
   opacity: 1;
 }
 .guidance-composer > small {
   display: block;
   text-align: right;
-  color: #97849f;
+  color: #5b6b88;
   font-size: 10px;
   margin-top: 8px;
 }
 .guidance-blocked {
   font-size: 13px;
   line-height: 1.8;
-  color: #685075;
-  background: #eee7f6;
+  color: #2b5fe8;
+  background: #e8effd;
   padding: 18px;
   border-radius: 12px;
   margin-top: 20px;
@@ -434,7 +434,7 @@
     padding: 18px;
     height: min(650px, calc(100dvh - 100px));
     max-height: calc(100dvh - 100px);
-    border-radius: 17px;
+    border-radius: 16px;
   }
   .guidance-composer > div {
     grid-template-columns: minmax(0, 1fr) 75px;
@@ -595,14 +595,14 @@
 }
 
 .guidance-widget .guidance-trigger {
-  background: #dff2f1;
-  border: 1px solid #a9d8d0;
+  background: #e8effd;
+  border: 1px solid #d6e2fb;
   border-radius: 16px;
   padding: 4px;
-  box-shadow: 0 4px 16px #25645f1c;
+  box-shadow: 0 4px 16px #2b5fe81c;
 }
 .guidance-widget .guidance-trigger:hover {
-  background: #caeae7;
+  background: #d6e2fb;
 }
 .guidance-trigger .robo-guide-icon,
 .guidance-empty .robo-guide-icon {
@@ -641,7 +641,7 @@
   color: #294d63;
 }
 .guidance-panel .guidance-user-message {
-  background: #176e70;
+  background: #2b5fe8;
   color: white;
 }
 .guidance-panel .guidance-composer input {
@@ -650,12 +650,12 @@
   color: #25475d;
 }
 .guidance-panel .guidance-composer .primary {
-  background: #176e70;
-  border-color: #176e70;
+  background: #2b5fe8;
+  border-color: #2b5fe8;
   color: white;
 }
 .guidance-panel .guidance-composer .primary:hover:not(:disabled) {
-  background: #105658;
+  background: #1e47bf;
   color: white;
 }
 .guidance-panel .guidance-composer .primary:disabled {

@@ -16,7 +16,7 @@
   opacity: 0.65;
 }
 .library-counter {
-  color: #14696b;
+  color: #2b5fe8;
   font-weight: 700;
 }
 .library-desks {
@@ -39,22 +39,22 @@
   text-align: center;
 }
 .library-desk[data-desk="ai"] {
-  border-color: #62a39b;
-  background: #e4f4f0;
+  border-color: #2b5fe8;
+  background: #e8effd;
 }
 .library-desk[data-over="true"],
 .library-desk:enabled:hover,
 .library-desk:focus-visible {
-  outline: 2px solid #176e70;
+  outline: 2px solid #2b5fe8;
   outline-offset: 2px;
 }
 .library-desk[data-result="correct"] {
-  border: 2px solid #14776d;
+  border: 2px solid #2b5fe8;
   background: #d8f1e7;
 }
 .library-desk[data-result="retry"] {
   border-color: #ad7746;
-  background: #faf0e4;
+  background: #f7f9fc;
 }
 .library-desk:disabled {
   opacity: 1;
@@ -79,15 +79,15 @@
 }
 .library-desk-books i:nth-child(3) {
   height: 28px;
-  background: #13796d;
+  background: #2b5fe8;
 }
 .library-drop-label {
   position: absolute;
   inset-inline: 8px;
   inset-block-end: 5px;
-  background: #125f62;
+  background: #2b5fe8;
   color: white;
-  border-radius: 6px;
+  border-radius: 8px;
   pointer-events: none;
 }
 .library-feedback:not(:empty) {
