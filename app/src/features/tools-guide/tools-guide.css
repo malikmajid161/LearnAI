@@ -75,7 +75,8 @@
   border-radius: 8px;
 }
 .tools-guide li + li { margin-block-start: .5rem; }
-.tools-guide-workflow-grid a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.tools-guide-workflow-grid a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-block-start: 12px; padding: 0 18px; border-radius: 10px; background: #1263b7; color: #fff; font-weight: 700; text-decoration: none; }
+.tools-guide-workflow-grid a:hover { background: #0e4f94; }
 .tools-guide .llm-prompt blockquote {
   background: var(--learn-tint, #eaf3fc);
   color: var(--learn-ink, #17334b);
