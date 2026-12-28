@@ -1,3 +1,4 @@
+import { ProjectLibrary } from "../training-lab/ProjectLibrary";
 import { ModelDiagram } from "./ModelDiagram";
 import { NetworkGraph } from "../training-lab/NetworkGraph";
 import type { NetworkDiagram } from "../../../../packages/widgets/dataset-builder/src/ml";
@@ -400,15 +401,18 @@ export function ImageTraining() {
         <div className="lab-task-switch" role="group" aria-label={t("Choose what to learn", "کیا سیکھنا ہے چنیں")}>{(["classification","clustering","regression"] as const).map(task=><button key={task} type="button" aria-pressed={mode===task} disabled={busy} onClick={()=>{reset();chooseTrainingMode(task);setMode(task);}}>{task==="classification"?t("Predict a category", "زمرہ بتائیں"):task==="clustering"?t("Find groups / patterns", "گروہ / نمونے ڈھونڈیں"):t("Predict a number", "نمبر بتائیں")}</button>)}</div></section>}
         {mode!=="classification" && <NumericLab dataset={dataset} preferredKind={mode==="regression"?"linear_regression":"kmeans"} />}
         {!datasets.length && (
+          <>
           <p className="lab-empty">
             {t(
-              "First make and split a dataset.",
-              "پہلے ڈیٹا سیٹ بنائیں اور تقسیم کریں۔",
+              "Make and split your own dataset, or start from an example project below.",
+              "اپنا ڈیٹا سیٹ بنائیں اور تقسیم کریں، یا نیچے دیا گیا مثالی پروجیکٹ شروع کریں۔",
             )}{" "}
             <a href="#/dataset-builder">
               {t("Open Dataset Builder", "ڈیٹا سیٹ بلڈر کھولیں")}
             </a>
           </p>
+            <ProjectLibrary onSaved={(saved) => { setDatasets([saved]); setDatasetId(saved.id); }} />
+          </>
         )}
         {dataset && mode==="classification" && (
           <>
