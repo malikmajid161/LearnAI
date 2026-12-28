@@ -118,3 +118,7 @@
 .dataset-prediction-result p bdi { display: inline-block; margin-inline-end: 14px; }
 .dataset-prediction form button[type=submit] { background: #155eb1; color: white; font-weight: 700; cursor: pointer; }
 .dataset-prediction form button:disabled { opacity: .7; cursor: progress; }
+
+.lab-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-block: 20px; padding: 18px; border: 1px solid #c6dce9; border-radius: 12px; background: #fff; }
+.lab-empty a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1263b7; color: #fff; font-weight: 700; text-decoration: none; }
+.lab-empty a:hover { background: #0e4f94; }
