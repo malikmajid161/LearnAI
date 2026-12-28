@@ -839,7 +839,10 @@ html[data-theme="dark"] #root :is(.c2-inputs strong, .c2-metrics strong) { color
 html[data-theme="dark"] #root .studio-sign-in-art .studio-role-summary { background:#213b52; color:#eef6fd; border-color:#4e6d86; }
 
 html[data-theme="dark"] #root .brand-wordmark {
-  filter: brightness(0) invert(1);
+  filter: none;
+  background: #f2f7fc;
+  padding: 4px 10px;
+  border-radius: 10px;
 }
 
 .desktop-update-status {
