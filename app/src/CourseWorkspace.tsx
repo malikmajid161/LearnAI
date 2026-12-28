@@ -17,6 +17,14 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   const contentRef = useRef<HTMLDivElement>(null);
   const previousRoute = useRef(window.location.hash);
   const [hash, setHash] = useState(window.location.hash);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => setMenuOpen(false), [hash]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menuOpen]);
   useEffect(() => {
     const update = () => setHash(window.location.hash);
     window.addEventListener("hashchange", update);
@@ -68,7 +76,11 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
       <a className="workspace-skip" href="#workspace-main" onClick={(event) => { event.preventDefault(); document.getElementById("workspace-main")?.focus(); }}>{t("Skip to content", "مواد پر جائیں")}</a>
       <aside className="workspace-sidebar">
         <a className="workspace-brand" href="#/home"><BrandLogo /></a>
-        <nav aria-label={t("Learning workspace", "تعلیمی جگہ")}>
+        <button type="button" className="workspace-menu-button" aria-expanded={menuOpen} aria-controls="workspace-nav" onClick={() => setMenuOpen(open => !open)}>
+          <span aria-hidden="true" className="workspace-menu-icon"><i /><i /><i /></span>
+          <span className="workspace-menu-label">{menuOpen ? t("Close menu", "مینو بند کریں") : t("Menu", "مینو")}</span>
+        </button>
+        <nav id="workspace-nav" data-open={menuOpen ? "true" : "false"} aria-label={t("Learning workspace", "تعلیمی جگہ")}>
           {links.filter(link => !teacherPreview || link.id !== "marks").map(({ id, href, icon, label }) => (
             <a key={id} href={href} aria-current={active === id ? "page" : undefined}
               onClick={() => {
