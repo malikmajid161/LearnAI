@@ -74,3 +74,7 @@ html[data-theme=dark] .project-library,html[data-theme=dark] .groq-lab,html[data
   object-fit: cover;
   border-radius: 8px;
 }
+
+/* Touch targets: links and summaries inside the lab guides stay at least 44px tall. */
+.project-library summary,.dataset-guide summary { min-block-size:44px; cursor:pointer; display:flex; align-items:center; }
+.project-cards article > a,.dataset-guide > a { display:inline-flex; align-items:center; min-block-size:44px; }
