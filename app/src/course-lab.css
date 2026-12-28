@@ -1,10 +1,10 @@
 :root {
-  --course-ink: #172d36;
-  --course-muted: #1263b7;
-  --course-line: #cfe2f7;
-  --course-surface: #fff;
-  --course-canvas: #e5f0fc;
-  --course-action: #0d4a8b;
+  --course-ink: var(--learn-ink);
+  --course-muted: var(--learn-muted);
+  --course-line: var(--learn-rule);
+  --course-surface: var(--learn-surface);
+  --course-canvas: var(--learn-tint);
+  --course-action: var(--learn-hover);
 }
 
 .course-landing,

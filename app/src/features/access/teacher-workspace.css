@@ -1,11 +1,11 @@
 .teacher-workspace {
-  --workspace-bg: #f3f7fb;
-  --workspace-surface: #fff;
-  --workspace-ink: #17334b;
-  --workspace-muted: #52697e;
-  --workspace-line: #d4e1ed;
-  --workspace-indigo: #1263b7;
-  --workspace-tint: #e5f0fc;
+  --workspace-bg: var(--learn-canvas);
+  --workspace-surface: var(--learn-surface);
+  --workspace-ink: var(--learn-ink);
+  --workspace-muted: var(--learn-muted);
+  --workspace-line: var(--learn-rule);
+  --workspace-indigo: var(--learn-action);
+  --workspace-tint: var(--learn-tint);
   --workspace-dark: #173b58;
   --workspace-radius: 18px;
   display: grid;

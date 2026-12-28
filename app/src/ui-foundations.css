@@ -1,13 +1,13 @@
 /* Ui foundations implementation. Owner: Majid. */
 :root {
-  --ui-ink: #233e4b;
-  --ui-muted: #1263b7;
-  --ui-action: #1263b7;
-  --ui-action-hover: #0d4a8b;
-  --ui-surface: #ffffff;
-  --ui-background: #eef5ff;
-  --ui-border: #d4e2d7;
-  --ui-radius: 11px;
+  --ui-ink: var(--learn-ink);
+  --ui-muted: var(--learn-muted);
+  --ui-action: var(--learn-action);
+  --ui-action-hover: var(--learn-hover);
+  --ui-surface: var(--learn-surface);
+  --ui-background: var(--learn-canvas);
+  --ui-border: var(--learn-rule);
+  --ui-radius: 12px;
   --guide-rail: 0px;
 }
 body {
