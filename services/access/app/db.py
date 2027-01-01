@@ -52,6 +52,16 @@ CREATE TABLE IF NOT EXISTS additional_memberships (
   approval_state TEXT NOT NULL DEFAULT 'pending',
   UNIQUE(user_id, class_id)
 );
+CREATE TABLE IF NOT EXISTS grants (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at REAL NOT NULL,
+  teacher_id TEXT NOT NULL REFERENCES users(id),
+  class_id TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+  student_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+  scope TEXT NOT NULL CHECK (scope IN ('chapter', 'lesson')),
+  target TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS grants_by_class ON grants(class_id);
 CREATE INDEX IF NOT EXISTS memberships_by_class ON additional_memberships(class_id);
 CREATE INDEX IF NOT EXISTS users_by_class ON users(class_id);
 CREATE INDEX IF NOT EXISTS classes_by_teacher ON classes(teacher_id);

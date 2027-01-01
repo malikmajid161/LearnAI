@@ -663,6 +663,71 @@ def remove_student(student_id: str, authorization: str = Header(default="")):
 
 
 from .online import build_router
+
+
+class NewGrant(BaseModel):
+    scope: str = Field(pattern="^(chapter|lesson)$")
+    target: str = Field(pattern=r"^[1-9][0-9]?(\.[1-9][0-9]?)?$")
+    student_id: str | None = None
+
+    @field_validator("target")
+    @classmethod
+    def target_matches_scope(cls, value, info):
+        if info.data.get("scope") == "chapter" and "." in value:
+            raise ValueError("chapter-target")
+        if info.data.get("scope") == "lesson" and "." not in value:
+            raise ValueError("lesson-target")
+        return value
+
+
+@app.post("/teacher/classes/{class_id}/grants", status_code=201)
+def grant_access(class_id: str, body: NewGrant, authorization: str = Header(default="")):
+    """FR-ACC-007: a teacher opens a chapter or lesson out of order for one student or the whole class.
+
+    Every grant records the teacher, the time and the scope, and only reaches the teacher's own classes."""
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        owned_class(db, teacher, class_id)
+        if body.student_id is not None:
+            row = db.execute(
+                "SELECT 1 FROM users WHERE id = ? AND role = 'student' AND class_id = ?",
+                (body.student_id, class_id),
+            ).fetchone()
+            if row is None:
+                raise HTTPException(404, "not-found")
+        now = time.time()
+        db.execute(
+            "INSERT INTO grants (at, teacher_id, class_id, student_id, scope, target) VALUES (?,?,?,?,?,?)",
+            (now, teacher["id"], class_id, body.student_id, body.scope, body.target),
+        )
+        store.audit(db, teacher["id"], f"grant-{body.scope}", f"{body.target}:{body.student_id or 'class'}")
+    return {"scope": body.scope, "target": body.target, "studentId": body.student_id, "at": now}
+
+
+@app.get("/teacher/classes/{class_id}/grants")
+def list_grants(class_id: str, authorization: str = Header(default="")):
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        owned_class(db, teacher, class_id)
+        rows = db.execute(
+            "SELECT at, student_id, scope, target FROM grants WHERE class_id = ? ORDER BY id DESC",
+            (class_id,),
+        ).fetchall()
+    return [{"at": r["at"], "studentId": r["student_id"], "scope": r["scope"], "target": r["target"]} for r in rows]
+
+
+@app.get("/me/grants")
+def my_grants(authorization: str = Header(default="")):
+    """What a student may open out of order: grants for the whole class and for themselves."""
+    student = current_user(authorization, "student")
+    with store.connect() as db:
+        rows = db.execute(
+            "SELECT scope, target FROM grants WHERE class_id = ? AND (student_id IS NULL OR student_id = ?)",
+            (student["class_id"], student["id"]),
+        ).fetchall()
+    return sorted({(r["scope"], r["target"]) for r in rows})
+
+
 app.include_router(build_router(current_user))
 
 # Serve the built LearnAI web app from the same address, so a browser opens one link and the app
