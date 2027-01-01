@@ -1,0 +1,20 @@
+.final-project { max-inline-size: 760px; margin-inline: auto; }
+.final-project header h1 { margin-block: 0 6px; }
+.fp-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+.fp-steps li label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 0 14px; border: 1px solid var(--learn-rule); border-radius: 999px; background: var(--learn-surface); }
+.fp-steps li[data-done="true"] label { background: var(--learn-tint); color: var(--learn-action); font-weight: 650; }
+.fp-card { display: grid; gap: 12px; margin-block: 16px; padding: 18px 20px; background: var(--learn-surface); border: 1px solid var(--learn-rule); border-radius: var(--learn-radius); }
+.fp-card h2 { margin: 0; font-size: 1.1rem; }
+.fp-field { display: grid; gap: 6px; }
+.fp-field span { font-weight: 600; color: var(--learn-ink); }
+.fp-field :is(textarea, input:not([type=checkbox]), select) { inline-size: 100%; padding: 10px 12px; font: inherit; color: var(--learn-ink); background: var(--learn-surface); border: 1px solid var(--learn-rule); border-radius: 10px; }
+.fp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fp-actions button { min-block-size: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--learn-rule); background: var(--learn-surface); color: var(--learn-ink); font: inherit; font-weight: 650; cursor: pointer; }
+.fp-actions button.primary { background: var(--learn-action); border-color: var(--learn-action); color: #fff; }
+.fp-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.fp-note { color: var(--learn-muted); line-height: 1.7; }
+.fp-confirm { padding: 14px 16px; border-radius: 12px; background: var(--learn-tint); font-weight: 650; }
+html[data-theme="dark"] #root .fp-card { background: #101e33; border-color: #2a4163; }
+html[data-theme="dark"] #root .fp-field :is(textarea, input:not([type=checkbox]), select), html[data-theme="dark"] #root .fp-steps li label, html[data-theme="dark"] #root .fp-actions button:not(.primary) { background: #16263d; border-color: #2a4163; color: #e8f1fb; }
+html[data-theme="dark"] #root .fp-field span { color: #e8f1fb; }
+html[data-theme="dark"] #root .fp-confirm { background: #16263d; }
