@@ -1,3 +1,4 @@
+import { BeforeYouStart } from "../../../../app/src/features/assessment/BeforeYouStart";
 import { UrduQuestionHelp } from "../../../../app/src/features/assessment/UrduQuestionHelp";
 import { useInterfaceLanguage } from "../../../../app/src/InterfaceLanguage";
 import { rotateByGroup } from "../../../../packages/quiz/src/retake-policy";
@@ -14,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuizFocusNotice, useQuizFocus } from "../../../../app/src/features/assessment/useQuizFocus";
 import {
   answerQuestion,
+  createResponseLog,
   createAttempt,
   gradeAttempt,
   submitAttempt,
@@ -95,11 +97,27 @@ export function ChapterQuiz({
   const leave = (go: () => void) => {
     go();
   };
+  const responseLog = useRef(createResponseLog());
+  useEffect(() => {
+    if (mode === "question" && question) responseLog.current.view(question.id);
+  }, [mode, question?.id]);
   const submit = (forced = false) => {
     if (submission.current) return;
     const events = forced ? [{ type: "quiz_submitted" as const, data: { chapter: attempt.chapter, scope: "chapter" as const, score: score.score, attempts: attempt.number } }] : submitAttempt(attempt);
     if (!events) return;
     submission.current = true;
+    window.dispatchEvent(
+      new CustomEvent("learnai:assessment-record", {
+        detail: responseLog.current.build({
+          chapter: attempt.chapter,
+          attempt: attempt.number,
+          reason: forced ? "focus-limit" : "student",
+          questions: attempt.questions.map((q) => ({ id: q.id, concepts: (q as { concepts?: string[] }).concepts ?? [] })),
+          answers: attempt.answers,
+        }),
+      }),
+    );
+    responseLog.current = createResponseLog();
     setHistory((previous) => [...previous, score]);
     onOutcomes?.(events);
     onResult?.(score);
@@ -177,6 +195,7 @@ export function ChapterQuiz({
               </h2>
               <p>{t("intro")}</p>
               <div className="quiz-rule">{t("rule")}</div>
+              <BeforeYouStart kind="chapter" />
               <button
                 type="button"
                 className="primary"
@@ -305,11 +324,12 @@ export function ChapterQuiz({
                           name={question.id}
                           value={option.id}
                           checked={attempt.answers[question.id] === option.id}
-                          onChange={() =>
+                          onChange={() => {
+                            responseLog.current.answer(question.id, option.id);
                             setAttempt((previous) =>
                               answerQuestion(previous, question.id, option.id),
-                            )
-                          }
+                            );
+                          }}
                         />
                         <span className="option-letter" aria-hidden="true">
                           {String.fromCharCode(65 + i)}
