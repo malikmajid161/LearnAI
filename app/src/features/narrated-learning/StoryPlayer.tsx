@@ -1,4 +1,5 @@
 import { isTeacherPreview } from "../access/teacher-preview";
+import { LESSON_SPEEDS, readLessonPosition, saveLessonPosition } from "./lesson-position";
 import { LessonLanguages, useLessonLanguages } from "./LessonLanguages";
 import {
   lazy,
@@ -64,7 +65,10 @@ export function StoryPlayer({
   const mediaLanguages = useLessonLanguages();
   const { audioLanguage, captionLanguage } = mediaLanguages;
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
-  const [index, setIndex] = useState(0);
+  const lessonKey = scenes[0]?.id ?? "story";
+  const [index, setIndex] = useState(() =>
+    readLessonPosition(lessonKey, scenes.length),
+  );
   const [revision, setRevision] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -130,6 +134,7 @@ export function StoryPlayer({
     offset.current = at;
     setRevision((value) => value + 1);
     setIndex(next);
+    saveLessonPosition(lessonKey, next);
     setElapsed(at);
     setEnded(false);
     setError(false);
@@ -213,6 +218,7 @@ export function StoryPlayer({
         } else {
           setPlaying(false);
           setEnded(true);
+          saveLessonPosition(lessonKey, 0);
           if (completed.current.size === scenes.length) {
             const ok = completionCallback.current();
             setSaved(ok);
@@ -469,7 +475,7 @@ export function StoryPlayer({
               value={speed}
               onChange={(event) => setSpeed(Number(event.target.value))}
             >
-              {[0.75, 1, 1.25, 1.5].map((value) => (
+              {LESSON_SPEEDS.map((value) => (
                 <option key={value} value={value}>
                   {value}×
                 </option>
