@@ -44,3 +44,20 @@ html[data-theme="dark"] .web-launch p { color:#b7ccdd; }
 html[data-theme="dark"] .web-launch-eyebrow { color:#1263b7; }
 html[data-theme="dark"] #root .web-launch-choices > button { background:#203a50; border-color:#426279; color:#e0edf8; }
 @media(max-width:700px){ .web-launch > header { padding:12px; gap:6px; flex-wrap:wrap; } .web-launch > header img { width:90px; } .web-launch > main { min-height:calc(100dvh - 100px); grid-template-columns:1fr; padding:28px 24px; gap:20px; align-content:center; } .web-launch figure { display:none; } .web-launch h1 { font-size:2rem; max-width:16ch; } .web-launch p { margin-bottom:22px; } .web-launch-choices { max-width:none; } .web-launch .interface-theme-switch span { display:none; } }
+
+/* Landing polish: quiet direct link, softer hero frame, gentle entrance. */
+.web-launch-copy > a { display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: 6px; color: #3f6a8c; font-size: .86rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b3cde3; }
+.web-launch-copy > a:hover { color: #1263b7; text-decoration-color: currentColor; }
+.web-launch h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); max-width: 14ch; }
+.web-launch figure { border-radius: 24px; box-shadow: 0 18px 48px #1263b724; }
+.web-launch-copy > *, .web-launch figure { animation: web-launch-in .5s ease-out both; }
+.web-launch-copy > :nth-child(2) { animation-delay: .06s; }
+.web-launch-copy > :nth-child(3) { animation-delay: .12s; }
+.web-launch-copy > :nth-child(4) { animation-delay: .18s; }
+.web-launch-copy > :nth-child(5) { animation-delay: .24s; }
+.web-launch figure { animation-delay: .2s; }
+@keyframes web-launch-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .web-launch-copy > *, .web-launch figure { animation: none; } }
+html[data-theme="dark"] .web-launch-eyebrow { color: #8fc4ff; }
+html[data-theme="dark"] .web-launch-copy > a { color: #a9c9e6; text-decoration-color: #476b8a; }
+html[data-theme="dark"] .web-launch figure { box-shadow: 0 18px 48px #00000066; border-color: #354b65; }
