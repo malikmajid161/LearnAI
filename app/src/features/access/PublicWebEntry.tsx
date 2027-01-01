@@ -3,6 +3,7 @@ import { version } from "../../../package.json";
 import { BrandLogo } from "../../BrandLogo";
 import { InterfaceLanguageSwitch, useInterfaceLanguage } from "../../InterfaceLanguage";
 import robot from "../../assets/learnai-robot-studio-clean.webp";
+import { chapterLessons, lessonCount } from "./course-progress";
 import "./public-web.css";
 
 const downloads = `https://github.com/malikmajid161/LearnAI/releases/download/v${version}`;
@@ -31,7 +32,7 @@ export function PublicWebEntry({ onContinue }: { onContinue: () => void }) {
   return <div className="web-launch" dir={language === "ur" ? "rtl" : "ltr"}>
     <header><BrandLogo /><InterfaceLanguageSwitch /></header>
     <main><div className="web-launch-copy"><span className="web-launch-eyebrow">LearnAI</span>
-      <h1>{t("Your AI learning space.", "اے آئی سیکھنے کی آپ کی جگہ۔")}</h1>
+      <h1>{language === "ur" ? "اے آئی سیکھنے کی آپ کی جگہ۔" : <>Your AI <span className="web-launch-mark">learning</span> space.</>}</h1>
       <p>{t("Learn, explore and practise. Choose how you want to open LearnAI.", "سمجھیں، دریافت کریں اور مشق کریں۔ LearnAI کھولنے کا طریقہ چنیں۔")}</p>
       <div className="web-launch-choices">
         <a className="web-launch-download" href="learnai://update" onClick={() => {
@@ -44,6 +45,12 @@ export function PublicWebEntry({ onContinue }: { onContinue: () => void }) {
       </div>
     <a href={`${downloads}/LearnAI-Electron-Setup-${version}-x64.exe`}>{t("Download installer directly", "انسٹالر براہ راست ڈاؤن لوڈ کریں")}</a>
     </div><figure><img src={robot} alt="" width="880" height="880"/><figcaption><span>{t("Learn", "سمجھیں")}</span><span>{t("Try", "آزمائیں")}</span><span>{t("Discover", "دریافت کریں")}</span></figcaption></figure></main>
+    <ul className="web-launch-facts" aria-label={t("What is open now", "ابھی کیا کھلا ہے")}>
+      <li><strong>{chapterLessons.length}</strong><span>{t("Chapters open", "باب کھلے ہیں")}</span></li>
+      <li><strong>{lessonCount}</strong><span>{t("Guided lessons", "رہنمائی والے سبق")}</span></li>
+      <li><strong>2</strong><span>{t("Languages: English and Urdu", "زبانیں: انگریزی اور اردو")}</span></li>
+      <li><strong>{t("Free", "مفت")}</strong><span>{t("No account needed in the browser", "براؤزر میں اکاؤنٹ کے بغیر")}</span></li>
+    </ul>
   </div>;
 }
 /** Account-free learning remains optional; the original sign-in is the main entry. */
