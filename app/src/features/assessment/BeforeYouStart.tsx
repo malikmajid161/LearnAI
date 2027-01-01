@@ -31,8 +31,8 @@ export function BeforeYouStart({
             "جمع کرانے سے پہلے آپ واپس جا کر جواب بدل سکتے ہیں۔",
           ),
           t(
-            "Before anything is sent you see how many tasks are answered.",
-            "کچھ بھی جمع ہونے سے پہلے آپ دیکھ لیتے ہیں کہ کتنے کام مکمل ہیں۔",
+            "This is practice. It does not change your chapter progress.",
+            "یہ مشق ہے۔ اس سے آپ کی باب کی پیش رفت پر کوئی فرق نہیں پڑتا۔",
           ),
           t(
             "Empty parts get zero marks, so finish every part you can.",
