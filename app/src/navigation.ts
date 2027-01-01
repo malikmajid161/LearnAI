@@ -10,6 +10,7 @@ export type Page =
   | "dataset-builder"
   | "image-training"
   | "tools-guide"
+  | "revision"
   | "my-marks"
   | "guided-course"
   | "chapter-two"
@@ -32,6 +33,7 @@ export function pageHash(page: Page): string {
     "dataset-builder": "#/dataset-builder",
     "image-training": "#/image-training",
     "tools-guide": "#/ai-tools",
+    revision: "#/revision",
     "my-marks": "#/my-marks",
     "guided-course": "#/chapter/3",
     "lesson-two": "#/lesson/1.2",
@@ -71,6 +73,7 @@ export function readPage(hash: string, open: readonly number[] = OPEN_BUILT_CHAP
   if (hash === pageHash("dataset-builder")) return "dataset-builder";
   if (hash === pageHash("image-training")) return "image-training";
   if (hash === pageHash("tools-guide")) return "tools-guide";
+  if (hash === pageHash("revision")) return "revision";
   if (hash === pageHash("my-marks")) return "my-marks";
   if (
     /^#\/(?:chapter\/[34](?:\/quiz)?|lesson\/[34]\.[123](?:\/(?:practice|activity|quiz))?)$/.test(

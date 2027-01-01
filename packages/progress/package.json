@@ -12,6 +12,7 @@
     "./unlocks": "./src/unlocks.ts",
     "./merge": "./src/merge.ts",
     "./validate": "./src/validate.ts",
-    "./marks": "./src/marks.ts"
+    "./marks": "./src/marks.ts",
+    "./flashcards": "./src/flashcards.ts"
   }
 }
