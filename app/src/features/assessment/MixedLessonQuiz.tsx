@@ -1,4 +1,5 @@
 import { isTeacherPreview } from "../access/teacher-preview";
+import { BeforeYouStart } from "./BeforeYouStart";
 import { LectureHeading } from "../narrated-learning/LectureHeading";
 import { QuizOverview } from "./QuizOverview";
 import { useEffect, useRef, useState } from "react";
@@ -283,6 +284,7 @@ export function MixedLessonQuiz({ lesson }: { lesson: string }) {
           </section>
           <aside className="mixed-start-card">
             <h2>{t("Before you begin", "شروع کرنے سے پہلے")}</h2>
+            <BeforeYouStart kind="lesson" />
             <button className="mixed-primary" onClick={() => setStarted(true)}>
               {t("Start practice check", "مشق کی جانچ شروع کریں")}
             </button>

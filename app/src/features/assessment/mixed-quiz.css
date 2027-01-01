@@ -324,3 +324,52 @@ li[data-result="miss"] .mixed-verdict {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.75);
 }
+
+/* Quiz intro checklist: a quiet list inside the intro card, same tokens as the rest of the quiz. */
+.before-start {
+  display: grid;
+  gap: 10px;
+  margin-block: 18px 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--learn-rule);
+  border-radius: 14px;
+  background: var(--learn-tint);
+}
+.before-start h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--learn-ink);
+}
+.before-start ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.before-start li {
+  position: relative;
+  padding-inline-start: 22px;
+  line-height: 1.6;
+  color: var(--learn-muted);
+}
+.before-start li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  inset-block-start: 0.6em;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--learn-action);
+}
+html[data-theme="dark"] #root .before-start {
+  background: #16263d;
+  border-color: #2a4163;
+}
+html[data-theme="dark"] #root .before-start h3 {
+  color: #e8f1fb;
+}
+html[data-theme="dark"] #root .before-start li {
+  color: #b6c7dc;
+}
