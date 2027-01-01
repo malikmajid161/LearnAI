@@ -1,5 +1,6 @@
 import type { ChapterWorld } from "../narrated-learning/chapter-motion";
 // Plays canonical narrated sections and calculated Chapter 3–4 visual scenes. Owner: Majid.
+import { LESSON_SPEEDS, readLessonPosition, saveLessonPosition } from "../narrated-learning/lesson-position";
 import {
   courseProgress,
   recordCourseProgress,
@@ -49,7 +50,9 @@ export function GuidedPlayer({
   const [activitySaved, setActivitySaved] = useState(() =>
     courseProgress().completedActivities.has(lesson.id),
   );
-  const [index, setIndex] = useState(0),
+  const [index, setIndex] = useState(() =>
+      activityOnly ? 0 : readLessonPosition(lesson.id, lesson.sections.length),
+    ),
     [clock, setClock] = useState(0),
     [playing, setPlaying] = useState(autoPlay && !activityOnly);
   const [transportRevision, setTransportRevision] = useState(0);
@@ -113,7 +116,9 @@ export function GuidedPlayer({
       setSettings(guidedSettings(lesson.kind, next));
       setSimulationClock(0);
     }
-    setIndex(Math.max(0, Math.min(lesson.sections.length - 1, next)));
+    const bounded = Math.max(0, Math.min(lesson.sections.length - 1, next));
+    setIndex(bounded);
+    if (!activityOnly) saveLessonPosition(lesson.id, bounded);
     setClock(offset);
     setTransportRevision((value) => value + 1);
     setAudioError(false);
@@ -124,6 +129,7 @@ export function GuidedPlayer({
     recordCourseProgress("section." + part.id);
     if (index < lesson.sections.length - 1) select(index + 1);
     else {
+      if (!activityOnly) saveLessonPosition(lesson.id, 0);
       setPlaying(false);
       setClock(duration);
     }
@@ -375,7 +381,7 @@ export function GuidedPlayer({
                   value={speed}
                   onChange={(event) => setSpeed(+event.target.value)}
                 >
-                  {[0.5, 1, 1.5, 2].map((value) => (
+                  {LESSON_SPEEDS.map((value) => (
                     <option key={value} value={value}>
                       {value}×
                     </option>

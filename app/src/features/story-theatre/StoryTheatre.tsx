@@ -1,4 +1,5 @@
 import { isTeacherPreview } from "../access/teacher-preview";
+import { LESSON_SPEEDS, readLessonPosition, saveLessonPosition } from "../narrated-learning/lesson-position";
 import { LessonLanguages, useLessonLanguages } from "../narrated-learning/LessonLanguages";
 // Plays a lesson as short automatic stories inside the same learning frame as the other lessons. Owner: Majid.
 import { markMedia } from "../access/learning-time";
@@ -60,7 +61,8 @@ export function StoryTheatre({
   const host = useRef<HTMLDivElement>(null);
   const theatre = useRef<Theatre | null>(null);
   const run = useRef(0);
-  const [index, setIndex] = useState(0);
+  const startAt = useRef(readLessonPosition(prefix, chapters.length));
+  const [index, setIndex] = useState(startAt.current);
   const [playing, setPlaying] = useState(false);
   const [checkingIn, setCheckingIn] = useState(false);
   const [started, setStarted] = useState(false);
@@ -132,6 +134,7 @@ export function StoryTheatre({
       setSteps(0);
       setEnded(false);
       setIndex(i);
+      saveLessonPosition(prefix, i);
       try {
         await chapters[i].run(stage);
       } catch (error) {
@@ -146,6 +149,7 @@ export function StoryTheatre({
         setPlaying(false);
         stage.setPaused(true);
         setEnded(true);
+        saveLessonPosition(prefix, 0);
         finish();
       }
     },
@@ -161,7 +165,7 @@ export function StoryTheatre({
     stage.setPaused(false);
     setStarted(true);
     setPlaying(true);
-    void play(0);
+    void play(startAt.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lines, audioUrls]);
 
@@ -361,7 +365,7 @@ export function StoryTheatre({
               value={speed}
               onChange={(event) => setSpeed(Number(event.target.value))}
             >
-              {[0.75, 1, 1.25, 1.5].map((value) => (
+              {LESSON_SPEEDS.map((value) => (
                 <option key={value} value={value}>
                   {value}×
                 </option>
