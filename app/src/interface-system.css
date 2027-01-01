@@ -871,3 +871,48 @@ html[data-theme="dark"] #root .brand-wordmark {
 #root :is(.dashboard-chapter-card, .chapter-content-card):hover { border-color: var(--learn-action); box-shadow: 0 8px 24px #1263b71a; }
 #root .workspace-content :is(h1, h2) { letter-spacing: -.015em; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { #root :is(.dashboard-chapter-card, .chapter-content-card) { transition: none; } }
+
+/* Home: lessons whose practice check is below the pass mark, shown as quiet links. */
+.dashboard-revisit {
+  display: grid;
+  gap: 8px;
+  margin-block: 0 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--learn-rule);
+  border-radius: var(--learn-radius);
+  background: var(--learn-surface);
+}
+.dashboard-revisit h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.dashboard-revisit ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dashboard-revisit a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--learn-rule);
+  border-radius: 999px;
+  color: var(--learn-action);
+  font-weight: 650;
+  text-decoration: none;
+}
+.dashboard-revisit a:hover {
+  background: var(--learn-tint);
+}
+html[data-theme="dark"] #root .dashboard-revisit {
+  background: #101e33;
+  border-color: #2a4163;
+}
+html[data-theme="dark"] #root .dashboard-revisit a {
+  color: #8fc4ff;
+  border-color: #2a4163;
+}

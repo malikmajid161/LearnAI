@@ -4,7 +4,8 @@ import { isTeacherPreview } from "./features/access/teacher-preview";
 import { useEffect, useRef, useState } from "react";
 import { ConceptArt } from "./ConceptArt";
 import { useInterfaceLanguage } from "./InterfaceLanguage";
-import { chapterLessons, courseProgress, lessonCount, resetCourseProgress } from "./features/access/course-progress";
+import constants from "../../contracts/constants.json";
+import { chapterLessons, courseProgress, courseProgressScore, lessonCount, resetCourseProgress } from "./features/access/course-progress";
 import { readAccessSession } from "./features/access/preview-access";
 import strings from "./shell-strings.json";
 import intro from "../../chapters/ch02_data_the_fuel_of_ai/lesson02_00_what_is_data/learning.json";
@@ -45,6 +46,10 @@ export function LearningDashboard() {
   const nextChapter = Number(next?.[0] ?? 4);
   const [expanded, setExpanded] = useState(() => new Set([nextChapter]));
   const percent = Math.round(completed.size * 100 / lessonCount);
+  /** Lessons whose practice check is below the pass mark, weakest first. */
+  const revisit = chapterLessons.flat()
+    .flatMap((id) => { const score = courseProgressScore("practice." + id, session); return score !== undefined && score < constants.PASS_THRESHOLD ? [{ id, score }] : []; })
+    .sort((a, b) => a.score - b.score).slice(0, 3);
   const [first, second] = fairSamples[weather];
   const change = second - first;
   const fairForecast = second + change;
@@ -72,6 +77,16 @@ export function LearningDashboard() {
           <h1>{session ? t(`Welcome back, ${session.name}.`, `خوش آمدید، ${session.name}۔`) : t("Your learning dashboard", "آپ کا تعلیمی ڈیش بورڈ")}</h1>
           <p>{next ? t("Your next lesson is ready.", "آپ کا اگلا سبق تیار ہے۔") : t("Review any lesson in the course path.", "کورس سے کوئی بھی سبق دہرائیں۔")}</p>
         </header>
+        {revisit.length > 0 && (
+          <section className="dashboard-revisit" aria-labelledby="dashboard-revisit">
+            <h2 id="dashboard-revisit">{t("Worth another look", "دوبارہ دیکھنے کے قابل")}</h2>
+            <ul>
+              {revisit.map(({ id }) => (
+                <li key={id}><a href={`#/lesson/${id}`}><bdi>{id}</bdi> · {titles.get(id)?.[lang]}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="dashboard-overview">
           <section className="dashboard-resume" aria-labelledby="dashboard-next">
             <div>
