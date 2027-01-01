@@ -9,6 +9,7 @@ import "./tools-guide.css";
 import datasetScreen from "./screens/dataset.jpg";
 import trainingScreen from "./screens/training.jpg";
 import { LearnWithLlms } from "./LearnWithLlms";
+import { GithubGuide, OutsideToolChecklist } from "./GithubGuide";
 
 export function ToolsGuide() {
   const { language: lang } = useInterfaceLanguage();
@@ -53,6 +54,8 @@ export function ToolsGuide() {
           </div>
         </section>
         <LearnWithLlms lang={lang} />
+        <OutsideToolChecklist lang={lang} />
+        <GithubGuide lang={lang} />
         <h2>{t("Compare AI tool types", "اے آئی ٹولز کی اقسام دیکھیں")}</h2>
         <div className="tools-guide-list">
           {toolFamilies.map((family) => (

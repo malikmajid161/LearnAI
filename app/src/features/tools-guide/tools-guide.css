@@ -88,3 +88,18 @@
   border: 1px solid var(--tools-line);
 }
 .tools-guide :is(button,a,select,summary):focus-visible { outline: 2px solid var(--tools-accent); outline-offset: 3px; }
+
+/* Outside-tool checklist and GitHub walk-through: same card language as the workflow grid. */
+.tools-guide-checklist,
+.tools-guide-github {
+  margin-block: 24px;
+  padding: 18px 20px;
+  background: var(--tools-surface);
+  border: 1px solid var(--tools-line);
+  border-radius: 12px;
+}
+.tools-guide-checklist h2,
+.tools-guide-github h2 { margin-block: 0 12px; }
+.tools-guide-checklist ul { margin: 0; padding-inline-start: 1.2rem; }
+.tools-guide-github ol { display: grid; gap: 14px; margin: 0; padding-inline-start: 1.4rem; }
+.tools-guide-github li p { margin-block: 4px 0; line-height: 1.7; }
