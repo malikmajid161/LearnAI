@@ -864,3 +864,10 @@ html[data-theme="dark"] #root .brand-wordmark {
 }
 [dir="rtl"] .desktop-update-status { translate: 50%; }
 .desktop-update-status progress { width: 100%; }
+
+/* Shared finish: one focus ring, calmer card hover, tighter headings. */
+#root :is(.app-shell, .gl-shell, .access-screen, .course-workspace, .teacher-workspace) :focus-visible { outline: 2px solid var(--learn-action); outline-offset: 3px; }
+#root :is(.dashboard-chapter-card, .chapter-content-card) { transition: border-color .16s ease-out, box-shadow .16s ease-out; }
+#root :is(.dashboard-chapter-card, .chapter-content-card):hover { border-color: var(--learn-action); box-shadow: 0 8px 24px #1263b71a; }
+#root .workspace-content :is(h1, h2) { letter-spacing: -.015em; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { #root :is(.dashboard-chapter-card, .chapter-content-card) { transition: none; } }
