@@ -48,3 +48,18 @@ it("keeps early lectures calm and adds scenery only later in the course", async 
   expect(rich.host.querySelector("rect[fill='url(#cx-haze)']")).not.toBeNull();
   await rich.done();
 });
+
+import { cities } from "../../../app/src/features/story-theatre/cities";
+it("every city has English and Urdu text, no brand words, and counts every vehicle once", async () => {
+  expect(cities.map(c => c.id)).toEqual(["wah", "lahore", "karachi", "islamabad"]);
+  for (const c of cities) {
+    expect(c.en && c.storyEn.length > 20).toBeTruthy();
+    expect(/[\u0600-\u06FF]/.test(c.ur) && /[\u0600-\u06FF]/.test(c.storyUr)).toBe(true);
+    expect(/\b(KFC|Pepsi|Coca|Toyota|Honda|Suzuki|Daewoo)\b/i.test(c.storyEn + c.en)).toBe(false);
+    const { host, done } = await draw(<Crossing count={9} drive={false} city={c} depth={0} />);
+    expect(host.querySelectorAll('rect[stroke="#ffd23f"]')).toHaveLength(9);
+    const kinds = new Set(Array.from(host.querySelectorAll("use.road-car")).map(u => u.getAttribute("href")));
+    expect(kinds.has(c.id === "lahore" ? "#cx-rick" : c.id === "karachi" ? "#cx-bus" : "#cx-car")).toBe(true);
+    await done();
+  }
+});

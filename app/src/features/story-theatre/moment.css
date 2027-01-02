@@ -59,3 +59,5 @@
 #root .moment .scan-face button[aria-pressed=true]{background:radial-gradient(circle,#ffc075 15%,#fd8927 20%,#f8882238 39%,transparent 49%)}
 #root .moment .scan-face button:disabled{cursor:default;opacity:.75;outline:none}
 #root .moment .scan-face button:enabled:hover{outline:2px solid #9ef8ff}
+.city-pick{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%}#root .moment .city-pick button{padding:4px 10px;border-radius:999px;font-size:.78rem}#root .moment .city-pick button[aria-pressed=true]{background:#ffd23f;color:#1b2430;border-color:#ffd23f}.city-story{width:100%;margin:2px 0;font-size:.78rem;line-height:1.4;text-align:center;opacity:.92}
+.city-bar{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}

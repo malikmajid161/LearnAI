@@ -3,6 +3,7 @@ import {useInterfaceLanguage} from "../../InterfaceLanguage";
 import {experiments,isolateNumbers} from "./experiments";
 import {CurveChart,RulerChart} from "./ExperimentView";
 import {sceneDepth} from "./scene-depth";
+import {cities} from "./cities";
 import {inspectFruit} from "./LessonLab";
 import {WorkedExample} from "./WorkedExample";
 import {Crossing} from "./Crossing";
@@ -46,6 +47,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  const [mask,hide]=useState<number[]>([]);
  const [drive,run]=useState(0);
  const [mode,show]=useState<"play"|"help"|"quiz">("play");
+ const [cityId,setCity]=useState(cities[0].id),city=cities.find(c=>c.id===cityId)??cities[0];
  const build=experiments[id],fruit=id==="l41"||id==="l42";
  const n=v??(fruit?46:id==="l11"?0:id==="l22"?1:id==="l43"?1:build(0,t).start);
  const data=build?.(n,t);
@@ -71,7 +73,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  {points.map(([x,y],i)=><button key={i} aria-label={t("Clue ","نشان ")+(i+1)} disabled={win||(locked&&!mask.includes(i))} aria-pressed={mask.includes(i)} style={{left:x+"%",top:y+"%"}} onClick={()=>{
  const next=mask.includes(i)?mask.filter(a=>a!==i):[...mask,i];hide(next);set(next.length);if(next.length>=3)lock(true)
  }}/>)}</div><strong>{10-n}/10</strong></div>:
- id==="l12"?<Crossing key={drive+"-"+n} count={n} drive={drive>0} rtl={ur} depth={sceneDepth(id)} caption={[t("AI counts ","اے آئی کی گنتی: "),t(" cars"," گاڑیاں")]}/>:
+ id==="l12"?<Crossing key={drive+"-"+n} count={n} drive={drive>0} rtl={ur} depth={sceneDepth(id)} city={city} caption={[t("AI counts ","اے آئی کی گنتی: "),t(" vehicles"," گاڑیاں")]}/>:
  id==="l23"?<Suspense fallback={null}><Leaf shade={n}/></Suspense>:
  data?.ruler?<div className="ruler-stack"><RulerChart ruler={data.ruler} t={t}/></div>:data?.curves?<CurveChart curves={data.curves} at={n-1} t={t}/>:
  mango?<div className="mango-batch">{mango.rows.map(r=><span key={r.score} data-bad={r.damaged} data-stop={r.flag}>{r.score}</span>)}</div>:
@@ -80,6 +82,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  id==="l20"?<div><div className="crowd">{Array.from({length:n},(_,i)=><i key={i}/>)}</div>{t("Visitors · ","افراد · ")}{n}</div>:
  data?.bars?<div className="moment-bars">{data.bars.map(([s,x,m])=><div key={s}>{s} · {x}<i style={{width:100*x/m+"%"}}/></div>)}</div>:<div className="moment-paper">{result}</div>}
  </div>
+ {id==="l12"&&<div className="city-bar"><div className="city-pick" role="group" aria-label={t("Choose a city","شہر چنیں")}>{cities.map(c=><button key={c.id} type="button" aria-pressed={c.id===cityId} onClick={()=>{setCity(c.id);run(0)}}>{ur?c.ur:c.en}</button>)}</div><p className="city-story">{ur?city.storyUr:city.storyEn}</p></div>}
  <div className="moment-action">
  {id==="l11"?null:data?.options?data.options.map((x,i)=>pick(i,x)):
  id==="l12"?<>{pair(t("Car","گاڑی"),t("Car","گاڑی"))}<button disabled={!n} onClick={()=>{set(n);run(d=>d+1)}}>{t("Run light","سگنل چلائیں")} ▶</button></>:
