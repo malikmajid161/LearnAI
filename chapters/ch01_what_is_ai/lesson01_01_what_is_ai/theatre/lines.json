@@ -104,8 +104,8 @@
  {
   "id": "l11.c2.10",
   "who": "robo",
-  "en": "The phone says: Robo, ninety-four percent sure. It opened!",
-  "ur": "فون کہتا ہے: روبو، چورانوے فیصد یقین۔ کھل گیا!"
+  "en": "The phone says: Robo. It opened!",
+  "ur": "فون کہتا ہے: روبو۔ کھل گیا!"
  },
  {
   "id": "l11.c2.11",
@@ -188,8 +188,8 @@
  {
   "id": "l11.c4.2",
   "who": "robo",
-  "en": "The phone says: cat, eighty percent sure.",
-  "ur": "فون کہتا ہے: بلی، اسی فیصد یقین۔"
+  "en": "The phone makes a guess: cat.",
+  "ur": "فون اندازہ لگاتا ہے: بلی۔"
  },
  {
   "id": "l11.c4.3",

@@ -174,7 +174,7 @@ async function chapter2(t: Theatre) {
   await t.reach(ali, 1, h.x + 44, h.y - 8, 400);
   t.ribbon(2);
   await t.think(robo, ["search", "brain"], 1500);
-  t.hud("check", T("Busy, 91% sure", "مصروف، ۹۱٪ یقین"), 0, "good");
+  t.hud("check", T("Guess: busy", "اندازہ: مصروف"), 0, "good");
   t.ribbon(3);
   await t.say(robo, L("c2.8"));
   await t.rest(ali, 1, 300);
