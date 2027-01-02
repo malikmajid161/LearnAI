@@ -68,7 +68,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  }}/>)}</div><strong>{10-n}/10</strong></div>:
  id==="l12"?<Crossing key={drive+"-"+n} count={n} drive={drive>0}/>:
  id==="l23"?<Suspense fallback={null}><Leaf shade={n}/></Suspense>:
- data?.ruler?<RulerChart ruler={data.ruler} t={t}/>:data?.curves?<CurveChart curves={data.curves} at={n-1} t={t}/>:
+ data?.ruler?<div className="ruler-stack"><RulerChart ruler={data.ruler} t={t}/></div>:data?.curves?<CurveChart curves={data.curves} at={n-1} t={t}/>:
  mango?<div className="mango-batch">{mango.rows.map(r=><span key={r.score} data-bad={r.damaged} data-stop={r.flag}>{r.score}</span>)}</div>:
  data?.pixels?<div className="live-pixels" dir="ltr">{data.pixels.map((x,i)=><span key={i} style={{background:"rgb("+[x,x,x]+")",color:x>118?"black":"white"}}>{x}</span>)}</div>:
  data?.line?<svg viewBox="0 0 300 120"><path d="M10 60H290" stroke="white" strokeDasharray="4 4"/><polyline fill="none" stroke="#4ce5d3" strokeWidth="3" points={data.line.map((x,i)=>[12+46*i,80-5*x].join(",")).join(" ")}/></svg>:

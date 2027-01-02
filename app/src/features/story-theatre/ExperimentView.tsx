@@ -4,6 +4,7 @@ import { experiments, isolateNumbers } from "./experiments";
 import "./experiments.css";
 
 const LeafLight=lazy(()=>import("./LeafLight"));
+const NearestWorld=lazy(()=>import("./NearestWorld"));
 export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  const {language}=useInterfaceLanguage();
  const t=(en:string,ur:string)=>language==="ur"?ur:en;
@@ -55,7 +56,7 @@ export function CurveChart({curves,at,t}:{curves:{label:string;values:number[]}[
 export function RulerChart({ruler,t}:{ruler:NonNullable<ReturnType<(typeof experiments)[string]>["ruler"]>;t:(e:string,u:string)=>string}){
  const x=(v:number)=>16+268*v/ruler.max;
  const near=ruler.nearest[0];
- return <svg className="live-ruler" style={{direction:"ltr"}} viewBox="0 0 300 70" role="img"
+ return <><Suspense fallback={null}><NearestWorld ruler={ruler}/></Suspense><svg className="live-ruler" style={{direction:"ltr"}} viewBox="0 0 300 70" role="img"
    aria-label={t("Number line. Examples at ","نمبر لائن۔ مثالیں ")+ruler.marks.map(m=>m[1]+" "+m[0]).join(", ")+t(". New value ",". نئی قدر ")+ruler.now+(near===undefined?t(". Tie",". برابری"):t(". Nearest ",". قریب ترین ")+near)}>
    <path d="M16 40H284" stroke="currentColor" opacity=".4"/>
    {near!==undefined&&<line x1={x(ruler.now)} x2={x(near)} y1="40" y2="40" stroke="var(--story-accent, #4285ee)" strokeWidth="4" className="live-link"/>}
@@ -65,5 +66,5 @@ export function RulerChart({ruler,t}:{ruler:NonNullable<ReturnType<(typeof exper
    </g>)}
    <path className="live-pointer" d={"M"+(x(ruler.now)-6)+" 19h12l-6 12z"} fill="var(--story-accent, #4285ee)"/>
    <text x={x(ruler.now)} y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">{ruler.now}</text>
- </svg>
+ </svg></>
 }
