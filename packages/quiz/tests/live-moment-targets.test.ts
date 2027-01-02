@@ -35,3 +35,18 @@ it("4.3 has exactly one lowest validation error, so the challenge has one answer
   const values = lab("l43", 1).curves![1].values;
   expect(values.filter((v) => v === Math.min(...values))).toHaveLength(1);
 });
+
+import { inspectFruit } from "../../../app/src/features/story-theatre/LessonLab";
+
+it("4.1 and 4.2 goals are reachable at their start line and at no neighbouring line for 4.1", () => {
+  const a = inspectFruit(targets.l41[0]);
+  expect(a.missed).toBe(0);
+  expect(a.falseAlarms).toBe(1);
+  const b = inspectFruit(targets.l42[0]);
+  expect(b.falseAlarms).toBe(0);
+  expect(b.missed).toBe(1);
+  for (let line = 0; line <= 100; line++) {
+    const r = inspectFruit(line);
+    expect(r.correct + r.falseAlarms + r.missed).toBe(r.rows.length);
+  }
+});
