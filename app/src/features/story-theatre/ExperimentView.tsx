@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { experiments } from "./experiments";
 import "./experiments.css";
 
+const LeafLight=lazy(()=>import("./LeafLight"));
 export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  const {language}=useInterfaceLanguage();
  const t=(en:string,ur:string)=>language==="ur"?ur:en;
@@ -15,6 +16,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  return <section className="live-demo" dir={language==="ur"?"rtl":"ltr"}>
    <h3>{title}</h3><p>{lesson}</p>
    <div className="live-board">
+     {prefix==="l23" && <Suspense fallback={null}><LeafLight shade={n}/></Suspense>}
      {bars?.map(([label,x,limit])=><div className="live-row" key={label}>
        <span>{label}</span><bdi>{x}</bdi><div><i style={{width:100*x/limit+"%"}}/></div>
      </div>)}

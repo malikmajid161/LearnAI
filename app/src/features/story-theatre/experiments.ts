@@ -133,4 +133,76 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
    result:n+" − 40 = "+diff,
    why:t("Edge strength here is the absolute difference, ","یہاں کنارے کی شدت فرق کی مطلق قدر ہے، ")+Math.abs(diff)+t(". At 40 the edge disappears. A negative sign means the right side is darker.", "۔ 40 پر کنارہ غائب ہے۔ منفی کا مطلب دائیں طرف زیادہ اندھیرا ہے۔")};
  },
+ l81(n,t){
+  const nine=t("Nine","نو"),ten=t("Ten","دس");
+  return {title:t("Complete a library sentence","لائبریری کا جملہ مکمل کریں"),
+   lesson:t("Read eight lines that begin ‘We open at’. Six end with nine and two with ten. Divide each count by eight to estimate what comes next. Here each word is one token. Real tokenizers can split a word.","آٹھ سطروں میں لائبریری کھلنے کا وقت لکھا ہے۔ چھ بار نو اور دو بار دس آیا۔ اگلے لفظ کا اندازہ لگانے کے لیے گنتی کو آٹھ سے تقسیم کریں۔ یہاں ایک لفظ ایک ٹوکن ہے۔ اصل نظام لفظ کو بھی توڑ سکتا ہے۔"),
+   control:t("Lines ending in nine","نو والی سطریں"),max:8,start:6,
+   bars:[[nine+" %",n*12.5,100],[ten+" %",(8-n)*12.5,100]],
+   result:n+" ÷ 8 = "+n*12.5+"%",
+   why:t("Changing one line shifts the estimate by 12.5 percentage points. This counts examples. To know when to visit, check the actual notice.","ایک سطر بدلنے سے اندازہ ساڑھے بارہ فیصد پوائنٹ بدلتا ہے۔ یہ صرف گنتی ہے۔ جانے کے لیے اصل اعلان دیکھیں۔")};
+ },
+ l82(n,t){
+  const days=[t("Monday","پیر"),t("Friday","جمعہ"),t("Sunday","اتوار")];
+  const notices=[{day:0,time:"09:00"},{day:1,time:"10:30"}];
+  const match=notices.find(x=>x.day===n);
+  return {title:t("Find evidence before replying","جواب دینے سے پہلے ثبوت"),
+   lesson:t("A notice says Monday 09:00 and Friday 10:30. Our miniature search looks for the requested day. The answer can use only a matching row. Try a day that is missing.","اعلان میں پیر 09:00 اور جمعہ 10:30 ہے۔ چھوٹا سا تلاش کا نظام صرف اسی دن کی سطر سے جواب لیتا ہے۔ وہ دن بھی دیکھیں جو درج نہیں۔"),
+   control:t("Day in the question","سوال کا دن"),options:days,max:2,start:0,
+   result:days[n]+" → "+(match?match.time:t("No matching row","کوئی سطر نہیں ملی")),
+   why:match?t("The time comes from the notice. A real retrieval system can find many passages, so check that the chosen one supports the answer.","وقت اعلان سے ملا۔ اصل نظام کئی عبارتیں لا سکتا ہے۔ دیکھیں کہ منتخب عبارت سے جواب ثابت ہوتا ہے۔"):t("Sunday is missing. We cannot infer either closed or open. Ask for a Sunday notice instead of copying Monday.","اتوار درج نہیں۔ کھلا یا بند ہونا معلوم نہیں۔ پیر کا وقت نقل کرنے کی بجائے اتوار کا اعلان لیں۔")};
+ },
+ l91(n,t){
+  const words=[t("Join","شامل ہوں"),t("Visit","تشریف لائیں"),t("Explore","دریافت کریں")];
+  const word=n<6?0:n<9?1:2;
+  return {title:t("Draw a word for the fair","میلے کے لیے لفظ چنیں"),
+   lesson:t("Imagine ten tickets numbered 0 to 9. Six say Join, three say Visit and one says Explore. A generator can sample a likely word instead of always picking the most common. Choose the ticket yourself here.","صفر سے نو تک دس پرچیاں ہیں۔ چھ پر شامل ہوں، تین پر تشریف لائیں اور ایک پر دریافت کریں ہے۔ نظام ہمیشہ عام ترین لفظ لینے کی بجائے امکان کے مطابق چن سکتا ہے۔ یہاں پرچی خود چنیں۔"),
+   control:t("Ticket number","پرچی نمبر"),max:9,start:3,
+   bars:words.map((x,i)=>[(word===i?"✓ ":"")+x,[6,3,1][i],10]),
+   result:n+" → "+words[word],
+   why:t("0–5, 6–8 and 9 cover every ticket. The chosen word changes the context for the next one. A convincing draft still needs a verified date.","ہر پرچی کا لفظ طے ہے۔ منتخب لفظ اگلے لفظ کا سیاق بدلتا ہے۔ اچھا مسودہ ہو تب بھی تاریخ کی تصدیق کریں۔")};
+ },
+ l92(n,t){
+  const parts=[t("Write a fair invitation.","میلے کی دعوت لکھیں۔"),t("For Grade 7.","ساتویں جماعت کے لیے۔"),t("Use at most 20 words.","زیادہ سے زیادہ بیس الفاظ۔"),t("Use only Friday and Hall A from the brief.","تفصیل میں سے صرف جمعہ اور ہال اے استعمال کریں۔")];
+  return {title:t("Build a checkable prompt","واضح ہدایت بنائیں"),
+   lesson:t("A prompt tells a generator what to make. Begin with the task. Add the reader, a length limit and the facts it may use. Each addition gives you one more thing to check in the draft.","ہدایت بتاتی ہے کہ کیا بنانا ہے۔ پہلے کام بتائیں۔ پھر قاری، الفاظ کی حد اور درست معلومات شامل کریں۔ ہر اضافے سے مسودے کی ایک اور بات جانچ سکتے ہیں۔"),
+   control:t("Extra instructions","مزید ہدایات"),max:3,start:0,result:parts.slice(0,n+1).join(" "),
+   why:[t("The format is clear. The reader is unknown.","شکل واضح ہے مگر قاری معلوم نہیں۔"),t("Now check whether the words suit a seventh grader.","اب دیکھیں کہ الفاظ ساتویں جماعت کے مطابق ہیں۔"),t("Count the words. A short draft can still invent a venue.","الفاظ گنیں۔ مختصر مسودے میں بھی غلط جگہ ہو سکتی ہے۔"),t("Compare the day and hall with the brief. This builder assembles instructions. It does not generate or verify the invitation.","دن اور ہال اصل تفصیل سے ملائیں۔ یہاں صرف ہدایت بنتی ہے۔ دعوت بنتی یا جانچی نہیں جاتی۔")][n]};
+ },
+ l93(n,t){
+  const fri=t("Friday","جمعہ"),sun=t("Sunday","اتوار");
+  const text=n>=2?fri:sun,image=n%2?fri:sun;
+  const count=Number(text===fri)+Number(image===fri);
+  return {title:t("Check a poster against its brief","پوسٹر کو اصل اعلان سے ملائیں"),
+   lesson:t("The signed notice says Friday. The caption and poster image both say Sunday. They agree with each other but both conflict with the notice. Select which parts to correct.","اصل اعلان میں جمعہ ہے۔ عبارت اور تصویر دونوں میں اتوار ہے۔ دونوں آپس میں ملتے ہیں مگر اعلان سے مختلف ہیں۔ درست کرنے والا حصہ چنیں۔"),
+   control:t("Corrected parts","درست کیے گئے حصے"),options:[t("Neither","کوئی نہیں"),t("Image","تصویر"),t("Caption","عبارت"),t("Both","دونوں")],max:3,start:0,
+   result:t("Caption · ","عبارت · ")+text+"\n"+t("Image · ","تصویر · ")+image,
+   why:count+"/2 · "+(count===2?t("Both match the verified day. Check the venue next.","دونوں کا دن درست ہے۔ اب جگہ دیکھیں۔"):t("Check each part against the original separately before sharing.","بھیجنے سے پہلے ہر حصہ الگ اصل اعلان سے ملائیں۔"))};
+ },
+ l101(n,t){
+  const overall=(18+n)*100/30;
+  return {title:t("Look inside an average","اوسط کے اندر دیکھیں"),
+   lesson:t("In sunlight 18 of 20 leaves were recognised. In shade 5 of 10 were recognised. The combined score counts all thirty leaves. Change only the shaded results.","دھوپ میں بیس میں سے اٹھارہ اور سائے میں دس میں سے پانچ پتے پہچانے گئے۔ مجموعی نمبر تیس پتوں پر نکلتا ہے۔ صرف سائے کے درست جواب بدلیں۔"),
+   control:t("Correct in shade out of 10","سائے میں دس میں سے درست"),max:10,start:5,
+   bars:[[t("Sun %","دھوپ ٪"),90,100],[t("Shade %","سایہ ٪"),10*n,100],[t("Overall %","مجموعی ٪"),+overall.toFixed(1),100]],
+   result:"(18 + "+n+") ÷ 30 = "+overall.toFixed(1)+"%",
+   why:t("Gap in percentage points · ","فیصد پوائنٹ کا فرق · ")+Math.abs(90-n*10)+t(". Sun has twice as many examples, so it weighs twice as much. Check more samples before explaining a gap.","۔ دھوپ کی مثالیں دوگنی ہیں اس لیے اثر بھی دوگنا ہے۔ وجہ بتانے سے پہلے مزید نمونے دیکھیں۔")};
+ },
+ l102(n,t){
+  const fields=[t("Science fair · Hall A","سائنس میلہ · ہال اے"),t("[student name]","[طالب علم کا نام]"),t("[private phone]","[ذاتی فون]"),t("[home address]","[گھر کا پتہ]")];
+  return {title:t("Prepare a public prompt","عوامی ہدایت تیار کریں"),
+   lesson:t("A fair poster needs the event and public hall. A copied worksheet also contains private details. Remove those before sending anything. Here the brackets stand for pretend details and nothing is sent.","پوسٹر کو تقریب اور ہال کا نام چاہیے۔ نقل شدہ ورق میں ذاتی تفصیل بھی ہے۔ بھیجنے سے پہلے نکال دیں۔ یہاں قوسین میں فرضی خانے ہیں اور کچھ بھی نہیں بھیجا جاتا۔"),
+   control:t("Private fields removed","ہٹائے گئے ذاتی خانے"),max:3,start:0,
+   result:fields.slice(0,4-n).join(" · "),
+   why:n===3?t("The useful event details remain. Confirm the public venue with the organiser.","ضروری معلومات باقی ہیں۔ منتظم سے جگہ کی تصدیق کریں۔"):t("Private fields still present · ","باقی ذاتی خانے · ")+(3-n)+t(". Removing a phone number alone can still leave a name.","۔ صرف فون ہٹانے سے نام باقی رہ سکتا ہے۔")};
+ },
+ l103(n,t){
+  const origins=["A","A","A","B"];
+  const distinct=new Set(origins.slice(0,n+1)).size;
+  return {title:t("Trace a closure message","چھٹی کی خبر کا سراغ"),
+   lesson:t("Three classmates send the same screenshot saying school is closed. All three copies lead back to last year’s post A. Open the school’s separately published notice B for today.","تین دوست اسکول بند ہونے کی ایک ہی تصویر بھیجتے ہیں۔ تینوں پچھلے سال کی پوسٹ A کی نقول ہیں۔ آج کے لیے اسکول کا الگ اصل اعلان B کھولیں۔"),
+   control:t("Evidence opened","دیکھے گئے ثبوت"),options:[t("Original","اصل"),t("+ Copy 1","+ نقل 1"),t("+ Copy 2","+ نقل 2"),t("+ School notice","+ اسکول کا اعلان")],max:3,start:0,
+   result:origins.slice(0,n+1).join(" · ")+" → "+distinct+t(" distinct source(s)"," الگ ماخذ"),
+   why:n===3?t("B says school is open today. Check the official address and date. A describes a different year, so it cannot settle today’s question.","آج کے اعلان B میں اسکول کھلا ہے۔ اصل ویب پتہ اور تاریخ دیکھیں۔ A دوسرے سال کا ہے اس لیے آج کا جواب نہیں دیتا۔"):t("More forwards add no independent evidence. Check a current source outside the message.","مزید نقول الگ ثبوت نہیں۔ پیغام سے باہر موجودہ اصل اطلاع دیکھیں۔")};
+ }
 };
