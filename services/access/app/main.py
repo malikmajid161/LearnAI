@@ -710,10 +710,26 @@ def list_grants(class_id: str, authorization: str = Header(default="")):
     with store.connect() as db:
         owned_class(db, teacher, class_id)
         rows = db.execute(
-            "SELECT at, student_id, scope, target FROM grants WHERE class_id = ? ORDER BY id DESC",
+            "SELECT id, at, student_id, scope, target FROM grants WHERE class_id = ? ORDER BY id DESC",
             (class_id,),
         ).fetchall()
-    return [{"at": r["at"], "studentId": r["student_id"], "scope": r["scope"], "target": r["target"]} for r in rows]
+    return [{"id": r["id"], "at": r["at"], "studentId": r["student_id"], "scope": r["scope"], "target": r["target"]} for r in rows]
+
+
+@app.delete("/teacher/classes/{class_id}/grants/{grant_id}")
+def remove_grant(class_id: str, grant_id: int, authorization: str = Header(default="")):
+    """A teacher can take back a grant in their own class; the removal is audited like the grant was."""
+    teacher = current_user(authorization, "teacher")
+    with store.connect() as db:
+        owned_class(db, teacher, class_id)
+        row = db.execute(
+            "SELECT scope, target, student_id FROM grants WHERE id = ? AND class_id = ?", (grant_id, class_id)
+        ).fetchone()
+        if row is None:
+            raise HTTPException(404, "not-found")
+        db.execute("DELETE FROM grants WHERE id = ?", (grant_id,))
+        store.audit(db, teacher["id"], f"grant-removed-{row['scope']}", f"{row['target']}:{row['student_id'] or 'class'}")
+    return {"ok": True}
 
 
 @app.get("/me/grants")

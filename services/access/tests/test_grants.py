@@ -41,3 +41,23 @@ def test_scope_and_target_must_agree(client):
     auth, group, _ = classroom(client)
     for body in ({"scope": "chapter", "target": "5.1"}, {"scope": "lesson", "target": "5"}, {"scope": "unit", "target": "5"}, {"scope": "chapter", "target": "../x"}):
         assert client.post(f"/teacher/classes/{group['id']}/grants", json=body, headers=auth).status_code == 422
+
+
+def test_teacher_can_remove_a_grant_and_it_is_audited(client):
+    auth, group, students = classroom(client)
+    client.post(f"/teacher/classes/{group['id']}/grants", json={"scope": "chapter", "target": "5"}, headers=auth)
+    gid = client.get(f"/teacher/classes/{group['id']}/grants", headers=auth).json()[0]["id"]
+    assert client.get("/me/grants", headers=login(client, students[0])).json() == [["chapter", "5"]]
+    assert client.delete(f"/teacher/classes/{group['id']}/grants/{gid}", headers=auth).status_code == 200
+    assert client.get("/me/grants", headers=login(client, students[0])).json() == []
+    assert any(a["action"] == "grant-removed-chapter" for a in client.get("/teacher/audit", headers=auth).json())
+    assert client.delete(f"/teacher/classes/{group['id']}/grants/{gid}", headers=auth).status_code == 404
+
+
+def test_another_teacher_cannot_remove_a_grant(client):
+    auth, group, _ = classroom(client, "School A")
+    client.post(f"/teacher/classes/{group['id']}/grants", json={"scope": "chapter", "target": "5"}, headers=auth)
+    gid = client.get(f"/teacher/classes/{group['id']}/grants", headers=auth).json()[0]["id"]
+    other = login(client, teacher("School B"))
+    assert client.delete(f"/teacher/classes/{group['id']}/grants/{gid}", headers=other).status_code == 404
+    assert len(client.get(f"/teacher/classes/{group['id']}/grants", headers=auth).json()) == 1

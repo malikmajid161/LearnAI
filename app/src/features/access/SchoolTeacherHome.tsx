@@ -2,6 +2,7 @@ import { GroqSetup } from "../training-lab/GroqSetup";
 import { SchoolHostStatus } from "./SchoolHostPanel";
 import { ClassJoinGuide } from "./ClassJoinGuide";
 import { TeacherSettings } from "./TeacherSettings";
+import { GrantAccess } from "./GrantAccess";
 // Teacher workspace backed by the school server: classes, student slips, live progress. Owner: Majid.
 import { useCallback, useEffect, useState } from "react";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -549,6 +550,9 @@ export function SchoolTeacherHome({
                 </button>
               </div>
             </section>
+          )}
+          {!progressView && !showClassForm && group && (
+            <GrantAccess session={session} classId={group.id} students={students.map(({ id, name }) => ({ id, name }))} />
           )}
           {!progressView && !showClassForm && group && (
             <section

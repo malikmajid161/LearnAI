@@ -1,0 +1,12 @@
+.grant-access-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
+.grant-access-form label { display: grid; gap: 6px; font-weight: 600; color: var(--learn-ink); }
+.grant-access-form select, .grant-access-form input { min-height: 44px; padding: 0 12px; border: 1px solid var(--learn-rule); border-radius: 12px; background: var(--learn-surface); color: var(--learn-ink); font: inherit; }
+.grant-access-form button, .grant-access-list button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--learn-action); background: var(--learn-action); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.grant-access-list button { background: transparent; color: var(--learn-action); }
+.grant-access-form button:disabled, .grant-access-list button:disabled { opacity: .5; cursor: not-allowed; }
+.grant-access-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.grant-access-list li { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1px solid var(--learn-rule); border-radius: 14px; background: var(--learn-surface); color: var(--learn-ink); }
+html[data-theme="dark"] #root .grant-access-form select, html[data-theme="dark"] #root .grant-access-form input, html[data-theme="dark"] #root .grant-access-list li { background: #16263d; border-color: #2a4163; color: #e8f1fb; }
+html[data-theme="dark"] #root .grant-access-form label { color: #e8f1fb; }
+html[data-theme="dark"] #root .grant-access-list button { color: #8fc4ff; border-color: #8fc4ff; }
+html[data-theme="dark"] #root .grant-access-form button { background: #8fc4ff; color: #0b1626; border-color: #8fc4ff; }
