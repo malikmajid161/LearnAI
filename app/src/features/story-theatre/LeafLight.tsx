@@ -18,6 +18,20 @@ function setup(canvas:HTMLCanvasElement){
  key.shadow.radius=3;
  const fill=new T.HemisphereLight(0xc9eeff,0x5f7953,1);
  world.add(key,fill);
+ // Procedural sky gradient lit into the scene. It is not a photographed HDRI, so it is called a sky here and nowhere else.
+ const sky=new T.Scene(),dome=new T.SphereGeometry(10,24,12),colours=[] as number[],tint=new T.Color();
+ for(let i=0;i<dome.attributes.position.count;i++){tint.set(0xcfe9ff).lerp(new T.Color(0xfff1c9),Math.max(0,-dome.attributes.position.getY(i)/10)).lerp(new T.Color(0x5aa0e6),Math.max(0,dome.attributes.position.getY(i)/10));colours.push(tint.r,tint.g,tint.b)}
+ dome.setAttribute("color",new T.Float32BufferAttribute(colours,3));
+ const skyMesh=new T.Mesh(dome,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide}));
+ sky.add(skyMesh);
+ const pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromScene(sky,.04);
+ world.environment=env.texture;
+ world.fog=new T.Fog(0xe3f3ff,5.5,8.5);
+ const dustSeed=(i:number)=>((i*9301+49297)%233280)/233280;
+ const dustGeometry=new T.BufferGeometry();
+ dustGeometry.setAttribute("position",new T.Float32BufferAttribute(Array.from({length:120},(_,i)=>[(dustSeed(i)-.5)*5.6,(dustSeed(i+300)-.5)*2.2,.8+dustSeed(i+700)*.8]).flat(),3));
+ const dust=new T.Points(dustGeometry,new T.PointsMaterial({color:0xfff6d6,size:.025,transparent:true,opacity:.7,depthWrite:false}));
+ world.add(dust);
  const texture=(draw:(c:CanvasRenderingContext2D)=>void)=>{
    const image=document.createElement("canvas");
    image.width=image.height=256;
@@ -76,9 +90,10 @@ function setup(canvas:HTMLCanvasElement){
  world.add(border);
  return {render(n:number){
     key.intensity=2.6*(1-n/5);fill.intensity=1.1-.15*n;
+    world.environmentIntensity=.55*(1-n/6);renderer.toneMappingExposure=1.05-.07*n;(dust.material as T.PointsMaterial).opacity=.75*(1-n/5);
     renderer.render(world,camera);
    },dispose(){
-    for(const resource of [key.shadow,grain,contact,surface,ground.geometry,ground.material,blade,leaf.material,leaf.customDepthMaterial,border,renderer])resource?.dispose();
+    for(const resource of [env,pmrem,dome,skyMesh.material,dustGeometry,dust.material,key.shadow,grain,contact,surface,ground.geometry,ground.material,blade,leaf.material,leaf.customDepthMaterial,border,renderer])resource?.dispose();
    }};
 }
 export default function LeafLight({shade}:{shade:number}){
