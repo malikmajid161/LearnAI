@@ -10,7 +10,7 @@ const Scan=lazy(()=>import("./ScanScene").then(x=>({default:x.ScanScene})));
 const Leaf=lazy(()=>import("./LeafLight"));
 export const cues:Record<string,string>={l11:"c1.5",l12:"c1.6",l13:"c2.2",l20:"c3.2",l21:"c3.2",l22:"c3.2",l23:"c1.2",l31:"c3.1",l32:"c3.1",l33:"c3.1",l41:"c4.1",l42:"c6.1",l43:"c6.1"};
 const points=[[50,15],[30,31],[70,31],[22,48],[78,48],[50,52],[34,66],[66,66],[50,80],[50,35]];
-const targets:Record<string,[number,string,string]>={
+export const targets:Record<string,[number,string,string]>={
  l11:[3,"Hide three clues. The scanner needs eight visible points.","تین نشان چھپائیں۔ شناخت کے لیے آٹھ نظر آنے چاہئیں۔"],
  l12:[7,"Build a queue that first reaches the 20 second limit.","اتنی گاڑیاں لائیں کہ پہلی بار بیس سیکنڈ کی حد پوری ہو۔"],
  l13:[4,"Balance the two topics in eight views.","آٹھ ویڈیوز میں دونوں موضوع برابر کریں۔"],
