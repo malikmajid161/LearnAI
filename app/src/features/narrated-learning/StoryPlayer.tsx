@@ -1,4 +1,4 @@
-import { LessonLab } from "../story-theatre/LessonLab";
+import { LiveMoment } from "../story-theatre/LiveMoment";
 import { StudyTools } from "../story-theatre/StudyTools";
 import { bridges } from "../story-theatre/bridges";
 import { isTeacherPreview } from "../access/teacher-preview";
@@ -79,6 +79,8 @@ export function StoryPlayer({
   const [speed, setSpeed] = useState(1);
   const [muted, setMuted] = useState(false);
   const [error, setError] = useState(false);
+  const [live,setLive]=useState(false);
+  const tried=useRef(false);
   const [ended, setEnded] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -140,6 +142,7 @@ export function StoryPlayer({
     .reduce((sum, _, i) => sum + durationFor(i), 0);
 
   function select(next: number, at = 0) {
+    setLive(false);
     offset.current = at;
     setRevision((value) => value + 1);
     setIndex(next);
@@ -224,6 +227,9 @@ export function StoryPlayer({
           offset.current = 0;
           setElapsed(0);
           setIndex(index + 1);
+          if(bridges[prefix] && !tried.current && index===Math.min(2,scenes.length-2)){
+            tried.current=true; setPlaying(false); setLive(true);
+          }
         } else {
           setPlaying(false);
           setEnded(true);
@@ -278,7 +284,7 @@ export function StoryPlayer({
       )}
     >
       {bridges[prefix] ? <>
-        <StudyTools key={prefix} {...tools} prefix={prefix} index={beat.chapter} play={()=>{if(ended)select(0);setError(false);setPlaying(true)}} pause={()=>setPlaying(false)}
+        <StudyTools key={prefix} {...tools} prefix={prefix} index={beat.chapter} play={()=>{setLive(false);if(ended)select(0);setError(false);setPlaying(true)}} pause={()=>setPlaying(false)}
           zoom={scale} scale={setScale} jump={i=>{
             const target=scenes.findIndex(scene=>scene.chapter===i);
             if(target>=0){select(target);setPlaying(true);setScale(1)}
@@ -308,6 +314,8 @@ export function StoryPlayer({
         data-playing={playing}
         data-world={world}
       >
+        {live ? <LiveMoment prefix={prefix} resume={()=>{setLive(false);setPlaying(true)}}/> :
+          bridges[prefix] && !ended && (playing||elapsed>0||index>0) && <button className="moment-open" onClick={()=>{tried.current=true;setPlaying(false);setLive(true)}}>{t("Try it","خود آزمائیں")}</button>}
         <button
           ref={zoomButton}
           className="story-diagram-zoom"
@@ -472,7 +480,7 @@ export function StoryPlayer({
             onClick={() => {
               if (ended) select(0);
               setError(false);
-              setPlaying(!playing);
+              setLive(false);setPlaying(!playing);
             }}
           >
             {playing
@@ -510,7 +518,7 @@ export function StoryPlayer({
           </button>
         </div>
       </div>
-      {(completed.current.size>0 || ended) && <LessonLab key={prefix} prefix={prefix} finished={ended} pause={()=>setPlaying(false)}/>}
+
       <NextStepDialog show={ended && saved} />
       {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">

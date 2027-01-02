@@ -1,4 +1,4 @@
-import { LessonLab } from "../story-theatre/LessonLab";
+import { LiveMoment,cues } from "../story-theatre/LiveMoment";
 import { StudyTools } from "./StudyTools";
 import { bridges } from "./bridges";
 import { isTeacherPreview } from "../access/teacher-preview";
@@ -74,6 +74,14 @@ export function StoryTheatre({
   const [caption, setCaption] = useState<Line | null>(null);
   const [hud, setHud] = useState<HudState>(null);
   const [steps, setSteps] = useState(0);
+  const [live,setLive]=useState(false);
+  const seenMoment=useRef(false);
+  function enterMoment(){
+    seenMoment.current=true;
+    theatre.current?.setPaused(true);
+    setPlaying(false);
+    setLive(true);
+  }
   const [done, setDone] = useState<Set<number>>(new Set());
   const [ended, setEnded] = useState(false);
   const [saved, setSaved] = useState<boolean | null>(null);
@@ -111,6 +119,9 @@ export function StoryTheatre({
       node,
       {
         caption: setCaption,
+        afterLine:id=>{
+          if(!seenMoment.current && id===prefix+"."+cues[prefix] && !stage.paused)enterMoment();
+        },
         hud: setHud,
         ribbon: setSteps,
         audioFor: (id, lang) => audioUrls[`${id}.${lang}`],
@@ -131,6 +142,7 @@ export function StoryTheatre({
       const stage = theatre.current;
       if (!stage) return;
       const token = ++run.current;
+      setLive(false);
       stage.clearWorld();
       setCaption(null);
       setHud(null);
@@ -182,9 +194,11 @@ export function StoryTheatre({
   }, [caption, audioLanguage, audioUrls]);
 
   const toggle = () => {
+    setLive(false);
     const stage = theatre.current;
     if (!stage) return;
     if (ended) {
+      seenMoment.current=false;
       setSaved(null);
       setDone(new Set());
       stage.setPaused(false);
@@ -231,6 +245,8 @@ export function StoryTheatre({
       <StudyTools key={prefix} {...{prefix,chapters,lines,index,jump,zoom}} scale={setZoom} play={()=>{if(!playing)toggle()}}
         pause={()=>{if(playing){theatre.current?.setPaused(true);setPlaying(false)}}} />
       <div className="story-screen theatre-screen" data-playing={playing}>
+        {live ? <LiveMoment prefix={prefix} resume={toggle}/> :
+          started && !ended && cues[prefix] && <button className="moment-open" onClick={enterMoment}>{t("Try it","خود آزمائیں")}</button>}
         {!started && <div className="study-cover">
           <span>{t("The idea","آج کا سبق")}</span>
           <strong>{bridges[prefix]?.[language==="ur"?1:0]}</strong>
@@ -280,7 +296,7 @@ export function StoryTheatre({
         lang={captionLanguage}
         dir={captionLanguage === "ur" ? "rtl" : "ltr"}
       >
-        {caption ? (
+        {live ? <p>{bridges[prefix]?.[language==="ur"?1:0]}</p> : caption ? (
           <>
             <b>{who}</b>
             <p>{caption[captionLanguage]}</p>
@@ -366,8 +382,7 @@ export function StoryTheatre({
           </button>
         </div>
       </div>
-      {(done.size>0 || ended) && <LessonLab key={prefix} prefix={prefix} finished={ended}
-        pause={()=>{theatre.current?.setPaused(true);setPlaying(false)}}/>}
+
       <NextStepDialog show={ended && saved === true} />
       {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">

@@ -38,7 +38,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  </section>
 }
 
-function CurveChart({curves,at,t}:{curves:{label:string;values:number[]}[];at:number;t:(e:string,u:string)=>string}){
+export function CurveChart({curves,at,t}:{curves:{label:string;values:number[]}[];at:number;t:(e:string,u:string)=>string}){
  const top=Math.max(...curves.flatMap(c=>c.values))||1,len=curves[0].values.length;
  const x=(i:number)=>12+276*i/Math.max(1,len-1),y=(v:number)=>108-96*v/top;
  const text=curves.map(c=>c.label+" "+c.values[at].toFixed(5)).join(", ");
@@ -52,7 +52,7 @@ function CurveChart({curves,at,t}:{curves:{label:string;values:number[]}[];at:nu
  </svg>
 }
 
-function RulerChart({ruler,t}:{ruler:NonNullable<ReturnType<(typeof experiments)[string]>["ruler"]>;t:(e:string,u:string)=>string}){
+export function RulerChart({ruler,t}:{ruler:NonNullable<ReturnType<(typeof experiments)[string]>["ruler"]>;t:(e:string,u:string)=>string}){
  const x=(v:number)=>16+268*v/ruler.max;
  const near=ruler.nearest[0];
  return <svg className="live-ruler" style={{direction:"ltr"}} viewBox="0 0 300 70" role="img"
