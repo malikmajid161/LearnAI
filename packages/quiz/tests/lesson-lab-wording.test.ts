@@ -83,3 +83,19 @@ it("4.3 curves are the real errors for every k and the marker follows the slider
   expect(base[0].values[0]).toBe(0);
   expect(base[1].values[0]).toBeGreaterThan(base[1].values[5]);
 });
+
+it("3.1 and 3.3 number lines highlight the same nearest example the text reports", () => {
+  for (let n = 0; n <= 12; n++) {
+    const a = en("l31", n), r = a.ruler!;
+    const best = Math.min(...[2, 4, 8, 10].map((m) => Math.abs(n - m)));
+    const nearest = [2, 4, 8, 10].filter((m) => Math.abs(n - m) === best);
+    const tray = Math.min(Math.abs(n - 2), Math.abs(n - 4)) === Math.min(Math.abs(n - 8), Math.abs(n - 10));
+    if (tray) { expect(r.nearest).toEqual([]); expect(a.result).toContain("Tie"); }
+    else { expect(r.nearest).toEqual([nearest[0]]); expect(a.result).toContain(nearest[0] <= 4 ? "tray A" : "tray B"); }
+  }
+  for (let n = 0; n <= 8; n++) {
+    const a = en("l33", n), r = a.ruler!;
+    if (n === 4) { expect(r.nearest).toEqual([]); expect(a.result).toContain("Equal"); }
+    else { expect(r.nearest).toEqual([n < 4 ? 1 : 7]); expect(a.result).toContain(String(n < 4 ? 1 : 7)); }
+  }
+});

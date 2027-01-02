@@ -6,6 +6,7 @@ export type Experiment={
  options?:string[]; result:string; why:string;
  bars?:[string,number,number][]; pixels?:number[]; line?:number[];
  curves?:{label:string;values:number[]}[]; at?:number;
+ ruler?:{max:number;marks:[number,string,0|1][];now:number;nearest:number[]};
 };
 export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
  l11(n,t){
@@ -71,6 +72,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
   return {title:t("Robo’s nearest example","روبو کی قریب ترین مثال"),
    lesson:t("In the story Robo looks at width and weight. To keep one clue on the screen, use width only. Robo stores labelled ball sizes. Tray A has 2 and 4 cm, B has 8 and 10 cm. For a 5 cm ball the closest example is 4, so its label A is copied.","کہانی میں روبو چوڑائی اور وزن دیکھتا ہے۔ اسکرین پر ایک ہی سراغ رکھنے کے لیے صرف چوڑائی استعمال کریں۔ روبو کے پاس ٹرے A کے 2 اور 4، ٹرے B کے 8 اور 10 سینٹی میٹر کے گیند ہیں۔ 5 کے سب سے قریب 4 ہے، اس لیے اس کا لیبل A لیا۔"),
    control:t("New diameter · cm","نیا قطر · سینٹی میٹر"),max:12,start:5,
+   ruler:{max:12,marks:[[2,"A",0],[4,"A",0],[8,"B",1],[10,"B",1]],now:n,nearest:near===far?[]:[near<far?(Math.abs(n-2)<=Math.abs(n-4)?2:4):(Math.abs(n-8)<=Math.abs(n-10)?8:10)]},
    bars:[[t("Distance to A","A سے فرق"),near,8],[t("Distance to B","B سے فرق"),far,8]],
    result:near===far?t("Tie · ask a person","برابر فاصلہ، کسی سے پوچھیں"):t("Closest tray ","قریب کی ٹرے ")+(near<far?"A":"B"),
    why:t("The shorter bar wins. At 6 cm both distances are 2. A tie needs a stated rule. A guess does not become a training label by itself.","چھوٹی پٹی قریب ہے۔ 6 پر دونوں فاصلے 2 ہیں۔ برابری پر الگ اصول چاہیے۔ اندازہ خود سے تربیتی لیبل نہیں بنتا۔")};
@@ -88,6 +90,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
   return {title:t("Group books without labels","بغیر لیبل کتابوں کے گروہ"),
    lesson:t("In the story the books are grouped by pages and pictures. To keep one clue on the screen, count sports words on a page. Two groups currently average 1 and 7. A page with 2 is nearer 1. Move a new page between groups using only its count.","کہانی میں کتابیں صفحات اور تصویروں سے گروہوں میں رکھی گئیں۔ اسکرین پر ایک ہی سراغ رکھنے کے لیے صفحے پر کھیل کے الفاظ گنیں۔ دو گروہوں کی اوسط 1 اور 7 ہے۔ دو لفظ والا صفحہ 1 کے قریب ہے۔ نیا صفحہ صرف گنتی کے مطابق رکھیں۔"),
    control:t("Sports words","کھیل کے الفاظ"),max:8,start:2,
+   ruler:{max:8,marks:[[1,"1",0],[7,"7",1]],now:n,nearest:a===b?[]:[a<b?1:7]},
    bars:[[t("Gap from 1","1 سے فرق"),a,7],[t("Gap from 7","7 سے فرق"),b,7]],
    result:a===b?t("Equal distance","برابر فاصلہ"):t("Nearest centre · ","قریب ترین مرکز · ")+(a<b?1:7),
    why:a===b?t("The page is exactly between the centres, so the rule needs a tie-break, such as asking a person. This is one assignment step with fixed centres.","صفحہ دونوں مراکز کے عین درمیان ہے، اس لیے فیصلے کے لیے واضح اصول چاہیے، مثلاً کسی انسان سے پوچھنا۔ یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔"):t("This is one assignment step with fixed centres. A clustering algorithm can then recompute each mean. A person checks the books before naming a group.","یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔ اگلے مرحلے میں ہر گروہ کی اوسط دوبارہ نکل سکتی ہے۔ نام دینے سے پہلے انسان کتابیں دیکھتا ہے۔")};

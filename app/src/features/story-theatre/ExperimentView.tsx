@@ -11,7 +11,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  const [value,set]=useState<number>();
  if(!build)return null;
  const n=value??build(0,t).start;
- const {title,lesson,control,min=0,max,options,result,why,bars,pixels,line,curves,at=0}=build(n,t);
+ const {title,lesson,control,min=0,max,options,result,why,bars,pixels,line,curves,at=0,ruler}=build(n,t);
  function update(next:number){change();set(next)}
  return <section className="live-demo" dir={language==="ur"?"rtl":"ltr"}>
    <h3>{title}</h3><p>{lesson}</p>
@@ -29,6 +29,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
        {line.map((x,i)=><circle key={i} cx={12+46*i} cy={80-5*x} r="3" fill="currentColor"/>)}
      </svg>}
      {curves&&<CurveChart curves={curves} at={at} t={t}/>}
+     {ruler&&<RulerChart ruler={ruler} t={t}/>}
      <output aria-live="polite"><bdi>{result}</bdi></output>
    </div>
    {options?<fieldset><legend>{control}</legend>{options.map((item,i)=><button key={i} type="button" aria-pressed={n===i} onClick={()=>update(i)}>{item}</button>)}</fieldset>:
@@ -48,5 +49,21 @@ function CurveChart({curves,at,t}:{curves:{label:string;values:number[]}[];at:nu
      <polyline fill="none" stroke={j===0?"var(--story-accent, #4285ee)":"currentColor"} strokeWidth="2" strokeDasharray={j===0?undefined:"6 3"} points={c.values.map((v,i)=>x(i)+","+y(v)).join(" ")}/>
      <circle cx={x(at)} cy={y(c.values[at])} r="4.5" fill={j===0?"var(--story-accent, #4285ee)":"currentColor"}/>
    </g>)}
+ </svg>
+}
+
+function RulerChart({ruler,t}:{ruler:NonNullable<ReturnType<(typeof experiments)[string]>["ruler"]>;t:(e:string,u:string)=>string}){
+ const x=(v:number)=>16+268*v/ruler.max;
+ const near=ruler.nearest[0];
+ return <svg className="live-ruler" style={{direction:"ltr"}} viewBox="0 0 300 70" role="img"
+   aria-label={t("Number line. Examples at ","نمبر لائن۔ مثالیں ")+ruler.marks.map(m=>m[1]+" "+m[0]).join(", ")+t(". New value ",". نئی قدر ")+ruler.now+(near===undefined?t(". Tie",". برابری"):t(". Nearest ",". قریب ترین ")+near)}>
+   <path d="M16 40H284" stroke="currentColor" opacity=".4"/>
+   {near!==undefined&&<line x1={x(ruler.now)} x2={x(near)} y1="40" y2="40" stroke="var(--story-accent, #4285ee)" strokeWidth="4"/>}
+   {ruler.marks.map(([v,label,g])=><g key={v}>
+     {g===0?<circle cx={x(v)} cy="40" r="7" fill="currentColor"/>:<rect x={x(v)-7} y="33" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5"/>}
+     <text x={x(v)} y="64" textAnchor="middle" fontSize="11" fill="currentColor">{label}</text>
+   </g>)}
+   <path d={"M"+(x(ruler.now)-6)+" 19h12l-6 12z"} fill="var(--story-accent, #4285ee)"/>
+   <text x={x(ruler.now)} y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">{ruler.now}</text>
  </svg>
 }
