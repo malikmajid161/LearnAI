@@ -42,7 +42,10 @@ for (const lang of ["en", "ur"]) {
       expect(host.querySelector("output")!.textContent!.length).toBeGreaterThan(0);
       if (id === "l52" && lang === "ur") expect(host.querySelector("output")!.textContent).toMatch(/\u2066-?\d[\d.]*\u2069/);
       if (id === "l43") expect(host.querySelectorAll(".live-curves polyline")).toHaveLength(2);
-      if (id === "l31" || id === "l33") expect(host.querySelector(".live-ruler")).not.toBeNull();
+      if (id === "l31" || id === "l33") {
+        expect(host.querySelector(".live-ruler")).not.toBeNull();
+        expect(host.querySelector(".live-ruler .live-pointer")).not.toBeNull();
+      }
       await unmount();
     });
   }

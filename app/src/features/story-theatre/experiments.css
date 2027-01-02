@@ -21,3 +21,5 @@
 @media(prefers-reduced-motion:no-preference){.live-curves circle,.live-curves line {transition:all .14s ease-out}}
 .live-ruler {width:100%;max-height:110px}
 @media(prefers-reduced-motion:no-preference){.live-ruler path,.live-ruler line {transition:all .14s ease-out}}
+
+@media(prefers-reduced-motion:no-preference){.live-ruler .live-link{stroke-dasharray:10 6;animation:live-march .8s linear infinite}.live-ruler .live-pointer{animation:live-bob 1.4s ease-in-out infinite}@keyframes live-march{to{stroke-dashoffset:-16}}@keyframes live-bob{50%{transform:translateY(-2px)}}}

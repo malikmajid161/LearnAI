@@ -58,12 +58,12 @@ export function RulerChart({ruler,t}:{ruler:NonNullable<ReturnType<(typeof exper
  return <svg className="live-ruler" style={{direction:"ltr"}} viewBox="0 0 300 70" role="img"
    aria-label={t("Number line. Examples at ","نمبر لائن۔ مثالیں ")+ruler.marks.map(m=>m[1]+" "+m[0]).join(", ")+t(". New value ",". نئی قدر ")+ruler.now+(near===undefined?t(". Tie",". برابری"):t(". Nearest ",". قریب ترین ")+near)}>
    <path d="M16 40H284" stroke="currentColor" opacity=".4"/>
-   {near!==undefined&&<line x1={x(ruler.now)} x2={x(near)} y1="40" y2="40" stroke="var(--story-accent, #4285ee)" strokeWidth="4"/>}
+   {near!==undefined&&<line x1={x(ruler.now)} x2={x(near)} y1="40" y2="40" stroke="var(--story-accent, #4285ee)" strokeWidth="4" className="live-link"/>}
    {ruler.marks.map(([v,label,g])=><g key={v}>
      {g===0?<circle cx={x(v)} cy="40" r="7" fill="currentColor"/>:<rect x={x(v)-7} y="33" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5"/>}
      <text x={x(v)} y="64" textAnchor="middle" fontSize="11" fill="currentColor">{label}</text>
    </g>)}
-   <path d={"M"+(x(ruler.now)-6)+" 19h12l-6 12z"} fill="var(--story-accent, #4285ee)"/>
+   <path className="live-pointer" d={"M"+(x(ruler.now)-6)+" 19h12l-6 12z"} fill="var(--story-accent, #4285ee)"/>
    <text x={x(ruler.now)} y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">{ruler.now}</text>
  </svg>
 }
