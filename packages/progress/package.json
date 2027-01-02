@@ -13,6 +13,7 @@
     "./merge": "./src/merge.ts",
     "./validate": "./src/validate.ts",
     "./marks": "./src/marks.ts",
-    "./flashcards": "./src/flashcards.ts"
+    "./flashcards": "./src/flashcards.ts",
+    "./grants": "./src/grants.ts"
   }
 }
