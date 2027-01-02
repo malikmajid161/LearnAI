@@ -70,7 +70,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  {points.map(([x,y],i)=><button key={i} aria-label={t("Clue ","نشان ")+(i+1)} disabled={win||(locked&&!mask.includes(i))} aria-pressed={mask.includes(i)} style={{left:x+"%",top:y+"%"}} onClick={()=>{
  const next=mask.includes(i)?mask.filter(a=>a!==i):[...mask,i];hide(next);set(next.length);if(next.length>=3)lock(true)
  }}/>)}</div><strong>{10-n}/10</strong></div>:
- id==="l12"?<Crossing key={drive+"-"+n} count={n} drive={drive>0}/>:
+ id==="l12"?<Crossing key={drive+"-"+n} count={n} drive={drive>0} rtl={ur} caption={[t("AI counts ","اے آئی کی گنتی: "),t(" cars"," گاڑیاں")]}/>:
  id==="l23"?<Suspense fallback={null}><Leaf shade={n}/></Suspense>:
  data?.ruler?<div className="ruler-stack"><RulerChart ruler={data.ruler} t={t}/></div>:data?.curves?<CurveChart curves={data.curves} at={n-1} t={t}/>:
  mango?<div className="mango-batch">{mango.rows.map(r=><span key={r.score} data-bad={r.damaged} data-stop={r.flag}>{r.score}</span>)}</div>:
