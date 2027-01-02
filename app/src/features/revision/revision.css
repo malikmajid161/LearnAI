@@ -1,0 +1,23 @@
+.revision { max-inline-size: 720px; margin-inline: auto; }
+.revision header h1 { margin-block: 0 6px; }
+.revision-card {
+  display: grid;
+  gap: 14px;
+  margin-block: 20px;
+  padding: 22px;
+  background: var(--learn-surface);
+  border: 1px solid var(--learn-rule);
+  border-radius: var(--learn-radius);
+}
+.revision-card h2 { margin: 0; font-size: 1.3rem; line-height: 1.5; }
+.revision-count { margin: 0; color: var(--learn-muted); font-size: .85rem; }
+.revision-answer { margin: 0; padding: 14px 16px; line-height: 1.8; background: var(--learn-tint); border-radius: 12px; }
+.revision-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.revision-actions button, .revision-save { min-block-size: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--learn-rule); background: var(--learn-surface); color: var(--learn-ink); font: inherit; font-weight: 650; cursor: pointer; }
+.revision-actions .primary { background: var(--learn-action); border-color: var(--learn-action); color: #fff; }
+.revision-save { justify-self: start; font-weight: 550; }
+.revision-save[aria-pressed="true"] { background: var(--learn-tint); color: var(--learn-action); }
+.revision-note { color: var(--learn-muted); }
+html[data-theme="dark"] #root .revision-card { background: #101e33; border-color: #2a4163; }
+html[data-theme="dark"] #root .revision-answer { background: #16263d; }
+html[data-theme="dark"] #root .revision-actions button:not(.primary), html[data-theme="dark"] #root .revision-save { background: #16263d; border-color: #2a4163; color: #e8f1fb; }
