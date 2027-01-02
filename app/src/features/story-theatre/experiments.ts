@@ -30,7 +30,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
    lesson:t("Start with eight views. Give each topic one point per view and rank two possible clips. Six drawing views and two cricket views put drawing first. Move views between topics.","آٹھ ویڈیوز میں ہر بار دیکھنے پر اس موضوع کو ایک نمبر دیں۔ چھ بار ڈرائنگ اور دو بار کرکٹ دیکھیں تو ڈرائنگ پہلے آئے گی۔ دونوں کی تعداد بدلیں۔"),
    control:t("Cricket views out of eight","آٹھ میں کرکٹ کی تعداد"),max:8,start:2,bars:[[a,n,8],[b,8-n,8]],
    result:n===4?t("Equal scores","برابر نمبر"):t("First choice · ","پہلی ترجیح · ")+(n>4?a:b),
-   why:t("This ranking sees the phone’s history. It cannot tell who watched. Real feeds may also mix in unfamiliar topics for variety.","یہ ترتیب فون کا ریکارڈ دیکھتی ہے۔ اسے معلوم نہیں کس نے دیکھا۔ اصل ایپ مختلف موضوعات بھی شامل کر سکتی ہے۔")};
+   why:n===4?t("The scores are equal, so the ranking needs a stated rule, such as showing the newer clip first. This ranking sees only the phone’s history.","نمبر برابر ہیں، اس لیے ترتیب کے لیے واضح اصول چاہیے، مثلاً نئی ویڈیو پہلے دکھانا۔ یہ ترتیب صرف فون کا ریکارڈ دیکھتی ہے۔"):t("This ranking sees the phone’s history. It cannot tell who watched. Real feeds may also mix in unfamiliar topics for variety.","یہ ترتیب فون کا ریکارڈ دیکھتی ہے۔ اسے معلوم نہیں کس نے دیکھا۔ اصل ایپ مختلف موضوعات بھی شامل کر سکتی ہے۔")};
  },
  l20(n,t){
   return {title:t("From a tally to a forecast","گنتی سے اندازے تک"),
@@ -62,7 +62,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
    control:t("Shade level","سائے کی شدت"),max:5,start:1,
    bars:[[t("Brightness","چمک"),180-30*n,255],[t("Minimum","کم از کم"),100,255]],
    result:n>=3?t("Leaf missed","پتّا نظر نہیں آیا"):t("Leaf detected","پتّا پہچان لیا"),
-   why:t("At level 3 the reading is 90. The leaf is still there. Include real shaded leaves in training and keep different shaded leaves for testing.","تیسرے قدم پر چمک 90 ہے مگر پتّا موجود ہے۔ تربیت میں سائے کے پتے شامل کریں اور جانچ کے لیے سائے کے دوسرے پتے الگ رکھیں۔")};
+   why:n>=3?t("Brightness "+(180-30*n)+" is below 100, so this detector misses a leaf that is still there. Include real shaded leaves in training and keep different shaded leaves for testing.","چمک "+(180-30*n)+" ہے جو 100 سے کم ہے، اس لیے یہ ڈیٹیکٹر موجود پتّے کو بھی نہیں پہچانتا۔ تربیت میں سائے کے اصل پتے شامل کریں اور جانچ کے لیے مختلف سائے والے پتے الگ رکھیں۔"):t("Brightness "+(180-30*n)+" is still 100 or above, so the leaf is detected. Try level 3: the reading falls to 90 and the same leaf is missed.","چمک "+(180-30*n)+" ہے جو 100 یا اس سے زیادہ ہے، اس لیے پتّا پہچان لیا گیا۔ تیسرا قدم آزمائیں: چمک 90 رہ جاتی ہے اور وہی پتّا نظر نہیں آتا۔")};
  },
  l31(n,t){
   const near=Math.min(Math.abs(n-2),Math.abs(n-4)),far=Math.min(Math.abs(n-8),Math.abs(n-10));
@@ -88,7 +88,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
    control:t("Sports words","کھیل کے الفاظ"),max:8,start:2,
    bars:[[t("Gap from 1","1 سے فرق"),a,7],[t("Gap from 7","7 سے فرق"),b,7]],
    result:a===b?t("Equal distance","برابر فاصلہ"):t("Nearest centre · ","قریب ترین مرکز · ")+(a<b?1:7),
-   why:t("This is one assignment step with fixed centres. A clustering algorithm can then recompute each mean. A person checks the books before naming a group.","یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔ اگلے مرحلے میں ہر گروہ کی اوسط دوبارہ نکل سکتی ہے۔ نام دینے سے پہلے انسان کتابیں دیکھتا ہے۔")};
+   why:a===b?t("The page is exactly between the centres, so the rule needs a tie-break, such as asking a person. This is one assignment step with fixed centres.","صفحہ دونوں مراکز کے عین درمیان ہے، اس لیے فیصلے کے لیے واضح اصول چاہیے، مثلاً کسی انسان سے پوچھنا۔ یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔"):t("This is one assignment step with fixed centres. A clustering algorithm can then recompute each mean. A person checks the books before naming a group.","یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔ اگلے مرحلے میں ہر گروہ کی اوسط دوبارہ نکل سکتی ہے۔ نام دینے سے پہلے انسان کتابیں دیکھتا ہے۔")};
  },
  l43(n,t){
   const train=[50,70,85,95,100],check=[50,70,80,70,55];
@@ -123,7 +123,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
    lesson:t("A greyscale camera writes a number in each cell. Here 0 is black and 255 is white. Change the centre of this five by five patch while its neighbours stay at 80.","کیمرہ ہر خانے میں روشنی کا نمبر لکھتا ہے۔ صفر سیاہ اور 255 سفید ہے۔ پانچ قطاروں اور پانچ کالموں کے درمیان والا خانہ بدلیں۔ ساتھ والے 80 پر رہیں گے۔"),
    control:t("Centre brightness","درمیانی چمک"),max:255,start:40,pixels:Array.from({length:25},(_,i)=>i===12?n:80),
    result:t("Row 3 · Column 3 · ","قطار 3 · کالم 3 · ")+n,
-   why:n===80?t("The centre blends in. Its address still exists.","درمیانی خانہ مل گیا مگر جگہ وہی ہے۔"):t("The outline locates the pixel. Its brightness differs from nearby cells by ","لکیر پکسل کی جگہ دکھاتی ہے۔ ساتھ والے خانوں سے چمک کا فرق ہے ")+Math.abs(n-80)};
+   why:n===80?t("The centre blends in. Its address still exists.","درمیانی خانہ مل گیا مگر جگہ وہی ہے۔"):t("The outline locates the pixel. Its brightness differs from nearby cells by ","لکیر پکسل کی جگہ دکھاتی ہے۔ ساتھ والے خانوں سے چمک کا فرق ہے ")+Math.abs(n-80)+t(".","۔")};
  },
  l62(n,t){
   const diff=n-40;
