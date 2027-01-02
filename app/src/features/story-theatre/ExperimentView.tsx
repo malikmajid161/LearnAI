@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
-import { experiments } from "./experiments";
+import { experiments, isolateNumbers } from "./experiments";
 import "./experiments.css";
 
 const LeafLight=lazy(()=>import("./LeafLight"));
@@ -30,7 +30,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
      </svg>}
      {curves&&<CurveChart curves={curves} at={at} t={t}/>}
      {ruler&&<RulerChart ruler={ruler} t={t}/>}
-     <output aria-live="polite"><bdi>{result}</bdi></output>
+     <output aria-live="polite"><bdi>{isolateNumbers(result,language==="ur")}</bdi></output>
    </div>
    {options?<fieldset><legend>{control}</legend>{options.map((item,i)=><button key={i} type="button" aria-pressed={n===i} onClick={()=>update(i)}>{item}</button>)}</fieldset>:
     <label>{control} <bdi>{n}</bdi><input dir="ltr" type="range" min={min} max={max} value={n} onChange={e=>update(Number(e.target.value))}/></label>}

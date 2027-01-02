@@ -99,3 +99,14 @@ it("3.1 and 3.3 number lines highlight the same nearest example the text reports
     else { expect(r.nearest).toEqual([n < 4 ? 1 : 7]); expect(a.result).toContain(String(n < 4 ? 1 : 7)); }
   }
 });
+
+it("Urdu results keep negative and decimal numbers in one left-to-right piece", async () => {
+  const { isolateNumbers } = await import("../../../app/src/features/story-theatre/experiments");
+  const text = "شرح 1.1 · وزن -7.944 · نقصان 143";
+  const out = isolateNumbers(text, true);
+  expect(out).toContain("\u2066-7.944\u2069");
+  expect(out).toContain("\u20661.1\u2069");
+  expect(isolateNumbers(text, false)).toBe(text);
+  const lab = experiments.l52(1, (_e: string, u: string) => u);
+  expect(isolateNumbers(lab.result, true)).toMatch(/\u2066-?\d[\d.]*\u2069/);
+});

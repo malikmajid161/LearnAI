@@ -1,6 +1,6 @@
 import {lazy,Suspense,useState} from "react";
 import {useInterfaceLanguage} from "../../InterfaceLanguage";
-import {experiments} from "./experiments";
+import {experiments,isolateNumbers} from "./experiments";
 import {CurveChart,RulerChart} from "./ExperimentView";
 import {inspectFruit} from "./LessonLab";
 import {WorkedExample} from "./WorkedExample";
@@ -93,7 +93,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  id==="l51"?[0,1,2,3,4,5].map(i=>pick(i,"×"+i)):
  <label>{data.control} · {n}<input type="range" min={data.min??0} max={data.max} value={n} dir="ltr" onChange={e=>set(+e.target.value)}/></label>}
  </div>
- <div className="moment-feedback" dir={id==="l12"||id==="l20"?"ltr":undefined} role="status">{win?t("✓ Solved · ","✓ کامیاب · "):""}{id==="l23"?t("Brightness ","چمک ")+(180-30*n)+t(" · Minimum 100 · "," · کم از کم 100 · "):""}{data?.bars||data?.ruler||data?.line||data?.pixels||mango?result:win?t("Goal reached","ہدف پورا ہوا"):v!==undefined?t("Try another choice","دوسرا انتخاب آزمائیں"):""}</div>
+ <div className="moment-feedback" dir={id==="l12"||id==="l20"?"ltr":undefined} role="status">{win?t("✓ Solved · ","✓ کامیاب · "):""}{id==="l23"?t("Brightness ","چمک ")+(180-30*n)+t(" · Minimum 100 · "," · کم از کم 100 · "):""}{data?.bars||data?.ruler||data?.line||data?.pixels||mango?isolateNumbers(result,ur):win?t("Goal reached","ہدف پورا ہوا"):v!==undefined?t("Try another choice","دوسرا انتخاب آزمائیں"):""}</div>
  {v!==undefined&&<div className="moment-bottom"><button onClick={()=>{set(undefined);hide([]);run(0)}}>↺ {t("Reset","دوبارہ")}</button><button onClick={()=>show("quiz")}>{t("Quick question","مختصر سوال")} →</button></div>}
  </>}
  </div>
