@@ -69,3 +69,17 @@ it("3.1 and 3.3 labs say how their single clue relates to the story (English and
   expect(ur("l31", 5).lesson).toContain("چوڑائی اور وزن");
   expect(ur("l33", 2).lesson).toContain("صفحات اور تصویروں");
 });
+
+it("4.3 curves are the real errors for every k and the marker follows the slider", () => {
+  const book = (k: number) => experiments.l43(k, (e: string) => e);
+  const base = book(1).curves!;
+  expect(base[0].values).toHaveLength(17);
+  for (const k of [1, 3, 9, 17]) {
+    const lab = book(k);
+    expect(lab.at).toBe(k - 1);
+    expect(lab.result).toContain(lab.curves![0].values[k - 1].toFixed(5));
+    expect(lab.result).toContain(lab.curves![1].values[k - 1].toFixed(5));
+  }
+  expect(base[0].values[0]).toBe(0);
+  expect(base[1].values[0]).toBeGreaterThan(base[1].values[5]);
+});

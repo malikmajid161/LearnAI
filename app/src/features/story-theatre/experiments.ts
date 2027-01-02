@@ -5,6 +5,7 @@ export type Experiment={
  title:string; lesson:string; control:string; min?:number; max:number; start:number;
  options?:string[]; result:string; why:string;
  bars?:[string,number,number][]; pixels?:number[]; line?:number[];
+ curves?:{label:string;values:number[]}[]; at?:number;
 };
 export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
  l11(n,t){
@@ -102,6 +103,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
   return {title:t("Choose k with the validation days","جانچ والے دنوں سے k چنیں"),
    lesson:t("Seventeen garden days teach the model. Sixteen different days, the validation days, check it. To guess the water for a day, average its k closest teaching days. The error is measured the same way as in the Activity. Try k = 1, then k = "+best+", then a large k.","سترہ باغ کے دن ماڈل کو سکھاتے ہیں۔ سولہ الگ دن، یعنی جانچ کے دن، اسے پرکھتے ہیں۔ کسی دن کا پانی معلوم کرنے کے لیے اس کے k قریب ترین سکھانے والے دنوں کی اوسط لیں۔ غلطی وہی ناپی جاتی ہے جو ایکٹیویٹی میں ہے۔ پہلے k = 1، پھر k = "+best+"، پھر بڑا k آزمائیں۔"),
    control:t("Days averaged (k)","اوسط میں دنوں کی تعداد (k)"),min:1,max:17,start:3,
+   curves:[{label:t("Teaching error","سکھانے کی غلطی"),values:all.map(x=>x.training)},{label:t("Validation error","جانچ کی غلطی"),values:all.map(x=>x.validation)}],at:k-1,
    bars:[[t("Teaching error ×0.001","سکھانے کی غلطی ×0.001"),scale(training),scale(top)],[t("Validation error ×0.001","جانچ کی غلطی ×0.001"),scale(validation),scale(top)]],
    result:iso("k = "+k)+" · "+t("Teaching ","سکھانا ")+iso(training.toFixed(5))+" · "+t("Validation ","جانچ ")+iso(validation.toFixed(5)),
    why:k===best?t("Of all 17 choices this k has the lowest validation error. Keep the final test sealed until you have chosen.","سترہ میں سے اس k پر جانچ کی غلطی سب سے کم ہے۔ انتخاب کرنے تک آخری ٹیسٹ بند رکھیں۔"):

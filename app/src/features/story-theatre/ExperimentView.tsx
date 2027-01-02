@@ -11,7 +11,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  const [value,set]=useState<number>();
  if(!build)return null;
  const n=value??build(0,t).start;
- const {title,lesson,control,min=0,max,options,result,why,bars,pixels,line}=build(n,t);
+ const {title,lesson,control,min=0,max,options,result,why,bars,pixels,line,curves,at=0}=build(n,t);
  function update(next:number){change();set(next)}
  return <section className="live-demo" dir={language==="ur"?"rtl":"ltr"}>
    <h3>{title}</h3><p>{lesson}</p>
@@ -28,10 +28,25 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
        <polyline fill="none" stroke="var(--story-accent, #4285ee)" strokeWidth="2" points={line.map((x,i)=>[12+46*i,80-5*x].join(",")).join(" ")}/>
        {line.map((x,i)=><circle key={i} cx={12+46*i} cy={80-5*x} r="3" fill="currentColor"/>)}
      </svg>}
+     {curves&&<CurveChart curves={curves} at={at} t={t}/>}
      <output aria-live="polite"><bdi>{result}</bdi></output>
    </div>
    {options?<fieldset><legend>{control}</legend>{options.map((item,i)=><button key={i} type="button" aria-pressed={n===i} onClick={()=>update(i)}>{item}</button>)}</fieldset>:
     <label>{control} <bdi>{n}</bdi><input dir="ltr" type="range" min={min} max={max} value={n} onChange={e=>update(Number(e.target.value))}/></label>}
    <p>{why}</p>
  </section>
+}
+
+function CurveChart({curves,at,t}:{curves:{label:string;values:number[]}[];at:number;t:(e:string,u:string)=>string}){
+ const top=Math.max(...curves.flatMap(c=>c.values))||1,len=curves[0].values.length;
+ const x=(i:number)=>12+276*i/Math.max(1,len-1),y=(v:number)=>108-96*v/top;
+ const text=curves.map(c=>c.label+" "+c.values[at].toFixed(5)).join(", ");
+ return <svg className="live-curves" style={{direction:"ltr"}} viewBox="0 0 300 120" role="img" aria-label={t("Error for each k. Now: ","ہر k کی غلطی۔ اب: ")+text}>
+   <path d="M12 108H288" stroke="currentColor" opacity=".35"/>
+   <line x1={x(at)} x2={x(at)} y1="8" y2="108" stroke="currentColor" strokeDasharray="4 3" opacity=".6"/>
+   {curves.map((c,j)=><g key={c.label}>
+     <polyline fill="none" stroke={j===0?"var(--story-accent, #4285ee)":"currentColor"} strokeWidth="2" strokeDasharray={j===0?undefined:"6 3"} points={c.values.map((v,i)=>x(i)+","+y(v)).join(" ")}/>
+     <circle cx={x(at)} cy={y(c.values[at])} r="4.5" fill={j===0?"var(--story-accent, #4285ee)":"currentColor"}/>
+   </g>)}
+ </svg>
 }

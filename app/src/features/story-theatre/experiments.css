@@ -16,3 +16,6 @@
 .live-pixels span:nth-child(13) {outline:2px solid #32b4fc;z-index:1}
 .live-board svg {width:100%;max-width:440px;display:block;margin:auto}
 @media(prefers-reduced-motion:no-preference){.live-row i {transition:width .14s ease-out}}
+
+.live-curves {width:100%;max-height:150px}
+@media(prefers-reduced-motion:no-preference){.live-curves circle,.live-curves line {transition:all .14s ease-out}}
