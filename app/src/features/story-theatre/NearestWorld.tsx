@@ -6,7 +6,7 @@ export type Ruler={max:number;marks:[number,string,0|1][];now:number;nearest:num
 // A lit stage for the number-line labs. It only draws the lab's own numbers; it never decides the nearest example.
 function setup(canvas:HTMLCanvasElement,calm:boolean){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
  renderer.setSize(640,256,false);
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=T.PCFShadowMap;
@@ -52,7 +52,8 @@ function setup(canvas:HTMLCanvasElement,calm:boolean){
      m.position.set(X(v,r.max),g===0?.27:.23,0);m.castShadow=true;m.userData.v=v;items.add(m);
    }
  };
- const frame=(time:number)=>{
+ let visible=true;const watch=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(e=>{visible=e[0]?.isIntersecting??true;if(visible&&!calm&&!raf&&current)raf=requestAnimationFrame(frame)}):null;watch?.observe(canvas);
+ const frame=(time:number)=>{raf=0;if(!visible)return;
    const dt=Math.min(.05,(time-last)/1000||.016);last=time;clock+=dt;
    if(current){
      px+=(tx-px)*Math.min(1,dt*9);
@@ -80,17 +81,22 @@ function setup(canvas:HTMLCanvasElement,calm:boolean){
     if(calm){px=tx;frame(performance.now())}
     else if(!raf)raf=requestAnimationFrame(frame);
    },dispose(){
-    cancelAnimationFrame(raf);raf=0;
+    watch?.disconnect();cancelAnimationFrame(raf);raf=0;
     for(const resource of [env,pmrem,dome,skyMat,floor.geometry,floorMat,rail.geometry,railMat,ballGeo,boxGeo,pointer.geometry,pointerMat,beam.geometry,beamMat,dustGeo,dustMat,key.shadow,...mats,renderer])resource?.dispose();
     for(const m of items.children as T.Mesh[])(m.material as T.Material).dispose();
    }};
+}
+// Weak hardware and data-saver users keep the plain 2D number line, so the defence machine and cheap phones never pay for the 3D stage.
+export function lowPower(){
+ const n=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
+ return Boolean(n.connection?.saveData)||(n.deviceMemory!==undefined&&n.deviceMemory<=2)||(n.hardwareConcurrency!==undefined&&n.hardwareConcurrency<=2);
 }
 export default function NearestWorld({ruler}:{ruler:Ruler}){
  const canvas=useRef<HTMLCanvasElement>(null);
  const view=useRef<ReturnType<typeof setup>|null>(null);
  useEffect(()=>{
    const el=canvas.current!;
-   if(!window.WebGL2RenderingContext||!el.getContext("webgl2",{alpha:true,antialias:true})){el.hidden=true;return}
+   if(lowPower()||!window.WebGL2RenderingContext||!el.getContext("webgl2",{alpha:true,antialias:true})){el.hidden=true;return}
    const calm=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false;
    try{view.current=setup(el,calm)}catch{el.hidden=true}
    return ()=>{view.current?.dispose();view.current=null};

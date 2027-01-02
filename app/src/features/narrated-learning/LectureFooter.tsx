@@ -2,7 +2,7 @@ import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { chapterLessons } from "../access/course-progress";
 import { LiveTeacher } from "../guided-learning/LiveTeacher";
 
-export function LectureFooter({ lesson }: { lesson: string }) {
+export function LectureFooter({ lesson, showPractice = true }: { lesson: string; showPractice?: boolean }) {
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const sequence = chapterLessons.flat();
@@ -10,7 +10,7 @@ export function LectureFooter({ lesson }: { lesson: string }) {
   const previous = sequence[sequence.indexOf(lesson) - 1];
   return (
     <>
-    <LiveTeacher key={lesson} lesson={lesson} language={language} />
+    {showPractice && <LiveTeacher key={lesson} lesson={lesson} language={language} />}
     <nav
       className="lecture-footer"
       aria-label={t("Lesson navigation", "سبق کی نیویگیشن")}

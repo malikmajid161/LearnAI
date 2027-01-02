@@ -24,3 +24,4 @@
 
 @media(prefers-reduced-motion:no-preference){.live-ruler .live-link{stroke-dasharray:10 6;animation:live-march .8s linear infinite}.live-ruler .live-pointer{animation:live-bob 1.4s ease-in-out infinite}@keyframes live-march{to{stroke-dashoffset:-16}}@keyframes live-bob{50%{transform:translateY(-2px)}}}
 .live-world{display:block;width:100%;max-width:560px;aspect-ratio:5/2;border-radius:14px;margin:0 auto 6px;background:linear-gradient(#cfe6ff,#8fb0d8)}
+.live-world[hidden]{display:none!important}

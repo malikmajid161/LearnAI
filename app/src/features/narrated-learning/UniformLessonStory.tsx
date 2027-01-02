@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ChapterWorld } from "./chapter-motion";
 import { LectureHeading } from "./LectureHeading";
 import { LectureFooter } from "./LectureFooter";
@@ -50,6 +51,7 @@ export function UniformLessonStory({
   lesson: string;
   embedded?: boolean;
 }) {
+  const [finishedLesson,setFinishedLesson]=useState<string>();
   const { language } = useInterfaceLanguage();
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
   const entry = Object.entries(stories).find(
@@ -264,11 +266,12 @@ export function UniformLessonStory({
             prefix={theatreLessons[lesson].prefix}
             chapters={theatreLessons[lesson].chapters}
             lines={theatreLessons[lesson].lines}
-            onComplete={() =>
-              guided
+            onComplete={() => {
+              setFinishedLesson(lesson);
+              return guided
                 ? recordCourseProgress("section." + story.scenes.at(-1)!.id)
-                : markChapterOneLessonComplete(lesson as "1.1" | "1.2")
-            }
+                : markChapterOneLessonComplete(lesson as "1.1" | "1.2");
+            }}
           />
         ) : (
           <StoryPlayer
@@ -282,14 +285,15 @@ export function UniformLessonStory({
             onBeatComplete={(i) => {
               if (guided) recordCourseProgress("section." + story.scenes[i].id);
             }}
-            onComplete={() =>
-              guided
+            onComplete={() => {
+              setFinishedLesson(lesson);
+              return guided
                 ? recordCourseProgress("section." + story.scenes.at(-1)!.id)
-                : markChapterOneLessonComplete(lesson as "1.1" | "1.2")
-            }
+                : markChapterOneLessonComplete(lesson as "1.1" | "1.2");
+            }}
           />
         )}
-        <LectureFooter lesson={lesson} />
+        <LectureFooter lesson={lesson} showPractice={finishedLesson===lesson} />
       </Content>
     </div>
   );

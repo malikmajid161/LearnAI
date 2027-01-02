@@ -1,3 +1,4 @@
+import {jawAt} from "./jaw";
 import { LiveMoment } from "../story-theatre/LiveMoment";
 import { StudyTools } from "../story-theatre/StudyTools";
 import { bridges } from "../story-theatre/bridges";
@@ -387,6 +388,7 @@ export function StoryPlayer({
               clock={clock}
               duration={duration * 1000}
               speaking={playing && !ended}
+              jaw={src && !error && !audio.current?.paused ? jawAt(beat.id+"."+audioLanguage,elapsed) : 0}
               speaker={beat.speaker === "sana" ? "human" : "robot"}
               prop={storyProp(beat.visual)}
             />

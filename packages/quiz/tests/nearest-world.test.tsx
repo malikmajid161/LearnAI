@@ -19,3 +19,15 @@ it("hides itself when WebGL is missing and is decorative only", async () => {
   expect(canvas.hidden).toBe(true);
   await act(async () => root.unmount());
 });
+
+import { lowPower } from "../../../app/src/features/story-theatre/NearestWorld";
+it("treats data-saver and weak devices as low power", () => {
+  const nav = navigator as unknown as Record<string, unknown>;
+  const save = Object.getOwnPropertyDescriptor(navigator, "deviceMemory");
+  Object.defineProperty(navigator, "deviceMemory", { value: 2, configurable: true });
+  expect(lowPower()).toBe(true);
+  Object.defineProperty(navigator, "deviceMemory", { value: 8, configurable: true });
+  Object.defineProperty(navigator, "hardwareConcurrency", { value: 8, configurable: true });
+  expect(lowPower()).toBe(false);
+  if (save) Object.defineProperty(navigator, "deviceMemory", save); else delete nav.deviceMemory;
+});
