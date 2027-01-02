@@ -22,6 +22,7 @@ export type HudState = {
   tone: "" | "good" | "bad";
 } | null;
 export interface Hooks {
+  afterLine?(id:string):void;
   caption(line: Line | null): void;
   hud(state: HudState): void;
   ribbon(count: number): void;
@@ -809,7 +810,8 @@ export class Theatre {
       this.tag.setAttribute("opacity", "0");
       this.speaker = null;
     }
-    await this.sleep(260);
+    this.hooks.afterLine?.(lineId);
+    await this.sleep(/[?؟]$/.test(line[this.audioLanguage].trim()) ? 650 : 280);
   }
   private play(url: string, fallbackMs: number) {
     return new Promise<void>((res, rej) => {
