@@ -1,0 +1,136 @@
+// Synthetic examples only. Values are integers and the control range is inclusive.
+type Translate=(english:string,urdu:string)=>string;
+export type Experiment={
+ title:string; lesson:string; control:string; max:number; start:number;
+ options?:string[]; result:string; why:string;
+ bars?:[string,number,number][]; pixels?:number[]; line?:number[];
+};
+export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
+ l11(n,t){
+  const same=10-n;
+  return {title:t("Face match or calculator?","چہرے کی پہچان یا حساب؟"),
+   lesson:t("A calculator always adds 2 and 3 the same way. Face matching compares clues learned from photos. Imagine ten clues and a rule that needs eight matches. A scarf can hide clues even when the person stays the same.","کیلکولیٹر ہمیشہ دو اور تین کو اسی طرح جمع کرتا ہے۔ چہرہ پہچاننے والا نظام تصویروں سے سیکھی ہوئی نشانیاں ملاتا ہے۔ فرض کریں دس میں آٹھ نشانیاں ملنا ضروری ہیں۔ اسکارف سے اسی شخص کی کچھ نشانیاں چھپ جاتی ہیں۔"),
+   control:t("Hidden clues","چھپی نشانیاں"),max:10,start:1,
+   bars:[[t("Matching clues","ملتی نشانیاں"),same,10],[t("Required","درکار"),8,10]],
+   result:same>=8?t("Match accepted","پہچان منظور"):t("Try another check","دوسرے طریقے سے تصدیق کریں"),
+   why:t("10 − "+n+" = "+same+" visible matches. Hide three to see a rejection. This simplified rule uses a score. A real model learns which visual patterns to compare.","دس میں سے "+n+" نشانیاں چھپیں تو "+same+" ملیں۔ تین چھپائیں تو پہچان رد ہوگی۔ یہاں سادہ اصول ہے۔ اصل ماڈل تصویروں سے سیکھتا ہے کہ کیا ملانا ہے۔")};
+ },
+ l12(n,t){
+  const seconds=Math.min(20,6+2*n);
+  return {title:t("A crossing at school time","چھٹی کے وقت چوراہا"),
+   lesson:t("A camera model estimates how many cars are waiting. A separate controller gives six seconds plus two per car, up to twenty. With three cars it gives twelve seconds, just like the fixed timer.","کیمرے کا ماڈل گاڑیاں گنتا ہے۔ الگ کنٹرولر چھ سیکنڈ میں ہر گاڑی کے لیے دو سیکنڈ بڑھاتا ہے مگر کل بیس تک۔ تین گاڑیوں پر بارہ سیکنڈ ملتے ہیں، بالکل مقررہ ٹائمر جتنے۔"),
+   control:t("Estimated cars","گاڑیوں کا اندازہ"),max:10,start:3,
+   bars:[[t("Timer · s","ٹائمر · سیکنڈ"),12,20],[t("Controller · s","کنٹرولر · سیکنڈ"),seconds,20]],
+   result:"6 + 2 × "+n+" = "+(6+2*n)+" → "+seconds+" s",
+   why:n>7?t("The cap now limits the green time. Counting and deciding are two different jobs.","اب سبز بتی کی حد پوری ہے۔ گنتی کرنا اور وقت طے کرنا الگ کام ہیں۔"):t("A missed car can change this plan. The fixed timer never uses the count.","ایک گاڑی گننے سے رہ جائے تو وقت بدل سکتا ہے۔ مقررہ ٹائمر گنتی استعمال نہیں کرتا۔")};
+ },
+ l13(n,t){
+  const a=t("Cricket","کرکٹ"),b=t("Drawing","ڈرائنگ");
+  return {title:t("A shared phone’s next clip","مشترکہ فون پر اگلی ویڈیو"),
+   lesson:t("Start with eight views. Give each topic one point per view and rank two possible clips. Six drawing views and two cricket views put drawing first. Move views between topics.","آٹھ ویڈیوز میں ہر بار دیکھنے پر اس موضوع کو ایک نمبر دیں۔ چھ بار ڈرائنگ اور دو بار کرکٹ دیکھیں تو ڈرائنگ پہلے آئے گی۔ دونوں کی تعداد بدلیں۔"),
+   control:t("Cricket views out of eight","آٹھ میں کرکٹ کی تعداد"),max:8,start:2,bars:[[a,n,8],[b,8-n,8]],
+   result:n===4?t("Equal scores","برابر نمبر"):t("First choice · ","پہلی ترجیح · ")+(n>4?a:b),
+   why:t("This ranking sees the phone’s history. It cannot tell who watched. Real feeds may also mix in unfamiliar topics for variety.","یہ ترتیب فون کا ریکارڈ دیکھتی ہے۔ اسے معلوم نہیں کس نے دیکھا۔ اصل ایپ مختلف موضوعات بھی شامل کر سکتی ہے۔")};
+ },
+ l20(n,t){
+  return {title:t("From a tally to a forecast","گنتی سے اندازے تک"),
+   lesson:t("Count visitors for ten minutes. At four visitors per ten minutes, three equal intervals would give twelve. Only the first ten minutes have happened.","دس منٹ میں آنے والے گنیں۔ چار لوگ آئیں تو اسی رفتار سے تین وقفوں میں بارہ ہوں گے۔ ابھی صرف پہلے دس منٹ گزرے ہیں۔"),
+   control:t("Visitors counted","گنے گئے لوگ"),max:12,start:4,
+   bars:[[t("Seen in 10 min","دس منٹ میں آئے"),n,36],[t("Expected in 30 min","آدھے گھنٹے کا اندازہ"),3*n,36]],
+   result:n+" × 3 = "+3*n,
+   why:t("The forecast assumes a steady rate. A lunch bell can change the next two counts. Record those separately before checking the estimate.","اندازہ ایک جیسی رفتار پر ہے۔ کھانے کی گھنٹی سے اگلے دو وقفوں میں تعداد بدل سکتی ہے۔ اصل گنتی الگ لکھ کر اندازہ جانچیں۔")};
+ },
+ l21(n,t){
+  const samples=[["042","018"],["12","18"],[t("Photo A","تصویر الف"),t("Photo B","تصویر ب")]];
+  return {title:t("Inside a stall record","اسٹال کا ریکارڈ"),
+   lesson:t("A field tells you what a value means. Stall 042 sold twelve cups. Another stall sold eighteen. Select a field to see which operation makes sense.","خانے کا نام قدر کا مطلب بتاتا ہے۔ اسٹال 042 نے بارہ اور دوسرے نے اٹھارہ کپ بیچے۔ خانہ بدل کر دیکھیں کہ کیا حساب بن سکتا ہے۔"),
+   control:t("Field","خانہ"),options:[t("Stall ID","اسٹال نمبر"),t("Cups sold","فروخت شدہ کپ"),t("Image","تصویر")],max:2,start:0,
+   result:samples[n].join(" + ")+(n===1?" = 30":""),
+   why:[t("Keep the leading zero. These codes identify stalls. Their sum tells us nothing about sales.","شروع کا صفر رہنے دیں۔ یہ شناختی نمبر ہیں، جمع کرنے سے فروخت معلوم نہیں ہوتی۔"),t("Both numbers count cups. The total is 30 and the mean per stall is 30 ÷ 2 = 15.","دونوں میں کپ گنے ہیں۔ کل تیس اور فی اسٹال اوسط پندرہ ہے۔"),t("An image stores pixels. To count cups from photos, identify each cup first and avoid counting it twice.","تصویر میں پکسل ہوتے ہیں۔ کپ گننے کے لیے پہلے ہر کپ پہچانیں اور دوبارہ نہ گنیں۔")][n]};
+ },
+ l22(n,t){
+  const options=[t("Can","ڈبہ"),t("Bottle","بوتل"),t("Silver","چاندی کا رنگ")];
+  return {title:t("One photo, two possible tasks","ایک تصویر، دو الگ کام"),
+   lesson:t("A recycling camera sees a silver drinks can. The input is its photo. The target is the container type. The model guessed can. Change the training label to see the feedback it would receive.","کیمرے میں چاندی کے رنگ کا ڈبہ ہے۔ تصویر ان پٹ ہے اور مطلوبہ جواب برتن کی قسم ہے۔ ماڈل کا اندازہ ڈبہ ہے۔ تربیتی لیبل بدل کر دیکھیں ماڈل کو کیا اشارہ ملے گا۔"),
+   control:t("Assigned label","لگایا گیا لیبل"),options,max:2,start:0,
+   result:options[0]+(n===0?" = ":" ≠ ")+options[n],
+   why:[t("The label matches the prediction and the object. One correct example cannot prove the model works on new cans.","لیبل اندازے اور چیز دونوں سے ملتا ہے۔ ایک درست مثال نئے ڈبوں پر کامیابی ثابت نہیں کرتی۔"),t("The learner sees an error even though the guess was right. Correct the label before training.","درست اندازے پر بھی غلطی کا اشارہ ملا۔ تربیت سے پہلے لیبل درست کریں۔"),t("Silver describes colour. It belongs in a separate field if the task is to sort containers.","یہ رنگ بتاتا ہے۔ برتن الگ کرنے ہوں تو رنگ الگ خانے میں لکھیں۔")][n]};
+ },
+ l23(n,t){
+  return {title:t("A leaf in the shade","سائے میں پتّا"),
+   lesson:t("A camera records reflected light. Our sample leaf has brightness 180 in sunlight. Each shade step removes 30. A simple detector accepts 100 or above. Watch the same leaf cross that boundary.","کیمرہ منعکس روشنی ریکارڈ کرتا ہے۔ دھوپ میں پتے کی چمک 180 ہے۔ ہر قدم پر 30 کم ہوتی ہے۔ یہ سادہ مشین کم از کم 100 پر پتّا مانتی ہے۔ سایہ بڑھا کر دیکھیں۔"),
+   control:t("Shade level","سائے کی شدت"),max:5,start:1,
+   bars:[[t("Brightness","چمک"),180-30*n,255],[t("Minimum","کم از کم"),100,255]],
+   result:n>=3?t("Leaf missed","پتّا نظر نہیں آیا"):t("Leaf detected","پتّا پہچان لیا"),
+   why:t("At level 3 the reading is 90. The leaf is still there. Include real shaded leaves in training and keep different shaded leaves for testing.","تیسرے قدم پر چمک 90 ہے مگر پتّا موجود ہے۔ تربیت میں سائے کے پتے شامل کریں اور جانچ کے لیے سائے کے دوسرے پتے الگ رکھیں۔")};
+ },
+ l31(n,t){
+  const near=Math.min(Math.abs(n-2),Math.abs(n-4)),far=Math.min(Math.abs(n-8),Math.abs(n-10));
+  return {title:t("Robo’s nearest example","روبو کی قریب ترین مثال"),
+   lesson:t("Robo stores labelled ball sizes. Tray A has 2 and 4 cm, B has 8 and 10 cm. For a 5 cm ball the closest example is 4, so its label A is copied.","روبو کے پاس ٹرے A کے 2 اور 4، ٹرے B کے 8 اور 10 سینٹی میٹر کے گیند ہیں۔ 5 کے سب سے قریب 4 ہے، اس لیے اس کا لیبل A لیا۔"),
+   control:t("New diameter · cm","نیا قطر · سینٹی میٹر"),max:12,start:5,
+   bars:[[t("Distance to A","A سے فرق"),near,8],[t("Distance to B","B سے فرق"),far,8]],
+   result:near===far?t("Tie · ask a person","برابر فاصلہ، کسی سے پوچھیں"):t("Closest tray ","قریب کی ٹرے ")+(near<far?"A":"B"),
+   why:t("The shorter bar wins. At 6 cm both distances are 2. A tie needs a stated rule. A guess does not become a training label by itself.","چھوٹی پٹی قریب ہے۔ 6 پر دونوں فاصلے 2 ہیں۔ برابری پر الگ اصول چاہیے۔ اندازہ خود سے تربیتی لیبل نہیں بنتا۔")};
+ },
+ l32(n,t){
+  return {title:t("Catch a leak in the test","جانچ میں دہرائی ہوئی مثالیں"),
+   lesson:t("A memoriser always recognises its training photos. It gets half of fresh pairs right. Replace pairs in a ten-photo test with familiar pairs. The model itself stays frozen.","یاد کرنے والا ماڈل تربیت کی ہر تصویر پہچانتا ہے۔ نئی تصویروں کی ہر جوڑی میں ایک درست ہے۔ دس تصویروں میں نئی جوڑیاں پرانی سے بدلیں۔ ماڈل وہی ہے۔"),
+   control:t("Repeated pairs","دہرائی گئی جوڑیاں"),max:5,start:1,
+   bars:[[t("Fresh photos","نئی تصاویر"),10-2*n,10],[t("Total correct","کل درست"),5+n,10]],
+   result:2*n+" + "+(5-n)+" = "+(5+n)+"/10",
+   why:n===5?t("A perfect score with zero fresh photos tells us nothing about new cases.","کوئی نئی تصویر نہیں۔ مکمل نمبر بھی نئی مثالوں کے بارے میں کچھ نہیں بتاتے۔"):t("Each repeated pair adds one correct answer without learning. Keep crops and copies of one photo together before splitting.","ہر دہرائی جوڑی بغیر سیکھے ایک نمبر بڑھاتی ہے۔ تقسیم سے پہلے ایک تصویر کے تراشے اور نقول ساتھ رکھیں۔")};
+ },
+ l33(n,t){
+  const a=Math.abs(n-1),b=Math.abs(n-7);
+  return {title:t("Group books without labels","بغیر لیبل کتابوں کے گروہ"),
+   lesson:t("Count sports words on a page. Two groups currently average 1 and 7. A page with 2 is nearer 1. Move a new page between groups using only its count.","صفحے پر کھیل کے الفاظ گنیں۔ دو گروہوں کی اوسط 1 اور 7 ہے۔ دو لفظ والا صفحہ 1 کے قریب ہے۔ نیا صفحہ صرف گنتی کے مطابق رکھیں۔"),
+   control:t("Sports words","کھیل کے الفاظ"),max:8,start:2,
+   bars:[[t("Gap from 1","1 سے فرق"),a,7],[t("Gap from 7","7 سے فرق"),b,7]],
+   result:a===b?t("Equal distance","برابر فاصلہ"):t("Nearest centre · ","قریب ترین مرکز · ")+(a<b?1:7),
+   why:t("This is one assignment step with fixed centres. A clustering algorithm can then recompute each mean. A person checks the books before naming a group.","یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔ اگلے مرحلے میں ہر گروہ کی اوسط دوبارہ نکل سکتی ہے۔ نام دینے سے پہلے انسان کتابیں دیکھتا ہے۔")};
+ },
+ l43(n,t){
+  const train=[50,70,85,95,100],check=[50,70,80,70,55];
+  return {title:t("When practice scores mislead","جب مشق کے نمبر دھوکا دیں"),
+   lesson:t("Five saved versions each saw the same training mangoes. Compare them on twenty separate validation fruit. Each correct fruit adds five percentage points. These are illustrative scores.","پانچ ماڈلوں کی تربیت ایک ہی آموں پر ہوئی۔ بیس الگ آموں پر ان کا موازنہ کریں۔ ہر درست آم سے پانچ فیصد پوائنٹ بڑھتے ہیں۔ یہ فرضی نتائج ہیں۔"),
+   control:t("Training rounds","تربیتی دور"),max:4,start:1,
+   bars:[[t("Training %","تربیت ٪"),train[n],100],[t("Validation %","الگ جانچ ٪"),check[n],100]],
+   result:t("Gap · ","فرق · ")+(train[n]-check[n])+t(" points"," پوائنٹ"),
+   why:n<2?t("Both scores rise together at first. The model is learning a pattern that transfers.","شروع میں دونوں نمبر ساتھ بڑھتے ہیں۔ ماڈل نئی مثالوں پر بھی کام کرنے والا نمونہ سیکھ رہا ہے۔"):t("Validation peaks at round 2. Later rounds fit practice details too closely. Keep a separate final test for the chosen version.","دوسرے دور میں الگ جانچ بہترین ہے۔ پھر مشق کی خاص باتیں زیادہ یاد ہوتی ہیں۔ منتخب ماڈل کا آخری امتحان الگ رکھیں۔")};
+ },
+ l51(n,t){
+  const score=3*n+2;
+  return {title:t("Build a watering signal","پانی دینے کا اشارہ"),
+   lesson:t("Dryness reads 3 and light reads 2. Multiply each reading by its weight, then add. Light has weight 1. Our switch opens at 8. With dryness weight 1 the sum is 5.","خشکی 3 اور روشنی 2 ہے۔ ہر قدر کو اس کے وزن سے ضرب دے کر جمع کریں۔ روشنی کا وزن 1 ہے۔ 8 پر پانی کھلتا ہے۔ خشکی کا وزن 1 ہو تو کل 5 ہے۔"),
+   control:t("Dryness weight","خشکی کا وزن"),max:5,start:1,
+   bars:[[t("Dryness term","خشکی کا حصہ"),3*n,17],[t("Light term","روشنی کا حصہ"),2,17],[t("Total","کل"),score,17]],
+   result:"3 × "+n+" + 2 = "+score+" · "+(score>=8?t("Water on","پانی کھلا"):t("Off","بند")),
+   why:t("Each extra unit of weight adds 3 because the input is 3. At zero weight the sensor has no influence even though it still reads 3.","وزن ایک بڑھانے سے مجموعہ 3 بڑھتا ہے کیونکہ ان پٹ 3 ہے۔ وزن صفر ہو تو سینسر 3 دکھا کر بھی اثر نہیں ڈالتا۔")};
+ },
+ l52(n,t){
+  const rate=n/10,line=[0];
+  for(let i=0;i<6;i++)line.push(line[i]+rate*2*(4-line[i]));
+  const last=line[6];
+  return {title:t("Six steps toward four","چار تک چھ قدم"),
+   lesson:t("One weight starts at 0. The target is 4. Loss is the squared gap. Each step adds twice the remaining gap times the learning rate. At 0.25 the first step would be 2. The dashed line marks the target.","وزن صفر سے شروع ہے۔ ہدف 4 اور نقصان فرق کا مربع ہے۔ ہر قدم پر باقی فرق کو دو اور سیکھنے کی شرح سے ضرب دے کر وزن میں جمع کریں۔ 0.25 پر پہلا قدم 2 ہوگا۔ ٹوٹی لکیر ہدف ہے۔"),
+   control:t("Rate in tenths","شرح کے دسویں حصے"),max:11,start:2,line,
+   result:t("Rate ","شرح ")+rate+" · "+t("Weight ","وزن ")+last.toFixed(3)+" · "+t("Loss ","نقصان ")+((last-4)**2).toPrecision(3),
+   why:n===0?t("No update. The loss stays at 16.","وزن نہیں بدلا۔ نقصان 16 ہے۔"):n===5?t("One step lands on 4. The remaining gap is zero.","ایک قدم پر 4 ملا اور فرق صفر ہو گیا۔"):n>=10?t("The steps bounce across 4 without getting closer. Lower the rate.","قدم 4 کے دونوں طرف جا رہے ہیں مگر قریب نہیں آتے۔ شرح کم کریں۔"):t("The gap shrinks. Above 0.5 the weight crosses the target on each step. This shortcut applies to this particular loss.","فرق کم ہوتا ہے۔ 0.5 سے اوپر ہر قدم ہدف پار کرتا ہے۔ یہ طریقہ اسی خاص نقصان کے لیے ہے۔")};
+ },
+ l61(n,t){
+  return {title:t("Light up one pixel","ایک پکسل روشن کریں"),
+   lesson:t("A greyscale camera writes a number in each cell. Here 0 is black and 255 is white. Change the centre of this five by five patch while its neighbours stay at 80.","کیمرہ ہر خانے میں روشنی کا نمبر لکھتا ہے۔ صفر سیاہ اور 255 سفید ہے۔ پانچ قطاروں اور پانچ کالموں کے درمیان والا خانہ بدلیں۔ ساتھ والے 80 پر رہیں گے۔"),
+   control:t("Centre brightness","درمیانی چمک"),max:255,start:40,pixels:Array.from({length:25},(_,i)=>i===12?n:80),
+   result:t("Row 3 · Column 3 · ","قطار 3 · کالم 3 · ")+n,
+   why:n===80?t("The centre blends in. Its address still exists.","درمیانی خانہ مل گیا مگر جگہ وہی ہے۔"):t("The outline locates the pixel. Its brightness differs from nearby cells by ","لکیر پکسل کی جگہ دکھاتی ہے۔ ساتھ والے خانوں سے چمک کا فرق ہے ")+Math.abs(n-80)};
+ },
+ l62(n,t){
+  const diff=n-40;
+  return {title:t("Find a vertical edge","عمودی کنارہ تلاش کریں"),
+   lesson:t("Slide a two-cell filter across a row. Subtract the left value from the right. Equal neighbours give zero. At the outlined boundary the left side is 40. The same boundary repeats down five rows.","ہر قطار میں دو خانوں کا فلٹر چلائیں۔ دائیں قدر سے بائیں قدر نکالیں۔ ایک جیسی قدروں پر صفر ملتا ہے۔ لکیر کے بائیں 40 ہے۔ یہی حد پانچوں قطاروں میں ہے۔"),
+   control:t("Right side brightness","دائیں طرف چمک"),max:255,start:200,pixels:Array.from({length:25},(_,i)=>i%5<2?40:n),
+   result:n+" − 40 = "+diff,
+   why:t("Edge strength here is the absolute difference, ","یہاں کنارے کی شدت فرق کی مطلق قدر ہے، ")+Math.abs(diff)+t(". At 40 the edge disappears. A negative sign means the right side is darker.", "۔ 40 پر کنارہ غائب ہے۔ منفی کا مطلب دائیں طرف زیادہ اندھیرا ہے۔")};
+ },
+};

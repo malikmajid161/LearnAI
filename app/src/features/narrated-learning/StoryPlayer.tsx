@@ -510,7 +510,7 @@ export function StoryPlayer({
           </button>
         </div>
       </div>
-      {ended && <LessonLab key={prefix} prefix={prefix} finished={ended} pause={()=>setPlaying(false)}/>}
+      {(completed.current.size>0 || ended) && <LessonLab key={prefix} prefix={prefix} finished={ended} pause={()=>setPlaying(false)}/>}
       <NextStepDialog show={ended && saved} />
       {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">

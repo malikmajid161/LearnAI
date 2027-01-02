@@ -1,3 +1,4 @@
+import { ExperimentView } from "./ExperimentView";
 import { useState } from "react";
 import { useInterfaceLanguage } from "../../InterfaceLanguage";
 import { WorkedExample } from "./WorkedExample";
@@ -22,6 +23,7 @@ export function LessonLab({prefix,finished,pause}:{prefix:string;finished:boolea
   const {rows,correct,falseAlarms,missed}=inspectFruit(value);
   if (!bridges[prefix]) return null;
   return <div className="lesson-lab">
+    {!sorter && <ExperimentView prefix={prefix} change={()=>{pause();setChanged(true)}}/>}
     {sorter && <section className="fruit-lab">
       <h3>{t("Try the mango sorter","آم چھانٹنے کی مشین آزمائیں")}</h3>
       <p>{t("These ten sample mangoes were checked by hand. A brown spot marks real damage. The machine flags a mango when its score reaches the blue line. Move the line to see which decisions change.","دس نمونوں کو ہاتھ سے جانچا گیا۔ بھورا داغ اصل خرابی ہے۔ اسکور نیلی لکیر تک پہنچے تو مشین آم روک لیتی ہے۔ لکیر بدل کر فیصلے دیکھیں۔")}</p>
@@ -46,6 +48,6 @@ export function LessonLab({prefix,finished,pause}:{prefix:string;finished:boolea
         :value<=52?t("The damaged mango at 45 slips through while the good one at 52 is still flagged.","۴۵ والا خراب آم گزر گیا اور ۵۲ والا اچھا آم ابھی تک رک رہا ہے۔")
         :t("The good mango at 52 passes. The damaged one at 45 passes too.","۵۲ والا اچھا آم گزر گیا مگر ۴۵ والا خراب آم بھی گزر گیا۔")}</p>
     </section>}
-    {(finished || (sorter && changed)) && <WorkedExample prefix={prefix}/>}
+    {(finished || changed) && <WorkedExample prefix={prefix}/>}
   </div>;
 }

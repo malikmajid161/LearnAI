@@ -34,3 +34,7 @@ Read AGENTS.md and the latest PR checkpoint first. Fetch the PR head, inspect di
 - [8.2 • retrieve supporting evidence before answering](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview)
 - [5.1 • weighted input combinations](https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers)
 - [4.3 • generalization gap](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting)
+
+## Scene detail checklist
+
+Match materials to the lesson. Use procedural textures and displacement for ground, instancing and alpha-cut foliage for plants, soft contact shadows and ambient occlusion at contact points. Consider subsurface scattering for backlit leaves, roughness maps and clearcoat for painted objects, HDRI sky for natural lighting, planar reflection and animated normals for water. Consider emissive materials with bloom, particles, volumetric fog, depth of field and restrained color grading where appropriate. Keep text outside postprocessing. Measure cost, support reduced motion and provide a lightweight fallback. Do not label a visual approximation as a physical rendering pass. This is a design checklist, not a claim that every effect is running.
