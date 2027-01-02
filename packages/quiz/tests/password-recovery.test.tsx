@@ -6,7 +6,7 @@ import { SchoolTeacherHome } from "../../../app/src/features/access/SchoolTeache
 import { StudentPasswordHelp } from "../../../app/src/features/access/StudentPasswordHelp";
 const state=vi.hoisted(()=>({language:"en",reset:vi.fn(async()=>({id:"student-id",name:"Ali",code:"student01",pin:"123456"}))}));
 vi.mock("../../../app/src/InterfaceLanguage",()=>({useInterfaceLanguage:()=>({language:state.language}),InterfaceLanguageSwitch:()=>null}));
-vi.mock("../../../app/src/features/access/school-server",()=>({ServerError:class extends Error {},teacherApi:{classes:async()=>[{id:"class-id",name:"Class 9",grade:"9",registrationCode:"K7M2-Q9XB",registrationOpen:true,students:[{id:"student-id",name:"Ali",approvalState:"approved",summary:{lessons:1,lessonCount:13,activities:0,quiz:null}}]}],resetStudent:state.reset}}));
+vi.mock("../../../app/src/features/access/school-server",()=>({ServerError:class extends Error {},teacherApi:{grants:async()=>[],classes:async()=>[{id:"class-id",name:"Class 9",grade:"9",registrationCode:"K7M2-Q9XB",registrationOpen:true,students:[{id:"student-id",name:"Ali",approvalState:"approved",summary:{lessons:1,lessonCount:13,activities:0,quiz:null}}]}],resetStudent:state.reset}}));
 it.each(["en","ur"])("shows password recovery instructions for students in %s",language=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true});state.language=language;
  const host=document.createElement("div");const root=createRoot(host);

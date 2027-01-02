@@ -464,6 +464,7 @@ export type ServerClass = {
     };
   }[];
 };
+export type ClassGrant = { id: number; at: number; studentId: string | null; scope: "chapter" | "lesson"; target: string };
 const token = (session: AccessSession) => session.remote!.token;
 export const teacherApi = {
   account: (s: AccessSession) => request<{ name: string; teacherId: string; school: string }>("/teacher/account", token(s), "GET", undefined, s.remote!.server),
@@ -496,6 +497,12 @@ export const teacherApi = {
       undefined,
       s.remote!.server,
     ),
+  grants: (s: AccessSession, classId: string) =>
+    request<ClassGrant[]>(`/teacher/classes/${classId}/grants`, token(s), "GET", undefined, s.remote!.server),
+  grant: (s: AccessSession, classId: string, body: { scope: "chapter" | "lesson"; target: string; student_id?: string }) =>
+    request(`/teacher/classes/${classId}/grants`, token(s), "POST", body, s.remote!.server),
+  removeGrant: (s: AccessSession, classId: string, grantId: number) =>
+    request(`/teacher/classes/${classId}/grants/${grantId}`, token(s), "DELETE", undefined, s.remote!.server),
   classes: (s: AccessSession) =>
     request<ServerClass[]>(
       "/teacher/classes",
