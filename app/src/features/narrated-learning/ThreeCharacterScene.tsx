@@ -24,6 +24,7 @@ type SceneInput = {
   clock: number;
   duration: number;
   speaking: boolean;
+  jaw?: number;
   speaker?: "human" | "robot";
   prop: SceneProp;
   outcome?: boolean;
@@ -151,7 +152,28 @@ function smile(
   );
 }
 
-function character(chapter: ChapterWorld, robot: boolean): Rig {
+// Small repeating weave, shared by the shirt and sleeves. Mipmaps tame
+// the fine thread contrast when the character is seen at phone size.
+function fabricTexture() {
+  const size = 32;
+  const data = new Uint8Array(size * size * 4);
+  for (let i = 0; i < size * size; i++) {
+    const x = i % size, y = Math.floor(i / size);
+    const thread = ((x >> 2) + (y >> 2)) % 2 ? x : y;
+    const value = [240, 196, 184, 223][thread % 4];
+    data.set([value, value, value, 255], i * 4);
+  }
+  const map = new T.DataTexture(data, size, size);
+  map.wrapS = map.wrapT = T.RepeatWrapping;
+  map.repeat.set(4, 4);
+  map.generateMipmaps = true;
+  map.minFilter = T.LinearMipmapLinearFilter;
+  map.magFilter = T.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+}
+
+export function character(chapter: ChapterWorld, robot: boolean, weave?: T.Texture, teacher=false): Rig {
   const palette = schemes[chapter];
   const root = new T.Group(),
     head = new T.Group();
@@ -161,7 +183,13 @@ function character(chapter: ChapterWorld, robot: boolean): Rig {
     dark = material("#24394d"),
     trim = material(palette.trim),
     white = material("#fffdf7");
-  const shell = material(palette.robot, 0.1),
+  if (weave) {
+    cloth.roughnessMap = weave;
+    cloth.roughness = .93;
+    cloth.bumpMap = weave;
+    cloth.bumpScale = .002;
+  }
+  const shell = new T.MeshPhysicalMaterial({ color: palette.robot, metalness: .1, roughness: .35, clearcoat: .45, clearcoatRoughness: .22 }),
     eyes: T.Group[] = [],
     arms: T.Group[] = [],
     forearms: T.Group[] = [],
@@ -187,7 +215,7 @@ function character(chapter: ChapterWorld, robot: boolean): Rig {
       sphere(head, shell, 0.19, side * 0.69, -0.04, 0).scale.set(0.45, 1, 1);
       sphere(head, trim, 0.105, side * 0.73, -0.04, 0.02).scale.x = 0.4;
     }
-    smile(head, trim, 0.16, -0.23, 0.47);
+    smile(head, trim, 0.16, -0.23, 0.47).name="smile";
     box(root, shell, 0.9, 0.86, 0.64, 0.22, 0, 0.95, 0);
     sphere(root, trim, 0.14, 0, 1.03, 0.35).scale.z = 0.25;
     sphere(root, white, 0.075, 0, 1.05, 0.39).scale.z = 0.2;
@@ -221,7 +249,7 @@ function character(chapter: ChapterWorld, robot: boolean): Rig {
         0.37 + Math.sin(i * 1.8) * 0.035,
         0.18,
       );
-    if (chapter === 4) {
+    if (chapter === 4 && !teacher) {
       const beard = sphere(head, hair, 0.23, 0, -0.23, 0.03);
       beard.scale.set(1.3, 0.55, 1.4);
     }
@@ -246,7 +274,7 @@ function character(chapter: ChapterWorld, robot: boolean): Rig {
       brow.rotation.z = Math.PI / 2 + side * 0.1;
     }
     sphere(head, skin, 0.065, 0, -0.035, 0.382).scale.set(0.8, 1, 1.25);
-    smile(head, dark, 0.13, -0.17, 0.34);
+    smile(head, dark, 0.13, -0.17, 0.34).name="smile";
     mesh(
       root,
       new T.CapsuleGeometry(0.3, 0.62, 7, 16),
@@ -266,7 +294,7 @@ function character(chapter: ChapterWorld, robot: boolean): Rig {
     robot ? 0.1 : 0.075,
     0,
     robot ? -0.23 : -0.19,
-    robot ? 0.48 : 0.36,
+    robot ? 0.49 : 0.36,
   );
   mouth.scale.set(1, 0.12, 0.18);
   for (const side of [-1, 1]) {
@@ -443,7 +471,8 @@ export default function ThreeCharacterScene(input: SceneInput) {
     const fill = new T.DirectionalLight(0xbadfff, 1.8);
     fill.position.set(5, 3, 5);
     world.add(fill);
-    const human = character(input.chapter, false),
+    const weave = software ? undefined : fabricTexture();
+    const human = character(input.chapter, false, weave),
       robot = character(input.chapter, true);
     world.add(human.root, robot.root);
     let prop = object(input.prop, input.chapter),
@@ -523,7 +552,7 @@ export default function ThreeCharacterScene(input: SceneInput) {
             : 0;
         rig.mouth.scale.y =
           state.speaking && state.speaker === which
-            ? 0.25 + Math.abs(Math.sin(state.clock / 84)) * 0.6
+            ? 0.1 + (state.jaw??0) * .86
             : 0.1;
         const blink = !reducedMotion && state.clock % 4100 > 3960 ? 0.12 : 1;
         for (const eye of rig.eyes) eye.scale.y = blink;
@@ -588,6 +617,7 @@ export default function ThreeCharacterScene(input: SceneInput) {
               mat.dispose();
           }
         });
+        weave?.dispose();
         renderer.dispose();
         renderer.domElement.remove();
       },
@@ -619,6 +649,7 @@ export default function ThreeCharacterScene(input: SceneInput) {
     input.clock,
     input.duration,
     input.speaking,
+    input.jaw,
     input.speaker,
     input.prop,
     input.outcome,

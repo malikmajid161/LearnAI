@@ -1,0 +1,23 @@
+.lesson-lab,.live-demo {min-width:0;overflow-wrap:anywhere}
+.live-board {padding:16px;border-radius:16px;background:var(--learn-tint);margin-block:16px}
+.live-row {display:grid;grid-template-columns:1fr auto;align-items:center;font-size:15px;margin-bottom:10px}
+.live-row>div {grid-column:1/-1;height:10px;background:#8994ab3d;border-radius:9px;margin-block:4px}
+.live-row i {display:block;background:linear-gradient(90deg,#2761d7,#579cf8);height:100%;border-radius:inherit}
+.live-row:nth-child(2) i {background:linear-gradient(90deg,#138777,#27b399)}
+.live-board output {display:block;text-align:center;font-size:clamp(16px,2.2cqw,21px);font-weight:700;font-variant-numeric:tabular-nums;white-space:pre-line}
+.live-demo label,.live-demo legend {display:block;font-weight:600}
+.live-demo label bdi {float:inline-end}
+.live-demo input[type=range] {display:block;width:100%;height:44px;accent-color:var(--learn-action);cursor:pointer}
+.live-demo fieldset {border:0;margin:0;padding:0;min-width:0}
+#root .live-demo fieldset button {margin:4px;margin-inline-start:0;min-height:44px;border-radius:12px;padding:8px 14px;white-space:normal}
+#root .live-demo button[aria-pressed=true] {background:var(--learn-action);color:white}
+.live-pixels {display:grid;grid-template-columns:repeat(5,1fr);max-width:240px;gap:1px;margin:0 auto 12px}
+.live-pixels span {display:grid;place-items:center;aspect-ratio:1;font-size:13px}
+.live-pixels span:nth-child(13) {outline:2px solid #32b4fc;z-index:1}
+.live-board svg {width:100%;max-width:440px;display:block;margin:auto}
+@media(prefers-reduced-motion:no-preference){.live-row i {transition:width .14s ease-out}}
+
+.live-curves {width:100%;max-height:150px}
+@media(prefers-reduced-motion:no-preference){.live-curves circle,.live-curves line {transition:all .14s ease-out}}
+.live-ruler {width:100%;max-height:110px}
+@media(prefers-reduced-motion:no-preference){.live-ruler path,.live-ruler line {transition:all .14s ease-out}}

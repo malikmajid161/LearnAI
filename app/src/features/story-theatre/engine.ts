@@ -1,3 +1,4 @@
+import {jawAt} from "../narrated-learning/jaw";
 // The story theatre engine: a virtual clock, jointed 2D actors, props and a few
 // camera-free actions (walk, reach, carry, give, toss, catch, think, speak).
 // A lesson is an async script that calls these actions in order. Owner: Majid.
@@ -22,6 +23,7 @@ export type HudState = {
   tone: "" | "good" | "bad";
 } | null;
 export interface Hooks {
+  afterLine?(id:string):void;
   caption(line: Line | null): void;
   hud(state: HudState): void;
   ribbon(count: number): void;
@@ -51,6 +53,7 @@ export class Actor {
   phase = 0;
   walkAmt = 0;
   talk = false;
+  jaw = 0;
   headRot = 0;
   blink = 1;
   face: Face = "smile";
@@ -117,7 +120,7 @@ export class Actor {
         "transform",
         `translate(-18,${d.headY - 6}) rotate(${Math.sin(this.t * 2) * 2 - this.walkAmt * Math.sin(this.phase * 2) * 6})`,
       );
-    const open = this.talk ? Math.abs(Math.sin(this.t * 14)) * 0.9 + 0.1 : 0;
+    const open = this.talk ? this.jaw : 0;
     if (this.robot) {
       rig.mouth.setAttribute("height", String(3 + open * 7));
       rig.mouth.setAttribute("opacity", open > 0.05 ? "1" : "0");
@@ -196,6 +199,8 @@ export class Theatre {
   private vt = 0;
   private raf = 0;
   private last = 0;
+  private models?:ReturnType<typeof import("./stage-actors").stageActors>;
+  private track = "";
   private audio: HTMLAudioElement | null = null;
   private audioDone: (() => void) | null = null;
   private speaker: Actor | null = null;
@@ -226,6 +231,11 @@ export class Theatre {
     this.layer.props = el("g", {}, this.svg);
     this.layer.fx = el("g", {}, this.svg);
     this.drawBackground();
+    if(lines[0]?.id.startsWith("l11.") && typeof window!=="undefined" && window.WebGL2RenderingContext){
+      void import("./stage-actors").then(({stageActors})=>{
+        if(this.svg.isConnected)this.models=stageActors(this.layer.actors);
+      }).catch(()=>{/* Keep the vector actors when WebGL is unavailable. */});
+    }
     this.tag = el("g", { opacity: 0 }, this.layer.fx);
     this.tagBg = el(
       "rect",
@@ -255,6 +265,7 @@ export class Theatre {
   destroy() {
     cancelAnimationFrame(this.raf);
     this.abort();
+    this.models?.dispose();
     this.svg.remove();
   }
 
@@ -278,8 +289,11 @@ export class Theatre {
         if (a.blinkT < -0.14) a.blinkT = 2.4 + Math.random() * 2.6;
         a.blink = a.blinkT < 0 ? 0.1 : 1;
       }
+      a.jaw=a.talk && !this.paused && this.audio && !this.audio.paused
+        ? jawAt(this.track,this.audio.currentTime) : 0;
       a.render();
     }
+    this.models?.paint(this.actors,this.vt,this.paused);
     for (const p of Object.values(this.props)) {
       const h = p.holder;
       if (h) {
@@ -793,6 +807,7 @@ export class Theatre {
     this.tagText.textContent =
       this.hooks.names[actor.id]?.[this.lang] ?? actor.id;
     this.tag.setAttribute("opacity", "1");
+    this.track=lineId+"."+this.audioLanguage;
     actor.talk = true;
     const others = Object.values(this.actors).filter((a) => a !== actor);
     others.forEach(
@@ -809,7 +824,8 @@ export class Theatre {
       this.tag.setAttribute("opacity", "0");
       this.speaker = null;
     }
-    await this.sleep(260);
+    this.hooks.afterLine?.(lineId);
+    await this.sleep(/[?؟]$/.test(line[this.audioLanguage].trim()) ? 650 : 280);
   }
   private play(url: string, fallbackMs: number) {
     return new Promise<void>((res, rej) => {
