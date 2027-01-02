@@ -1,3 +1,6 @@
+import { LessonLab } from "../story-theatre/LessonLab";
+import { StudyTools } from "./StudyTools";
+import { bridges } from "./bridges";
 import { isTeacherPreview } from "../access/teacher-preview";
 import { LESSON_SPEEDS, readLessonPosition, saveLessonPosition } from "../narrated-learning/lesson-position";
 import { LessonLanguages, useLessonLanguages } from "../narrated-learning/LessonLanguages";
@@ -156,19 +159,8 @@ export function StoryTheatre({
     [chapters, finish],
   );
 
-  // The story begins by itself as soon as the lesson opens.
-  useEffect(() => {
-    const stage = theatre.current;
-    if (!stage) return;
-    stage.setLang(language);
-    stage.audioLanguage = audioLanguage;
-    stage.setPaused(false);
-    setStarted(true);
-    setPlaying(true);
-    void play(startAt.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lines, audioUrls]);
-
+  const [zoom,setZoom] = useState(1);
+  useEffect(() => setZoom(1), [index]);
   // Language, speed and sound reach the stage; a language change restarts the chapter.
   useEffect(() => {
     const stage = theatre.current;
@@ -207,7 +199,7 @@ export function StoryTheatre({
       stage.audioLanguage = audioLanguage;
       stage.setPaused(false);
       setPlaying(true);
-      void play(0);
+      void play(startAt.current);
       return;
     }
     stage.setPaused(playing);
@@ -236,23 +228,14 @@ export function StoryTheatre({
       className="story-player story-theatre"
       aria-label={t("Lesson story", "سبق کی کہانی")}
     >
-      <nav
-        className="story-chapters"
-        aria-label={t("Story chapters", "کہانی کے حصے")}
-      >
-        {chapters.map((chapter, i) => (
-          <button
-            type="button"
-            key={chapter.id}
-            aria-current={index === i ? "step" : undefined}
-            onClick={() => jump(i)}
-          >
-            <span>{String(i + 1).padStart(2, "0")}</span>
-            {chapter.title[language]}
-          </button>
-        ))}
-      </nav>
+      <StudyTools key={prefix} {...{prefix,chapters,lines,index,jump,zoom}} scale={setZoom} play={()=>{if(!playing)toggle()}}
+        pause={()=>{if(playing){theatre.current?.setPaused(true);setPlaying(false)}}} />
       <div className="story-screen theatre-screen" data-playing={playing}>
+        {!started && <div className="study-cover">
+          <span>{t("The idea","آج کا سبق")}</span>
+          <strong>{bridges[prefix]?.[language==="ur"?1:0]}</strong>
+          <button className="story-play" onClick={toggle}>▶ {startAt.current ? t("Continue","جاری رکھیں") : t("Start lesson","سبق شروع کریں")}</button>
+        </div>}
         {checkingIn && !playing && !ended && (
           <div className="story-check-in" role="status">
             <button type="button" onClick={toggle}>
@@ -260,7 +243,9 @@ export function StoryTheatre({
             </button>
           </div>
         )}
-        <div ref={host} className="theatre-host" />
+        <div className="study-viewport" tabIndex={zoom>1?0:undefined}>
+          <div ref={host} className="theatre-host" style={{width:zoom*100+"%",height:zoom*100+"%"}} />
+        </div>
         {hud && (
           <div className="theatre-hud" data-tone={hud.tone} aria-live="polite">
             {hud.icon && <HudIcon name={hud.icon} />}
@@ -305,8 +290,8 @@ export function StoryTheatre({
             {started
               ? ""
               : t(
-                  "Press Start. The characters explain everything themselves.",
-                  "شروع دبائیں۔ کردار سب کچھ خود سمجھائیں گے۔",
+                  chapters[index].title.en,
+                  chapters[index].title.ur,
                 )}
           </p>
         )}
@@ -381,6 +366,8 @@ export function StoryTheatre({
           </button>
         </div>
       </div>
+      {(done.size>0 || ended) && <LessonLab key={prefix} prefix={prefix} finished={ended}
+        pause={()=>{theatre.current?.setPaused(true);setPlaying(false)}}/>}
       <NextStepDialog show={ended && saved === true} />
       {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">

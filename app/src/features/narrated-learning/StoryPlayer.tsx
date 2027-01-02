@@ -1,3 +1,6 @@
+import { LessonLab } from "../story-theatre/LessonLab";
+import { StudyTools } from "../story-theatre/StudyTools";
+import { bridges } from "../story-theatre/bridges";
 import { isTeacherPreview } from "../access/teacher-preview";
 import { LESSON_SPEEDS, readLessonPosition, saveLessonPosition } from "./lesson-position";
 import { LessonLanguages, useLessonLanguages } from "./LessonLanguages";
@@ -65,6 +68,7 @@ export function StoryPlayer({
   const mediaLanguages = useLessonLanguages();
   const { audioLanguage, captionLanguage } = mediaLanguages;
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
+  const [scale,setScale]=useState(1);
   const lessonKey = scenes[0]?.id ?? "story";
   const [index, setIndex] = useState(() =>
     readLessonPosition(lessonKey, scenes.length),
@@ -98,6 +102,11 @@ export function StoryPlayer({
   completionCallback.current = onComplete;
   beatCallback.current = onBeatComplete;
   const beat = scenes[index];
+  const prefix = "l" + lessonKey.split(".").slice(0,2).join("");
+  const tools = useMemo(()=>({
+    chapters: chapters.map((title,i)=>({id:"c"+(i+1),title})),
+    lines: scenes.map((scene,i)=>({...scene.text,who:scene.speaker,id:prefix+".c"+(scene.chapter+1)+"."+i})),
+  }),[chapters,scenes,prefix]);
   // Looked up once per lesson and language, not on every animation frame.
   const voices = useMemo(() => {
     const ordered = [...clips].sort(
@@ -262,13 +271,20 @@ export function StoryPlayer({
 
   return (
     <section
-      className="story-player"
+      className={bridges[prefix] ? "story-player study-player" : "story-player"}
       aria-label={t(
         "Narrated character lesson",
         "کرداروں کے ساتھ بیان کیا گیا سبق",
       )}
     >
-      <nav
+      {bridges[prefix] ? <>
+        <StudyTools key={prefix} {...tools} prefix={prefix} index={beat.chapter} play={()=>{if(ended)select(0);setError(false);setPlaying(true)}} pause={()=>setPlaying(false)}
+          zoom={scale} scale={setScale} jump={i=>{
+            const target=scenes.findIndex(scene=>scene.chapter===i);
+            if(target>=0){select(target);setPlaying(true);setScale(1)}
+          }}/>
+        {!playing && !elapsed && !ended && <p className="study-root">{bridges[prefix][language==="ur"?1:0]}</p>}
+      </> : <nav
         className="story-chapters"
         aria-label={t("Story chapters", "کہانی کے حصے")}
       >
@@ -285,7 +301,7 @@ export function StoryPlayer({
             {chapter[language]}
           </button>
         ))}
-      </nav>
+      </nav>}
       <div
         className="story-screen"
         data-speaker={beat.speaker}
@@ -314,6 +330,8 @@ export function StoryPlayer({
             <path d="m15 15 6 6M10 7v6M7 10h6" />
           </svg>
         </button>
+        <div className="study-viewport" tabIndex={scale>1?0:undefined}>
+        <div style={{position:"relative", width:scale*100+"%",height:scale*100+"%"}}>
         <div
           className="story-room"
           style={
@@ -391,6 +409,7 @@ export function StoryPlayer({
             <span>{t("Robo", "روبو")}</span>
           </div>
         )}
+        </div></div>
         <div className="story-captions" lang={captionLanguage} dir={captionLanguage === "ur" ? "rtl" : "ltr"}>
           <b>
             {beat.speaker === "sana"
@@ -491,6 +510,7 @@ export function StoryPlayer({
           </button>
         </div>
       </div>
+      {ended && <LessonLab key={prefix} prefix={prefix} finished={ended} pause={()=>setPlaying(false)}/>}
       <NextStepDialog show={ended && saved} />
       {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">
