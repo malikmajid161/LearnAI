@@ -234,7 +234,7 @@ async function chapter2(t: Theatre) {
   t.ribbon(3);
   t.hud("search", T("Looking for a match...", "ملاپ ڈھونڈ رہا ہے..."), 3, "");
   await t.sleep(1700);
-  t.hud("unlock", T("Robo, 94% sure", "روبو، ۹۴٪ یقین"), 3, "good");
+  t.hud("unlock", T("Robo: match", "روبو: ملاپ"), 3, "good");
   await Promise.all([t.say(robo, L("c2.10")), t.hop(robo, 2)]);
   // Ali has no examples in the phone.
   await t.walk(sana, 345);
@@ -248,7 +248,7 @@ async function chapter2(t: Theatre) {
   await Promise.all([t.rest(robo, 0, 300), t.carryPose(ali, 1, 350)]);
   t.hud("search", T("Looking for a match...", "ملاپ ڈھونڈ رہا ہے..."), 0, "");
   await t.sleep(1400);
-  t.hud("cross", T("No match, 12%", "ملاپ نہیں، ۱۲٪"), 0, "bad");
+  t.hud("cross", T("No match", "ملاپ نہیں"), 0, "bad");
   await t.say(ali, L("c2.12"));
   await t.say(sana, L("c2.13"));
   await t.say(rabia, L("c2.14"));
@@ -369,7 +369,7 @@ async function chapter4(t: Theatre) {
   await t.say(sana, L("c4.1"));
   t.hud("search", T("Looking...", "دیکھ رہا ہے..."), 0, "");
   await t.sleep(1200);
-  t.hud("cat", T("Cat, 80% sure", "بلی، ۸۰٪ یقین"), 0, "");
+  t.hud("cat", T("Guess: cat", "اندازہ: بلی"), 0, "");
   await t.say(robo, L("c4.2"));
   await t.carryPose(sana, 1, 300);
   await t.say(sana, L("c4.3"));
@@ -433,7 +433,7 @@ async function chapter5(t: Theatre) {
     T("3  Guess", "۳  اندازہ"),
   ]);
   t.ribbon(3);
-  t.hud("unlock", T("Robo, 94% sure", "روبو، ۹۴٪ یقین"), 3, "good");
+  t.hud("unlock", T("Robo: match", "روبو: ملاپ"), 3, "good");
   await t.say(sana, L("c5.4"));
   await t.rest(ali, 1, 300);
   await t.say(robo, L("c5.5"));
