@@ -6,6 +6,7 @@ import {
   passedChaptersIn,
   recordChapterPass,
 } from "@learnai/progress/unlocks";
+import { chapterIsGranted, readGrants } from "@learnai/progress/grants";
 import { readPreviewResults } from "../../../../chapters/ch01_what_is_ai/ui/quiz/preview-results";
 import { readProgress } from "../../../../chapters/ch02_data_the_fuel_of_ai/ui/progress/store";
 import { readAccessSession } from "./preview-access";
@@ -27,7 +28,10 @@ export function chapterPassed(chapter: number, session = readAccessSession()) {
 }
 
 export function chapterBlocker(chapter: number) {
-  return blockingChapter(chapter, readAccessSession()?.role ?? null, chapterPassed);
+  const session = readAccessSession();
+  // A teacher grant (FR-ACC-007) opens that chapter without the earlier passes.
+  if (session?.role === "student" && chapterIsGranted(readGrants(localStorage, session), chapter)) return null;
+  return blockingChapter(chapter, session?.role ?? null, chapterPassed);
 }
 
 /** Persist passes as they happen, so a later failed retake cannot relock a chapter. */

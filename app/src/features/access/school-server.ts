@@ -11,6 +11,7 @@ import {
   lessonCount,
   resetCourseProgress,
 } from "./course-progress";
+import { saveGrants } from "@learnai/progress/grants";
 import { signInLocalStudent, type AccessSession } from "./preview-access";
 
 const serverKey = "learnai.school-server.v1";
@@ -296,6 +297,10 @@ export function syncProgress(session: AccessSession): Promise<void> {
   const run = async () => {
     const remote = session.remote;
     if (!remote || session.role !== "student") return;
+    // Teacher grants ride along with each sync; a failure here must never stop progress from syncing.
+    try {
+      saveGrants(localStorage, session, await request("/me/grants", remote.token, "GET", undefined, remote.server));
+    } catch { /* keep the last copy */ }
     for (let attempt = 0; ; attempt++) {
       const saved = await request<{ version: number; data: ProgressData }>(
         "/me/progress",

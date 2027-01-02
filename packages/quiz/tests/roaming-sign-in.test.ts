@@ -10,6 +10,7 @@ it("loads server progress into a fresh computer during normal student sign-in",a
    expect(JSON.parse(init!.body as string)).toEqual({classCode:"K7M2-Q9XB",studentId:"student01",pin:"student-password"});
    return new Response(JSON.stringify({token:"test-token",role:"student",id:"student-uuid",name:"Ali",classId:"class-uuid"}));
   }
+  if(input.endsWith("/me/grants")) return new Response(JSON.stringify([["chapter","5"]]));
   expect(input).toBe("http://192.168.1.50:8100/me/progress");
   expect(init?.method).toBe("GET");
   return new Response(JSON.stringify({version:1,data:progress}));
@@ -20,5 +21,6 @@ it("loads server progress into a fresh computer during normal student sign-in",a
  const prefix='learnai.dashboard.v1.["class-uuid","student","student-uuid"].';
  expect(localStorage.getItem(prefix+"lesson.1.1")).toBe(progress["dash.lesson.1.1"]);
  expect(localStorage.getItem(prefix+"activity.1.1")).toBe(progress["dash.activity.1.1"]);
- expect(fetcher).toHaveBeenCalledTimes(2);
+ expect(localStorage.getItem('learnai.grants.v1.["class-uuid","student-uuid"]')).toBe('[["chapter","5"]]');
+ expect(fetcher).toHaveBeenCalledTimes(3);
 });
