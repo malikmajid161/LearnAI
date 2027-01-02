@@ -61,6 +61,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
     { id: "training", href: "#/image-training", icon: "⚙", label: t("Training Lab", "ٹریننگ لیب") },
     { id: "tools", href: "#/ai-tools", icon: "✦", label: t("AI Tools", "اے آئی ٹولز") },
     { id: "project", href: "#/final-project", icon: "⚑", label: t("Final project", "فائنل پراجیکٹ") },
+    { id: "revision", href: "#/revision", icon: "↻", label: t("Revision", "دہرائی") },
     { id: "marks", href: "#/my-marks", icon: "★", label: t("My marks", "میرے نمبر") },
     { id: "quiz", href: `#/chapter/${quizChapter}/quiz`, icon: "✓", label: teacherPreview ? t("Quiz preview", "کوئز کی جھلک") : t("Quizzes", "کوئز") },
   ];
