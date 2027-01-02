@@ -172,3 +172,13 @@
   font-weight: 650;
   cursor: pointer;
 }
+
+/* Phones: the story frame stays pinned at the top like a video player; controls, captions and the lab scroll beneath it. */
+@media (max-width: 700px) {
+  .story-player.story-theatre .story-screen.theatre-screen {
+    position: sticky;
+    top: var(--story-pin-top, 0px);
+    z-index: 20;
+    box-shadow: 0 6px 14px rgba(8, 24, 48, .18);
+  }
+}

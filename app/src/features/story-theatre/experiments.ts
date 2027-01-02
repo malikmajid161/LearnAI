@@ -68,7 +68,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
  l31(n,t){
   const near=Math.min(Math.abs(n-2),Math.abs(n-4)),far=Math.min(Math.abs(n-8),Math.abs(n-10));
   return {title:t("Robo’s nearest example","روبو کی قریب ترین مثال"),
-   lesson:t("Robo stores labelled ball sizes. Tray A has 2 and 4 cm, B has 8 and 10 cm. For a 5 cm ball the closest example is 4, so its label A is copied.","روبو کے پاس ٹرے A کے 2 اور 4، ٹرے B کے 8 اور 10 سینٹی میٹر کے گیند ہیں۔ 5 کے سب سے قریب 4 ہے، اس لیے اس کا لیبل A لیا۔"),
+   lesson:t("In the story Robo looks at width and weight. To keep one clue on the screen, use width only. Robo stores labelled ball sizes. Tray A has 2 and 4 cm, B has 8 and 10 cm. For a 5 cm ball the closest example is 4, so its label A is copied.","کہانی میں روبو چوڑائی اور وزن دیکھتا ہے۔ اسکرین پر ایک ہی سراغ رکھنے کے لیے صرف چوڑائی استعمال کریں۔ روبو کے پاس ٹرے A کے 2 اور 4، ٹرے B کے 8 اور 10 سینٹی میٹر کے گیند ہیں۔ 5 کے سب سے قریب 4 ہے، اس لیے اس کا لیبل A لیا۔"),
    control:t("New diameter · cm","نیا قطر · سینٹی میٹر"),max:12,start:5,
    bars:[[t("Distance to A","A سے فرق"),near,8],[t("Distance to B","B سے فرق"),far,8]],
    result:near===far?t("Tie · ask a person","برابر فاصلہ، کسی سے پوچھیں"):t("Closest tray ","قریب کی ٹرے ")+(near<far?"A":"B"),
@@ -85,7 +85,7 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
  l33(n,t){
   const a=Math.abs(n-1),b=Math.abs(n-7);
   return {title:t("Group books without labels","بغیر لیبل کتابوں کے گروہ"),
-   lesson:t("Count sports words on a page. Two groups currently average 1 and 7. A page with 2 is nearer 1. Move a new page between groups using only its count.","صفحے پر کھیل کے الفاظ گنیں۔ دو گروہوں کی اوسط 1 اور 7 ہے۔ دو لفظ والا صفحہ 1 کے قریب ہے۔ نیا صفحہ صرف گنتی کے مطابق رکھیں۔"),
+   lesson:t("In the story the books are grouped by pages and pictures. To keep one clue on the screen, count sports words on a page. Two groups currently average 1 and 7. A page with 2 is nearer 1. Move a new page between groups using only its count.","کہانی میں کتابیں صفحات اور تصویروں سے گروہوں میں رکھی گئیں۔ اسکرین پر ایک ہی سراغ رکھنے کے لیے صفحے پر کھیل کے الفاظ گنیں۔ دو گروہوں کی اوسط 1 اور 7 ہے۔ دو لفظ والا صفحہ 1 کے قریب ہے۔ نیا صفحہ صرف گنتی کے مطابق رکھیں۔"),
    control:t("Sports words","کھیل کے الفاظ"),max:8,start:2,
    bars:[[t("Gap from 1","1 سے فرق"),a,7],[t("Gap from 7","7 سے فرق"),b,7]],
    result:a===b?t("Equal distance","برابر فاصلہ"):t("Nearest centre · ","قریب ترین مرکز · ")+(a<b?1:7),

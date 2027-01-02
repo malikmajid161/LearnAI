@@ -61,3 +61,11 @@ it("4.3 numbers are isolated in Urdu so the line reads in order", () => {
   expect(r).toContain("\u20660.00520\u2069");
   expect(en("l43", 3).result).not.toContain("\u2066");
 });
+
+it("3.1 and 3.3 labs say how their single clue relates to the story (English and Urdu)", () => {
+  expect(en("l31", 5).lesson).toContain("width and weight");
+  expect(en("l31", 5).lesson).toContain("use width only");
+  expect(en("l33", 2).lesson).toContain("pages and pictures");
+  expect(ur("l31", 5).lesson).toContain("چوڑائی اور وزن");
+  expect(ur("l33", 2).lesson).toContain("صفحات اور تصویروں");
+});
