@@ -58,8 +58,9 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  <div className="moment-top"><button onClick={()=>show(mode==="play"?"help":"play")}>{mode==="play"?t("How it works","طریقہ"):t("Back","واپس")}</button>
  <button className="moment-next" onClick={resume}>{t("Continue","جاری رکھیں")} ▶</button></div>
  {mode==="quiz"?<WorkedExample prefix={id}/>:mode==="help"?<div className="moment-help"><strong>{data?.title??t("Mango inspection","آموں کی جانچ")}</strong><p>{data?.lesson??t("Brown marks mean damage. Fruit at or above the selected score is stopped. Compare mistakes on both sides.","بھورا نشان خرابی ہے۔ چنی ہوئی حد یا زیادہ پر آم رکتا ہے۔ دونوں طرف غلطیاں دیکھیں۔")}</p><p>{data?.why}</p></div>:<>
- <strong className="moment-goal">{win?t("Challenge complete","مقصد پورا ہوا"):ur?u:en}</strong>
+ <strong className="moment-goal" data-win={win||undefined}>{win?"★ "+t("Challenge complete","مقصد پورا ہوا"):ur?u:en}</strong>
  <div className="moment-scene">
+ {win&&<span className="moment-burst" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{"--a":i*20+"deg","--d":58+(i%3)*24+"px","--c":["#ffd23f","#3ddc97","#4da3ff"][i%3]} as React.CSSProperties}/>)}</span>}
  {id==="l11"?<div className="scan-unit" dir="ltr"><div className="scan-face">
  <Suspense fallback={null}><Scan/></Suspense>
  {points.map(([x,y],i)=><button key={i} aria-label={t("Clue ","نشان ")+(i+1)} aria-pressed={mask.includes(i)} style={{left:x+"%",top:y+"%"}} onClick={()=>{

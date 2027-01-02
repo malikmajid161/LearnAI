@@ -47,3 +47,11 @@
 @media(max-width:600px){#root .story-screen:has(>.moment:not([data-lesson=l11])){min-height:485px}.moment-scene>canvas{object-fit:cover;max-width:100%;border-radius:16px}.moment-scene{min-height:115px}.moment .live-pixels{width:132px}}
 @media(prefers-reduced-motion:no-preference){.drive-car{animation:drive-across 2.5s ease-in both}.crowd i{animation:enter-moment .28s ease-out}}
 @keyframes drive-across{to{transform:translateX(650px)}}
+
+.moment-goal[data-win]{color:#ffd23f}
+.moment-burst{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:5}
+.moment-burst i{position:absolute;width:9px;height:9px;border-radius:2px;background:var(--c);opacity:0;transform:rotate(var(--a)) translateY(0)}
+@media(prefers-reduced-motion:no-preference){.moment-burst i{animation:moment-burst .95s cubic-bezier(.2,.8,.3,1) forwards}.moment-goal[data-win]{animation:goal-pop .45s cubic-bezier(.3,1.6,.5,1)}}
+@media(prefers-reduced-motion:reduce){.moment-burst i:nth-child(3n){opacity:.9;transform:rotate(var(--a)) translateY(calc(-1 * var(--d)))}}
+@keyframes moment-burst{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.4)}}
+@keyframes goal-pop{0%{transform:scale(.85)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
