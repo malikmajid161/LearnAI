@@ -51,7 +51,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
   const completed = courseProgress().completed;
   const nextChapter = chapterLessons.findIndex((ids) => ids.some((id) => !completed.has(id))) + 1;
   const quizChapter = chapterFromRoute?.[1] ?? (nextChapter || 4);
-  const active = teacherPreview && hash === "#/my-marks" ? "home" : hash === "#/model-lab" ? "lab" : hash === "#/training-lab" || hash === "#/image-training" ? "training" : hash === "#/dataset-builder" ? "dataset" : hash === "#/ai-tools" ? "tools" : hash === "#/my-marks" ? "marks" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
+  const active = teacherPreview && hash === "#/my-marks" ? "home" : hash === "#/model-lab" ? "lab" : hash === "#/training-lab" || hash === "#/image-training" ? "training" : hash === "#/dataset-builder" ? "dataset" : hash === "#/ai-tools" ? "tools" : hash === "#/final-project" ? "project" : hash === "#/my-marks" ? "marks" : !activityOne && (hash.endsWith("/quiz") || hash.endsWith("/practice")) ? "quiz"
     : chapterFromRoute || hash === "#dashboard-course" ? "course" : "home";
   const links = [
     { id: "home", href: "#/home", icon: "⌂", label: t("Home", "ہوم") },
@@ -60,6 +60,7 @@ export function CourseWorkspace({ children }: { children: ReactNode }) {
     { id: "dataset", href: "#/dataset-builder", icon: "▦", label: t("Dataset Builder", "ڈیٹا سیٹ بلڈر") },
     { id: "training", href: "#/image-training", icon: "⚙", label: t("Training Lab", "ٹریننگ لیب") },
     { id: "tools", href: "#/ai-tools", icon: "✦", label: t("AI Tools", "اے آئی ٹولز") },
+    { id: "project", href: "#/final-project", icon: "⚑", label: t("Final project", "فائنل پراجیکٹ") },
     { id: "revision", href: "#/revision", icon: "↻", label: t("Revision", "دہرائی") },
     { id: "marks", href: "#/my-marks", icon: "★", label: t("My marks", "میرے نمبر") },
     { id: "quiz", href: `#/chapter/${quizChapter}/quiz`, icon: "✓", label: teacherPreview ? t("Quiz preview", "کوئز کی جھلک") : t("Quizzes", "کوئز") },

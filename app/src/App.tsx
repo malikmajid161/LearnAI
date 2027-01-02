@@ -17,6 +17,7 @@ import { TrainingLab } from "./features/training-lab/TrainingLab";
 import { DatasetBuilder } from "./features/dataset-builder/DatasetBuilder";
 import { ImageTraining } from "./features/image-training/ImageTraining";
 import { ToolsGuide } from "./features/tools-guide/ToolsGuide";
+import { FinalProject } from "./features/final-project/FinalProject";
 import { Revision } from "./features/revision/Revision";
 // Routes the learning app and coordinates the Chapter 1 runtime. Owner: Majid.
 import { ChapterTwo } from "../../chapters/ch02_data_the_fuel_of_ai/ui/ChapterTwo";
@@ -101,6 +102,7 @@ export function App() {
   if (page === "dataset-builder") return <DatasetBuilder />;
   if (page === "image-training") return <ImageTraining />;
   if (page === "tools-guide") return <ToolsGuide />;
+  if (page === "final-project") return <FinalProject />;
   if (page === "revision") return <Revision />;
   if (page === "my-marks") return isTeacherPreview() ? <LearningDashboard /> : <MyMarks />;
   if (page === "lesson") return <UniformLessonStory lesson="1.1" />;
