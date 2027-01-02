@@ -1,7 +1,8 @@
-// Synthetic examples only. Values are integers and the control range is inclusive.
+// Teaching examples. Where a lesson trains or measures something (4.3), the numbers come from the same functions as its Activity.
+import {meanSquaredError,nearestRegression,wateringTrain,wateringValidation} from "../guided-learning/computation";
 type Translate=(english:string,urdu:string)=>string;
 export type Experiment={
- title:string; lesson:string; control:string; max:number; start:number;
+ title:string; lesson:string; control:string; min?:number; max:number; start:number;
  options?:string[]; result:string; why:string;
  bars?:[string,number,number][]; pixels?:number[]; line?:number[];
 };
@@ -91,13 +92,21 @@ export const experiments:Record<string,(n:number,t:Translate)=>Experiment>={
    why:a===b?t("The page is exactly between the centres, so the rule needs a tie-break, such as asking a person. This is one assignment step with fixed centres.","صفحہ دونوں مراکز کے عین درمیان ہے، اس لیے فیصلے کے لیے واضح اصول چاہیے، مثلاً کسی انسان سے پوچھنا۔ یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔"):t("This is one assignment step with fixed centres. A clustering algorithm can then recompute each mean. A person checks the books before naming a group.","یہ مقررہ مراکز کے ساتھ ایک مرحلہ ہے۔ اگلے مرحلے میں ہر گروہ کی اوسط دوبارہ نکل سکتی ہے۔ نام دینے سے پہلے انسان کتابیں دیکھتا ہے۔")};
  },
  l43(n,t){
-  const train=[50,70,85,95,100],check=[50,70,80,70,55];
-  return {title:t("When practice scores mislead","جب مشق کے نمبر دھوکا دیں"),
-   lesson:t("Five saved versions each saw the same training mangoes. Compare them on twenty separate validation fruit. Each correct fruit adds five percentage points. These are illustrative scores.","پانچ ماڈلوں کی تربیت ایک ہی آموں پر ہوئی۔ بیس الگ آموں پر ان کا موازنہ کریں۔ ہر درست آم سے پانچ فیصد پوائنٹ بڑھتے ہیں۔ یہ فرضی نتائج ہیں۔"),
-   control:t("Training rounds","تربیتی دور"),max:4,start:1,
-   bars:[[t("Training %","تربیت ٪"),train[n],100],[t("Validation %","الگ جانچ ٪"),check[n],100]],
-   result:t("Gap · ","فرق · ")+(train[n]-check[n])+t(" points"," پوائنٹ"),
-   why:n<2?t("Both scores rise together at first. The model is learning a pattern that transfers.","شروع میں دونوں نمبر ساتھ بڑھتے ہیں۔ ماڈل نئی مثالوں پر بھی کام کرنے والا نمونہ سیکھ رہا ہے۔"):t("Validation peaks at round 2. Later rounds fit practice details too closely. Keep a separate final test for the chosen version.","دوسرے دور میں الگ جانچ بہترین ہے۔ پھر مشق کی خاص باتیں زیادہ یاد ہوتی ہیں۔ منتخب ماڈل کا آخری امتحان الگ رکھیں۔")};
+  const iso=(x:string)=>t(x,"\u2066"+x+"\u2069"),k=Math.max(1,n),fit=(j:number)=>{
+    const predict=(train:typeof wateringTrain)=>(x:number)=>nearestRegression(train,x,j);
+    return {training:meanSquaredError(wateringTrain,predict(wateringTrain)),validation:meanSquaredError(wateringValidation,predict(wateringTrain))};
+  };
+  const all=Array.from({length:17},(_,i)=>fit(i+1)),best=all.reduce((m,x,i)=>x.validation<all[m].validation?i:m,0)+1;
+  const {training,validation}=fit(k),top=Math.max(...all.map(x=>Math.max(x.training,x.validation)));
+  const scale=(x:number)=>Math.round(1000*x*10)/10;
+  return {title:t("Choose k with the validation days","جانچ والے دنوں سے k چنیں"),
+   lesson:t("Seventeen garden days teach the model. Sixteen different days, the validation days, check it. To guess the water for a day, average its k closest teaching days. The error is measured the same way as in the Activity. Try k = 1, then k = "+best+", then a large k.","سترہ باغ کے دن ماڈل کو سکھاتے ہیں۔ سولہ الگ دن، یعنی جانچ کے دن، اسے پرکھتے ہیں۔ کسی دن کا پانی معلوم کرنے کے لیے اس کے k قریب ترین سکھانے والے دنوں کی اوسط لیں۔ غلطی وہی ناپی جاتی ہے جو ایکٹیویٹی میں ہے۔ پہلے k = 1، پھر k = "+best+"، پھر بڑا k آزمائیں۔"),
+   control:t("Days averaged (k)","اوسط میں دنوں کی تعداد (k)"),min:1,max:17,start:3,
+   bars:[[t("Teaching error ×0.001","سکھانے کی غلطی ×0.001"),scale(training),scale(top)],[t("Validation error ×0.001","جانچ کی غلطی ×0.001"),scale(validation),scale(top)]],
+   result:iso("k = "+k)+" · "+t("Teaching ","سکھانا ")+iso(training.toFixed(5))+" · "+t("Validation ","جانچ ")+iso(validation.toFixed(5)),
+   why:k===best?t("Of all 17 choices this k has the lowest validation error. Keep the final test sealed until you have chosen.","سترہ میں سے اس k پر جانچ کی غلطی سب سے کم ہے۔ انتخاب کرنے تک آخری ٹیسٹ بند رکھیں۔"):
+     k<best?t("Each teaching day finds itself or a close copy, so teaching error is low, but new days are guessed worse. This is overfitting.","ہر سکھانے والا دن خود کو یا اپنے قریبی دن کو پا لیتا ہے، اس لیے سکھانے کی غلطی کم ہے، مگر نئے دنوں کا اندازہ بگڑتا ہے۔ یہ اوور فٹنگ ہے۔"):
+     t("Averaging so many days smooths away the real pattern, so both errors are high. This is underfitting.","اتنے زیادہ دنوں کی اوسط اصل رجحان مٹا دیتی ہے، اس لیے دونوں غلطیاں بڑی ہیں۔ یہ انڈر فٹنگ ہے۔")};
  },
  l51(n,t){
   const score=3*n+2;

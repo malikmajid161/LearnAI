@@ -32,3 +32,32 @@ it("6.1 sentence ends with a full stop in both languages and shows the real diff
   expect(ur("l61", 0).why).toMatch(/80۔$/);
   expect(en("l61", 80).why).toContain("blends in");
 });
+
+import { calculateScene, initialSettings } from "../../../app/src/features/guided-learning/scene-state";
+
+it("4.3 lab uses the same calculation as the Activity for every k, and explains both ends", () => {
+  const metric = (k: number, key: string) =>
+    calculateScene("complexity", { ...initialSettings, neighbours: k }).metrics.find((m) => m.key === key)!.value;
+  for (let k = 1; k <= 17; k++) {
+    const r = en("l43", k).result;
+    expect(r).toContain(`Teaching ${metric(k, "trainingError")}`);
+    expect(r).toContain(`Validation ${metric(k, "validationError")}`);
+  }
+  expect(en("l43", 1).result).toContain("Teaching 0.00000");
+  expect(en("l43", 1).why).toContain("overfitting");
+  expect(en("l43", 17).why).toContain("underfitting");
+  const best = Array.from({ length: 17 }, (_, i) => i + 1).filter((k) => en("l43", k).why.startsWith("Of all 17"));
+  expect(best.length).toBe(1);
+  const lowest = Math.min(...Array.from({ length: 17 }, (_, i) => Number(metric(i + 1, "validationError"))));
+  expect(Number(metric(best[0], "validationError"))).toBe(lowest);
+  expect(en("l43", 3).lesson).toContain(`k = ${best[0]}`);
+  expect(ur("l43", 1).why).toContain("اوور فٹنگ");
+  expect(en("l43", 0).result).toContain("k = 1");
+});
+
+it("4.3 numbers are isolated in Urdu so the line reads in order", () => {
+  const r = ur("l43", 3).result;
+  expect(r).toContain("\u2066k = 3\u2069");
+  expect(r).toContain("\u20660.00520\u2069");
+  expect(en("l43", 3).result).not.toContain("\u2066");
+});

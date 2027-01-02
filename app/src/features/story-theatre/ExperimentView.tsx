@@ -11,7 +11,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  const [value,set]=useState<number>();
  if(!build)return null;
  const n=value??build(0,t).start;
- const {title,lesson,control,max,options,result,why,bars,pixels,line}=build(n,t);
+ const {title,lesson,control,min=0,max,options,result,why,bars,pixels,line}=build(n,t);
  function update(next:number){change();set(next)}
  return <section className="live-demo" dir={language==="ur"?"rtl":"ltr"}>
    <h3>{title}</h3><p>{lesson}</p>
@@ -31,7 +31,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
      <output aria-live="polite"><bdi>{result}</bdi></output>
    </div>
    {options?<fieldset><legend>{control}</legend>{options.map((item,i)=><button key={i} type="button" aria-pressed={n===i} onClick={()=>update(i)}>{item}</button>)}</fieldset>:
-    <label>{control} <bdi>{n}</bdi><input dir="ltr" type="range" min={0} max={max} value={n} onChange={e=>update(Number(e.target.value))}/></label>}
+    <label>{control} <bdi>{n}</bdi><input dir="ltr" type="range" min={min} max={max} value={n} onChange={e=>update(Number(e.target.value))}/></label>}
    <p>{why}</p>
  </section>
 }
