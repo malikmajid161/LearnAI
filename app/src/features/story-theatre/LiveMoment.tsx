@@ -41,6 +41,7 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  const {language}=useInterfaceLanguage(),ur=language==="ur";
  const t=(e:string,u:string)=>ur?u:e;
  const [v,set]=useState<number>();
+ const [locked,lock]=useState(false);
  const [mask,hide]=useState<number[]>([]);
  const [drive,run]=useState(0);
  const [mode,show]=useState<"play"|"help"|"quiz">("play");
@@ -49,21 +50,24 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  const data=build?.(n,t);
  const [goal,en,u]=targets[id];
  const values=data?.curves?.[1].values;
- const win=v!==undefined&&(values?values[n-1]===Math.min(...values):n===goal);
+ const scan=id==="l11";
+ const win=scan?locked&&n===2:v!==undefined&&(values?values[n-1]===Math.min(...values):n===goal);
  const mango=fruit?inspectFruit(n):null;
  const pick=(a:number,label:string|number,style?:React.CSSProperties)=><button type="button" key={a} style={style} aria-pressed={a===n} onClick={()=>set(a)}>{label}</button>;
  const pair=(minus:string,plus:string)=><><button disabled={!n} onClick={()=>{run(0);set(n-1)}}>− {minus}</button><strong>{n}</strong><button disabled={n===data.max} onClick={()=>{run(0);set(n+1)}}>+ {plus}</button></>;
- const result=id==="l11"?(n>2?t("Access denied · fewer than 8 clues","آٹھ سے کم نشان، شناخت نامنظور"):t("Unlocked · at least 8 clues","کم از کم آٹھ نشان، فون کھل گیا")):mango?t("Correct ","درست ")+mango.correct+"/10 · "+t("False alarms ","غلط روک ")+mango.falseAlarms+" · "+t("Missed ","رہ گئے ")+mango.missed:data.result;
+ const step=win?t("The phone unlocked again!","فون دوبارہ کھل گیا!"):locked?t("Tap an orange dot to bring it back.","ایک نارنجی نشان دبا کر واپس لائیں۔"):t("Tap "+(3-n)+" glowing "+(n===2?"dot":"dots")+" to hide them.",(3-n)+" روشن نشان دبا کر چھپائیں۔");
+ const feedback=win?t("8 clues are visible again. That’s enough to unlock.","آٹھ نشان دوبارہ نظر آئے۔ فون کھلنے کے لیے اتنے کافی ہیں۔"):locked?t("Only "+(10-n)+" clues visible. The phone needs 8 to unlock.","صرف "+(10-n)+" نشان نظر آ رہے ہیں۔ فون کھولنے کے لیے 8 چاہئیں۔"):t("The phone is unlocked. It needs at least 8 visible clues.","فون کھلا ہے۔ کم از کم 8 نشان نظر آنے چاہئیں۔");
+ const result=mango?t("Correct ","درست ")+mango.correct+"/10 · "+t("False alarms ","غلط روک ")+mango.falseAlarms+" · "+t("Missed ","رہ گئے ")+mango.missed:data.result;
  return <div className="moment" data-lesson={id} role="group" aria-label={t("Live experiment","عملی تجربہ")} dir={ur?"rtl":"ltr"} onKeyDown={e=>{e.stopPropagation();if(e.key==="Escape")resume()}}>
  <div className="moment-top"><button onClick={()=>show(mode==="play"?"help":"play")}>{mode==="play"?t("How it works","طریقہ"):t("Back","واپس")}</button>
  <button className="moment-next" onClick={resume}>{t("Continue","جاری رکھیں")} ▶</button></div>
  {mode==="quiz"?<WorkedExample prefix={id}/>:mode==="help"?<div className="moment-help"><strong>{data?.title??t("Mango inspection","آموں کی جانچ")}</strong><p>{data?.lesson??t("Brown marks mean damage. Fruit at or above the selected score is stopped. Compare mistakes on both sides.","بھورا نشان خرابی ہے۔ چنی ہوئی حد یا زیادہ پر آم رکتا ہے۔ دونوں طرف غلطیاں دیکھیں۔")}</p><p>{data?.why}</p></div>:<>
- <strong className="moment-goal">{win?t("Challenge complete","مقصد پورا ہوا"):ur?u:en}</strong>
+ <strong className="moment-goal">{scan?step:win?t("Challenge complete","مقصد پورا ہوا"):ur?u:en}</strong>
  <div className="moment-scene">
  {id==="l11"?<div className="scan-unit" dir="ltr"><div className="scan-face">
  <Suspense fallback={null}><Scan/></Suspense>
- {points.map(([x,y],i)=><button key={i} aria-label={t("Clue ","نشان ")+(i+1)} aria-pressed={mask.includes(i)} style={{left:x+"%",top:y+"%"}} onClick={()=>{
- const next=mask.includes(i)?mask.filter(a=>a!==i):[...mask,i];hide(next);set(next.length)
+ {points.map(([x,y],i)=><button key={i} aria-label={t("Clue ","نشان ")+(i+1)} disabled={win||(locked&&!mask.includes(i))} aria-pressed={mask.includes(i)} style={{left:x+"%",top:y+"%"}} onClick={()=>{
+ const next=mask.includes(i)?mask.filter(a=>a!==i):[...mask,i];hide(next);set(next.length);if(next.length>=3)lock(true)
  }}/>)}</div><strong>{10-n}/10</strong></div>:
  id==="l12"?<Crossing key={drive+"-"+n} count={n} drive={drive>0}/>:
  id==="l23"?<Suspense fallback={null}><Leaf shade={n}/></Suspense>:
@@ -93,8 +97,8 @@ export function LiveMoment({prefix:id,resume}:{prefix:string;resume:()=>void}){
  id==="l51"?[0,1,2,3,4,5].map(i=>pick(i,"×"+i)):
  <label>{data.control} · {n}<input type="range" min={data.min??0} max={data.max} value={n} dir="ltr" onChange={e=>set(+e.target.value)}/></label>}
  </div>
- <div className="moment-feedback" dir={id==="l12"||id==="l20"?"ltr":undefined} role="status">{win?t("✓ Solved · ","✓ کامیاب · "):""}{id==="l23"?t("Brightness ","چمک ")+(180-30*n)+t(" · Minimum 100 · "," · کم از کم 100 · "):""}{data?.bars||data?.ruler||data?.line||data?.pixels||mango?result:win?t("Goal reached","ہدف پورا ہوا"):v!==undefined?t("Try another choice","دوسرا انتخاب آزمائیں"):""}</div>
- {v!==undefined&&<div className="moment-bottom"><button onClick={()=>{set(undefined);hide([]);run(0)}}>↺ {t("Reset","دوبارہ")}</button><button onClick={()=>show("quiz")}>{t("Quick question","مختصر سوال")} →</button></div>}
+ <div className="moment-feedback" dir={id==="l12"||id==="l20"?"ltr":undefined} role="status">{scan?feedback:<>{win?t("✓ Solved · ","✓ کامیاب · "):""}{id==="l23"?t("Brightness ","چمک ")+(180-30*n)+t(" · Minimum 100 · "," · کم از کم 100 · "):""}{data?.bars||data?.ruler||data?.line||data?.pixels||mango?result:win?t("Goal reached","ہدف پورا ہوا"):v!==undefined?t("Try another choice","دوسرا انتخاب آزمائیں"):""}</>}</div>
+ {v!==undefined&&<div className="moment-bottom"><button onClick={()=>{set(undefined);hide([]);run(0);lock(false)}}>↺ {t("Reset","دوبارہ")}</button>{(!scan||win)&&<button onClick={()=>show("quiz")}>{t("Quick question","مختصر سوال")} →</button>}</div>}
  </>}
  </div>
 }

@@ -47,3 +47,6 @@
 @media(max-width:600px){#root .story-screen:has(>.moment:not([data-lesson=l11])){min-height:485px}.moment-scene>canvas{object-fit:cover;max-width:100%;border-radius:16px}.moment-scene{min-height:115px}.moment .live-pixels{width:132px}}
 @media(prefers-reduced-motion:no-preference){.drive-car{animation:drive-across 2.5s ease-in both}.crowd i{animation:enter-moment .28s ease-out}}
 @keyframes drive-across{to{transform:translateX(650px)}}
+#root .moment .scan-face button[aria-pressed=true]{background:radial-gradient(circle,#ffc075 15%,#fd8927 20%,#f8882238 39%,transparent 49%)}
+#root .moment .scan-face button:disabled{cursor:default;opacity:.75;outline:none}
+#root .moment .scan-face button:enabled:hover{outline:2px solid #9ef8ff}

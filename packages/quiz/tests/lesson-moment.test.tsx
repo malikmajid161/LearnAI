@@ -31,6 +31,12 @@ it.each(["en","ur"])("all inline challenges lead to feedback, retry and continua
    input.dispatchEvent(new Event("input",{bubbles:true}));
   });
   else click(".scan-face button,.moment-action button:not(:disabled)");
+  if(prefix==="l11"){
+   click(".scan-face button[aria-pressed=false]");
+   click(".scan-face button[aria-pressed=false]");
+   expect(node.querySelector(".moment-bottom button:nth-child(2)")).toBeNull();
+   click(".scan-face button[aria-pressed=true]");
+  }
   expect(node.querySelector(".moment-feedback")?.textContent?.length,prefix).toBeGreaterThan(0);
   click(".moment-bottom button:last-child");
   click(".study-example button");

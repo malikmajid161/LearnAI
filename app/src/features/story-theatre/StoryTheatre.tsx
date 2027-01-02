@@ -1,6 +1,5 @@
 import { LiveMoment,cues } from "../story-theatre/LiveMoment";
 import { StudyTools } from "./StudyTools";
-import { bridges } from "./bridges";
 import { isTeacherPreview } from "../access/teacher-preview";
 import { LESSON_SPEEDS, readLessonPosition, saveLessonPosition } from "../narrated-learning/lesson-position";
 import { LessonLanguages, useLessonLanguages } from "../narrated-learning/LessonLanguages";
@@ -61,6 +60,8 @@ export function StoryTheatre({
   const mediaLanguages = useLessonLanguages();
   const { audioLanguage, captionLanguage } = mediaLanguages;
   const t = (en: string, ur: string) => (language === "ur" ? ur : en);
+  const settings=useRef<HTMLDialogElement>(null);
+  const [cc,setCC]=useState(true);
   const host = useRef<HTMLDivElement>(null);
   const theatre = useRef<Theatre | null>(null);
   const run = useRef(0);
@@ -179,7 +180,13 @@ export function StoryTheatre({
     if (!stage) return;
     stage.setLang(language);
     stage.audioLanguage = audioLanguage;
-    if (started) {
+    if (!started) {
+      // Render the opening scene with the animation clock stopped. Do not record progress.
+      stage.clearWorld();
+      void chapters[startAt.current].run(stage).catch(error=>{
+        if (!(error instanceof Cancelled)) console.error(error);
+      });
+    } else {
       stage.setPaused(true);
       setPlaying(false);
       void play(index);
@@ -211,9 +218,9 @@ export function StoryTheatre({
       setStarted(true);
       stage.setLang(language);
       stage.audioLanguage = audioLanguage;
+      void play(startAt.current);
       stage.setPaused(false);
       setPlaying(true);
-      void play(startAt.current);
       return;
     }
     stage.setPaused(playing);
@@ -224,11 +231,19 @@ export function StoryTheatre({
     if (!stage || i < 0 || i >= chapters.length) return;
     setStarted(true);
     setSaved(null);
+    void play(i);
     stage.setPaused(false);
     setPlaying(true);
-    void play(i);
   };
 
+  const full=()=>host.current?.closest(".story-theatre")?.querySelector<HTMLButtonElement>(".study-tools>div:first-child>button:last-child")?.click();
+  const playLabel=playing?t("Pause","روکیں"):ended?t("Replay","دوبارہ چلائیں"):t("Resume","جاری رکھیں");
+  const partLines=lines.filter(x=>x.id.split(".")[1]===chapters[index].id);
+  const row=partLines.findIndex(x=>x.id===caption?.id);
+  const openSettings=()=>{
+    if(playing)toggle();
+    settings.current?.showModal();
+  };
   const who = caption ? (names[caption.who]?.[captionLanguage] ?? caption.who) : "";
   const steps3 = [
     t("Examples", "مثالیں"),
@@ -240,6 +255,16 @@ export function StoryTheatre({
   return (
     <section
       className="story-player story-theatre"
+      tabIndex={0}
+      onKeyDown={e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||(e.target as Element).closest("button,dialog,select,input,textarea,.moment"))return;
+        switch(e.key.toLowerCase()){
+          case " ":case "k":e.preventDefault();toggle();break;
+          case "m":setMuted(!muted);break;
+          case "f":full();break;
+          case "c":setCC(!cc);break;
+        }
+      }}
       aria-label={t("Lesson story", "سبق کی کہانی")}
     >
       <StudyTools key={prefix} {...{prefix,chapters,lines,index,jump,zoom}} scale={setZoom} play={()=>{if(!playing)toggle()}}
@@ -248,8 +273,6 @@ export function StoryTheatre({
         {live ? <LiveMoment prefix={prefix} resume={toggle}/> :
           started && !ended && cues[prefix] && <button className="moment-open" onClick={enterMoment}>{t("Try it","خود آزمائیں")}</button>}
         {!started && <div className="study-cover">
-          <span>{t("The idea","آج کا سبق")}</span>
-          <strong>{bridges[prefix]?.[language==="ur"?1:0]}</strong>
           <button className="story-play" onClick={toggle}>▶ {startAt.current ? t("Continue","جاری رکھیں") : t("Start lesson","سبق شروع کریں")}</button>
         </div>}
         {checkingIn && !playing && !ended && (
@@ -259,7 +282,7 @@ export function StoryTheatre({
             </button>
           </div>
         )}
-        <div className="study-viewport" tabIndex={zoom>1?0:undefined}>
+        <div className="study-viewport" onClick={()=>{if(started&&zoom===1)toggle()}} tabIndex={zoom>1?0:undefined}>
           <div ref={host} className="theatre-host" style={{width:zoom*100+"%",height:zoom*100+"%"}} />
         </div>
         {hud && (
@@ -290,29 +313,10 @@ export function StoryTheatre({
           </ol>
         )}
       </div>
-      <div
-        className="theatre-caption"
-        aria-live="polite"
-        lang={captionLanguage}
-        dir={captionLanguage === "ur" ? "rtl" : "ltr"}
-      >
-        {live ? <p>{bridges[prefix]?.[language==="ur"?1:0]}</p> : caption ? (
-          <>
-            <b>{who}</b>
-            <p>{caption[captionLanguage]}</p>
-          </>
-        ) : (
-          <p className="theatre-idle">
-            {started
-              ? ""
-              : t(
-                  chapters[index].title.en,
-                  chapters[index].title.ur,
-                )}
-          </p>
-        )}
-      </div>
-      {caption && audioMissing && (
+      {cc && started && !live && caption && <div className="theatre-caption" aria-live="polite" lang={captionLanguage} dir={captionLanguage==="ur"?"rtl":"ltr"}>
+        <b>{who}</b> <p>{caption[captionLanguage]}</p>
+      </div>}
+      {started && caption && audioMissing && (
         <p className="story-status" role="status">
           {t(
             "This line uses timed captions.",
@@ -320,69 +324,28 @@ export function StoryTheatre({
           )}
         </p>
       )}
-      <div className="story-controls">
-        <div
-          className="theatre-progress"
-          role="list"
-          aria-label={t("Story progress", "کہانی کی پیش رفت")}
-        >
-          {chapters.map((chapter, i) => (
-            <i
-              key={chapter.id}
-              role="listitem"
-              data-on={done.has(i)}
-              data-now={index === i && started && !done.has(i)}
-            />
-          ))}
+      <div className="film-bar" dir="ltr">
+        <div className="film-track" aria-label={t("Jump to a part","حصہ چنیں")}>
+        {chapters.map((chapter,i)=><button key={chapter.id} title={chapter.title[language]} aria-label={chapter.title[language]} aria-current={index===i?"step":undefined}
+          onClick={()=>jump(i)}><i style={{width:(i===index&&!ended?Math.max(0,row+1)/Math.max(1,partLines.length):done.has(i)?1:0)*100+"%"}}/></button>)}
         </div>
-        <div className="story-transport">
-          <LessonLanguages {...mediaLanguages} />
-          <button
-            type="button"
-            disabled={index === 0}
-            onClick={() => jump(index - 1)}
-          >
-            {t("Previous scene", "پچھلا منظر")}
-          </button>
-          <button className="story-play" type="button" onClick={toggle}>
-            {playing
-              ? t("Pause", "روکیں")
-              : ended
-                ? t("Replay", "دوبارہ چلائیں")
-                : started
-                  ? t("Resume", "جاری رکھیں")
-                  : t("Play lesson", "سبق چلائیں")}
-          </button>
-          <button
-            type="button"
-            disabled={index === chapters.length - 1}
-            onClick={() => jump(index + 1)}
-          >
-            {t("Next scene", "اگلا منظر")}
-          </button>
-          <label>
-            {t("Speed", "رفتار")}{" "}
-            <select
-              value={speed}
-              onChange={(event) => setSpeed(Number(event.target.value))}
-            >
-              {LESSON_SPEEDS.map((value) => (
-                <option key={value} value={value}>
-                  {value}×
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            type="button"
-            aria-pressed={muted}
-            onClick={() => setMuted(!muted)}
-          >
-            {muted ? t("Sound off", "آواز بند") : t("Sound on", "آواز آن")}
-          </button>
+        <div className="film-row">
+        {started&&<button className="story-play" onClick={toggle} title={playLabel} aria-label={playLabel}><svg viewBox="0 0 24 24"><path d={playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M6 3l15 9-15 9z"}/></svg></button>}
+        <button disabled={index===0} onClick={()=>jump(index-1)} aria-label={t("Previous scene","پچھلا منظر")}><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 5L8 12l12 7z"/></svg></button>
+        <button disabled={index===chapters.length-1} onClick={()=>jump(index+1)} aria-label={t("Next scene","اگلا منظر")}><svg viewBox="0 0 24 24"><path d="M17 5h3v14h-3zM4 5l12 7-12 7z"/></svg></button>
+        <button aria-label={muted?t("Unmute","آواز کھولیں"):t("Mute","خاموش کریں")} onClick={()=>setMuted(!muted)}><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path fill="none" stroke="currentColor" strokeWidth="2" d={muted?"M15 9l6 6m0-6-6 6":"M15 8q4 4 0 8m3-11q7 7 0 14"}/></svg></button>
+        <span dir="auto">{chapters[index].title[language]}</span>
+        <button aria-label={t("Captions","کیپشن")} aria-pressed={cc} onClick={()=>setCC(!cc)}>CC</button>
+        <button aria-label={t("Playback settings","پلے بیک کی ترتیبات")} onClick={openSettings}><svg viewBox="0 0 24 24" style={{fill:"none",stroke:"currentColor",strokeWidth:2}}><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 2 1 3-.4 2 3.6-2 2v2l2 2-2 3.6-3-.5-2 1-1 3h-4l-1-3-2-1-3 .5-2-3.6 2-2v-2l-2-2 2-3.6 3 .4 2-1z"/></svg></button>
+        <button aria-label={t("Toggle full screen","پوری اسکرین")} onClick={full}><svg viewBox="0 0 24 24"><path d="M3 10V3h7v2H5v5zm11-7h7v7h-2V5h-5zm7 11v7h-7v-2h5v-5zM3 14h2v5h5v2H3z"/></svg></button>
         </div>
       </div>
-
+      <dialog ref={settings} className="study-dialog film-settings" dir={language==="ur"?"rtl":"ltr"}>
+        <header><h2>{t("Playback settings","پلے بیک کی ترتیبات")}</h2><button onClick={()=>settings.current?.close()} aria-label={t("Close","بند کریں")}>×</button></header>
+        <LessonLanguages {...mediaLanguages}/>
+        <label>{t("Speed","رفتار")}<select value={speed} onChange={e=>setSpeed(+e.target.value)}>{LESSON_SPEEDS.map(v=><option key={v} value={v}>{v}×</option>)}</select></label>
+        <label>{t("Zoom","زوم")}<select value={zoom} onChange={e=>setZoom(+e.target.value)}>{[1,1.25,1.5,1.75,2].map(v=><option key={v} value={v}>{v*100}%</option>)}</select></label>
+      </dialog>
       <NextStepDialog show={ended && saved === true} />
       {ended && !isTeacherPreview() && (
         <p role="status" className="story-status">
@@ -399,24 +362,6 @@ export function StoryTheatre({
           )}
         </p>
       )}
-      <details className="story-transcript" lang={captionLanguage} dir={captionLanguage === "ur" ? "rtl" : "ltr"}>
-        <summary>
-          {t("Read the story transcript", "کہانی کا مکمل متن پڑھیں")}
-        </summary>
-        {chapters.map((chapter, i) => (
-          <div key={chapter.id}>
-            <h3>{chapter.title[language]}</h3>
-            {lines
-              .filter((line) => line.id.startsWith(`${prefix}.c${i + 1}.`))
-              .map((line) => (
-                <p key={line.id}>
-                  <strong>{names[line.who]?.[language]}:</strong>{" "}
-                  {line[captionLanguage]}
-                </p>
-              ))}
-          </div>
-        ))}
-      </details>
     </section>
   );
 }
