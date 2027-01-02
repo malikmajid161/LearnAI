@@ -14,7 +14,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
  const {title,lesson,control,min=0,max,options,result,why,bars,pixels,line,curves,at=0,ruler}=build(n,t);
  function update(next:number){change();set(next)}
  return <section className="live-demo" dir={language==="ur"?"rtl":"ltr"}>
-   <h3>{title}</h3><p>{lesson}</p>
+   <h3>{title}</h3><p>{isolateNumbers(lesson,language==="ur")}</p>
    <div className="live-board">
      {prefix==="l23" && <Suspense fallback={null}><LeafLight shade={n}/></Suspense>}
      {bars?.map(([label,x,limit])=><div className="live-row" key={label}>
@@ -34,7 +34,7 @@ export function ExperimentView({prefix,change}:{prefix:string;change:()=>void}){
    </div>
    {options?<fieldset><legend>{control}</legend>{options.map((item,i)=><button key={i} type="button" aria-pressed={n===i} onClick={()=>update(i)}>{item}</button>)}</fieldset>:
     <label>{control} <bdi>{n}</bdi><input dir="ltr" type="range" min={min} max={max} value={n} onChange={e=>update(Number(e.target.value))}/></label>}
-   <p>{why}</p>
+   <p>{isolateNumbers(why,language==="ur")}</p>
  </section>
 }
 
