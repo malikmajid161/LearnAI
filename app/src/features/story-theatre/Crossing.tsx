@@ -1,7 +1,7 @@
 // Lesson 1.2 crossroad, drawn as a Pakistani mohalla chowk in late-afternoon light. Everything here is baked vector art:
 // the low sun, long shadows and distance haze are plain gradients and shapes, so there is no live 3D and no filter cost.
 // The scene is muted on purpose; the only strong colour is the gold box the "AI" draws round each counted car.
-export function Crossing({count,drive,caption,rtl}:{count:number;drive:boolean;caption?:[string,string];rtl?:boolean}){
+export function Crossing({count,drive,caption,rtl,depth=2}:{count:number;drive:boolean;caption?:[string,string];rtl?:boolean;depth?:0|1|2}){
  const colours=["#b59c74","#7d8ea0","#a3675d","#d9d3c4"];
  const cars=Array.from({length:count},(_,i)=>({x:310-75*Math.floor(i/2),y:i%2?105:48,c:colours[i%4],i}));
  return <svg className="cross-road" aria-hidden="true" viewBox="0 0 600 188">
@@ -26,20 +26,20 @@ export function Crossing({count,drive,caption,rtl}:{count:number;drive:boolean;c
  <path d="M474 0V188" stroke="#e8d3a3" strokeWidth="3" strokeDasharray="16 11"/>
  <path d="M397 38V150" stroke="#f2ead8" strokeWidth="16" strokeDasharray="6 6"/>
  {/* parked motorcycles along the kerb */}
- {[0,1,2,3,4].map(i=><use key={"pb"+i} href="#cx-bike" x={28+i*26} y="34" color="#8a6f58" transform={i%2?"rotate(4 40 40)":undefined}/>)}
- {[0,1,2].map(i=><use key={"pc"+i} href="#cx-bike" x={150+i*30} y="148" color="#6b7a82"/>)}
+ {depth>=1&&[0,1,2,3,4].map(i=><use key={"pb"+i} href="#cx-bike" x={28+i*26} y="34" color="#8a6f58" transform={i%2?"rotate(4 40 40)":undefined}/>)}
+ {depth>=1&&[0,1,2].map(i=><use key={"pc"+i} href="#cx-bike" x={150+i*30} y="148" color="#6b7a82"/>)}
  {/* long low-sun shadows, cast to the lower right */}
- <g fill="#2b2014" opacity=".26">
+ {depth>=1&&<g fill="#2b2014" opacity=".26">
   {[0,1,2,3,4].map(i=><path key={"sb"+i} d={"M"+(28+i*26)+" 36h20l26 12h-20z"}/>)}
   {cars.map(c=><path key={"sc"+c.i} d={"M"+(c.x+6)+" "+(c.y+30)+"h62l44 20h-62z"}/>)}
   <path d="M0 30H600V46L560 30Z"/>
- </g>
+ </g>}
  {cars.map(c=><use className={drive?"drive-car":"road-car"} style={{animationDelay:drive?(Math.floor(c.i/2)*.28)+"s":"0s"}} key={c.i} href="#cx-car" x={c.x} y={c.y} color={c.c}/>)}
  {!drive&&cars.map(c=><g key={"box"+c.i}><rect x={c.x-3} y={c.y-3} width="74" height="39" rx="6" fill="none" stroke="#ffd23f" strokeWidth="2.5"/><circle cx={c.x+71} cy={c.y-3} r="8" fill="#ffd23f"/><text x={c.x+71} y={c.y} textAnchor="middle" fontSize="10" fontWeight="700" fill="#2b2014">{c.i+1}</text></g>)}
  <rect x="545" y="61" width="29" height="66" rx="10" fill="#2a2f35"/><circle cx="559" cy="77" r="9" fill="#5b2a2a"/><circle cx="559" cy="110" r="10" fill="#7fc98f"/>
- <rect width="600" height="188" fill="url(#cx-sun)"/>
- <rect width="600" height="188" fill="url(#cx-haze)"/>
- <rect width="600" height="188" fill="url(#cx-vignette)"/>
+ {depth>=1&&<rect width="600" height="188" fill="url(#cx-sun)"/>}
+ {depth>=2&&<rect width="600" height="188" fill="url(#cx-haze)"/>}
+ {depth>=2&&<rect width="600" height="188" fill="url(#cx-vignette)"/>}
  {caption&&count>0&&<text x="300" y="176" textAnchor="middle" fontSize="19" fontWeight="800" fill="#fff" stroke="#2b2014" strokeWidth="4" paintOrder="stroke" style={{direction:rtl?"rtl":"ltr"}}>{caption[0]}<tspan fill="#ffd23f">{count}</tspan>{caption[1]}</text>}
  </svg>
 }

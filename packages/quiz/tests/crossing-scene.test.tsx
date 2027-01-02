@@ -32,3 +32,19 @@ it("hides the boxes while the queue drives away and reads right to left in Urdu"
   expect((b.host.querySelector("text[font-size='19']") as SVGTextElement).style.direction).toBe("rtl");
   await b.done();
 });
+
+import { sceneDepth } from "../../../app/src/features/story-theatre/scene-depth";
+it("keeps early lectures calm and adds scenery only later in the course", async () => {
+  expect(["l11", "l12", "l13"].map(sceneDepth)).toEqual([0, 0, 0]);
+  expect(["l20", "l23", "l31", "l33"].map(sceneDepth)).toEqual([1, 1, 1, 1]);
+  expect(["l41", "l43", "l52", "l61"].map(sceneDepth)).toEqual([2, 2, 2, 2]);
+  const calm = await draw(<Crossing count={4} drive={false} depth={0} />);
+  expect(calm.host.querySelectorAll("use[href='#cx-bike']")).toHaveLength(0);
+  expect(calm.host.querySelector("rect[fill='url(#cx-haze)']")).toBeNull();
+  expect(calm.host.querySelectorAll('rect[stroke="#ffd23f"]')).toHaveLength(4);
+  await calm.done();
+  const rich = await draw(<Crossing count={4} drive={false} depth={2} />);
+  expect(rich.host.querySelectorAll("use[href='#cx-bike']").length).toBeGreaterThan(0);
+  expect(rich.host.querySelector("rect[fill='url(#cx-haze)']")).not.toBeNull();
+  await rich.done();
+});
