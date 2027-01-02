@@ -34,3 +34,12 @@ The locked SRDS (26 November 2026) is unchanged by this file. Each item below is
 - Consequences if approved: the requirement text changes; no code changes. If not approved, a licensed Nastaliq font must be added and checked for load time and readability at phone size.
 - Status: proposed. Not yet discussed with the supervisor or the other team member. The project owner can withdraw it.
 
+
+## A-004 — FR-ACT-006: inputs kept between demonstration and practice
+
+- Locked text: the system shall retain relevant inputs when moving from a guided demonstration to student practice, and record completion according to the activity criteria.
+- Current behaviour (checked in the running public build, 2 January 2027, Lesson 4.3): on the Activity page each scene starts from its own fixed setting. A student sets the nearby-readings value to 9, moves to another scene and back, and the value is 3 again. The separate "Check a watering rule on fresh records" practice starts from its own fixed baseline (1), whatever the student chose before. Completion is recorded separately and works.
+- Why it is built this way: the practice task compares a change against a known starting value ("before"), so a carried-over input would change what the student is asked to predict.
+- Proposal: read "retain relevant inputs" as "the practice starts from the same baseline that the demonstration ended on, and the student's own changes inside one scene are kept while that scene stays open". A student's last value is not carried across scenes or into the prediction task.
+- Consequences if approved: requirement text changes; no code changes. If not approved, each scene must remember the student's last value for the session and the practice must start from it, and the "before" value of the prediction task has to be redefined.
+- Status: proposed. Not yet discussed with the supervisor or the other team member.
