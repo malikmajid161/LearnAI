@@ -1,8 +1,8 @@
 // Teaching examples. Where a lesson trains or measures something (4.3), the numbers come from the same functions as its Activity.
 import {meanSquaredError,nearestRegression,wateringTrain,wateringValidation} from "../guided-learning/computation";
 type Translate=(english:string,urdu:string)=>string;
-// Urdu runs right to left: keep each number, with its minus sign or decimal point, in one left-to-right piece.
-export const isolateNumbers=(text:string,urdu:boolean)=>urdu?text.replace(/-?\d[\d.,]*/g,m=>"\u2066"+m+"\u2069"):text;
+// Urdu runs right to left: keep every number, and every sum with its signs, in one left-to-right piece so "200 − 40 = 160" is not mirrored.
+export const isolateNumbers=(text:string,urdu:boolean)=>urdu?text.replace(/[(−-]?\d[\d\s.,+×÷−=()%→-]*[\d%)]|[(−-]?\d/g,m=>"\u2066"+m+"\u2069"):text;
 export type Experiment={
  title:string; lesson:string; control:string; min?:number; max:number; start:number;
  options?:string[]; result:string; why:string;

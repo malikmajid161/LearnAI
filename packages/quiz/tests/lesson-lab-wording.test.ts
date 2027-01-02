@@ -110,3 +110,11 @@ it("Urdu results keep negative and decimal numbers in one left-to-right piece", 
   const lab = experiments.l52(1, (_e: string, u: string) => u);
   expect(isolateNumbers(lab.result, true)).toMatch(/\u2066-?\d[\d.]*\u2069/);
 });
+
+it("Urdu sums stay in reading order and keep their signs", async () => {
+  const { isolateNumbers } = await import("../../../app/src/features/story-theatre/experiments");
+  expect(isolateNumbers("200 − 40 = 160", true)).toBe("\u2066200 − 40 = 160\u2069");
+  expect(isolateNumbers("3 × 1 + 2 = 5 · بند", true)).toBe("\u20663 × 1 + 2 = 5\u2069 · بند");
+  expect(isolateNumbers("(18 + 0) ÷ 30 = 60.0%", true)).toBe("\u2066(18 + 0) ÷ 30 = 60.0%\u2069");
+  expect(isolateNumbers("200 − 40 = 160", false)).toBe("200 − 40 = 160");
+});
